@@ -49,7 +49,23 @@
         "flash_ambiguous": "Er hangt meer dan één klokscherm aan USB. Laat er één aangesloten.",
         "flash_unavailable": "Flashen kan alleen op de computer waar het toestel aan USB hangt.",
         "flash_unreadable": "Het toestel aan USB antwoordt niet.",
-        "flash_changed": "Het toestel aan USB is veranderd. Flashen is gestopt."
+        "flash_changed": "Het toestel aan USB is veranderd. Flashen is gestopt.",
+        "wifi_title": "Wifi voor de camera",
+        "wifi_hint": "Geen registratie nodig. Het wachtwoord blijft hier versleuteld. Stuur het naar de camera die aan deze computer hangt. In het venster kiest u de camera, niet het klokscherm.",
+        "wifi_ssid": "Netwerknaam",
+        "wifi_password": "Wachtwoord",
+        "wifi_stored": "Er staat een wachtwoord. Typ het opnieuw om het te wijzigen of naar de camera te sturen.",
+        "wifi_save": "Bewaar",
+        "wifi_send": "Stuur naar de camera",
+        "wifi_saved": "Wifi opgeslagen.",
+        "wifi_ssid_invalid": "De netwerknaam mag niet leeg zijn en hoogstens 32 tekens.",
+        "wifi_password_invalid": "Het wachtwoord is 8 tot 63 tekens.",
+        "wifi_need_both": "Vul de netwerknaam en het wachtwoord in.",
+        "wifi_unsupported": "Deze browser kan geen camera op USB kiezen. Gebruik Chrome of Edge.",
+        "wifi_choose": "Kies de camera in het venster.",
+        "wifi_sent": "De camera heeft het netwerk ontvangen.",
+        "wifi_refused": "De camera nam het netwerk niet aan.",
+        "wifi_silent": "De camera antwoordde niet. Kijk of ze aan deze computer hangt."
     },
     "fields": {
         "serial_number": "Serienummer (S/N)",
@@ -67,7 +83,9 @@
         "notes": "Notities"
     },
     "device_type": {
-        "clock_display": "Klokscherm"
+        "clock_display": "Klokscherm",
+        "camera": "Camera",
+        "sensor": "Sensor"
     },
     "device_status": {
         "in_stock": "Op voorraad",

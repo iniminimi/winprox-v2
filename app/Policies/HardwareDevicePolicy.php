@@ -29,6 +29,11 @@ class HardwareDevicePolicy
         return $user->is_superuser;
     }
 
+    public function setCameraWifi(User $user): bool
+    {
+        return $user->is_superuser;
+    }
+
     public function update(User $user, HardwareDevice $device): bool
     {
         return $user->is_superuser;

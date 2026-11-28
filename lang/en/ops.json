@@ -49,7 +49,23 @@
         "flash_ambiguous": "More than one clock display is connected. Leave one connected.",
         "flash_unavailable": "Flashing only works on the computer the device is plugged into.",
         "flash_unreadable": "The device on USB does not answer.",
-        "flash_changed": "The device on USB changed. Flashing was stopped."
+        "flash_changed": "The device on USB changed. Flashing was stopped.",
+        "wifi_title": "Wi-Fi for the camera",
+        "wifi_hint": "No registration needed. The password stays encrypted here. Send it to the camera plugged into this computer. In the window, choose the camera, not the time clock.",
+        "wifi_ssid": "Network name",
+        "wifi_password": "Password",
+        "wifi_stored": "A password is stored. Type it again to change it or send it to the camera.",
+        "wifi_save": "Save",
+        "wifi_send": "Send to the camera",
+        "wifi_saved": "Wi-Fi saved.",
+        "wifi_ssid_invalid": "The network name cannot be empty and is at most 32 characters.",
+        "wifi_password_invalid": "The password is 8 to 63 characters.",
+        "wifi_need_both": "Enter the network name and the password.",
+        "wifi_unsupported": "This browser cannot pick a camera on USB. Use Chrome or Edge.",
+        "wifi_choose": "Choose the camera in the window.",
+        "wifi_sent": "The camera received the network.",
+        "wifi_refused": "The camera did not accept the network.",
+        "wifi_silent": "The camera did not answer. Check that it is plugged into this computer."
     },
     "fields": {
         "serial_number": "Serial number (S/N)",
@@ -67,7 +83,9 @@
         "notes": "Notes"
     },
     "device_type": {
-        "clock_display": "Clock display"
+        "clock_display": "Clock display",
+        "camera": "Camera",
+        "sensor": "Sensor"
     },
     "device_status": {
         "in_stock": "In stock",

@@ -49,7 +49,23 @@
         "flash_ambiguous": "Hay más de un reloj en USB. Deje solo uno conectado.",
         "flash_unavailable": "El flasheo solo funciona en el ordenador donde está conectado el dispositivo.",
         "flash_unreadable": "El dispositivo en USB no responde.",
-        "flash_changed": "El dispositivo en USB ha cambiado. El flasheo se ha detenido."
+        "flash_changed": "El dispositivo en USB ha cambiado. El flasheo se ha detenido.",
+        "wifi_title": "Wifi para la cámara",
+        "wifi_hint": "No hace falta registrar. La contraseña queda cifrada aquí. Envíela a la cámara conectada a este ordenador. En la ventana elija la cámara, no el reloj de fichar.",
+        "wifi_ssid": "Nombre de la red",
+        "wifi_password": "Contraseña",
+        "wifi_stored": "Hay una contraseña guardada. Escríbala de nuevo para cambiarla o enviarla a la cámara.",
+        "wifi_save": "Guardar",
+        "wifi_send": "Enviar a la cámara",
+        "wifi_saved": "Wifi guardado.",
+        "wifi_ssid_invalid": "El nombre de la red no puede estar vacío y tiene como máximo 32 caracteres.",
+        "wifi_password_invalid": "La contraseña tiene de 8 a 63 caracteres.",
+        "wifi_need_both": "Escriba el nombre de la red y la contraseña.",
+        "wifi_unsupported": "Este navegador no puede elegir una cámara por USB. Use Chrome o Edge.",
+        "wifi_choose": "Elija la cámara en la ventana.",
+        "wifi_sent": "La cámara recibió la red.",
+        "wifi_refused": "La cámara no aceptó la red.",
+        "wifi_silent": "La cámara no respondió. Compruebe que está conectada a este ordenador."
     },
     "fields": {
         "serial_number": "Número de serie (S/N)",
@@ -67,7 +83,9 @@
         "notes": "Notas"
     },
     "device_type": {
-        "clock_display": "Pantalla de reloj"
+        "clock_display": "Pantalla de reloj",
+        "camera": "Cámara",
+        "sensor": "Sensor"
     },
     "device_status": {
         "in_stock": "En stock",

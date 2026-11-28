@@ -46,25 +46,7 @@
         "issued": "Codice di collegamento pronto.",
         "confirmed": "Telecamera collegata.",
         "denied": "Richiesta rifiutata.",
-        "unlinked": "Telecamera scollegata.",
-        "wifi_saved": "Wi-Fi salvato."
-    },
-    "wifi": {
-        "title": "Wi-Fi",
-        "hint": "Solo un superuser imposta la rete. La password resta cifrata qui. Inviatela alla telecamera collegata a questo computer. Nella finestra scegliete la telecamera, non la timbratrice.",
-        "ssid": "Nome della rete",
-        "password": "Password",
-        "saved": "C’è una password salvata. Riscrivetela per cambiarla o inviarla alla telecamera.",
-        "save": "Salva",
-        "send": "Invia alla telecamera",
-        "ssid_invalid": "Il nome della rete non può essere vuoto e ha al massimo 32 caratteri.",
-        "password_invalid": "La password ha da 8 a 63 caratteri.",
-        "need_both": "Inserite il nome della rete e la password.",
-        "unsupported": "Questo browser non può scegliere una telecamera su USB. Usate Chrome o Edge.",
-        "choose": "Scegliete la telecamera nella finestra.",
-        "sent": "La telecamera ha ricevuto la rete.",
-        "refused": "La telecamera non ha accettato la rete.",
-        "silent": "La telecamera non ha risposto. Controllate che sia collegata a questo computer."
+        "unlinked": "Telecamera scollegata."
     },
     "errors": {
         "unit_invalid": "Questo locale non appartiene a questa organizzazione.",

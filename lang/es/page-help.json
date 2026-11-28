@@ -1944,10 +1944,6 @@
                 {
                     "label": "Fotos",
                     "text": "Aquí solo aparecen las copias que llegaron, la más reciente primero. Toque una foto para verla más grande. Una lista vacía significa que la cámara guarda las fotos en la tarjeta. Las copias se conservan 30 días."
-                },
-                {
-                    "label": "Wifi",
-                    "text": "Solo un superuser ve el <strong>Wifi</strong>. La contraseña queda cifrada. <strong>Enviar a la cámara</strong> pone la red en la cámara conectada a este ordenador. En la ventana elija la cámara, no el reloj de fichar."
                 }
             ]
         },

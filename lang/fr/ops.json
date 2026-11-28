@@ -49,7 +49,23 @@
         "flash_ambiguous": "Plusieurs écrans d’horloge sont branchés. Laissez-en un seul.",
         "flash_unavailable": "Le flash ne fonctionne que sur l’ordinateur où l’appareil est branché.",
         "flash_unreadable": "L’appareil sur USB ne répond pas.",
-        "flash_changed": "L’appareil sur USB a changé. Le flash est arrêté."
+        "flash_changed": "L’appareil sur USB a changé. Le flash est arrêté.",
+        "wifi_title": "Wi-Fi pour la caméra",
+        "wifi_hint": "Pas d’enregistrement nécessaire. Le mot de passe reste chiffré ici. Envoyez-le à la caméra branchée sur cet ordinateur. Dans la fenêtre, choisissez la caméra, pas la pointeuse.",
+        "wifi_ssid": "Nom du réseau",
+        "wifi_password": "Mot de passe",
+        "wifi_stored": "Un mot de passe est enregistré. Retapez-le pour le changer ou l’envoyer à la caméra.",
+        "wifi_save": "Enregistrer",
+        "wifi_send": "Envoyer à la caméra",
+        "wifi_saved": "Wi-Fi enregistré.",
+        "wifi_ssid_invalid": "Le nom du réseau ne peut pas être vide et compte au plus 32 caractères.",
+        "wifi_password_invalid": "Le mot de passe compte de 8 à 63 caractères.",
+        "wifi_need_both": "Indiquez le nom du réseau et le mot de passe.",
+        "wifi_unsupported": "Ce navigateur ne peut pas choisir une caméra sur USB. Utilisez Chrome ou Edge.",
+        "wifi_choose": "Choisissez la caméra dans la fenêtre.",
+        "wifi_sent": "La caméra a reçu le réseau.",
+        "wifi_refused": "La caméra n’a pas accepté le réseau.",
+        "wifi_silent": "La caméra n’a pas répondu. Vérifiez qu’elle est branchée sur cet ordinateur."
     },
     "fields": {
         "serial_number": "Numéro de série (S/N)",
@@ -67,7 +83,9 @@
         "notes": "Notes"
     },
     "device_type": {
-        "clock_display": "Écran horloge"
+        "clock_display": "Écran horloge",
+        "camera": "Caméra",
+        "sensor": "Capteur"
     },
     "device_status": {
         "in_stock": "En stock",

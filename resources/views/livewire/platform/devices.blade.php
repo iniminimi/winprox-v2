@@ -25,6 +25,34 @@
         </div>
     </div>
 
+    <div
+        class="wp-card wp-card-pad wp-stack"
+        data-wp-camera-wifi
+        data-msg-need="{{ __('ops.devices.wifi_need_both') }}"
+        data-msg-unsupported="{{ __('ops.devices.wifi_unsupported') }}"
+        data-msg-choose="{{ __('ops.devices.wifi_choose') }}"
+        data-msg-sent="{{ __('ops.devices.wifi_sent') }}"
+        data-msg-refused="{{ __('ops.devices.wifi_refused') }}"
+        data-msg-silent="{{ __('ops.devices.wifi_silent') }}"
+    >
+        <p class="wp-subhead">{{ __('ops.devices.wifi_title') }}</p>
+        <p class="wp-muted">{{ __('ops.devices.wifi_hint') }}</p>
+        <label class="wp-label" for="ops-camera-wifi-ssid">{{ __('ops.devices.wifi_ssid') }}</label>
+        <input id="ops-camera-wifi-ssid" type="text" class="wp-input" wire:model="wifiSsid" data-wp-camera-ssid maxlength="32" autocomplete="off">
+        @error('wifiSsid') <p class="wp-error">{{ $message }}</p> @enderror
+        <label class="wp-label" for="ops-camera-wifi-pass">{{ __('ops.devices.wifi_password') }}</label>
+        <input id="ops-camera-wifi-pass" type="password" class="wp-input" wire:model="wifiPassword" data-wp-camera-pass maxlength="63" autocomplete="new-password">
+        @error('wifiPassword') <p class="wp-error">{{ $message }}</p> @enderror
+        @if ($wifiPasswordSet)
+            <p class="wp-muted">{{ __('ops.devices.wifi_stored') }}</p>
+        @endif
+        <p class="wp-muted" data-wp-camera-wifi-status hidden></p>
+        <div class="wp-cluster">
+            <button type="button" class="btn btn--surface btn--sm" wire:click="saveWifi">{{ __('ops.devices.wifi_save') }}</button>
+            <button type="button" class="btn btn--primary btn--sm" data-wp-camera-wifi-send>{{ __('ops.devices.wifi_send') }}</button>
+        </div>
+    </div>
+
     <div class="wp-card wp-card-pad wp-stack">
         <div class="wp-cluster wp-cluster--wrap">
             <div class="wp-grow">

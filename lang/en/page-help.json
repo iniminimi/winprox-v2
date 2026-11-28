@@ -1944,10 +1944,6 @@
                 {
                     "label": "Photos",
                     "text": "Only copies that arrived are shown here, newest first. Tap a photo to enlarge it. An empty list means the camera is keeping photos on the card. Copies stay for 30 days."
-                },
-                {
-                    "label": "Wi-Fi",
-                    "text": "Only a superuser sees <strong>Wi-Fi</strong>. The password stays encrypted. <strong>Send to the camera</strong> puts the network on the camera plugged into this computer. In the window, choose the camera, not the time clock."
                 }
             ]
         },

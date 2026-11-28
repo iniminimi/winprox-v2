@@ -49,7 +49,23 @@
         "flash_ambiguous": "Es hängt mehr als ein Uhr-Display an USB. Lassen Sie eines angeschlossen.",
         "flash_unavailable": "Flashen geht nur an dem Computer, an dem das Gerät hängt.",
         "flash_unreadable": "Das Gerät an USB antwortet nicht.",
-        "flash_changed": "Das Gerät an USB hat sich geändert. Flashen wurde gestoppt."
+        "flash_changed": "Das Gerät an USB hat sich geändert. Flashen wurde gestoppt.",
+        "wifi_title": "WLAN für die Kamera",
+        "wifi_hint": "Keine Registrierung nötig. Das Passwort bleibt hier verschlüsselt. Senden Sie es an die Kamera an diesem Computer. Im Fenster wählen Sie die Kamera, nicht die Stechuhr.",
+        "wifi_ssid": "Netzname",
+        "wifi_password": "Passwort",
+        "wifi_stored": "Ein Passwort ist gespeichert. Tippen Sie es erneut, um es zu ändern oder an die Kamera zu senden.",
+        "wifi_save": "Speichern",
+        "wifi_send": "An die Kamera senden",
+        "wifi_saved": "WLAN gespeichert.",
+        "wifi_ssid_invalid": "Der Netzname darf nicht leer sein und höchstens 32 Zeichen haben.",
+        "wifi_password_invalid": "Das Passwort hat 8 bis 63 Zeichen.",
+        "wifi_need_both": "Geben Sie Netzname und Passwort ein.",
+        "wifi_unsupported": "Dieser Browser kann keine Kamera an USB wählen. Nutzen Sie Chrome oder Edge.",
+        "wifi_choose": "Wählen Sie die Kamera im Fenster.",
+        "wifi_sent": "Die Kamera hat das Netz empfangen.",
+        "wifi_refused": "Die Kamera hat das Netz nicht angenommen.",
+        "wifi_silent": "Die Kamera hat nicht geantwortet. Prüfen Sie, ob sie an diesem Computer hängt."
     },
     "fields": {
         "serial_number": "Seriennummer (S/N)",
@@ -67,7 +83,9 @@
         "notes": "Notizen"
     },
     "device_type": {
-        "clock_display": "Uhrdisplay"
+        "clock_display": "Uhrdisplay",
+        "camera": "Kamera",
+        "sensor": "Sensor"
     },
     "device_status": {
         "in_stock": "Auf Lager",

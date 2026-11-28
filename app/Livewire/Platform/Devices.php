@@ -8,6 +8,7 @@ use App\Actions\Ops\AssignHardwareDeviceTenantAction;
 use App\Actions\Ops\BindHardwareDeviceMacAction;
 use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
+use App\Actions\Ops\SetPlatformCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
 use App\Actions\Ops\RegisterHardwareDeviceAction;
@@ -25,6 +26,7 @@ use App\Http\Requests\Ops\BindHardwareDeviceMacRequest;
 use App\Http\Requests\Ops\RegisterHardwareDeviceRequest;
 use App\Http\Requests\Ops\UpdateHardwareDeviceRequest;
 use App\Models\HardwareDevice;
+use App\Models\PlatformCameraWifi;
 use App\Models\OpsPortal;
 use App\Models\Tenant;
 use App\Support\Ops\HardwareMac;
@@ -113,9 +115,39 @@ class Devices extends Component
 
     public string $flashExpectedMac = '';
 
+    public string $wifiSsid = '';
+
+    public string $wifiPassword = '';
+
     public function mount(): void
     {
         $this->authorize('viewAny', HardwareDevice::class);
+        $this->wifiSsid = (string) (PlatformCameraWifi::current()?->ssid ?? '');
+    }
+
+    public function saveWifi(SetPlatformCameraWifiAction $set): void
+    {
+        $this->authorize('setCameraWifi', HardwareDevice::class);
+        $stored = PlatformCameraWifi::current();
+        $this->validate([
+            'wifiSsid' => ['required', 'string', 'max:32'],
+            'wifiPassword' => $stored !== null && $stored->password !== ''
+                ? ['nullable', 'string', 'max:63']
+                : ['required', 'string', 'min:8', 'max:63'],
+        ], [], [
+            'wifiSsid' => __('ops.devices.wifi_ssid'),
+            'wifiPassword' => __('ops.devices.wifi_password'),
+        ]);
+        if ($this->wifiPassword !== '' && strlen($this->wifiPassword) < 8) {
+            $this->addError('wifiPassword', __('ops.devices.wifi_password_invalid'));
+
+            return;
+        }
+
+        $set->handle($this->wifiSsid, $this->wifiPassword, (int) auth()->id());
+        $this->wifiPassword = '';
+        $this->flashMessage = __('ops.devices.wifi_saved');
+        $this->flashType = 'success';
     }
 
     public function updatedSearch(): void
@@ -399,6 +431,8 @@ class Devices extends Component
             'conditions' => HardwareDeviceCondition::cases(),
             'opsPortalUrl' => $portalUrl,
             'opsQrSvg' => QrSvg::svg($portalUrl, 240),
+            'wifiPasswordSet' => PlatformCameraWifi::current()?->password !== null
+                && PlatformCameraWifi::current()?->password !== '',
         ]);
     }
 

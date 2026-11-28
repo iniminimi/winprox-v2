@@ -49,7 +49,23 @@
         "flash_ambiguous": "C’è più di un orologio sulla USB. Lasciarne uno collegato.",
         "flash_unavailable": "Il flash funziona solo sul computer a cui il dispositivo è collegato.",
         "flash_unreadable": "Il dispositivo sulla USB non risponde.",
-        "flash_changed": "Il dispositivo sulla USB è cambiato. Il flash è stato interrotto."
+        "flash_changed": "Il dispositivo sulla USB è cambiato. Il flash è stato interrotto.",
+        "wifi_title": "Wi-Fi per la telecamera",
+        "wifi_hint": "Non serve registrare. La password resta cifrata qui. Inviatela alla telecamera collegata a questo computer. Nella finestra scegliete la telecamera, non la timbratrice.",
+        "wifi_ssid": "Nome della rete",
+        "wifi_password": "Password",
+        "wifi_stored": "C’è una password salvata. Riscrivetela per cambiarla o inviarla alla telecamera.",
+        "wifi_save": "Salva",
+        "wifi_send": "Invia alla telecamera",
+        "wifi_saved": "Wi-Fi salvato.",
+        "wifi_ssid_invalid": "Il nome della rete non può essere vuoto e ha al massimo 32 caratteri.",
+        "wifi_password_invalid": "La password ha da 8 a 63 caratteri.",
+        "wifi_need_both": "Inserite il nome della rete e la password.",
+        "wifi_unsupported": "Questo browser non può scegliere una telecamera su USB. Usate Chrome o Edge.",
+        "wifi_choose": "Scegliete la telecamera nella finestra.",
+        "wifi_sent": "La telecamera ha ricevuto la rete.",
+        "wifi_refused": "La telecamera non ha accettato la rete.",
+        "wifi_silent": "La telecamera non ha risposto. Controllate che sia collegata a questo computer."
     },
     "fields": {
         "serial_number": "Numero di serie (S/N)",
@@ -67,7 +83,9 @@
         "notes": "Note"
     },
     "device_type": {
-        "clock_display": "Display orologio"
+        "clock_display": "Display orologio",
+        "camera": "Telecamera",
+        "sensor": "Sensore"
     },
     "device_status": {
         "in_stock": "In magazzino",

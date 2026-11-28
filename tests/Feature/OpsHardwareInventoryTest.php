@@ -44,6 +44,32 @@ function opsTenantWithPoint(): array
     return compact('tenant', 'admin', 'point');
 }
 
+it('registreert een camera en een sensor naast het klokscherm', function () {
+    $super = opsSuperuser();
+
+    Livewire::actingAs($super)
+        ->test(Devices::class)
+        ->assertSee(__('ops.device_type.camera'), false)
+        ->assertSee(__('ops.device_type.sensor'), false)
+        ->call('openRegister')
+        ->set('serial_number', 'CAM-OPS-001')
+        ->set('brand', 'Seeed')
+        ->set('model', 'XIAO ESP32-S3 Sense')
+        ->set('registerType', HardwareDeviceType::Camera->value)
+        ->call('register')
+        ->assertHasNoErrors()
+        ->set('serial_number', 'SEN-OPS-001')
+        ->set('model', 'Sense')
+        ->set('registerType', HardwareDeviceType::Sensor->value)
+        ->call('register')
+        ->assertHasNoErrors();
+
+    expect(HardwareDevice::query()->where('serial_number', 'CAM-OPS-001')->first()?->type)
+        ->toBe(HardwareDeviceType::Camera)
+        ->and(HardwareDevice::query()->where('serial_number', 'SEN-OPS-001')->first()?->type)
+        ->toBe(HardwareDeviceType::Sensor);
+});
+
 it('registreert een toestel met S/N en optionele SKU', function () {
     $super = opsSuperuser();
 

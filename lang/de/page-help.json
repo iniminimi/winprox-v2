@@ -1944,10 +1944,6 @@
                 {
                     "label": "Fotos",
                     "text": "Hier stehen nur Kopien, die angekommen sind, die neueste zuerst. Tippen Sie ein Foto an, um es größer zu sehen. Eine leere Liste heißt: die Kamera behält die Fotos auf der Karte. Kopien bleiben 30 Tage."
-                },
-                {
-                    "label": "WLAN",
-                    "text": "Nur ein Superuser sieht <strong>WLAN</strong>. Das Passwort bleibt verschlüsselt. <strong>An die Kamera senden</strong> setzt das Netz auf die Kamera an diesem Computer. Im Fenster wählen Sie die Kamera, nicht die Stechuhr."
                 }
             ]
         },

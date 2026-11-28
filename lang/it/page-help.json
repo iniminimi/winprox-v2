@@ -1944,10 +1944,6 @@
                 {
                     "label": "Foto",
                     "text": "Qui compaiono solo le copie arrivate, la più recente per prima. Toccate una foto per ingrandirla. Un elenco vuoto significa che la telecamera tiene le foto sulla scheda. Le copie restano 30 giorni."
-                },
-                {
-                    "label": "Wi-Fi",
-                    "text": "Solo un superuser vede il <strong>Wi-Fi</strong>. La password resta cifrata. <strong>Invia alla telecamera</strong> mette la rete sulla telecamera collegata a questo computer. Nella finestra scegliete la telecamera, non la timbratrice."
                 }
             ]
         },

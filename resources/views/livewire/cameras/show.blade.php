@@ -18,37 +18,6 @@
         <div class="wp-flash wp-flash--success">{{ session('camera_flash') }}</div>
     @endif
 
-    @can('manageWifi', $camera)
-        <x-wp-settings-section :title="__('camera.wifi.title')">
-            <div
-                class="wp-stack"
-                data-wp-camera-wifi
-                data-msg-need="{{ __('camera.wifi.need_both') }}"
-                data-msg-unsupported="{{ __('camera.wifi.unsupported') }}"
-                data-msg-choose="{{ __('camera.wifi.choose') }}"
-                data-msg-sent="{{ __('camera.wifi.sent') }}"
-                data-msg-refused="{{ __('camera.wifi.refused') }}"
-                data-msg-silent="{{ __('camera.wifi.silent') }}"
-            >
-                <p class="wp-muted">{{ __('camera.wifi.hint') }}</p>
-                <label class="wp-label" for="camera-wifi-ssid">{{ __('camera.wifi.ssid') }}</label>
-                <input id="camera-wifi-ssid" type="text" class="wp-input" wire:model="wifiSsid" data-wp-camera-ssid maxlength="32" autocomplete="off">
-                @error('wifiSsid') <p class="wp-error">{{ $message }}</p> @enderror
-                <label class="wp-label" for="camera-wifi-pass">{{ __('camera.wifi.password') }}</label>
-                <input id="camera-wifi-pass" type="password" class="wp-input" wire:model="wifiPassword" data-wp-camera-pass maxlength="63" autocomplete="new-password">
-                @error('wifiPassword') <p class="wp-error">{{ $message }}</p> @enderror
-                @if ($wifiPasswordSet)
-                    <p class="wp-muted">{{ __('camera.wifi.saved') }}</p>
-                @endif
-                <p class="wp-muted" data-wp-camera-wifi-status hidden></p>
-                <div class="wp-cluster">
-                    <button type="button" class="btn btn--surface btn--sm" wire:click="saveWifi">{{ __('camera.wifi.save') }}</button>
-                    <button type="button" class="btn btn--primary btn--sm" data-wp-camera-wifi-send>{{ __('camera.wifi.send') }}</button>
-                </div>
-            </div>
-        </x-wp-settings-section>
-    @endcan
-
     <x-wp-settings-section :title="__('camera.forward.title')">
         <p class="wp-muted">{{ __('camera.forward.hint') }}</p>
         <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $camera->forwarding_enabled, 'btn--ghost' => ! $camera->forwarding_enabled]) wire:click="toggleForwarding">

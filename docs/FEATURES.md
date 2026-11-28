@@ -841,7 +841,7 @@ stuurt events; WinProx zet die om in workflow.
 Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm hebben, een camera, of allebei. De firmware van de XIAO hoort niet bij deze laag.
 
 - Op de locatie, bij de unit: knop **Camera**, alleen voor een beheerder. Dezelfde code kan ook via **Toestel toevoegen** op het beginscherm; een medewerker alleen voor haar locatie. Checkmate ziet de pagina niet (`cameras.show` staat buiten de Checkmate-whitelist).
-- **Wifi** op die pagina ziet alleen een superuser. Netwerknaam en wachtwoord (versleuteld, niet in het auditlog). **Stuur naar de camera** schrijft ze via USB naar de XIAO die aan deze computer hangt. Het venster toont alleen een Espressif-toestel, niet het klokscherm.
+- **Wifi voor de camera** staat op Platform → **Toestellen**, niet op de camerapagina van een locatie en niet pas na registratie. Alleen een superuser. Netwerknaam en wachtwoord (versleuteld, wachtwoord niet in het auditlog). **Stuur naar de camera** schrijft ze via USB naar de XIAO aan deze computer. Het venster toont alleen een Espressif-toestel, niet het klokscherm.
 - Foto’s blijven op de micro-SD in het toestel. **Doorsturen** uit = geen kopie in WinProx. Aan = het toestel mag JPEG/PNG/WebP posten (max. `config/camera.php` `max_upload_kb`, standaard 8 MB).
 - Kopieën op de privé-disk `local`, pad `cameras/{tenant}/{camera}/…`. Geen publieke URL. Alleen de beheerder streamt ze via `cameras.photos.show`.
 - Bewaartermijn **30 dagen** (`camera.retention_days`), daarna `winprox:retention-prune`. Wissen van de unit of de tenant verwijdert de bestanden ook. De SD-kaart wordt niet aangeraakt.
@@ -1407,6 +1407,7 @@ binnen ~30–90 s dood.
   (korte alias `/ops`; `/ops/{token}` blijft werken) + QR op desktop. Aparte
   **PWA** “WinProx OPS” op het startscherm (scope alleen `/ops/`, zodat de
   gewone WinProx-PWA ernaast geïnstalleerd kan blijven).
+  Bij registreren is het type **klokscherm**, **camera** of **sensor** (desktop en gsm).
   Gsm-portaal (na login): menu met **toestel registreren** (foto S/N),
   **toestel zoeken** (S/N/MAC), **gebruiker / nieuw wachtwoord**, en
   **help-vragen** (doorgestuurde assistent-vragen beantwoorden of verwijderen).
