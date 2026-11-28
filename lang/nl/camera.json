@@ -46,7 +46,25 @@
         "issued": "Koppelcode klaar.",
         "confirmed": "Camera gekoppeld.",
         "denied": "Aanvraag geweigerd.",
-        "unlinked": "Camera losgekoppeld."
+        "unlinked": "Camera losgekoppeld.",
+        "wifi_saved": "Wifi opgeslagen."
+    },
+    "wifi": {
+        "title": "Wifi",
+        "hint": "Alleen een superuser zet het netwerk. Het wachtwoord blijft hier versleuteld. Stuur het naar de camera die aan deze computer hangt. In het venster kiest u de camera, niet het klokscherm.",
+        "ssid": "Netwerknaam",
+        "password": "Wachtwoord",
+        "saved": "Er staat een wachtwoord. Typ het opnieuw om het te wijzigen of naar de camera te sturen.",
+        "save": "Bewaar",
+        "send": "Stuur naar de camera",
+        "ssid_invalid": "De netwerknaam mag niet leeg zijn en hoogstens 32 tekens.",
+        "password_invalid": "Het wachtwoord is 8 tot 63 tekens.",
+        "need_both": "Vul de netwerknaam en het wachtwoord in.",
+        "unsupported": "Deze browser kan geen camera op USB kiezen. Gebruik Chrome of Edge.",
+        "choose": "Kies de camera in het venster.",
+        "sent": "De camera heeft het netwerk ontvangen.",
+        "refused": "De camera nam het netwerk niet aan.",
+        "silent": "De camera antwoordde niet. Kijk of ze aan deze computer hangt."
     },
     "errors": {
         "unit_invalid": "Dit lokaal hoort niet bij deze organisatie.",

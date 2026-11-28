@@ -46,7 +46,25 @@
         "issued": "Código de vinculación listo.",
         "confirmed": "Cámara vinculada.",
         "denied": "Solicitud rechazada.",
-        "unlinked": "Cámara desvinculada."
+        "unlinked": "Cámara desvinculada.",
+        "wifi_saved": "Wifi guardado."
+    },
+    "wifi": {
+        "title": "Wifi",
+        "hint": "Solo un superuser define la red. La contraseña queda cifrada aquí. Envíela a la cámara conectada a este ordenador. En la ventana elija la cámara, no el reloj de fichar.",
+        "ssid": "Nombre de la red",
+        "password": "Contraseña",
+        "saved": "Hay una contraseña guardada. Escríbala de nuevo para cambiarla o enviarla a la cámara.",
+        "save": "Guardar",
+        "send": "Enviar a la cámara",
+        "ssid_invalid": "El nombre de la red no puede estar vacío y tiene como máximo 32 caracteres.",
+        "password_invalid": "La contraseña tiene de 8 a 63 caracteres.",
+        "need_both": "Escriba el nombre de la red y la contraseña.",
+        "unsupported": "Este navegador no puede elegir una cámara por USB. Use Chrome o Edge.",
+        "choose": "Elija la cámara en la ventana.",
+        "sent": "La cámara recibió la red.",
+        "refused": "La cámara no aceptó la red.",
+        "silent": "La cámara no respondió. Compruebe que está conectada a este ordenador."
     },
     "errors": {
         "unit_invalid": "Esta sala no pertenece a esta organización.",

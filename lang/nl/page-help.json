@@ -1944,6 +1944,10 @@
                 {
                     "label": "Foto’s",
                     "text": "Hier staan alleen kopieën die zijn aangekomen, de nieuwste eerst. Tik op een foto om ze groter te zien. Een lege lijst betekent dat de camera de foto’s op de kaart houdt. Kopieën blijven 30 dagen."
+                },
+                {
+                    "label": "Wifi",
+                    "text": "Alleen een superuser ziet <strong>Wifi</strong>. Het wachtwoord blijft versleuteld. <strong>Stuur naar de camera</strong> zet het netwerk op de camera die aan deze computer hangt. Kies in het venster de camera, niet het klokscherm."
                 }
             ]
         },

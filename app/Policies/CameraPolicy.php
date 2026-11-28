@@ -30,6 +30,14 @@ class CameraPolicy
             && $this->placeAllowed($user, $camera);
     }
 
+    public function manageWifi(User $user, Camera $camera): bool
+    {
+        return $user->is_superuser
+            && $this->allowed($user)
+            && $this->sameTenant($camera->tenant_id)
+            && $this->placeAllowed($user, $camera);
+    }
+
     public function view(User $user, CameraPhoto $photo): bool
     {
         $photo->loadMissing('camera');

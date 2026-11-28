@@ -46,7 +46,25 @@
         "issued": "Kopplungscode bereit.",
         "confirmed": "Kamera gekoppelt.",
         "denied": "Anfrage abgelehnt.",
-        "unlinked": "Kamera getrennt."
+        "unlinked": "Kamera getrennt.",
+        "wifi_saved": "WLAN gespeichert."
+    },
+    "wifi": {
+        "title": "WLAN",
+        "hint": "Nur ein Superuser legt das Netz fest. Das Passwort bleibt hier verschlüsselt. Senden Sie es an die Kamera, die an diesem Computer hängt. Im Fenster wählen Sie die Kamera, nicht die Stechuhr.",
+        "ssid": "Netzname",
+        "password": "Passwort",
+        "saved": "Ein Passwort ist gespeichert. Tippen Sie es erneut, um es zu ändern oder an die Kamera zu senden.",
+        "save": "Speichern",
+        "send": "An die Kamera senden",
+        "ssid_invalid": "Der Netzname darf nicht leer sein und höchstens 32 Zeichen haben.",
+        "password_invalid": "Das Passwort hat 8 bis 63 Zeichen.",
+        "need_both": "Geben Sie Netzname und Passwort ein.",
+        "unsupported": "Dieser Browser kann keine Kamera an USB wählen. Nutzen Sie Chrome oder Edge.",
+        "choose": "Wählen Sie die Kamera im Fenster.",
+        "sent": "Die Kamera hat das Netz empfangen.",
+        "refused": "Die Kamera hat das Netz nicht angenommen.",
+        "silent": "Die Kamera hat nicht geantwortet. Prüfen Sie, ob sie an diesem Computer hängt."
     },
     "errors": {
         "unit_invalid": "Dieser Raum gehört nicht zu dieser Organisation.",

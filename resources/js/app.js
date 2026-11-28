@@ -22,3 +22,4 @@ import './wp-backoffice-passkey';
 import './sense-scale';
 import './wp-flip-clock';
 import './wp-intent-tiles';
+import './camera-wifi';

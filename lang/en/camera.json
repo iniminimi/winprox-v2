@@ -46,7 +46,25 @@
         "issued": "Pairing code ready.",
         "confirmed": "Camera linked.",
         "denied": "Request refused.",
-        "unlinked": "Camera unlinked."
+        "unlinked": "Camera unlinked.",
+        "wifi_saved": "Wi-Fi saved."
+    },
+    "wifi": {
+        "title": "Wi-Fi",
+        "hint": "Only a superuser sets the network. The password stays encrypted here. Send it to the camera plugged into this computer. In the window, choose the camera, not the time clock.",
+        "ssid": "Network name",
+        "password": "Password",
+        "saved": "A password is stored. Type it again to change it or send it to the camera.",
+        "save": "Save",
+        "send": "Send to the camera",
+        "ssid_invalid": "The network name cannot be empty and is at most 32 characters.",
+        "password_invalid": "The password is 8 to 63 characters.",
+        "need_both": "Enter the network name and the password.",
+        "unsupported": "This browser cannot pick a camera on USB. Use Chrome or Edge.",
+        "choose": "Choose the camera in the window.",
+        "sent": "The camera received the network.",
+        "refused": "The camera did not accept the network.",
+        "silent": "The camera did not answer. Check that it is plugged into this computer."
     },
     "errors": {
         "unit_invalid": "This room does not belong to this organisation.",

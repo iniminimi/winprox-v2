@@ -9,6 +9,7 @@ use App\Actions\Cameras\DenyCameraClaimAction;
 use App\Actions\Cameras\EnsureCameraAction;
 use App\Actions\Cameras\IssueCameraPairingCodeAction;
 use App\Actions\Cameras\SetCameraForwardingAction;
+use App\Actions\Cameras\SetCameraWifiAction;
 use App\Actions\Cameras\UnlinkCameraAction;
 use App\Enums\CameraClaimStatus;
 use App\Models\Camera;
@@ -34,6 +35,10 @@ class Show extends Component
 
     public ?int $openPhotoId = null;
 
+    public string $wifiSsid = '';
+
+    public string $wifiPassword = '';
+
     public function mount(Unit $unit, EnsureCameraAction $ensure): void
     {
         $this->authorize('view', $unit);
@@ -44,7 +49,32 @@ class Show extends Component
         }
 
         $this->unitId = $unit->id;
-        $ensure->handle($unit, (int) Tenancy::id());
+        $camera = $ensure->handle($unit, (int) Tenancy::id());
+        $this->wifiSsid = (string) ($camera->wifi_ssid ?? '');
+    }
+
+    public function saveWifi(SetCameraWifiAction $set): void
+    {
+        $camera = $this->camera();
+        $this->authorize('manageWifi', $camera);
+        $this->validate([
+            'wifiSsid' => ['required', 'string', 'max:32'],
+            'wifiPassword' => $camera->hasWifiPassword()
+                ? ['nullable', 'string', 'max:63']
+                : ['required', 'string', 'min:8', 'max:63'],
+        ], [], [
+            'wifiSsid' => __('camera.wifi.ssid'),
+            'wifiPassword' => __('camera.wifi.password'),
+        ]);
+        if ($this->wifiPassword !== '' && strlen($this->wifiPassword) < 8) {
+            $this->addError('wifiPassword', __('camera.wifi.password_invalid'));
+
+            return;
+        }
+
+        $set->handle($camera, $this->wifiSsid, $this->wifiPassword, (int) Tenancy::id(), auth()->id());
+        $this->wifiPassword = '';
+        session()->flash('camera_flash', __('camera.flash.wifi_saved'));
     }
 
     public function toggleForwarding(SetCameraForwardingAction $set): void
@@ -121,6 +151,7 @@ class Show extends Component
             'camera' => $camera,
             'pendingClaim' => $camera->claims()->activePending()->latest('id')->first(),
             'photos' => $photos,
+            'wifiPasswordSet' => $camera->hasWifiPassword(),
             'openPhoto' => $this->openPhotoId === null
                 ? null
                 : $photos->getCollection()->firstWhere('id', $this->openPhotoId)

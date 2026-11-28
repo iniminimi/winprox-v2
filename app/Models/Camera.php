@@ -25,6 +25,12 @@ class Camera extends Model
         'last_seen_at',
         'token_hash',
         'token_prefix',
+        'wifi_ssid',
+        'wifi_password',
+    ];
+
+    protected $hidden = [
+        'wifi_password',
     ];
 
     protected function casts(): array
@@ -34,7 +40,15 @@ class Camera extends Model
             'pairing_expires_at' => 'datetime',
             'paired_at' => 'datetime',
             'last_seen_at' => 'datetime',
+            'wifi_password' => 'encrypted',
         ];
+    }
+
+    public function hasWifiPassword(): bool
+    {
+        $password = $this->wifi_password;
+
+        return is_string($password) && $password !== '';
     }
 
     public function unit(): BelongsTo

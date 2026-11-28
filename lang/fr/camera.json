@@ -46,7 +46,25 @@
         "issued": "Code de couplage prêt.",
         "confirmed": "Caméra couplée.",
         "denied": "Demande refusée.",
-        "unlinked": "Caméra détachée."
+        "unlinked": "Caméra détachée.",
+        "wifi_saved": "Wi-Fi enregistré."
+    },
+    "wifi": {
+        "title": "Wi-Fi",
+        "hint": "Seul un superuser définit le réseau. Le mot de passe reste chiffré ici. Envoyez-le à la caméra branchée sur cet ordinateur. Dans la fenêtre, choisissez la caméra, pas la pointeuse.",
+        "ssid": "Nom du réseau",
+        "password": "Mot de passe",
+        "saved": "Un mot de passe est enregistré. Retapez-le pour le changer ou l’envoyer à la caméra.",
+        "save": "Enregistrer",
+        "send": "Envoyer à la caméra",
+        "ssid_invalid": "Le nom du réseau ne peut pas être vide et compte au plus 32 caractères.",
+        "password_invalid": "Le mot de passe compte de 8 à 63 caractères.",
+        "need_both": "Indiquez le nom du réseau et le mot de passe.",
+        "unsupported": "Ce navigateur ne peut pas choisir une caméra sur USB. Utilisez Chrome ou Edge.",
+        "choose": "Choisissez la caméra dans la fenêtre.",
+        "sent": "La caméra a reçu le réseau.",
+        "refused": "La caméra n’a pas accepté le réseau.",
+        "silent": "La caméra n’a pas répondu. Vérifiez qu’elle est branchée sur cet ordinateur."
     },
     "errors": {
         "unit_invalid": "Ce local n’appartient pas à cette organisation.",

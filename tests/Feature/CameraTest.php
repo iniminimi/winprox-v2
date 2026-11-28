@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\Locations\DeleteUnitAction;
+use App\Models\AuditLog;
 use App\Actions\Retention\PruneCameraPhotosAction;
 use App\Livewire\Cameras\Show;
 use App\Models\Camera;
@@ -108,6 +109,48 @@ it('koppelt een camera en bewaart een kopie alleen als doorsturen aan staat', fu
     $this->withHeader('X-WinProx-Camera-Key', $key)
         ->getJson(route('api.v1.cameras.status'))
         ->assertUnauthorized();
+});
+
+it('laat alleen een superuser het wifi-wachtwoord van een camera zetten', function () {
+    $tenant = Tenant::factory()->create();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $superuser = User::factory()->superuser()->create();
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+
+    $location = Location::query()->where('tenant_id', $tenant->id)->first();
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(Show::class, ['unit' => $unit])
+        ->assertDontSee('data-wp-camera-wifi', false)
+        ->call('saveWifi')
+        ->assertForbidden();
+
+    Livewire::actingAs($superuser)
+        ->test(Show::class, ['unit' => $unit])
+        ->assertSee('data-wp-camera-wifi', false)
+        ->set('wifiSsid', 'Kantoor')
+        ->set('wifiPassword', 'geheim-wachtwoord')
+        ->call('saveWifi')
+        ->assertHasNoErrors()
+        ->assertSet('wifiPassword', '');
+
+    $camera = Camera::query()->where('unit_id', $unit->id)->first();
+    expect($camera)->not->toBeNull()
+        ->and($camera->wifi_ssid)->toBe('Kantoor')
+        ->and($camera->wifi_password)->toBe('geheim-wachtwoord');
+
+    $stored = \Illuminate\Support\Facades\DB::table('cameras')->where('id', $camera->id)->value('wifi_password');
+    expect($stored)->not->toContain('geheim-wachtwoord');
+
+    $audit = AuditLog::query()->where('action', 'camera.wifi_updated')->first();
+    expect($audit)->not->toBeNull()
+        ->and(json_encode($audit->payload))->not->toContain('geheim-wachtwoord')
+        ->and($audit->payload['wifi_ssid'])->toBe('Kantoor');
 });
 
 it('verbergt de camera voor een medewerker, checkmate en een andere organisatie', function () {

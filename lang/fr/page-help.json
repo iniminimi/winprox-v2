@@ -1948,6 +1948,10 @@
                 {
                     "label": "Photos",
                     "text": "Seules les copies arrivées figurent ici, les plus récentes d’abord. Touchez une photo pour l’agrandir. Une liste vide signifie que la caméra garde les photos sur la carte. Les copies restent 30 jours."
+                },
+                {
+                    "label": "Wi-Fi",
+                    "text": "Seul un superuser voit le <strong>Wi-Fi</strong>. Le mot de passe reste chiffré. <strong>Envoyer à la caméra</strong> met le réseau sur la caméra branchée à cet ordinateur. Dans la fenêtre, choisissez la caméra, pas la pointeuse."
                 }
             ]
         },
