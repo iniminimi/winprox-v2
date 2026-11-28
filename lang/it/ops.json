@@ -51,7 +51,7 @@
         "flash_unreadable": "Il dispositivo sulla USB non risponde.",
         "flash_changed": "Il dispositivo sulla USB è cambiato. Il flash è stato interrotto.",
         "wifi_title": "Wi-Fi per la telecamera",
-        "wifi_hint": "Non serve registrare. La password resta cifrata qui. Inviatela alla telecamera collegata a questo computer. Nella finestra scegliete la telecamera, non la timbratrice.",
+        "wifi_hint": "La password resta cifrata qui. Inviatela alla telecamera collegata a questo computer. Nella finestra scegliete la telecamera, non la timbratrice.",
         "wifi_ssid": "Nome della rete",
         "wifi_password": "Password",
         "wifi_stored": "C’è una password salvata. Riscrivetela per cambiarla o inviarla alla telecamera.",
@@ -65,7 +65,13 @@
         "wifi_choose": "Scegliete la telecamera nella finestra.",
         "wifi_sent": "La telecamera ha ricevuto la rete.",
         "wifi_refused": "La telecamera non ha accettato la rete.",
-        "wifi_silent": "La telecamera non ha risposto. Controllate che sia collegata a questo computer."
+        "wifi_silent": "La telecamera non ha risposto. Controllate che sia collegata a questo computer.",
+        "wifi_camera_only": "Il Wi-Fi appartiene a una telecamera.",
+        "wifi_snap": "Foto di prova",
+        "wifi_snap_hint": "Una foto di ciò che l’obiettivo vede ora. Compare qui sotto.",
+        "wifi_snap_working": "La telecamera sta scattando la foto.",
+        "wifi_snap_failed": "La telecamera non ha restituito una foto. Controllate che sia collegata a questo computer.",
+        "wifi_snap_alt": "Foto di prova della telecamera"
     },
     "fields": {
         "serial_number": "Numero di serie (S/N)",

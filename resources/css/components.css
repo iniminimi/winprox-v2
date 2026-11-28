@@ -4029,6 +4029,14 @@ a.wp-pagination__page:active:not(.is-active) {
     margin-top: 0.5rem;
 }
 
+.wp-camera-test-photo {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-sm);
+    background-color: var(--wp-surface-2);
+}
+
 .wp-absence-photo-thumbs .wp-photo-thumb {
     width: var(--wp-photo-thumb-size);
     height: var(--wp-photo-thumb-size);

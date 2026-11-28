@@ -51,7 +51,7 @@
         "flash_unreadable": "Het toestel aan USB antwoordt niet.",
         "flash_changed": "Het toestel aan USB is veranderd. Flashen is gestopt.",
         "wifi_title": "Wifi voor de camera",
-        "wifi_hint": "Geen registratie nodig. Het wachtwoord blijft hier versleuteld. Stuur het naar de camera die aan deze computer hangt. In het venster kiest u de camera, niet het klokscherm.",
+        "wifi_hint": "Het wachtwoord blijft hier versleuteld. Stuur het naar de camera die aan deze computer hangt. In het venster kiest u de camera, niet het klokscherm.",
         "wifi_ssid": "Netwerknaam",
         "wifi_password": "Wachtwoord",
         "wifi_stored": "Er staat een wachtwoord. Typ het opnieuw om het te wijzigen of naar de camera te sturen.",
@@ -65,7 +65,13 @@
         "wifi_choose": "Kies de camera in het venster.",
         "wifi_sent": "De camera heeft het netwerk ontvangen.",
         "wifi_refused": "De camera nam het netwerk niet aan.",
-        "wifi_silent": "De camera antwoordde niet. Kijk of ze aan deze computer hangt."
+        "wifi_silent": "De camera antwoordde niet. Kijk of ze aan deze computer hangt.",
+        "wifi_camera_only": "Wifi hoort bij een camera.",
+        "wifi_snap": "Testfoto",
+        "wifi_snap_hint": "Eén foto van wat de lens nu ziet. Ze verschijnt hieronder.",
+        "wifi_snap_working": "De camera neemt de foto.",
+        "wifi_snap_failed": "De camera gaf geen foto. Kijk of ze aan deze computer hangt.",
+        "wifi_snap_alt": "Testfoto van de camera"
     },
     "fields": {
         "serial_number": "Serienummer (S/N)",

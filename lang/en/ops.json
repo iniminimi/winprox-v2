@@ -51,7 +51,7 @@
         "flash_unreadable": "The device on USB does not answer.",
         "flash_changed": "The device on USB changed. Flashing was stopped.",
         "wifi_title": "Wi-Fi for the camera",
-        "wifi_hint": "No registration needed. The password stays encrypted here. Send it to the camera plugged into this computer. In the window, choose the camera, not the time clock.",
+        "wifi_hint": "The password stays encrypted here. Send it to the camera plugged into this computer. In the window, choose the camera, not the time clock.",
         "wifi_ssid": "Network name",
         "wifi_password": "Password",
         "wifi_stored": "A password is stored. Type it again to change it or send it to the camera.",
@@ -65,7 +65,13 @@
         "wifi_choose": "Choose the camera in the window.",
         "wifi_sent": "The camera received the network.",
         "wifi_refused": "The camera did not accept the network.",
-        "wifi_silent": "The camera did not answer. Check that it is plugged into this computer."
+        "wifi_silent": "The camera did not answer. Check that it is plugged into this computer.",
+        "wifi_camera_only": "Wi-Fi belongs on a camera.",
+        "wifi_snap": "Test photo",
+        "wifi_snap_hint": "One photo of what the lens sees now. It appears below.",
+        "wifi_snap_working": "The camera is taking the photo.",
+        "wifi_snap_failed": "The camera did not return a photo. Check that it is plugged into this computer.",
+        "wifi_snap_alt": "Test photo from the camera"
     },
     "fields": {
         "serial_number": "Serial number (S/N)",

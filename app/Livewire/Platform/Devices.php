@@ -8,7 +8,7 @@ use App\Actions\Ops\AssignHardwareDeviceTenantAction;
 use App\Actions\Ops\BindHardwareDeviceMacAction;
 use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
-use App\Actions\Ops\SetPlatformCameraWifiAction;
+use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
 use App\Actions\Ops\RegisterHardwareDeviceAction;
@@ -26,7 +26,6 @@ use App\Http\Requests\Ops\BindHardwareDeviceMacRequest;
 use App\Http\Requests\Ops\RegisterHardwareDeviceRequest;
 use App\Http\Requests\Ops\UpdateHardwareDeviceRequest;
 use App\Models\HardwareDevice;
-use App\Models\PlatformCameraWifi;
 use App\Models\OpsPortal;
 use App\Models\Tenant;
 use App\Support\Ops\HardwareMac;
@@ -119,19 +118,26 @@ class Devices extends Component
 
     public string $wifiPassword = '';
 
+    public bool $wifiPasswordSet = false;
+
+    public bool $editingCamera = false;
+
     public function mount(): void
     {
         $this->authorize('viewAny', HardwareDevice::class);
-        $this->wifiSsid = (string) (PlatformCameraWifi::current()?->ssid ?? '');
     }
 
-    public function saveWifi(SetPlatformCameraWifiAction $set): void
+    public function saveWifi(SetHardwareDeviceCameraWifiAction $set): void
     {
-        $this->authorize('setCameraWifi', HardwareDevice::class);
-        $stored = PlatformCameraWifi::current();
+        if ($this->editDeviceId === null) {
+            return;
+        }
+
+        $device = HardwareDevice::query()->findOrFail($this->editDeviceId);
+        $this->authorize('setCameraWifi', $device);
         $this->validate([
             'wifiSsid' => ['required', 'string', 'max:32'],
-            'wifiPassword' => $stored !== null && $stored->password !== ''
+            'wifiPassword' => $this->wifiPasswordSet
                 ? ['nullable', 'string', 'max:63']
                 : ['required', 'string', 'min:8', 'max:63'],
         ], [], [
@@ -144,8 +150,9 @@ class Devices extends Component
             return;
         }
 
-        $set->handle($this->wifiSsid, $this->wifiPassword, (int) auth()->id());
+        $set->handle($device, $this->wifiSsid, $this->wifiPassword, (int) auth()->id());
         $this->wifiPassword = '';
+        $this->wifiPasswordSet = true;
         $this->flashMessage = __('ops.devices.wifi_saved');
         $this->flashType = 'success';
     }
@@ -314,11 +321,17 @@ class Devices extends Component
             : '';
         $this->editMacLocked = $device->mac !== null;
         $this->editTenantId = $device->tenant_id !== null ? (string) $device->tenant_id : '';
+        $this->wifiSsid = (string) ($device->wifi_ssid ?? '');
+        $this->wifiPassword = '';
+        $this->wifiPasswordSet = $device->wifi_password !== null && $device->wifi_password !== '';
+        $this->editingCamera = $device->type === HardwareDeviceType::Camera;
     }
 
     public function closeEdit(): void
     {
         $this->editDeviceId = null;
+        $this->editingCamera = false;
+        $this->wifiPassword = '';
         $this->resetErrorBag();
     }
 
@@ -431,8 +444,6 @@ class Devices extends Component
             'conditions' => HardwareDeviceCondition::cases(),
             'opsPortalUrl' => $portalUrl,
             'opsQrSvg' => QrSvg::svg($portalUrl, 240),
-            'wifiPasswordSet' => PlatformCameraWifi::current()?->password !== null
-                && PlatformCameraWifi::current()?->password !== '',
         ]);
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\HardwareDeviceType;
 use App\Models\HardwareDevice;
 use App\Models\User;
 
@@ -29,9 +30,9 @@ class HardwareDevicePolicy
         return $user->is_superuser;
     }
 
-    public function setCameraWifi(User $user): bool
+    public function setCameraWifi(User $user, HardwareDevice $device): bool
     {
-        return $user->is_superuser;
+        return $user->is_superuser && $device->type === HardwareDeviceType::Camera;
     }
 
     public function update(User $user, HardwareDevice $device): bool

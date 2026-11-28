@@ -37,6 +37,12 @@ class HardwareDevice extends Model
         'purchase_ref',
         'purchased_at',
         'notes',
+        'wifi_ssid',
+        'wifi_password',
+    ];
+
+    protected $hidden = [
+        'wifi_password',
     ];
 
     protected function casts(): array
@@ -53,6 +59,7 @@ class HardwareDevice extends Model
             'returned_at' => 'datetime',
             'retired_at' => 'datetime',
             'purchased_at' => 'datetime',
+            'wifi_password' => 'encrypted',
         ];
     }
 

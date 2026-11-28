@@ -5,15 +5,22 @@ declare(strict_types=1);
 namespace App\Actions\Ops;
 
 use App\Actions\Audit\LogAuditAction;
-use App\Models\PlatformCameraWifi;
+use App\Enums\HardwareDeviceType;
+use App\Models\HardwareDevice;
 use Illuminate\Validation\ValidationException;
 
-final class SetPlatformCameraWifiAction
+final class SetHardwareDeviceCameraWifiAction
 {
     public function __construct(private LogAuditAction $audit) {}
 
-    public function handle(string $ssid, string $password, int $actorUserId): PlatformCameraWifi
+    public function handle(HardwareDevice $device, string $ssid, string $password, int $actorUserId): HardwareDevice
     {
+        if ($device->type !== HardwareDeviceType::Camera) {
+            throw ValidationException::withMessages([
+                'wifiSsid' => [__('ops.devices.wifi_camera_only')],
+            ]);
+        }
+
         $ssid = trim($ssid);
         if ($ssid === '' || strlen($ssid) > 32) {
             throw ValidationException::withMessages([
@@ -21,35 +28,36 @@ final class SetPlatformCameraWifiAction
             ]);
         }
 
-        $current = PlatformCameraWifi::current();
         if ($password !== '') {
             if (strlen($password) < 8 || strlen($password) > 63) {
                 throw ValidationException::withMessages([
                     'wifiPassword' => [__('ops.devices.wifi_password_invalid')],
                 ]);
             }
-        } elseif ($current === null || $current->password === '') {
+        } elseif ($device->wifi_password === null || $device->wifi_password === '') {
             throw ValidationException::withMessages([
                 'wifiPassword' => [__('ops.devices.wifi_password_invalid')],
             ]);
         }
 
-        $row = $current ?? new PlatformCameraWifi;
-        $row->ssid = $ssid;
+        $device->wifi_ssid = $ssid;
         if ($password !== '') {
-            $row->password = $password;
+            $device->wifi_password = $password;
         }
-        $row->save();
+        $device->save();
 
         $this->audit->handle(
             userId: $actorUserId,
             tenantId: null,
-            action: 'platform_camera_wifi.updated',
-            modelType: PlatformCameraWifi::class,
-            modelId: (int) $row->id,
-            payload: ['ssid' => $ssid],
+            action: 'hardware_device.camera_wifi_updated',
+            modelType: HardwareDevice::class,
+            modelId: (int) $device->id,
+            payload: [
+                'serial_number' => $device->serial_number,
+                'ssid' => $ssid,
+            ],
         );
 
-        return $row;
+        return $device;
     }
 }

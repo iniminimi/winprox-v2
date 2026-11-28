@@ -2,37 +2,53 @@
 
 declare(strict_types=1);
 
+use App\Enums\HardwareDeviceType;
 use App\Livewire\Platform\Devices;
 use App\Models\AuditLog;
-use App\Models\PlatformCameraWifi;
+use App\Models\HardwareDevice;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
-it('laat een superuser het cameranetwerk zetten zonder een toestel te registreren', function () {
+it('zet het wifinetwerk op de camera in bewerk', function () {
     $superuser = User::factory()->superuser()->create();
     $admin = User::factory()->admin()->create();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-WIFI-1',
+    ]);
+    $clock = HardwareDevice::factory()->create([
+        'serial_number' => 'CLK-WIFI-1',
+    ]);
 
     $this->actingAs($admin)->get(route('platform.devices'))->assertForbidden();
 
     Livewire::actingAs($superuser)
         ->test(Devices::class)
+        ->call('openEdit', $clock->id)
+        ->assertDontSee('data-wp-camera-wifi', false)
+        ->call('saveWifi')
+        ->assertForbidden();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('openEdit', $camera->id)
         ->assertSee('data-wp-camera-wifi', false)
+        ->assertSee(__('ops.devices.wifi_snap'), false)
         ->set('wifiSsid', 'Kantoor')
         ->set('wifiPassword', 'geheim-wachtwoord')
         ->call('saveWifi')
         ->assertHasNoErrors()
         ->assertSet('wifiPassword', '');
 
-    $row = PlatformCameraWifi::current();
-    expect($row)->not->toBeNull()
-        ->and($row->ssid)->toBe('Kantoor')
-        ->and($row->password)->toBe('geheim-wachtwoord');
+    $camera->refresh();
+    expect($camera->wifi_ssid)->toBe('Kantoor')
+        ->and($camera->wifi_password)->toBe('geheim-wachtwoord');
 
-    $stored = DB::table('platform_camera_wifi')->where('id', $row->id)->value('password');
+    $stored = DB::table('hardware_devices')->where('id', $camera->id)->value('wifi_password');
     expect($stored)->not->toContain('geheim-wachtwoord');
 
-    $audit = AuditLog::query()->where('action', 'platform_camera_wifi.updated')->first();
+    $audit = AuditLog::query()->where('action', 'hardware_device.camera_wifi_updated')->first();
     expect($audit)->not->toBeNull()
         ->and($audit->tenant_id)->toBeNull()
         ->and(json_encode($audit->payload))->not->toContain('geheim-wachtwoord')
