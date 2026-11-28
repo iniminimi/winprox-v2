@@ -52,6 +52,8 @@ php artisan migrate --force --path=database/migrations/2026_11_27_143000_make_lo
 php artisan migrate --force --path=database/migrations/2026_11_26_223500_comment_database_tables.php
 php artisan migrate --force --path=database/migrations/2026_11_28_150000_add_display_locale_to_sense_points.php
 php artisan migrate --force --path=database/migrations/2026_11_28_162200_add_screen_device_token.php
+php artisan migrate --force --path=database/migrations/2026_11_28_190000_add_wifi_to_cameras.php
+php artisan migrate --force --path=database/migrations/2026_11_29_001600_move_camera_wifi_to_platform.php
 php artisan schedule:clear-cache
 php artisan optimize:clear
 php artisan config:cache
