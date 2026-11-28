@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasColumn('cameras', 'wifi_ssid')) {
+            return;
+        }
+
         Schema::table('cameras', function (Blueprint $table) {
             $table->string('wifi_ssid', 32)->nullable()->after('token_prefix');
             $table->text('wifi_password')->nullable()->after('wifi_ssid');

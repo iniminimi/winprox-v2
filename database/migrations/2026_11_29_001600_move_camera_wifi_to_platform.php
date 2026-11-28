@@ -8,14 +8,18 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::dropColumns('cameras', ['wifi_ssid', 'wifi_password']);
+        if (Schema::hasColumn('cameras', 'wifi_ssid')) {
+            Schema::dropColumns('cameras', ['wifi_ssid', 'wifi_password']);
+        }
 
-        Schema::create('platform_camera_wifi', function (Blueprint $table) {
-            $table->id();
-            $table->string('ssid', 32);
-            $table->text('password');
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('platform_camera_wifi')) {
+            Schema::create('platform_camera_wifi', function (Blueprint $table) {
+                $table->id();
+                $table->string('ssid', 32);
+                $table->text('password');
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void
