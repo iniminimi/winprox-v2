@@ -51,6 +51,9 @@ Route::prefix('v1')->group(function () {
         ->middleware('throttle:60,1')
         ->name('api.v1.screens.claim-status');
 
+    Route::post('cameras/box', [CameraClaimController::class, 'box'])
+        ->middleware('throttle:30,1')
+        ->name('api.v1.cameras.box');
     Route::post('cameras/claim', [CameraClaimController::class, 'store'])
         ->middleware('throttle:10,1')
         ->name('api.v1.cameras.claim');

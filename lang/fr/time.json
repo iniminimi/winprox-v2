@@ -338,7 +338,8 @@
             "last_seen": "vu pour la dernière fois",
             "unlink": "Dissocier l'écran",
             "serial": "Numéro de série",
-            "mac": "MAC"
+            "mac": "MAC",
+            "camera": "Caméra"
         },
         "code": {
             "title": "Code d'association",
@@ -355,7 +356,9 @@
             "expires": "Expire :time",
             "confirm": "Confirmer",
             "deny": "Refuser",
-            "serial": "Numéro de série"
+            "serial": "Numéro de série",
+            "camera": "La caméra dans la boîte est couplée en même temps.",
+            "camera_invalid": "L'écran ou la caméra n'est pas reconnu."
         },
         "schedule": {
             "title": "Heures d'écran",

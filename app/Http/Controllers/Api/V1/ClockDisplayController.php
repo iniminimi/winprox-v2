@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\Cameras\BoxCameraShareAction;
 use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Time\ListClockDisplayWorkersAction;
 use App\Actions\Time\PinClockFromClockDisplayAction;
@@ -157,6 +158,7 @@ class ClockDisplayController extends Controller
             'clock_point_name' => $clockPoint->name,
             'location_name' => $clockPoint->location?->localizedName(),
             'bluetooth' => $this->bluetoothArmed($request),
+            'camera_share' => app(BoxCameraShareAction::class)->handle($clockPoint),
             ...$this->displayConfig($clockPoint),
         ]);
     }

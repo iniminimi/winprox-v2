@@ -338,7 +338,8 @@
             "last_seen": "vista por última vez",
             "unlink": "Desvincular pantalla",
             "serial": "Número de serie",
-            "mac": "MAC"
+            "mac": "MAC",
+            "camera": "Cámara"
         },
         "code": {
             "title": "Código de vinculación",
@@ -355,7 +356,9 @@
             "expires": "Expira :time",
             "confirm": "Confirmar",
             "deny": "Rechazar",
-            "serial": "Número de serie"
+            "serial": "Número de serie",
+            "camera": "La cámara de la caja se vincula también.",
+            "camera_invalid": "La pantalla o la cámara no se reconoce."
         },
         "schedule": {
             "title": "Horario de pantalla",

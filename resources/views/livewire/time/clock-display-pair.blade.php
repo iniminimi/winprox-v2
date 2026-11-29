@@ -252,6 +252,12 @@
                         <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($point->display_device_hint) }}</strong>
                     </p>
                 @endif
+                @if ($point->boxCamera?->isLinked())
+                    <p class="wp-issue-card-meta">
+                        {{ __('time.clock_displays.linked.camera') }}:
+                        <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($point->boxCamera->device_hint) }}</strong>
+                    </p>
+                @endif
                 <p class="wp-issue-card-meta">
                     {{ __('time.clock_displays.linked.paired_at') }}: {{ $point->display_paired_at?->format('d/m/Y H:i') }}
                     @if ($point->display_last_seen_at)
@@ -321,6 +327,9 @@
                     — IP {{ $pendingClaim->ip }}
                 @endif
             </p>
+            @if ($boxCameraWaiting)
+                <p class="wp-issue-card-meta">{{ __('time.clock_displays.pending.camera') }}</p>
+            @endif
             <p class="wp-issue-card-meta">
                 {{ __('time.clock_displays.pending.expires', ['time' => $pendingClaim->expires_at?->diffForHumans()]) }}
             </p>

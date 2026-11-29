@@ -32,6 +32,22 @@ After the administrator confirms, and while that claim is still within its windo
 
 `forwarding` is false until the administrator turns it on. Store the key on the device. It is not shown in WinProx.
 
+## Box
+
+The camera in the same housing as a clock screen does not get its own pairing code. After it has taken Wi-Fi from that screen over Bluetooth, it posts the two MAC addresses. WinProx answers `waiting` until the screen pairing is confirmed, then `paired` with a `camera_key`. A later camera MAC for the same screen replaces the previous camera. The Wi-Fi password is not part of this call.
+
+`POST /api/v1/cameras/box`
+
+```json
+{ "screen": "AABBCCDDEEFF", "camera": "E072A1FB4AE4" }
+```
+
+```json
+{ "data": { "status": "paired", "camera_key": "wpcam_…" } }
+```
+
+A paired clock answers `camera_share: true` on its ping when its camera has been silent for a few minutes, so the screen may offer Wi-Fi to a replacement.
+
 ## Card
 
 The photos stay on the SD card. A superuser asks for them on Platform → Devices → Card. The camera, once it has Wi-Fi, polls and then posts the files. The MAC in the URL is 12 hex characters and must match the MAC stored on that camera device. WinProx accepts the files only while that request is open. It does not delete the card.

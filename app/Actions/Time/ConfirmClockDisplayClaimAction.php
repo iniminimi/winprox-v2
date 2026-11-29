@@ -2,7 +2,9 @@
 
 namespace App\Actions\Time;
 
+use App\Actions\Cameras\AttachBoxCameraAction;
 use App\Actions\Ops\SyncHardwareDeviceOnDisplayClaimAction;
+use App\Models\CameraBoxArrival;
 use App\Actions\Screens\SyncClockScreenAction;
 use App\Enums\ClockDisplayClaimStatus;
 use App\Models\ClockDisplayClaim;
@@ -28,6 +30,7 @@ class ConfirmClockDisplayClaimAction
         private AuditRecorder $audit,
         private SyncHardwareDeviceOnDisplayClaimAction $syncHardwareDevice,
         private SyncClockScreenAction $syncScreen,
+        private AttachBoxCameraAction $attachBoxCamera,
     ) {}
 
     public function handle(ClockDisplayClaim $claim, int $tenantId, ?int $actorUserId): ClockDisplayClaim
@@ -122,6 +125,13 @@ class ConfirmClockDisplayClaimAction
             );
 
             $this->syncScreen->linked($freshPoint);
+
+            $arrival = CameraBoxArrival::query()
+                ->where('screen_mac', strtoupper((string) $locked->device_hint))
+                ->first();
+            if ($arrival !== null) {
+                $this->attachBoxCamera->handle($freshPoint, $arrival->camera_mac, $actorUserId);
+            }
 
             return $locked;
         });

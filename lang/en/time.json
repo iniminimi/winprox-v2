@@ -338,7 +338,8 @@
             "last_seen": "last seen",
             "unlink": "Unlink display",
             "serial": "Serial number",
-            "mac": "MAC"
+            "mac": "MAC",
+            "camera": "Camera"
         },
         "code": {
             "title": "Pairing code",
@@ -355,7 +356,9 @@
             "expires": "Expires :time",
             "confirm": "Confirm",
             "deny": "Deny",
-            "serial": "Serial number"
+            "serial": "Serial number",
+            "camera": "The camera in the box is paired as well.",
+            "camera_invalid": "The screen or the camera is not recognised."
         },
         "schedule": {
             "title": "Screen hours",

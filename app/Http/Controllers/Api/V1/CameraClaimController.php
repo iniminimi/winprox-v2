@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\Cameras\AnnounceBoxCameraAction;
 use App\Actions\Cameras\SubmitCameraClaimAction;
+use App\Http\Requests\Cameras\AnnounceBoxCameraRequest;
 use App\Actions\Cameras\TouchCameraAction;
 use App\Enums\CameraClaimStatus;
 use App\Http\Requests\Cameras\SubmitCameraClaimRequest;
@@ -15,6 +17,14 @@ use Illuminate\Http\Request;
 
 class CameraClaimController extends Controller
 {
+    public function box(AnnounceBoxCameraRequest $request, AnnounceBoxCameraAction $announce): JsonResponse
+    {
+        return $this->success($announce->handle(
+            (string) $request->validated('screen'),
+            (string) $request->validated('camera'),
+        ));
+    }
+
     public function store(SubmitCameraClaimRequest $request, SubmitCameraClaimAction $submit): JsonResponse
     {
         $claim = $submit->handle(

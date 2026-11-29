@@ -338,7 +338,8 @@
             "last_seen": "zuletzt gesehen",
             "unlink": "Display trennen",
             "serial": "Seriennummer",
-            "mac": "MAC"
+            "mac": "MAC",
+            "camera": "Kamera"
         },
         "code": {
             "title": "Kopplungscode",
@@ -355,7 +356,9 @@
             "expires": "Läuft ab :time",
             "confirm": "Bestätigen",
             "deny": "Ablehnen",
-            "serial": "Seriennummer"
+            "serial": "Seriennummer",
+            "camera": "Die Kamera in der Box wird mitgekoppelt.",
+            "camera_invalid": "Der Bildschirm oder die Kamera ist nicht erkennbar."
         },
         "schedule": {
             "title": "Bildschirmzeiten",

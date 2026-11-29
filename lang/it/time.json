@@ -338,7 +338,8 @@
             "last_seen": "visto l'ultima volta",
             "unlink": "Scollega schermo",
             "serial": "Numero di serie",
-            "mac": "MAC"
+            "mac": "MAC",
+            "camera": "Telecamera"
         },
         "code": {
             "title": "Codice di collegamento",
@@ -355,7 +356,9 @@
             "expires": "Scade :time",
             "confirm": "Conferma",
             "deny": "Rifiuta",
-            "serial": "Numero di serie"
+            "serial": "Numero di serie",
+            "camera": "La telecamera nella scatola viene collegata insieme.",
+            "camera_invalid": "Lo schermo o la telecamera non è riconoscibile."
         },
         "schedule": {
             "title": "Orari dello schermo",

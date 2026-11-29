@@ -17,6 +17,7 @@ class Camera extends Model
     protected $fillable = [
         'tenant_id',
         'unit_id',
+        'clock_point_id',
         'forwarding_enabled',
         'pairing_code',
         'pairing_expires_at',
@@ -40,6 +41,11 @@ class Camera extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);
+    }
+
+    public function clockPoint(): BelongsTo
+    {
+        return $this->belongsTo(ClockPoint::class);
     }
 
     public function claims(): HasMany

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 class ClockPoint extends Model
@@ -96,6 +97,11 @@ class ClockPoint extends Model
     public function displayClaims(): HasMany
     {
         return $this->hasMany(ClockDisplayClaim::class);
+    }
+
+    public function boxCamera(): HasOne
+    {
+        return $this->hasOne(Camera::class);
     }
 
     public function displayImages(): HasMany

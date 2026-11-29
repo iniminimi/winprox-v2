@@ -338,7 +338,8 @@
             "last_seen": "laatst gezien",
             "unlink": "Scherm ontkoppelen",
             "serial": "Serienummer",
-            "mac": "MAC"
+            "mac": "MAC",
+            "camera": "Camera"
         },
         "code": {
             "title": "Koppelcode",
@@ -355,7 +356,9 @@
             "expires": "Verloopt :time",
             "confirm": "Bevestigen",
             "deny": "Weigeren",
-            "serial": "Serienummer"
+            "serial": "Serienummer",
+            "camera": "De camera in de doos wordt mee gekoppeld.",
+            "camera_invalid": "Het scherm of de camera is niet herkenbaar."
         },
         "schedule": {
             "title": "Schermuren",
