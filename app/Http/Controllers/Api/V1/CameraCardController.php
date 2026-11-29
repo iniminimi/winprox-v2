@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Cameras\ReceiveCameraCardAction;
+use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Http\Requests\Cameras\StoreCameraCardFileRequest;
 use App\Http\Requests\Cameras\StoreCameraCardListRequest;
 use App\Http\Requests\Cameras\StoreCameraCardSavedRequest;
@@ -16,6 +17,7 @@ class CameraCardController extends Controller
     {
         return $this->success([
             'pull' => $receive->poll($mac),
+            'bluetooth' => app(ArmHardwareBluetoothAction::class)->armed($mac),
         ]);
     }
 

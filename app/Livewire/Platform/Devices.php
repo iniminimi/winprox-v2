@@ -8,6 +8,7 @@ use App\Actions\Ops\AssignHardwareDeviceTenantAction;
 use App\Actions\Ops\BindHardwareDeviceMacAction;
 use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
+use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Ops\RequestCameraCardAction;
 use App\Actions\Ops\RequestCameraTestAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
@@ -353,6 +354,13 @@ class Devices extends Component
     {
         $this->cameraCardId = null;
         $this->cameraCardLabel = '';
+    }
+
+    public function armBluetooth(int $deviceId, ArmHardwareBluetoothAction $arm): void
+    {
+        $device = HardwareDevice::query()->findOrFail($deviceId);
+        $this->authorize('armBluetooth', $device);
+        $arm->handle($device, (int) auth()->id());
     }
 
     public function requestEditCameraSnap(RequestCameraTestAction $request): void

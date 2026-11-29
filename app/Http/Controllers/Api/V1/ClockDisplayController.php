@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Time\ListClockDisplayWorkersAction;
 use App\Actions\Time\PinClockFromClockDisplayAction;
 use App\Actions\Time\RecordClockDisplayPingAction;
@@ -138,7 +139,10 @@ class ClockDisplayController extends Controller
         if ($screen instanceof Screen) {
             $screen = $pingScreen->handle($screen);
 
-            return response()->json($this->screenPingBody($screen));
+            $body = $this->screenPingBody($screen);
+            $body['bluetooth'] = $this->bluetoothArmed($request);
+
+            return response()->json($body);
         }
 
         $clockPoint = $this->linkedPoint($request);
@@ -152,8 +156,16 @@ class ClockDisplayController extends Controller
             'state' => $clockPoint->is_active ? 'active' : 'inactive',
             'clock_point_name' => $clockPoint->name,
             'location_name' => $clockPoint->location?->localizedName(),
+            'bluetooth' => $this->bluetoothArmed($request),
             ...$this->displayConfig($clockPoint),
         ]);
+    }
+
+    private function bluetoothArmed(Request $request): bool
+    {
+        return app(ArmHardwareBluetoothAction::class)->armed(
+            (string) $request->header('X-WinProx-Mac', ''),
+        );
     }
 
     public function sense(

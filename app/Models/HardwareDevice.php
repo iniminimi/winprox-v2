@@ -40,6 +40,7 @@ class HardwareDevice extends Model
         'wifi_ssid',
         'wifi_password',
         'card_pull',
+        'ble_until',
     ];
 
     protected $hidden = [
@@ -61,6 +62,7 @@ class HardwareDevice extends Model
             'retired_at' => 'datetime',
             'purchased_at' => 'datetime',
             'wifi_password' => 'encrypted',
+            'ble_until' => 'datetime',
         ];
     }
 

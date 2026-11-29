@@ -40,6 +40,12 @@ class HardwareDevicePolicy
         return $user->is_superuser && $device->type === HardwareDeviceType::Camera;
     }
 
+    public function armBluetooth(User $user, HardwareDevice $device): bool
+    {
+        return $user->is_superuser
+            && in_array($device->type, [HardwareDeviceType::ClockDisplay, HardwareDeviceType::Camera], true);
+    }
+
     public function update(User $user, HardwareDevice $device): bool
     {
         return $user->is_superuser;

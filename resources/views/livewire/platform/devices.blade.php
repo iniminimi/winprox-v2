@@ -107,8 +107,16 @@
                                 @endif
                             </p>
                             @include('livewire.ops.device-placement', ['placement' => $placements[$device->id] ?? null])
+                            @if ($device->ble_until?->isFuture())
+                                <p class="wp-muted wp-text-sm">{{ __('ops.devices.bluetooth_on') }}</p>
+                            @endif
                         </div>
                         <div class="wp-cluster">
+                            @can('armBluetooth', $device)
+                                <button type="button" class="btn btn--surface btn--sm" wire:click="armBluetooth({{ $device->id }})">
+                                    {{ __('ops.devices.bluetooth') }}
+                                </button>
+                            @endcan
                             @can('testCamera', $device)
                                 <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraTest({{ $device->id }})">
                                     {{ __('ops.devices.camera_test') }}
