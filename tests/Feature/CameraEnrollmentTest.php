@@ -194,3 +194,39 @@ it('telt het camera-ticket apart van de camerapolls op hetzelfde netwerk', funct
         'public_key' => cameraKeypair()['public'],
     ], ['X-WinProx-Clock-Key' => $token])->assertOk();
 });
+
+it('toont in Toestellen of de camera gekoppeld en online is', function () {
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    Tenancy::forget();
+    $pair = cameraKeypair();
+    $device = \App\Models\HardwareDevice::factory()->create([
+        'type' => \App\Enums\HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-STATUS-1',
+        'mac' => 'E072A1FB4AE4',
+    ]);
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)->test(\App\Livewire\Platform\Devices::class)
+        ->assertSee(__('ops.devices.camera_status_not_linked'));
+
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $pair['public'],
+    ], ['X-WinProx-Clock-Key' => $token])->json('ticket');
+    $cameraId = $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $pair['public'],
+        'signature' => cameraSign($pair, 'winprox-enroll:'.$ticket),
+        'mac' => 'E072A1FB4AE4',
+    ])->json('data.camera_id');
+
+    Livewire::actingAs($superuser)->test(\App\Livewire\Platform\Devices::class)
+        ->assertSee(__('ops.devices.camera_status_linked'))
+        ->assertSee($cameraId);
+
+    $this->travel(5)->minutes();
+    Livewire::actingAs($superuser)->test(\App\Livewire\Platform\Devices::class)
+        ->assertSee(__('ops.devices.camera_status_offline'));
+});

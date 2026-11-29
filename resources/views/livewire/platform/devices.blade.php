@@ -107,6 +107,17 @@
                                 @endif
                             </p>
                             @include('livewire.ops.device-placement', ['placement' => $placements[$device->id] ?? null])
+                            @if ($cameraState = $cameraStatuses[$device->id] ?? null)
+                                <p class="wp-muted wp-text-sm">
+                                    {{ __('ops.devices.camera_status_'.$cameraState['status']->value) }}
+                                    @if ($cameraState['camera_id'])
+                                        · {{ $cameraState['camera_id'] }}
+                                    @endif
+                                    @if ($cameraState['last_seen'])
+                                        · {{ __('ops.devices.camera_last_seen', ['time' => $cameraState['last_seen']->diffForHumans()]) }}
+                                    @endif
+                                </p>
+                            @endif
                             @if ($device->ble_until?->isFuture())
                                 <p class="wp-muted wp-text-sm">{{ __('ops.devices.bluetooth_on') }}</p>
                             @endif
