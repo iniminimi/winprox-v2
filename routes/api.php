@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\UnitCheckController;
 use App\Http\Controllers\Api\V1\UnitMeasurementController;
 use App\Http\Controllers\Api\V1\PromoCampaignController;
 use App\Http\Controllers\Api\V1\ReservationController;
+use App\Http\Controllers\Api\V1\CameraCardController;
 use App\Http\Controllers\Api\V1\CameraClaimController;
 use App\Http\Controllers\Api\V1\CameraPhotoController;
 use App\Http\Controllers\Api\V1\ScreenClaimController;
@@ -62,6 +63,18 @@ Route::prefix('v1')->group(function () {
     Route::post('cameras/photos', [CameraPhotoController::class, 'store'])
         ->middleware(['camera.device', 'throttle:30,1'])
         ->name('api.v1.cameras.photos.store');
+    Route::get('cameras/card/{mac}', [CameraCardController::class, 'show'])
+        ->middleware('throttle:120,1')
+        ->where('mac', '[0-9A-Fa-f]{12}')
+        ->name('api.v1.cameras.card.show');
+    Route::post('cameras/card/{mac}/list', [CameraCardController::class, 'list'])
+        ->middleware('throttle:120,1')
+        ->where('mac', '[0-9A-Fa-f]{12}')
+        ->name('api.v1.cameras.card.list');
+    Route::post('cameras/card/{mac}/file', [CameraCardController::class, 'file'])
+        ->middleware('throttle:120,1')
+        ->where('mac', '[0-9A-Fa-f]{12}')
+        ->name('api.v1.cameras.card.file');
 
     Route::post('time/clock-displays/claim', [ClockDisplayController::class, 'claim'])
         ->middleware('throttle:10,1')

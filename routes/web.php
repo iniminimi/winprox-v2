@@ -9,6 +9,7 @@ use App\Http\Controllers\Backoffice\BackofficeHomescreenManifestController;
 use App\Http\Controllers\Billing\StripeWebhookController;
 use App\Http\Controllers\BriefingPrintController;
 use App\Http\Controllers\ClockModelPageController;
+use App\Http\Controllers\CameraCardFileController;
 use App\Http\Controllers\CameraPhotoFileController;
 use App\Http\Controllers\Customers\CustomerStatsExportController;
 use App\Http\Controllers\Customers\CustomerStatsPrintController;
@@ -482,6 +483,9 @@ Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
     Route::get('/platform/devices', PlatformDevices::class)
         ->middleware('superuser')
         ->name('platform.devices');
+    Route::get('/platform/devices/card/{file}', CameraCardFileController::class)
+        ->middleware('superuser')
+        ->name('platform.camera-card.show');
     Route::get('/platform/audit', PlatformAudit::class)
         ->middleware('superuser')
         ->name('platform.audit');

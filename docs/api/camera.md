@@ -32,6 +32,30 @@ After the administrator confirms, and while that claim is still within its windo
 
 `forwarding` is false until the administrator turns it on. Store the key on the device. It is not shown in WinProx.
 
+## Card
+
+The photos stay on the SD card. A superuser asks for them on Platform → Devices → Card. The camera, once it has Wi-Fi, polls and then posts the files. The MAC in the URL is 12 hex characters and must match the MAC stored on that camera device. WinProx accepts the files only while that request is open. It does not delete the card.
+
+`GET /api/v1/cameras/card/{mac}`
+
+```json
+{ "data": { "pull": "files" } }
+```
+
+`pull` is `idle` when nobody asked.
+
+`POST /api/v1/cameras/card/{mac}/list`
+
+```json
+{ "files": [{ "name": "p0001.jpg", "bytes": 120000 }] }
+```
+
+Names are `p` plus four digits plus `.jpg`, at most 50. The response is `{ "data": { "next": "p0001.jpg" } }` or `"next": null` when every file is stored.
+
+`POST /api/v1/cameras/card/{mac}/file`
+
+The body is the JPEG. Header `X-WinProx-File: p0001.jpg`. The response again has `next`.
+
 ## Auth
 
 ```http

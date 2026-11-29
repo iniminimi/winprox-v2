@@ -113,6 +113,9 @@
                                 <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraTest({{ $device->id }})">
                                     {{ __('ops.devices.camera_test') }}
                                 </button>
+                                <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraCard({{ $device->id }})">
+                                    {{ __('ops.devices.camera_card') }}
+                                </button>
                             @endcan
                             <button type="button" class="btn btn--ghost btn--sm" wire:click="openEdit({{ $device->id }})">
                                 {{ __('ops.devices.edit') }}
@@ -359,6 +362,46 @@
                 </div>
                 <div class="wp-modal-foot">
                     <button type="button" class="btn btn--ghost" wire:click="closeCameraTest">{{ __('common.button.close') }}</button>
+                </div>
+            </div>
+        </x-wp-modal>
+    @endif
+
+    @if ($cameraCardId !== null)
+        <x-wp-modal closeMethod="closeCameraCard" aria-labelledby="ops-camera-card-title">
+            <div class="wp-card wp-modal-card wp-modal-card--form wp-modal-card--wide" @if ($cameraCardPulling) wire:poll.5s @endif>
+                <div class="wp-modal-head wp-modal-head--bordered">
+                    <div class="wp-stack-tight">
+                        <h2 id="ops-camera-card-title" class="wp-section-title">{{ __('ops.devices.camera_card_title', ['device' => $cameraCardLabel]) }}</h2>
+                        <p class="wp-muted wp-text-sm">{{ __('ops.devices.camera_card_hint') }}</p>
+                    </div>
+                    <x-wp-modal-close wire:click="closeCameraCard" />
+                </div>
+                <div class="wp-modal-body wp-stack">
+                    @if ($cameraCardMacMissing)
+                        <p class="wp-muted">{{ __('ops.devices.camera_card_no_mac') }}</p>
+                    @else
+                        <button type="button" class="btn btn--primary btn--sm" wire:click="pullCameraCard">{{ __('ops.devices.camera_card_pull') }}</button>
+                    @endif
+                    @error('cameraCard')
+                        <p class="wp-muted">{{ $message }}</p>
+                    @enderror
+                    @if ($cameraCardPulling)
+                        <p class="wp-muted">{{ __('ops.devices.camera_card_waiting') }}</p>
+                    @endif
+                    @forelse ($cameraCardFiles as $file)
+                        <figure class="wp-stack-tight">
+                            <img src="{{ route('platform.camera-card.show', $file) }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
+                            <figcaption class="wp-muted wp-text-sm">{{ $file->name }}</figcaption>
+                        </figure>
+                    @empty
+                        @unless ($cameraCardPulling)
+                            <p class="wp-muted">{{ __('ops.devices.camera_card_empty') }}</p>
+                        @endunless
+                    @endforelse
+                </div>
+                <div class="wp-modal-foot">
+                    <button type="button" class="btn btn--ghost" wire:click="closeCameraCard">{{ __('common.button.close') }}</button>
                 </div>
             </div>
         </x-wp-modal>

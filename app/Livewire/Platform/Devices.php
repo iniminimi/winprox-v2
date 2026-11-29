@@ -8,6 +8,7 @@ use App\Actions\Ops\AssignHardwareDeviceTenantAction;
 use App\Actions\Ops\BindHardwareDeviceMacAction;
 use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
+use App\Actions\Ops\RequestCameraCardAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
@@ -25,6 +26,7 @@ use App\Http\Requests\Ops\AssignHardwareDeviceTenantRequest;
 use App\Http\Requests\Ops\BindHardwareDeviceMacRequest;
 use App\Http\Requests\Ops\RegisterHardwareDeviceRequest;
 use App\Http\Requests\Ops\UpdateHardwareDeviceRequest;
+use App\Models\CameraCardFile;
 use App\Models\HardwareDevice;
 use App\Models\OpsPortal;
 use App\Models\Tenant;
@@ -125,6 +127,10 @@ class Devices extends Component
     public ?int $cameraTestId = null;
 
     public string $cameraTestLabel = '';
+
+    public ?int $cameraCardId = null;
+
+    public string $cameraCardLabel = '';
 
     public function mount(): void
     {
@@ -310,6 +316,7 @@ class Devices extends Component
     {
         $device = HardwareDevice::query()->findOrFail($deviceId);
         $this->authorize('testCamera', $device);
+        $this->closeCameraCard();
 
         $label = $device->serial_number;
         if ($device->model !== null && $device->model !== '') {
@@ -324,6 +331,34 @@ class Devices extends Component
     {
         $this->cameraTestId = null;
         $this->cameraTestLabel = '';
+    }
+
+    public function openCameraCard(int $deviceId): void
+    {
+        $device = HardwareDevice::query()->findOrFail($deviceId);
+        $this->authorize('testCamera', $device);
+        $this->closeCameraTest();
+
+        $label = $device->serial_number;
+        if ($device->model !== null && $device->model !== '') {
+            $label .= ' · '.$device->model;
+        }
+
+        $this->cameraCardId = $device->id;
+        $this->cameraCardLabel = $label;
+    }
+
+    public function closeCameraCard(): void
+    {
+        $this->cameraCardId = null;
+        $this->cameraCardLabel = '';
+    }
+
+    public function pullCameraCard(RequestCameraCardAction $request): void
+    {
+        $device = HardwareDevice::query()->findOrFail((int) $this->cameraCardId);
+        $this->authorize('testCamera', $device);
+        $request->handle($device, (int) auth()->id());
     }
 
     public function openEdit(int $deviceId): void
@@ -459,9 +494,23 @@ class Devices extends Component
         $portal = $ensurePortal->handle();
         $portalUrl = $portal->portalUrl();
 
+        $cardDevice = $this->cameraCardId !== null
+            ? HardwareDevice::query()->find($this->cameraCardId)
+            : null;
+        $cardFiles = $cardDevice === null
+            ? collect()
+            : CameraCardFile::query()
+                ->where('hardware_device_id', $cardDevice->id)
+                ->whereNotNull('path')
+                ->orderBy('name')
+                ->get();
+
         return view('livewire.platform.devices', [
             'devices' => $devices,
             'placements' => $placements->handle($devices->getCollection()),
+            'cameraCardFiles' => $cardFiles,
+            'cameraCardPulling' => $cardDevice?->card_pull === 'files',
+            'cameraCardMacMissing' => $cardDevice !== null && ! HardwareMac::isValid(HardwareMac::normalize($cardDevice->mac)),
             'tenants' => Tenant::query()->orderBy('name')->get(['id', 'name']),
             'statuses' => HardwareDeviceStatus::cases(),
             'types' => HardwareDeviceType::cases(),

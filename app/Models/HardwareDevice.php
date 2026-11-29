@@ -39,6 +39,7 @@ class HardwareDevice extends Model
         'notes',
         'wifi_ssid',
         'wifi_password',
+        'card_pull',
     ];
 
     protected $hidden = [

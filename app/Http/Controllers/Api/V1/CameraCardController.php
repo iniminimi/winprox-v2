@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Actions\Cameras\ReceiveCameraCardAction;
+use App\Http\Requests\Cameras\StoreCameraCardFileRequest;
+use App\Http\Requests\Cameras\StoreCameraCardListRequest;
+use Illuminate\Http\JsonResponse;
+
+class CameraCardController extends Controller
+{
+    public function show(string $mac, ReceiveCameraCardAction $receive): JsonResponse
+    {
+        return $this->success([
+            'pull' => $receive->poll($mac),
+        ]);
+    }
+
+    public function list(StoreCameraCardListRequest $request, string $mac, ReceiveCameraCardAction $receive): JsonResponse
+    {
+        /** @var list<array{name: string, bytes: int}> $files */
+        $files = $request->validated('files');
+
+        return $this->success([
+            'next' => $receive->replaceList($mac, $files),
+        ]);
+    }
+
+    public function file(StoreCameraCardFileRequest $request, string $mac, ReceiveCameraCardAction $receive): JsonResponse
+    {
+        return $this->success([
+            'next' => $receive->storeFile($mac, (string) $request->validated('name'), $request->getContent()),
+        ]);
+    }
+}
