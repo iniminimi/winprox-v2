@@ -234,18 +234,34 @@ function setTestStatus(root, message) {
     if (!status) {
         return;
     }
-    status.hidden = message === '';
     status.textContent = message;
+    if (message === '') {
+        status.hidden = true;
+        return;
+    }
+    status.hidden = false;
+    status.removeAttribute('hidden');
 }
 
-async function openEspressif(root, status) {
+function pickEspressif(root, status) {
     if (!navigator.serial) {
         status(root, root.dataset.msgUnsupported ?? '');
         return null;
     }
-
+    status(root, root.dataset.msgChoose ?? '');
     try {
-        const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+        return navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+    } catch {
+        return null;
+    }
+}
+
+async function openEspressif(root, status, requested) {
+    if (!requested) {
+        return null;
+    }
+    try {
+        const port = await requested;
         await port.open({ baudRate: 115200 });
         return port;
     } catch {
@@ -306,8 +322,8 @@ function hideBurst(root) {
     });
 }
 
-async function armCamera(root) {
-    const port = await openEspressif(root, setTestStatus);
+async function armCamera(root, requested) {
+    const port = await openEspressif(root, setTestStatus, requested);
     if (!port) {
         return;
     }
@@ -318,7 +334,6 @@ async function armCamera(root) {
         face.hidden = true;
         face.textContent = '';
     }
-    setTestStatus(root, '');
 
     const writer = port.writable.getWriter();
     const reader = port.readable.getReader();
@@ -407,6 +422,10 @@ async function armCamera(root) {
         if (!sawArm) {
             setTestStatus(root, root.dataset.msgArmFail ?? '');
         }
+    } catch {
+        if (root.isConnected) {
+            setTestStatus(root, root.dataset.msgArmFail ?? '');
+        }
     } finally {
         writer.releaseLock();
         reader.releaseLock();
@@ -414,8 +433,8 @@ async function armCamera(root) {
     }
 }
 
-async function lookOnce(root) {
-    const port = await openEspressif(root, setTestStatus);
+async function lookOnce(root, requested) {
+    const port = await openEspressif(root, setTestStatus, requested);
     if (!port) {
         return;
     }
@@ -463,8 +482,8 @@ async function lookOnce(root) {
     }
 }
 
-async function takeTestPhoto(root) {
-    const port = await openEspressif(root, setTestStatus);
+async function takeTestPhoto(root, requested) {
+    const port = await openEspressif(root, setTestStatus, requested);
     if (!port) {
         return;
     }
@@ -491,8 +510,15 @@ async function takeTestPhoto(root) {
     }
 }
 
-document.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-wp-camera-arm]');
+function clickTarget(event) {
+    if (event.target instanceof Element) {
+        return event.target;
+    }
+    return event.target?.parentElement ?? null;
+}
+
+function startSerialTest(event, selector, run) {
+    const button = clickTarget(event)?.closest(selector) ?? null;
     if (!button || button.disabled) {
         return;
     }
@@ -500,40 +526,28 @@ document.addEventListener('click', (event) => {
     if (!root) {
         return;
     }
+    const requested = pickEspressif(root, setTestStatus);
+    if (!requested) {
+        return;
+    }
     lockTestButtons(root, true);
-    armCamera(root).finally(() => {
-        lockTestButtons(root, false);
+    run(root, requested).finally(() => {
+        if (root.isConnected) {
+            lockTestButtons(root, false);
+        }
     });
+}
+
+document.addEventListener('click', (event) => {
+    startSerialTest(event, '[data-wp-camera-arm]', armCamera);
 });
 
 document.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-wp-camera-look]');
-    if (!button || button.disabled) {
-        return;
-    }
-    const root = button.closest('[data-wp-camera-test]');
-    if (!root) {
-        return;
-    }
-    lockTestButtons(root, true);
-    lookOnce(root).finally(() => {
-        lockTestButtons(root, false);
-    });
+    startSerialTest(event, '[data-wp-camera-look]', lookOnce);
 });
 
 document.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-wp-camera-test-snap]');
-    if (!button || button.disabled) {
-        return;
-    }
-    const root = button.closest('[data-wp-camera-test]');
-    if (!root) {
-        return;
-    }
-    lockTestButtons(root, true);
-    takeTestPhoto(root).finally(() => {
-        lockTestButtons(root, false);
-    });
+    startSerialTest(event, '[data-wp-camera-test-snap]', takeTestPhoto);
 });
 
 document.addEventListener('click', (event) => {
