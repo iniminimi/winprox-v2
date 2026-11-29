@@ -4037,7 +4037,7 @@ a.wp-pagination__page:active:not(.is-active) {
     background-color: var(--wp-surface-2);
 }
 
-/* De sensor legt het hoofd rechts. De site draait het beeld, de kaart houdt het ruwe JPEG. */
+/* De sensor legt het hoofd links. De site draait met de klok mee; de kaart houdt het ruwe JPEG. */
 .wp-camera-upright {
     width: min(100%, 18rem);
     aspect-ratio: 3 / 4;
@@ -4056,7 +4056,7 @@ a.wp-pagination__page:active:not(.is-active) {
     border: 0;
     border-radius: 0;
     background-color: transparent;
-    transform: rotate(-90deg);
+    transform: rotate(90deg);
 }
 
 .wp-absence-photo-thumbs .wp-photo-thumb {
