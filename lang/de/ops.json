@@ -74,7 +74,7 @@
         "wifi_snap": "Testfoto",
         "wifi_snap_hint": "Die Kamera speichert ein Foto auf der Karte. WinProx fragt es danach ab.",
         "wifi_snap_working": "Die Kamera macht das Foto.",
-        "wifi_snap_failed": "Die Kamera hat kein Foto geliefert. Prüfen Sie, ob sie im WLAN ist.",
+        "wifi_snap_failed": "Das Foto steht nicht auf der Karte.",
         "wifi_snap_alt": "Testfoto der Kamera",
         "camera_test": "Kameratest",
         "camera_card": "Karte",

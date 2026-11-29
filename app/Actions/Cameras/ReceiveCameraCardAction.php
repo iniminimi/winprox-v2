@@ -42,6 +42,16 @@ final class ReceiveCameraCardAction
             ]);
         }
 
+        $row = CameraCardFile::query()->firstOrNew([
+            'hardware_device_id' => $device->id,
+            'name' => $name,
+        ]);
+        if (! $row->exists) {
+            $row->byte_size = 0;
+            $row->path = null;
+        }
+        $row->save();
+
         $device->card_pull = 'files';
         $device->save();
     }
@@ -67,6 +77,10 @@ final class ReceiveCameraCardAction
     public function replaceList(string $mac, array $files): ?string
     {
         $device = $this->pulling($mac);
+
+        if ($files === []) {
+            return $this->nextName($device);
+        }
 
         DB::transaction(function () use ($device, $files): void {
             $names = [];

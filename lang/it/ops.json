@@ -74,7 +74,7 @@
         "wifi_snap": "Foto di prova",
         "wifi_snap_hint": "La telecamera salva una foto sulla scheda. WinProx la richiede poi.",
         "wifi_snap_working": "La telecamera sta scattando la foto.",
-        "wifi_snap_failed": "La telecamera non ha restituito una foto. Controllate che sia sulla rete Wi-Fi.",
+        "wifi_snap_failed": "La foto non è sulla scheda.",
         "wifi_snap_alt": "Foto di prova della telecamera",
         "camera_test": "Test telecamera",
         "camera_card": "Scheda",

@@ -181,6 +181,26 @@ it('vraagt de kaart op nadat de camera de foto heeft gezet', function () {
     $camera->refresh();
     expect($camera->card_pull)->toBe('files');
 
+    $this->postJson(route('api.v1.cameras.card.list', ['mac' => 'E072A1FB4AE4']), [
+        'files' => [],
+    ])->assertOk()->assertJsonPath('data.next', 'p0001.jpg');
+
+    $camera->refresh();
+    expect($camera->card_pull)->toBe('files');
+
+    Storage::fake('local');
+    $this->call('POST', route('api.v1.cameras.card.file', ['mac' => 'E072A1FB4AE4']), [], [], [], [
+        'CONTENT_TYPE' => 'application/octet-stream',
+        'HTTP_ACCEPT' => 'application/json',
+        'HTTP_X-WinProx-File' => 'p0001.jpg',
+    ], "\xFF\xD8\xFF\xD9")
+        ->assertOk()
+        ->assertJsonPath('data.next', null);
+
+    $camera->refresh();
+    expect($camera->card_pull)->toBeNull();
+    Storage::disk('local')->assertExists('camera-cards/'.$camera->id.'/p0001.jpg');
+
     $camera->card_pull = null;
     $camera->save();
 

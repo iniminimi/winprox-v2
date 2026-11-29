@@ -4037,6 +4037,28 @@ a.wp-pagination__page:active:not(.is-active) {
     background-color: var(--wp-surface-2);
 }
 
+/* De sensor legt het hoofd rechts. De site draait het beeld, de kaart houdt het ruwe JPEG. */
+.wp-camera-upright {
+    width: min(100%, 18rem);
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-sm);
+    background-color: var(--wp-surface-2);
+}
+
+.wp-camera-upright .wp-camera-test-photo {
+    width: calc(100% * 4 / 3);
+    max-width: none;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    transform: rotate(-90deg);
+}
+
 .wp-absence-photo-thumbs .wp-photo-thumb {
     width: var(--wp-photo-thumb-size);
     height: var(--wp-photo-thumb-size);

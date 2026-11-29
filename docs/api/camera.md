@@ -50,7 +50,7 @@ The photos stay on the SD card. A superuser asks for them on Platform → Device
 { "files": [{ "name": "p0001.jpg", "bytes": 120000 }] }
 ```
 
-Names are `p` plus four digits plus `.jpg`, at most 50. The response is `{ "data": { "next": "p0001.jpg" } }` or `"next": null` when every file is stored.
+Names are `p` plus four digits plus `.jpg`, at most 50. The response is `{ "data": { "next": "p0001.jpg" } }` or `"next": null` when every file is stored. An empty list does not drop a name that `saved` just registered; the response keeps that name as `next`.
 
 `POST /api/v1/cameras/card/{mac}/file`
 

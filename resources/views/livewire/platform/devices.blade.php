@@ -321,7 +321,9 @@
                                 <p class="wp-muted">{{ __('ops.devices.wifi_snap_failed') }}</p>
                             @endif
                             @foreach ($editCameraPhotos as $photo)
-                                <img src="{{ route('platform.camera-card.show', $photo) }}?t={{ $photo->updated_at?->getTimestamp() }}" alt="{{ $photo->name }}" class="wp-camera-test-photo">
+                                <div class="wp-camera-upright">
+                                    <img src="{{ route('platform.camera-card.show', $photo) }}?t={{ $photo->updated_at?->getTimestamp() }}" alt="{{ $photo->name }}" class="wp-camera-test-photo">
+                                </div>
                             @endforeach
                         </div>
                     @endif
@@ -373,7 +375,13 @@
                             @elseif ($file->name === 's0001.jpg')
                                 <p class="wp-subhead">{{ __('ops.devices.camera_test_photo_title') }}</p>
                             @endif
-                            <img src="{{ route('platform.camera-card.show', $file) }}?t={{ $file->updated_at?->getTimestamp() }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
+                            @if ($file->name === 'l0001.jpg')
+                                <img src="{{ route('platform.camera-card.show', $file) }}?t={{ $file->updated_at?->getTimestamp() }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
+                            @else
+                                <div class="wp-camera-upright">
+                                    <img src="{{ route('platform.camera-card.show', $file) }}?t={{ $file->updated_at?->getTimestamp() }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
+                                </div>
+                            @endif
                         @endforeach
                     </div>
                 </div>
@@ -408,7 +416,9 @@
                     @endif
                     @forelse ($cameraCardFiles as $file)
                         <figure class="wp-stack-tight">
-                            <img src="{{ route('platform.camera-card.show', $file) }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
+                            <div class="wp-camera-upright">
+                                <img src="{{ route('platform.camera-card.show', $file) }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
+                            </div>
                             <figcaption class="wp-muted wp-text-sm">{{ $file->name }}</figcaption>
                         </figure>
                     @empty
