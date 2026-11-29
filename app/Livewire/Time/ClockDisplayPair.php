@@ -8,7 +8,6 @@ use App\Actions\Screens\EnsureClockScreenAction;
 use App\Actions\Sense\UpdateSenseDisplayLocaleAction;
 use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Time\ConfirmClockDisplayClaimAction;
-use App\Models\CameraBoxArrival;
 use App\Actions\Time\DeleteClockDisplayImageAction;
 use App\Actions\Time\DenyClockDisplayClaimAction;
 use App\Actions\Time\IssueClockDisplayPairingCodeAction;
@@ -372,9 +371,6 @@ class ClockDisplayPair extends Component
         $point = $this->clockPoint->fresh();
         $point?->load('boxCamera');
         $pendingClaim = $point?->displayClaims()->activePending()->latest('id')->first();
-        $boxCameraWaiting = $pendingClaim?->device_hint
-            ? CameraBoxArrival::query()->where('screen_mac', strtoupper((string) $pendingClaim->device_hint))->exists()
-            : false;
         $pairHistory = $point !== null
             ? $listHistory->handle($point, (int) $point->tenant_id)
             : collect();
@@ -402,7 +398,6 @@ class ClockDisplayPair extends Component
             'point' => $point,
             'screen' => $screen?->load('sensePoint'),
             'pendingClaim' => $pendingClaim,
-            'boxCameraWaiting' => $boxCameraWaiting,
             'pairHistory' => $pairHistory,
             'linkedInventory' => $linkedInventory,
             'pendingInventory' => $pendingInventory,

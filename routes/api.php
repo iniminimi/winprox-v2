@@ -51,9 +51,6 @@ Route::prefix('v1')->group(function () {
         ->middleware('throttle:60,1')
         ->name('api.v1.screens.claim-status');
 
-    Route::post('cameras/box', [CameraClaimController::class, 'box'])
-        ->middleware('throttle:30,1')
-        ->name('api.v1.cameras.box');
     // Eigen teller: zonder prefix deelt throttle één teller per IP met alle
     // routes, en de camerapolls van hetzelfde netwerk vullen die meteen.
     Route::post('cameras/enroll', [CameraClaimController::class, 'enroll'])

@@ -356,9 +356,7 @@
             "expires": "Expira :time",
             "confirm": "Confirmar",
             "deny": "Rechazar",
-            "serial": "Número de serie",
-            "camera": "La cámara de la caja se vincula también.",
-            "camera_invalid": "La pantalla o la cámara no se reconoce."
+            "serial": "Número de serie"
         },
         "schedule": {
             "title": "Horario de pantalla",

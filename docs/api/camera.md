@@ -32,27 +32,9 @@ After the administrator confirms, and while that claim is still within its windo
 
 `forwarding` is false until the administrator turns it on. Store the key on the device. It is not shown in WinProx.
 
-## Box
-
-The camera in the same housing as a clock screen does not get its own pairing code. After it has taken Wi-Fi from that screen over Bluetooth, it posts the two MAC addresses. WinProx answers `waiting` until the screen pairing is confirmed, then `paired` with a `camera_key`. A later camera MAC for the same screen replaces the previous camera. The Wi-Fi password is not part of this call.
-
-`POST /api/v1/cameras/box`
-
-```json
-{ "screen": "AABBCCDDEEFF", "camera": "E072A1FB4AE4" }
-```
-
-```json
-{ "data": { "status": "paired", "camera_key": "wpcam_…" } }
-```
-
-A paired clock answers `camera_share: true` on its ping when its camera has been silent for a few minutes, so the screen may offer Wi-Fi to a replacement.
-
-`/cameras/box` trusts only MAC addresses and is being replaced by the enrollment below. It keeps working until the new firmware is on all cameras.
-
 ## Box enrollment
 
-Each box camera has its own P-256 key pair, made on the device. Its public key is the 65-byte uncompressed point (`04…`), base64. The camera ID shown to people is the first 8 hex characters of `sha256(public key)`, as `ABCD-1234`.
+The camera in the same housing as a clock screen does not get its own pairing code. Each box camera has its own P-256 key pair, made on the device. Its public key is the 65-byte uncompressed point (`04…`), base64. The camera ID shown to people is the first 8 hex characters of `sha256(public key)`, as `ABCD-1234`.
 
 1. The paired screen reads the camera's public key over Bluetooth and asks for a ticket with its `wpclk_` key.
 
@@ -81,6 +63,8 @@ The ticket works once, for 10 minutes, for this clock point and this camera key 
 ```
 
 The `camera_key` is returned only here; WinProx keeps its hash. Errors are `422` with `error`: `ticket_invalid` (unknown, used or expired), `signature_invalid` (other key or wrong signature), `camera_elsewhere` (this key belongs to a camera on another clock point). `mac` is only a label. The Wi-Fi password never reaches WinProx.
+
+A paired clock answers `camera_share: true` on its ping while its clock point has no camera with its own key (none yet, unlinked, or one paired by MAC with old firmware). The screen then offers Wi-Fi and a ticket again. A camera that is only silent does not reopen this. The camera checks in every minute with `GET /api/v1/cameras/status`; a `401` there means it was unlinked, and it forgets its pairing so the screen can enroll it again.
 
 ## Card
 

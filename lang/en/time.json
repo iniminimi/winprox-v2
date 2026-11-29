@@ -356,9 +356,7 @@
             "expires": "Expires :time",
             "confirm": "Confirm",
             "deny": "Deny",
-            "serial": "Serial number",
-            "camera": "The camera in the box is paired as well.",
-            "camera_invalid": "The screen or the camera is not recognised."
+            "serial": "Serial number"
         },
         "schedule": {
             "title": "Screen hours",

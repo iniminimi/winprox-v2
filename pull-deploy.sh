@@ -60,6 +60,7 @@ php artisan migrate --force --path=database/migrations/2026_11_29_124500_add_cam
 php artisan migrate --force --path=database/migrations/2026_11_29_185500_add_ble_until_to_hardware_devices.php
 php artisan migrate --force --path=database/migrations/2026_11_29_201500_link_box_camera_to_clock_point.php
 php artisan migrate --force --path=database/migrations/2026_11_29_220000_add_camera_enrollment_tickets.php
+php artisan migrate --force --path=database/migrations/2026_11_29_233000_drop_camera_box_arrivals.php
 php artisan schedule:clear-cache
 php artisan optimize:clear
 php artisan config:cache

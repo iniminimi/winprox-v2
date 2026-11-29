@@ -356,9 +356,7 @@
             "expires": "Läuft ab :time",
             "confirm": "Bestätigen",
             "deny": "Ablehnen",
-            "serial": "Seriennummer",
-            "camera": "Die Kamera in der Box wird mitgekoppelt.",
-            "camera_invalid": "Der Bildschirm oder die Kamera ist nicht erkennbar."
+            "serial": "Seriennummer"
         },
         "schedule": {
             "title": "Bildschirmzeiten",

@@ -333,9 +333,6 @@
                     — IP {{ $pendingClaim->ip }}
                 @endif
             </p>
-            @if ($boxCameraWaiting)
-                <p class="wp-issue-card-meta">{{ __('time.clock_displays.pending.camera') }}</p>
-            @endif
             <p class="wp-issue-card-meta">
                 {{ __('time.clock_displays.pending.expires', ['time' => $pendingClaim->expires_at?->diffForHumans()]) }}
             </p>

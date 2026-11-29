@@ -8,8 +8,9 @@ use App\Models\Camera;
 use App\Models\ClockPoint;
 
 /**
- * Het scherm mag zijn wifi opnieuw aanbieden als de camera van dat scherm
- * een paar minuten niets van zich laat horen, of als er nog geen camera is.
+ * Het scherm mag zijn wifi (en daarna een ticket) aan een camera geven zolang
+ * dit clock point geen camera met een eigen sleutel heeft. Een stille camera
+ * heropent dat niet meer vanzelf: ontkoppel of reset haar in WinProx.
  */
 final class BoxCameraShareAction
 {
@@ -24,10 +25,6 @@ final class BoxCameraShareAction
             ->where('clock_point_id', $point->id)
             ->first();
 
-        if ($camera === null || ! $camera->isLinked()) {
-            return true;
-        }
-
-        return $camera->last_seen_at === null || $camera->last_seen_at->lt(now()->subMinutes(2));
+        return $camera === null || ! $camera->isLinked() || $camera->key_fingerprint === null;
     }
 }

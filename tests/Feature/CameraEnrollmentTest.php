@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Actions\Cameras\AttachBoxCameraAction;
 use App\Models\AuditLog;
 use App\Models\Camera;
 use App\Models\CameraEnrollmentTicket;
@@ -162,9 +161,23 @@ it('laat een oude camera die alleen op MAC gekoppeld is overnemen', function () 
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
     $token = linkDisplay($point);
-    app(AttachBoxCameraAction::class)->handle($point->fresh(), 'E072A1FB4AE4', null);
+    // Zoals de oude firmware ze koppelde: sleutel uitgegeven, geen eigen sleutelpaar.
+    $token_ = Camera::issueToken();
+    $legacy = new Camera;
+    $legacy->tenant_id = $tenant->id;
+    $legacy->clock_point_id = $point->id;
+    $legacy->device_hint = 'E072A1FB4AE4';
+    $legacy->token_hash = $token_['hash'];
+    $legacy->token_prefix = $token_['prefix'];
+    $legacy->paired_at = now();
+    $legacy->last_seen_at = now();
+    $legacy->save();
     Tenancy::forget();
     $pair = cameraKeypair();
+
+    // Zonder eigen sleutel blijft het scherm de camera aanbieden.
+    expect($this->getJson(route('api.v1.time.clock-displays.ping'), ['X-WinProx-Clock-Key' => $token])
+        ->json('camera_share'))->toBeTrue();
 
     $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
         'public_key' => $pair['public'],
@@ -177,6 +190,11 @@ it('laat een oude camera die alleen op MAC gekoppeld is overnemen', function () 
     ])->assertOk();
 
     expect(Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->count())->toBe(1);
+
+    // Een stille camera met eigen sleutel heropent het delen niet vanzelf.
+    $this->travel(10)->minutes();
+    expect($this->getJson(route('api.v1.time.clock-displays.ping'), ['X-WinProx-Clock-Key' => $token])
+        ->json('camera_share'))->toBeFalse();
 });
 
 it('telt het camera-ticket apart van de camerapolls op hetzelfde netwerk', function () {

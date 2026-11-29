@@ -356,9 +356,7 @@
             "expires": "Scade :time",
             "confirm": "Conferma",
             "deny": "Rifiuta",
-            "serial": "Numero di serie",
-            "camera": "La telecamera nella scatola viene collegata insieme.",
-            "camera_invalid": "Lo schermo o la telecamera non è riconoscibile."
+            "serial": "Numero di serie"
         },
         "schedule": {
             "title": "Orari dello schermo",

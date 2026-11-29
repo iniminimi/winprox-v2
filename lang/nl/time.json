@@ -356,9 +356,7 @@
             "expires": "Verloopt :time",
             "confirm": "Bevestigen",
             "deny": "Weigeren",
-            "serial": "Serienummer",
-            "camera": "De camera in de doos wordt mee gekoppeld.",
-            "camera_invalid": "Het scherm of de camera is niet herkenbaar."
+            "serial": "Serienummer"
         },
         "schedule": {
             "title": "Schermuren",
