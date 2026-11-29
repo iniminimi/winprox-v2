@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Actions\Cameras\ReceiveCameraCardAction;
 use App\Http\Requests\Cameras\StoreCameraCardFileRequest;
 use App\Http\Requests\Cameras\StoreCameraCardListRequest;
+use App\Http\Requests\Cameras\StoreCameraCardSavedRequest;
 use Illuminate\Http\JsonResponse;
 
 class CameraCardController extends Controller
@@ -25,6 +26,15 @@ class CameraCardController extends Controller
 
         return $this->success([
             'next' => $receive->replaceList($mac, $files),
+        ]);
+    }
+
+    public function saved(StoreCameraCardSavedRequest $request, string $mac, ReceiveCameraCardAction $receive): JsonResponse
+    {
+        $receive->saved($mac, (string) $request->validated('name'));
+
+        return $this->success([
+            'pull' => 'files',
         ]);
     }
 

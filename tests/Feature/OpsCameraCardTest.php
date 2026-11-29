@@ -165,3 +165,26 @@ it('stuurt een testfoto over wifi naar de superuser', function () {
         ->assertOk()
         ->assertJsonPath('data.pull', 'idle');
 });
+
+it('vraagt de kaart op nadat de camera de foto heeft gezet', function () {
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-CARD-4',
+        'mac' => 'E072A1FB4AE4',
+        'card_pull' => 'snap',
+    ]);
+
+    $this->postJson(route('api.v1.cameras.card.saved', ['mac' => 'E072A1FB4AE4']), [
+        'name' => 'p0001.jpg',
+    ])->assertOk()->assertJsonPath('data.pull', 'files');
+
+    $camera->refresh();
+    expect($camera->card_pull)->toBe('files');
+
+    $camera->card_pull = null;
+    $camera->save();
+
+    $this->postJson(route('api.v1.cameras.card.saved', ['mac' => 'E072A1FB4AE4']), [
+        'name' => 'p0001.jpg',
+    ])->assertStatus(422);
+});

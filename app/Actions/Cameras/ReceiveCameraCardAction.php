@@ -25,6 +25,27 @@ final class ReceiveCameraCardAction
         return in_array($pull, ['files', 'snap', 'look', 'arm'], true) ? $pull : 'idle';
     }
 
+    public function saved(string $mac, string $name): void
+    {
+        if (! preg_match('/^p\d{4}\.jpg$/', $name)) {
+            throw ValidationException::withMessages([
+                'name' => ['name'],
+            ]);
+        }
+
+        $device = $this->find($mac);
+        $this->touch($device);
+
+        if ($device->card_pull !== 'snap') {
+            throw ValidationException::withMessages([
+                'pull' => ['idle'],
+            ]);
+        }
+
+        $device->card_pull = 'files';
+        $device->save();
+    }
+
     public function fail(string $mac): void
     {
         $device = $this->find($mac);

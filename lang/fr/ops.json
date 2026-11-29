@@ -72,7 +72,7 @@
         "wifi_silent": "La caméra n’a pas répondu. Vérifiez qu’elle est branchée sur cet ordinateur.",
         "wifi_camera_only": "Le Wi-Fi appartient à une caméra.",
         "wifi_snap": "Photo test",
-        "wifi_snap_hint": "Une photo de ce que l’objectif voit. Elle arrive ici par Wi-Fi.",
+        "wifi_snap_hint": "La caméra enregistre une photo sur la carte. WinProx la demande ensuite.",
         "wifi_snap_working": "La caméra prend la photo.",
         "wifi_snap_failed": "La caméra n’a pas renvoyé de photo. Vérifiez qu’elle est sur le réseau Wi-Fi.",
         "wifi_snap_alt": "Photo test de la caméra",

@@ -315,12 +315,14 @@
                             <p class="wp-muted">{{ __('ops.devices.wifi_snap_hint') }}</p>
                             @if ($editCameraPull === 'snap')
                                 <p class="wp-muted" wire:poll.2s>{{ __('ops.devices.wifi_snap_working') }}</p>
+                            @elseif ($editCameraPull === 'files')
+                                <p class="wp-muted" wire:poll.2s>{{ __('ops.devices.camera_card_waiting') }}</p>
                             @elseif ($editCameraPull === 'fail-snap')
                                 <p class="wp-muted">{{ __('ops.devices.wifi_snap_failed') }}</p>
                             @endif
-                            @if ($editCameraPhoto)
-                                <img src="{{ route('platform.camera-card.show', $editCameraPhoto) }}?t={{ $editCameraPhoto->updated_at?->getTimestamp() }}" alt="{{ __('ops.devices.wifi_snap_alt') }}" class="wp-camera-test-photo">
-                            @endif
+                            @foreach ($editCameraPhotos as $photo)
+                                <img src="{{ route('platform.camera-card.show', $photo) }}?t={{ $photo->updated_at?->getTimestamp() }}" alt="{{ $photo->name }}" class="wp-camera-test-photo">
+                            @endforeach
                         </div>
                     @endif
                 </div>

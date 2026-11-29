@@ -42,7 +42,7 @@ The photos stay on the SD card. A superuser asks for them on Platform → Device
 { "data": { "pull": "files" } }
 ```
 
-`pull` is `idle` when nobody asked. `snap`, `look` and `arm` ask for a test over Wi-Fi: one photo, one still frame, or three photos after a face. The camera posts those as `s0001.jpg`, `l0001.jpg` or `b0001.jpg` through `b0003.jpg` on the file route. `POST /api/v1/cameras/card/{mac}/fail` marks the test as failed when the camera cannot take the photo.
+`pull` is `idle` when nobody asked. `snap` asks the camera to save one JPEG on the card. It then posts `POST /api/v1/cameras/card/{mac}/saved` with `{ "name": "p0001.jpg" }`, and WinProx answers by setting `pull` to `files` so the card is fetched. `look` and `arm` still post `l0001.jpg` or `b0001.jpg` through `b0003.jpg` on the file route. `POST /api/v1/cameras/card/{mac}/fail` marks the test as failed when the camera cannot take the photo.
 
 `POST /api/v1/cameras/card/{mac}/list`
 

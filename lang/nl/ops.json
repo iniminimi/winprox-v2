@@ -72,7 +72,7 @@
         "wifi_silent": "De camera antwoordde niet. Kijk of ze aan deze computer hangt.",
         "wifi_camera_only": "Wifi hoort bij een camera.",
         "wifi_snap": "Testfoto",
-        "wifi_snap_hint": "Eén foto van wat de lens nu ziet. Ze komt via wifi hieronder.",
+        "wifi_snap_hint": "De camera zet één foto op de kaart. WinProx vraagt die daarna op.",
         "wifi_snap_working": "De camera neemt de foto.",
         "wifi_snap_failed": "De camera gaf geen foto. Kijk of ze op het wifi-netwerk zit.",
         "wifi_snap_alt": "Testfoto van de camera",

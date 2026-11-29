@@ -75,6 +75,10 @@ Route::prefix('v1')->group(function () {
         ->middleware('throttle:120,1')
         ->where('mac', '[0-9A-Fa-f]{12}')
         ->name('api.v1.cameras.card.file');
+    Route::post('cameras/card/{mac}/saved', [CameraCardController::class, 'saved'])
+        ->middleware('throttle:120,1')
+        ->where('mac', '[0-9A-Fa-f]{12}')
+        ->name('api.v1.cameras.card.saved');
     Route::post('cameras/card/{mac}/fail', [CameraCardController::class, 'fail'])
         ->middleware('throttle:120,1')
         ->where('mac', '[0-9A-Fa-f]{12}')

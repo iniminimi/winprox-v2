@@ -512,13 +512,14 @@ class Devices extends Component
         $editDevice = $this->editDeviceId !== null
             ? HardwareDevice::query()->find($this->editDeviceId)
             : null;
-        $editCameraPhoto = $editDevice !== null && $editDevice->type === HardwareDeviceType::Camera
+        $editCameraPhotos = $editDevice !== null && $editDevice->type === HardwareDeviceType::Camera
             ? CameraCardFile::query()
                 ->where('hardware_device_id', $editDevice->id)
-                ->where('name', 's0001.jpg')
+                ->where('name', 'like', 'p____.jpg')
                 ->whereNotNull('path')
-                ->first()
-            : null;
+                ->orderBy('name')
+                ->get()
+            : collect();
         $testDevice = $this->cameraTestId !== null
             ? HardwareDevice::query()->find($this->cameraTestId)
             : null;
@@ -545,7 +546,7 @@ class Devices extends Component
             'devices' => $devices,
             'placements' => $placements->handle($devices->getCollection()),
             'editCameraPull' => (string) ($editDevice?->card_pull ?? ''),
-            'editCameraPhoto' => $editCameraPhoto,
+            'editCameraPhotos' => $editCameraPhotos,
             'cameraTestFiles' => $testFiles,
             'cameraTestPull' => (string) ($testDevice?->card_pull ?? ''),
             'cameraCardFiles' => $cardFiles,
