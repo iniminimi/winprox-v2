@@ -54,6 +54,9 @@ Route::prefix('v1')->group(function () {
     Route::post('cameras/box', [CameraClaimController::class, 'box'])
         ->middleware('throttle:30,1')
         ->name('api.v1.cameras.box');
+    Route::post('cameras/enroll', [CameraClaimController::class, 'enroll'])
+        ->middleware('throttle:10,1')
+        ->name('api.v1.cameras.enroll');
     Route::post('cameras/claim', [CameraClaimController::class, 'store'])
         ->middleware('throttle:10,1')
         ->name('api.v1.cameras.claim');
@@ -99,6 +102,9 @@ Route::prefix('v1')->group(function () {
     Route::post('time/clock-displays/sense', [ClockDisplayController::class, 'sense'])
         ->middleware(['clock.display', 'throttle:30,1'])
         ->name('api.v1.time.clock-displays.sense');
+    Route::post('time/clock-displays/camera-ticket', [ClockDisplayController::class, 'cameraTicket'])
+        ->middleware(['clock.display', 'throttle:10,1'])
+        ->name('api.v1.time.clock-displays.camera-ticket');
 
     // No-phone fallback: lettertrie-lijst + PIN-klok achter dezelfde
     // wpclk_-token; PIN-verify + worker-lockout leven in de Action.

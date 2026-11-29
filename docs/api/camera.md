@@ -48,6 +48,40 @@ The camera in the same housing as a clock screen does not get its own pairing co
 
 A paired clock answers `camera_share: true` on its ping when its camera has been silent for a few minutes, so the screen may offer Wi-Fi to a replacement.
 
+`/cameras/box` trusts only MAC addresses and is being replaced by the enrollment below. It keeps working until the new firmware is on all cameras.
+
+## Box enrollment
+
+Each box camera has its own P-256 key pair, made on the device. Its public key is the 65-byte uncompressed point (`04…`), base64. The camera ID shown to people is the first 8 hex characters of `sha256(public key)`, as `ABCD-1234`.
+
+1. The paired screen reads the camera's public key over Bluetooth and asks for a ticket with its `wpclk_` key.
+
+`POST /api/v1/time/clock-displays/camera-ticket`
+
+```json
+{ "public_key": "BHx…" }
+```
+
+```json
+{ "ticket": "wptkt_…", "expires_at": "2026-11-29T21:40:00+00:00", "camera_id": "ABCD-1234" }
+```
+
+The ticket works once, for 10 minutes, for this clock point and this camera key only. Asking again cancels the previous open ticket. `409 camera_present` when another camera with its own key is already paired on this clock point. A camera paired only by MAC may be taken over. `422 camera_key_invalid` for a key that is not a P-256 point.
+
+2. The screen hands the ticket to the camera over Bluetooth. The camera signs `winprox-enroll:<ticket>` (ECDSA, SHA-256, DER) and enrolls.
+
+`POST /api/v1/cameras/enroll`
+
+```json
+{ "ticket": "wptkt_…", "public_key": "BHx…", "signature": "MEUC…", "mac": "E072A1FB4AE4" }
+```
+
+```json
+{ "data": { "camera_key": "wpcam_…", "camera_id": "ABCD-1234" } }
+```
+
+The `camera_key` is returned only here; WinProx keeps its hash. Errors are `422` with `error`: `ticket_invalid` (unknown, used or expired), `signature_invalid` (other key or wrong signature), `camera_elsewhere` (this key belongs to a camera on another clock point). `mac` is only a label. The Wi-Fi password never reaches WinProx.
+
 ## Card
 
 The photos stay on the SD card. A superuser asks for them on Platform → Devices → Card. The camera, once it has Wi-Fi, polls and then posts the files. The MAC in the URL is 12 hex characters and must match the MAC stored on that camera device. WinProx accepts the files only while that request is open. It does not delete the card.

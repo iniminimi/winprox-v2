@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Cameras\BoxCameraShareAction;
+use App\Actions\Cameras\IssueBoxCameraTicketAction;
+use App\Http\Requests\Cameras\IssueBoxCameraTicketRequest;
 use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Time\ListClockDisplayWorkersAction;
 use App\Actions\Time\PinClockFromClockDisplayAction;
@@ -161,6 +163,21 @@ class ClockDisplayController extends Controller
             'camera_share' => app(BoxCameraShareAction::class)->handle($clockPoint),
             ...$this->displayConfig($clockPoint),
         ]);
+    }
+
+    /** Eenmalig ticket voor de camera in de doos; het scherm geeft het via Bluetooth door. */
+    public function cameraTicket(IssueBoxCameraTicketRequest $request, IssueBoxCameraTicketAction $issue): JsonResponse
+    {
+        $clockPoint = $this->linkedPoint($request);
+        if (! $clockPoint instanceof ClockPoint) {
+            return $clockPoint;
+        }
+
+        try {
+            return response()->json($issue->handle($clockPoint, (string) $request->validated('public_key')));
+        } catch (InvalidArgumentException $e) {
+            return response()->json(['error' => $e->getMessage()], $e->getMessage() === 'camera_present' ? 409 : 422);
+        }
     }
 
     private function bluetoothArmed(Request $request): bool
