@@ -287,11 +287,18 @@
                             data-msg-silent="{{ __('ops.devices.wifi_silent') }}"
                             data-msg-snap="{{ __('ops.devices.wifi_snap_working') }}"
                             data-msg-snap-fail="{{ __('ops.devices.wifi_snap_failed') }}"
+                            data-msg-scan="{{ __('ops.devices.wifi_scan_working') }}"
+                            data-msg-scan-empty="{{ __('ops.devices.wifi_scan_empty') }}"
+                            data-msg-scan-fail="{{ __('ops.devices.wifi_scan_fail') }}"
                         >
                             <p class="wp-subhead">{{ __('ops.devices.wifi_title') }}</p>
                             <p class="wp-muted">{{ __('ops.devices.wifi_hint') }}</p>
                             <label class="wp-label" for="ops-edit-wifi-ssid">{{ __('ops.devices.wifi_ssid') }}</label>
                             <input id="ops-edit-wifi-ssid" type="text" class="wp-input" wire:model="wifiSsid" data-wp-camera-ssid maxlength="32" autocomplete="off">
+                            <div class="wp-cluster">
+                                <button type="button" class="btn btn--surface btn--sm" data-wp-camera-scan>{{ __('ops.devices.wifi_scan') }}</button>
+                            </div>
+                            <div wire:ignore data-wp-camera-networks class="wp-cluster"></div>
                             @error('wifiSsid') <p class="wp-error">{{ $message }}</p> @enderror
                             <label class="wp-label" for="ops-edit-wifi-pass">{{ __('ops.devices.wifi_password') }}</label>
                             <input id="ops-edit-wifi-pass" type="password" class="wp-input" wire:model="wifiPassword" data-wp-camera-pass maxlength="63" autocomplete="new-password">

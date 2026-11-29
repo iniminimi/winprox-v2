@@ -34,6 +34,8 @@ it('zet het wifinetwerk op de camera in bewerk', function () {
         ->test(Devices::class)
         ->call('openEdit', $camera->id)
         ->assertSee('data-wp-camera-wifi', false)
+        ->assertSee('data-wp-camera-scan', false)
+        ->assertSee(__('ops.devices.wifi_scan'), false)
         ->assertSee(__('ops.devices.wifi_snap'), false)
         ->set('wifiSsid', 'Kantoor')
         ->set('wifiPassword', 'geheim-wachtwoord')

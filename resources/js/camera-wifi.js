@@ -216,6 +216,127 @@ async function takePhoto(root) {
     }
 }
 
+async function readScan(reader, timeoutMs) {
+    const decoder = new TextDecoder();
+    let buffer = '';
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+        const remaining = deadline - Date.now();
+        const result = await Promise.race([
+            reader.read(),
+            new Promise((resolve) => {
+                setTimeout(() => resolve({ done: false, value: null, timeout: true }), remaining);
+            }),
+        ]);
+        if (result.timeout || result.done) {
+            break;
+        }
+        if (!result.value) {
+            continue;
+        }
+        buffer += decoder.decode(result.value, { stream: true });
+        if (buffer.includes('SCAN_END') || buffer.includes('SCAN_FAIL')) {
+            return buffer;
+        }
+    }
+
+    return buffer;
+}
+
+function networksFromLog(buffer) {
+    const names = [];
+    buffer.split('\n').forEach((line) => {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('SSID ')) {
+            return;
+        }
+        const name = trimmed.slice(5).trim();
+        if (name !== '' && name.length <= 32 && !names.includes(name)) {
+            names.push(name);
+        }
+    });
+
+    return names;
+}
+
+function showNetworks(root, names) {
+    const list = root.querySelector('[data-wp-camera-networks]');
+    const input = root.querySelector('[data-wp-camera-ssid]');
+    if (!list) {
+        return;
+    }
+    list.replaceChildren();
+    names.forEach((name) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn--surface btn--sm';
+        button.textContent = name;
+        button.addEventListener('click', () => {
+            if (input) {
+                input.value = name;
+            }
+            const host = root.closest('[wire\\:id]');
+            if (host && window.Livewire) {
+                window.Livewire.find(host.getAttribute('wire:id'))?.set('wifiSsid', name);
+            }
+        });
+        list.appendChild(button);
+    });
+}
+
+async function scanNetworks(root) {
+    if (!navigator.serial) {
+        setStatus(root, root.dataset.msgUnsupported ?? '');
+        return;
+    }
+
+    let port;
+    try {
+        port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+        await port.open({ baudRate: 115200 });
+    } catch {
+        setStatus(root, root.dataset.msgChoose ?? '');
+        return;
+    }
+
+    setStatus(root, root.dataset.msgScan ?? '');
+    const writer = port.writable.getWriter();
+    const reader = port.readable.getReader();
+    try {
+        await new Promise((resolve) => {
+            setTimeout(resolve, 1500);
+        });
+        await writer.write(new TextEncoder().encode('SCAN\n'));
+        const buffer = await readScan(reader, 12000);
+        const names = buffer.includes('SCAN_END') ? networksFromLog(buffer) : [];
+        showNetworks(root, names);
+        if (!buffer.includes('SCAN_END')) {
+            setStatus(root, root.dataset.msgScanFail ?? '');
+            return;
+        }
+        setStatus(root, names.length === 0 ? (root.dataset.msgScanEmpty ?? '') : '');
+    } finally {
+        writer.releaseLock();
+        reader.releaseLock();
+        await port.close();
+    }
+}
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-wp-camera-scan]');
+    if (!button || button.disabled) {
+        return;
+    }
+    const root = button.closest('[data-wp-camera-wifi]');
+    if (!root) {
+        return;
+    }
+    button.disabled = true;
+    scanNetworks(root).finally(() => {
+        button.disabled = false;
+    });
+});
+
 document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-wp-camera-wifi-send]');
     if (!button || button.disabled) {
