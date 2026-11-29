@@ -43,7 +43,10 @@ it('koppelt een camera en bewaart een kopie alleen als doorsturen aan staat', fu
         ->test(Show::class, ['unit' => $unit])
         ->assertSee('Inkomhal')
         ->assertDontSee('wpcam_')
-        ->call('issueCode');
+        ->call('issueCode')
+        ->assertSee(__('camera.code.hint'), false)
+        ->assertSee('data-wp-camera-pair-send', false)
+        ->assertDontSee(__('screen.code.hint'), false);
 
     $code = $page->get('pairingCode');
     expect($code)->toHaveLength(8);

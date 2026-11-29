@@ -12,8 +12,15 @@
     },
     "code": {
         "title": "Vincular",
-        "hint": "El aparato muestra una pantalla para escribir el código. Después confirma aquí de qué aparato se trata.",
+        "hint": "La cámara no tiene pantalla. Envíe el código a la cámara conectada a este ordenador. Después confirme aquí la solicitud.",
         "issue": "Generar código de vinculación",
+        "send": "Enviar a la cámara",
+        "sent": "La cámara recibió el código.",
+        "nowifi": "La cámara aún no tiene wifi.",
+        "refused": "La cámara no aceptó el código.",
+        "silent": "La cámara no respondió. Compruebe que está conectada a este ordenador.",
+        "choose": "Elija la cámara en la ventana.",
+        "unsupported": "Este navegador no puede elegir una cámara por USB. Use Chrome o Edge.",
         "valid_until": "Válido hasta :time"
     },
     "linked": {

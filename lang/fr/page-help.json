@@ -12,7 +12,7 @@
             "actions": [
                 {
                     "label": "Ajouter un appareil",
-                    "text": "À côté de Voir les exécutants se trouve Ajouter un appareil. Un administrateur voit tous les sites. Une collaboratrice ne voit que les sites qui lui sont attribués. Sans attribution, tous les sites s’appliquent.<br><br>Vous choisissez une pointeuse, un écran de local ou une caméra. Ensuite vous choisissez d’abord le site, puis l’unit. Une pointeuse appartient à un Clock Point de ce site. Si le site n’en a pas encore, ce Clock Point est créé.<br><br>Vous recevez un code. Le technicien le saisit sur l’appareil. Quand l’appareil demande à se relier, vous confirmez dans la même fenêtre. Le code vaut environ 10 minutes."
+                    "text": "À côté de Voir les exécutants se trouve Ajouter un appareil. Un administrateur voit tous les sites. Une collaboratrice ne voit que les sites qui lui sont attribués. Sans attribution, tous les sites s’appliquent.<br><br>Vous choisissez une pointeuse, un écran de local ou une caméra. Ensuite vous choisissez d’abord le site, puis l’unit. Une pointeuse appartient à un Clock Point de ce site. Si le site n’en a pas encore, ce Clock Point est créé.<br><br>Vous recevez un code. Sur une pointeuse ou un écran de local, le technicien le saisit sur l’écran. Pour une caméra, vous envoyez le code à la caméra branchée sur cet ordinateur. Quand l’appareil demande à se relier, vous confirmez dans la même fenêtre. Le code vaut environ 10 minutes."
                 },
                 {
                     "label": "Accès rapide à une action",
@@ -1939,7 +1939,7 @@
                 },
                 {
                     "label": "Coupler",
-                    "text": "<strong>Générer un code de couplage</strong> crée un code à usage unique. Saisissez-le sur la caméra. La demande apparaît ici. Confirmez seulement si vous êtes sûr que c’est votre appareil. La clé va uniquement à l’appareil, pas sur cet écran."
+                    "text": "<strong>Générer un code de couplage</strong> crée un code à usage unique. La caméra n’a pas d’écran. <strong>Envoyer à la caméra</strong> met le code sur la caméra branchée à cet ordinateur. La demande apparaît ici. Confirmez seulement si vous êtes sûr que c’est votre appareil. La clé va uniquement à l’appareil, pas sur cet écran."
                 },
                 {
                     "label": "Détacher",
@@ -2075,7 +2075,7 @@
                 },
                 {
                     "label": "Ajouter une caméra",
-                    "text": "Sur le lieu, à l’unité, choisissez <strong>Caméra</strong>. Elle peut accompagner un écran, ou être seule.<br><br>Les photos restent sur la carte dans l’appareil. Activez le <strong>transfert</strong> si vous voulez voir des copies dans WinProx. Seul un administrateur voit ces photos. Elles restent 30 jours. WinProx n’efface pas la carte.<br><br>Vous la couplez avec un code saisi sur la caméra et confirmé ici. Détacher arrête le transfert."
+                    "text": "Sur le lieu, à l’unité, choisissez <strong>Caméra</strong>. Elle peut accompagner un écran, ou être seule.<br><br>Les photos restent sur la carte dans l’appareil. Activez le <strong>transfert</strong> si vous voulez voir des copies dans WinProx. Seul un administrateur voit ces photos. Elles restent 30 jours. WinProx n’efface pas la carte.<br><br>Vous la couplez en envoyant le code à la caméra branchée sur cet ordinateur, et en le confirmant ici. La caméra n’a pas d’écran. Détacher arrête le transfert."
                 }
             ]
         },

@@ -23,3 +23,4 @@ import './sense-scale';
 import './wp-flip-clock';
 import './wp-intent-tiles';
 import './camera-wifi';
+import './camera-pair';

@@ -845,7 +845,7 @@ Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm
 - Foto’s blijven op de micro-SD in het toestel. **Doorsturen** uit = geen kopie in WinProx. Aan = het toestel mag JPEG/PNG/WebP posten (max. `config/camera.php` `max_upload_kb`, standaard 8 MB).
 - Kopieën op de privé-disk `local`, pad `cameras/{tenant}/{camera}/…`. Geen publieke URL. Alleen de beheerder streamt ze via `cameras.photos.show`.
 - Bewaartermijn **30 dagen** (`camera.retention_days`), daarna `winprox:retention-prune`. Wissen van de unit of de tenant verwijdert de bestanden ook. De SD-kaart wordt niet aangeraakt.
-- Koppelen zoals een scherm: eenmalige code, bevestigen in beheer, sleutel `wpcam_…` alleen in de claim-status voor het toestel. Nooit in de beheer-HTML. Loskoppelen zet doorsturen uit en trekt de sleutel in. Al ontvangen foto’s blijven tot de bewaartermijn.
+- Koppelen: eenmalige code, bevestigen in beheer. De camera heeft geen scherm. **Stuur naar de camera** schrijft de code via USB naar de XIAO aan deze computer; die meldt zich daarna bij WinProx. Sleutel `wpcam_…` alleen in de claim-status voor het toestel. Nooit in de beheer-HTML. Loskoppelen zet doorsturen uit en trekt de sleutel in. Al ontvangen foto’s blijven tot de bewaartermijn.
 - `POST /api/v1/cameras/claim`, `GET /api/v1/cameras/claim-status/{token}`, `GET /api/v1/cameras/status` en `POST /api/v1/cameras/photos` met `X-WinProx-Camera-Key`. Zie `docs/api/camera.md`.
 - Geen melding, geen taak, geen herkenning, geen livebeeld, geen mail, niet op het QR-portaal.
 

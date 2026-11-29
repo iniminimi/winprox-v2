@@ -26,25 +26,42 @@
     </x-wp-settings-section>
 
     <x-wp-settings-section :title="__('camera.code.title')">
-        <p class="wp-muted">{{ __('camera.code.hint') }}</p>
         @php
             $shown = $pairingCode ?? ($camera->hasOpenCode() ? $camera->pairing_code : null);
         @endphp
+        <div
+            data-wp-camera-pair
+            @if ($shown) data-code="{{ $shown }}" @endif
+            data-msg-sent="{{ __('camera.code.sent') }}"
+            data-msg-nowifi="{{ __('camera.code.nowifi') }}"
+            data-msg-refused="{{ __('camera.code.refused') }}"
+            data-msg-silent="{{ __('camera.code.silent') }}"
+            data-msg-choose="{{ __('camera.code.choose') }}"
+            data-msg-unsupported="{{ __('camera.code.unsupported') }}"
+        >
+        <p class="wp-muted">{{ __('camera.code.hint') }}</p>
         @if ($shown)
             <p class="wp-display-code">{{ substr($shown, 0, 4) }}-{{ substr($shown, 4) }}</p>
             @if ($camera->pairing_expires_at)
                 <p class="wp-muted">{{ __('camera.code.valid_until', ['time' => $camera->pairing_expires_at->format('H:i')]) }}</p>
             @endif
         @endif
+        <p class="wp-muted" data-wp-camera-pair-status hidden></p>
         <div class="wp-cluster">
             <button type="button" class="btn btn--primary btn--sm" wire:click="issueCode">
                 {{ __('camera.code.issue') }}
             </button>
+            @if ($shown)
+                <button type="button" class="btn btn--surface btn--sm" data-wp-camera-pair-send>
+                    {{ __('camera.code.send') }}
+                </button>
+            @endif
             @if ($camera->isLinked())
                 <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmUnlink', true)">
                     {{ __('camera.linked.unlink') }}
                 </button>
             @endif
+        </div>
         </div>
     </x-wp-settings-section>
 

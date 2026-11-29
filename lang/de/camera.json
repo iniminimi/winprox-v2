@@ -12,8 +12,15 @@
     },
     "code": {
         "title": "Koppeln",
-        "hint": "Das Gerät zeigt einen Bildschirm, um den Code einzugeben. Danach bestätigen Sie hier, welches Gerät es ist.",
+        "hint": "Die Kamera hat keinen Bildschirm. Senden Sie den Code an die Kamera an diesem Computer. Danach bestätigen Sie die Anfrage hier.",
         "issue": "Kopplungscode erzeugen",
+        "send": "An die Kamera senden",
+        "sent": "Die Kamera hat den Code empfangen.",
+        "nowifi": "Die Kamera hat noch kein WLAN.",
+        "refused": "Die Kamera hat den Code nicht angenommen.",
+        "silent": "Die Kamera hat nicht geantwortet. Prüfen Sie, ob sie an diesem Computer hängt.",
+        "choose": "Wählen Sie die Kamera im Fenster.",
+        "unsupported": "Dieser Browser kann keine Kamera an USB wählen. Nutzen Sie Chrome oder Edge.",
         "valid_until": "Gültig bis :time"
     },
     "linked": {

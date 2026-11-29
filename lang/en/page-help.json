@@ -12,7 +12,7 @@
             "actions": [
                 {
                     "label": "Add a device",
-                    "text": "Next to View workers is Add a device. An administrator sees every location. An employee sees only the locations assigned to her. With no assignment, every location applies.<br><br>You choose a time clock, a room screen or a camera. Then you choose the location first and the unit after that. A time clock belongs to a Clock Point at that location. If the location does not have one yet, that Clock Point is created.<br><br>You receive a code. The technician types it on the device. When the device asks to link, you confirm in the same window. The code lasts about 10 minutes."
+                    "text": "Next to View workers is Add a device. An administrator sees every location. An employee sees only the locations assigned to her. With no assignment, every location applies.<br><br>You choose a time clock, a room screen or a camera. Then you choose the location first and the unit after that. A time clock belongs to a Clock Point at that location. If the location does not have one yet, that Clock Point is created.<br><br>You receive a code. On a time clock or a room screen, the technician types it on the screen. For a camera, you send the code to the camera plugged into this computer. When the device asks to link, you confirm in the same window. The code lasts about 10 minutes."
                 },
                 {
                     "label": "Quick actions",
@@ -1935,7 +1935,7 @@
                 },
                 {
                     "label": "Pairing",
-                    "text": "<strong>Generate pairing code</strong> makes a one-time code. Type it on the camera. The request appears here. Confirm only when you are sure it is your device. The key goes only to the device, not to this screen."
+                    "text": "<strong>Generate pairing code</strong> makes a one-time code. The camera has no screen. <strong>Send to the camera</strong> puts the code on the camera plugged into this computer. The request appears here. Confirm only when you are sure it is your device. The key goes only to the device, not to this screen."
                 },
                 {
                     "label": "Unlink",
@@ -2071,7 +2071,7 @@
                 },
                 {
                     "label": "Add a camera",
-                    "text": "On the location, at the unit, choose <strong>Camera</strong>. That can sit next to a screen, or without a screen.<br><br>Photos stay on the card in the device. Turn <strong>Forwarding</strong> on if you want to see copies in WinProx. Only an administrator sees those photos. They stay for 30 days. WinProx does not wipe the card.<br><br>You pair it with a code you type on the camera and confirm here. Unlink stops forwarding."
+                    "text": "On the location, at the unit, choose <strong>Camera</strong>. That can sit next to a screen, or without a screen.<br><br>Photos stay on the card in the device. Turn <strong>Forwarding</strong> on if you want to see copies in WinProx. Only an administrator sees those photos. They stay for 30 days. WinProx does not wipe the card.<br><br>You pair it by sending the code to the camera plugged into this computer, and confirming it here. The camera has no screen. Unlink stops forwarding."
                 }
             ]
         },

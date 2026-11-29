@@ -55,6 +55,7 @@ php artisan migrate --force --path=database/migrations/2026_11_28_162200_add_scr
 php artisan migrate --force --path=database/migrations/2026_11_28_190000_add_wifi_to_cameras.php
 php artisan migrate --force --path=database/migrations/2026_11_29_001600_move_camera_wifi_to_platform.php
 php artisan migrate --force --path=database/migrations/2026_11_29_004600_add_wifi_to_hardware_devices.php
+php artisan migrate --force --path=database/migrations/2026_11_29_011000_ensure_wifi_columns_on_hardware_devices.php
 php artisan schedule:clear-cache
 php artisan optimize:clear
 php artisan config:cache

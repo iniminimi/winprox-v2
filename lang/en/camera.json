@@ -12,8 +12,15 @@
     },
     "code": {
         "title": "Pairing",
-        "hint": "The device shows a screen to enter the code. You then confirm here which device it is.",
+        "hint": "The camera has no screen. Send the code to the camera plugged into this computer. Then confirm the request here.",
         "issue": "Generate pairing code",
+        "send": "Send to the camera",
+        "sent": "The camera received the code.",
+        "nowifi": "The camera has no Wi-Fi yet.",
+        "refused": "The camera did not accept the code.",
+        "silent": "The camera did not answer. Check that it is plugged into this computer.",
+        "choose": "Choose the camera in the window.",
+        "unsupported": "This browser cannot pick a camera on USB. Use Chrome or Edge.",
         "valid_until": "Valid until :time"
     },
     "linked": {

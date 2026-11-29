@@ -12,8 +12,15 @@
     },
     "code": {
         "title": "Collegare",
-        "hint": "L’apparecchio mostra una schermata per inserire il codice. Poi confermate qui di quale apparecchio si tratta.",
+        "hint": "La telecamera non ha uno schermo. Inviate il codice alla telecamera collegata a questo computer. Poi confermate qui la richiesta.",
         "issue": "Genera codice di collegamento",
+        "send": "Invia alla telecamera",
+        "sent": "La telecamera ha ricevuto il codice.",
+        "nowifi": "La telecamera non ha ancora il Wi-Fi.",
+        "refused": "La telecamera non ha accettato il codice.",
+        "silent": "La telecamera non ha risposto. Controllate che sia collegata a questo computer.",
+        "choose": "Scegliete la telecamera nella finestra.",
+        "unsupported": "Questo browser non può scegliere una telecamera su USB. Usate Chrome o Edge.",
         "valid_until": "Valido fino alle :time"
     },
     "linked": {

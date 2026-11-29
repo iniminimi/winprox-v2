@@ -12,7 +12,7 @@ The admin screen never shows the device key.
 { "code": "ABCD-EFGH", "device_hint": "XIAO-hal" }
 ```
 
-`code` is the one-time code from the camera page. `device_hint` is a short name of the device, at most 64 characters.
+`code` is the one-time code from the camera page. The camera has no screen. The desktop sends that code over USB to the camera on this computer, and the camera posts it here. `device_hint` is a short name of the device, at most 64 characters.
 
 The response is `{ "data": { "claim_token", "status": "pending" } }`.
 

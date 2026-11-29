@@ -12,8 +12,15 @@
     },
     "code": {
         "title": "Coupler",
-        "hint": "L’appareil affiche un écran pour saisir le code. Vous confirmez ensuite ici de quel appareil il s’agit.",
+        "hint": "La caméra n’a pas d’écran. Envoyez le code à la caméra branchée sur cet ordinateur. Vous confirmez ensuite la demande ici.",
         "issue": "Générer un code de couplage",
+        "send": "Envoyer à la caméra",
+        "sent": "La caméra a reçu le code.",
+        "nowifi": "La caméra n’a pas encore de Wi-Fi.",
+        "refused": "La caméra n’a pas accepté le code.",
+        "silent": "La caméra n’a pas répondu. Vérifiez qu’elle est branchée sur cet ordinateur.",
+        "choose": "Choisissez la caméra dans la fenêtre.",
+        "unsupported": "Ce navigateur ne peut pas choisir une caméra sur USB. Utilisez Chrome ou Edge.",
         "valid_until": "Valable jusqu’à :time"
     },
     "linked": {

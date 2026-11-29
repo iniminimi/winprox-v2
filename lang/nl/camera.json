@@ -12,8 +12,15 @@
     },
     "code": {
         "title": "Koppelen",
-        "hint": "Het toestel toont een scherm om de code in te toetsen. Daarna bevestigt u hier welk toestel het is.",
+        "hint": "De camera heeft geen scherm. Stuur de code naar de camera die aan deze computer hangt. Daarna bevestigt u hier de aanvraag.",
         "issue": "Genereer koppelcode",
+        "send": "Stuur naar de camera",
+        "sent": "De camera heeft de code ontvangen.",
+        "nowifi": "De camera heeft nog geen wifi.",
+        "refused": "De camera nam de code niet aan.",
+        "silent": "De camera antwoordde niet. Kijk of ze aan deze computer hangt.",
+        "choose": "Kies de camera in het venster.",
+        "unsupported": "Deze browser kan geen camera op USB kiezen. Gebruik Chrome of Edge.",
         "valid_until": "Geldig tot :time"
     },
     "linked": {

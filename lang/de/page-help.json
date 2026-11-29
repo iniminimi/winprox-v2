@@ -12,7 +12,7 @@
             "actions": [
                 {
                     "label": "Gerät hinzufügen",
-                    "text": "Neben Ausführende ansehen steht Gerät hinzufügen. Ein Administrator sieht alle Standorte. Eine Mitarbeiterin sieht nur die Standorte, die ihr zugewiesen sind. Ohne Zuweisung gelten alle Standorte.<br><br>Sie wählen eine Stechuhr, einen Raumbildschirm oder eine Kamera. Danach wählen Sie zuerst den Standort und dann die Unit. Eine Stechuhr gehört zu einem Clock Point an diesem Standort. Hat der Standort noch keinen, wird dieser Clock Point angelegt.<br><br>Sie erhalten einen Code. Der Techniker gibt ihn am Gerät ein. Wenn das Gerät um eine Verbindung bittet, bestätigen Sie das im selben Fenster. Der Code gilt etwa 10 Minuten."
+                    "text": "Neben Ausführende ansehen steht Gerät hinzufügen. Ein Administrator sieht alle Standorte. Eine Mitarbeiterin sieht nur die Standorte, die ihr zugewiesen sind. Ohne Zuweisung gelten alle Standorte.<br><br>Sie wählen eine Stechuhr, einen Raumbildschirm oder eine Kamera. Danach wählen Sie zuerst den Standort und dann die Unit. Eine Stechuhr gehört zu einem Clock Point an diesem Standort. Hat der Standort noch keinen, wird dieser Clock Point angelegt.<br><br>Sie erhalten einen Code. An einer Stechuhr oder einem Raumbildschirm gibt der Techniker ihn auf dem Bildschirm ein. Bei einer Kamera senden Sie den Code an die Kamera an diesem Computer. Wenn das Gerät um eine Verbindung bittet, bestätigen Sie das im selben Fenster. Der Code gilt etwa 10 Minuten."
                 },
                 {
                     "label": "Schnell zu einer Aktion",
@@ -1935,7 +1935,7 @@
                 },
                 {
                     "label": "Koppeln",
-                    "text": "<strong>Kopplungscode erzeugen</strong> macht einen einmaligen Code. Tippen Sie ihn auf der Kamera ein. Die Anfrage erscheint hier. Bestätigen Sie erst, wenn Sie sicher sind, dass es Ihr Gerät ist. Der Schlüssel geht nur an das Gerät, nicht auf diesen Bildschirm."
+                    "text": "<strong>Kopplungscode erzeugen</strong> macht einen einmaligen Code. Die Kamera hat keinen Bildschirm. <strong>An die Kamera senden</strong> setzt den Code auf die Kamera an diesem Computer. Die Anfrage erscheint hier. Bestätigen Sie erst, wenn Sie sicher sind, dass es Ihr Gerät ist. Der Schlüssel geht nur an das Gerät, nicht auf diesen Bildschirm."
                 },
                 {
                     "label": "Trennen",
@@ -2071,7 +2071,7 @@
                 },
                 {
                     "label": "Eine Kamera hinzufügen",
-                    "text": "Am Standort, bei der Unit, wählen Sie <strong>Kamera</strong>. Das kann neben einem Display stehen, oder ohne Display.<br><br>Die Fotos bleiben auf der Karte im Gerät. Schalten Sie <strong>Weiterleiten</strong> ein, wenn Sie Kopien in WinProx sehen wollen. Nur ein Administrator sieht diese Fotos. Sie bleiben 30 Tage. WinProx löscht die Karte nicht.<br><br>Sie koppeln sie mit einem Code, den Sie auf der Kamera eintippen und hier bestätigen. Trennen stoppt das Weiterleiten."
+                    "text": "Am Standort, bei der Unit, wählen Sie <strong>Kamera</strong>. Das kann neben einem Display stehen, oder ohne Display.<br><br>Die Fotos bleiben auf der Karte im Gerät. Schalten Sie <strong>Weiterleiten</strong> ein, wenn Sie Kopien in WinProx sehen wollen. Nur ein Administrator sieht diese Fotos. Sie bleiben 30 Tage. WinProx löscht die Karte nicht.<br><br>Sie koppeln sie, indem Sie den Code an die Kamera an diesem Computer senden und ihn hier bestätigen. Die Kamera hat keinen Bildschirm. Trennen stoppt das Weiterleiten."
                 }
             ]
         },

@@ -82,7 +82,24 @@
                             @if ($validUntil)
                                 <p class="wp-muted">{{ __('dashboard.add_device.valid_until', ['time' => $validUntil]) }}</p>
                             @endif
-                            <p class="wp-muted">{{ __('dashboard.add_device.code_hint') }}</p>
+                            @if ($deviceType === 'camera')
+                                <div
+                                    data-wp-camera-pair
+                                    data-code="{{ str_replace('-', '', $code) }}"
+                                    data-msg-sent="{{ __('camera.code.sent') }}"
+                                    data-msg-nowifi="{{ __('camera.code.nowifi') }}"
+                                    data-msg-refused="{{ __('camera.code.refused') }}"
+                                    data-msg-silent="{{ __('camera.code.silent') }}"
+                                    data-msg-choose="{{ __('camera.code.choose') }}"
+                                    data-msg-unsupported="{{ __('camera.code.unsupported') }}"
+                                >
+                                    <p class="wp-muted">{{ __('camera.code.hint') }}</p>
+                                    <p class="wp-muted" data-wp-camera-pair-status hidden></p>
+                                    <button type="button" class="btn btn--surface btn--sm" data-wp-camera-pair-send>{{ __('camera.code.send') }}</button>
+                                </div>
+                            @else
+                                <p class="wp-muted">{{ __('dashboard.add_device.code_hint') }}</p>
+                            @endif
                         @endif
 
                         @if ($pending)
