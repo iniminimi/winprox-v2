@@ -66,6 +66,18 @@ The `camera_key` is returned only here; WinProx keeps its hash. Errors are `422`
 
 A paired clock answers `camera_share: true` on its ping while its clock point has no camera with its own key (none yet, unlinked, or one paired by MAC with old firmware). The screen then offers Wi-Fi and a ticket again. A camera that is only silent does not reopen this. The camera checks in every minute with `GET /api/v1/cameras/status`; a `401` there means it was unlinked, and it forgets its pairing so the screen can enroll it again.
 
+## Box photos
+
+Box camera photos stay on the camera's SD card, encrypted, until a tenant administrator requests them in WinProx. The enroll response and `GET /api/v1/cameras/status` carry `photo_key`: the server's P-256 public key (65-byte point, base64). Each photo is sealed for that key:
+
+`"WPX1"` | ephemeral public key (65) | IV (12) | GCM tag (16) | AES-256-GCM ciphertext, with key `sha256(ECDH(ephemeral, server) || "wpx-photo-v1")` and AAD `"WPX1"`.
+
+Only the server can open a photo; the camera cannot read its own card back. While a request is open (15 minutes), `status` answers `"pull": "photos"` and the camera uploads its sealed files:
+
+`POST /api/v1/cameras/box-photos` (multipart, `X-WinProx-Camera-Key`): `photo` (the sealed file), `name` (the file name on the card).
+
+`201` stored, `200` with `stored: false` for a name already received, `409 not_requested` without an open request, `409 not_encrypted` for anything that is not sealed. WinProx keeps the sealed file, opens it only in memory when an administrator views it, logs every request and every view in the audit log, and deletes the photos after 24 hours.
+
 ## Card
 
 The photos stay on the SD card. A superuser asks for them on Platform → Devices → Card. The camera, once it has Wi-Fi, polls and then posts the files. The MAC in the URL is 12 hex characters and must match the MAC stored on that camera device. WinProx accepts the files only while that request is open. It does not delete the card.

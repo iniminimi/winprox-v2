@@ -68,6 +68,9 @@ Route::prefix('v1')->group(function () {
     Route::post('cameras/photos', [CameraPhotoController::class, 'store'])
         ->middleware(['camera.device', 'throttle:30,1'])
         ->name('api.v1.cameras.photos.store');
+    Route::post('cameras/box-photos', [CameraPhotoController::class, 'storeBox'])
+        ->middleware(['camera.device', 'throttle:120,1,camera-box-photos'])
+        ->name('api.v1.cameras.box-photos.store');
     Route::get('cameras/card/{mac}', [CameraCardController::class, 'show'])
         ->middleware('throttle:120,1')
         ->where('mac', '[0-9A-Fa-f]{12}')

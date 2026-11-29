@@ -17,6 +17,7 @@ Schedule::command('winprox:time-remind-clock-out')->everyFiveMinutes()->withoutO
 Schedule::command('winprox:time-finalize-qr-grace')->dailyAt('04:15');
 Schedule::command('winprox:time-expire-clock-display-claims')->hourly();
 Schedule::command('winprox:retention-prune')->dailyAt('03:30');
+Schedule::command('winprox:camera-photos-prune')->hourly();
 Schedule::command('winprox:tenant-purge-maintenance')->dailyAt('08:00');
 Schedule::command('marketing:process-promo-bounces --limit=80')
     ->everyFiveMinutes()

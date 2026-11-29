@@ -58,6 +58,7 @@ final class CollectTenantPurgeCountsAction
         'tenant_time_archives',
         'cameras',
         'camera_claims',
+        'camera_enrollment_tickets',
         'camera_photos',
         'unit_album_photos',
         'unit_album_recipients',

@@ -60,6 +60,14 @@ final class CameraPublicKey
         return openssl_verify($message, $signature, $this->pem(), OPENSSL_ALGO_SHA256) === 1;
     }
 
+    public function openssl(): \OpenSSLAsymmetricKey
+    {
+        $key = openssl_pkey_get_public($this->pem());
+        assert($key !== false);
+
+        return $key;
+    }
+
     private function pem(): string
     {
         $der = hex2bin(self::SPKI_PREFIX).$this->raw;

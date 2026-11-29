@@ -35,6 +35,14 @@
         "confirm": "Collegare",
         "deny": "Rifiutare"
     },
+    "box": {
+        "title": "Foto della telecamera",
+        "hint": "La telecamera conserva le foto cifrate sulla scheda. Richiedile per vederle qui. Ogni richiesta e ogni foto vista viene registrata. Restano qui :hours ore.",
+        "request": "Richiedi foto",
+        "requested": "Richieste :time. La telecamera le invia entro pochi minuti.",
+        "empty": "Nessuna foto recuperata finora.",
+        "admin_only": "Solo un amministratore può richiedere e vedere le foto della telecamera."
+    },
     "photos": {
         "title": "Foto",
         "empty": "Ancora nessuna copia. La telecamera tiene le foto sulla scheda e le invia solo se l’inoltro è acceso e c’è il Wi-Fi.",

@@ -271,6 +271,9 @@
                     @endif
                 </p>
             </div>
+            @if ($point->boxCamera?->isLinked() && $point->boxCamera->key_fingerprint)
+                <livewire:cameras.box-photos :clock-point-id="$point->id" :key="'box-photos-'.$point->id" />
+            @endif
         @endif
 
         @if ($pairHistory->isNotEmpty())

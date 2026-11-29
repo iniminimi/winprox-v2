@@ -37,7 +37,15 @@ class CameraPolicy
         return $this->viewAny($user)
             && $this->sameTenant($photo->tenant_id)
             && $photo->camera !== null
-            && $this->placeAllowed($user, $photo->camera);
+            && $this->placeAllowed($user, $photo->camera)
+            && ($photo->camera->clock_point_id === null || $user->isAdmin());
+    }
+
+    /** Foto's van de camera in de doos: alleen een beheerder van de tenant, geen superuser. */
+    public function requestPhotos(User $user, Camera $camera): bool
+    {
+        return $user->isAdmin()
+            && $this->update($user, $camera);
     }
 
     private function allowed(User $user): bool
@@ -56,8 +64,8 @@ class CameraPolicy
 
     private function placeAllowed(User $user, Camera $camera): bool
     {
-        $camera->loadMissing('unit');
-        $locationId = $camera->unit?->location_id;
+        $camera->loadMissing(['unit', 'clockPoint']);
+        $locationId = $camera->unit?->location_id ?? $camera->clockPoint?->location_id;
 
         return $locationId !== null
             ? $user->canAccessLocation((int) $locationId)

@@ -35,6 +35,14 @@
         "confirm": "Vincular",
         "deny": "Rechazar"
     },
+    "box": {
+        "title": "Fotos de la cámara",
+        "hint": "La cámara guarda sus fotos cifradas en la tarjeta. Solicítelas para verlas aquí. Cada solicitud y cada foto vista queda registrada. Se quedan aquí :hours horas.",
+        "request": "Solicitar fotos",
+        "requested": "Solicitado :time. La cámara las envía en unos minutos.",
+        "empty": "Aún no se han recuperado fotos.",
+        "admin_only": "Solo un administrador puede solicitar y ver las fotos de la cámara."
+    },
     "photos": {
         "title": "Fotos",
         "empty": "Aún no hay copias. La cámara guarda las fotos en la tarjeta y solo las envía si el reenvío está activado y hay wifi.",

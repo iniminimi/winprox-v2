@@ -1,0 +1,129 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Actions\Retention\PruneCameraPhotosAction;
+use App\Livewire\Cameras\BoxPhotos;
+use App\Models\AuditLog;
+use App\Models\Camera;
+use App\Models\CameraPhoto;
+use App\Models\ClockPoint;
+use App\Models\User;
+use App\Support\Tenancy;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
+
+afterEach(function () {
+    Tenancy::forget();
+    @unlink((string) config('camera.photo_key_path'));
+});
+
+beforeEach(function () {
+    Storage::fake('local');
+    config(['camera.photo_key_path' => storage_path('framework/testing/camera-photo-key-'.getmypid().'.pem')]);
+});
+
+/** Versleutelt zoals de camera: tijdelijke P-256-sleutel, ECDH met de server, AES-256-GCM. */
+function boxCameraSeal(string $jpeg, string $serverPublicB64): string
+{
+    $eph = cameraKeypair();
+    $server = \App\Support\Cameras\CameraPublicKey::fromBase64($serverPublicB64)->openssl();
+    $shared = openssl_pkey_derive($server, $eph['private'], 32);
+    $key = hash('sha256', $shared.'wpx-photo-v1', true);
+    $iv = random_bytes(12);
+    $ct = openssl_encrypt($jpeg, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag, 'WPX1', 16);
+
+    return 'WPX1'.base64_decode($eph['public']).$iv.$tag.$ct;
+}
+
+/** Klokscherm met een ingeschreven camera in de doos; geeft punt, camerasleutel en fotosleutel terug. */
+function enrolledBoxCamera(): array
+{
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    Tenancy::forget();
+    $pair = cameraKeypair();
+
+    $ticket = test()->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $pair['public'],
+    ], ['X-WinProx-Clock-Key' => $token])->json('ticket');
+    $data = test()->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $pair['public'],
+        'signature' => cameraSign($pair, 'winprox-enroll:'.$ticket),
+    ])->assertOk()->json('data');
+
+    return [$point, $data['camera_key'], $data['photo_key']];
+}
+
+it('laat een beheerder de foto\'s van de camera in de doos versleuteld opvragen en bekijken', function () {
+    [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
+    $admin = User::factory()->admin()->create(['tenant_id' => $point->tenant_id]);
+    $jpeg = "\xFF\xD8\xFF\xE0".random_bytes(64)."\xFF\xD9";
+    $headers = ['X-WinProx-Camera-Key' => $cameraKey];
+
+    // Zonder opvraging stuurt de camera niets.
+    expect($this->getJson(route('api.v1.cameras.status'), $headers)->json('data.pull'))->toBeNull();
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => 'p0001.wpx',
+        'photo' => UploadedFile::fake()->createWithContent('p0001.wpx', boxCameraSeal($jpeg, $photoKey)),
+    ], $headers)->assertStatus(409)->assertJsonPath('error', 'not_requested');
+
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['clockPointId' => $point->id])
+        ->assertSee(__('camera.box.request'))
+        ->call('requestPhotos');
+    Tenancy::forget();
+    expect(AuditLog::query()->where('action', 'camera.photos_requested')->count())->toBe(1);
+
+    $status = $this->getJson(route('api.v1.cameras.status'), $headers)->assertOk()->json('data');
+    expect($status['pull'])->toBe('photos')->and($status['photo_key'])->toBe($photoKey);
+
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => 'p0002.wpx',
+        'photo' => UploadedFile::fake()->createWithContent('p0002.wpx', $jpeg),
+    ], $headers)->assertStatus(409)->assertJsonPath('error', 'not_encrypted');
+
+    $sealed = boxCameraSeal($jpeg, $photoKey);
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => 'p0001.wpx',
+        'photo' => UploadedFile::fake()->createWithContent('p0001.wpx', $sealed),
+    ], $headers)->assertCreated();
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => 'p0001.wpx',
+        'photo' => UploadedFile::fake()->createWithContent('p0001.wpx', $sealed),
+    ], $headers)->assertOk()->assertJsonPath('data.stored', false);
+
+    $photo = CameraPhoto::query()->withoutGlobalScopes()->sole();
+    expect($photo->encrypted)->toBeTrue()
+        ->and(Storage::disk('local')->get($photo->path))->toStartWith('WPX1')
+        ->and(Storage::disk('local')->get($photo->path))->not->toContain($jpeg);
+
+    $this->actingAs($admin)->get(route('cameras.photos.show', $photo))
+        ->assertOk()
+        ->assertHeader('Cache-Control', 'max-age=0, no-store, private');
+    expect($this->actingAs($admin)->get(route('cameras.photos.show', $photo))->getContent())->toBe($jpeg);
+    expect(AuditLog::query()->where('action', 'camera.photo_viewed')->count())->toBe(2);
+
+    // Een medewerker ziet ze niet.
+    $employee = User::factory()->create(['tenant_id' => $point->tenant_id, 'role' => User::ROLE_EMPLOYEE]);
+    $this->actingAs($employee)->get(route('cameras.photos.show', $photo))->assertForbidden();
+
+    // Na 24 uur zijn ze weg.
+    $this->travel(25)->hours();
+    app(PruneCameraPhotosAction::class)->handle();
+    expect(CameraPhoto::query()->withoutGlobalScopes()->count())->toBe(0);
+});
+
+it('toont aan een andere gebruiker dan de beheerder geen foto\'s', function () {
+    [$point] = enrolledBoxCamera();
+    $superuser = User::factory()->superuser()->create();
+    Tenancy::actAs($point->tenant_id);
+    $camera = Camera::query()->where('clock_point_id', $point->id)->sole();
+
+    expect($superuser->can('requestPhotos', $camera))->toBeFalse();
+    expect(ClockPoint::query()->find($point->id)->boxCamera?->is($camera))->toBeTrue();
+});

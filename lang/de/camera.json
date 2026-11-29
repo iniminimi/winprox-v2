@@ -35,6 +35,14 @@
         "confirm": "Koppeln",
         "deny": "Ablehnen"
     },
+    "box": {
+        "title": "Fotos der Kamera",
+        "hint": "Die Kamera speichert ihre Fotos verschlüsselt auf der Karte. Fordern Sie sie an, um sie hier anzusehen. Jede Anforderung und jedes angesehene Foto wird protokolliert. Sie bleiben hier :hours Stunden.",
+        "request": "Fotos anfordern",
+        "requested": "Angefordert :time. Die Kamera sendet sie in wenigen Minuten.",
+        "empty": "Noch keine Fotos abgerufen.",
+        "admin_only": "Nur ein Administrator kann die Fotos der Kamera anfordern und ansehen."
+    },
     "photos": {
         "title": "Fotos",
         "empty": "Noch keine Kopien. Die Kamera behält Fotos auf der Karte und sendet sie nur, wenn Weiterleiten an ist und WLAN da ist.",

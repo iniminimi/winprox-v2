@@ -35,6 +35,14 @@
         "confirm": "Pair",
         "deny": "Refuse"
     },
+    "box": {
+        "title": "Camera photos",
+        "hint": "The camera keeps its photos encrypted on the card. Request them to view them here. Every request and every photo viewed is logged. They stay here for :hours hours.",
+        "request": "Request photos",
+        "requested": "Requested :time. The camera sends them within a few minutes.",
+        "empty": "No photos fetched yet.",
+        "admin_only": "Only an administrator can request and view the camera photos."
+    },
     "photos": {
         "title": "Photos",
         "empty": "No copies yet. The camera keeps photos on the card and sends them only when forwarding is on and there is Wi-Fi.",

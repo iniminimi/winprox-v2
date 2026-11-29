@@ -35,6 +35,14 @@
         "confirm": "Koppelen",
         "deny": "Weigeren"
     },
+    "box": {
+        "title": "Foto's van de camera",
+        "hint": "De camera bewaart haar foto's versleuteld op de kaart. Vraag ze op om ze hier te bekijken. Elke opvraging en elke bekeken foto wordt gelogd. Hier blijven ze :hours uur.",
+        "request": "Foto's opvragen",
+        "requested": "Opgevraagd :time. De camera stuurt ze binnen enkele minuten.",
+        "empty": "Nog geen foto's opgehaald.",
+        "admin_only": "Alleen een beheerder kan de foto's van de camera opvragen en bekijken."
+    },
     "photos": {
         "title": "Foto's",
         "empty": "Nog geen kopieën. De camera bewaart foto's op de kaart en stuurt ze alleen door als doorsturen aan staat en er wifi is.",

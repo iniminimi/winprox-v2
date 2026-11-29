@@ -217,6 +217,7 @@
                 "unit_album_sends": "Verzendingen fotoalbum: :count",
                 "cameras": "Camera's: :count",
                 "camera_claims": "Camerakoppelingen: :count",
+                "camera_enrollment_tickets": "Camera-inschrijftickets: :count",
                 "camera_photos": "Camerafoto's: :count"
             }
         },

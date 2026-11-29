@@ -19,7 +19,16 @@ class CameraPhoto extends Model
         'camera_id',
         'path',
         'mime',
+        'encrypted',
+        'name',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'encrypted' => 'boolean',
+        ];
+    }
 
     public function camera(): BelongsTo
     {

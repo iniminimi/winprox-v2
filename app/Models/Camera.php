@@ -27,6 +27,7 @@ class Camera extends Model
         'last_seen_at',
         'token_hash',
         'token_prefix',
+        'photos_requested_at',
     ];
 
     protected function casts(): array
@@ -36,6 +37,7 @@ class Camera extends Model
             'pairing_expires_at' => 'datetime',
             'paired_at' => 'datetime',
             'last_seen_at' => 'datetime',
+            'photos_requested_at' => 'datetime',
         ];
     }
 
@@ -73,6 +75,15 @@ class Camera extends Model
     public function hasOpenCode(): bool
     {
         return $this->pairing_code !== null && $this->pairing_expires_at?->isFuture();
+    }
+
+    /** Een beheerder vroeg de foto's op en de camera mag ze nog sturen. */
+    public function hasOpenPhotoRequest(): bool
+    {
+        $minutes = max(1, (int) config('camera.box_request_minutes', 15));
+
+        return $this->photos_requested_at !== null
+            && $this->photos_requested_at->gt(now()->subMinutes($minutes));
     }
 
     /**

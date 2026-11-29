@@ -217,6 +217,7 @@
                 "unit_album_sends": "Envois de l'album : :count",
                 "cameras": "Caméras : :count",
                 "camera_claims": "Couplages caméra : :count",
+                "camera_enrollment_tickets": "Tickets d'inscription caméra : :count",
                 "camera_photos": "Photos caméra : :count"
             }
         },

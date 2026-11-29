@@ -35,6 +35,14 @@
         "confirm": "Coupler",
         "deny": "Refuser"
     },
+    "box": {
+        "title": "Photos de la caméra",
+        "hint": "La caméra conserve ses photos chiffrées sur la carte. Demandez-les pour les voir ici. Chaque demande et chaque photo consultée est enregistrée. Elles restent ici :hours heures.",
+        "request": "Demander les photos",
+        "requested": "Demandé :time. La caméra les envoie dans quelques minutes.",
+        "empty": "Aucune photo récupérée pour l'instant.",
+        "admin_only": "Seul un administrateur peut demander et consulter les photos de la caméra."
+    },
     "photos": {
         "title": "Photos",
         "empty": "Pas encore de copies. La caméra garde les photos sur la carte et ne les envoie que si le transfert est activé et qu’il y a du Wi-Fi.",
