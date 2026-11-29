@@ -44,6 +44,9 @@
     "linked": {
         "title": "Gekoppeld scherm",
         "device": "Toestel",
+        "serial": "Serienummer",
+        "mac": "MAC",
+        "camera": "Camera",
         "paired_at": "Gekoppeld op",
         "unlink": "Loskoppelen"
     },

@@ -44,6 +44,9 @@
     "linked": {
         "title": "Gekoppeltes Display",
         "device": "Gerät",
+        "serial": "Seriennummer",
+        "mac": "MAC",
+        "camera": "Kamera",
         "paired_at": "Gekoppelt am",
         "unlink": "Trennen"
     },

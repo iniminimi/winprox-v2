@@ -44,6 +44,9 @@
     "linked": {
         "title": "Écran relié",
         "device": "Appareil",
+        "serial": "Numéro de série",
+        "mac": "MAC",
+        "camera": "Caméra",
         "paired_at": "Relié le",
         "unlink": "Détacher"
     },

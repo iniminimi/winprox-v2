@@ -838,7 +838,7 @@ stuurt events; WinProx zet die om in workflow.
 
 ## 5e. Camera
 
-Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm hebben, een camera, of allebei. De firmware van de XIAO hoort niet bij deze laag.
+Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm hebben, een camera, of allebei. Op Scherm instellingen van het lokaal staan bij een gekoppeld scherm het serienummer en de MAC naast elkaar. Is de camera gekoppeld, dan staat ze daar ook, met serienummer en MAC. De firmware van de XIAO hoort niet bij deze laag.
 
 - Op de locatie, bij de unit: knop **Camera**, alleen voor een beheerder. Dezelfde code kan ook via **Toestel toevoegen** op het beginscherm; een medewerker alleen voor haar locatie. Checkmate ziet de pagina niet (`cameras.show` staat buiten de Checkmate-whitelist).
 - **Wifi en testfoto** staan bij **Bewerk** van een toestel van het type camera op Platform → **Toestellen**. Alleen een superuser. Netwerknaam en wachtwoord (versleuteld, wachtwoord niet in het auditlog). **Zoek netwerken** vraagt de camera aan deze computer om de namen die ze ziet; een klik vult de netwerknaam. **Stuur naar de camera** schrijft ze via USB naar de XIAO aan deze computer. Het venster toont alleen een Espressif-toestel, niet het klokscherm. Het wachtwoord heeft een oogje om te zien wat u typt. **Testfoto** laat de camera één JPEG op de micro-SD zetten. Daarna vraagt WinProx die foto op en toont ze rechtop in hetzelfde venster.

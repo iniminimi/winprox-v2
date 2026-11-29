@@ -1897,7 +1897,7 @@
                 },
                 {
                     "label": "Pairing code",
-                    "text": "<strong>Generate pairing code</strong> creates a one-time code (XXXX-XXXX, valid 10 minutes). Type it on the screen; the request appears here under <strong>A screen is asking to pair</strong>. Confirm only when you are sure it is your device. There is at most one screen per room — confirming a new request replaces the old device. If a screen is already linked, this page shows which device it is and when it was paired. That is also where you unlink it."
+                    "text": "<strong>Generate pairing code</strong> creates a one-time code (XXXX-XXXX, valid 10 minutes). Type it on the screen; the request appears here under <strong>A screen is asking to pair</strong>. Confirm only when you are sure it is your device. There is at most one screen per room — confirming a new request replaces the old device. If a screen is already linked, this page shows the serial number next to the MAC, and when it was paired. If a camera is linked to this room, it is listed too, with serial number and MAC. That is also where you unlink the screen."
                 },
                 {
                     "label": "Unlink",

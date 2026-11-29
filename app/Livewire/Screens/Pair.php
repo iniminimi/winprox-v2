@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Screens;
 
+use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Screens\ConfirmScreenClaimAction;
 use App\Actions\Screens\DenyScreenClaimAction;
 use App\Actions\Screens\DisableSenseOnScreenAction;
@@ -253,7 +254,7 @@ class Pair extends Component
         session()->flash('screen_flash', __('time.clock_displays.album.deleted'));
     }
 
-    public function render()
+    public function render(ResolveHardwareDeviceByMacAction $resolveDevice)
     {
         $unit = $this->unit();
         $screen = $unit->screen;
@@ -261,6 +262,8 @@ class Pair extends Component
             ? null
             : $screen->claims()->activePending()->latest('id')->first();
         $qrUrl = $screen !== null ? ScreenQr::portalUrl($screen) : null;
+        $camera = $unit->camera;
+        $linkedCamera = $camera !== null && $camera->isLinked() ? $camera : null;
 
         return view('livewire.screens.pair', [
             'unit' => $unit,
@@ -270,6 +273,13 @@ class Pair extends Component
             'albumImages' => $screen === null
                 ? collect()
                 : $screen->images()->orderBy('sort_order')->orderBy('id')->get(),
+            'screenSerial' => $screen !== null && $screen->isLinked()
+                ? $resolveDevice->handle($screen->device_hint)?->serial_number
+                : null,
+            'linkedCamera' => $linkedCamera,
+            'cameraSerial' => $linkedCamera !== null
+                ? $resolveDevice->handle($linkedCamera->device_hint)?->serial_number
+                : null,
         ]);
     }
 
@@ -292,7 +302,7 @@ class Pair extends Component
 
     private function unit(): Unit
     {
-        return Unit::query()->with(['screen.sensePoint'])->findOrFail($this->unitId);
+        return Unit::query()->with(['screen.sensePoint', 'camera'])->findOrFail($this->unitId);
     }
 
     private function screen(): Screen

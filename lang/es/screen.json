@@ -44,6 +44,9 @@
     "linked": {
         "title": "Pantalla vinculada",
         "device": "Aparato",
+        "serial": "Número de serie",
+        "mac": "MAC",
+        "camera": "Cámara",
         "paired_at": "Vinculada el",
         "unlink": "Desvincular"
     },

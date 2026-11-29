@@ -1897,7 +1897,7 @@
                 },
                 {
                     "label": "Koppelcode",
-                    "text": "<strong>Koppelcode erzeugen</strong> macht einen einmaligen Code (XXXX-XXXX, 10 Minuten gültig). Tippen Sie ihn auf dem Display ein; die Anfrage erscheint hier unter <strong>Ein Display möchte sich koppeln</strong>. Bestätigen Sie erst, wenn Sie sicher sind, dass es Ihr Gerät ist. Höchstens ein Display pro Raum — eine neue Bestätigung ersetzt das alte Gerät. Ist schon ein Display gekoppelt, steht hier welches Gerät es ist und wann es gekoppelt wurde. Dort trennen Sie es auch."
+                    "text": "<strong>Koppelcode erzeugen</strong> macht einen einmaligen Code (XXXX-XXXX, 10 Minuten gültig). Tippen Sie ihn auf dem Display ein; die Anfrage erscheint hier unter <strong>Ein Display möchte sich koppeln</strong>. Bestätigen Sie erst, wenn Sie sicher sind, dass es Ihr Gerät ist. Höchstens ein Display pro Raum — eine neue Bestätigung ersetzt das alte Gerät. Ist schon ein Display gekoppelt, stehen Seriennummer und MAC hier, und wann es gekoppelt wurde. Ist eine Kamera an diesem Raum, steht sie ebenfalls hier, mit Seriennummer und MAC. Dort trennen Sie das Display auch."
                 },
                 {
                     "label": "Trennen",

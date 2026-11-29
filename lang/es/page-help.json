@@ -1897,7 +1897,7 @@
                 },
                 {
                     "label": "Código de vinculación",
-                    "text": "<strong>Generar código</strong> crea un código de un solo uso (XXXX-XXXX, válido 10 minutos). Escríbalo en la pantalla; la solicitud aparece aquí bajo <strong>Una pantalla pide vincularse</strong>. Confirme solo si está seguro de que es su aparato. Como máximo una pantalla por sala — una confirmación nueva sustituye al aparato anterior. Si ya hay una pantalla vinculada, aquí ve cuál es y cuándo se vinculó. Ahí también la desvincula."
+                    "text": "<strong>Generar código</strong> crea un código de un solo uso (XXXX-XXXX, válido 10 minutos). Escríbalo en la pantalla; la solicitud aparece aquí bajo <strong>Una pantalla pide vincularse</strong>. Confirme solo si está seguro de que es su aparato. Como máximo una pantalla por sala — una confirmación nueva sustituye al aparato anterior. Si ya hay una pantalla vinculada, aquí ve el número de serie junto a la MAC, y cuándo se vinculó. Si hay una cámara vinculada a esta sala, también aparece, con número de serie y MAC. Ahí también desvincula la pantalla."
                 },
                 {
                     "label": "Desvincular",

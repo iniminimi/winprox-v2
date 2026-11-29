@@ -3,7 +3,11 @@
 declare(strict_types=1);
 
 use App\Actions\Screens\ConfirmScreenClaimAction;
+use App\Actions\Screens\EnsureUnitScreenAction;
 use App\Actions\Screens\IssueScreenPairingCodeAction;
+use App\Enums\HardwareDeviceType;
+use App\Models\Camera;
+use App\Models\HardwareDevice;
 use App\Livewire\Screens\Pair;
 use App\Models\Location;
 use App\Models\ScreenClaim;
@@ -211,4 +215,53 @@ it('aanvaardt een lokaalcode op het toestel dat de prikklok-koppeling gebruikt',
             'recorded_at' => now()->toIso8601String(),
         ])
         ->assertCreated();
+});
+
+it('toont serienummer naast de mac en de gekoppelde camera', function () {
+    $tenant = Tenant::factory()->create();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Babylokaal',
+    ]);
+
+    $screen = app(EnsureUnitScreenAction::class)->handle($unit, (int) $tenant->id);
+    $screen->update([
+        'device_hint' => 'AABBCCDDEEFF',
+        'paired_at' => now(),
+    ]);
+    HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay,
+        'mac' => 'AABBCCDDEEFF',
+        'serial_number' => 'SN-SCHERM-1',
+        'tenant_id' => $tenant->id,
+    ]);
+
+    Camera::query()->create([
+        'tenant_id' => $tenant->id,
+        'unit_id' => $unit->id,
+        'device_hint' => '112233445566',
+        'paired_at' => now(),
+        'token_hash' => hash('sha256', 'wpcam_test'),
+        'token_prefix' => 'wpcam_test',
+    ]);
+    HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera,
+        'mac' => '112233445566',
+        'serial_number' => 'SN-CAMERA-1',
+        'tenant_id' => $tenant->id,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(Pair::class, ['unit' => $unit])
+        ->assertSee('AA:BB:CC:DD:EE:FF')
+        ->assertSee('SN-SCHERM-1')
+        ->assertSee('11:22:33:44:55:66')
+        ->assertSee('SN-CAMERA-1')
+        ->assertSee(__('screen.linked.camera'));
 });

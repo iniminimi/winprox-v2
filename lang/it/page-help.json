@@ -1897,7 +1897,7 @@
                 },
                 {
                     "label": "Codice di collegamento",
-                    "text": "<strong>Genera codice</strong> crea un codice monouso (XXXX-XXXX, valido 10 minuti). Inseritelo sullo schermo; la richiesta compare qui sotto <strong>Uno schermo chiede di collegarsi</strong>. Confermate solo se siete sicuri che sia il vostro apparecchio. Al massimo uno schermo per locale — una nuova conferma sostituisce l’apparecchio precedente. Se uno schermo è già collegato, qui vedete quale apparecchio è e quando è stato collegato. Lì lo scollegate anche."
+                    "text": "<strong>Genera codice</strong> crea un codice monouso (XXXX-XXXX, valido 10 minuti). Inseritelo sullo schermo; la richiesta compare qui sotto <strong>Uno schermo chiede di collegarsi</strong>. Confermate solo se siete sicuri che sia il vostro apparecchio. Al massimo uno schermo per locale — una nuova conferma sostituisce l’apparecchio precedente. Se uno schermo è già collegato, qui vedete il numero di serie accanto al MAC, e quando è stato collegato. Se a questo locale è collegata una fotocamera, compare anche quella, con numero di serie e MAC. Lì scollegate anche lo schermo."
                 },
                 {
                     "label": "Scollegare",

@@ -220,15 +220,27 @@
         </div>
     </x-wp-settings-section>
 
-    @if ($screen?->isLinked())
-        <x-wp-settings-section :title="__('screen.linked.title')">
-            <p>
-                {{ __('screen.linked.device') }}:
-                <strong>{{ $screen->device_hint }}</strong>
-            </p>
-            <p class="wp-muted">
-                {{ __('screen.linked.paired_at') }}: {{ $screen->paired_at?->format('d/m/Y H:i') }}
-            </p>
+    @if ($screen?->isLinked() || $linkedCamera?->isLinked())
+        <x-wp-settings-section :title="$screen?->isLinked() ? __('screen.linked.title') : __('camera.linked.title')">
+            @if ($screen?->isLinked())
+                <p>
+                    {{ __('screen.linked.mac') }}:
+                    <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($screen->device_hint) }}</strong>
+                    — {{ __('screen.linked.serial') }}:
+                    <strong>{{ $screenSerial ?: '—' }}</strong>
+                </p>
+                <p class="wp-muted">
+                    {{ __('screen.linked.paired_at') }}: {{ $screen->paired_at?->format('d/m/Y H:i') }}
+                </p>
+            @endif
+            @if ($linkedCamera?->isLinked())
+                <p>
+                    {{ __('screen.linked.camera') }}:
+                    <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($linkedCamera->device_hint) }}</strong>
+                    — {{ __('screen.linked.serial') }}:
+                    <strong>{{ $cameraSerial ?: '—' }}</strong>
+                </p>
+            @endif
         </x-wp-settings-section>
     @endif
 

@@ -1897,7 +1897,7 @@
                 },
                 {
                     "label": "Koppelcode",
-                    "text": "<strong>Genereer koppelcode</strong> maakt een eenmalige code (XXXX-XXXX, 10 minuten geldig). Tik die in op het scherm; de aanvraag verschijnt hier onder <strong>Scherm vraagt om te koppelen</strong>. Bevestig pas als u zeker weet dat het uw toestel is. Er is maximaal één scherm per lokaal — een nieuwe bevestiging vervangt het oude toestel. Is er al een scherm gekoppeld, dan staat hier welk toestel het is en wanneer het gekoppeld werd. Daar koppelt u het ook los."
+                    "text": "<strong>Genereer koppelcode</strong> maakt een eenmalige code (XXXX-XXXX, 10 minuten geldig). Tik die in op het scherm; de aanvraag verschijnt hier onder <strong>Scherm vraagt om te koppelen</strong>. Bevestig pas als u zeker weet dat het uw toestel is. Er is maximaal één scherm per lokaal — een nieuwe bevestiging vervangt het oude toestel. Is er al een scherm gekoppeld, dan staan het serienummer en de MAC erbij, en wanneer het gekoppeld werd. Is er een camera aan dit lokaal, dan staat die er ook bij, met serienummer en MAC. Daar koppelt u het scherm ook los."
                 },
                 {
                     "label": "Loskoppelen",

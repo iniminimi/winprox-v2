@@ -1901,7 +1901,7 @@
                 },
                 {
                     "label": "Code de couplage",
-                    "text": "<strong>Générer un code</strong> crée un code à usage unique (XXXX-XXXX, valable 10 minutes). Saisissez-le sur l’écran ; la demande apparaît ici sous <strong>Un écran demande à se relier</strong>. Confirmez seulement si vous êtes sûr que c’est votre appareil. Un seul écran par local — une nouvelle confirmation remplace l’ancien appareil. Si un écran est déjà relié, la page indique quel appareil c’est et quand il a été relié. C’est aussi là que vous le détachez."
+                    "text": "<strong>Générer un code</strong> crée un code à usage unique (XXXX-XXXX, valable 10 minutes). Saisissez-le sur l’écran ; la demande apparaît ici sous <strong>Un écran demande à se relier</strong>. Confirmez seulement si vous êtes sûr que c’est votre appareil. Un seul écran par local — une nouvelle confirmation remplace l’ancien appareil. Si un écran est déjà relié, la page montre le numéro de série à côté du MAC, et quand il a été relié. Si une caméra est reliée à ce local, elle figure aussi, avec numéro de série et MAC. C’est aussi là que vous détachez l’écran."
                 },
                 {
                     "label": "Détacher",
