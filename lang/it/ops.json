@@ -72,7 +72,7 @@
         "wifi_silent": "La telecamera non ha risposto. Controllate che sia collegata a questo computer.",
         "wifi_camera_only": "Il Wi-Fi appartiene a una telecamera.",
         "wifi_snap": "Foto di prova",
-        "wifi_snap_hint": "Una foto di ciò che l’obiettivo vede ora. Compare qui sotto.",
+        "wifi_snap_hint": "Una foto di ciò che l’obiettivo vede ora. Arriva qui via Wi-Fi.",
         "wifi_snap_working": "La telecamera sta scattando la foto.",
         "wifi_snap_failed": "La telecamera non ha restituito una foto. Controllate che sia sulla rete Wi-Fi.",
         "wifi_snap_alt": "Foto di prova della telecamera",

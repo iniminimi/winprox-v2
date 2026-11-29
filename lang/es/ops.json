@@ -72,7 +72,7 @@
         "wifi_silent": "La cámara no respondió. Compruebe que está conectada a este ordenador.",
         "wifi_camera_only": "El wifi pertenece a una cámara.",
         "wifi_snap": "Foto de prueba",
-        "wifi_snap_hint": "Una foto de lo que el objetivo ve ahora. Aparece debajo.",
+        "wifi_snap_hint": "Una foto de lo que el objetivo ve ahora. Llega aquí por wifi.",
         "wifi_snap_working": "La cámara está haciendo la foto.",
         "wifi_snap_failed": "La cámara no devolvió una foto. Compruebe que está en la red wifi.",
         "wifi_snap_alt": "Foto de prueba de la cámara",

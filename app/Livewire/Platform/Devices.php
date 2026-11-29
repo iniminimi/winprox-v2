@@ -355,6 +355,13 @@ class Devices extends Component
         $this->cameraCardLabel = '';
     }
 
+    public function requestEditCameraSnap(RequestCameraTestAction $request): void
+    {
+        $device = HardwareDevice::query()->findOrFail((int) $this->editDeviceId);
+        $this->authorize('testCamera', $device);
+        $request->handle($device, (int) auth()->id(), 'snap');
+    }
+
     public function requestCameraTest(string $mode, RequestCameraTestAction $request): void
     {
         $device = HardwareDevice::query()->findOrFail((int) $this->cameraTestId);
@@ -502,6 +509,16 @@ class Devices extends Component
         $portal = $ensurePortal->handle();
         $portalUrl = $portal->portalUrl();
 
+        $editDevice = $this->editDeviceId !== null
+            ? HardwareDevice::query()->find($this->editDeviceId)
+            : null;
+        $editCameraPhoto = $editDevice !== null && $editDevice->type === HardwareDeviceType::Camera
+            ? CameraCardFile::query()
+                ->where('hardware_device_id', $editDevice->id)
+                ->where('name', 's0001.jpg')
+                ->whereNotNull('path')
+                ->first()
+            : null;
         $testDevice = $this->cameraTestId !== null
             ? HardwareDevice::query()->find($this->cameraTestId)
             : null;
@@ -527,6 +544,8 @@ class Devices extends Component
         return view('livewire.platform.devices', [
             'devices' => $devices,
             'placements' => $placements->handle($devices->getCollection()),
+            'editCameraPull' => (string) ($editDevice?->card_pull ?? ''),
+            'editCameraPhoto' => $editCameraPhoto,
             'cameraTestFiles' => $testFiles,
             'cameraTestPull' => (string) ($testDevice?->card_pull ?? ''),
             'cameraCardFiles' => $cardFiles,

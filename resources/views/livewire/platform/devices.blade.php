@@ -301,7 +301,7 @@
                             <div wire:ignore data-wp-camera-networks class="wp-cluster"></div>
                             @error('wifiSsid') <p class="wp-error">{{ $message }}</p> @enderror
                             <label class="wp-label" for="ops-edit-wifi-pass">{{ __('ops.devices.wifi_password') }}</label>
-                            <input id="ops-edit-wifi-pass" type="password" class="wp-input" wire:model="wifiPassword" data-wp-camera-pass maxlength="63" autocomplete="new-password">
+                            <x-wp-password-input wireModel="wifiPassword" id="ops-edit-wifi-pass" data-wp-camera-pass maxlength="63" autocomplete="new-password" />
                             @error('wifiPassword') <p class="wp-error">{{ $message }}</p> @enderror
                             @if ($wifiPasswordSet)
                                 <p class="wp-muted">{{ __('ops.devices.wifi_stored') }}</p>
@@ -310,10 +310,17 @@
                             <div class="wp-cluster">
                                 <button type="button" class="btn btn--surface btn--sm" wire:click="saveWifi">{{ __('ops.devices.wifi_save') }}</button>
                                 <button type="button" class="btn btn--primary btn--sm" data-wp-camera-wifi-send>{{ __('ops.devices.wifi_send') }}</button>
-                                <button type="button" class="btn btn--surface btn--sm" data-wp-camera-snap>{{ __('ops.devices.wifi_snap') }}</button>
+                                <button type="button" class="btn btn--surface btn--sm" wire:click="requestEditCameraSnap">{{ __('ops.devices.wifi_snap') }}</button>
                             </div>
                             <p class="wp-muted">{{ __('ops.devices.wifi_snap_hint') }}</p>
-                            <img wire:ignore data-wp-camera-preview alt="{{ __('ops.devices.wifi_snap_alt') }}" hidden class="wp-camera-test-photo">
+                            @if ($editCameraPull === 'snap')
+                                <p class="wp-muted" wire:poll.2s>{{ __('ops.devices.wifi_snap_working') }}</p>
+                            @elseif ($editCameraPull === 'fail-snap')
+                                <p class="wp-muted">{{ __('ops.devices.wifi_snap_failed') }}</p>
+                            @endif
+                            @if ($editCameraPhoto)
+                                <img src="{{ route('platform.camera-card.show', $editCameraPhoto) }}?t={{ $editCameraPhoto->updated_at?->getTimestamp() }}" alt="{{ __('ops.devices.wifi_snap_alt') }}" class="wp-camera-test-photo">
+                            @endif
                         </div>
                     @endif
                 </div>
