@@ -36,7 +36,7 @@ After the administrator confirms, and while that claim is still within its windo
 
 The camera in the same housing as a clock screen does not get its own pairing code. Each box camera has its own P-256 key pair, made on the device. Its public key is the 65-byte uncompressed point (`04…`), base64. The camera ID shown to people is the first 8 hex characters of `sha256(public key)`, as `ABCD-1234`.
 
-1. The paired screen reads the camera's public key over Bluetooth and asks for a ticket with its `wpclk_` key.
+1. The paired screen reads the camera's public key over Bluetooth and asks for a ticket with its device key. A screen on a Clock Point enrolls the camera on that Clock Point; a screen on a Unit enrolls it on that Unit.
 
 `POST /api/v1/time/clock-displays/camera-ticket`
 

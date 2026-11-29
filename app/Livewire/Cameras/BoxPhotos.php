@@ -7,27 +7,27 @@ namespace App\Livewire\Cameras;
 use App\Actions\Cameras\ListCameraPhotosAction;
 use App\Actions\Cameras\RequestBoxCameraPhotosAction;
 use App\Models\Camera;
-use App\Models\ClockPoint;
 use App\Support\Tenancy;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 /**
- * Foto's van de camera in de doos van een klokscherm. Alleen een beheerder
- * vraagt ze op en bekijkt ze; beide komen in de audit (zie de Actions).
+ * Foto's van de camera in de doos van een klokscherm (bij een Clock Point of
+ * een Unit). Alleen een beheerder vraagt ze op en bekijkt ze; beide komen in
+ * de audit (zie de Actions).
  */
 class BoxPhotos extends Component
 {
     use WithPagination;
 
-    public int $clockPointId;
+    public int $cameraId;
 
     public ?int $openPhotoId = null;
 
-    public function mount(int $clockPointId): void
+    public function mount(int $cameraId): void
     {
-        $this->clockPointId = $clockPointId;
-        $this->authorize('update', $this->point());
+        $this->cameraId = $cameraId;
+        $this->authorize('update', $this->camera());
     }
 
     public function requestPhotos(RequestBoxCameraPhotosAction $request): void
@@ -39,8 +39,7 @@ class BoxPhotos extends Component
 
     public function openPhoto(int $photoId): void
     {
-        $camera = $this->camera();
-        $this->authorize('requestPhotos', $camera);
+        $this->authorize('requestPhotos', $this->camera());
         $this->openPhotoId = $photoId;
     }
 
@@ -65,16 +64,8 @@ class BoxPhotos extends Component
         ]);
     }
 
-    private function point(): ClockPoint
-    {
-        return ClockPoint::query()->findOrFail($this->clockPointId);
-    }
-
     private function camera(): Camera
     {
-        $camera = $this->point()->boxCamera;
-        abort_if($camera === null, 404);
-
-        return $camera;
+        return Camera::query()->findOrFail($this->cameraId);
     }
 }

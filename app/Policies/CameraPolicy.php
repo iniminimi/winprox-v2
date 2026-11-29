@@ -38,7 +38,7 @@ class CameraPolicy
             && $this->sameTenant($photo->tenant_id)
             && $photo->camera !== null
             && $this->placeAllowed($user, $photo->camera)
-            && ($photo->camera->clock_point_id === null || $user->isAdmin());
+            && (! $photo->camera->isBox() || $user->isAdmin());
     }
 
     /** Foto's van de camera in de doos: alleen een beheerder van de tenant, geen superuser. */

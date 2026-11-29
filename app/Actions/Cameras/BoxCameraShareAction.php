@@ -6,6 +6,7 @@ namespace App\Actions\Cameras;
 
 use App\Models\Camera;
 use App\Models\ClockPoint;
+use App\Models\Unit;
 
 /**
  * Het scherm mag zijn wifi (en daarna een ticket) aan een camera geven zolang
@@ -14,15 +15,15 @@ use App\Models\ClockPoint;
  */
 final class BoxCameraShareAction
 {
-    public function handle(ClockPoint $point): bool
+    public function handle(ClockPoint|Unit $place): bool
     {
-        if ($point->display_paired_at === null) {
+        if ($place instanceof ClockPoint && $place->display_paired_at === null) {
             return false;
         }
 
         $camera = Camera::query()
             ->withoutGlobalScopes()
-            ->where('clock_point_id', $point->id)
+            ->where($place instanceof ClockPoint ? 'clock_point_id' : 'unit_id', $place->id)
             ->first();
 
         return $camera === null || ! $camera->isLinked() || $camera->key_fingerprint === null;

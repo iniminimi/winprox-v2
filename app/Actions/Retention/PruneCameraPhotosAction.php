@@ -30,7 +30,7 @@ final class PruneCameraPhotosAction
                 ->where('created_at', '<', $cutoff)
                 ->orWhere(fn ($box) => $box
                     ->where('created_at', '<', $boxCutoff)
-                    ->whereIn('camera_id', Camera::query()->withoutGlobalScopes()->whereNotNull('clock_point_id')->select('id'))))
+                    ->whereIn('camera_id', Camera::query()->withoutGlobalScopes()->whereNotNull('key_fingerprint')->select('id'))))
             ->orderBy('id')
             ->chunkById(200, function ($rows) use ($dryRun, $disk, &$stats): void {
                 foreach ($rows as $row) {

@@ -18,12 +18,14 @@
         <div class="wp-flash wp-flash--success">{{ session('camera_flash') }}</div>
     @endif
 
+    @unless ($camera->isBox())
     <x-wp-settings-section :title="__('camera.forward.title')">
         <p class="wp-muted">{{ __('camera.forward.hint') }}</p>
         <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $camera->forwarding_enabled, 'btn--ghost' => ! $camera->forwarding_enabled]) wire:click="toggleForwarding">
             {{ $camera->forwarding_enabled ? __('camera.forward.on') : __('camera.forward.off') }}
         </button>
     </x-wp-settings-section>
+    @endunless
 
     <x-wp-settings-section :title="__('camera.code.title')">
         @php
@@ -69,7 +71,10 @@
         <x-wp-settings-section :title="__('camera.linked.title')">
             <p>
                 {{ __('camera.linked.device') }}:
-                <strong>{{ $camera->device_hint }}</strong>
+                <strong>{{ $camera->shortId() ?? $camera->device_hint }}</strong>
+                @if ($camera->shortId() && $camera->device_hint)
+                    ({{ \App\Support\Ops\HardwareMac::formatForDisplay($camera->device_hint) }})
+                @endif
             </p>
             <p class="wp-muted">
                 {{ __('camera.linked.paired_at') }}: {{ $camera->paired_at?->timezone(config('app.timezone'))->format('d/m/Y H:i') }}
@@ -94,6 +99,9 @@
         </x-wp-settings-section>
     @endif
 
+    @if ($camera->isBox() && $camera->isLinked())
+        <livewire:cameras.box-photos :camera-id="$camera->id" :key="'box-photos-'.$camera->id" />
+    @else
     <x-wp-settings-section :title="__('camera.photos.title')">
         @if ($photos->isEmpty())
             <p class="wp-muted">{{ __('camera.photos.empty') }}</p>
@@ -114,6 +122,7 @@
             @endif
         @endif
     </x-wp-settings-section>
+    @endif
 
     @if ($confirmUnlink)
         <x-wp-modal closeMethod="closeUnlink" aria-labelledby="camera-unlink-title">

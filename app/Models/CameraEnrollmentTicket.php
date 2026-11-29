@@ -21,6 +21,7 @@ class CameraEnrollmentTicket extends Model
     protected $fillable = [
         'tenant_id',
         'clock_point_id',
+        'unit_id',
         'ticket_hash',
         'camera_fingerprint',
         'expires_at',

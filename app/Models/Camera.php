@@ -77,6 +77,12 @@ class Camera extends Model
         return $this->pairing_code !== null && $this->pairing_expires_at?->isFuture();
     }
 
+    /** Camera in de doos van een klokscherm: ingeschreven met een eigen sleutel. */
+    public function isBox(): bool
+    {
+        return $this->key_fingerprint !== null;
+    }
+
     /** Een beheerder vroeg de foto's op en de camera mag ze nog sturen. */
     public function hasOpenPhotoRequest(): bool
     {

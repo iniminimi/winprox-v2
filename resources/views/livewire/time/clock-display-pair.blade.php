@@ -272,7 +272,7 @@
                 </p>
             </div>
             @if ($point->boxCamera?->isLinked() && $point->boxCamera->key_fingerprint)
-                <livewire:cameras.box-photos :clock-point-id="$point->id" :key="'box-photos-'.$point->id" />
+                <livewire:cameras.box-photos :camera-id="$point->boxCamera->id" :key="'box-photos-'.$point->boxCamera->id" />
             @endif
         @endif
 

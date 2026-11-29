@@ -144,6 +144,8 @@ class ClockDisplayController extends Controller
 
             $body = $this->screenPingBody($screen);
             $body['bluetooth'] = $this->bluetoothArmed($request);
+            $body['camera_share'] = $screen->unit !== null
+                && app(BoxCameraShareAction::class)->handle($screen->unit);
 
             return response()->json($body);
         }
@@ -168,13 +170,18 @@ class ClockDisplayController extends Controller
     /** Eenmalig ticket voor de camera in de doos; het scherm geeft het via Bluetooth door. */
     public function cameraTicket(IssueBoxCameraTicketRequest $request, IssueBoxCameraTicketAction $issue): JsonResponse
     {
-        $clockPoint = $this->linkedPoint($request);
-        if (! $clockPoint instanceof ClockPoint) {
-            return $clockPoint;
+        // Scherm onder een Unit: de camera komt bij die Unit.
+        $screen = $request->attributes->get('clock_display_screen');
+        $place = $screen instanceof Screen ? $screen->unit : $this->linkedPoint($request);
+        if ($place === null) {
+            return response()->json(['error' => 'unlinked'], 401);
+        }
+        if ($place instanceof JsonResponse) {
+            return $place;
         }
 
         try {
-            return response()->json($issue->handle($clockPoint, (string) $request->validated('public_key')));
+            return response()->json($issue->handle($place, (string) $request->validated('public_key')));
         } catch (InvalidArgumentException $e) {
             return response()->json(['error' => $e->getMessage()], $e->getMessage() === 'camera_present' ? 409 : 422);
         }

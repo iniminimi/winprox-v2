@@ -20,7 +20,7 @@ final class StoreBoxCameraPhotoAction
 {
     public function handle(Camera $camera, UploadedFile $file, string $name): ?CameraPhoto
     {
-        if ($camera->clock_point_id === null || ! $camera->hasOpenPhotoRequest()) {
+        if (! $camera->isBox() || ! $camera->hasOpenPhotoRequest()) {
             throw new InvalidArgumentException('not_requested');
         }
 

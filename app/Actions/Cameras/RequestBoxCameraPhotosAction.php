@@ -18,8 +18,7 @@ final class RequestBoxCameraPhotosAction
 
     public function handle(Camera $camera, int $tenantId, ?int $actorUserId): Camera
     {
-        if ((int) $camera->tenant_id !== $tenantId || $camera->clock_point_id === null || ! $camera->isLinked()
-            || $camera->key_fingerprint === null) {
+        if ((int) $camera->tenant_id !== $tenantId || ! $camera->isBox() || ! $camera->isLinked()) {
             throw new InvalidArgumentException('camera_not_linked');
         }
 
@@ -31,7 +30,7 @@ final class RequestBoxCameraPhotosAction
             action: 'camera.photos_requested',
             modelType: Camera::class,
             modelId: (int) $camera->id,
-            payload: ['clock_point_id' => $camera->clock_point_id],
+            payload: ['clock_point_id' => $camera->clock_point_id, 'unit_id' => $camera->unit_id],
         );
 
         return $camera;

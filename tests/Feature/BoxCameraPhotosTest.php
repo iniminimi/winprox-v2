@@ -73,7 +73,7 @@ it('laat een beheerder de foto\'s van de camera in de doos versleuteld opvragen 
     ], $headers)->assertStatus(409)->assertJsonPath('error', 'not_requested');
 
     Tenancy::actAs($point->tenant_id);
-    Livewire::actingAs($admin)->test(BoxPhotos::class, ['clockPointId' => $point->id])
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => Camera::query()->where('clock_point_id', $point->id)->sole()->id])
         ->assertSee(__('camera.box.request'))
         ->call('requestPhotos');
     Tenancy::forget();
@@ -126,4 +126,51 @@ it('toont aan een andere gebruiker dan de beheerder geen foto\'s', function () {
 
     expect($superuser->can('requestPhotos', $camera))->toBeFalse();
     expect(ClockPoint::query()->find($point->id)->boxCamera?->is($camera))->toBeTrue();
+});
+
+it('schrijft de camera in de doos van een scherm onder een Unit in bij die Unit', function () {
+    $tenant = \App\Models\Tenant::factory()->create();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+    $location = \App\Models\Location::factory()->create(['tenant_id' => $tenant->id]);
+    $unit = \App\Models\Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $location->id]);
+    $code = app(\App\Actions\Screens\IssueScreenPairingCodeAction::class)->handle($unit, (int) $tenant->id, (int) $admin->id);
+    Tenancy::forget();
+
+    $claimToken = $this->postJson(route('api.v1.time.clock-displays.claim'), [
+        'code' => $code,
+        'device_hint' => 'AABBCCDDEEFF',
+    ])->assertCreated()->json('claim_token');
+    Tenancy::actAs($tenant->id);
+    app(\App\Actions\Screens\ConfirmScreenClaimAction::class)->handle(
+        \App\Models\ScreenClaim::query()->where('claim_token', $claimToken)->first(),
+        (int) $tenant->id,
+        (int) $admin->id,
+    );
+    Tenancy::forget();
+    $device = $this->getJson(route('api.v1.time.clock-displays.claim-status', $claimToken))->json('device_token');
+    $headers = ['X-WinProx-Clock-Key' => $device];
+
+    expect($this->getJson(route('api.v1.time.clock-displays.ping'), $headers)->json('camera_share'))->toBeTrue();
+
+    $pair = cameraKeypair();
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $pair['public'],
+    ], $headers)->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $pair['public'],
+        'signature' => cameraSign($pair, 'winprox-enroll:'.$ticket),
+    ])->assertOk();
+
+    $camera = Camera::query()->withoutGlobalScopes()->where('unit_id', $unit->id)->sole();
+    expect($camera->isBox())->toBeTrue()->and($camera->clock_point_id)->toBeNull();
+    expect($this->getJson(route('api.v1.time.clock-displays.ping'), $headers)->json('camera_share'))->toBeFalse();
+
+    Tenancy::actAs($tenant->id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        ->call('requestPhotos')
+        ->assertSee(__('camera.box.title'));
+    expect($camera->fresh()->hasOpenPhotoRequest())->toBeTrue();
 });

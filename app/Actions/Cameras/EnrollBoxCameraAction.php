@@ -50,10 +50,14 @@ final class EnrollBoxCameraAction
                 return ['refused' => 'signature_invalid', 'row' => $row];
             }
 
+            // Plek van het scherm: een Clock Point of een Unit.
+            $column = $row->clock_point_id !== null ? 'clock_point_id' : 'unit_id';
+            $placeId = (int) $row->{$column};
+
             $elsewhere = Camera::query()
                 ->withoutGlobalScopes()
                 ->where('key_fingerprint', $fingerprint)
-                ->where(fn ($q) => $q->whereNull('clock_point_id')->orWhere('clock_point_id', '!=', $row->clock_point_id))
+                ->where(fn ($q) => $q->whereNull($column)->orWhere($column, '!=', $placeId))
                 ->exists();
             if ($elsewhere) {
                 return ['refused' => 'camera_elsewhere', 'row' => $row];
@@ -61,14 +65,14 @@ final class EnrollBoxCameraAction
 
             $camera = Camera::query()
                 ->withoutGlobalScopes()
-                ->where('clock_point_id', $row->clock_point_id)
+                ->where($column, $placeId)
                 ->lockForUpdate()
                 ->first() ?? new Camera;
 
             $label = HardwareMac::normalize($mac);
             $token = Camera::issueToken();
             $camera->tenant_id = $row->tenant_id;
-            $camera->clock_point_id = $row->clock_point_id;
+            $camera->{$column} = $placeId;
             $camera->public_key = $key->base64();
             $camera->key_fingerprint = $fingerprint;
             $camera->device_hint = HardwareMac::isValid($label) ? $label : $camera->device_hint;
@@ -90,7 +94,7 @@ final class EnrollBoxCameraAction
                 modelType: Camera::class,
                 modelId: (int) $camera->id,
                 payload: [
-                    'clock_point_id' => $row->clock_point_id,
+                    $column => $placeId,
                     'camera_id' => $key->shortId(),
                 ],
             );
@@ -120,6 +124,7 @@ final class EnrollBoxCameraAction
             modelId: (int) $row->id,
             payload: [
                 'clock_point_id' => $row->clock_point_id,
+                'unit_id' => $row->unit_id,
                 'camera_id' => $key->shortId(),
                 'reason' => $reason,
             ],

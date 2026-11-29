@@ -82,7 +82,7 @@ class CameraClaimController extends Controller
         $touch->handle($camera);
 
         $body = ['forwarding' => (bool) $camera->forwarding_enabled];
-        if ($camera->clock_point_id !== null) {
+        if ($camera->isBox()) {
             // Camera in de doos: publieke sleutel voor haar foto's, en of een beheerder ze opvroeg.
             $body['photo_key'] = app(LoadCameraPhotoKeyAction::class)->handle()['public'];
             $body['pull'] = $camera->hasOpenPhotoRequest() ? 'photos' : null;
