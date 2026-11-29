@@ -122,6 +122,10 @@ class Devices extends Component
 
     public bool $editingCamera = false;
 
+    public ?int $cameraTestId = null;
+
+    public string $cameraTestLabel = '';
+
     public function mount(): void
     {
         $this->authorize('viewAny', HardwareDevice::class);
@@ -300,6 +304,26 @@ class Devices extends Component
 
         $this->flashMessage = __('ops.devices.flash_'.$result->status);
         $this->flashType = 'error';
+    }
+
+    public function openCameraTest(int $deviceId): void
+    {
+        $device = HardwareDevice::query()->findOrFail($deviceId);
+        $this->authorize('testCamera', $device);
+
+        $label = $device->serial_number;
+        if ($device->model !== null && $device->model !== '') {
+            $label .= ' · '.$device->model;
+        }
+
+        $this->cameraTestId = $device->id;
+        $this->cameraTestLabel = $label;
+    }
+
+    public function closeCameraTest(): void
+    {
+        $this->cameraTestId = null;
+        $this->cameraTestLabel = '';
     }
 
     public function openEdit(int $deviceId): void

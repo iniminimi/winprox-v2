@@ -71,7 +71,20 @@
         "wifi_snap_hint": "Una foto di ciò che l’obiettivo vede ora. Compare qui sotto.",
         "wifi_snap_working": "La telecamera sta scattando la foto.",
         "wifi_snap_failed": "La telecamera non ha restituito una foto. Controllate che sia collegata a questo computer.",
-        "wifi_snap_alt": "Foto di prova della telecamera"
+        "wifi_snap_alt": "Foto di prova della telecamera",
+        "camera_test": "Test telecamera",
+        "camera_test_title": "Test di :device",
+        "camera_test_hint": "Un fermo immagine di ciò che l’obiettivo vede ora, e se c’è un volto inquadrato. Niente filmato e nessun nome. La foto è uno scatto a parte.",
+        "camera_test_look": "Vedi l’immagine",
+        "camera_test_looking": "La telecamera guarda una volta.",
+        "camera_test_look_failed": "La telecamera non ha restituito un’immagine. Controllate che sia collegata a questo computer.",
+        "camera_test_face": "C’è un volto inquadrato. Punteggio :score.",
+        "camera_test_no_face": "Nessun volto inquadrato. Punteggio :score.",
+        "camera_test_frame": "Ciò che l’obiettivo vede ora",
+        "camera_test_photo": "Scatta la foto",
+        "camera_test_photo_title": "Foto",
+        "camera_test_preview_alt": "Fermo immagine della telecamera",
+        "camera_test_photo_alt": "Foto della telecamera"
     },
     "fields": {
         "serial_number": "Numero di serie (S/N)",

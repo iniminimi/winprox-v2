@@ -108,9 +108,16 @@
                             </p>
                             @include('livewire.ops.device-placement', ['placement' => $placements[$device->id] ?? null])
                         </div>
-                        <button type="button" class="btn btn--ghost btn--sm" wire:click="openEdit({{ $device->id }})">
-                            {{ __('ops.devices.edit') }}
-                        </button>
+                        <div class="wp-cluster">
+                            @can('testCamera', $device)
+                                <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraTest({{ $device->id }})">
+                                    {{ __('ops.devices.camera_test') }}
+                                </button>
+                            @endcan
+                            <button type="button" class="btn btn--ghost btn--sm" wire:click="openEdit({{ $device->id }})">
+                                {{ __('ops.devices.edit') }}
+                            </button>
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -305,6 +312,48 @@
                     <button type="submit" class="btn btn--primary">{{ __('ops.devices.save') }}</button>
                 </div>
             </form>
+        </x-wp-modal>
+    @endif
+
+    @if ($cameraTestId !== null)
+        <x-wp-modal closeMethod="closeCameraTest" aria-labelledby="ops-camera-test-title">
+            <div
+                class="wp-card wp-modal-card wp-modal-card--form wp-modal-card--wide"
+                data-wp-camera-test
+                data-msg-unsupported="{{ __('ops.devices.wifi_unsupported') }}"
+                data-msg-choose="{{ __('ops.devices.wifi_choose') }}"
+                data-msg-looking="{{ __('ops.devices.camera_test_looking') }}"
+                data-msg-look-fail="{{ __('ops.devices.camera_test_look_failed') }}"
+                data-msg-face="{{ __('ops.devices.camera_test_face') }}"
+                data-msg-no-face="{{ __('ops.devices.camera_test_no_face') }}"
+                data-msg-snap="{{ __('ops.devices.wifi_snap_working') }}"
+                data-msg-snap-fail="{{ __('ops.devices.wifi_snap_failed') }}"
+            >
+                <div class="wp-modal-head wp-modal-head--bordered">
+                    <div class="wp-stack-tight">
+                        <h2 id="ops-camera-test-title" class="wp-section-title">{{ __('ops.devices.camera_test_title', ['device' => $cameraTestLabel]) }}</h2>
+                        <p class="wp-muted wp-text-sm">{{ __('ops.devices.camera_test_hint') }}</p>
+                    </div>
+                    <x-wp-modal-close wire:click="closeCameraTest" />
+                </div>
+                <div class="wp-modal-body wp-stack">
+                    <div class="wp-cluster">
+                        <button type="button" class="btn btn--primary btn--sm" data-wp-camera-look>{{ __('ops.devices.camera_test_look') }}</button>
+                        <button type="button" class="btn btn--surface btn--sm" data-wp-camera-test-snap>{{ __('ops.devices.camera_test_photo') }}</button>
+                    </div>
+                    <div wire:ignore class="wp-stack">
+                        <p class="wp-muted" data-wp-camera-test-status hidden></p>
+                        <p class="wp-subhead">{{ __('ops.devices.camera_test_frame') }}</p>
+                        <img data-wp-camera-look-preview alt="{{ __('ops.devices.camera_test_preview_alt') }}" hidden class="wp-camera-test-photo">
+                        <p class="wp-text-body" data-wp-camera-face hidden></p>
+                        <p class="wp-subhead">{{ __('ops.devices.camera_test_photo_title') }}</p>
+                        <img data-wp-camera-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
+                    </div>
+                </div>
+                <div class="wp-modal-foot">
+                    <button type="button" class="btn btn--ghost" wire:click="closeCameraTest">{{ __('common.button.close') }}</button>
+                </div>
+            </div>
         </x-wp-modal>
     @endif
 

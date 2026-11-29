@@ -122,7 +122,7 @@ async function readPhoto(reader, timeoutMs) {
             continue;
         }
         buffer += decoder.decode(result.value, { stream: true });
-        if (buffer.includes('PHOTO_END') || buffer.includes('SNAP_FAIL')) {
+        if (buffer.includes('PHOTO_END') || buffer.includes('SNAP_FAIL') || buffer.includes('LOOK_FAIL')) {
             return buffer;
         }
         if (buffer.length > 500000) {
@@ -160,8 +160,8 @@ function jpegFromLog(buffer) {
     return bytes;
 }
 
-function showPhoto(root, bytes) {
-    const img = root.querySelector('[data-wp-camera-preview]');
+function showPhoto(root, bytes, selector = '[data-wp-camera-preview]') {
+    const img = root.querySelector(selector);
     if (!img) {
         return;
     }
@@ -223,6 +223,184 @@ document.addEventListener('click', (event) => {
     button.disabled = true;
     sendWifi(root).finally(() => {
         button.disabled = false;
+    });
+});
+
+function setTestStatus(root, message) {
+    const status = root.querySelector('[data-wp-camera-test-status]');
+    if (!status) {
+        return;
+    }
+    status.hidden = message === '';
+    status.textContent = message;
+}
+
+async function openEspressif(root, status) {
+    if (!navigator.serial) {
+        status(root, root.dataset.msgUnsupported ?? '');
+        return null;
+    }
+
+    try {
+        const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+        await port.open({ baudRate: 115200 });
+        return port;
+    } catch {
+        status(root, root.dataset.msgChoose ?? '');
+        return null;
+    }
+}
+
+async function readLook(reader, timeoutMs) {
+    const decoder = new TextDecoder();
+    let buffer = '';
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+        const remaining = deadline - Date.now();
+        const result = await Promise.race([
+            reader.read(),
+            new Promise((resolve) => {
+                setTimeout(() => resolve({ done: false, value: null, timeout: true }), remaining);
+            }),
+        ]);
+        if (result.timeout || result.done) {
+            break;
+        }
+        if (!result.value) {
+            continue;
+        }
+        buffer += decoder.decode(result.value, { stream: true });
+        if (buffer.includes('LOOK_END') || buffer.includes('LOOK_FAIL')) {
+            return buffer;
+        }
+        if (buffer.length > 500000) {
+            return buffer;
+        }
+    }
+
+    return buffer;
+}
+
+function lookSlice(buffer) {
+    const begin = buffer.lastIndexOf('LOOK_BEGIN');
+    const end = buffer.lastIndexOf('LOOK_END');
+    if (begin < 0 || end < begin) {
+        return '';
+    }
+
+    return buffer.slice(begin, end);
+}
+
+function lockTestButtons(root, locked) {
+    root.querySelectorAll('[data-wp-camera-look], [data-wp-camera-test-snap]').forEach((button) => {
+        button.disabled = locked;
+    });
+}
+
+async function lookOnce(root) {
+    const port = await openEspressif(root, setTestStatus);
+    if (!port) {
+        return;
+    }
+
+    setTestStatus(root, root.dataset.msgLooking ?? '');
+    const face = root.querySelector('[data-wp-camera-face]');
+    if (face) {
+        face.hidden = true;
+        face.textContent = '';
+    }
+
+    const writer = port.writable.getWriter();
+    const reader = port.readable.getReader();
+    try {
+        await new Promise((resolve) => {
+            setTimeout(resolve, 1500);
+        });
+        await writer.write(new TextEncoder().encode('LOOK\n'));
+        const buffer = await readLook(reader, 25000);
+        if (buffer.includes('LOOK_FAIL')) {
+            setTestStatus(root, root.dataset.msgLookFail ?? '');
+            return;
+        }
+        const slice = lookSlice(buffer);
+        const seen = slice.match(/LOOK (\d+) ([0-9]+(?:\.[0-9]+)?)/);
+        const bytes = jpegFromLog(slice);
+        if (!seen || !bytes) {
+            setTestStatus(root, root.dataset.msgLookFail ?? '');
+            return;
+        }
+        const count = Number(seen[1]);
+        const score = Number(seen[2]);
+        const present = count > 0 && score >= 0.5;
+        const template = present ? (root.dataset.msgFace ?? '') : (root.dataset.msgNoFace ?? '');
+        if (face) {
+            face.textContent = template.replace(':score', seen[2]);
+            face.hidden = template === '';
+        }
+        showPhoto(root, bytes, '[data-wp-camera-look-preview]');
+        setTestStatus(root, '');
+    } finally {
+        writer.releaseLock();
+        reader.releaseLock();
+        await port.close();
+    }
+}
+
+async function takeTestPhoto(root) {
+    const port = await openEspressif(root, setTestStatus);
+    if (!port) {
+        return;
+    }
+
+    setTestStatus(root, root.dataset.msgSnap ?? '');
+    const writer = port.writable.getWriter();
+    const reader = port.readable.getReader();
+    try {
+        await new Promise((resolve) => {
+            setTimeout(resolve, 1500);
+        });
+        await writer.write(new TextEncoder().encode('SNAP\n'));
+        const bytes = jpegFromLog(await readPhoto(reader, 25000));
+        if (!bytes) {
+            setTestStatus(root, root.dataset.msgSnapFail ?? '');
+            return;
+        }
+        showPhoto(root, bytes, '[data-wp-camera-photo]');
+        setTestStatus(root, '');
+    } finally {
+        writer.releaseLock();
+        reader.releaseLock();
+        await port.close();
+    }
+}
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-wp-camera-look]');
+    if (!button || button.disabled) {
+        return;
+    }
+    const root = button.closest('[data-wp-camera-test]');
+    if (!root) {
+        return;
+    }
+    lockTestButtons(root, true);
+    lookOnce(root).finally(() => {
+        lockTestButtons(root, false);
+    });
+});
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-wp-camera-test-snap]');
+    if (!button || button.disabled) {
+        return;
+    }
+    const root = button.closest('[data-wp-camera-test]');
+    if (!root) {
+        return;
+    }
+    lockTestButtons(root, true);
+    takeTestPhoto(root).finally(() => {
+        lockTestButtons(root, false);
     });
 });
 

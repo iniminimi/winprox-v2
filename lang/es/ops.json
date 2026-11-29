@@ -71,7 +71,20 @@
         "wifi_snap_hint": "Una foto de lo que el objetivo ve ahora. Aparece debajo.",
         "wifi_snap_working": "La cámara está haciendo la foto.",
         "wifi_snap_failed": "La cámara no devolvió una foto. Compruebe que está conectada a este ordenador.",
-        "wifi_snap_alt": "Foto de prueba de la cámara"
+        "wifi_snap_alt": "Foto de prueba de la cámara",
+        "camera_test": "Prueba de cámara",
+        "camera_test_title": "Prueba de :device",
+        "camera_test_hint": "Una imagen fija de lo que el objetivo ve ahora, y si hay un rostro en imagen. Sin vídeo y sin nombre. La foto es una toma aparte.",
+        "camera_test_look": "Ver la imagen",
+        "camera_test_looking": "La cámara mira una vez.",
+        "camera_test_look_failed": "La cámara no devolvió una imagen. Compruebe que está conectada a este ordenador.",
+        "camera_test_face": "Hay un rostro en imagen. Puntuación :score.",
+        "camera_test_no_face": "No hay un rostro en imagen. Puntuación :score.",
+        "camera_test_frame": "Lo que el objetivo ve ahora",
+        "camera_test_photo": "Hacer la foto",
+        "camera_test_photo_title": "Foto",
+        "camera_test_preview_alt": "Imagen fija de la cámara",
+        "camera_test_photo_alt": "Foto de la cámara"
     },
     "fields": {
         "serial_number": "Número de serie (S/N)",

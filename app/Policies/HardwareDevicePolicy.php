@@ -35,6 +35,11 @@ class HardwareDevicePolicy
         return $user->is_superuser && $device->type === HardwareDeviceType::Camera;
     }
 
+    public function testCamera(User $user, HardwareDevice $device): bool
+    {
+        return $user->is_superuser && $device->type === HardwareDeviceType::Camera;
+    }
+
     public function update(User $user, HardwareDevice $device): bool
     {
         return $user->is_superuser;

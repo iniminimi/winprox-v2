@@ -71,7 +71,20 @@
         "wifi_snap_hint": "Une photo de ce que l’objectif voit maintenant. Elle apparaît en dessous.",
         "wifi_snap_working": "La caméra prend la photo.",
         "wifi_snap_failed": "La caméra n’a pas renvoyé de photo. Vérifiez qu’elle est branchée sur cet ordinateur.",
-        "wifi_snap_alt": "Photo test de la caméra"
+        "wifi_snap_alt": "Photo test de la caméra",
+        "camera_test": "Test caméra",
+        "camera_test_title": "Test de :device",
+        "camera_test_hint": "Une image fixe de ce que l’objectif voit maintenant, et si un visage est dans le champ. Pas de film et pas de nom. La photo est une prise à part.",
+        "camera_test_look": "Voir l’image",
+        "camera_test_looking": "La caméra regarde une fois.",
+        "camera_test_look_failed": "La caméra n’a pas renvoyé d’image. Vérifiez qu’elle est branchée sur cet ordinateur.",
+        "camera_test_face": "Un visage est dans le champ. Score :score.",
+        "camera_test_no_face": "Pas de visage dans le champ. Score :score.",
+        "camera_test_frame": "Ce que l’objectif voit maintenant",
+        "camera_test_photo": "Prendre la photo",
+        "camera_test_photo_title": "Photo",
+        "camera_test_preview_alt": "Image fixe de la caméra",
+        "camera_test_photo_alt": "Photo de la caméra"
     },
     "fields": {
         "serial_number": "Numéro de série (S/N)",

@@ -54,3 +54,33 @@ it('zet het wifinetwerk op de camera in bewerk', function () {
         ->and(json_encode($audit->payload))->not->toContain('geheim-wachtwoord')
         ->and($audit->payload['ssid'])->toBe('Kantoor');
 });
+
+it('toont de cameratest naast bewerken alleen bij een camera', function () {
+    $superuser = User::factory()->superuser()->create();
+    $admin = User::factory()->admin()->create();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-TEST-1',
+        'model' => 'XIAO ESP32-S3 Sense',
+    ]);
+    $clock = HardwareDevice::factory()->create([
+        'serial_number' => 'CLK-TEST-1',
+    ]);
+
+    $this->actingAs($admin)->get(route('platform.devices'))->assertForbidden();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->assertSee('wire:click="openCameraTest('.$camera->id.')"', false)
+        ->assertDontSee('wire:click="openCameraTest('.$clock->id.')"', false)
+        ->assertSee(__('ops.devices.camera_test'), false)
+        ->call('openCameraTest', $camera->id)
+        ->assertSet('cameraTestId', $camera->id)
+        ->assertSee('data-wp-camera-test', false)
+        ->assertSee('data-wp-camera-look', false)
+        ->assertSee(__('ops.devices.camera_test_title', ['device' => 'CAM-TEST-1 · XIAO ESP32-S3 Sense']), false)
+        ->call('closeCameraTest')
+        ->assertSet('cameraTestId', null)
+        ->call('openCameraTest', $clock->id)
+        ->assertForbidden();
+});

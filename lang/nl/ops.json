@@ -71,7 +71,20 @@
         "wifi_snap_hint": "Eén foto van wat de lens nu ziet. Ze verschijnt hieronder.",
         "wifi_snap_working": "De camera neemt de foto.",
         "wifi_snap_failed": "De camera gaf geen foto. Kijk of ze aan deze computer hangt.",
-        "wifi_snap_alt": "Testfoto van de camera"
+        "wifi_snap_alt": "Testfoto van de camera",
+        "camera_test": "Cameratest",
+        "camera_test_title": "Test van :device",
+        "camera_test_hint": "Eén stil beeld van wat de lens nu ziet, en of er een gezicht in beeld is. Geen film en geen naam. De foto is een aparte opname.",
+        "camera_test_look": "Bekijk het beeld",
+        "camera_test_looking": "De camera kijkt één keer.",
+        "camera_test_look_failed": "De camera gaf geen beeld. Kijk of ze aan deze computer hangt.",
+        "camera_test_face": "Er is een gezicht in beeld. Score :score.",
+        "camera_test_no_face": "Geen gezicht in beeld. Score :score.",
+        "camera_test_frame": "Wat de lens nu ziet",
+        "camera_test_photo": "Neem de foto",
+        "camera_test_photo_title": "Foto",
+        "camera_test_preview_alt": "Stil beeld van de camera",
+        "camera_test_photo_alt": "Foto van de camera"
     },
     "fields": {
         "serial_number": "Serienummer (S/N)",

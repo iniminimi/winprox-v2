@@ -842,6 +842,7 @@ Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm
 
 - Op de locatie, bij de unit: knop **Camera**, alleen voor een beheerder. Dezelfde code kan ook via **Toestel toevoegen** op het beginscherm; een medewerker alleen voor haar locatie. Checkmate ziet de pagina niet (`cameras.show` staat buiten de Checkmate-whitelist).
 - **Wifi en testfoto** staan bij **Bewerk** van een toestel van het type camera op Platform → **Toestellen**. Alleen een superuser. Netwerknaam en wachtwoord (versleuteld, wachtwoord niet in het auditlog). **Stuur naar de camera** schrijft ze via USB naar de XIAO aan deze computer. Het venster toont alleen een Espressif-toestel, niet het klokscherm. **Testfoto** vraagt die camera om één JPEG en toont die in hetzelfde venster.
+- Naast **Bewerken** opent **Cameratest** één stil beeld, of er een gezicht in beeld is (score, geen naam) en de foto. Eén klik, één blik, via USB op deze computer. Niets daarvan gaat naar de server.
 - Foto’s blijven op de micro-SD in het toestel. **Doorsturen** uit = geen kopie in WinProx. Aan = het toestel mag JPEG/PNG/WebP posten (max. `config/camera.php` `max_upload_kb`, standaard 8 MB).
 - Kopieën op de privé-disk `local`, pad `cameras/{tenant}/{camera}/…`. Geen publieke URL. Alleen de beheerder streamt ze via `cameras.photos.show`.
 - Bewaartermijn **30 dagen** (`camera.retention_days`), daarna `winprox:retention-prune`. Wissen van de unit of de tenant verwijdert de bestanden ook. De SD-kaart wordt niet aangeraakt.
