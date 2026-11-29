@@ -139,7 +139,9 @@ function jpegFromLog(buffer) {
     if (begin < 0 || end < 0) {
         return null;
     }
-    const body = buffer.slice(begin, end).split('\n').slice(1).join('');
+    const body = buffer.slice(begin, end).split('\n').slice(1)
+        .filter((line) => /^[A-Za-z0-9+/=]+$/.test(line))
+        .join('');
     if (body.length < 16) {
         return null;
     }
