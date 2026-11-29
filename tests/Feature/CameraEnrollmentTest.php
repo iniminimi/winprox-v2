@@ -248,3 +248,8 @@ it('toont in Toestellen of de camera gekoppeld en online is', function () {
     Livewire::actingAs($superuser)->test(\App\Livewire\Platform\Devices::class)
         ->assertSee(__('ops.devices.camera_status_offline'));
 });
+
+it('weigert een ticket uit de factory dat al gebruikt is', function () {
+    $ticket = CameraEnrollmentTicket::factory()->create(['used_at' => now()]);
+    expect($ticket->isOpen())->toBeFalse();
+});
