@@ -54,8 +54,10 @@ Route::prefix('v1')->group(function () {
     Route::post('cameras/box', [CameraClaimController::class, 'box'])
         ->middleware('throttle:30,1')
         ->name('api.v1.cameras.box');
+    // Eigen teller: zonder prefix deelt throttle één teller per IP met alle
+    // routes, en de camerapolls van hetzelfde netwerk vullen die meteen.
     Route::post('cameras/enroll', [CameraClaimController::class, 'enroll'])
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:10,1,camera-enroll')
         ->name('api.v1.cameras.enroll');
     Route::post('cameras/claim', [CameraClaimController::class, 'store'])
         ->middleware('throttle:10,1')
@@ -103,7 +105,7 @@ Route::prefix('v1')->group(function () {
         ->middleware(['clock.display', 'throttle:30,1'])
         ->name('api.v1.time.clock-displays.sense');
     Route::post('time/clock-displays/camera-ticket', [ClockDisplayController::class, 'cameraTicket'])
-        ->middleware(['clock.display', 'throttle:10,1'])
+        ->middleware(['clock.display', 'throttle:10,1,camera-ticket'])
         ->name('api.v1.time.clock-displays.camera-ticket');
 
     // No-phone fallback: lettertrie-lijst + PIN-klok achter dezelfde

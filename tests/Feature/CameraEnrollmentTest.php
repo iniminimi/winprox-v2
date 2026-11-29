@@ -170,3 +170,19 @@ it('laat een oude camera die alleen op MAC gekoppeld is overnemen', function () 
 
     expect(Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->count())->toBe(1);
 });
+
+it('telt het camera-ticket apart van de camerapolls op hetzelfde netwerk', function () {
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    Tenancy::forget();
+
+    for ($i = 0; $i < 12; $i++) {
+        $this->getJson(route('api.v1.cameras.card.show', 'E072A1FB4AE4'));
+    }
+
+    $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => cameraKeypair()['public'],
+    ], ['X-WinProx-Clock-Key' => $token])->assertOk();
+});
