@@ -70,7 +70,7 @@
         "wifi_snap": "Foto di prova",
         "wifi_snap_hint": "Una foto di ciò che l’obiettivo vede ora. Compare qui sotto.",
         "wifi_snap_working": "La telecamera sta scattando la foto.",
-        "wifi_snap_failed": "La telecamera non ha restituito una foto. Controllate che sia collegata a questo computer.",
+        "wifi_snap_failed": "La telecamera non ha restituito una foto. Controllate che sia sulla rete Wi-Fi.",
         "wifi_snap_alt": "Foto di prova della telecamera",
         "camera_test": "Test telecamera",
         "camera_card": "Scheda",
@@ -81,10 +81,10 @@
         "camera_card_empty": "Non ci sono ancora immagini pronte.",
         "camera_card_no_mac": "Inserite prima in Modifica l'indirizzo MAC della telecamera.",
         "camera_test_title": "Test di :device",
-        "camera_test_hint": "Accendete la telecamera. Se vede un volto, compaiono tre foto. Niente filmato e nessun nome. Potete anche guardare un fermo immagine.",
+        "camera_test_hint": "Il test passa dal Wi-Fi. Accendete la telecamera: se vede un volto, compaiono tre foto. Potete anche guardare un fermo immagine o scattare subito una foto.",
         "camera_test_look": "Vedi l’immagine",
         "camera_test_looking": "La telecamera guarda una volta.",
-        "camera_test_look_failed": "La telecamera non ha restituito un’immagine. Controllate che sia collegata a questo computer.",
+        "camera_test_look_failed": "La telecamera non ha restituito un’immagine. Controllate che sia sulla rete Wi-Fi.",
         "camera_test_face": "C’è un volto inquadrato. Punteggio :score.",
         "camera_test_no_face": "Nessun volto inquadrato. Punteggio :score.",
         "camera_test_frame": "Ciò che l’obiettivo vede ora",
@@ -95,7 +95,7 @@
         "camera_arm": "Accendi la telecamera",
         "camera_arm_watching": "La telecamera sta guardando.",
         "camera_arm_face": "È stato visto un volto.",
-        "camera_arm_failed": "La telecamera non si è accesa. Controllate che sia collegata a questo computer."
+        "camera_arm_failed": "La telecamera non ha restituito una foto. Controllate che sia sulla rete Wi-Fi."
     },
     "fields": {
         "serial_number": "Numero di serie (S/N)",

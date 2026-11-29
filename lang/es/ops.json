@@ -70,7 +70,7 @@
         "wifi_snap": "Foto de prueba",
         "wifi_snap_hint": "Una foto de lo que el objetivo ve ahora. Aparece debajo.",
         "wifi_snap_working": "La cámara está haciendo la foto.",
-        "wifi_snap_failed": "La cámara no devolvió una foto. Compruebe que está conectada a este ordenador.",
+        "wifi_snap_failed": "La cámara no devolvió una foto. Compruebe que está en la red wifi.",
         "wifi_snap_alt": "Foto de prueba de la cámara",
         "camera_test": "Prueba de cámara",
         "camera_card": "Tarjeta",
@@ -81,10 +81,10 @@
         "camera_card_empty": "Todavía no hay imágenes listas.",
         "camera_card_no_mac": "Escriba primero en Editar la dirección MAC de la cámara.",
         "camera_test_title": "Prueba de :device",
-        "camera_test_hint": "Encienda la cámara. Si ve un rostro, aparecen tres fotos. Sin vídeo y sin nombre. También puede ver una imagen fija.",
+        "camera_test_hint": "La prueba va por wifi. Encienda la cámara: si ve un rostro, aparecen tres fotos. También puede ver una imagen fija o tomar una foto ahora.",
         "camera_test_look": "Ver la imagen",
         "camera_test_looking": "La cámara mira una vez.",
-        "camera_test_look_failed": "La cámara no devolvió una imagen. Compruebe que está conectada a este ordenador.",
+        "camera_test_look_failed": "La cámara no devolvió una imagen. Compruebe que está en la red wifi.",
         "camera_test_face": "Hay un rostro en imagen. Puntuación :score.",
         "camera_test_no_face": "No hay un rostro en imagen. Puntuación :score.",
         "camera_test_frame": "Lo que el objetivo ve ahora",
@@ -95,7 +95,7 @@
         "camera_arm": "Encender la cámara",
         "camera_arm_watching": "La cámara está mirando.",
         "camera_arm_face": "Se ha visto un rostro.",
-        "camera_arm_failed": "La cámara no se encendió. Compruebe que está conectada a este ordenador."
+        "camera_arm_failed": "La cámara no devolvió una foto. Compruebe que está en la red wifi."
     },
     "fields": {
         "serial_number": "Número de serie (S/N)",

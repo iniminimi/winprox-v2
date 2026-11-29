@@ -9,6 +9,7 @@ use App\Actions\Ops\BindHardwareDeviceMacAction;
 use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
 use App\Actions\Ops\RequestCameraCardAction;
+use App\Actions\Ops\RequestCameraTestAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
@@ -354,6 +355,13 @@ class Devices extends Component
         $this->cameraCardLabel = '';
     }
 
+    public function requestCameraTest(string $mode, RequestCameraTestAction $request): void
+    {
+        $device = HardwareDevice::query()->findOrFail((int) $this->cameraTestId);
+        $this->authorize('testCamera', $device);
+        $request->handle($device, (int) auth()->id(), $mode);
+    }
+
     public function pullCameraCard(RequestCameraCardAction $request): void
     {
         $device = HardwareDevice::query()->findOrFail((int) $this->cameraCardId);
@@ -494,6 +502,17 @@ class Devices extends Component
         $portal = $ensurePortal->handle();
         $portalUrl = $portal->portalUrl();
 
+        $testDevice = $this->cameraTestId !== null
+            ? HardwareDevice::query()->find($this->cameraTestId)
+            : null;
+        $testFiles = $testDevice === null
+            ? collect()
+            : CameraCardFile::query()
+                ->where('hardware_device_id', $testDevice->id)
+                ->whereIn('name', ['l0001.jpg', 's0001.jpg', 'b0001.jpg', 'b0002.jpg', 'b0003.jpg'])
+                ->whereNotNull('path')
+                ->orderBy('name')
+                ->get();
         $cardDevice = $this->cameraCardId !== null
             ? HardwareDevice::query()->find($this->cameraCardId)
             : null;
@@ -508,6 +527,8 @@ class Devices extends Component
         return view('livewire.platform.devices', [
             'devices' => $devices,
             'placements' => $placements->handle($devices->getCollection()),
+            'cameraTestFiles' => $testFiles,
+            'cameraTestPull' => (string) ($testDevice?->card_pull ?? ''),
             'cameraCardFiles' => $cardFiles,
             'cameraCardPulling' => $cardDevice?->card_pull === 'files',
             'cameraCardMacMissing' => $cardDevice !== null && ! HardwareMac::isValid(HardwareMac::normalize($cardDevice->mac)),

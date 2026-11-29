@@ -26,7 +26,7 @@ class StoreCameraCardFileRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'regex:/^p\d{4}\.jpg$/'],
+            'name' => ['required', 'string', 'regex:/^(?:p\d{4}|s0001|l0001|b000[1-3])\.jpg$/'],
         ];
     }
 }

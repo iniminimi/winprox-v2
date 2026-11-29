@@ -70,7 +70,7 @@
         "wifi_snap": "Testfoto",
         "wifi_snap_hint": "Eén foto van wat de lens nu ziet. Ze verschijnt hieronder.",
         "wifi_snap_working": "De camera neemt de foto.",
-        "wifi_snap_failed": "De camera gaf geen foto. Kijk of ze aan deze computer hangt.",
+        "wifi_snap_failed": "De camera gaf geen foto. Kijk of ze op het wifi-netwerk zit.",
         "wifi_snap_alt": "Testfoto van de camera",
         "camera_test": "Cameratest",
         "camera_card": "Kaart",
@@ -81,10 +81,10 @@
         "camera_card_empty": "Er staan nog geen beelden klaar.",
         "camera_card_no_mac": "Vul eerst bij Bewerk het MAC-adres van de camera in.",
         "camera_test_title": "Test van :device",
-        "camera_test_hint": "Zet de camera aan. Ziet ze een gezicht, dan komen er drie foto’s. Geen film en geen naam. U kunt ook één stil beeld bekijken.",
+        "camera_test_hint": "De test loopt via wifi. Zet de camera aan: ziet ze een gezicht, dan komen er drie foto’s. U kunt ook één stil beeld bekijken of meteen een foto nemen.",
         "camera_test_look": "Bekijk het beeld",
         "camera_test_looking": "De camera kijkt één keer.",
-        "camera_test_look_failed": "De camera gaf geen beeld. Kijk of ze aan deze computer hangt.",
+        "camera_test_look_failed": "De camera gaf geen beeld. Kijk of ze op het wifi-netwerk zit.",
         "camera_test_face": "Er is een gezicht in beeld. Score :score.",
         "camera_test_no_face": "Geen gezicht in beeld. Score :score.",
         "camera_test_frame": "Wat de lens nu ziet",
@@ -95,7 +95,7 @@
         "camera_arm": "Zet camera aan",
         "camera_arm_watching": "De camera kijkt.",
         "camera_arm_face": "Er is een gezicht gezien.",
-        "camera_arm_failed": "De camera is niet aangezet. Kijk of ze aan deze computer hangt."
+        "camera_arm_failed": "De camera gaf geen foto. Kijk of ze op het wifi-netwerk zit."
     },
     "fields": {
         "serial_number": "Serienummer (S/N)",

@@ -119,3 +119,49 @@ it('weigert de kaart zonder mac en zonder open vraag', function () {
     $this->getJson(route('api.v1.cameras.card.show', ['mac' => '001122334455']))
         ->assertNotFound();
 });
+
+it('stuurt een testfoto over wifi naar de superuser', function () {
+    Storage::fake('local');
+    $superuser = User::factory()->superuser()->create();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-CARD-3',
+        'mac' => 'E072A1FB4AE4',
+    ]);
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('openCameraTest', $camera->id)
+        ->call('requestCameraTest', 'snap')
+        ->assertHasNoErrors();
+
+    $camera->refresh();
+    expect($camera->card_pull)->toBe('snap');
+
+    $this->getJson(route('api.v1.cameras.card.show', ['mac' => 'E072A1FB4AE4']))
+        ->assertOk()
+        ->assertJsonPath('data.pull', 'snap');
+
+    $this->call('POST', route('api.v1.cameras.card.file', ['mac' => 'E072A1FB4AE4']), [], [], [], [
+        'CONTENT_TYPE' => 'application/octet-stream',
+        'HTTP_ACCEPT' => 'application/json',
+        'HTTP_X-WinProx-File' => 's0001.jpg',
+    ], "\xFF\xD8\xFF\xD9")
+        ->assertOk()
+        ->assertJsonPath('data.next', null);
+
+    $camera->refresh();
+    expect($camera->card_pull)->toBeNull();
+    Storage::disk('local')->assertExists('camera-cards/'.$camera->id.'/s0001.jpg');
+
+    $camera->card_pull = 'snap';
+    $camera->save();
+    $this->postJson(route('api.v1.cameras.card.fail', ['mac' => 'E072A1FB4AE4']))
+        ->assertOk();
+    $camera->refresh();
+    expect($camera->card_pull)->toBe('fail-snap');
+
+    $this->getJson(route('api.v1.cameras.card.show', ['mac' => 'E072A1FB4AE4']))
+        ->assertOk()
+        ->assertJsonPath('data.pull', 'idle');
+});

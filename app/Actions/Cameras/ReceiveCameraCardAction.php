@@ -20,7 +20,24 @@ final class ReceiveCameraCardAction
         $device = $this->find($mac);
         $this->touch($device);
 
-        return $device->card_pull === 'files' ? 'files' : 'idle';
+        $pull = (string) $device->card_pull;
+
+        return in_array($pull, ['files', 'snap', 'look', 'arm'], true) ? $pull : 'idle';
+    }
+
+    public function fail(string $mac): void
+    {
+        $device = $this->find($mac);
+        $this->touch($device);
+
+        if (! in_array($device->card_pull, ['snap', 'look', 'arm'], true)) {
+            throw ValidationException::withMessages([
+                'pull' => ['idle'],
+            ]);
+        }
+
+        $device->card_pull = 'fail-'.$device->card_pull;
+        $device->save();
     }
 
     /**
@@ -64,7 +81,7 @@ final class ReceiveCameraCardAction
 
     public function storeFile(string $mac, string $name, string $bytes): ?string
     {
-        if (! preg_match('/^p\d{4}\.jpg$/', $name)) {
+        if (! preg_match('/^(?:p\d{4}|s0001|l0001|b000[1-3])\.jpg$/', $name)) {
             throw ValidationException::withMessages([
                 'name' => ['name'],
             ]);
@@ -77,13 +94,20 @@ final class ReceiveCameraCardAction
             ]);
         }
 
-        $device = $this->pulling($mac);
+        $device = $this->accepting($mac);
         $row = CameraCardFile::query()
             ->where('hardware_device_id', $device->id)
             ->where('name', $name)
             ->first();
 
-        if ($row === null) {
+        if ($row === null && $this->isTestFile((string) $device->card_pull, $name)) {
+            $row = new CameraCardFile([
+                'hardware_device_id' => $device->id,
+                'name' => $name,
+            ]);
+        }
+
+        if ($row === null || ($device->card_pull !== 'files' && ! $this->isTestFile((string) $device->card_pull, $name))) {
             throw ValidationException::withMessages([
                 'name' => ['name'],
             ]);
@@ -95,13 +119,33 @@ final class ReceiveCameraCardAction
         $row->byte_size = strlen($bytes);
         $row->save();
 
+        if ($device->card_pull === 'snap' || $device->card_pull === 'look') {
+            $device->card_pull = null;
+            $device->save();
+
+            return null;
+        }
+
+        if ($device->card_pull === 'arm') {
+            $ready = CameraCardFile::query()
+                ->where('hardware_device_id', $device->id)
+                ->whereIn('name', ['b0001.jpg', 'b0002.jpg', 'b0003.jpg'])
+                ->whereNotNull('path')
+                ->count();
+            if ($ready >= 3) {
+                $device->card_pull = null;
+                $device->save();
+            }
+
+            return null;
+        }
+
         return $this->nextName($device);
     }
 
     private function pulling(string $mac): HardwareDevice
     {
-        $device = $this->find($mac);
-        $this->touch($device);
+        $device = $this->accepting($mac);
 
         if ($device->card_pull !== 'files') {
             throw ValidationException::withMessages([
@@ -110,6 +154,30 @@ final class ReceiveCameraCardAction
         }
 
         return $device;
+    }
+
+    private function accepting(string $mac): HardwareDevice
+    {
+        $device = $this->find($mac);
+        $this->touch($device);
+
+        if (! in_array($device->card_pull, ['files', 'snap', 'look', 'arm'], true)) {
+            throw ValidationException::withMessages([
+                'pull' => ['idle'],
+            ]);
+        }
+
+        return $device;
+    }
+
+    private function isTestFile(string $pull, string $name): bool
+    {
+        return match ($pull) {
+            'snap' => $name === 's0001.jpg',
+            'look' => $name === 'l0001.jpg',
+            'arm' => in_array($name, ['b0001.jpg', 'b0002.jpg', 'b0003.jpg'], true),
+            default => false,
+        };
     }
 
     private function find(string $mac): HardwareDevice

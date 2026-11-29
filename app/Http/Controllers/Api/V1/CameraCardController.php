@@ -28,6 +28,15 @@ class CameraCardController extends Controller
         ]);
     }
 
+    public function fail(string $mac, ReceiveCameraCardAction $receive): JsonResponse
+    {
+        $receive->fail($mac);
+
+        return $this->success([
+            'pull' => 'idle',
+        ]);
+    }
+
     public function file(StoreCameraCardFileRequest $request, string $mac, ReceiveCameraCardAction $receive): JsonResponse
     {
         return $this->success([

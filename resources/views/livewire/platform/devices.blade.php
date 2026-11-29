@@ -320,21 +320,7 @@
 
     @if ($cameraTestId !== null)
         <x-wp-modal closeMethod="closeCameraTest" aria-labelledby="ops-camera-test-title">
-            <div
-                class="wp-card wp-modal-card wp-modal-card--form wp-modal-card--wide"
-                data-wp-camera-test
-                data-msg-unsupported="{{ __('ops.devices.wifi_unsupported') }}"
-                data-msg-choose="{{ __('ops.devices.wifi_choose') }}"
-                data-msg-looking="{{ __('ops.devices.camera_test_looking') }}"
-                data-msg-look-fail="{{ __('ops.devices.camera_test_look_failed') }}"
-                data-msg-face="{{ __('ops.devices.camera_test_face') }}"
-                data-msg-no-face="{{ __('ops.devices.camera_test_no_face') }}"
-                data-msg-snap="{{ __('ops.devices.wifi_snap_working') }}"
-                data-msg-snap-fail="{{ __('ops.devices.wifi_snap_failed') }}"
-                data-msg-arm-watching="{{ __('ops.devices.camera_arm_watching') }}"
-                data-msg-arm-face="{{ __('ops.devices.camera_arm_face') }}"
-                data-msg-arm-fail="{{ __('ops.devices.camera_arm_failed') }}"
-            >
+            <div class="wp-card wp-modal-card wp-modal-card--form wp-modal-card--wide" wire:poll.2s>
                 <div class="wp-modal-head wp-modal-head--bordered">
                     <div class="wp-stack-tight">
                         <h2 id="ops-camera-test-title" class="wp-section-title">{{ __('ops.devices.camera_test_title', ['device' => $cameraTestLabel]) }}</h2>
@@ -344,20 +330,35 @@
                 </div>
                 <div class="wp-modal-body wp-stack">
                     <div class="wp-cluster">
-                        <button type="button" class="btn btn--primary btn--sm" data-wp-camera-arm>{{ __('ops.devices.camera_arm') }}</button>
-                        <button type="button" class="btn btn--surface btn--sm" data-wp-camera-look>{{ __('ops.devices.camera_test_look') }}</button>
-                        <button type="button" class="btn btn--surface btn--sm" data-wp-camera-test-snap>{{ __('ops.devices.camera_test_photo') }}</button>
+                        <button type="button" class="btn btn--primary btn--sm" wire:click="requestCameraTest('arm')">{{ __('ops.devices.camera_arm') }}</button>
+                        <button type="button" class="btn btn--surface btn--sm" wire:click="requestCameraTest('look')">{{ __('ops.devices.camera_test_look') }}</button>
+                        <button type="button" class="btn btn--surface btn--sm" wire:click="requestCameraTest('snap')">{{ __('ops.devices.camera_test_photo') }}</button>
                     </div>
-                    <div wire:ignore class="wp-stack">
-                        <p class="wp-muted" data-wp-camera-test-status hidden></p>
-                        <img data-wp-camera-burst-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
-                        <img data-wp-camera-burst-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
-                        <img data-wp-camera-burst-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
-                        <p class="wp-subhead">{{ __('ops.devices.camera_test_frame') }}</p>
-                        <img data-wp-camera-look-preview alt="{{ __('ops.devices.camera_test_preview_alt') }}" hidden class="wp-camera-test-photo">
-                        <p class="wp-text-body" data-wp-camera-face hidden></p>
-                        <p class="wp-subhead">{{ __('ops.devices.camera_test_photo_title') }}</p>
-                        <img data-wp-camera-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
+                    @error('cameraTest')
+                        <p class="wp-muted">{{ $message }}</p>
+                    @enderror
+                    @if (in_array($cameraTestPull, ['snap', 'look'], true))
+                        <p class="wp-muted">{{ __('ops.devices.wifi_snap_working') }}</p>
+                    @elseif ($cameraTestPull === 'arm')
+                        <p class="wp-muted">{{ __('ops.devices.camera_arm_watching') }}</p>
+                    @elseif ($cameraTestPull === 'fail-snap')
+                        <p class="wp-muted">{{ __('ops.devices.wifi_snap_failed') }}</p>
+                    @elseif ($cameraTestPull === 'fail-look')
+                        <p class="wp-muted">{{ __('ops.devices.camera_test_look_failed') }}</p>
+                    @elseif ($cameraTestPull === 'fail-arm')
+                        <p class="wp-muted">{{ __('ops.devices.camera_arm_failed') }}</p>
+                    @endif
+                    <div class="wp-stack">
+                        @foreach ($cameraTestFiles as $file)
+                            @if ($file->name === 'l0001.jpg')
+                                <p class="wp-subhead">{{ __('ops.devices.camera_test_frame') }}</p>
+                            @elseif ($file->name === 'b0001.jpg')
+                                <p class="wp-subhead">{{ __('ops.devices.camera_test_photo_title') }}</p>
+                            @elseif ($file->name === 's0001.jpg')
+                                <p class="wp-subhead">{{ __('ops.devices.camera_test_photo_title') }}</p>
+                            @endif
+                            <img src="{{ route('platform.camera-card.show', $file) }}?t={{ $file->updated_at?->getTimestamp() }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
+                        @endforeach
                     </div>
                 </div>
                 <div class="wp-modal-foot">

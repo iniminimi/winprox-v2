@@ -70,7 +70,7 @@
         "wifi_snap": "Test photo",
         "wifi_snap_hint": "One photo of what the lens sees now. It appears below.",
         "wifi_snap_working": "The camera is taking the photo.",
-        "wifi_snap_failed": "The camera did not return a photo. Check that it is plugged into this computer.",
+        "wifi_snap_failed": "The camera did not return a photo. Check that it is on the Wi-Fi network.",
         "wifi_snap_alt": "Test photo from the camera",
         "camera_test": "Camera test",
         "camera_card": "Card",
@@ -81,10 +81,10 @@
         "camera_card_empty": "No images are ready yet.",
         "camera_card_no_mac": "Enter the camera's MAC address under Edit first.",
         "camera_test_title": "Test of :device",
-        "camera_test_hint": "Turn the camera on. If it sees a face, three photos appear. No film and no name. You can also look at one still frame.",
+        "camera_test_hint": "The test runs over Wi-Fi. Turn the camera on: if it sees a face, three photos appear. You can also look at one still frame or take a photo right away.",
         "camera_test_look": "See the frame",
         "camera_test_looking": "The camera looks once.",
-        "camera_test_look_failed": "The camera did not return a frame. Check that it is plugged into this computer.",
+        "camera_test_look_failed": "The camera did not return a frame. Check that it is on the Wi-Fi network.",
         "camera_test_face": "A face is in view. Score :score.",
         "camera_test_no_face": "No face in view. Score :score.",
         "camera_test_frame": "What the lens sees now",
@@ -95,7 +95,7 @@
         "camera_arm": "Turn the camera on",
         "camera_arm_watching": "The camera is watching.",
         "camera_arm_face": "A face was seen.",
-        "camera_arm_failed": "The camera did not turn on. Check that it is plugged into this computer."
+        "camera_arm_failed": "The camera did not return a photo. Check that it is on the Wi-Fi network."
     },
     "fields": {
         "serial_number": "Serial number (S/N)",

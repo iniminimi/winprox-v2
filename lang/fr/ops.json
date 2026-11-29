@@ -70,7 +70,7 @@
         "wifi_snap": "Photo test",
         "wifi_snap_hint": "Une photo de ce que l’objectif voit maintenant. Elle apparaît en dessous.",
         "wifi_snap_working": "La caméra prend la photo.",
-        "wifi_snap_failed": "La caméra n’a pas renvoyé de photo. Vérifiez qu’elle est branchée sur cet ordinateur.",
+        "wifi_snap_failed": "La caméra n’a pas renvoyé de photo. Vérifiez qu’elle est sur le réseau Wi-Fi.",
         "wifi_snap_alt": "Photo test de la caméra",
         "camera_test": "Test caméra",
         "camera_card": "Carte",
@@ -81,10 +81,10 @@
         "camera_card_empty": "Aucune image n'est encore prête.",
         "camera_card_no_mac": "Indiquez d'abord l'adresse MAC de la caméra dans Modifier.",
         "camera_test_title": "Test de :device",
-        "camera_test_hint": "Allumez la caméra. Si elle voit un visage, trois photos apparaissent. Pas de film et pas de nom. Vous pouvez aussi regarder une image fixe.",
+        "camera_test_hint": "Le test passe par le Wi-Fi. Allumez la caméra : si elle voit un visage, trois photos apparaissent. Vous pouvez aussi regarder une image fixe ou prendre une photo tout de suite.",
         "camera_test_look": "Voir l’image",
         "camera_test_looking": "La caméra regarde une fois.",
-        "camera_test_look_failed": "La caméra n’a pas renvoyé d’image. Vérifiez qu’elle est branchée sur cet ordinateur.",
+        "camera_test_look_failed": "La caméra n’a pas renvoyé d’image. Vérifiez qu’elle est sur le réseau Wi-Fi.",
         "camera_test_face": "Un visage est dans le champ. Score :score.",
         "camera_test_no_face": "Pas de visage dans le champ. Score :score.",
         "camera_test_frame": "Ce que l’objectif voit maintenant",
@@ -95,7 +95,7 @@
         "camera_arm": "Allumer la caméra",
         "camera_arm_watching": "La caméra regarde.",
         "camera_arm_face": "Un visage a été vu.",
-        "camera_arm_failed": "La caméra ne s’est pas allumée. Vérifiez qu’elle est branchée sur cet ordinateur."
+        "camera_arm_failed": "La caméra n’a pas renvoyé de photo. Vérifiez qu’elle est sur le réseau Wi-Fi."
     },
     "fields": {
         "serial_number": "Numéro de série (S/N)",
