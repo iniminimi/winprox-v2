@@ -6,7 +6,9 @@ use App\Actions\Cameras\AttachBoxCameraAction;
 use App\Models\AuditLog;
 use App\Models\Camera;
 use App\Models\CameraEnrollmentTicket;
+use App\Models\User;
 use App\Support\Tenancy;
+use Livewire\Livewire;
 
 afterEach(fn () => Tenancy::forget());
 
@@ -78,6 +80,12 @@ it('schrijft de camera in de doos in met een ticket van het gekoppelde scherm', 
 
     $payload = AuditLog::query()->where('action', 'camera.enrolled')->sole()->payload;
     expect(json_encode($payload))->not->toContain('wpcam_')->not->toContain('wptkt_');
+
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSee($issued['camera_id'])
+        ->assertSee('E0:72:A1:FB:4A:E4');
 });
 
 it('weigert een andere sleutel, een valse handtekening en een verlopen ticket', function () {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToTenant;
+use App\Support\Cameras\CameraPublicKey;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -61,6 +62,12 @@ class Camera extends Model
     public function isLinked(): bool
     {
         return $this->paired_at !== null && $this->token_hash !== null;
+    }
+
+    /** Korte camera-ID uit de sleutel (ABCD-1234); null voor een camera zonder eigen sleutel. */
+    public function shortId(): ?string
+    {
+        return $this->key_fingerprint !== null ? CameraPublicKey::shortIdFor($this->key_fingerprint) : null;
     }
 
     public function hasOpenCode(): bool

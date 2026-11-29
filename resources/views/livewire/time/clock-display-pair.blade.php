@@ -255,7 +255,13 @@
                 @if ($point->boxCamera?->isLinked())
                     <p class="wp-issue-card-meta">
                         {{ __('time.clock_displays.linked.camera') }}:
-                        <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($point->boxCamera->device_hint) }}</strong>
+                        <strong>{{ $point->boxCamera->shortId() ?? \App\Support\Ops\HardwareMac::formatForDisplay($point->boxCamera->device_hint) }}</strong>
+                        @if ($point->boxCamera->shortId() && $point->boxCamera->device_hint)
+                            ({{ \App\Support\Ops\HardwareMac::formatForDisplay($point->boxCamera->device_hint) }})
+                        @endif
+                        @if ($point->boxCamera->last_seen_at)
+                            — {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at->diffForHumans() }}
+                        @endif
                     </p>
                 @endif
                 <p class="wp-issue-card-meta">
