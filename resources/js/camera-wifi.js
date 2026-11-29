@@ -160,8 +160,7 @@ function jpegFromLog(buffer) {
     return bytes;
 }
 
-function showPhoto(root, bytes, selector = '[data-wp-camera-preview]') {
-    const img = root.querySelector(selector);
+function showPhotoElement(img, bytes) {
     if (!img) {
         return;
     }
@@ -172,6 +171,10 @@ function showPhoto(root, bytes, selector = '[data-wp-camera-preview]') {
     img.dataset.objectUrl = url;
     img.src = url;
     img.hidden = false;
+}
+
+function showPhoto(root, bytes, selector = '[data-wp-camera-preview]') {
+    showPhotoElement(root.querySelector(selector), bytes);
 }
 
 async function takePhoto(root) {
@@ -292,9 +295,123 @@ function lookSlice(buffer) {
 }
 
 function lockTestButtons(root, locked) {
-    root.querySelectorAll('[data-wp-camera-look], [data-wp-camera-test-snap]').forEach((button) => {
+    root.querySelectorAll('[data-wp-camera-arm], [data-wp-camera-look], [data-wp-camera-test-snap]').forEach((button) => {
         button.disabled = locked;
     });
+}
+
+function hideBurst(root) {
+    root.querySelectorAll('[data-wp-camera-burst-photo]').forEach((img) => {
+        img.hidden = true;
+    });
+}
+
+async function armCamera(root) {
+    const port = await openEspressif(root, setTestStatus);
+    if (!port) {
+        return;
+    }
+
+    hideBurst(root);
+    const face = root.querySelector('[data-wp-camera-face]');
+    if (face) {
+        face.hidden = true;
+        face.textContent = '';
+    }
+    setTestStatus(root, '');
+
+    const writer = port.writable.getWriter();
+    const reader = port.readable.getReader();
+    try {
+        await new Promise((resolve) => {
+            setTimeout(resolve, 1500);
+        });
+        if (!root.isConnected) {
+            return;
+        }
+        await writer.write(new TextEncoder().encode('ARM\n'));
+
+        const decoder = new TextDecoder();
+        let pending = '';
+        let photo = '';
+        let inPhoto = false;
+        let count = 0;
+        let sawArm = false;
+        const armDeadline = Date.now() + 8000;
+        let watchDeadline = 0;
+
+        while (root.isConnected) {
+            const now = Date.now();
+            if (!sawArm && now > armDeadline) {
+                setTestStatus(root, root.dataset.msgArmFail ?? '');
+                return;
+            }
+            if (sawArm && watchDeadline > 0 && now > watchDeadline) {
+                return;
+            }
+            const result = await Promise.race([
+                reader.read(),
+                new Promise((resolve) => {
+                    setTimeout(() => resolve({ timeout: true }), 500);
+                }),
+            ]);
+            if (result.timeout) {
+                continue;
+            }
+            if (result.done) {
+                break;
+            }
+            if (!result.value) {
+                continue;
+            }
+            pending += decoder.decode(result.value, { stream: true });
+            let nl = pending.indexOf('\n');
+            while (nl >= 0) {
+                const line = pending.slice(0, nl).replace(/\r$/, '');
+                pending = pending.slice(nl + 1);
+                if (!sawArm) {
+                    if (line === 'ARM_OK') {
+                        sawArm = true;
+                        watchDeadline = Date.now() + 300000;
+                        setTestStatus(root, root.dataset.msgArmWatching ?? '');
+                    }
+                } else if (!inPhoto && line === 'FACE') {
+                    setTestStatus(root, root.dataset.msgArmFace ?? '');
+                } else if (!inPhoto && line.startsWith('PHOTO_BEGIN')) {
+                    inPhoto = true;
+                    photo = `${line}\n`;
+                } else if (inPhoto) {
+                    photo += `${line}\n`;
+                    if (line === 'PHOTO_END') {
+                        const bytes = jpegFromLog(photo);
+                        if (bytes) {
+                            const img = root.querySelectorAll('[data-wp-camera-burst-photo]')[count];
+                            showPhotoElement(img, bytes);
+                            count += 1;
+                        }
+                        inPhoto = false;
+                        photo = '';
+                        if (count >= 3) {
+                            return;
+                        }
+                    }
+                } else if (line === 'BURST_FAIL' && count === 0) {
+                    setTestStatus(root, root.dataset.msgSnapFail ?? '');
+                    return;
+                } else if (line === 'BURST_END') {
+                    return;
+                }
+                nl = pending.indexOf('\n');
+            }
+        }
+        if (!sawArm) {
+            setTestStatus(root, root.dataset.msgArmFail ?? '');
+        }
+    } finally {
+        writer.releaseLock();
+        reader.releaseLock();
+        await port.close();
+    }
 }
 
 async function lookOnce(root) {
@@ -373,6 +490,21 @@ async function takeTestPhoto(root) {
         await port.close();
     }
 }
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-wp-camera-arm]');
+    if (!button || button.disabled) {
+        return;
+    }
+    const root = button.closest('[data-wp-camera-test]');
+    if (!root) {
+        return;
+    }
+    lockTestButtons(root, true);
+    armCamera(root).finally(() => {
+        lockTestButtons(root, false);
+    });
+});
 
 document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-wp-camera-look]');

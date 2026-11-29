@@ -328,6 +328,9 @@
                 data-msg-no-face="{{ __('ops.devices.camera_test_no_face') }}"
                 data-msg-snap="{{ __('ops.devices.wifi_snap_working') }}"
                 data-msg-snap-fail="{{ __('ops.devices.wifi_snap_failed') }}"
+                data-msg-arm-watching="{{ __('ops.devices.camera_arm_watching') }}"
+                data-msg-arm-face="{{ __('ops.devices.camera_arm_face') }}"
+                data-msg-arm-fail="{{ __('ops.devices.camera_arm_failed') }}"
             >
                 <div class="wp-modal-head wp-modal-head--bordered">
                     <div class="wp-stack-tight">
@@ -338,11 +341,15 @@
                 </div>
                 <div class="wp-modal-body wp-stack">
                     <div class="wp-cluster">
-                        <button type="button" class="btn btn--primary btn--sm" data-wp-camera-look>{{ __('ops.devices.camera_test_look') }}</button>
+                        <button type="button" class="btn btn--primary btn--sm" data-wp-camera-arm>{{ __('ops.devices.camera_arm') }}</button>
+                        <button type="button" class="btn btn--surface btn--sm" data-wp-camera-look>{{ __('ops.devices.camera_test_look') }}</button>
                         <button type="button" class="btn btn--surface btn--sm" data-wp-camera-test-snap>{{ __('ops.devices.camera_test_photo') }}</button>
                     </div>
                     <div wire:ignore class="wp-stack">
                         <p class="wp-muted" data-wp-camera-test-status hidden></p>
+                        <img data-wp-camera-burst-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
+                        <img data-wp-camera-burst-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
+                        <img data-wp-camera-burst-photo alt="{{ __('ops.devices.camera_test_photo_alt') }}" hidden class="wp-camera-test-photo">
                         <p class="wp-subhead">{{ __('ops.devices.camera_test_frame') }}</p>
                         <img data-wp-camera-look-preview alt="{{ __('ops.devices.camera_test_preview_alt') }}" hidden class="wp-camera-test-photo">
                         <p class="wp-text-body" data-wp-camera-face hidden></p>

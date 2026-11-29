@@ -74,7 +74,7 @@
         "wifi_snap_alt": "Testfoto der Kamera",
         "camera_test": "Kameratest",
         "camera_test_title": "Test von :device",
-        "camera_test_hint": "Ein Standbild dessen, was das Objektiv jetzt sieht, und ob ein Gesicht im Bild ist. Kein Film und kein Name. Das Foto ist eine eigene Aufnahme.",
+        "camera_test_hint": "Schalten Sie die Kamera ein. Sieht sie ein Gesicht, erscheinen drei Fotos. Kein Film und kein Name. Sie können auch ein Standbild ansehen.",
         "camera_test_look": "Bild ansehen",
         "camera_test_looking": "Die Kamera schaut einmal.",
         "camera_test_look_failed": "Die Kamera hat kein Bild geliefert. Prüfen Sie, ob sie an diesem Computer hängt.",
@@ -84,7 +84,11 @@
         "camera_test_photo": "Foto aufnehmen",
         "camera_test_photo_title": "Foto",
         "camera_test_preview_alt": "Standbild der Kamera",
-        "camera_test_photo_alt": "Foto der Kamera"
+        "camera_test_photo_alt": "Foto der Kamera",
+        "camera_arm": "Kamera einschalten",
+        "camera_arm_watching": "Die Kamera schaut.",
+        "camera_arm_face": "Ein Gesicht wurde gesehen.",
+        "camera_arm_failed": "Die Kamera wurde nicht eingeschaltet. Prüfen Sie, ob sie an diesem Computer hängt."
     },
     "fields": {
         "serial_number": "Seriennummer (S/N)",

@@ -74,7 +74,7 @@
         "wifi_snap_alt": "Test photo from the camera",
         "camera_test": "Camera test",
         "camera_test_title": "Test of :device",
-        "camera_test_hint": "One still frame of what the lens sees now, and whether a face is in view. No film and no name. The photo is a separate shot.",
+        "camera_test_hint": "Turn the camera on. If it sees a face, three photos appear. No film and no name. You can also look at one still frame.",
         "camera_test_look": "See the frame",
         "camera_test_looking": "The camera looks once.",
         "camera_test_look_failed": "The camera did not return a frame. Check that it is plugged into this computer.",
@@ -84,7 +84,11 @@
         "camera_test_photo": "Take the photo",
         "camera_test_photo_title": "Photo",
         "camera_test_preview_alt": "Still frame from the camera",
-        "camera_test_photo_alt": "Photo from the camera"
+        "camera_test_photo_alt": "Photo from the camera",
+        "camera_arm": "Turn the camera on",
+        "camera_arm_watching": "The camera is watching.",
+        "camera_arm_face": "A face was seen.",
+        "camera_arm_failed": "The camera did not turn on. Check that it is plugged into this computer."
     },
     "fields": {
         "serial_number": "Serial number (S/N)",
