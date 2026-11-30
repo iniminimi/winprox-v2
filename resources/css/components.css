@@ -4071,9 +4071,9 @@ a.wp-pagination__page:active:not(.is-active) {
     min-width: 8rem;
 }
 
-/* Groot bekijken (foto van de camera in de doos): op ware grootte (1024x768 rechtop = 768 breed). */
+/* Groot bekijken (foto van de camera in de doos): op ware grootte (1600x1200 rechtop = 1200 breed). */
 .wp-camera-upright--large {
-    width: min(48rem, calc(100vw - 4rem));
+    width: min(75rem, calc(100vw - 4rem));
 }
 
 .wp-modal-card.wp-modal-card--photo {
