@@ -82,28 +82,30 @@ final class SenseBands
         }
 
         $rows = [];
-        $temperature = round((float) $point->last_temperature, 1);
-        if ($temperature < round((float) $point->temperature_low, 1)) {
-            $rows[] = self::row(SenseMetric::Temperature, SenseAttentionDirection::Below, $temperature, (float) $point->temperature_low, $point->last_recorded_at);
-        } elseif ($temperature > round((float) $point->temperature_high, 1)) {
-            $rows[] = self::row(SenseMetric::Temperature, SenseAttentionDirection::Above, $temperature, (float) $point->temperature_high, $point->last_recorded_at);
-        }
+        if (self::readingIsCurrent($point)) {
+            $temperature = round((float) $point->last_temperature, 1);
+            if ($temperature < round((float) $point->temperature_low, 1)) {
+                $rows[] = self::row(SenseMetric::Temperature, SenseAttentionDirection::Below, $temperature, (float) $point->temperature_low, $point->last_recorded_at);
+            } elseif ($temperature > round((float) $point->temperature_high, 1)) {
+                $rows[] = self::row(SenseMetric::Temperature, SenseAttentionDirection::Above, $temperature, (float) $point->temperature_high, $point->last_recorded_at);
+            }
 
-        $humidity = round((float) $point->last_humidity, 1);
-        if ($humidity < round((float) $point->humidity_low, 1)) {
-            $rows[] = self::row(SenseMetric::Humidity, SenseAttentionDirection::Below, $humidity, (float) $point->humidity_low, $point->last_recorded_at);
-        } elseif ($humidity > round((float) $point->humidity_high, 1)) {
-            $rows[] = self::row(SenseMetric::Humidity, SenseAttentionDirection::Above, $humidity, (float) $point->humidity_high, $point->last_recorded_at);
-        }
+            $humidity = round((float) $point->last_humidity, 1);
+            if ($humidity < round((float) $point->humidity_low, 1)) {
+                $rows[] = self::row(SenseMetric::Humidity, SenseAttentionDirection::Below, $humidity, (float) $point->humidity_low, $point->last_recorded_at);
+            } elseif ($humidity > round((float) $point->humidity_high, 1)) {
+                $rows[] = self::row(SenseMetric::Humidity, SenseAttentionDirection::Above, $humidity, (float) $point->humidity_high, $point->last_recorded_at);
+            }
 
-        $co2 = (int) $point->last_co2;
-        if ($co2 > (int) $point->co2_high) {
-            $rows[] = self::row(SenseMetric::Co2, SenseAttentionDirection::Above, (float) $co2, (float) $point->co2_high, $point->last_recorded_at);
-        }
+            $co2 = (int) $point->last_co2;
+            if ($co2 > (int) $point->co2_high) {
+                $rows[] = self::row(SenseMetric::Co2, SenseAttentionDirection::Above, (float) $co2, (float) $point->co2_high, $point->last_recorded_at);
+            }
 
-        $voc = (int) $point->last_voc;
-        if ($voc > (int) $point->voc_high && self::vocHolds($point, (int) $point->voc_high)) {
-            $rows[] = self::row(SenseMetric::Voc, SenseAttentionDirection::Above, (float) $voc, (float) $point->voc_high, $point->last_recorded_at);
+            $voc = (int) $point->last_voc;
+            if ($voc > (int) $point->voc_high && self::vocHolds($point, (int) $point->voc_high)) {
+                $rows[] = self::row(SenseMetric::Voc, SenseAttentionDirection::Above, (float) $voc, (float) $point->voc_high, $point->last_recorded_at);
+            }
         }
 
         $staleAfter = (int) config('sense.stale_after_minutes', 15);
@@ -156,6 +158,14 @@ final class SenseBands
             'date' => $local->format('d-m-Y'),
             'time' => $time,
         ]);
+    }
+
+    /** Een meting ouder dan deze termijn telt niet meer als alarm op het beginscherm. */
+    private static function readingIsCurrent(SensePoint $point): bool
+    {
+        $hours = max(1, (int) config('sense.attention_max_hours', 12));
+
+        return $point->last_recorded_at->gt(now()->subHours($hours));
     }
 
     private static function vocHolds(SensePoint $point, int $limit): bool

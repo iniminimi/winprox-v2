@@ -8,6 +8,10 @@ return [
 
     'stale_after_minutes' => 15,
 
+    // Waarden buiten de band blijven zo lang op het beginscherm. Daarna
+    // geldt dezelfde stilte als een scherm dat niets meer stuurt.
+    'attention_max_hours' => 12,
+
     'defaults' => [
         'temperature' => ['low' => 20, 'target' => 21, 'high' => 24],
         'humidity' => ['low' => 40, 'target' => 50, 'high' => 60],

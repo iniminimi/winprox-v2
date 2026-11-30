@@ -821,7 +821,7 @@ stuurt events; WinProx zet die om in workflow.
 
 ## 5d. Sense
 
-**Doel:** per lokaal temperatuur, luchtvochtigheid, CO₂ en VOC-index tonen (D1S). Geen melding, geen taak. Aandacht op het beginscherm als een waarde onder of boven de band zit. Alleen als de laatste meting binnen de band zit en het scherm 15 minuten niets stuurt, staat er dat er geen meting is.
+**Doel:** per lokaal temperatuur, luchtvochtigheid, CO₂ en VOC-index tonen (D1S). Geen melding, geen taak. Aandacht op het beginscherm als een waarde onder of boven de band zit, zolang die meting jonger is dan 12 uur (`sense.attention_max_hours`). Daarna, en als de laatste meting binnen de band zit en het scherm 15 minuten niets stuurt, staat er dat er geen meting is.
 
 - Geen apart menu. Op **Scherm instellingen** zet de beheerder Sense aan voor een D1S, op een lokaal of op een Clock Point. Een D1 blijft uit. Checkmate ziet de pagina niet. De koppelcode van een lokaal wordt aanvaard door het D1S, dat die code naar de prikklok-koppeling stuurt.
 - **Metingen** op die kaart opent de opgeslagen waarden. De filters (locatie, scherm, periode, **Alarmen**) staan op één lijn. Een cijfer buiten de grenzen van dat scherm staat vet en rood. **Alarmen** toont alleen die rijen. Periode hoogstens 31 dagen. **Download rapport**: Excel en afdrukken, maximaal 5.000 rijen, de nieuwste eerst.
