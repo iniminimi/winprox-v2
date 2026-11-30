@@ -76,7 +76,7 @@ Only the server can open a photo. The camera derives the ephemeral key ahead of 
 
 `POST /api/v1/cameras/box-photos` (multipart, `X-WinProx-Camera-Key`): `photo` (the sealed file), `name` (8 hex digits of the Unix capture time + `.WPX`).
 
-`201` stored, `200` with `stored: false` for a name already received, `409 not_encrypted` for anything that is not sealed, `409 not_box` for a camera without its own key. WinProx keeps the sealed file and opens it only in memory when a tenant administrator views it. Every search and every view is in the audit log. Photos are deleted after 30 days, and per camera at most `camera.box_max_photos` are kept (oldest first out).
+`201` stored, `200` with `stored: false` for a name already received, `409 not_encrypted` for anything that is not sealed, `409 not_box` for a camera without its own key. `status` also carries `on_from` and `on_until` (HH:MM, local time): the screen hours of the clock point or unit. Outside them the camera does not watch or take photos; `null` means always. WinProx keeps the sealed file and opens it only in memory when a tenant administrator views it. Every search and every view is in the audit log. Photos are deleted after 7 days, and per camera at most `camera.box_max_photos` are kept (oldest first out).
 
 ## Card
 

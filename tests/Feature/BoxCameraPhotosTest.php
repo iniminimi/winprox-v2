@@ -65,8 +65,11 @@ it('bewaart de foto\'s van de camera in de doos versleuteld en laat alleen een b
     $jpeg = "\xFF\xD8\xFF\xE0".random_bytes(64)."\xFF\xD9";
     $headers = ['X-WinProx-Camera-Key' => $cameraKey];
 
+    $point->update(['display_on_from' => '06:30', 'display_on_until' => '18:30']);
     $status = $this->getJson(route('api.v1.cameras.status'), $headers)->assertOk()->json('data');
-    expect($status['photo_key'])->toBe($photoKey);
+    expect($status['photo_key'])->toBe($photoKey)
+        ->and($status['on_from'])->toBe('06:30')
+        ->and($status['on_until'])->toBe('18:30');
 
     $this->post(route('api.v1.cameras.box-photos.store'), [
         'name' => 'p0002.wpx',
@@ -107,8 +110,8 @@ it('bewaart de foto\'s van de camera in de doos versleuteld en laat alleen een b
     Tenancy::forget();
     expect(AuditLog::query()->where('action', 'camera.photos_searched')->count())->toBe(1);
 
-    // Na 30 dagen zijn ze weg.
-    $this->travel(31)->days();
+    // Na een week zijn ze weg.
+    $this->travel(8)->days();
     app(PruneCameraPhotosAction::class)->handle();
     expect(CameraPhoto::query()->withoutGlobalScopes()->count())->toBe(0);
 });

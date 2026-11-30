@@ -16,7 +16,7 @@ return [
     | camera blijven er hooguit zoveel; daarboven gaan de oudste eerst weg
     | (de server heeft beperkte schijfruimte, ~40 KB per foto).
     */
-    'box_retention_days' => 30,
+    'box_retention_days' => 7,
 
     'box_max_photos' => 4000,
 

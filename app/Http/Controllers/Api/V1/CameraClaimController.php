@@ -85,6 +85,11 @@ class CameraClaimController extends Controller
         if ($camera->isBox()) {
             // Camera in de doos: publieke sleutel waarmee ze haar foto's versleutelt.
             $body['photo_key'] = app(LoadCameraPhotoKeyAction::class)->handle()['public'];
+            // Zelfde uren als het scherm in de doos: daarbuiten kijkt de camera niet.
+            $camera->loadMissing(['clockPoint', 'unit.screen']);
+            $hours = $camera->clockPoint ?? $camera->unit?->screen;
+            $body['on_from'] = $hours?->display_on_from !== null ? substr((string) $hours->display_on_from, 0, 5) : null;
+            $body['on_until'] = $hours?->display_on_until !== null ? substr((string) $hours->display_on_until, 0, 5) : null;
         }
 
         return $this->success($body);
