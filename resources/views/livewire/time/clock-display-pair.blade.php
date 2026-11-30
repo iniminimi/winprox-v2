@@ -271,9 +271,6 @@
                     @endif
                 </p>
             </div>
-            @if ($point->boxCamera?->isLinked() && $point->boxCamera->key_fingerprint)
-                <livewire:cameras.box-photos :camera-id="$point->boxCamera->id" :key="'box-photos-'.$point->boxCamera->id" />
-            @endif
         @endif
 
         @if ($pairHistory->isNotEmpty())
@@ -318,6 +315,11 @@
             </div>
         @endif
     </x-wp-settings-section>
+
+    {{-- Camera in de doos: eigen blok, naast koppelcode --}}
+    @if ($point?->boxCamera?->isLinked() && $point->boxCamera->isBox())
+        <livewire:cameras.box-photos :camera-id="$point->boxCamera->id" :key="'box-photos-'.$point->boxCamera->id" />
+    @endif
 
     {{-- Pending claim --}}
     @if ($pendingClaim !== null)
