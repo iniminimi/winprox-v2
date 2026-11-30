@@ -2,6 +2,7 @@
     "button": "Pantalla",
     "pill": "Pantalla",
     "title": "Ajustes de la pantalla para :name",
+    "nav_label": "Navegación de pantallas",
     "subtitle": "Horas, sonido, salvapantallas y el QR de esta sala. El QR cambia cada hora.",
     "back": "Volver a Unidades",
     "sense": {

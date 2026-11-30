@@ -2,6 +2,7 @@
     "button": "Schermo",
     "pill": "Schermo",
     "title": "Impostazioni dello schermo per :name",
+    "nav_label": "Navigazione schermi",
     "subtitle": "Orari, suono, salvaschermo e il QR di questo locale. Il QR cambia ogni ora.",
     "back": "Torna alle unità",
     "sense": {

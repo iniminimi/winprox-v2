@@ -328,6 +328,7 @@
         "button": "Pantalla",
         "pill": "Pantalla",
         "title": "Ajustes de la pantalla — :name",
+        "nav_label": "Navegación de pantallas",
         "subtitle": "Horas, sonido, salvapantallas y el QR de este punto de fichaje. El QR cambia cada 30 segundos.",
         "back": "Volver a Clock Points",
         "confirmed": "Pantalla vinculada.",

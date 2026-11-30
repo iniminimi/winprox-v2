@@ -823,13 +823,13 @@ stuurt events; WinProx zet die om in workflow.
 
 **Doel:** per lokaal temperatuur, luchtvochtigheid, CO₂ en VOC-index tonen (D1S). Geen melding, geen taak. Aandacht op het beginscherm als een waarde onder of boven de band zit, zolang die meting jonger is dan 12 uur (`sense.attention_max_hours`). Daarna, en als de laatste meting binnen de band zit en het scherm 15 minuten niets stuurt, staat er dat er geen meting is.
 
-- Geen apart menu. Op **Scherm instellingen** zet de beheerder Sense aan voor een D1S, op een lokaal of op een Clock Point. Een D1 blijft uit. Checkmate ziet de pagina niet. De koppelcode van een lokaal wordt aanvaard door het D1S, dat die code naar de prikklok-koppeling stuurt.
+- Geen apart menu. Op **Scherminstellingen** zet de beheerder Sense aan voor een D1S, op een lokaal of op een Clock Point. Een D1 blijft uit. Checkmate ziet de pagina niet. De koppelcode van een lokaal wordt aanvaard door het D1S, dat die code naar de prikklok-koppeling stuurt.
 - **Metingen** op die kaart opent de opgeslagen waarden. De filters (locatie, scherm, periode, **Alarmen**) staan op één lijn. Een cijfer buiten de grenzen van dat scherm staat vet en rood. **Alarmen** toont alleen die rijen. Periode hoogstens 31 dagen. **Download rapport**: Excel en afdrukken, maximaal 5.000 rijen, de nieuwste eerst.
 - Eén punt per scherm dat Sense aan heeft, op een lokaal of op een Clock Point. De kaart toont de unitnaam, of de locatienaam bij een site-unit, of de naam van het Clock Point. Zwarte kaart, dezelfde verzadigde kleuren als het lcd. Uit zetten bewaart de grenzen.
 - Temperatuur en vocht volgen de jaarhelft (Europe/Brussels): zomer 1 mei–30 september (22 / 24 / 26 °C, vocht 30 / 50 / 70 %), winter 1 oktober–30 april (20 / 21 / 24 °C, vocht 40 / 50 / 60 %). `winprox:sense-sync-season` om 00:05, en opnieuw bij openen van Sense of het beginscherm. Een tik op Winter of Zomer blijft tot de volgende grens. Streef is geen alarm. CO₂-bovengrens start op 900 ppm.
 - VOC-index (SGP40, 1–500, geen µg/m³): groen tot 100, geel tot 150, oranje tot 250, daarna rood. 100 is het 24-uurgemiddelde van de sensor, geen gezondheidsgrens. Aandacht pas boven 150 én 30 minuten volgehouden.
 - De kaart toont temperatuur van 12 tot 34 (daarbuiten `12-` / `34+`), vocht van 30 tot 80 % (`30%-` / `80%+`) en CO₂ van 400 tot 1.600 met 900 in het midden (`400-` / `1.600+`). De opgeslagen meting blijft de echte waarde. De streefwaarde staat op een tweede regel, zodat 20 en 21 niet op elkaar liggen.
-- De grenzen staan op **Scherm instellingen** van het scherm dat Sense aan heeft. Een D1 (lokaal of Clock Point) heeft geen klimaat. Een D1S wel, op die pagina, als zwarte kaart. Het menu Plaatsen → Sense is weg. Een alarm op het beginscherm opent de metingen van dat scherm, met **Alarmen** aan. Zonder alarm opent één kaart dezelfde pagina, zonder dat filter.
+- De grenzen staan op **Scherminstellingen** van het scherm dat Sense aan heeft. Een D1 (lokaal of Clock Point) heeft geen klimaat. Een D1S wel, op die pagina, als zwarte kaart. Het menu Plaatsen → Sense is weg. Een alarm op het beginscherm opent de metingen van dat scherm, met **Alarmen** aan. Zonder alarm opent één kaart dezelfde pagina, zonder dat filter.
 - Onder die kaart kiest de beheerder de taal van de woorden op het scherm (Te koud, Optimaal, …): `nl`, `en`, `fr`, `de`, `es`, `it`. Standaard Nederlands. De titels in de kaders blijven het beeld.
 - `POST /api/v1/sense/readings` met `X-WinProx-Sense-Key` (`wpsense_…`). Zie `docs/api/sense.md`.
 - Opnames van een camera horen hier niet bij.
@@ -838,7 +838,7 @@ stuurt events; WinProx zet die om in workflow.
 
 ## 5e. Camera
 
-Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm hebben, een camera, of allebei. Op Scherm instellingen van het lokaal staan bij een gekoppeld scherm het serienummer en de MAC naast elkaar. Is de camera gekoppeld, dan staat ze daar ook, met serienummer en MAC. De firmware van de XIAO hoort niet bij deze laag.
+Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm hebben, een camera, of allebei. Op Scherminstellingen van het lokaal staan bij een gekoppeld scherm het serienummer en de MAC naast elkaar. Is de camera gekoppeld, dan staat ze daar ook, met serienummer en MAC. De firmware van de XIAO hoort niet bij deze laag.
 
 - Op de locatie, bij de unit: knop **Camera**, alleen voor een beheerder. Dezelfde code kan ook via **Toestel toevoegen** op het beginscherm; een medewerker alleen voor haar locatie. Checkmate ziet de pagina niet (`cameras.show` staat buiten de Checkmate-whitelist).
 - **Plaatsen → Camera's** (`cameras.index`, zelfde lijst als Units): alle camera's van de tenant, filter op locatie. Een beheerder opent bij een unit `cameras.show` en bij een Clock Point het scherm van die prikklok. Onder Instellingen, bij de organisatie, zet `camera_photos_staff_enabled` (standaard uit) aan dat een medewerker de lijst en de beelden ziet, alleen voor haar locaties. Koppelen en wissen blijft voor de beheerder. Zij opent `cameras.images`.
@@ -1400,6 +1400,7 @@ binnen ~30–90 s dood.
   Clock Points toont daarvan alleen een vorige sticker-QR waarvan de grace voorbij is:
   één zin met clock point, aantal en laatste moment (7 dagen). Verlopen schermcodes
   blijven in het auditlog.
+- **Scherminstellingen** (lokaal en Clock Point): bovenaan « ‹ › » naar het eerste, vorige, volgende en laatste scherm. Clock Points in de volgorde van de lijst, lokalen op naam, alleen de locaties van de kijker.
 - **Koppelen** (beheer, Clock Point → **Scherm**, of **Toestel toevoegen** op het beginscherm; route `time.clock-displays.pair` —
   buiten de Checkmate-whitelist): eenmalige code `XXXX-XXXX`
   (Crockford base32, 10 min geldig, max 1 actieve code/punt). Via Toestel toevoegen mag een medewerker dat ook, alleen voor haar locatie. De beheerder genereert de code → device tikt die in →

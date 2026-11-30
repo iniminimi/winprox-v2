@@ -2,9 +2,12 @@
 
 namespace App\Support;
 
+use App\Models\ClockPoint;
 use App\Models\Issue;
 use App\Models\Location;
 use App\Models\Task;
+use App\Models\Unit;
+use App\Models\User;
 
 class EntityDetailNavigation
 {
@@ -31,6 +34,43 @@ class EntityDetailNavigation
             ->all();
 
         return self::resolve($ids, $issue->id);
+    }
+
+    /**
+     * Clock Points in de volgorde van de lijst, alleen de locaties van de kijker.
+     *
+     * @return array{firstId: ?int, prevId: ?int, nextId: ?int, lastId: ?int}
+     */
+    public static function forClockPoint(ClockPoint $clockPoint, User $user): array
+    {
+        $ids = ClockPoint::query()
+            ->visibleTo($user)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->orderBy('id')
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        return self::resolve($ids, (int) $clockPoint->id);
+    }
+
+    /**
+     * Lokalen op naam, alleen de locaties van de kijker.
+     *
+     * @return array{firstId: ?int, prevId: ?int, nextId: ?int, lastId: ?int}
+     */
+    public static function forUnit(Unit $unit, User $user): array
+    {
+        $ids = Unit::query()
+            ->accessibleTo($user)
+            ->orderBy('name')
+            ->orderBy('id')
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        return self::resolve($ids, (int) $unit->id);
     }
 
     /**

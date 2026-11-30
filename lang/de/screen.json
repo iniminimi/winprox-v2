@@ -2,6 +2,7 @@
     "button": "Display",
     "pill": "Display",
     "title": "Display-Einstellungen für :name",
+    "nav_label": "Bildschirmnavigation",
     "subtitle": "Zeiten, Ton, Bildschirmschoner und der QR dieses Raums. Der QR wechselt einmal pro Stunde.",
     "back": "Zurück zu Units",
     "sense": {

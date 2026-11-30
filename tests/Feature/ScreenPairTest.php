@@ -97,6 +97,31 @@ it('verbergt het scherm voor een medewerker en voor checkmate', function () {
     $this->actingAs($admin)->get(route('screens.pair', $checkUnit))->assertNotFound();
 });
 
+it('bladert bovenaan tussen de scherminstellingen van lokalen', function () {
+    $tenant = Tenant::factory()->create();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $first = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Alfa',
+    ]);
+    $second = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Beta',
+    ]);
+
+    $this->actingAs($admin)
+        ->get(route('screens.pair', $first))
+        ->assertOk()
+        ->assertSee(__('screen.title', ['name' => 'Alfa']), false)
+        ->assertSee(route('screens.pair', $second), false)
+        ->assertDontSee('aria-label="'.__('common.detail_nav.first').'"', false);
+});
+
 it('bewaart de uren per scherm en laat de QR van een lokaal een uur meegaan', function () {
     $tenant = Tenant::factory()->create();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);

@@ -5,7 +5,19 @@
                 :title="__('screen.title', ['name' => $unit->localizedName()])"
                 :subtitle="__('screen.subtitle')"
                 help-page="units.screen"
-            />
+            >
+                <x-slot:toolbar>
+                    <x-wp-detail-nav
+                        route-name="screens.pair"
+                        :current-id="$unit->id"
+                        :nav-label="__('screen.nav_label')"
+                        :first-id="$nav['firstId']"
+                        :prev-id="$nav['prevId']"
+                        :next-id="$nav['nextId']"
+                        :last-id="$nav['lastId']"
+                    />
+                </x-slot:toolbar>
+            </x-wp-page-head-title>
             <p>
                 <a href="{{ route('locations.show', ['location' => $unit->location_id, 'unit_id' => $unit->id]) }}" class="btn btn--ghost btn--sm">
                     ← {{ __('screen.back') }}

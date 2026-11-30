@@ -21,6 +21,8 @@ use App\Models\ClockDisplayClaim;
 use App\Models\ClockDisplayImage;
 use App\Models\ClockPoint;
 use App\Models\HardwareDevice;
+use App\Models\User;
+use App\Support\EntityDetailNavigation;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use InvalidArgumentException;
 use Livewire\Attributes\Layout;
@@ -394,8 +396,13 @@ class ClockDisplayPair extends Component
             ? app(EnsureClockScreenAction::class)->handle($point)
             : null;
 
+        $viewer = auth()->user();
+
         return view('livewire.time.clock-display-pair', [
             'point' => $point,
+            'nav' => $point !== null && $viewer instanceof User
+                ? EntityDetailNavigation::forClockPoint($point, $viewer)
+                : ['firstId' => null, 'prevId' => null, 'nextId' => null, 'lastId' => null],
             'screen' => $screen?->load('sensePoint'),
             'pendingClaim' => $pendingClaim,
             'pairHistory' => $pairHistory,

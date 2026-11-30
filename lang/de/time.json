@@ -328,6 +328,7 @@
         "button": "Display",
         "pill": "Display",
         "title": "Display-Einstellungen — :name",
+        "nav_label": "Bildschirmnavigation",
         "subtitle": "Zeiten, Ton, Bildschirmschoner und der QR dieses Stempelpunkts. Der QR wechselt alle 30 Sekunden.",
         "back": "Zurück zu Clock Points",
         "confirmed": "Display verbunden.",

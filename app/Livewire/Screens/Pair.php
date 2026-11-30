@@ -23,6 +23,8 @@ use App\Models\ClockDisplayImage;
 use App\Models\Screen;
 use App\Models\ScreenClaim;
 use App\Models\Unit;
+use App\Models\User;
+use App\Support\EntityDetailNavigation;
 use App\Support\Qr\QrSvg;
 use App\Support\Screens\ScreenQr;
 use App\Support\Tenancy;
@@ -265,8 +267,13 @@ class Pair extends Component
         $camera = $unit->camera;
         $linkedCamera = $camera !== null && $camera->isLinked() ? $camera : null;
 
+        $viewer = auth()->user();
+
         return view('livewire.screens.pair', [
             'unit' => $unit,
+            'nav' => $viewer instanceof User
+                ? EntityDetailNavigation::forUnit($unit, $viewer)
+                : ['firstId' => null, 'prevId' => null, 'nextId' => null, 'lastId' => null],
             'screen' => $screen,
             'pendingClaim' => $pending,
             'qrSvg' => $qrUrl !== null ? QrSvg::svg($qrUrl, 220) : null,

@@ -19,6 +19,7 @@ use App\Models\AuditLog;
 use App\Models\ClockDisplayClaim;
 use App\Models\ClockDisplayImage;
 use App\Models\ClockPoint;
+use App\Models\Location;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Support\Tenancy;
@@ -819,4 +820,34 @@ it('bewaart een Sense-meting van het klokscherm wanneer Sense aan staat', functi
         ->and((float) $point->last_temperature)->toBe(21.8)
         ->and((int) $point->last_co2)->toBe(642)
         ->and((int) $point->last_voc)->toBe(95);
+});
+
+it('bladert bovenaan tussen de scherminstellingen van clock points', function () {
+    $tenant = displayTenant();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
+    Tenancy::actAs($tenant->id);
+    $here = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Hoofdgebouw']);
+    $away = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Tuin']);
+    $employee->locations()->attach($here->id);
+    $first = ClockPoint::factory()->forLocation($here)->create(['name' => 'Alfa', 'sort_order' => 1]);
+    $second = ClockPoint::factory()->forLocation($here)->create(['name' => 'Beta', 'sort_order' => 2]);
+    $other = ClockPoint::factory()->forLocation($away)->create(['name' => 'Gamma', 'sort_order' => 3]);
+
+    $this->actingAs($admin)
+        ->get(route('time.clock-displays.pair', $second))
+        ->assertOk()
+        ->assertSee(__('time.clock_displays.title', ['name' => 'Beta']), false)
+        ->assertSee(route('time.clock-displays.pair', $first), false)
+        ->assertSee(route('time.clock-displays.pair', $other), false);
+
+    $this->actingAs($employee)
+        ->get(route('time.clock-displays.pair', $second))
+        ->assertOk()
+        ->assertSee(route('time.clock-displays.pair', $first), false)
+        ->assertDontSee(route('time.clock-displays.pair', $other), false);
+
+    $this->actingAs($employee)
+        ->get(route('time.clock-displays.pair', $other))
+        ->assertForbidden();
 });

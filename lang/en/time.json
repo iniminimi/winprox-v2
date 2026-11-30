@@ -328,6 +328,7 @@
         "button": "Display",
         "pill": "Display",
         "title": "Screen settings — :name",
+        "nav_label": "Screen navigation",
         "subtitle": "Hours, sound, screensaver and the QR for this clock point. The QR changes every 30 seconds.",
         "back": "Back to Clock Points",
         "confirmed": "Display paired.",

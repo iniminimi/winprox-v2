@@ -5,7 +5,21 @@
                 :title="__('time.clock_displays.title', ['name' => $point?->name])"
                 :subtitle="__('time.clock_displays.subtitle')"
                 help-page="time.clock_display"
-            />
+            >
+                @if ($point)
+                    <x-slot:toolbar>
+                        <x-wp-detail-nav
+                            route-name="time.clock-displays.pair"
+                            :current-id="$point->id"
+                            :nav-label="__('time.clock_displays.nav_label')"
+                            :first-id="$nav['firstId']"
+                            :prev-id="$nav['prevId']"
+                            :next-id="$nav['nextId']"
+                            :last-id="$nav['lastId']"
+                        />
+                    </x-slot:toolbar>
+                @endif
+            </x-wp-page-head-title>
             <p>
                 <a href="{{ route('time.clock-points.index') }}" class="btn btn--ghost btn--sm">
                     ← {{ __('time.clock_displays.back') }}

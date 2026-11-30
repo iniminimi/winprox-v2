@@ -2,6 +2,7 @@
     "button": "Screen",
     "pill": "Screen",
     "title": "Screen settings for :name",
+    "nav_label": "Screen navigation",
     "subtitle": "Hours, sound, screensaver and the QR for this room. The QR changes once an hour.",
     "back": "Back to Units",
     "sense": {

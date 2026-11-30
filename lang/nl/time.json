@@ -327,7 +327,8 @@
     "clock_displays": {
         "button": "Scherm",
         "pill": "Scherm",
-        "title": "Scherm instellingen — :name",
+        "title": "Scherminstellingen — :name",
+        "nav_label": "Schermnavigatie",
         "subtitle": "Uren, geluid, screensaver en de QR van dit Clock Point. De QR wisselt elke 30 seconden.",
         "back": "Terug naar Clock Points",
         "confirmed": "Scherm gekoppeld.",

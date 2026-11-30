@@ -328,6 +328,7 @@
         "button": "Schermo",
         "pill": "Schermo",
         "title": "Impostazioni dello schermo — :name",
+        "nav_label": "Navigazione schermi",
         "subtitle": "Orari, suono, salvaschermo e il QR di questo punto. Il QR cambia ogni 30 secondi.",
         "back": "Torna ai Clock Points",
         "confirmed": "Schermo collegato.",

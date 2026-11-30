@@ -1798,7 +1798,7 @@
             ]
         },
         "time.clock_display": {
-            "title": "Hulp — Scherm instellingen",
+            "title": "Hulp — Scherminstellingen",
             "actions": [
                 {
                     "label": "Wat is dit scherm?",
@@ -1869,7 +1869,7 @@
             ]
         },
         "units.screen": {
-            "title": "Hulp — Scherm instellingen",
+            "title": "Hulp — Scherminstellingen",
             "actions": [
                 {
                     "label": "Wat is dit scherm?",

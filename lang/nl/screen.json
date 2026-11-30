@@ -1,7 +1,8 @@
 {
     "button": "Scherm",
     "pill": "Scherm",
-    "title": "Scherm instellingen voor :name",
+    "title": "Scherminstellingen voor :name",
+    "nav_label": "Schermnavigatie",
     "subtitle": "Uren, geluid, screensaver en de QR van dit lokaal. De QR wisselt elk uur.",
     "back": "Terug naar Units",
     "sense": {

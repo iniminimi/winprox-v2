@@ -328,6 +328,7 @@
         "button": "Écran",
         "pill": "Écran",
         "title": "Réglages de l’écran — :name",
+        "nav_label": "Navigation des écrans",
         "subtitle": "Heures, son, écran de veille et le QR de ce point de badgeage. Le QR change toutes les 30 secondes.",
         "back": "Retour aux Clock Points",
         "confirmed": "Écran associé.",
