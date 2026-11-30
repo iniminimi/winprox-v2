@@ -274,6 +274,8 @@
             "name": "Nom",
             "location": "Site",
             "no_location": "Aucun site lié",
+            "unit": "Local",
+            "no_unit": "Aucun local",
             "sort_order": "Ordre de tri"
         },
         "qr": {
@@ -318,6 +320,7 @@
         "errors": {
             "checkmate_single": "Checkmate a un seul Clock Point (Connexion). Impossible d’en créer d’autres.",
             "checkmate_cannot_deactivate": "Le Clock Point Checkmate (Connexion) ne peut pas être désactivé.",
+            "unit_location": "Ce local n’appartient pas à ce site.",
             "generic": "Le Clock Point n’a pas pu être mis à jour."
         }
     },

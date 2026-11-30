@@ -6,6 +6,8 @@ use App\Actions\Time\AutoCloseStaleWorkShiftsAction;
 use App\Actions\Time\BuildTimePresenceDashboardAction;
 use App\Enums\TimePresenceStatusFilter;
 use App\Actions\Time\ClockInAction;
+use App\Actions\Time\CreateClockPointAction;
+use App\Actions\Time\UpdateClockPointAction;
 use App\Actions\Time\ClockOutAction;
 use App\Actions\Time\EndWorkBreakAction;
 use App\Actions\Time\StartWorkBreakAction;
@@ -28,6 +30,7 @@ use App\Models\PlannedShift;
 use App\Models\ShiftType;
 use App\Models\Task;
 use App\Models\Tenant;
+use App\Models\Unit;
 use App\Models\User;
 use App\Models\Worker;
 use App\Models\WorkerDevice;
@@ -812,6 +815,90 @@ it('laat een admin een clock point aanmaken', function () {
         ->assertHasNoErrors();
 
     expect(ClockPoint::where('name', 'Hoofdingang')->exists())->toBeTrue();
+});
+
+it('koppelt een clock point aan een lokaal van de locatie', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Creche']);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Babylokaal',
+        'is_site_unit' => false,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(ClockPointsIndex::class)
+        ->call('openCreate')
+        ->set('name', 'Klok baby')
+        ->set('locationId', $location->id)
+        ->assertSee('Babylokaal')
+        ->set('unitId', $unit->id)
+        ->call('save')
+        ->assertHasNoErrors();
+
+    $point = ClockPoint::query()->where('name', 'Klok baby')->first();
+    expect($point)->not->toBeNull()
+        ->and($point->location_id)->toBe($location->id)
+        ->and($point->unit_id)->toBe($unit->id);
+});
+
+it('weigert een lokaal van een andere locatie op een clock point', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $other = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $other->id,
+        'is_site_unit' => false,
+    ]);
+
+    expect(fn () => app(CreateClockPointAction::class)->handle($tenant, [
+        'name' => 'Fout',
+        'location_id' => $location->id,
+        'unit_id' => $unit->id,
+        'is_active' => true,
+    ], $admin->id))->toThrow(InvalidArgumentException::class, 'unit_location_mismatch');
+
+    expect(ClockPoint::query()->where('name', 'Fout')->exists())->toBeFalse();
+});
+
+it('bewaart het clock point van de prik als het lokaal van die klok later wijzigt', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $roomA = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Babylokaal',
+        'is_site_unit' => false,
+    ]);
+    $roomB = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Peuterlokaal',
+        'is_site_unit' => false,
+    ]);
+    $clock = ClockPoint::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'unit_id' => $roomA->id,
+    ]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $team->id,
+    ]);
+
+    $shift = app(ClockInAction::class)->handle($worker, $clock);
+
+    app(UpdateClockPointAction::class)->handle($clock, [
+        'name' => $clock->name,
+        'location_id' => $location->id,
+        'unit_id' => $roomB->id,
+    ], $admin->id);
+
+    expect($shift->fresh()->clock_in_clock_point_id)->toBe($clock->id)
+        ->and($clock->fresh()->unit_id)->toBe($roomB->id);
 });
 
 it('isoleert time-data per tenant', function () {

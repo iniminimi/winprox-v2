@@ -110,7 +110,7 @@
                             @endif
                         </div>
                         @if ($clockPoint->location)
-                            <p class="wp-issue-card-meta">{{ $clockPoint->location->localizedName() }}</p>
+                            <p class="wp-issue-card-meta">{{ $clockPoint->location->localizedName() }}@if ($clockPoint->unit) · {{ $clockPoint->unit->localizedName() }}@endif</p>
                         @endif
                     </div>
                     <div class="wp-cluster wp-cluster--wrap">
@@ -157,7 +157,7 @@
                 @unless ($checkmateMode ?? false)
                     <div class="wp-field">
                         <label class="wp-label" for="cp-location">{{ __('time.clock_points.fields.location') }}</label>
-                        <select id="cp-location" class="wp-select" wire:model="locationId">
+                        <select id="cp-location" class="wp-select" wire:model.live="locationId">
                             <option value="">{{ __('time.clock_points.fields.no_location') }}</option>
                             @foreach ($locations as $location)
                                 <option value="{{ $location->id }}">{{ $location->localizedName() }}</option>
@@ -165,6 +165,18 @@
                         </select>
                         @error('locationId') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
+                    @if ($locationId)
+                        <div class="wp-field">
+                            <label class="wp-label" for="cp-unit">{{ __('time.clock_points.fields.unit') }}</label>
+                            <select id="cp-unit" class="wp-select" wire:model="unitId">
+                                <option value="">{{ __('time.clock_points.fields.no_unit') }}</option>
+                                @foreach ($units as $unit)
+                                    <option value="{{ $unit->id }}">{{ $unit->localizedName() }}</option>
+                                @endforeach
+                            </select>
+                            @error('unitId') <p class="wp-error">{{ $message }}</p> @enderror
+                        </div>
+                    @endif
                     <div class="wp-field">
                         <label class="wp-label" for="cp-sort">{{ __('time.clock_points.fields.sort_order') }}</label>
                         <input id="cp-sort" type="number" min="0" class="wp-input" wire:model="sortOrder">

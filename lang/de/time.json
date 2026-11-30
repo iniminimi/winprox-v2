@@ -274,6 +274,8 @@
             "name": "Name",
             "location": "Standort",
             "no_location": "Kein Standort verknüpft",
+            "unit": "Raum",
+            "no_unit": "Kein Raum",
             "sort_order": "Sortierreihenfolge"
         },
         "qr": {
@@ -318,6 +320,7 @@
         "errors": {
             "checkmate_single": "Checkmate hat einen Clock Point (Anmelden). Weitere können nicht angelegt werden.",
             "checkmate_cannot_deactivate": "Der Checkmate-Clock Point (Anmelden) darf nicht deaktiviert werden.",
+            "unit_location": "Dieser Raum gehört nicht zu diesem Standort.",
             "generic": "Clock Point konnte nicht aktualisiert werden."
         }
     },

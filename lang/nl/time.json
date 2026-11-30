@@ -274,6 +274,8 @@
             "name": "Naam",
             "location": "Locatie",
             "no_location": "Geen locatie gekoppeld",
+            "unit": "Lokaal",
+            "no_unit": "Geen lokaal",
             "sort_order": "Sorteervolgorde"
         },
         "qr": {
@@ -318,6 +320,7 @@
         "errors": {
             "checkmate_single": "Checkmate heeft één Clock Point (Aanmelden). Extra aanmaken kan niet.",
             "checkmate_cannot_deactivate": "Het Checkmate-Clock Point (Aanmelden) mag niet worden gedeactiveerd.",
+            "unit_location": "Dit lokaal hoort niet bij deze locatie.",
             "generic": "Clock Point kon niet worden bijgewerkt."
         }
     },

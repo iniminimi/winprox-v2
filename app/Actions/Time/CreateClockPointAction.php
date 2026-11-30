@@ -5,6 +5,8 @@ namespace App\Actions\Time;
 use App\Models\ClockPoint;
 use App\Models\Location;
 use App\Models\Tenant;
+use App\Models\Unit;
+use App\Support\Audit\AuditRecorder;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -12,6 +14,7 @@ class CreateClockPointAction
 {
     public function __construct(
         private ScheduleClockPointQrRecommendationAction $scheduleRecommendation,
+        private AuditRecorder $audit,
     ) {}
 
     public function handle(Tenant $tenant, array $data, ?int $actorUserId): ClockPoint
@@ -34,6 +37,7 @@ class CreateClockPointAction
         $clockPoint = ClockPoint::create([
             'tenant_id' => $tenant->id,
             'location_id' => $locationId,
+            'unit_id' => $this->unitIdFor((int) $tenant->id, $locationId, $data['unit_id'] ?? null),
             'name' => trim((string) $data['name']),
             'qr_token' => Str::lower(Str::random(40)),
             'qr_renewed_at' => now(),
@@ -46,6 +50,39 @@ class CreateClockPointAction
             $this->scheduleRecommendation->handle($clockPoint, $tenant, $clockPoint->qr_renewed_at);
         }
 
-        return $clockPoint->fresh(['location']);
+        $this->audit->record(
+            userId: $actorUserId,
+            tenantId: (int) $tenant->id,
+            action: 'clock_point.created',
+            modelType: ClockPoint::class,
+            modelId: $clockPoint->id,
+            payload: ['clock_point_id' => $clockPoint->id],
+        );
+
+        return $clockPoint->fresh(['location', 'unit']);
+    }
+
+    private function unitIdFor(int $tenantId, ?int $locationId, mixed $unitId): ?int
+    {
+        if ($locationId === null || $unitId === null || $unitId === '') {
+            return null;
+        }
+
+        $unitId = (int) $unitId;
+        if ($unitId <= 0) {
+            return null;
+        }
+
+        $belongs = Unit::query()
+            ->where('tenant_id', $tenantId)
+            ->whereKey($unitId)
+            ->where('location_id', $locationId)
+            ->exists();
+
+        if (! $belongs) {
+            throw new InvalidArgumentException('unit_location_mismatch');
+        }
+
+        return $unitId;
     }
 }

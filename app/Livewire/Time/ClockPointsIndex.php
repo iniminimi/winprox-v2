@@ -17,6 +17,7 @@ use App\Models\AuditLog;
 use App\Models\ClockPoint;
 use App\Models\Location;
 use App\Models\Tenant;
+use App\Models\Unit;
 use App\Models\User;
 use App\Support\Checkmate\CheckmateMode;
 use App\Support\Qr\QrStickerSheetTemplate;
@@ -40,6 +41,7 @@ class ClockPointsIndex extends Component
     public ?int $qrPackClockPointId = null;
     public string $name = '';
     public ?int $locationId = null;
+    public ?int $unitId = null;
     public int $sortOrder = 0;
     public ?int $qrRotationMonths = null;
     public ?int $renewQrClockPointId = null;
@@ -78,6 +80,7 @@ class ClockPointsIndex extends Component
         $this->editingClockPointId = $clockPoint->id;
         $this->name = $clockPoint->name;
         $this->locationId = $clockPoint->location_id;
+        $this->unitId = $clockPoint->unit_id;
         $this->sortOrder = (int) $clockPoint->sort_order;
         $this->showModal = true;
     }
@@ -92,10 +95,12 @@ class ClockPointsIndex extends Component
         $validated = $this->validate([
             'name' => $rules['name'],
             'locationId' => $rules['location_id'],
+            'unitId' => $rules['unit_id'],
             'sortOrder' => $rules['sort_order'] ?? ['nullable', 'integer', 'min:0', 'max:9999'],
         ], [], [
             'name' => __('time.clock_points.fields.name'),
             'locationId' => __('time.clock_points.fields.location'),
+            'unitId' => __('time.clock_points.fields.unit'),
             'sortOrder' => __('time.clock_points.fields.sort_order'),
         ]);
 
@@ -116,6 +121,7 @@ class ClockPointsIndex extends Component
         $payload = [
             'name' => $validated['name'],
             'location_id' => $locationId,
+            'unit_id' => $checkmate || $locationId === null ? null : ($validated['unitId'] ?: null),
             'sort_order' => $checkmate ? 0 : (int) ($validated['sortOrder'] ?? 0),
         ];
 
@@ -129,6 +135,12 @@ class ClockPointsIndex extends Component
                 $create->handle($tenant, $payload + ['is_active' => true], auth()->id());
             }
         } catch (InvalidArgumentException $e) {
+            if ($e->getMessage() === 'unit_location_mismatch') {
+                $this->addError('unitId', __('time.clock_points.errors.unit_location'));
+
+                return;
+            }
+
             session()->flash('error', match ($e->getMessage()) {
                 'checkmate_single_clock_point' => __('time.clock_points.errors.checkmate_single'),
                 default => __('time.clock_points.errors.generic'),
@@ -254,6 +266,11 @@ class ClockPointsIndex extends Component
         session()->flash('time_flash', __('time.clock_points.qr.rotation_saved'));
     }
 
+    public function updatedLocationId(): void
+    {
+        $this->unitId = null;
+    }
+
     public function closeModal(): void
     {
         $this->showModal = false;
@@ -265,7 +282,7 @@ class ClockPointsIndex extends Component
         $tenantId = (int) Tenancy::id();
         $viewer = auth()->user();
         $clockPoints = ClockPoint::query()
-            ->with('location')
+            ->with(['location', 'unit'])
             ->when($viewer instanceof User, fn ($query) => $query->visibleTo($viewer))
             ->orderBy('sort_order')
             ->orderBy('name')
@@ -299,6 +316,7 @@ class ClockPointsIndex extends Component
                 ->when($viewer instanceof User, fn ($query) => $query->accessibleTo($viewer))
                 ->orderBy('name')
                 ->get(),
+            'units' => $this->unitsForLocation(),
             'blockedQrSummary' => $this->summarizeBlockedQrAttempts($blockedQrLogs, $clockPoints),
             'qrPackClockPoint' => $qrPackClockPoint,
             'qrPackTemplates' => QrStickerSheetTemplate::printableDownloadCases(),
@@ -310,8 +328,30 @@ class ClockPointsIndex extends Component
         $this->editingClockPointId = null;
         $this->name = '';
         $this->locationId = null;
+        $this->unitId = null;
         $this->sortOrder = 0;
         $this->resetErrorBag();
+    }
+
+    /** @return \Illuminate\Support\Collection<int, Unit> */
+    private function unitsForLocation()
+    {
+        if ($this->locationId === null) {
+            return collect();
+        }
+
+        return Unit::query()
+            ->where('location_id', $this->locationId)
+            ->where(function ($query): void {
+                $query->where(function ($rooms): void {
+                    $rooms->where('is_active', true)->where('is_site_unit', false);
+                });
+                if ($this->unitId !== null) {
+                    $query->orWhere('id', $this->unitId);
+                }
+            })
+            ->orderBy('name')
+            ->get();
     }
 
     /**

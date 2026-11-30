@@ -868,7 +868,10 @@ productsector op `Tenant`.
 
 ### 5g.1 Bestaande Time-basis (behouden)
 - Module `has_time_module`; Clock Point QR; `WorkShift` / `WorkBreak`; aanwezigheid, urenstaat,
-  export; events `time.shift.started` / `time.shift.ended`.
+  export; events `time.shift.started` / `time.shift.ended`. Een Clock Point hoort bij een
+  locatie en optioneel bij een unit (het lokaal waar de klok hangt). Een prik bewaart
+  `clock_in_clock_point_id` / `clock_out_clock_point_id`. Het lokaal later wijzigen
+  herschrijft die prik niet.
 - **Mijn uren** op het Clock Point-portaal (na aanmelden, tegel). Toont **alleen de eigen**
   dagen van de gekozen maand (eerste inklok, laatste uitklok, pauze, gewerkte tijd;
   meerdere prikken per dag samengevoegd). Vorige/volgende maand; geen correctie,

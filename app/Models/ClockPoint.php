@@ -19,6 +19,7 @@ class ClockPoint extends Model
     protected $fillable = [
         'tenant_id',
         'location_id',
+        'unit_id',
         'name',
         'qr_token',
         'qr_renewed_at',
@@ -71,6 +72,11 @@ class ClockPoint extends Model
     public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
+    }
+
+    public function unit(): BelongsTo
+    {
+        return $this->belongsTo(Unit::class);
     }
 
     /** null bij de kijker = alle Clock Points. Anders alleen die van haar locaties. */

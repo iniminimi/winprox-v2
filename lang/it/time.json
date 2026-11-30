@@ -274,6 +274,8 @@
             "name": "Nome",
             "location": "Sede",
             "no_location": "Nessuna sede collegata",
+            "unit": "Locale",
+            "no_unit": "Nessun locale",
             "sort_order": "Ordine"
         },
         "qr": {
@@ -318,6 +320,7 @@
         "errors": {
             "checkmate_single": "Checkmate ha un solo Clock Point (Accedi). Non se ne possono creare altri.",
             "checkmate_cannot_deactivate": "Il Clock Point Checkmate (Accedi) non può essere disattivato.",
+            "unit_location": "Questo locale non appartiene a questa sede.",
             "generic": "Impossibile aggiornare il Clock Point."
         }
     },

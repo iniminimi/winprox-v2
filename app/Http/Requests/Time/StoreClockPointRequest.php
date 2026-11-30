@@ -24,6 +24,7 @@ class StoreClockPointRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:120'],
             'location_id' => ['nullable', 'integer', 'exists:locations,id'],
+            'unit_id' => ['nullable', 'integer', 'exists:units,id'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['nullable', 'boolean'],
             'homescreen_shortcut' => ['nullable', 'boolean'],

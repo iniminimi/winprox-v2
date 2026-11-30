@@ -1052,13 +1052,20 @@ it('houdt bij checkmate één Clock Point zonder locatie, aanmaken of deactivere
         ->toThrow(InvalidArgumentException::class, 'checkmate_cannot_deactivate_clock_point');
 
     $location = checkmateCustomerLocation($tenant);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'is_site_unit' => false,
+    ]);
     $updated = app(UpdateClockPointAction::class)->handle($clockPoint, [
         'name' => $clockPoint->name,
         'location_id' => $location->id,
+        'unit_id' => $unit->id,
         'sort_order' => 5,
     ], (int) $admin->id);
 
     expect($updated->location_id)->toBeNull()
+        ->and($updated->unit_id)->toBeNull()
         ->and($updated->sort_order)->toBe((int) $clockPoint->sort_order);
 
     Livewire::actingAs($admin)
@@ -1069,6 +1076,7 @@ it('houdt bij checkmate één Clock Point zonder locatie, aanmaken of deactivere
         ->assertDontSee(\App\Support\PageHelp::for('time.clock_points')['actions'][4]['label'], false)
         ->call('openEdit', $clockPoint->id)
         ->assertDontSee('id="cp-location"', false)
+        ->assertDontSee('id="cp-unit"', false)
         ->assertDontSee('id="cp-sort"', false)
         ->call('openCreate')
         ->assertForbidden();

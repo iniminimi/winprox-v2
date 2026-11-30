@@ -274,6 +274,8 @@
             "name": "Name",
             "location": "Location",
             "no_location": "No location linked",
+            "unit": "Room",
+            "no_unit": "No room",
             "sort_order": "Sort order"
         },
         "qr": {
@@ -318,6 +320,7 @@
         "errors": {
             "checkmate_single": "Checkmate has one Clock Point (Sign in). Extra ones cannot be created.",
             "checkmate_cannot_deactivate": "The Checkmate Clock Point (Sign in) cannot be deactivated.",
+            "unit_location": "This room does not belong to this location.",
             "generic": "The Clock Point could not be updated."
         }
     },
