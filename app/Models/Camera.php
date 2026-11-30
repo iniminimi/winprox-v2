@@ -28,6 +28,8 @@ class Camera extends Model
         'token_hash',
         'token_prefix',
         'photos_requested_at',
+        'photos_from',
+        'photos_until',
     ];
 
     protected function casts(): array
@@ -38,6 +40,8 @@ class Camera extends Model
             'paired_at' => 'datetime',
             'last_seen_at' => 'datetime',
             'photos_requested_at' => 'datetime',
+            'photos_from' => 'datetime',
+            'photos_until' => 'datetime',
         ];
     }
 

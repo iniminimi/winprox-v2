@@ -174,3 +174,46 @@ it('schrijft de camera in de doos van een scherm onder een Unit in bij die Unit'
         ->assertSee(__('camera.box.title'));
     expect($camera->fresh()->hasOpenPhotoRequest())->toBeTrue();
 });
+
+it('vraagt foto\'s op voor één dag en tijdvenster en wist ze daarna uit WinProx', function () {
+    [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
+    $admin = User::factory()->admin()->create(['tenant_id' => $point->tenant_id]);
+    $camera = Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->sole();
+    $headers = ['X-WinProx-Camera-Key' => $cameraKey];
+    $day = now(config('app.timezone'))->format('Y-m-d');
+
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        ->set('photoDate', $day)
+        ->set('photoFrom', '10:00')
+        ->set('photoUntil', '09:00')
+        ->call('requestPhotos')
+        ->assertHasErrors('photoUntil')
+        ->set('photoUntil', '10:30')
+        ->call('requestPhotos')
+        ->assertHasNoErrors();
+    Tenancy::forget();
+
+    $from = \Illuminate\Support\Carbon::createFromFormat('Y-m-d H:i', $day.' 10:00', config('app.timezone'));
+    $status = $this->getJson(route('api.v1.cameras.status'), $headers)->json('data');
+    expect($status['pull'])->toBe('photos')
+        ->and($status['from'])->toBe($from->getTimestamp())
+        ->and($status['until'])->toBe($from->getTimestamp() + 1800);
+
+    $name = strtoupper(dechex($from->getTimestamp() + 60)).'.WPX';
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => $name,
+        'photo' => UploadedFile::fake()->createWithContent($name, boxCameraSeal("\xFF\xD8x\xFF\xD9", $photoKey)),
+    ], $headers)->assertCreated();
+    $photo = CameraPhoto::query()->withoutGlobalScopes()->sole();
+    expect($photo->takenAt()?->getTimestamp())->toBe($from->getTimestamp() + 60);
+
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        ->call('askDelete')
+        ->assertSee(__('camera.box.delete_body'))
+        ->call('deletePhotos');
+    expect(CameraPhoto::query()->withoutGlobalScopes()->count())->toBe(0)
+        ->and(Storage::disk('local')->exists($photo->path))->toBeFalse()
+        ->and(AuditLog::query()->where('action', 'camera.photos_deleted')->sole()->payload['count'])->toBe(1);
+});

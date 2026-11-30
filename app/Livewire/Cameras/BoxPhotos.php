@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace App\Livewire\Cameras;
 
+use App\Actions\Cameras\DeleteBoxCameraPhotosAction;
 use App\Actions\Cameras\ListCameraPhotosAction;
 use App\Actions\Cameras\RequestBoxCameraPhotosAction;
+use App\Http\Requests\Cameras\RequestBoxCameraPhotosRequest;
 use App\Models\Camera;
 use App\Support\Tenancy;
+use Illuminate\Support\Carbon;
+use InvalidArgumentException;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -24,6 +28,15 @@ class BoxPhotos extends Component
 
     public ?int $openPhotoId = null;
 
+    // Gerichte opvraging: één dag, van-tot (lokale tijd). Leeg = alles op de kaart.
+    public string $photoDate = '';
+
+    public string $photoFrom = '';
+
+    public string $photoUntil = '';
+
+    public bool $confirmDelete = false;
+
     public function mount(int $cameraId): void
     {
         $this->cameraId = $cameraId;
@@ -34,7 +47,41 @@ class BoxPhotos extends Component
     {
         $camera = $this->camera();
         $this->authorize('requestPhotos', $camera);
-        $request->handle($camera, (int) Tenancy::id(), auth()->id());
+        $this->validate(RequestBoxCameraPhotosRequest::fieldRules());
+
+        $from = $until = null;
+        if ($this->photoDate !== '') {
+            $tz = (string) config('app.timezone');
+            $from = Carbon::createFromFormat('Y-m-d H:i', $this->photoDate.' '.$this->photoFrom, $tz);
+            $until = Carbon::createFromFormat('Y-m-d H:i', $this->photoDate.' '.$this->photoUntil, $tz);
+        }
+
+        try {
+            $request->handle($camera, (int) Tenancy::id(), auth()->id(), $from, $until);
+        } catch (InvalidArgumentException $e) {
+            $this->addError('photoUntil', __('camera.box.errors.'.$e->getMessage()));
+        }
+    }
+
+    public function askDelete(): void
+    {
+        $this->authorize('requestPhotos', $this->camera());
+        $this->confirmDelete = true;
+    }
+
+    public function closeDelete(): void
+    {
+        $this->confirmDelete = false;
+    }
+
+    public function deletePhotos(DeleteBoxCameraPhotosAction $delete): void
+    {
+        $camera = $this->camera();
+        $this->authorize('requestPhotos', $camera);
+        $delete->handle($camera, (int) Tenancy::id(), auth()->id());
+        $this->confirmDelete = false;
+        $this->openPhotoId = null;
+        $this->resetPage();
     }
 
     public function openPhoto(int $photoId): void

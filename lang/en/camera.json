@@ -41,7 +41,17 @@
         "request": "Request photos",
         "requested": "Requested :time. The camera sends them within a few minutes.",
         "empty": "No photos fetched yet.",
-        "admin_only": "Only an administrator can request and view the camera photos."
+        "admin_only": "Only an administrator can request and view the camera photos.",
+        "date": "Day",
+        "from": "From",
+        "until": "Until",
+        "range_hint": "Pick a day and a time window to request only those photos. Leave empty to request everything still on the card.",
+        "delete": "Delete photos",
+        "delete_body": "The fetched photos are removed from WinProx. The encrypted originals on the camera card stay until they expire after 30 days.",
+        "errors": {
+            "range_invalid": "The end must be after the start.",
+            "camera_not_linked": "This camera is not linked."
+        }
     },
     "photos": {
         "title": "Photos",

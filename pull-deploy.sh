@@ -63,6 +63,7 @@ php artisan migrate --force --path=database/migrations/2026_11_29_220000_add_cam
 php artisan migrate --force --path=database/migrations/2026_11_29_233000_drop_camera_box_arrivals.php
 php artisan migrate --force --path=database/migrations/2026_11_30_000500_add_box_camera_photos.php
 php artisan migrate --force --path=database/migrations/2026_11_30_010000_add_unit_to_camera_enrollment_tickets.php
+php artisan migrate --force --path=database/migrations/2026_11_30_120000_add_photo_range_to_cameras.php
 php artisan schedule:clear-cache
 php artisan optimize:clear
 php artisan config:cache

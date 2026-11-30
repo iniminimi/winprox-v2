@@ -41,7 +41,17 @@
         "request": "Fotos anfordern",
         "requested": "Angefordert :time. Die Kamera sendet sie in wenigen Minuten.",
         "empty": "Noch keine Fotos abgerufen.",
-        "admin_only": "Nur ein Administrator kann die Fotos der Kamera anfordern und ansehen."
+        "admin_only": "Nur ein Administrator kann die Fotos der Kamera anfordern und ansehen.",
+        "date": "Tag",
+        "from": "Von",
+        "until": "Bis",
+        "range_hint": "Wählen Sie einen Tag und ein Zeitfenster, um nur diese Fotos anzufordern. Leer lassen fordert alles an, was noch auf der Karte ist.",
+        "delete": "Fotos löschen",
+        "delete_body": "Die abgerufenen Fotos werden aus WinProx entfernt. Die verschlüsselten Originale auf der Karte der Kamera bleiben, bis sie nach 30 Tagen ablaufen.",
+        "errors": {
+            "range_invalid": "Das Ende muss nach dem Beginn liegen.",
+            "camera_not_linked": "Diese Kamera ist nicht gekoppelt."
+        }
     },
     "photos": {
         "title": "Fotos",

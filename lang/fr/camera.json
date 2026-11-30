@@ -41,7 +41,17 @@
         "request": "Demander les photos",
         "requested": "Demandé :time. La caméra les envoie dans quelques minutes.",
         "empty": "Aucune photo récupérée pour l'instant.",
-        "admin_only": "Seul un administrateur peut demander et consulter les photos de la caméra."
+        "admin_only": "Seul un administrateur peut demander et consulter les photos de la caméra.",
+        "date": "Jour",
+        "from": "De",
+        "until": "À",
+        "range_hint": "Choisissez un jour et une plage horaire pour ne demander que ces photos. Laissez vide pour tout demander ce qui est encore sur la carte.",
+        "delete": "Supprimer les photos",
+        "delete_body": "Les photos récupérées sont supprimées de WinProx. Les originaux chiffrés sur la carte de la caméra restent jusqu'à leur expiration après 30 jours.",
+        "errors": {
+            "range_invalid": "La fin doit être après le début.",
+            "camera_not_linked": "Cette caméra n'est pas couplée."
+        }
     },
     "photos": {
         "title": "Photos",

@@ -4059,6 +4059,11 @@ a.wp-pagination__page:active:not(.is-active) {
     transform: rotate(90deg);
 }
 
+/* Groot bekijken (foto van de camera in de doos): zo breed als de modal toelaat. */
+.wp-camera-upright--large {
+    width: min(100%, 36rem);
+}
+
 .wp-absence-photo-thumbs .wp-photo-thumb {
     width: var(--wp-photo-thumb-size);
     height: var(--wp-photo-thumb-size);

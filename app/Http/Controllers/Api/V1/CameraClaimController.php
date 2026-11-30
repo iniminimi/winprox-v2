@@ -86,6 +86,9 @@ class CameraClaimController extends Controller
             // Camera in de doos: publieke sleutel voor haar foto's, en of een beheerder ze opvroeg.
             $body['photo_key'] = app(LoadCameraPhotoKeyAction::class)->handle()['public'];
             $body['pull'] = $camera->hasOpenPhotoRequest() ? 'photos' : null;
+            // Periode van de opvraging als Unix-tijd (de bestandsnamen op de kaart); null = alles.
+            $body['from'] = $body['pull'] !== null ? $camera->photos_from?->getTimestamp() : null;
+            $body['until'] = $body['pull'] !== null ? $camera->photos_until?->getTimestamp() : null;
         }
 
         return $this->success($body);

@@ -41,7 +41,17 @@
         "request": "Solicitar fotos",
         "requested": "Solicitado :time. La cámara las envía en unos minutos.",
         "empty": "Aún no se han recuperado fotos.",
-        "admin_only": "Solo un administrador puede solicitar y ver las fotos de la cámara."
+        "admin_only": "Solo un administrador puede solicitar y ver las fotos de la cámara.",
+        "date": "Día",
+        "from": "Desde",
+        "until": "Hasta",
+        "range_hint": "Elija un día y una franja horaria para solicitar solo esas fotos. Déjelo vacío para solicitar todo lo que queda en la tarjeta.",
+        "delete": "Eliminar fotos",
+        "delete_body": "Las fotos recuperadas se eliminan de WinProx. Los originales cifrados en la tarjeta de la cámara se quedan hasta que caducan a los 30 días.",
+        "errors": {
+            "range_invalid": "El final debe ser posterior al inicio.",
+            "camera_not_linked": "Esta cámara no está vinculada."
+        }
     },
     "photos": {
         "title": "Fotos",

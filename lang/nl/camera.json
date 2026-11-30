@@ -41,7 +41,17 @@
         "request": "Foto's opvragen",
         "requested": "Opgevraagd :time. De camera stuurt ze binnen enkele minuten.",
         "empty": "Nog geen foto's opgehaald.",
-        "admin_only": "Alleen een beheerder kan de foto's van de camera opvragen en bekijken."
+        "admin_only": "Alleen een beheerder kan de foto's van de camera opvragen en bekijken.",
+        "date": "Dag",
+        "from": "Van",
+        "until": "Tot",
+        "range_hint": "Kies een dag en een tijdvenster om alleen die foto's op te vragen. Leeg laten vraagt alles wat nog op de kaart staat.",
+        "delete": "Verwijder foto's",
+        "delete_body": "De opgehaalde foto's verdwijnen uit WinProx. De versleutelde originelen op de kaart van de camera blijven staan tot ze na 30 dagen vanzelf verdwijnen.",
+        "errors": {
+            "range_invalid": "Het einde moet na het begin liggen.",
+            "camera_not_linked": "Deze camera is niet gekoppeld."
+        }
     },
     "photos": {
         "title": "Foto's",
