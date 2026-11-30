@@ -12,6 +12,10 @@ CACHE_DIR="${WINPROX_DEPLOY_CACHE:-$HOME/deploy-cache/winprox}"
 LOCK_HASH_FILE="$CACHE_DIR/.composer-lock-sha256"
 COMPOSER="$(command -v composer)"
 
+# De rsync hieronder overschrijft dit script terwijl bash het nog uitvoert; bash
+# draait dan de oude versie verder en mist nieuwe regels (zoals een nieuwe
+# migratie). Daarom na de sync één keer opnieuw starten met de nieuwe versie.
+if [[ "${WINPROX_DEPLOY_SYNCED:-}" != "1" ]]; then
 echo "==> Fetch ${BRANCH}"
 mkdir -p "$(dirname "$CACHE_DIR")"
 if [[ -d "$CACHE_DIR/.git" ]]; then
@@ -32,6 +36,10 @@ rsync -a --delete \
     --exclude 'vendor/' \
     --exclude '.git/' \
     "$CACHE_DIR/" "$APP_DIR/"
+
+echo "==> Opnieuw starten met het nieuwe deployscript"
+WINPROX_DEPLOY_SYNCED=1 exec bash "$APP_DIR/pull-deploy.sh"
+fi
 
 if [[ -f composer.lock ]] && [[ -n "$COMPOSER" ]]; then
     LOCK_HASH="$(sha256sum composer.lock | awk '{print $1}')"
