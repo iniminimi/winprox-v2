@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Cameras;
 
 use App\Actions\Cameras\DeleteBoxCameraPhotosAction;
+use App\Actions\Cameras\ListBoxCameraPhotoHoursAction;
 use App\Actions\Cameras\ListCameraPhotosAction;
 use App\Actions\Cameras\SearchBoxCameraPhotosAction;
 use App\Http\Requests\Cameras\SearchBoxCameraPhotosRequest;
@@ -48,6 +49,35 @@ class BoxPhotos extends Component
     {
         $this->cameraId = $cameraId;
         $this->authorize('update', $this->camera());
+    }
+
+    /**
+     * Andere dag gekozen: het venster wordt meteen alle uren met foto's van die dag.
+     */
+    public function updatedPhotoDate(ListBoxCameraPhotoHoursAction $hours): void
+    {
+        $this->resetErrorBag();
+        $list = $this->photoDate !== '' ? ($hours->handle($this->camera())[$this->photoDate] ?? []) : [];
+        if ($list === []) {
+            $this->photoDate = '';
+            $this->photoFrom = '';
+            $this->photoUntil = '';
+
+            return;
+        }
+        $this->photoFrom = self::hourStart($list[0]);
+        $this->photoUntil = self::hourEnd($list[count($list) - 1]);
+    }
+
+    public static function hourStart(int $hour): string
+    {
+        return sprintf('%02d:00', $hour);
+    }
+
+    // Einde van het uur; het laatste uur van de dag eindigt om 23:59.
+    public static function hourEnd(int $hour): string
+    {
+        return $hour >= 23 ? '23:59' : sprintf('%02d:00', $hour + 1);
     }
 
     public function showPhotos(SearchBoxCameraPhotosAction $search): void
@@ -109,10 +139,12 @@ class BoxPhotos extends Component
         $this->openPhotoId = null;
     }
 
-    public function render(ListCameraPhotosAction $list): \Illuminate\View\View
+    public function render(ListCameraPhotosAction $list, ListBoxCameraPhotoHoursAction $hours): \Illuminate\View\View
     {
         $camera = $this->camera();
         $canSee = auth()->user()?->can('requestPhotos', $camera) ?? false;
+        $days = $canSee ? $hours->handle($camera) : [];
+        $dayHours = $days[$this->photoDate] ?? [];
         $photos = $canSee && $this->shown
             ? $list->handle(
                 $camera,
@@ -125,6 +157,9 @@ class BoxPhotos extends Component
         return view('livewire.cameras.box-photos', [
             'camera' => $camera,
             'canSee' => $canSee,
+            'days' => array_keys($days),
+            'fromOptions' => array_map(self::hourStart(...), $dayHours),
+            'untilOptions' => array_map(self::hourEnd(...), $dayHours),
             'photos' => $photos,
             'openPhoto' => $canSee && $this->openPhotoId !== null
                 ? $photos?->getCollection()->firstWhere('id', $this->openPhotoId)

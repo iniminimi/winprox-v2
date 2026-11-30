@@ -4059,6 +4059,18 @@ a.wp-pagination__page:active:not(.is-active) {
     transform: rotate(90deg);
 }
 
+/* Zoekfilters bij de foto's van de camera: velden en knoppen op dezelfde hoogte. */
+.wp-box-photo-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.wp-box-photo-filters .wp-field {
+    min-width: 8rem;
+}
+
 /* Groot bekijken (foto van de camera in de doos): zo breed als de modal toelaat. */
 .wp-camera-upright--large {
     width: min(100%, 36rem);

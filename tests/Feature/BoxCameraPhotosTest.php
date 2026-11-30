@@ -192,7 +192,13 @@ it('toont foto\'s van één dag en tijdvenster, houdt per camera een maximum en 
 
     Tenancy::actAs($point->tenant_id);
     Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        // Keuzelijst: alleen de dag en het uur waarin er een foto is.
+        ->assertSee('<option value="'.$day.'">', false)
         ->set('photoDate', $day)
+        ->assertSet('photoFrom', '10:00')
+        ->assertSet('photoUntil', '11:00')
+        ->assertSee('<option value="10:00">', false)
+        ->assertDontSee('<option value="09:00">', false)
         ->set('photoFrom', '10:00')
         ->set('photoUntil', '09:00')
         ->call('showPhotos')
@@ -204,7 +210,9 @@ it('toont foto\'s van één dag en tijdvenster, houdt per camera een maximum en 
         ->set('photoFrom', '10:00')
         ->set('photoUntil', '10:30')
         ->call('showPhotos')
-        ->assertSee('wire:key="box-photo-'.$photo->id.'"', false);
+        ->assertSee('wire:key="box-photo-'.$photo->id.'"', false)
+        // Ballon met datum en uur bij de foto.
+        ->assertSee($from->copy()->addMinutes(5)->format('d/m/Y H:i:s'));
     Tenancy::forget();
 
     // Maximum per camera: de oudste gaat eerst weg.

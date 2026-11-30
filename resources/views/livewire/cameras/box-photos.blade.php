@@ -4,42 +4,58 @@
             <p class="wp-muted">{{ __('camera.box.admin_only') }}</p>
         @else
             <p class="wp-muted wp-text-sm">{{ __('camera.box.hint', ['days' => config('camera.box_retention_days')]) }}</p>
-            <div class="wp-cluster">
+            {{-- Alleen dagen en uren waarin er foto's zijn; alles op één lijn. --}}
+            <div class="wp-box-photo-filters">
                 <label class="wp-field">
                     <span class="wp-label">{{ __('camera.box.date') }}</span>
-                    <input type="date" class="wp-input" wire:model="photoDate" max="{{ now()->format('Y-m-d') }}">
+                    <select class="wp-input" wire:model.live="photoDate">
+                        <option value="">{{ __('camera.box.all_days') }}</option>
+                        @foreach ($days as $day)
+                            <option value="{{ $day }}">{{ \Illuminate\Support\Carbon::createFromFormat('Y-m-d', $day, config('app.timezone'))->translatedFormat('D d/m') }}</option>
+                        @endforeach
+                    </select>
                     @error('photoDate') <span class="wp-error">{{ $message }}</span> @enderror
                 </label>
-                <label class="wp-field">
-                    <span class="wp-label">{{ __('camera.box.from') }}</span>
-                    <input type="time" class="wp-input" wire:model="photoFrom">
-                    @error('photoFrom') <span class="wp-error">{{ $message }}</span> @enderror
-                </label>
-                <label class="wp-field">
-                    <span class="wp-label">{{ __('camera.box.until') }}</span>
-                    <input type="time" class="wp-input" wire:model="photoUntil">
-                    @error('photoUntil') <span class="wp-error">{{ $message }}</span> @enderror
-                </label>
-            </div>
-            <p class="wp-muted wp-text-sm">{{ __('camera.box.range_hint') }}</p>
-            <div class="wp-cluster">
-                <button type="button" class="btn btn--primary btn--sm" wire:click="showPhotos">{{ __('camera.box.request') }}</button>
+                @if ($photoDate !== '')
+                    <label class="wp-field">
+                        <span class="wp-label">{{ __('camera.box.from') }}</span>
+                        <select class="wp-input" wire:model="photoFrom">
+                            @foreach ($fromOptions as $hour)
+                                <option value="{{ $hour }}">{{ $hour }}</option>
+                            @endforeach
+                        </select>
+                        @error('photoFrom') <span class="wp-error">{{ $message }}</span> @enderror
+                    </label>
+                    <label class="wp-field">
+                        <span class="wp-label">{{ __('camera.box.until') }}</span>
+                        <select class="wp-input" wire:model="photoUntil">
+                            @foreach ($untilOptions as $hour)
+                                <option value="{{ $hour }}">{{ $hour }}</option>
+                            @endforeach
+                        </select>
+                        @error('photoUntil') <span class="wp-error">{{ $message }}</span> @enderror
+                    </label>
+                @endif
+                <button type="button" class="btn btn--primary" wire:click="showPhotos">{{ __('camera.box.request') }}</button>
                 @if ($photos?->isNotEmpty())
-                    <button type="button" class="btn btn--surface btn--sm" wire:click="askDelete">{{ __('camera.box.delete') }}</button>
+                    <button type="button" class="btn btn--surface" wire:click="askDelete">{{ __('camera.box.delete') }}</button>
                 @endif
             </div>
+            <p class="wp-muted wp-text-sm">{{ __('camera.box.range_hint') }}</p>
             @if ($photos === null)
             @elseif ($photos->isEmpty())
                 <p class="wp-muted">{{ __('camera.box.empty') }}</p>
             @else
                 <div class="wp-photo-grid wp-photo-grid--gallery">
                     @foreach ($photos as $photo)
-                        <button type="button" class="wp-photo-thumb" wire:click="openPhoto({{ $photo->id }})" wire:key="box-photo-{{ $photo->id }}">
-                            {{-- De sensor ligt op zijn zij: zelfde draai als bij de cameratest. --}}
-                            <span class="wp-camera-upright">
-                                <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy" class="wp-camera-test-photo">
-                            </span>
-                        </button>
+                        <x-wp-tooltip class="wp-tooltip--block" :text="($photo->takenAt() ?? $photo->created_at)?->timezone(config('app.timezone'))->format('d/m/Y H:i:s')">
+                            <button type="button" class="wp-photo-thumb" wire:click="openPhoto({{ $photo->id }})" wire:key="box-photo-{{ $photo->id }}">
+                                {{-- De sensor ligt op zijn zij: zelfde draai als bij de cameratest. --}}
+                                <span class="wp-camera-upright">
+                                    <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy" class="wp-camera-test-photo">
+                                </span>
+                            </button>
+                        </x-wp-tooltip>
                     @endforeach
                 </div>
                 @if ($photos->hasPages())
