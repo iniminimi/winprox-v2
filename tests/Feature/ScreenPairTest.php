@@ -118,6 +118,7 @@ it('bladert bovenaan tussen de scherminstellingen van lokalen', function () {
         ->get(route('screens.pair', $first))
         ->assertOk()
         ->assertSee(__('screen.title', ['name' => 'Alfa']), false)
+        ->assertSee('images/icons/screens.png', false)
         ->assertSee(route('screens.pair', $second), false)
         ->assertDontSee('aria-label="'.__('common.detail_nav.first').'"', false);
 });

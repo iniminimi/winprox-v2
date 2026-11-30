@@ -2,6 +2,7 @@
     <div class="wp-page-head">
         <div class="wp-grow wp-stack-tight">
             <x-wp-page-head-title
+                icon="screens"
                 :title="__('screen.title', ['name' => $unit->localizedName()])"
                 :subtitle="__('screen.subtitle')"
                 help-page="units.screen"

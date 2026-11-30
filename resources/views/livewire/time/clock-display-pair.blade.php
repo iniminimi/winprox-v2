@@ -2,6 +2,7 @@
     <div class="wp-page-head">
         <div class="wp-grow wp-stack-tight">
             <x-wp-page-head-title
+                icon="screens"
                 :title="__('time.clock_displays.title', ['name' => $point?->name])"
                 :subtitle="__('time.clock_displays.subtitle')"
                 help-page="time.clock_display"

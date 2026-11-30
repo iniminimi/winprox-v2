@@ -838,6 +838,7 @@ it('bladert bovenaan tussen de scherminstellingen van clock points', function ()
         ->get(route('time.clock-displays.pair', $second))
         ->assertOk()
         ->assertSee(__('time.clock_displays.title', ['name' => 'Beta']), false)
+        ->assertSee('images/icons/screens.png', false)
         ->assertSee(route('time.clock-displays.pair', $first), false)
         ->assertSee(route('time.clock-displays.pair', $other), false);
 

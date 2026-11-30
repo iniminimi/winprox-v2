@@ -15,6 +15,7 @@
         'album' => 'images/icons/album.png',
         'units' => 'images/icons/units.png',
         'camera' => 'images/icons/camera.png',
+        'screens' => 'images/icons/screens.png',
         'category' => 'images/icons/category.png',
         'backoffice' => 'images/icons/backoffice.png',
     ];
