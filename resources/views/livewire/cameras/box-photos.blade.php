@@ -50,10 +50,8 @@
                     @foreach ($photos as $photo)
                         <x-wp-tooltip class="wp-tooltip--block" :text="($photo->takenAt() ?? $photo->created_at)?->timezone(config('app.timezone'))->format('d/m/Y H:i:s')">
                             <button type="button" class="wp-photo-thumb" wire:click="openPhoto({{ $photo->id }})" wire:key="box-photo-{{ $photo->id }}">
-                                {{-- De sensor ligt op zijn zij: zelfde draai als bij de cameratest. --}}
-                                <span class="wp-camera-upright">
-                                    <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy" class="wp-camera-test-photo">
-                                </span>
+                                {{-- De doos ligt nu liggend: foto's komen rechtop binnen, geen draai meer. --}}
+                                <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy" class="wp-camera-box-thumb">
                             </button>
                         </x-wp-tooltip>
                     @endforeach
@@ -75,9 +73,7 @@
                     <h2 id="box-photo-title" class="wp-h2">{{ ($openPhoto->takenAt() ?? $openPhoto->created_at)?->timezone(config('app.timezone'))->format('d/m/Y H:i:s') }}</h2>
                     <x-wp-modal-close wire:click="closePhoto" />
                 </div>
-                <div class="wp-camera-upright wp-camera-upright--large">
-                    <img src="{{ route('cameras.photos.show', $openPhoto) }}" alt="" class="wp-camera-test-photo">
-                </div>
+                <img src="{{ route('cameras.photos.show', $openPhoto) }}" alt="" class="wp-camera-box-photo">
             </div>
         </x-wp-modal>
     @endif

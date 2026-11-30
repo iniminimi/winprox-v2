@@ -4071,9 +4071,25 @@ a.wp-pagination__page:active:not(.is-active) {
     min-width: 8rem;
 }
 
-/* Groot bekijken (foto van de camera in de doos): op ware grootte (1024x768 rechtop = 768 breed). */
-.wp-camera-upright--large {
-    width: min(48rem, calc(100vw - 4rem));
+/* Foto's van de camera in de doos: liggend (1024x768), zonder draai; tegel 4:3 zodat niets wegvalt. */
+.wp-photo-thumb:has(> .wp-camera-box-thumb) {
+    aspect-ratio: 4 / 3;
+}
+
+.wp-camera-box-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Groot bekijken: op ware grootte (1024 breed), kleiner op een smal scherm. */
+.wp-camera-box-photo {
+    display: block;
+    width: min(64rem, calc(100vw - 4rem));
+    height: auto;
+    border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-sm);
+    background-color: var(--wp-surface-2);
 }
 
 .wp-modal-card.wp-modal-card--photo {
