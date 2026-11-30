@@ -2,7 +2,7 @@
     <div class="wp-page-head">
         <div class="wp-grow wp-stack-tight">
             <x-wp-page-head-title
-                icon="video"
+                icon="camera"
                 :title="__('camera.index.title')"
                 help-page="cameras.index"
                 :subtitle="__('camera.index.subtitle')"
