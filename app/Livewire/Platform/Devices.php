@@ -27,6 +27,7 @@ use App\Enums\HardwareDeviceStatus;
 use App\Enums\HardwareDeviceType;
 use App\Http\Requests\Ops\AssignHardwareDeviceTenantRequest;
 use App\Http\Requests\Ops\BindHardwareDeviceMacRequest;
+use App\Http\Requests\Ops\FlashUsbClockRequest;
 use App\Http\Requests\Ops\RegisterHardwareDeviceRequest;
 use App\Http\Requests\Ops\UpdateHardwareDeviceRequest;
 use App\Models\CameraCardFile;
@@ -118,6 +119,8 @@ class Devices extends Component
     public string $flashTargetMac = '';
 
     public string $flashExpectedMac = '';
+
+    public string $flashBoard = '';
 
     public string $wifiSsid = '';
 
@@ -254,10 +257,12 @@ class Devices extends Component
         $this->resetPage();
     }
 
-    public function detectFlash(DetectUsbFlashTargetAction $detect): void
+    public function detectFlash(string $board, DetectUsbFlashTargetAction $detect): void
     {
         $this->authorize('flash', HardwareDevice::class);
-        $seen = $detect->handle();
+        $checked = validator(['board' => $board], FlashUsbClockRequest::boardRules())->validate();
+        $this->flashBoard = $checked['board'];
+        $seen = $detect->handle($this->flashBoard);
         if ($seen->status !== 'found') {
             $this->showFlashConfirm = false;
             $this->flashMessage = __('ops.devices.flash_'.$seen->status);
@@ -277,12 +282,13 @@ class Devices extends Component
     {
         $this->showFlashConfirm = false;
         $this->flashExpectedMac = '';
+        $this->flashBoard = '';
     }
 
     public function confirmFlash(FlashUsbClockAction $flash): void
     {
         $this->authorize('flash', HardwareDevice::class);
-        if (! $this->showFlashConfirm || $this->flashExpectedMac === '') {
+        if (! $this->showFlashConfirm || $this->flashExpectedMac === '' || $this->flashBoard === '') {
             return;
         }
 
@@ -291,7 +297,7 @@ class Devices extends Component
             return;
         }
 
-        $result = $flash->handle($this->flashExpectedMac, (int) $user->id);
+        $result = $flash->handle($this->flashExpectedMac, $this->flashBoard, (int) $user->id);
         $type = $result->typeLabel !== '' ? $result->typeLabel : $this->flashTargetType;
         $mac = $result->macDisplay !== '' ? $result->macDisplay : $this->flashTargetMac;
         $this->showFlashConfirm = false;

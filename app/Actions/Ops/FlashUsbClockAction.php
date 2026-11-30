@@ -19,11 +19,11 @@ final class FlashUsbClockAction
         private LogAuditAction $audit,
     ) {}
 
-    public function handle(string $expectedMac, ?int $actorUserId): UsbFlashSighting
+    public function handle(string $expectedMac, string $board, ?int $actorUserId): UsbFlashSighting
     {
         set_time_limit(320);
 
-        $seen = $this->detect->handle();
+        $seen = $this->detect->handle($board);
         if ($seen->status !== 'found') {
             return $seen;
         }
@@ -36,7 +36,7 @@ final class FlashUsbClockAction
             return new UsbFlashSighting('changed', $seen->typeLabel, $seen->macDisplay, $seen->mac);
         }
 
-        $ok = $this->usb->flash($ports[0]);
+        $ok = $this->usb->flash($ports[0], $board);
         $device = $this->byMac->handle($seen->mac);
 
         if ($device !== null) {
@@ -44,7 +44,7 @@ final class FlashUsbClockAction
                 device: $device,
                 type: HardwareDeviceEventType::Flashed,
                 actorUserId: $actorUserId,
-                payload: ['mac' => $seen->mac, 'ok' => $ok],
+                payload: ['mac' => $seen->mac, 'board' => $board, 'ok' => $ok],
             );
         }
 
@@ -54,7 +54,7 @@ final class FlashUsbClockAction
             action: $ok ? 'hardware_device.flashed' : 'hardware_device.flash_failed',
             modelType: $device !== null ? $device::class : null,
             modelId: $device !== null ? (int) $device->id : null,
-            payload: ['mac' => $seen->mac],
+            payload: ['mac' => $seen->mac, 'board' => $board],
         );
 
         return new UsbFlashSighting(

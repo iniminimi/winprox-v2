@@ -70,9 +70,13 @@
             <button type="button" class="btn btn--primary" wire:click="openRegister">
                 {{ __('ops.devices.register') }}
             </button>
-            <button type="button" class="btn btn--ghost" @click="detectLocal()" :disabled="busy">
-                <span x-show="!busy">{{ __('ops.devices.flash') }}</span>
-                <span x-show="busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
+            <button type="button" class="btn btn--ghost" @click="detectLocal('d1')" :disabled="busy">
+                <span x-show="board !== 'd1' || !busy">{{ __('ops.devices.flash_d1') }}</span>
+                <span x-show="board === 'd1' && busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
+            </button>
+            <button type="button" class="btn btn--ghost" @click="detectLocal('d1s')" :disabled="busy">
+                <span x-show="board !== 'd1s' || !busy">{{ __('ops.devices.flash_d1s') }}</span>
+                <span x-show="board === 'd1s' && busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
             </button>
         </div>
 
@@ -457,7 +461,7 @@
         <x-wp-modal closeMethod="cancelFlash" aria-labelledby="flash-device-title">
             <div class="wp-card wp-card-pad wp-stack wp-modal-card">
                 <div class="wp-modal-head">
-                    <h2 id="flash-device-title" class="wp-h2">{{ __('ops.devices.flash') }}</h2>
+                    <h2 id="flash-device-title" class="wp-h2">{{ __('ops.devices.flash_'.$flashBoard) }}</h2>
                     <x-wp-modal-close wire:click="cancelFlash" />
                 </div>
                 <p>{{ __('ops.devices.flash_confirm', ['type' => $flashTargetType, 'mac' => $flashTargetMac]) }}</p>
@@ -476,13 +480,16 @@
     function wpUsbFlash() {
         return {
             busy: false,
+            board: '',
             raw: '',
             detectUrl: 'http://127.0.0.1/platform/usb-flash/detect',
             runUrl: 'http://127.0.0.1/platform/usb-flash/run',
-            async detectLocal() {
+            async detectLocal(board) {
+                this.board = board;
                 this.busy = true;
+                await this.$wire.set('flashBoard', board);
                 try {
-                    const data = await this.post(this.detectUrl, {});
+                    const data = await this.post(this.detectUrl, { board });
                     if (data.status === 'found') {
                         this.raw = data.raw;
                         this.$wire.set('flashTargetType', data.type);
@@ -497,7 +504,7 @@
                     this.$wire.set('flashMessage', data.message);
                     this.$wire.set('flashType', 'error');
                 } catch (e) {
-                    await this.$wire.detectFlash();
+                    await this.$wire.detectFlash(board);
                 } finally {
                     this.busy = false;
                 }
@@ -509,7 +516,7 @@
                 }
                 this.busy = true;
                 try {
-                    const data = await this.post(this.runUrl, { mac: this.raw });
+                    const data = await this.post(this.runUrl, { mac: this.raw, board: this.board });
                     this.raw = '';
                     this.$wire.set('flashMessage', data.message);
                     this.$wire.set('flashType', data.status === 'ok' ? 'success' : 'error');

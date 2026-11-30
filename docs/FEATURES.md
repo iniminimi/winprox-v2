@@ -1414,7 +1414,7 @@ binnen ~30–90 s dood.
   Gsm-portaal (na login): menu met **toestel registreren** (foto S/N),
   **toestel zoeken** (S/N/MAC), **gebruiker / nieuw wachtwoord**, en
   **help-vragen** (doorgestuurde assistent-vragen beantwoorden of verwijderen).
-  Desktop: knop **Toestel flashen** zoekt het klokscherm aan de USB van déze computer (CH340), ook als Toestellen op winprox.app openstaat. Type en MAC, flashen pas na Ja. Nee stopt. Het resultaat zegt of het gelukt is. Daarna MAC plakken bij het S/N (S/N↔MAC vast voor hergebruik).
+  Desktop: knoppen **Flash D1** en **Flash D1S** zoeken het klokscherm aan de USB van déze computer (CH340), ook als Toestellen op winprox.app openstaat. De knop kiest het programma: D1 is de klok van 24 november 2026 (`flash/d1/firmware.bin`), D1S is de huidige indicator-build met Sense en camera. Zelfde bootloader en partities. Type en MAC, flashen pas na Ja. Nee stopt. Het resultaat zegt of het gelukt is. Daarna MAC plakken bij het S/N (S/N↔MAC vast voor hergebruik).
   Tenant koppelt het scherm zelf via Klokscherm. Toewijzing + event-log;
   bevestigde claim matcht inventaris op MAC (`in_use` + clock point).
   Hangt die MAC aan een klokpunt of scherm, dan toont de rij het bedrijf

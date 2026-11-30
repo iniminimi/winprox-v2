@@ -10,7 +10,10 @@ return [
         'esptool' => env('OPS_USB_FLASH_ESPTOOL', 'C:\\Users\\domin\\.platformio\\packages\\tool-esptoolpy\\esptool.py'),
         'bootloader' => env('OPS_USB_FLASH_BOOTLOADER', 'C:\\werkmap\\winprox-clock\\.pio\\build\\indicator\\bootloader.bin'),
         'partitions' => env('OPS_USB_FLASH_PARTITIONS', 'C:\\werkmap\\winprox-clock\\.pio\\build\\indicator\\partitions.bin'),
-        'firmware' => env('OPS_USB_FLASH_FIRMWARE', 'C:\\werkmap\\winprox-clock\\.pio\\build\\indicator\\firmware.bin'),
+        'firmware' => [
+            'd1' => env('OPS_USB_FLASH_FIRMWARE_D1', 'C:\\werkmap\\winprox-clock\\flash\\d1\\firmware.bin'),
+            'd1s' => env('OPS_USB_FLASH_FIRMWARE_D1S', 'C:\\werkmap\\winprox-clock\\.pio\\build\\indicator\\firmware.bin'),
+        ],
         'vid' => 0x1A86,
         'pid' => 0x7523,
     ],

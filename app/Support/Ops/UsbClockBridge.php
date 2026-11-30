@@ -13,16 +13,16 @@ use Symfony\Component\Process\Process;
  */
 class UsbClockBridge
 {
-    public function available(): bool
+    public function available(?string $board = null): bool
     {
-        if (PHP_OS_FAMILY !== 'Windows') {
+        if (! $this->toolsReady()) {
             return false;
         }
 
-        foreach (['python', 'esptool', 'bootloader', 'partitions', 'firmware'] as $key) {
-            $path = (string) config('ops.usb_flash.'.$key);
+        foreach ($board === null ? ['d1', 'd1s'] : [$board] as $name) {
+            $firmware = $this->firmwarePath($name);
 
-            if ($path === '' || ! is_file($path)) {
+            if ($firmware === '' || ! is_file($firmware)) {
                 return false;
             }
         }
@@ -35,7 +35,7 @@ class UsbClockBridge
      */
     public function clockPorts(): array
     {
-        if (! $this->available()) {
+        if (! $this->toolsReady()) {
             return [];
         }
 
@@ -95,9 +95,9 @@ class UsbClockBridge
         return HardwareMac::isValid($mac) ? $mac : null;
     }
 
-    public function flash(string $port): bool
+    public function flash(string $port, string $board): bool
     {
-        if (! $this->available() || ! $this->isComPort($port)) {
+        if (! $this->available($board) || ! $this->isComPort($port)) {
             return false;
         }
 
@@ -116,7 +116,7 @@ class UsbClockBridge
             'write_flash', '-z',
             '0x0000', $this->path('bootloader'),
             '0x8000', $this->path('partitions'),
-            '0x10000', $this->path('firmware'),
+            '0x10000', $this->firmwarePath($board),
         ], 300);
 
         return $ran['ok'] && str_contains($ran['output'], 'Hash of data verified');
@@ -152,9 +152,35 @@ class UsbClockBridge
         ];
     }
 
+    private function toolsReady(): bool
+    {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            return false;
+        }
+
+        foreach (['python', 'esptool', 'bootloader', 'partitions'] as $key) {
+            $path = $this->path($key);
+
+            if ($path === '' || ! is_file($path)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private function path(string $key): string
     {
         return (string) config('ops.usb_flash.'.$key);
+    }
+
+    private function firmwarePath(string $board): string
+    {
+        if (! in_array($board, ['d1', 'd1s'], true)) {
+            return '';
+        }
+
+        return (string) config('ops.usb_flash.firmware.'.$board);
     }
 
     private function userProfile(): ?string

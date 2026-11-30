@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace App\Actions\Ops;
 
 use App\Data\Ops\UsbFlashSighting;
-use App\Enums\HardwareDeviceType;
-use App\Models\HardwareDevice;
 use App\Support\Ops\HardwareMac;
 use App\Support\Ops\UsbClockBridge;
 
@@ -14,14 +12,13 @@ final class DetectUsbFlashTargetAction
 {
     public function __construct(
         private UsbClockBridge $usb,
-        private ResolveHardwareDeviceByMacAction $byMac,
     ) {}
 
-    public function handle(): UsbFlashSighting
+    public function handle(string $board): UsbFlashSighting
     {
         set_time_limit(90);
 
-        if (! $this->usb->available()) {
+        if (! in_array($board, ['d1', 'd1s'], true) || ! $this->usb->available($board)) {
             return new UsbFlashSighting('unavailable');
         }
 
@@ -38,22 +35,11 @@ final class DetectUsbFlashTargetAction
             return new UsbFlashSighting('unreadable');
         }
 
-        $device = $this->byMac->handle($mac);
-
         return new UsbFlashSighting(
             status: 'found',
-            typeLabel: $this->typeLabel($device),
+            typeLabel: $board === 'd1s' ? 'D1S' : 'D1',
             macDisplay: (string) HardwareMac::formatForDisplay($mac),
             mac: $mac,
         );
-    }
-
-    private function typeLabel(?HardwareDevice $device): string
-    {
-        $type = $device?->type ?? HardwareDeviceType::ClockDisplay;
-        $label = __($type->labelKey());
-        $model = trim((string) ($device?->model ?? ''));
-
-        return $model !== '' ? $label.' '.$model : $label;
     }
 }

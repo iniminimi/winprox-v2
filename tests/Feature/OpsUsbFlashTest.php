@@ -14,11 +14,20 @@ use App\Models\User;
 use App\Support\Ops\UsbClockBridge;
 use Livewire\Livewire;
 
+if (! function_exists('opsSuperuser')) {
+    function opsSuperuser(): User
+    {
+        return User::factory()->superuser()->create();
+    }
+}
+
 class FakeUsbClockBridge extends UsbClockBridge
 {
     public int $flashCalls = 0;
 
     public int $reads = 0;
+
+    public ?string $flashedBoard = null;
 
     public function __construct(
         public bool $ready = true,
@@ -28,7 +37,7 @@ class FakeUsbClockBridge extends UsbClockBridge
         public bool $flashed = true,
     ) {}
 
-    public function available(): bool
+    public function available(?string $board = null): bool
     {
         return $this->ready;
     }
@@ -49,9 +58,10 @@ class FakeUsbClockBridge extends UsbClockBridge
         return $this->mac;
     }
 
-    public function flash(string $port): bool
+    public function flash(string $port, string $board): bool
     {
         $this->flashCalls++;
+        $this->flashedBoard = $board;
 
         return $this->flashed;
     }
@@ -83,13 +93,14 @@ it('vraagt bevestiging en flasht het klokscherm aan usb', function () {
     $fake = new FakeUsbClockBridge;
     app()->instance(UsbClockBridge::class, $fake);
 
-    $type = __('ops.device_type.clock_display').' Indicator D1';
+    $type = 'D1';
     $mac = 'AA:BB:CC:DD:EE:01';
 
     Livewire::actingAs($super)
         ->test(Devices::class)
-        ->assertSee(__('ops.devices.flash'))
-        ->call('detectFlash')
+        ->assertSee(__('ops.devices.flash_d1'))
+        ->assertSee(__('ops.devices.flash_d1s'))
+        ->call('detectFlash', 'd1')
         ->assertSet('showFlashConfirm', true)
         ->assertSee(__('ops.devices.flash_confirm', ['type' => $type, 'mac' => $mac]))
         ->call('cancelFlash')
@@ -99,12 +110,13 @@ it('vraagt bevestiging en flasht het klokscherm aan usb', function () {
 
     Livewire::actingAs($super)
         ->test(Devices::class)
-        ->call('detectFlash')
+        ->call('detectFlash', 'd1')
         ->call('confirmFlash')
         ->assertSet('showFlashConfirm', false)
         ->assertSee(__('ops.devices.flash_ok', ['type' => $type, 'mac' => $mac]));
 
     expect($fake->flashCalls)->toBe(1)
+        ->and($fake->flashedBoard)->toBe('d1')
         ->and($device->fresh()->events()->where('event_type', 'flashed')->count())->toBe(1)
         ->and(AuditLog::query()->where('action', 'hardware_device.flashed')->count())->toBe(1);
 });
@@ -116,10 +128,10 @@ it('meldt een mislukte flash', function () {
 
     Livewire::actingAs($super)
         ->test(Devices::class)
-        ->call('detectFlash')
+        ->call('detectFlash', 'd1')
         ->call('confirmFlash')
         ->assertSee(__('ops.devices.flash_failed', [
-            'type' => __('ops.device_type.clock_display'),
+            'type' => 'D1',
             'mac' => 'AA:BB:CC:DD:EE:01',
         ]));
 
@@ -133,7 +145,7 @@ it('flasht niet wanneer het toestel aan usb wisselt', function () {
 
     Livewire::actingAs($super)
         ->test(Devices::class)
-        ->call('detectFlash')
+        ->call('detectFlash', 'd1')
         ->call('confirmFlash')
         ->assertSee(__('ops.devices.flash_changed'));
 
@@ -146,7 +158,7 @@ it('meldt wanneer er geen klokscherm aan usb hangt', function () {
 
     Livewire::actingAs($super)
         ->test(Devices::class)
-        ->call('detectFlash')
+        ->call('detectFlash', 'd1')
         ->assertSet('showFlashConfirm', false)
         ->assertSee(__('ops.devices.flash_none'));
 });
@@ -155,13 +167,17 @@ it('flasht via deze computer wanneer de pagina erom vraagt', function () {
     app()->instance(UsbClockBridge::class, new FakeUsbClockBridge);
 
     $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])
-        ->postJson('/platform/usb-flash/detect', [], ['Origin' => 'https://winprox.app'])
+        ->postJson('/platform/usb-flash/detect', ['board' => 'd1s'], ['Origin' => 'https://winprox.app'])
         ->assertOk()
         ->assertJsonPath('status', 'found')
+        ->assertJsonPath('type', 'D1S')
         ->assertJsonPath('mac', 'AA:BB:CC:DD:EE:01');
 
     $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])
-        ->postJson('/platform/usb-flash/run', ['mac' => 'AABBCCDDEE01'], ['Origin' => 'https://winprox.app'])
+        ->postJson('/platform/usb-flash/run', [
+            'board' => 'd1s',
+            'mac' => 'AABBCCDDEE01',
+        ], ['Origin' => 'https://winprox.app'])
         ->assertOk()
         ->assertJsonPath('status', 'ok');
 });
