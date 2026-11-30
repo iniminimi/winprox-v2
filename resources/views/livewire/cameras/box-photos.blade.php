@@ -70,7 +70,7 @@
 
     @if ($openPhoto)
         <x-wp-modal closeMethod="closePhoto" aria-labelledby="box-photo-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--photo">
                 <div class="wp-modal-head">
                     <h2 id="box-photo-title" class="wp-h2">{{ ($openPhoto->takenAt() ?? $openPhoto->created_at)?->timezone(config('app.timezone'))->format('d/m/Y H:i:s') }}</h2>
                     <x-wp-modal-close wire:click="closePhoto" />
