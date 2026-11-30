@@ -18,7 +18,7 @@
         <div class="wp-flash wp-flash--success">{{ session('time_flash') }}</div>
     @endif
 
-    <x-wp-settings-section :title="__('screen.sense.title')" :open-by-default="(bool) ($screen?->has_sense)">
+    <x-wp-settings-section :title="__('screen.sense.title')">
         <p class="wp-muted">{{ __('screen.sense.hint') }}</p>
         <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $screen?->has_sense, 'btn--ghost' => ! $screen?->has_sense]) wire:click="toggleSense">
             {{ $screen?->has_sense ? __('screen.sense.on') : __('screen.sense.off') }}

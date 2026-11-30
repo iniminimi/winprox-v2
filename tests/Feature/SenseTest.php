@@ -55,7 +55,8 @@ it('zet sense onder plaatsen en toont aandacht zonder melding', function () {
         ->assertOk()
         ->assertSee('Babylokaal')
         ->assertSee('Winter')
-        ->assertSee('Zomer');
+        ->assertSee('Zomer')
+        ->assertDontSee('x-data="{ open: true }"', false);
 
     $this->actingAs($admin)
         ->get(route('dashboard'))
