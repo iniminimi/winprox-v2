@@ -16,7 +16,10 @@
                 <div class="wp-photo-grid wp-photo-grid--gallery">
                     @foreach ($photos as $photo)
                         <button type="button" class="wp-photo-thumb" wire:click="openPhoto({{ $photo->id }})" wire:key="box-photo-{{ $photo->id }}">
-                            <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy">
+                            {{-- De sensor ligt op zijn zij: zelfde draai als bij de cameratest. --}}
+                            <span class="wp-camera-upright">
+                                <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy" class="wp-camera-test-photo">
+                            </span>
                         </button>
                     @endforeach
                 </div>
@@ -37,7 +40,9 @@
                     <h2 id="box-photo-title" class="wp-h2">{{ $openPhoto->created_at?->timezone(config('app.timezone'))->format('d/m/Y H:i') }}</h2>
                     <x-wp-modal-close wire:click="closePhoto" />
                 </div>
-                <img src="{{ route('cameras.photos.show', $openPhoto) }}" alt="">
+                <div class="wp-camera-upright">
+                    <img src="{{ route('cameras.photos.show', $openPhoto) }}" alt="" class="wp-camera-test-photo">
+                </div>
             </div>
         </x-wp-modal>
     @endif
