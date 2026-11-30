@@ -94,7 +94,7 @@
     Uitvoerders melden zich aan via de Clock Point-QR (naam + icoon, optioneel pincode of biometrie). WinProx koppelt één gsm
     per uitvoerder. Een ander toestel wordt geweigerd tot de klant het vrijgeeft (beheer of teamleader).
     Met Time bewaart WinProx in- en uitkloktijden, pauzes en aanwezigheid; optioneel GPS-coördinaten bij de prik
-    (zonder signaal indoor gaat de prik door). Als de klant de evacuatielijst inschakelt (Instellingen, standaard uit),
+    (zonder signaal indoor gaat de prik door). Als de evacuatielijst aan staat (Instellingen, standaard aan),
     kan een aangemelde uitvoerder op het Clock Point-portaal na
     bevestiging de lijst van wie nu is ingeklokt raadplegen; elke raadpleging wordt gelogd
     (voornaam, naam, datum en uur van de raadpleger).

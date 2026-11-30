@@ -898,7 +898,7 @@
                 },
                 {
                     "label": "Stempeluhr-Sicherheit",
-                    "text": "Dieser Teil erscheint nur, wenn Time aktiv ist.<br><br>Hier legen Sie fest, wie Ausführende sich anmelden und wie die Stempeluhr gesichert wird.<br><br>Jede ausführende Person stempelt mit einem eigenen Handy. Ein anderes Gerät wird abgelehnt, bis Sie oder ein Teamleiter dieses neue Gerät zulassen.<br><br>Die meisten Sicherheitsoptionen sind standardmäßig aus. Schalten Sie nur ein, was Ihre Organisation braucht."
+                    "text": "Dieser Teil erscheint nur, wenn Time aktiv ist.<br><br>Hier legen Sie fest, wie Ausführende sich anmelden und wie die Stempeluhr gesichert wird.<br><br>Jede ausführende Person stempelt mit einem eigenen Handy. Ein anderes Gerät wird abgelehnt, bis Sie oder ein Teamleiter dieses neue Gerät zulassen.<br><br>PIN, Anmeldung per Fingerabdruck und die Evakuierungsliste sind standardmäßig an. GPS und die anderen Optionen sind standardmäßig aus."
                 },
                 {
                     "label": "Allgemeine Einstellungen",
@@ -1372,7 +1372,7 @@
                 },
                 {
                     "label": "Evakuierungsliste",
-                    "text": "Wenn die Verwaltung die Evakuierungsliste in Einstellungen eingeschaltet hat (standardmäßig aus), sehen Sie nach der Anmeldung die Kachel Evakuierungsliste (Feuersymbol). Bestätigen Sie zuerst, dass die Einsicht ausnahmsweise erfolgt und protokolliert wird (Vorname, Name, Datum und Uhrzeit). Danach sehen Sie, wer jetzt eingestempelt ist, nach Standort, neueste Einstempelung oben."
+                    "text": "Ist die Evakuierungsliste an (standardmäßig an), sehen Sie nach der Anmeldung die Kachel Evakuierungsliste (Feuersymbol). Bestätigen Sie zuerst, dass die Einsicht ausnahmsweise erfolgt und protokolliert wird (Vorname, Name, Datum und Uhrzeit). Danach sehen Sie, wer jetzt eingestempelt ist, nach Standort, neueste Einstempelung oben."
                 },
                 {
                     "label": "Meine Stunden",
@@ -1664,7 +1664,7 @@
                 },
                 {
                     "label": "Evakuierungsliste",
-                    "text": "Mit der Evakuierungsliste können Sie im Notfall nachsehen, wer möglicherweise in Ihrer Organisation anwesend ist.<br><br>Diese Funktion ist standardmäßig aus. Sie schalten sie ein über:<br><br>Einstellungen → Stempeluhr-Sicherheit → Evakuierungsliste am Clock Point.<br><br>Nach der Anmeldung an einem Clock Point sehen Mitarbeitende dann die Kachel Evakuierungsliste.<br><br>Bevor sie die Liste öffnen können, müssen sie bestätigen, dass sie das ausnahmsweise tun.<br><br>Jede Einsicht wird mit Vorname, Name, Datum und Uhrzeit festgehalten.<br><br>Eine Einsicht von heute erscheint automatisch bei Aufmerksamkeit. Die vollständige Historie, auch Einsichten früherer Tage, finden Sie bei Alarme."
+                    "text": "Mit der Evakuierungsliste können Sie im Notfall nachsehen, wer möglicherweise in Ihrer Organisation anwesend ist.<br><br>Diese Funktion ist standardmäßig an. Sie schalten sie aus über:<br><br>Einstellungen → Stempeluhr-Sicherheit → Evakuierungsliste am Clock Point.<br><br>Nach der Anmeldung an einem Clock Point sehen Mitarbeitende dann die Kachel Evakuierungsliste.<br><br>Bevor sie die Liste öffnen können, müssen sie bestätigen, dass sie das ausnahmsweise tun.<br><br>Jede Einsicht wird mit Vorname, Name, Datum und Uhrzeit festgehalten.<br><br>Eine Einsicht von heute erscheint automatisch bei Aufmerksamkeit. Die vollständige Historie, auch Einsichten früherer Tage, finden Sie bei Alarme."
                 }
             ]
         },
@@ -2754,7 +2754,7 @@
                 },
                 {
                     "label": "Stempeluhr",
-                    "text": "Optional: PIN bei der Anmeldung der Ausführer verlangen. Das Startbildschirm-Symbol steht auf jedem Clock-Point-Portal. Optional stempeln Kollegen mit Stempeluhr-Team aus der Seitenleiste ein (standardmäßig aus)."
+                    "text": "PIN, Anmeldung per Fingerabdruck und die Evakuierungsliste sind standardmäßig an. Das Startbildschirm-Symbol steht auf jedem Clock-Point-Portal. Optional stempeln Kollegen mit Stempeluhr-Team aus der Seitenleiste ein (standardmäßig aus)."
                 }
             ]
         },

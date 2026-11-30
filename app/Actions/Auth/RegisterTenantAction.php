@@ -45,6 +45,9 @@ class RegisterTenantAction
                 'postal_code' => isset($data['postal_code']) && trim($data['postal_code']) !== '' ? trim($data['postal_code']) : null,
                 'city' => isset($data['city']) && trim($data['city']) !== '' ? trim($data['city']) : null,
                 'country_code' => $countryCode,
+                'time_require_worker_pin' => true,
+                'time_worker_passkeys' => true,
+                'time_evacuation_list' => true,
             ]);
 
             $this->startTrial->handle($tenant);

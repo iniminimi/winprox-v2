@@ -94,8 +94,8 @@
     Workers sign in via the Clock Point QR (name + icon, optional PIN or biometrics). WinProx binds one phone per worker.
     Another device is refused until the customer releases it (admin or team leader).
     With Time, WinProx stores clock-in/out times, breaks and presence; optional GPS at the punch
-    (without a signal indoors the punch still goes through). If the customer turns the evacuation list on
-    (Settings, off by default), a signed-in worker on the Clock Point portal can,
+    (without a signal indoors the punch still goes through). If the evacuation list is on
+    (Settings, on by default), a signed-in worker on the Clock Point portal can,
     after confirmation, consult who is currently clocked in; each consultation is logged
     (first name, last name, date and time of the person who viewed it).
     After sign-in a worker can open My hours: only their own shifts for the selected month.

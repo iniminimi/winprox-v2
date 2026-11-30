@@ -898,7 +898,7 @@
                 },
                 {
                     "label": "Prikklok-beveiliging",
-                    "text": "Dit onderdeel verschijnt alleen wanneer Time actief is.<br><br>Hier bepaalt u hoe uitvoerders zich aanmelden en hoe de prikklok wordt beveiligd.<br><br>Elke uitvoerder klokt in met een eigen gsm. Een ander toestel wordt geweigerd totdat u of een teamleider dat nieuwe toestel toestaat.<br><br>De meeste beveiligingsopties staan standaard uit. U schakelt alleen in wat uw organisatie nodig heeft."
+                    "text": "Dit onderdeel verschijnt alleen wanneer Time actief is.<br><br>Hier bepaalt u hoe uitvoerders zich aanmelden en hoe de prikklok wordt beveiligd.<br><br>Elke uitvoerder klokt in met een eigen gsm. Een ander toestel wordt geweigerd totdat u of een teamleider dat nieuwe toestel toestaat.<br><br>Pincode, aanmelden met vingerafdruk en de evacuatielijst staan standaard aan. GPS en de andere opties staan standaard uit."
                 },
                 {
                     "label": "Algemene instellingen",
@@ -1376,7 +1376,7 @@
                 },
                 {
                     "label": "Evacuatielijst",
-                    "text": "Als beheer de evacuatielijst in Instellingen heeft aangezet (standaard uit), zie je na aanmelden de tegel Evacuatielijst (brandicoon). Eerst bevestig je dat de raadpleging uitzonderlijk is en wordt gelogd (voornaam, naam, datum en uur). Daarna zie je wie nu is ingeklokt, per locatie, nieuwste inklokking bovenaan."
+                    "text": "Staat de evacuatielijst aan (standaard aan), dan zie je na aanmelden de tegel Evacuatielijst (brandicoon). Eerst bevestig je dat de raadpleging uitzonderlijk is en wordt gelogd (voornaam, naam, datum en uur). Daarna zie je wie nu is ingeklokt, per locatie, nieuwste inklokking bovenaan."
                 },
                 {
                     "label": "Mijn uren",
@@ -1664,7 +1664,7 @@
                 },
                 {
                     "label": "Evacuatielijst",
-                    "text": "Met de evacuatielijst kunt u bij een noodgeval nagaan wie mogelijk aanwezig is in uw organisatie.<br><br>Deze functie staat standaard uit. U activeert ze via:<br><br>Instellingen → Prikklok-beveiliging → Evacuatielijst op Clock Point.<br><br>Na het aanmelden op een Clock Point zien uitvoerders vervolgens de tegel Evacuatielijst.<br><br>Voordat ze de lijst kunnen openen, moeten ze bevestigen dat ze dit uitzonderlijk doen.<br><br>Elke raadpleging wordt geregistreerd met de voornaam, naam, datum en het tijdstip.<br><br>Een raadpleging van vandaag verschijnt automatisch bij Aandacht. De volledige historiek, inclusief raadplegingen van eerdere dagen, vindt u terug bij Alarmen."
+                    "text": "Met de evacuatielijst kunt u bij een noodgeval nagaan wie mogelijk aanwezig is in uw organisatie.<br><br>Deze functie staat standaard aan. U zet ze uit via:<br><br>Instellingen → Prikklok-beveiliging → Evacuatielijst op Clock Point.<br><br>Na het aanmelden op een Clock Point zien uitvoerders vervolgens de tegel Evacuatielijst.<br><br>Voordat ze de lijst kunnen openen, moeten ze bevestigen dat ze dit uitzonderlijk doen.<br><br>Elke raadpleging wordt geregistreerd met de voornaam, naam, datum en het tijdstip.<br><br>Een raadpleging van vandaag verschijnt automatisch bij Aandacht. De volledige historiek, inclusief raadplegingen van eerdere dagen, vindt u terug bij Alarmen."
                 }
             ]
         },
@@ -2754,7 +2754,7 @@
                 },
                 {
                     "label": "Prikklok",
-                    "text": "Optioneel: een pincode verplichten bij het aanmelden van uitvoerders. Het startscherm-icoon staat op elk Clock Point-portaal."
+                    "text": "Pincode, aanmelden met vingerafdruk en de evacuatielijst staan standaard aan. Het startscherm-icoon staat op elk Clock Point-portaal."
                 }
             ]
         },

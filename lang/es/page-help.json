@@ -898,7 +898,7 @@
                 },
                 {
                     "label": "Seguridad del fichaje",
-                    "text": "Esta parte solo aparece cuando Time está activo.<br><br>Aquí decide cómo se identifican los ejecutores y cómo se protege el fichaje.<br><br>Cada ejecutor ficha con su propio móvil. Otro dispositivo se rechaza hasta que usted o un jefe de equipo permita ese dispositivo nuevo.<br><br>La mayoría de las opciones de seguridad están desactivadas por defecto. Active solo lo que su organización necesita."
+                    "text": "Esta parte solo aparece cuando Time está activo.<br><br>Aquí decide cómo se identifican los ejecutores y cómo se protege el fichaje.<br><br>Cada ejecutor ficha con su propio móvil. Otro dispositivo se rechaza hasta que usted o un jefe de equipo permita ese dispositivo nuevo.<br><br>El PIN, el acceso con huella y la lista de evacuación están activados por defecto. El GPS y las demás opciones están desactivados por defecto."
                 },
                 {
                     "label": "Ajustes generales",
@@ -1372,7 +1372,7 @@
                 },
                 {
                     "label": "Lista de evacuación",
-                    "text": "Si un admin activó la lista de evacuación en Ajustes (desactivada por defecto), verá la ficha Lista de evacuación (icono de fuego) tras identificarse. Primero confirme que la consulta es excepcional y se registra (nombre, apellidos, fecha y hora). Después verá quién está fichado, por sede, el fichaje más reciente arriba."
+                    "text": "Si la lista de evacuación está activada (activada por defecto), verá la ficha Lista de evacuación (icono de fuego) tras identificarse. Primero confirme que la consulta es excepcional y se registra (nombre, apellidos, fecha y hora). Después verá quién está fichado, por sede, el fichaje más reciente arriba."
                 },
                 {
                     "label": "Mis horas",
@@ -1664,7 +1664,7 @@
                 },
                 {
                     "label": "Lista de evacuación",
-                    "text": "Con la lista de evacuación puede comprobar, en una emergencia, quién puede estar presente en su organización.<br><br>Esta función está desactivada por defecto. La activa en:<br><br>Configuración → Seguridad del fichaje → Lista de evacuación en Clock Point.<br><br>Después de identificarse en un Clock Point, los ejecutores ven la ficha Lista de evacuación.<br><br>Antes de abrir la lista, deben confirmar que lo hacen de forma excepcional.<br><br>Cada consulta se registra con el nombre, los apellidos, la fecha y la hora.<br><br>Una consulta de hoy aparece automáticamente en Atención. El historial completo, incluidas las consultas de días anteriores, está en Alarmas."
+                    "text": "Con la lista de evacuación puede comprobar, en una emergencia, quién puede estar presente en su organización.<br><br>Esta función está activada por defecto. La desactiva en:<br><br>Configuración → Seguridad del fichaje → Lista de evacuación en Clock Point.<br><br>Después de identificarse en un Clock Point, los ejecutores ven la ficha Lista de evacuación.<br><br>Antes de abrir la lista, deben confirmar que lo hacen de forma excepcional.<br><br>Cada consulta se registra con el nombre, los apellidos, la fecha y la hora.<br><br>Una consulta de hoy aparece automáticamente en Atención. El historial completo, incluidas las consultas de días anteriores, está en Alarmas."
                 }
             ]
         },
@@ -2754,7 +2754,7 @@
                 },
                 {
                     "label": "Reloj de fichar",
-                    "text": "Opcional: exigir un PIN al registrarse los operarios. El icono de inicio está en cada portal Clock Point."
+                    "text": "El PIN, el acceso con huella y la lista de evacuación están activados por defecto. El icono de inicio está en cada portal Clock Point."
                 }
             ]
         },

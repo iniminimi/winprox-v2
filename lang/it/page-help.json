@@ -898,7 +898,7 @@
                 },
                 {
                     "label": "Sicurezza marcatura",
-                    "text": "Questa parte compare solo quando Time è attivo.<br><br>Qui decide come si identificano gli esecutori e come viene protetta la timbratura.<br><br>Ogni esecutore timbra con un proprio telefono. Un altro dispositivo è rifiutato finché Lei o un caposquadra non autorizza quel nuovo dispositivo.<br><br>La maggior parte delle opzioni di sicurezza è disattivata per impostazione predefinita. Attivi solo ciò che serve alla sua organizzazione."
+                    "text": "Questa parte compare solo quando Time è attivo.<br><br>Qui decide come si identificano gli esecutori e come viene protetta la timbratura.<br><br>Ogni esecutore timbra con un proprio telefono. Un altro dispositivo è rifiutato finché Lei o un caposquadra non autorizza quel nuovo dispositivo.<br><br>PIN, accesso con impronta ed elenco evacuazione sono attivi per impostazione predefinita. Il GPS e le altre opzioni sono disattivati di default."
                 },
                 {
                     "label": "Impostazioni generali",
@@ -1372,7 +1372,7 @@
                 },
                 {
                     "label": "Elenco evacuazione",
-                    "text": "Se un admin ha attivato l’elenco evacuazione in Impostazioni (disattivato di default), dopo l’accesso vedi il riquadro Elenco evacuazione (icona fuoco). Prima conferma che la consultazione è eccezionale e viene registrata (nome, cognome, data e ora). Poi vedi chi è timbrato ora, per sede, ultima timbratura in alto."
+                    "text": "Se l’elenco evacuazione è attivo (attivo per impostazione predefinita), dopo l’accesso vedi il riquadro Elenco evacuazione (icona fuoco). Prima conferma che la consultazione è eccezionale e viene registrata (nome, cognome, data e ora). Poi vedi chi è timbrato ora, per sede, ultima timbratura in alto."
                 },
                 {
                     "label": "Le mie ore",
@@ -1664,7 +1664,7 @@
                 },
                 {
                     "label": "Elenco evacuazione",
-                    "text": "Con l’elenco evacuazione può verificare, in un’emergenza, chi può essere presente nella sua organizzazione.<br><br>Questa funzione è disattivata per impostazione predefinita. La attiva in:<br><br>Impostazioni → Sicurezza marcatura → Elenco evacuazione su Clock Point.<br><br>Dopo l’accesso su un Clock Point, gli esecutori vedono il riquadro Elenco evacuazione.<br><br>Prima di aprire l’elenco, devono confermare che lo fanno in via eccezionale.<br><br>Ogni consultazione viene registrata con nome, cognome, data e ora.<br><br>Una consultazione di oggi compare automaticamente in Attenzione. Lo storico completo, comprese le consultazioni dei giorni precedenti, si trova in Allarmi."
+                    "text": "Con l’elenco evacuazione può verificare, in un’emergenza, chi può essere presente nella sua organizzazione.<br><br>Questa funzione è attiva per impostazione predefinita. La disattiva in:<br><br>Impostazioni → Sicurezza marcatura → Elenco evacuazione su Clock Point.<br><br>Dopo l’accesso su un Clock Point, gli esecutori vedono il riquadro Elenco evacuazione.<br><br>Prima di aprire l’elenco, devono confermare che lo fanno in via eccezionale.<br><br>Ogni consultazione viene registrata con nome, cognome, data e ora.<br><br>Una consultazione di oggi compare automaticamente in Attenzione. Lo storico completo, comprese le consultazioni dei giorni precedenti, si trova in Allarmi."
                 }
             ]
         },
@@ -2754,7 +2754,7 @@
                 },
                 {
                     "label": "Timbratrice",
-                    "text": "Opzionale: richiedere un PIN alla registrazione degli operatori. L'icona della schermata iniziale è su ogni portale Clock Point."
+                    "text": "PIN, accesso con impronta ed elenco evacuazione sono attivi per impostazione predefinita. L'icona della schermata iniziale è su ogni portale Clock Point."
                 }
             ]
         },

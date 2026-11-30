@@ -33,7 +33,10 @@ it('registreert een nieuwe tenant met beheerder en logt in', function () {
     expect($tenant)->not->toBeNull()
         ->and($tenant->email)->toBe('nieuw@winprox.test')
         ->and($tenant->street)->toBe('Bosrandstraat')
-        ->and($tenant->country_code)->toBe('BE');
+        ->and($tenant->country_code)->toBe('BE')
+        ->and($tenant->time_require_worker_pin)->toBeTrue()
+        ->and($tenant->time_worker_passkeys)->toBeTrue()
+        ->and($tenant->time_evacuation_list)->toBeTrue();
 
     $user = User::where('email', 'nieuw@winprox.test')->first();
     expect($user)->not->toBeNull()

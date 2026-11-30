@@ -911,7 +911,7 @@ productsector op `Tenant`.
   Verplaatsingen, werkbezoeken en taken staan onder die rij.
 - **Aanwezigheid → Uren:** klik op een uitvoerder (board, teams, locaties, zoek,
   alarmen) opent Time → Uren gefilterd op die persoon, laatste drie weken.
-- **Evacuatielijst** (optioneel, Instellingen → Prikklok-beveiliging, **standaard uit**)
+- **Evacuatielijst** (optioneel, Instellingen → Prikklok-beveiliging, **standaard aan**)
   op het Clock Point-portaal (na aanmelden, tegel met brandicoon).
   Toont alle open shifts (uitvoerders én collega's/admin met prikklok-profiel), per
   locatie met de **nieuwste inklokking bovenaan**. Eerst
@@ -2117,7 +2117,7 @@ Campagnes hebben een **verplichte landing**; `{{promo_url}}` bouwt die URL met `
   niet de sticker. (Vervangt de oude team-QR `/team/{token}`.)
   Met Time: tegel **Mijn uren** (eigen diensten van de gekozen maand) en optioneel tegel
   **Evacuatielijst** (brandicoon) na aanmelden — alleen als Instellingen → Prikklok-beveiliging
-  dat aanzet (**standaard uit**); checkbox dat de raadpleging
+  dat aanzet (**standaard aan**); checkbox dat de raadpleging
   uitzonderlijk is en wordt gelogd; daarna de lijst van ingeklokten (per locatie,
   nieuwste inklokking bovenaan). Geen extra QR.
 

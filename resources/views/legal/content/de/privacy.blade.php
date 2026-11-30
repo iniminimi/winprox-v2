@@ -94,7 +94,7 @@
     Ausführende melden sich über den Clock-Point-QR an (Name + Symbol, optionale PIN oder Biometrie). WinProx koppelt ein Handy
     pro Ausführendem. Ein anderes Gerät wird abgelehnt, bis der Kunde es freigibt (Verwaltung oder Teamleiter).
     Mit Time speichert WinProx Ein-/Ausstempelzeiten, Pausen und Anwesenheit; optional GPS beim Stempeln
-    (ohne Signal indoor geht der Stempel durch). Wenn der Kunde die Evakuierungsliste einschaltet (Einstellungen, standardmäßig aus),
+    (ohne Signal indoor geht der Stempel durch). Wenn die Evakuierungsliste an ist (Einstellungen, standardmäßig an),
     kann ein angemeldeter Ausführender am Clock-Point-Portal nach
     Bestätigung einsehen, wer aktuell eingestempelt ist; jede Einsicht wird protokolliert
     (Vorname, Name, Datum und Uhrzeit der einsehenden Person).

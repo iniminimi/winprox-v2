@@ -902,7 +902,7 @@
                 },
                 {
                     "label": "Sécurité de la pointeuse",
-                    "text": "Cette partie n’apparaît que lorsque Time est actif.<br><br>Ici, vous choisissez comment les exécutants se connectent et comment la pointeuse est sécurisée.<br><br>Chaque exécutant pointe avec son propre téléphone. Un autre appareil est refusé jusqu’à ce que vous ou un chef d’équipe autorisiez ce nouvel appareil.<br><br>La plupart des options de sécurité sont désactivées par défaut. N’activez que ce dont votre organisation a besoin."
+                    "text": "Cette partie n’apparaît que lorsque Time est actif.<br><br>Ici, vous choisissez comment les exécutants se connectent et comment la pointeuse est sécurisée.<br><br>Chaque exécutant pointe avec son propre téléphone. Un autre appareil est refusé jusqu’à ce que vous ou un chef d’équipe autorisiez ce nouvel appareil.<br><br>Le code PIN, la connexion par empreinte et la liste d’évacuation sont activés par défaut. Le GPS et les autres options sont désactivés par défaut."
                 },
                 {
                     "label": "Réglages généraux",
@@ -1380,7 +1380,7 @@
                 },
                 {
                     "label": "Liste d’évacuation",
-                    "text": "Si un admin a activé la liste d’évacuation dans Paramètres (désactivée par défaut), la tuile Liste d’évacuation (icône feu) apparaît après connexion. Confirmez d’abord que la consultation est exceptionnelle et enregistrée (prénom, nom, date et heure). Ensuite s’affiche qui est pointé, par site, dernier pointage en haut."
+                    "text": "Quand la liste d’évacuation est activée (activée par défaut), la tuile Liste d’évacuation (icône feu) apparaît après connexion. Confirmez d’abord que la consultation est exceptionnelle et enregistrée (prénom, nom, date et heure). Ensuite s’affiche qui est pointé, par site, dernier pointage en haut."
                 },
                 {
                     "label": "Mes heures",
@@ -1668,7 +1668,7 @@
                 },
                 {
                     "label": "Liste d’évacuation",
-                    "text": "Avec la liste d’évacuation, vous pouvez en cas d’urgence voir qui est éventuellement présent dans votre organisation.<br><br>Cette fonction est désactivée par défaut. Vous l’activez via :<br><br>Paramètres → Sécurité de la pointeuse → Liste d’évacuation sur Clock Point.<br><br>Après la connexion sur un Clock Point, les exécutants voient ensuite la tuile Liste d’évacuation.<br><br>Avant de pouvoir ouvrir la liste, ils doivent confirmer qu’ils le font de façon exceptionnelle.<br><br>Chaque consultation est enregistrée avec le prénom, le nom, la date et l’heure.<br><br>Une consultation d’aujourd’hui apparaît automatiquement dans Attention. L’historique complet, y compris les consultations des jours précédents, se trouve dans Alarmes."
+                    "text": "Avec la liste d’évacuation, vous pouvez en cas d’urgence voir qui est éventuellement présent dans votre organisation.<br><br>Cette fonction est activée par défaut. Vous la désactivez via :<br><br>Paramètres → Sécurité de la pointeuse → Liste d’évacuation sur Clock Point.<br><br>Après la connexion sur un Clock Point, les exécutants voient ensuite la tuile Liste d’évacuation.<br><br>Avant de pouvoir ouvrir la liste, ils doivent confirmer qu’ils le font de façon exceptionnelle.<br><br>Chaque consultation est enregistrée avec le prénom, le nom, la date et l’heure.<br><br>Une consultation d’aujourd’hui apparaît automatiquement dans Attention. L’historique complet, y compris les consultations des jours précédents, se trouve dans Alarmes."
                 }
             ]
         },
@@ -2758,7 +2758,7 @@
                 },
                 {
                     "label": "Pointeuse",
-                    "text": "Optionnel : exiger un code PIN lors de la connexion des exécutants. L'icône d'écran d'accueil est sur chaque portail Clock Point."
+                    "text": "Le code PIN, la connexion par empreinte et la liste d’évacuation sont activés par défaut. L'icône d'écran d'accueil est sur chaque portail Clock Point."
                 }
             ]
         },

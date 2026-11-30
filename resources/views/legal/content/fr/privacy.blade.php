@@ -94,7 +94,7 @@
     Les exécutants s’identifient via la QR Clock Point (nom + icône, PIN ou biométrie en option). WinProx lie un téléphone par exécutant.
     Un autre appareil est refusé jusqu’à libération par le client (admin ou chef d’équipe).
     Avec Time, WinProx conserve les heures d’entrée/sortie, les pauses et la présence ; GPS optionnel à la pointe
-    (sans signal en intérieur, la pointe passe). Si le client active la liste d’évacuation (Paramètres, désactivée par défaut),
+    (sans signal en intérieur, la pointe passe). Si la liste d’évacuation est activée (Paramètres, activée par défaut),
     un exécutant identifié sur le portail Clock Point peut, après
     confirmation, consulter qui est pointé ; chaque consultation est enregistrée
     (prénom, nom, date et heure de la personne qui consulte).

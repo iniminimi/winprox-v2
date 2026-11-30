@@ -898,7 +898,7 @@
                 },
                 {
                     "label": "Punch clock security",
-                    "text": "This section appears only when Time is on.<br><br>Here you choose how workers sign in and how the punch clock is secured.<br><br>Each worker clocks in with their own phone. Another device is refused until you or a team leader allows that new device.<br><br>Most security options are off by default. Turn on only what your organisation needs."
+                    "text": "This section appears only when Time is on.<br><br>Here you choose how workers sign in and how the punch clock is secured.<br><br>Each worker clocks in with their own phone. Another device is refused until you or a team leader allows that new device.<br><br>PIN, fingerprint sign-in and the evacuation list are on by default. GPS and the other options are off by default."
                 },
                 {
                     "label": "General settings",
@@ -1376,7 +1376,7 @@
                 },
                 {
                     "label": "Evacuation list",
-                    "text": "If an admin turned the evacuation list on in Settings (off by default), you see the Evacuation list tile (fire icon) after sign-in. First confirm that the consultation is exceptional and is logged (first name, last name, date and time). Then you see who is clocked in now, grouped by site, newest clock-in first."
+                    "text": "When the evacuation list is on (on by default), you see the Evacuation list tile (fire icon) after sign-in. First confirm that the consultation is exceptional and is logged (first name, last name, date and time). Then you see who is clocked in now, grouped by site, newest clock-in first."
                 },
                 {
                     "label": "My hours",
@@ -1664,7 +1664,7 @@
                 },
                 {
                     "label": "Evacuation list",
-                    "text": "With the evacuation list you can see, in an emergency, who may be present in your organisation.<br><br>This feature is off by default. You turn it on via:<br><br>Settings → Punch clock security → Evacuation list on Clock Point.<br><br>After signing in at a Clock Point, workers then see the tile Evacuation list.<br><br>Before they can open the list, they must confirm that they are doing this exceptionally.<br><br>Each view is recorded with the first name, last name, date and time.<br><br>A view from today appears automatically under Attention. The full history, including views from earlier days, is in Alarms."
+                    "text": "With the evacuation list you can see, in an emergency, who may be present in your organisation.<br><br>This feature is on by default. You turn it off via:<br><br>Settings → Punch clock security → Evacuation list on Clock Point.<br><br>After signing in at a Clock Point, workers then see the tile Evacuation list.<br><br>Before they can open the list, they must confirm that they are doing this exceptionally.<br><br>Each view is recorded with the first name, last name, date and time.<br><br>A view from today appears automatically under Attention. The full history, including views from earlier days, is in Alarms."
                 }
             ]
         },
@@ -2754,7 +2754,7 @@
                 },
                 {
                     "label": "Time clock",
-                    "text": "Optional: require a PIN when workers sign in. The home-screen icon is on every Clock Point portal."
+                    "text": "PIN, fingerprint sign-in and the evacuation list are on by default. The home-screen icon is on every Clock Point portal."
                 }
             ]
         },

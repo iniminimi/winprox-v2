@@ -16,6 +16,9 @@ class TenantFactory extends Factory
             'name' => fake()->company(),
             // Productiestandaard is uit. Tests houden de vertaalpijplijn aan.
             'translations_enabled' => true,
+            // Productiestandaard is aan. Tests houden icoon-aanmelden en een verborgen evacuatielijst.
+            'time_require_worker_pin' => false,
+            'time_evacuation_list' => false,
         ];
     }
 }
