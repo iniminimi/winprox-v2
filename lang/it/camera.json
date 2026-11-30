@@ -24,7 +24,8 @@
         "subtitle": "La telecamera si trova nella scatola dello schermo di timbratura. Scatta foto solo quando una persona entra nell'inquadratura e le invia cifrate a WinProx. Solo un amministratore può vederle.",
         "camera_id": "ID telecamera",
         "pair_hint": "La telecamera si associa tramite lo schermo di timbratura nella stessa scatola. Associa prima lo schermo a questo locale; poi lo schermo dà da solo alla telecamera il Wi-Fi e l'associazione.",
-        "to_screen": "Vai allo schermo"
+        "to_screen": "Vai allo schermo",
+        "legacy_hint": "Questa telecamera è ancora associata nel vecchio modo, con un codice via USB. Scollegala; poi lo schermo di timbratura la associa di nuovo."
     },
     "forward": {
         "title": "Inoltro",
@@ -84,7 +85,7 @@
     },
     "unlink_modal": {
         "title": "Scollegare la telecamera",
-        "body": "L’inoltro si ferma e questo apparecchio non può più inviare copie. Le foto già arrivate restano finché non scadono.",
+        "body": "La telecamera non invia più foto a WinProx finché lo schermo di timbratura non la associa di nuovo. Le foto già ricevute restano fino alla scadenza.",
         "confirm": "Scollegare"
     },
     "flash": {

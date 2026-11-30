@@ -24,7 +24,8 @@
         "subtitle": "La cámara está en la caja de la pantalla de fichaje. Solo hace fotos cuando una persona entra en el encuadre y las envía cifradas a WinProx. Solo un administrador puede verlas.",
         "camera_id": "ID de la cámara",
         "pair_hint": "La cámara se vincula a través de la pantalla de fichaje de la misma caja. Vincule primero la pantalla a esta sala; después la pantalla da a la cámara wifi y la vinculación por sí misma.",
-        "to_screen": "Ir a la pantalla"
+        "to_screen": "Ir a la pantalla",
+        "legacy_hint": "Esta cámara sigue vinculada de la forma antigua, con un código por USB. Desvincúlela; después la pantalla de fichaje la vinculará de nuevo."
     },
     "forward": {
         "title": "Reenvío",
@@ -84,7 +85,7 @@
     },
     "unlink_modal": {
         "title": "Desvincular la cámara",
-        "body": "El reenvío se detiene y este aparato ya no puede enviar copias. Las fotos que ya llegaron siguen hasta que caduquen.",
+        "body": "La cámara ya no envía fotos a WinProx hasta que la pantalla de fichaje la vuelva a vincular. Las fotos ya recibidas se quedan hasta que caduquen.",
         "confirm": "Desvincular"
     },
     "flash": {

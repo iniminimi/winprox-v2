@@ -24,7 +24,8 @@
         "subtitle": "De camera zit in de doos van het klokscherm. Ze fotografeert alleen als er een mens in beeld komt en stuurt die foto's versleuteld naar WinProx. Alleen een beheerder bekijkt ze.",
         "camera_id": "Camera-ID",
         "pair_hint": "De camera koppelt zich via het klokscherm in dezelfde doos. Koppel eerst het scherm aan dit lokaal; daarna geeft het scherm de camera zelf wifi en een koppeling.",
-        "to_screen": "Naar het scherm"
+        "to_screen": "Naar het scherm",
+        "legacy_hint": "Deze camera is nog op de oude manier gekoppeld, met een code over USB. Koppel ze los; daarna koppelt het klokscherm ze opnieuw."
     },
     "forward": {
         "title": "Doorsturen",
@@ -84,7 +85,7 @@
     },
     "unlink_modal": {
         "title": "Camera loskoppelen",
-        "body": "Doorsturen stopt en dit toestel kan geen kopieën meer sturen. Foto's die al binnen zijn, blijven tot ze verlopen.",
+        "body": "De camera stuurt geen foto's meer naar WinProx tot het klokscherm ze opnieuw koppelt. Foto's die al binnen zijn, blijven tot ze verlopen.",
         "confirm": "Loskoppelen"
     },
     "flash": {

@@ -24,7 +24,8 @@
         "subtitle": "La caméra se trouve dans le boîtier de l'écran de pointage. Elle ne prend des photos que lorsqu'une personne apparaît et les envoie chiffrées à WinProx. Seul un administrateur peut les voir.",
         "camera_id": "ID de la caméra",
         "pair_hint": "La caméra s'associe via l'écran de pointage du même boîtier. Associez d'abord l'écran à ce local ; l'écran donne ensuite lui-même le Wi-Fi et l'association à la caméra.",
-        "to_screen": "Vers l'écran"
+        "to_screen": "Vers l'écran",
+        "legacy_hint": "Cette caméra est encore associée à l'ancienne manière, avec un code par USB. Détachez-la ; l'écran de pointage l'associera ensuite à nouveau."
     },
     "forward": {
         "title": "Transfert",
@@ -84,7 +85,7 @@
     },
     "unlink_modal": {
         "title": "Détacher la caméra",
-        "body": "Le transfert s’arrête et cet appareil ne peut plus envoyer de copies. Les photos déjà arrivées restent jusqu’à leur expiration.",
+        "body": "La caméra n'envoie plus de photos à WinProx jusqu'à ce que l'écran de pointage l'associe à nouveau. Les photos déjà reçues restent jusqu'à leur expiration.",
         "confirm": "Détacher"
     },
     "flash": {

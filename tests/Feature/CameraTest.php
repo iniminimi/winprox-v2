@@ -58,8 +58,13 @@ it('koppelt een camera en bewaart een kopie alleen als doorsturen aan staat', fu
         'device_hint' => 'XIAO-inkom',
     ])->assertCreated()->json('data.claim_token');
 
+    // Oude koppeling: alleen nog uitleg en Loskoppelen, niets over kaart, doorsturen of code.
     $page->call('confirmClaim', CameraClaim::query()->first()->id)
-        ->assertDontSee('wpcam_');
+        ->assertDontSee('wpcam_')
+        ->assertSee(__('camera.box_page.legacy_hint'), false)
+        ->assertDontSee('wire:click="toggleForwarding"', false)
+        ->assertDontSee('wire:click="issueCode"', false)
+        ->assertDontSee(__('camera.subtitle'), false);
 
     $status = $this->getJson(route('api.v1.cameras.claim-status', $claim))->assertOk();
     $key = $status->json('data.camera_key');

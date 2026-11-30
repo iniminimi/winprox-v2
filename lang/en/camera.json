@@ -24,7 +24,8 @@
         "subtitle": "The camera sits in the box of the clock screen. It only takes photos when a person comes into view and sends them encrypted to WinProx. Only an administrator views them.",
         "camera_id": "Camera ID",
         "pair_hint": "The camera pairs through the clock screen in the same box. First pair the screen with this room; the screen then gives the camera Wi-Fi and a pairing by itself.",
-        "to_screen": "Go to the screen"
+        "to_screen": "Go to the screen",
+        "legacy_hint": "This camera is still paired the old way, with a code over USB. Unlink it; the clock screen then pairs it again."
     },
     "forward": {
         "title": "Forwarding",
@@ -84,7 +85,7 @@
     },
     "unlink_modal": {
         "title": "Unlink camera",
-        "body": "Forwarding stops and this device can no longer send copies. Photos that already arrived stay until they expire.",
+        "body": "The camera sends no more photos to WinProx until the clock screen pairs it again. Photos already received stay until they expire.",
         "confirm": "Unlink"
     },
     "flash": {

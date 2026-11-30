@@ -13,28 +13,19 @@ use App\Actions\Cameras\UnlinkCameraAction;
 use App\Enums\CameraClaimStatus;
 use App\Models\Camera;
 use App\Models\CameraClaim;
-use App\Models\CameraPhoto;
-use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Models\Unit;
-use App\Support\Devices\PlacedOnClockPoint;
 use App\Support\Tenancy;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 #[Layout('components.layouts.app')]
 class Show extends Component
 {
-    use WithPagination;
-
     public int $unitId;
 
     public ?string $pairingCode = null;
 
     public bool $confirmUnlink = false;
-
-    public ?int $openPhotoId = null;
 
     public function mount(Unit $unit, EnsureCameraAction $ensure): void
     {
@@ -92,45 +83,20 @@ class Show extends Component
         session()->flash('camera_flash', __('camera.flash.unlinked'));
     }
 
-    public function openPhoto(int $photoId): void
-    {
-        $photo = CameraPhoto::query()->whereKey($photoId)->first();
-        if ($photo === null || (int) $photo->camera_id !== (int) $this->camera()->id) {
-            return;
-        }
-
-        $this->authorize('view', $photo);
-        $this->openPhotoId = $photo->id;
-    }
-
     public function closeUnlink(): void
     {
         $this->confirmUnlink = false;
     }
 
-    public function closePhoto(): void
-    {
-        $this->openPhotoId = null;
-    }
-
     public function render(): \Illuminate\View\View
     {
         $camera = $this->camera();
-        $photos = $this->photos($camera);
 
         return view('livewire.cameras.show', [
             'unit' => $this->unit(),
             'camera' => $camera,
-            // Oude losse camera (kaart, code over USB) die echt gekoppeld is; anders de camera in de doos.
+            // Nog op de oude manier gekoppeld (code over USB): alleen loskoppelen.
             'legacy' => ! $camera->isBox() && $camera->isLinked(),
-            'cameraAtClock' => PlacedOnClockPoint::current()->camera($camera),
-            'cameraSerial' => app(ResolveHardwareDeviceByMacAction::class)->handle($camera->device_hint)?->serial_number,
-            'pendingClaim' => $camera->claims()->activePending()->latest('id')->first(),
-            'photos' => $photos,
-            'openPhoto' => $this->openPhotoId === null
-                ? null
-                : $photos->getCollection()->firstWhere('id', $this->openPhotoId)
-                    ?? CameraPhoto::query()->whereKey($this->openPhotoId)->where('camera_id', $camera->id)->first(),
         ]);
     }
 
@@ -157,16 +123,5 @@ class Show extends Component
         abort_if($claim === null || (int) $claim->camera_id !== (int) $this->camera()->id, 404);
 
         return $claim;
-    }
-
-    /**
-     * @return LengthAwarePaginator<int, CameraPhoto>
-     */
-    private function photos(Camera $camera): LengthAwarePaginator
-    {
-        return CameraPhoto::query()
-            ->where('camera_id', $camera->id)
-            ->orderByDesc('id')
-            ->paginate(24);
     }
 }
