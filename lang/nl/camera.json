@@ -37,17 +37,16 @@
     },
     "box": {
         "title": "Foto's van de camera",
-        "hint": "De camera bewaart haar foto's versleuteld op de kaart. Vraag ze op om ze hier te bekijken. Elke opvraging en elke bekeken foto wordt gelogd. Hier blijven ze :hours uur.",
-        "request": "Foto's opvragen",
-        "requested": "Opgevraagd :time. De camera stuurt ze binnen enkele minuten.",
-        "empty": "Nog geen foto's opgehaald.",
+        "hint": "De camera stuurt elke foto meteen versleuteld naar WinProx; alleen deze server kan ze openen. Ze blijven :days dagen. Elke opzoeking en elke bekeken foto wordt gelogd.",
+        "request": "Toon foto's",
+        "empty": "Geen foto's in deze periode.",
         "admin_only": "Alleen een beheerder kan de foto's van de camera opvragen en bekijken.",
         "date": "Dag",
         "from": "Van",
         "until": "Tot",
-        "range_hint": "Kies een dag en een tijdvenster om alleen die foto's op te vragen. Leeg laten vraagt alles wat nog op de kaart staat.",
+        "range_hint": "Kies een dag en een tijdvenster om alleen die foto's te zien. Leeg laten toont alle bewaarde foto's.",
         "delete": "Verwijder foto's",
-        "delete_body": "De opgehaalde foto's verdwijnen uit WinProx. De versleutelde originelen op de kaart van de camera blijven staan tot ze na 30 dagen vanzelf verdwijnen.",
+        "delete_body": "Alle foto's van deze camera verdwijnen uit WinProx. Dit kan niet ongedaan gemaakt worden.",
         "errors": {
             "range_invalid": "Het einde moet na het begin liggen.",
             "camera_not_linked": "Deze camera is niet gekoppeld."

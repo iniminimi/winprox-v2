@@ -37,17 +37,16 @@
     },
     "box": {
         "title": "Fotos der Kamera",
-        "hint": "Die Kamera speichert ihre Fotos verschlüsselt auf der Karte. Fordern Sie sie an, um sie hier anzusehen. Jede Anforderung und jedes angesehene Foto wird protokolliert. Sie bleiben hier :hours Stunden.",
-        "request": "Fotos anfordern",
-        "requested": "Angefordert :time. Die Kamera sendet sie in wenigen Minuten.",
-        "empty": "Noch keine Fotos abgerufen.",
+        "hint": "Die Kamera sendet jedes Foto sofort verschlüsselt an WinProx; nur dieser Server kann sie öffnen. Sie bleiben :days Tage. Jede Suche und jedes angesehene Foto wird protokolliert.",
+        "request": "Fotos anzeigen",
+        "empty": "Keine Fotos in diesem Zeitraum.",
         "admin_only": "Nur ein Administrator kann die Fotos der Kamera anfordern und ansehen.",
         "date": "Tag",
         "from": "Von",
         "until": "Bis",
-        "range_hint": "Wählen Sie einen Tag und ein Zeitfenster, um nur diese Fotos anzufordern. Leer lassen fordert alles an, was noch auf der Karte ist.",
+        "range_hint": "Wählen Sie einen Tag und ein Zeitfenster, um nur diese Fotos zu sehen. Leer lassen zeigt alle gespeicherten Fotos.",
         "delete": "Fotos löschen",
-        "delete_body": "Die abgerufenen Fotos werden aus WinProx entfernt. Die verschlüsselten Originale auf der Karte der Kamera bleiben, bis sie nach 30 Tagen ablaufen.",
+        "delete_body": "Alle Fotos dieser Kamera werden aus WinProx entfernt. Dies kann nicht rückgängig gemacht werden.",
         "errors": {
             "range_invalid": "Das Ende muss nach dem Beginn liegen.",
             "camera_not_linked": "Diese Kamera ist nicht gekoppelt."

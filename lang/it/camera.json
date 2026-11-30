@@ -37,17 +37,16 @@
     },
     "box": {
         "title": "Foto della telecamera",
-        "hint": "La telecamera conserva le foto cifrate sulla scheda. Richiedile per vederle qui. Ogni richiesta e ogni foto vista viene registrata. Restano qui :hours ore.",
-        "request": "Richiedi foto",
-        "requested": "Richieste :time. La telecamera le invia entro pochi minuti.",
-        "empty": "Nessuna foto recuperata finora.",
+        "hint": "La telecamera invia ogni foto subito a WinProx, cifrata; solo questo server può aprirle. Restano :days giorni. Ogni ricerca e ogni foto vista viene registrata.",
+        "request": "Mostra foto",
+        "empty": "Nessuna foto in questo periodo.",
         "admin_only": "Solo un amministratore può richiedere e vedere le foto della telecamera.",
         "date": "Giorno",
         "from": "Dalle",
         "until": "Alle",
-        "range_hint": "Scegli un giorno e una fascia oraria per richiedere solo quelle foto. Lascia vuoto per richiedere tutto ciò che è ancora sulla scheda.",
+        "range_hint": "Scegli un giorno e una fascia oraria per vedere solo quelle foto. Lascia vuoto per mostrare tutte le foto conservate.",
         "delete": "Elimina foto",
-        "delete_body": "Le foto recuperate vengono rimosse da WinProx. Gli originali cifrati sulla scheda della telecamera restano finché scadono dopo 30 giorni.",
+        "delete_body": "Tutte le foto di questa telecamera vengono rimosse da WinProx. Non si può annullare.",
         "errors": {
             "range_invalid": "La fine deve essere dopo l'inizio.",
             "camera_not_linked": "Questa telecamera non è collegata."

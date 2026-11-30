@@ -37,17 +37,16 @@
     },
     "box": {
         "title": "Camera photos",
-        "hint": "The camera keeps its photos encrypted on the card. Request them to view them here. Every request and every photo viewed is logged. They stay here for :hours hours.",
-        "request": "Request photos",
-        "requested": "Requested :time. The camera sends them within a few minutes.",
-        "empty": "No photos fetched yet.",
+        "hint": "The camera sends every photo straight to WinProx, encrypted; only this server can open them. They are kept for :days days. Every search and every photo viewed is logged.",
+        "request": "Show photos",
+        "empty": "No photos in this period.",
         "admin_only": "Only an administrator can request and view the camera photos.",
         "date": "Day",
         "from": "From",
         "until": "Until",
-        "range_hint": "Pick a day and a time window to request only those photos. Leave empty to request everything still on the card.",
+        "range_hint": "Pick a day and a time window to see only those photos. Leave empty to show all stored photos.",
         "delete": "Delete photos",
-        "delete_body": "The fetched photos are removed from WinProx. The encrypted originals on the camera card stay until they expire after 30 days.",
+        "delete_body": "All photos of this camera are removed from WinProx. This cannot be undone.",
         "errors": {
             "range_invalid": "The end must be after the start.",
             "camera_not_linked": "This camera is not linked."

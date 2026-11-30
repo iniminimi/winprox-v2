@@ -68,15 +68,15 @@ A paired clock answers `camera_share: true` on its ping while its clock point ha
 
 ## Box photos
 
-Box camera photos stay on the camera's SD card, encrypted, until a tenant administrator requests them in WinProx. The enroll response and `GET /api/v1/cameras/status` carry `photo_key`: the server's P-256 public key (65-byte point, base64). Each photo is sealed for that key:
+A box camera sends every photo to WinProx straight away, sealed; there is no SD card in this flow. The enroll response and `GET /api/v1/cameras/status` carry `photo_key`: the server's P-256 public key (65-byte point, base64). Each photo is sealed for that key:
 
 `"WPX1"` | ephemeral public key (65) | IV (12) | GCM tag (16) | AES-256-GCM ciphertext, with key `sha256(ECDH(ephemeral, server) || "wpx-photo-v1")` and AAD `"WPX1"`.
 
-Only the server can open a photo; the camera cannot read its own card back. While a request is open (15 minutes), `status` answers `"pull": "photos"` and the camera uploads its sealed files:
+Only the server can open a photo. The camera derives the ephemeral key ahead of time and may reuse it for a few photos, each with its own random IV.
 
-`POST /api/v1/cameras/box-photos` (multipart, `X-WinProx-Camera-Key`): `photo` (the sealed file), `name` (the file name on the card).
+`POST /api/v1/cameras/box-photos` (multipart, `X-WinProx-Camera-Key`): `photo` (the sealed file), `name` (8 hex digits of the Unix capture time + `.WPX`).
 
-`201` stored, `200` with `stored: false` for a name already received, `409 not_requested` without an open request, `409 not_encrypted` for anything that is not sealed. WinProx keeps the sealed file, opens it only in memory when an administrator views it, logs every request and every view in the audit log, and deletes the photos after 24 hours.
+`201` stored, `200` with `stored: false` for a name already received, `409 not_encrypted` for anything that is not sealed, `409 not_box` for a camera without its own key. WinProx keeps the sealed file and opens it only in memory when a tenant administrator views it. Every search and every view is in the audit log. Photos are deleted after 30 days, and per camera at most `camera.box_max_photos` are kept (oldest first out).
 
 ## Card
 

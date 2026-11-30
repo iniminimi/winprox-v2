@@ -6,8 +6,8 @@ namespace App\Livewire\Cameras;
 
 use App\Actions\Cameras\DeleteBoxCameraPhotosAction;
 use App\Actions\Cameras\ListCameraPhotosAction;
-use App\Actions\Cameras\RequestBoxCameraPhotosAction;
-use App\Http\Requests\Cameras\RequestBoxCameraPhotosRequest;
+use App\Actions\Cameras\SearchBoxCameraPhotosAction;
+use App\Http\Requests\Cameras\SearchBoxCameraPhotosRequest;
 use App\Models\Camera;
 use App\Support\Tenancy;
 use Illuminate\Support\Carbon;
@@ -28,7 +28,7 @@ class BoxPhotos extends Component
 
     public ?int $openPhotoId = null;
 
-    // Gerichte opvraging: één dag, van-tot (lokale tijd). Leeg = alles op de kaart.
+    // Zoeken: één dag, van-tot (lokale tijd). Leeg = alle bewaarde foto's.
     public string $photoDate = '';
 
     public string $photoFrom = '';
@@ -37,17 +37,24 @@ class BoxPhotos extends Component
 
     public bool $confirmDelete = false;
 
+    // Toegepaste zoekperiode (Unix-tijd); pas na "Toon foto's" zichtbaar.
+    public ?int $shownFrom = null;
+
+    public ?int $shownUntil = null;
+
+    public bool $shown = false;
+
     public function mount(int $cameraId): void
     {
         $this->cameraId = $cameraId;
         $this->authorize('update', $this->camera());
     }
 
-    public function requestPhotos(RequestBoxCameraPhotosAction $request): void
+    public function showPhotos(SearchBoxCameraPhotosAction $search): void
     {
         $camera = $this->camera();
         $this->authorize('requestPhotos', $camera);
-        $this->validate(RequestBoxCameraPhotosRequest::fieldRules());
+        $this->validate(SearchBoxCameraPhotosRequest::fieldRules());
 
         $from = $until = null;
         if ($this->photoDate !== '') {
@@ -57,10 +64,17 @@ class BoxPhotos extends Component
         }
 
         try {
-            $request->handle($camera, (int) Tenancy::id(), auth()->id(), $from, $until);
+            $search->handle($camera, (int) Tenancy::id(), auth()->id(), $from, $until);
         } catch (InvalidArgumentException $e) {
             $this->addError('photoUntil', __('camera.box.errors.'.$e->getMessage()));
+
+            return;
         }
+        $this->shownFrom = $from?->getTimestamp();
+        $this->shownUntil = $until?->getTimestamp();
+        $this->shown = true;
+        $this->openPhotoId = null;
+        $this->resetPage();
     }
 
     public function askDelete(): void
@@ -99,7 +113,14 @@ class BoxPhotos extends Component
     {
         $camera = $this->camera();
         $canSee = auth()->user()?->can('requestPhotos', $camera) ?? false;
-        $photos = $canSee ? $list->handle($camera) : null;
+        $photos = $canSee && $this->shown
+            ? $list->handle(
+                $camera,
+                24,
+                $this->shownFrom !== null ? Carbon::createFromTimestamp($this->shownFrom, (string) config('app.timezone')) : null,
+                $this->shownUntil !== null ? Carbon::createFromTimestamp($this->shownUntil, (string) config('app.timezone')) : null,
+            )
+            : null;
 
         return view('livewire.cameras.box-photos', [
             'camera' => $camera,

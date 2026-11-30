@@ -7,10 +7,10 @@ namespace App\Http\Requests\Cameras;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Dag en tijdvenster waarvoor een beheerder de foto's van de camera opvraagt.
- * Leeg = alles wat nog op de kaart staat.
+ * Dag en tijdvenster waarin een beheerder de foto's van de camera zoekt.
+ * Leeg = alle bewaarde foto's.
  */
-class RequestBoxCameraPhotosRequest extends FormRequest
+class SearchBoxCameraPhotosRequest extends FormRequest
 {
     public function authorize(): bool
     {

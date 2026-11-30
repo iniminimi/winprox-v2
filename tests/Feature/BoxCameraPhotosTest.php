@@ -59,28 +59,14 @@ function enrolledBoxCamera(): array
     return [$point, $data['camera_key'], $data['photo_key']];
 }
 
-it('laat een beheerder de foto\'s van de camera in de doos versleuteld opvragen en bekijken', function () {
+it('bewaart de foto\'s van de camera in de doos versleuteld en laat alleen een beheerder ze bekijken', function () {
     [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
     $admin = User::factory()->admin()->create(['tenant_id' => $point->tenant_id]);
     $jpeg = "\xFF\xD8\xFF\xE0".random_bytes(64)."\xFF\xD9";
     $headers = ['X-WinProx-Camera-Key' => $cameraKey];
 
-    // Zonder opvraging stuurt de camera niets.
-    expect($this->getJson(route('api.v1.cameras.status'), $headers)->json('data.pull'))->toBeNull();
-    $this->post(route('api.v1.cameras.box-photos.store'), [
-        'name' => 'p0001.wpx',
-        'photo' => UploadedFile::fake()->createWithContent('p0001.wpx', boxCameraSeal($jpeg, $photoKey)),
-    ], $headers)->assertStatus(409)->assertJsonPath('error', 'not_requested');
-
-    Tenancy::actAs($point->tenant_id);
-    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => Camera::query()->where('clock_point_id', $point->id)->sole()->id])
-        ->assertSee(__('camera.box.request'))
-        ->call('requestPhotos');
-    Tenancy::forget();
-    expect(AuditLog::query()->where('action', 'camera.photos_requested')->count())->toBe(1);
-
     $status = $this->getJson(route('api.v1.cameras.status'), $headers)->assertOk()->json('data');
-    expect($status['pull'])->toBe('photos')->and($status['photo_key'])->toBe($photoKey);
+    expect($status['photo_key'])->toBe($photoKey);
 
     $this->post(route('api.v1.cameras.box-photos.store'), [
         'name' => 'p0002.wpx',
@@ -112,8 +98,17 @@ it('laat een beheerder de foto\'s van de camera in de doos versleuteld opvragen 
     $employee = User::factory()->create(['tenant_id' => $point->tenant_id, 'role' => User::ROLE_EMPLOYEE]);
     $this->actingAs($employee)->get(route('cameras.photos.show', $photo))->assertForbidden();
 
-    // Na 24 uur zijn ze weg.
-    $this->travel(25)->hours();
+    // De beheerder zoekt ze op; dat komt in de audit.
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $photo->camera_id])
+        ->assertDontSee('wire:key="box-photo-'.$photo->id.'"', false)
+        ->call('showPhotos')
+        ->assertSee('wire:key="box-photo-'.$photo->id.'"', false);
+    Tenancy::forget();
+    expect(AuditLog::query()->where('action', 'camera.photos_searched')->count())->toBe(1);
+
+    // Na 30 dagen zijn ze weg.
+    $this->travel(31)->days();
     app(PruneCameraPhotosAction::class)->handle();
     expect(CameraPhoto::query()->withoutGlobalScopes()->count())->toBe(0);
 });
@@ -170,43 +165,55 @@ it('schrijft de camera in de doos van een scherm onder een Unit in bij die Unit'
 
     Tenancy::actAs($tenant->id);
     Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
-        ->call('requestPhotos')
-        ->assertSee(__('camera.box.title'));
-    expect($camera->fresh()->hasOpenPhotoRequest())->toBeTrue();
+        ->call('showPhotos')
+        ->assertSee(__('camera.box.title'))
+        ->assertSee(__('camera.box.empty'));
 });
 
-it('vraagt foto\'s op voor één dag en tijdvenster en wist ze daarna uit WinProx', function () {
+it('toont foto\'s van één dag en tijdvenster, houdt per camera een maximum en wist ze uit WinProx', function () {
     [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
     $admin = User::factory()->admin()->create(['tenant_id' => $point->tenant_id]);
     $camera = Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->sole();
     $headers = ['X-WinProx-Camera-Key' => $cameraKey];
     $day = now(config('app.timezone'))->format('Y-m-d');
 
-    Tenancy::actAs($point->tenant_id);
-    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
-        ->set('photoDate', $day)
-        ->set('photoFrom', '10:00')
-        ->set('photoUntil', '09:00')
-        ->call('requestPhotos')
-        ->assertHasErrors('photoUntil')
-        ->set('photoUntil', '10:30')
-        ->call('requestPhotos')
-        ->assertHasNoErrors();
-    Tenancy::forget();
-
     $from = \Illuminate\Support\Carbon::createFromFormat('Y-m-d H:i', $day.' 10:00', config('app.timezone'));
-    $status = $this->getJson(route('api.v1.cameras.status'), $headers)->json('data');
-    expect($status['pull'])->toBe('photos')
-        ->and($status['from'])->toBe($from->getTimestamp())
-        ->and($status['until'])->toBe($from->getTimestamp() + 1800);
-
-    $name = strtoupper(dechex($from->getTimestamp() + 60)).'.WPX';
+    $this->travelTo($from->copy()->addMinutes(5));
+    $name = strtoupper(dechex($from->getTimestamp() + 300)).'.WPX';
     $this->post(route('api.v1.cameras.box-photos.store'), [
         'name' => $name,
         'photo' => UploadedFile::fake()->createWithContent($name, boxCameraSeal("\xFF\xD8x\xFF\xD9", $photoKey)),
     ], $headers)->assertCreated();
     $photo = CameraPhoto::query()->withoutGlobalScopes()->sole();
-    expect($photo->takenAt()?->getTimestamp())->toBe($from->getTimestamp() + 60);
+    expect($photo->takenAt()?->getTimestamp())->toBe($from->getTimestamp() + 300);
+
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        ->set('photoDate', $day)
+        ->set('photoFrom', '10:00')
+        ->set('photoUntil', '09:00')
+        ->call('showPhotos')
+        ->assertHasErrors('photoUntil')
+        ->set('photoFrom', '11:00')
+        ->set('photoUntil', '12:00')
+        ->call('showPhotos')
+        ->assertDontSee('wire:key="box-photo-'.$photo->id.'"', false)
+        ->set('photoFrom', '10:00')
+        ->set('photoUntil', '10:30')
+        ->call('showPhotos')
+        ->assertSee('wire:key="box-photo-'.$photo->id.'"', false);
+    Tenancy::forget();
+
+    // Maximum per camera: de oudste gaat eerst weg.
+    config(['camera.box_max_photos' => 1]);
+    $newer = strtoupper(dechex($from->getTimestamp() + 400)).'.WPX';
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => $newer,
+        'photo' => UploadedFile::fake()->createWithContent($newer, boxCameraSeal("\xFF\xD8y\xFF\xD9", $photoKey)),
+    ], $headers)->assertCreated();
+    app(PruneCameraPhotosAction::class)->handle();
+    $photo = CameraPhoto::query()->withoutGlobalScopes()->sole();
+    expect($photo->name)->toBe($newer);
 
     Tenancy::actAs($point->tenant_id);
     Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])

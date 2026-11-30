@@ -11,13 +11,14 @@ return [
     'max_upload_kb' => 8192,
 
     /*
-    | Camera in de doos van een klokscherm: een beheerder vraagt haar foto's op.
-    | Ze komen versleuteld binnen (alleen deze server kan ze openen) en worden
-    | na deze termijn gewist. Een opvraging blijft zo lang open voor de camera.
+    | Camera in de doos van een klokscherm: ze stuurt elke foto meteen versleuteld
+    | (alleen deze server kan ze openen). Na deze termijn gaan ze weg, en per
+    | camera blijven er hooguit zoveel; daarboven gaan de oudste eerst weg
+    | (de server heeft beperkte schijfruimte, ~40 KB per foto).
     */
-    'box_retention_hours' => 24,
+    'box_retention_days' => 30,
 
-    'box_request_minutes' => 15,
+    'box_max_photos' => 4000,
 
     // Privésleutel voor de foto's (P-256, PEM). Buiten git en buiten de webroot.
     'photo_key_path' => env('CAMERA_PHOTO_KEY_PATH', storage_path('app/private/camera-photo-key.pem')),

@@ -13,15 +13,15 @@ use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 /**
- * Een versleutelde foto van de camera in de doos, alleen terwijl een beheerder
- * ze opvroeg. Ze blijft versleuteld op de server; dezelfde naam komt één keer.
+ * Een versleutelde foto van de camera in de doos, meteen na de opname. Ze blijft
+ * versleuteld op de server; dezelfde naam komt één keer.
  */
 final class StoreBoxCameraPhotoAction
 {
     public function handle(Camera $camera, UploadedFile $file, string $name): ?CameraPhoto
     {
-        if (! $camera->isBox() || ! $camera->hasOpenPhotoRequest()) {
-            throw new InvalidArgumentException('not_requested');
+        if (! $camera->isBox()) {
+            throw new InvalidArgumentException('not_box');
         }
 
         $blob = (string) file_get_contents($file->getRealPath());

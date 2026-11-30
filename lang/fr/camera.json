@@ -37,17 +37,16 @@
     },
     "box": {
         "title": "Photos de la caméra",
-        "hint": "La caméra conserve ses photos chiffrées sur la carte. Demandez-les pour les voir ici. Chaque demande et chaque photo consultée est enregistrée. Elles restent ici :hours heures.",
-        "request": "Demander les photos",
-        "requested": "Demandé :time. La caméra les envoie dans quelques minutes.",
-        "empty": "Aucune photo récupérée pour l'instant.",
+        "hint": "La caméra envoie chaque photo directement à WinProx, chiffrée ; seul ce serveur peut les ouvrir. Elles sont conservées :days jours. Chaque recherche et chaque photo consultée est enregistrée.",
+        "request": "Afficher les photos",
+        "empty": "Aucune photo pendant cette période.",
         "admin_only": "Seul un administrateur peut demander et consulter les photos de la caméra.",
         "date": "Jour",
         "from": "De",
         "until": "À",
-        "range_hint": "Choisissez un jour et une plage horaire pour ne demander que ces photos. Laissez vide pour tout demander ce qui est encore sur la carte.",
+        "range_hint": "Choisissez un jour et une plage horaire pour ne voir que ces photos. Laissez vide pour afficher toutes les photos conservées.",
         "delete": "Supprimer les photos",
-        "delete_body": "Les photos récupérées sont supprimées de WinProx. Les originaux chiffrés sur la carte de la caméra restent jusqu'à leur expiration après 30 jours.",
+        "delete_body": "Toutes les photos de cette caméra sont supprimées de WinProx. Cette action est irréversible.",
         "errors": {
             "range_invalid": "La fin doit être après le début.",
             "camera_not_linked": "Cette caméra n'est pas couplée."

@@ -37,17 +37,16 @@
     },
     "box": {
         "title": "Fotos de la cámara",
-        "hint": "La cámara guarda sus fotos cifradas en la tarjeta. Solicítelas para verlas aquí. Cada solicitud y cada foto vista queda registrada. Se quedan aquí :hours horas.",
-        "request": "Solicitar fotos",
-        "requested": "Solicitado :time. La cámara las envía en unos minutos.",
-        "empty": "Aún no se han recuperado fotos.",
+        "hint": "La cámara envía cada foto directamente a WinProx, cifrada; solo este servidor puede abrirlas. Se guardan :days días. Cada búsqueda y cada foto vista queda registrada.",
+        "request": "Mostrar fotos",
+        "empty": "No hay fotos en este periodo.",
         "admin_only": "Solo un administrador puede solicitar y ver las fotos de la cámara.",
         "date": "Día",
         "from": "Desde",
         "until": "Hasta",
-        "range_hint": "Elija un día y una franja horaria para solicitar solo esas fotos. Déjelo vacío para solicitar todo lo que queda en la tarjeta.",
+        "range_hint": "Elija un día y una franja horaria para ver solo esas fotos. Déjelo vacío para mostrar todas las fotos guardadas.",
         "delete": "Eliminar fotos",
-        "delete_body": "Las fotos recuperadas se eliminan de WinProx. Los originales cifrados en la tarjeta de la cámara se quedan hasta que caducan a los 30 días.",
+        "delete_body": "Todas las fotos de esta cámara se eliminan de WinProx. No se puede deshacer.",
         "errors": {
             "range_invalid": "El final debe ser posterior al inicio.",
             "camera_not_linked": "Esta cámara no está vinculada."

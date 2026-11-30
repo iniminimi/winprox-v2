@@ -27,9 +27,6 @@ class Camera extends Model
         'last_seen_at',
         'token_hash',
         'token_prefix',
-        'photos_requested_at',
-        'photos_from',
-        'photos_until',
     ];
 
     protected function casts(): array
@@ -39,9 +36,6 @@ class Camera extends Model
             'pairing_expires_at' => 'datetime',
             'paired_at' => 'datetime',
             'last_seen_at' => 'datetime',
-            'photos_requested_at' => 'datetime',
-            'photos_from' => 'datetime',
-            'photos_until' => 'datetime',
         ];
     }
 
@@ -85,15 +79,6 @@ class Camera extends Model
     public function isBox(): bool
     {
         return $this->key_fingerprint !== null;
-    }
-
-    /** Een beheerder vroeg de foto's op en de camera mag ze nog sturen. */
-    public function hasOpenPhotoRequest(): bool
-    {
-        $minutes = max(1, (int) config('camera.box_request_minutes', 15));
-
-        return $this->photos_requested_at !== null
-            && $this->photos_requested_at->gt(now()->subMinutes($minutes));
     }
 
     /**

@@ -3,7 +3,7 @@
         @if (! $canSee)
             <p class="wp-muted">{{ __('camera.box.admin_only') }}</p>
         @else
-            <p class="wp-muted wp-text-sm">{{ __('camera.box.hint', ['hours' => config('camera.box_retention_hours')]) }}</p>
+            <p class="wp-muted wp-text-sm">{{ __('camera.box.hint', ['days' => config('camera.box_retention_days')]) }}</p>
             <div class="wp-cluster">
                 <label class="wp-field">
                     <span class="wp-label">{{ __('camera.box.date') }}</span>
@@ -23,20 +23,13 @@
             </div>
             <p class="wp-muted wp-text-sm">{{ __('camera.box.range_hint') }}</p>
             <div class="wp-cluster">
-                <button type="button" class="btn btn--primary btn--sm" wire:click="requestPhotos">{{ __('camera.box.request') }}</button>
-                @if ($photos->isNotEmpty())
+                <button type="button" class="btn btn--primary btn--sm" wire:click="showPhotos">{{ __('camera.box.request') }}</button>
+                @if ($photos?->isNotEmpty())
                     <button type="button" class="btn btn--surface btn--sm" wire:click="askDelete">{{ __('camera.box.delete') }}</button>
                 @endif
-                @if ($camera->hasOpenPhotoRequest())
-                    <span class="wp-muted wp-text-sm" wire:poll.10s>
-                        {{ __('camera.box.requested', ['time' => $camera->photos_requested_at->diffForHumans()]) }}
-                        @if ($camera->photos_from && $camera->photos_until)
-                            ({{ $camera->photos_from->timezone(config('app.timezone'))->format('d/m/Y H:i') }}–{{ $camera->photos_until->timezone(config('app.timezone'))->format('H:i') }})
-                        @endif
-                    </span>
-                @endif
             </div>
-            @if ($photos->isEmpty())
+            @if ($photos === null)
+            @elseif ($photos->isEmpty())
                 <p class="wp-muted">{{ __('camera.box.empty') }}</p>
             @else
                 <div class="wp-photo-grid wp-photo-grid--gallery">

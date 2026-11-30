@@ -18,9 +18,8 @@ final class PruneCameraPhotosAction
     {
         $days = max(1, (int) config('camera.retention_days', 30));
         $cutoff = ($now ?? now())->copy()->subDays($days);
-        // Foto's van de camera in de doos blijven korter: alleen om even te bekijken.
-        $boxHours = max(1, (int) config('camera.box_retention_hours', 24));
-        $boxCutoff = ($now ?? now())->copy()->subHours($boxHours);
+        $boxDays = max(1, (int) config('camera.box_retention_days', 30));
+        $boxCutoff = ($now ?? now())->copy()->subDays($boxDays);
         $disk = Storage::disk(CameraPhoto::DISK);
         $stats = ['scanned' => 0, 'removed' => 0];
 
@@ -41,6 +40,33 @@ final class PruneCameraPhotosAction
                         $row->delete();
                     }
                 }
+            });
+
+        // Per camera in de doos hooguit box_max_photos: de oudste eerst weg.
+        $max = max(1, (int) config('camera.box_max_photos', 4000));
+        Camera::query()
+            ->withoutGlobalScopes()
+            ->whereNotNull('key_fingerprint')
+            ->pluck('id')
+            ->each(function (int $cameraId) use ($max, $dryRun, $disk, &$stats): void {
+                $over = CameraPhoto::query()->withoutGlobalScopes()->where('camera_id', $cameraId)->count() - $max;
+                if ($over <= 0) {
+                    return;
+                }
+                CameraPhoto::query()
+                    ->withoutGlobalScopes()
+                    ->where('camera_id', $cameraId)
+                    ->orderBy('id')
+                    ->limit($over)
+                    ->get()
+                    ->each(function (CameraPhoto $row) use ($dryRun, $disk, &$stats): void {
+                        $stats['scanned']++;
+                        $stats['removed']++;
+                        if (! $dryRun) {
+                            $disk->delete((string) $row->path);
+                            $row->delete();
+                        }
+                    });
             });
 
         return $stats;
