@@ -669,6 +669,33 @@ it('uploadt, ordent en verwijdert album-foto\'s met audit', function () {
         ->toThrow(InvalidArgumentException::class, 'tenant_mismatch');
 });
 
+it('toont een screensaverfoto van één klok ook op de andere klokken', function () {
+    Storage::fake('public');
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    $other = displayPoint($tenant);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $token = linkDisplay($other);
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point])
+        ->set('albumGlobal', true)
+        ->set('albumPhoto', fakeAlbumFile('shared.jpg'))
+        ->assertHasNoErrors();
+
+    $image = ClockDisplayImage::query()->where('tenant_id', $tenant->id)->sole();
+    expect($image->clock_point_id)->toBeNull()
+        ->and($image->screen_id)->toBeNull();
+
+    Tenancy::forget();
+
+    $this->getJson('/api/v1/time/clock-displays/ping', [
+        'X-WinProx-Clock-Key' => $token,
+    ])->assertOk()
+        ->assertJsonPath('album.images.0.id', $image->id);
+});
+
 it('beperkt het album tot '.ClockDisplayImage::MAX_PER_SCOPE.' foto\'s per scope', function () {
     Storage::fake('public');
     $tenant = displayTenant();

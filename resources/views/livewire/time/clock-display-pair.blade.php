@@ -172,7 +172,10 @@
                         return window.wpCompressImageFile(cropped, { maxDimension: 480, quality: 0.8 });
                     }).then((compressed) => {
                         if (!compressed) { return; }
-                        $wire.upload('albumPhoto', compressed);
+                        const share = document.getElementById('album-global')?.checked === true;
+                        return $wire.set('albumGlobal', share).then(() => {
+                            $wire.upload('albumPhoto', compressed);
+                        });
                     }).finally(() => { input.value = ''; });
                 "
             >
@@ -185,8 +188,8 @@
                     {{ __('time.clock_displays.album.upload') }}
                 </label>
             @endif
-            <label class="wp-muted wp-text-sm">
-                <input type="checkbox" wire:model="albumGlobal">
+            <label class="wp-muted wp-text-sm" for="album-global">
+                <input id="album-global" type="checkbox" wire:model.live="albumGlobal">
                 {{ __('time.clock_displays.album.all_points') }}
             </label>
         </div>
