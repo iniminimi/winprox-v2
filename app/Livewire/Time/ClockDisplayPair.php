@@ -407,6 +407,9 @@ class ClockDisplayPair extends Component
             'pendingClaim' => $pendingClaim,
             'pairHistory' => $pairHistory,
             'linkedInventory' => $linkedInventory,
+            'cameraSerial' => $point?->boxCamera?->device_hint
+                ? $resolveDevice->handle($point->boxCamera->device_hint)?->serial_number
+                : null,
             'pendingInventory' => $pendingInventory,
             'historySerials' => $historySerials,
             'albumImages' => $point !== null

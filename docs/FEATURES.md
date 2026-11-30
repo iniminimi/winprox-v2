@@ -838,7 +838,7 @@ stuurt events; WinProx zet die om in workflow.
 
 ## 5e. Camera
 
-Een camera hoort bij een **unit**, los van het scherm. Een lokaal kan een scherm hebben, een camera, of allebei. Op Scherminstellingen van het lokaal staan bij een gekoppeld scherm het serienummer en de MAC naast elkaar. Is de camera gekoppeld, dan staat ze daar ook, met serienummer en MAC. De firmware van de XIAO hoort niet bij deze laag.
+Een camera hoort bij een **unit**, los van het scherm, behalve de camera in de doos van een Clock Point: die staat alleen bij die prikklok. Een scherm of camera die bij een Clock Point hoort, staat niet nog eens bij het lokaal. Serienummer en MAC staan op scherm- en camerapagina's allebei, op dezelfde manier. De firmware van de XIAO hoort niet bij deze laag.
 
 - Op de locatie, bij de unit: knop **Camera**, alleen voor een beheerder. Dezelfde code kan ook via **Toestel toevoegen** op het beginscherm; een medewerker alleen voor haar locatie. Checkmate ziet de pagina niet (`cameras.show` staat buiten de Checkmate-whitelist).
 - **Plaatsen → Camera's** (`cameras.index`, zelfde lijst als Units): alle camera's van de tenant, filter op locatie. Een beheerder opent bij een unit `cameras.show` en bij een Clock Point het scherm van die prikklok. Onder Instellingen, bij de organisatie, zet `camera_photos_staff_enabled` (standaard uit) aan dat een medewerker de lijst en de beelden ziet, alleen voor haar locaties. Koppelen en wissen blijft voor de beheerder. Zij opent `cameras.images`.

@@ -243,6 +243,72 @@ it('aanvaardt een lokaalcode op het toestel dat de prikklok-koppeling gebruikt',
         ->assertCreated();
 });
 
+it('toont een toestel van de prikklok niet nog eens bij het lokaal', function () {
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Groep 1',
+    ]);
+    $point = \App\Models\ClockPoint::factory()->forLocation($location)->create([
+        'name' => 'Prikklok Groep 1',
+        'unit_id' => $unit->id,
+        'display_device_hint' => '7C4FAD1F6CE8',
+        'display_paired_at' => now(),
+        'display_id' => 'disp-groep-1',
+        'display_secret' => 'secret',
+    ]);
+    $screen = app(EnsureUnitScreenAction::class)->handle($unit, (int) $tenant->id);
+    $screen->update([
+        'device_hint' => '7C:4F:AD:1F:6C:E8',
+        'paired_at' => now(),
+    ]);
+    Camera::query()->create([
+        'tenant_id' => $tenant->id,
+        'clock_point_id' => $point->id,
+        'device_hint' => 'E072A1FB4AE4',
+        'paired_at' => now(),
+        'token_hash' => hash('sha256', 'wpcam_clock'),
+        'token_prefix' => 'wpcam_clock',
+    ]);
+    Camera::query()->create([
+        'tenant_id' => $tenant->id,
+        'unit_id' => $unit->id,
+        'device_hint' => 'E072A1FB4AE4',
+        'paired_at' => now(),
+        'token_hash' => hash('sha256', 'wpcam_unit'),
+        'token_prefix' => 'wpcam_unit',
+    ]);
+    HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera,
+        'mac' => 'E072A1FB4AE4',
+        'serial_number' => 'SN-CAM-1',
+        'tenant_id' => $tenant->id,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(Pair::class, ['unit' => $unit])
+        ->assertDontSee(__('screen.linked.title'))
+        ->assertDontSee('SN-CAM-1')
+        ->assertDontSee('7C:4F:AD:1F:6C:E8');
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Cameras\Show::class, ['unit' => $unit])
+        ->assertDontSee(__('camera.linked.title'))
+        ->assertDontSee('E0:72:A1:FB:4A:E4');
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point])
+        ->assertSee(__('screen.linked.serial'), false)
+        ->assertSee('SN-CAM-1')
+        ->assertSee('E0:72:A1:FB:4A:E4');
+});
+
 it('toont serienummer naast de mac en de gekoppelde camera', function () {
     $tenant = Tenant::factory()->create();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);

@@ -24,6 +24,7 @@ use App\Models\Screen;
 use App\Models\ScreenClaim;
 use App\Models\Unit;
 use App\Models\User;
+use App\Support\Devices\PlacedOnClockPoint;
 use App\Support\EntityDetailNavigation;
 use App\Support\Qr\QrSvg;
 use App\Support\Screens\ScreenQr;
@@ -268,9 +269,12 @@ class Pair extends Component
         $linkedCamera = $camera !== null && $camera->isLinked() ? $camera : null;
 
         $viewer = auth()->user();
+        $placed = PlacedOnClockPoint::current();
 
         return view('livewire.screens.pair', [
             'unit' => $unit,
+            'screenAtClock' => $placed->screen($screen),
+            'cameraAtClock' => $placed->camera($linkedCamera),
             'nav' => $viewer instanceof User
                 ? EntityDetailNavigation::forUnit($unit, $viewer)
                 : ['firstId' => null, 'prevId' => null, 'nextId' => null, 'lastId' => null],

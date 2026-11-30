@@ -260,27 +260,21 @@
         @if ($point?->hasLinkedDisplay())
             <div class="wp-settings-subblock wp-stack-tight">
                 <h3 class="wp-settings-subblock-title">{{ __('time.clock_displays.linked.title') }}</h3>
-                <p class="wp-issue-card-meta">
-                    {{ __('time.clock_displays.linked.serial') }}:
-                    <strong>{{ $linkedInventory?->serial_number ?? $point->display_device_hint }}</strong>
-                </p>
-                @if ($linkedInventory?->serial_number && $point->display_device_hint)
-                    <p class="wp-issue-card-meta">
-                        {{ __('time.clock_displays.linked.mac') }}:
-                        <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($point->display_device_hint) }}</strong>
-                    </p>
-                @endif
+                @include('partials.wp-device-identity', [
+                    'serial' => $linkedInventory?->serial_number,
+                    'mac' => $point->display_device_hint,
+                ])
                 @if ($point->boxCamera?->isLinked())
-                    <p class="wp-issue-card-meta">
-                        {{ __('time.clock_displays.linked.camera') }}:
-                        <strong>{{ $point->boxCamera->shortId() ?? \App\Support\Ops\HardwareMac::formatForDisplay($point->boxCamera->device_hint) }}</strong>
-                        @if ($point->boxCamera->shortId() && $point->boxCamera->device_hint)
-                            ({{ \App\Support\Ops\HardwareMac::formatForDisplay($point->boxCamera->device_hint) }})
-                        @endif
-                        @if ($point->boxCamera->last_seen_at)
-                            — {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at->diffForHumans() }}
-                        @endif
-                    </p>
+                    <p class="wp-issue-card-meta">{{ __('time.clock_displays.linked.camera') }}</p>
+                    @include('partials.wp-device-identity', [
+                        'serial' => $cameraSerial,
+                        'mac' => $point->boxCamera->device_hint,
+                    ])
+                    @if ($point->boxCamera->last_seen_at)
+                        <p class="wp-issue-card-meta">
+                            {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at->diffForHumans() }}
+                        </p>
+                    @endif
                 @endif
                 <p class="wp-issue-card-meta">
                     {{ __('time.clock_displays.linked.paired_at') }}: {{ $point->display_paired_at?->format('d/m/Y H:i') }}

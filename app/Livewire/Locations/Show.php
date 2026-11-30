@@ -37,6 +37,7 @@ use App\Models\Unit;
 use App\Models\UnitBulkBatch;
 use App\Models\UnitCheckList;
 use App\Models\UnitMeasureField;
+use App\Support\Devices\PlacedOnClockPoint;
 use App\Support\EntityDetailNavigation;
 use App\Support\Import\MinimalXlsxWriter;
 use App\Support\Qr\QrStickerSheetTemplate;
@@ -1502,6 +1503,7 @@ class Show extends Component
                 ->map(fn ($id) => (int) $id)
                 ->all(),
             'nav' => EntityDetailNavigation::forLocation($this->location),
+            'placedOnClock' => PlacedOnClockPoint::current(),
             'qrPackTemplates' => QrStickerSheetTemplate::downloadCases(),
             'unitQrPackUnit' => $this->unitQrPackUnitId !== null
                 ? Unit::query()

@@ -14,7 +14,9 @@ use App\Enums\CameraClaimStatus;
 use App\Models\Camera;
 use App\Models\CameraClaim;
 use App\Models\CameraPhoto;
+use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Models\Unit;
+use App\Support\Devices\PlacedOnClockPoint;
 use App\Support\Tenancy;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Layout;
@@ -119,6 +121,8 @@ class Show extends Component
         return view('livewire.cameras.show', [
             'unit' => $this->unit(),
             'camera' => $camera,
+            'cameraAtClock' => PlacedOnClockPoint::current()->camera($camera),
+            'cameraSerial' => app(ResolveHardwareDeviceByMacAction::class)->handle($camera->device_hint)?->serial_number,
             'pendingClaim' => $camera->claims()->activePending()->latest('id')->first(),
             'photos' => $photos,
             'openPhoto' => $this->openPhotoId === null

@@ -160,10 +160,10 @@
                                 @if (! $unit->is_active)
                                     <span class="wp-pill wp-pill--closed">{{ __('locations.inactive') }}</span>
                                 @endif
-                                @if ($unit->screen?->isLinked())
+                                @if ($unit->screen?->isLinked() && ! $placedOnClock->screen($unit->screen))
                                     <span class="wp-pill wp-pill--done">{{ __('screen.pill') }}</span>
                                 @endif
-                                @if ($unit->camera?->isLinked())
+                                @if ($unit->camera?->isLinked() && ! $placedOnClock->camera($unit->camera))
                                     <span class="wp-pill wp-pill--done">{{ __('camera.linked_pill') }}</span>
                                 @endif
                             </div>

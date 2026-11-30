@@ -54,7 +54,21 @@ class CamerasIndex extends Component
 
         $query = Camera::query()
             ->with(['unit.location', 'unit.translations', 'clockPoint.location'])
-            ->where(fn ($inner) => $inner->whereNotNull('unit_id')->orWhereNotNull('clock_point_id'));
+            ->where(fn ($inner) => $inner->whereNotNull('unit_id')->orWhereNotNull('clock_point_id'))
+            ->where(function ($keep) {
+                $keep->whereNotNull('clock_point_id')
+                    ->orWhereNotExists(function ($clock) {
+                        $clock->selectRaw('1')
+                            ->from('cameras as clock_cameras')
+                            ->whereColumn('clock_cameras.tenant_id', 'cameras.tenant_id')
+                            ->whereNotNull('clock_cameras.clock_point_id')
+                            ->whereNotNull('clock_cameras.device_hint')
+                            ->where('clock_cameras.device_hint', '!=', '')
+                            ->whereRaw(
+                                "REPLACE(REPLACE(UPPER(clock_cameras.device_hint), ':', ''), '-', '') = REPLACE(REPLACE(UPPER(cameras.device_hint), ':', ''), '-', '')",
+                            );
+                    });
+            });
 
         if ($allowedLocationIds !== null) {
             $query->where(function ($inner) use ($allowedLocationIds) {

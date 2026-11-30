@@ -58,7 +58,7 @@
                     {{ __('camera.code.send') }}
                 </button>
             @endif
-            @if ($camera->isLinked())
+            @if ($camera->isLinked() && ! $cameraAtClock)
                 <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmUnlink', true)">
                     {{ __('camera.linked.unlink') }}
                 </button>
@@ -67,15 +67,12 @@
         </div>
     </x-wp-settings-section>
 
-    @if ($camera->isLinked())
+    @if ($camera->isLinked() && ! $cameraAtClock)
         <x-wp-settings-section :title="__('camera.linked.title')">
-            <p>
-                {{ __('camera.linked.device') }}:
-                <strong>{{ $camera->shortId() ?? $camera->device_hint }}</strong>
-                @if ($camera->shortId() && $camera->device_hint)
-                    ({{ \App\Support\Ops\HardwareMac::formatForDisplay($camera->device_hint) }})
-                @endif
-            </p>
+            @include('partials.wp-device-identity', [
+                'serial' => $cameraSerial,
+                'mac' => $camera->device_hint,
+            ])
             <p class="wp-muted">
                 {{ __('camera.linked.paired_at') }}: {{ $camera->paired_at?->timezone(config('app.timezone'))->format('d/m/Y H:i') }}
             </p>

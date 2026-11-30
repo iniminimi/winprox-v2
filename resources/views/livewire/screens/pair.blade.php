@@ -225,7 +225,7 @@
             <button type="button" class="btn btn--primary btn--sm" wire:click="issueCode">
                 {{ __('screen.code.issue') }}
             </button>
-            @if ($screen?->isLinked())
+            @if ($screen?->isLinked() && ! $screenAtClock)
                 <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmUnlink', true)">
                     {{ __('screen.linked.unlink') }}
                 </button>
@@ -233,26 +233,23 @@
         </div>
     </x-wp-settings-section>
 
-    @if ($screen?->isLinked() || $linkedCamera?->isLinked())
-        <x-wp-settings-section :title="$screen?->isLinked() ? __('screen.linked.title') : __('camera.linked.title')">
-            @if ($screen?->isLinked())
-                <p>
-                    {{ __('screen.linked.mac') }}:
-                    <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($screen->device_hint) }}</strong>
-                    — {{ __('screen.linked.serial') }}:
-                    <strong>{{ $screenSerial ?: '—' }}</strong>
-                </p>
+    @if (($screen?->isLinked() && ! $screenAtClock) || ($linkedCamera?->isLinked() && ! $cameraAtClock))
+        <x-wp-settings-section :title="($screen?->isLinked() && ! $screenAtClock) ? __('screen.linked.title') : __('camera.linked.title')">
+            @if ($screen?->isLinked() && ! $screenAtClock)
+                @include('partials.wp-device-identity', [
+                    'serial' => $screenSerial,
+                    'mac' => $screen->device_hint,
+                ])
                 <p class="wp-muted">
                     {{ __('screen.linked.paired_at') }}: {{ $screen->paired_at?->format('d/m/Y H:i') }}
                 </p>
             @endif
-            @if ($linkedCamera?->isLinked())
-                <p>
-                    {{ __('screen.linked.camera') }}:
-                    <strong>{{ \App\Support\Ops\HardwareMac::formatForDisplay($linkedCamera->device_hint) }}</strong>
-                    — {{ __('screen.linked.serial') }}:
-                    <strong>{{ $cameraSerial ?: '—' }}</strong>
-                </p>
+            @if ($linkedCamera?->isLinked() && ! $cameraAtClock)
+                <p class="wp-issue-card-meta">{{ __('screen.linked.camera') }}</p>
+                @include('partials.wp-device-identity', [
+                    'serial' => $cameraSerial,
+                    'mac' => $linkedCamera->device_hint,
+                ])
             @endif
         </x-wp-settings-section>
     @endif

@@ -211,7 +211,7 @@ it('bewaart serienummers in de koppelgeschiedenis nieuwste eerst', function () {
     $this->actingAs($admin);
 
     Livewire::test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
-        ->assertSee('AABBCCDDEE02', false)
+        ->assertSee('AA:BB:CC:DD:EE:02', false)
         ->assertSee(__('time.clock_displays.linked.serial'), false)
         ->assertSee(__('time.clock_displays.history.title'), false);
 });
