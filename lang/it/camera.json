@@ -13,7 +13,9 @@
         "kind_unit": "Locale",
         "kind_clock": "Timbratore",
         "linked": "Collegata",
-        "unlinked": "Non collegata"
+        "unlinked": "Non collegata",
+        "images_subtitle": "Le immagini di questa telecamera.",
+        "back": "Torna alle telecamere"
     },
     "title": "Telecamera per :name",
     "subtitle": "Le foto restano sulla scheda nell’apparecchio. Solo un amministratore vede le copie che arrivano qui.",

@@ -37,7 +37,7 @@
                     </label>
                 @endif
                 <button type="button" class="btn btn--primary" wire:click="showPhotos">{{ __('camera.box.request') }}</button>
-                @if ($photos?->isNotEmpty())
+                @if ($canDelete && $photos?->isNotEmpty())
                     <button type="button" class="btn btn--surface" wire:click="askDelete">{{ __('camera.box.delete') }}</button>
                 @endif
             </div>

@@ -183,6 +183,17 @@
                             </span>
                         </label>
                     </div>
+                    <div class="wp-settings-subblock">
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.org.camera_photos_staff_label') }}</h3>
+                        <label class="wp-switch wp-check--boxed">
+                            <input type="checkbox" wire:model.live="cameraPhotosStaffEnabled">
+                            <span class="wp-switch__track" aria-hidden="true"></span>
+                            <span>
+                                {{ __('settings.org.camera_photos_staff_label') }}
+                                <br><span class="wp-hint">{{ __('settings.org.camera_photos_staff_hint') }}</span>
+                            </span>
+                        </label>
+                    </div>
                 @endif
 
                 @if (! ($checkmateMode ?? false) && ($organisationTenant?->workMenuIssuesTasksEnabled() ?? true))

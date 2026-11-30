@@ -1927,7 +1927,7 @@
             "actions": [
                 {
                     "label": "Wat is dit scherm?",
-                    "text": "Hier staan de camera's van uw organisatie. Een camera hoort bij een lokaal of bij een prikklok.<br><br>Klik op een camera om de foto's te openen, op de plek waar ze binnenkomen."
+                    "text": "Hier staan de camera's van uw organisatie. Een camera hoort bij een lokaal of bij een prikklok.<br><br>Klik op een camera om de foto's te openen, op de plek waar ze binnenkomen. Een beheerder zet onder Instellingen, bij de organisatie, aan dat een medewerker dit ook ziet. Die ziet alleen de camera's van haar locaties en kan de beelden bekijken."
                 },
                 {
                     "label": "Filter op locatie",

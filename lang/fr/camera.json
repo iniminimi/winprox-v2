@@ -13,7 +13,9 @@
         "kind_unit": "Local",
         "kind_clock": "Pointeuse",
         "linked": "Reliée",
-        "unlinked": "Non reliée"
+        "unlinked": "Non reliée",
+        "images_subtitle": "Les images de cette caméra.",
+        "back": "Retour aux caméras"
     },
     "title": "Caméra pour :name",
     "subtitle": "Les photos restent sur la carte dans l’appareil. Seul un administrateur voit les copies qui arrivent ici.",

@@ -1927,7 +1927,7 @@
             "actions": [
                 {
                     "label": "Was ist dieser Bildschirm?",
-                    "text": "Hier stehen die Kameras Ihrer Organisation. Eine Kamera gehört zu einem Raum oder zu einer Stechuhr.<br><br>Klicken Sie auf eine Kamera, um die Fotos zu öffnen, dort wo sie ankommen."
+                    "text": "Hier stehen die Kameras Ihrer Organisation. Eine Kamera gehört zu einem Raum oder zu einer Stechuhr.<br><br>Klicken Sie auf eine Kamera, um die Fotos zu öffnen, dort wo sie ankommen. Ein Administrator schaltet unter Einstellungen, bei der Organisation, ein, dass ein Mitarbeiter das auch sieht. Der sieht nur die Kameras seiner Standorte und kann die Bilder ansehen."
                 },
                 {
                     "label": "Nach Standort filtern",

@@ -13,7 +13,9 @@
         "kind_unit": "Raum",
         "kind_clock": "Stechuhr",
         "linked": "Gekoppelt",
-        "unlinked": "Nicht gekoppelt"
+        "unlinked": "Nicht gekoppelt",
+        "images_subtitle": "Die Bilder dieser Kamera.",
+        "back": "Zurück zu Kameras"
     },
     "title": "Kamera für :name",
     "subtitle": "Fotos bleiben auf der Karte im Gerät. Nur ein Administrator sieht Kopien, die hier ankommen.",

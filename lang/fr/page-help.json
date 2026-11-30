@@ -1931,7 +1931,7 @@
             "actions": [
                 {
                     "label": "Qu’est-ce que cet écran ?",
-                    "text": "Ici se trouvent les caméras de votre organisation. Une caméra appartient à un local ou à une pointeuse.<br><br>Cliquez sur une caméra pour ouvrir les photos, à l’endroit où elles arrivent."
+                    "text": "Ici se trouvent les caméras de votre organisation. Une caméra appartient à un local ou à une pointeuse.<br><br>Cliquez sur une caméra pour ouvrir les photos, à l’endroit où elles arrivent. Un administrateur active, sous Paramètres à l'organisation, qu'un collaborateur le voit aussi. Il ne voit que les caméras de ses sites et peut regarder les images."
                 },
                 {
                     "label": "Filtrer par site",

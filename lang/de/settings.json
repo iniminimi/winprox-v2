@@ -12,6 +12,8 @@
         "translations_hint": "Standard ist aus. An: WinProx übersetzt Namen und Texte in die anderen Sprachen. Aus: alles bleibt in der Sprache, in der Sie es geschrieben haben.",
         "photo_album_label": "Fotoalbum",
         "photo_album_hint": "Ausführende machen Fotos über den QR-Code der Einheit. Standort und Name stehen dabei. Im Fotoalbum mailen Sie diese an eine Adresse. Die Dateien werden nach einer Woche gelöscht.",
+        "camera_photos_staff_label": "Mitarbeiter sehen Kamerabilder",
+        "camera_photos_staff_hint": "An: ein Mitarbeiter sieht Kameras unter Orte, nur für seine Standorte, und kann die Bilder ansehen. Koppeln und Löschen bleiben beim Administrator.",
         "label_email": "E-Mail",
         "label_phone": "Telefon",
         "label_address": "Adresse",

@@ -68,6 +68,7 @@ class Tenant extends Model
         'work_menu_issues_tasks_enabled',
         'work_menu_unit_measurements_enabled',
         'photo_album_enabled',
+        'camera_photos_staff_enabled',
         'translations_enabled',
         'backoffice_phone_login_enabled',
         'backoffice_phone_login_decided_at',
@@ -118,6 +119,7 @@ class Tenant extends Model
             'work_menu_issues_tasks_enabled' => 'boolean',
             'work_menu_unit_measurements_enabled' => 'boolean',
             'photo_album_enabled' => 'boolean',
+            'camera_photos_staff_enabled' => 'boolean',
             'translations_enabled' => 'boolean',
             'backoffice_phone_login_enabled' => 'boolean',
             'backoffice_phone_login_decided_at' => 'datetime',
@@ -468,6 +470,11 @@ class Tenant extends Model
     public function photoAlbumEnabled(): bool
     {
         return ! $this->checkmateMode() && (bool) $this->photo_album_enabled;
+    }
+
+    public function cameraPhotosStaffEnabled(): bool
+    {
+        return ! $this->checkmateMode() && (bool) $this->camera_photos_staff_enabled;
     }
 
     public function hasRecordedWorkVisits(): bool

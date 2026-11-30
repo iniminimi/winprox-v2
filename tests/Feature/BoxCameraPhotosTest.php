@@ -235,3 +235,25 @@ it('toont foto\'s van één dag en tijdvenster, houdt per camera een maximum en 
         ->and(Storage::disk('local')->exists($photo->path))->toBeFalse()
         ->and(AuditLog::query()->where('action', 'camera.photos_deleted')->sole()->payload['count'])->toBe(1);
 });
+
+it('laat een medewerker de doosfoto zien als de organisatie dat aanzet, zonder ze te wissen', function () {
+    [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
+    \App\Models\Tenant::query()->whereKey($point->tenant_id)->update(['camera_photos_staff_enabled' => true]);
+    $employee = User::factory()->create(['tenant_id' => $point->tenant_id, 'role' => User::ROLE_EMPLOYEE]);
+    $jpeg = "\xFF\xD8\xFF\xE0".random_bytes(32)."\xFF\xD9";
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => 'p0003.wpx',
+        'photo' => UploadedFile::fake()->createWithContent('p0003.wpx', boxCameraSeal($jpeg, $photoKey)),
+    ], ['X-WinProx-Camera-Key' => $cameraKey])->assertCreated();
+
+    $photo = CameraPhoto::query()->withoutGlobalScopes()->sole();
+    $this->actingAs($employee)->get(route('cameras.photos.show', $photo))->assertOk();
+
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($employee)->test(BoxPhotos::class, ['cameraId' => $photo->camera_id])
+        ->call('showPhotos')
+        ->assertSee('wire:key="box-photo-'.$photo->id.'"', false)
+        ->call('deletePhotos')
+        ->assertForbidden();
+    expect(CameraPhoto::query()->withoutGlobalScopes()->count())->toBe(1);
+});

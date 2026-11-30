@@ -13,7 +13,9 @@
         "kind_unit": "Lokaal",
         "kind_clock": "Prikklok",
         "linked": "Gekoppeld",
-        "unlinked": "Niet gekoppeld"
+        "unlinked": "Niet gekoppeld",
+        "images_subtitle": "De beelden van deze camera.",
+        "back": "Terug naar Camera's"
     },
     "title": "Camera voor :name",
     "subtitle": "Foto's blijven op de kaart in het toestel. Alleen een beheerder ziet kopieën die hier binnenkomen.",

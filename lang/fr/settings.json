@@ -12,6 +12,8 @@
         "translations_hint": "Désactivé par défaut. Activé : WinProx traduit les noms et les textes dans les autres langues. Désactivé : tout reste dans la langue où vous l’avez écrit.",
         "photo_album_label": "Album photo",
         "photo_album_hint": "Les exécutants prennent des photos sur le QR de l'unité. Le lieu et le nom de l'unité sont indiqués. Dans Album photo vous les envoyez à une adresse. Les fichiers sont effacés après une semaine.",
+        "camera_photos_staff_label": "Les collaborateurs voient les images",
+        "camera_photos_staff_hint": "Activé : un collaborateur voit Caméras sous Lieux, seulement pour ses sites, et peut regarder les images. Relier et effacer restent pour l'administrateur.",
         "label_email": "E-mail",
         "label_phone": "Téléphone",
         "label_address": "Adresse",

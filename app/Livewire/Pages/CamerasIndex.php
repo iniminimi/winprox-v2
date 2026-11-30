@@ -84,6 +84,8 @@ class CamerasIndex extends Component
     {
         $onClock = $camera->clock_point_id !== null;
         $location = $onClock ? $camera->clockPoint?->location : $camera->unit?->location;
+        $viewer = auth()->user();
+        $manage = $viewer instanceof User && $viewer->can('update', $camera);
 
         return [
             'name' => $onClock
@@ -93,9 +95,11 @@ class CamerasIndex extends Component
                 'location' => $location?->name ?: $location?->address ?: '—',
                 'kind' => $onClock ? __('camera.index.kind_clock') : __('camera.index.kind_unit'),
             ]),
-            'href' => $onClock
-                ? route('time.clock-displays.pair', $camera->clock_point_id)
-                : ($camera->unit_id !== null ? route('cameras.show', $camera->unit_id) : null),
+            'href' => $manage
+                ? ($onClock
+                    ? route('time.clock-displays.pair', $camera->clock_point_id)
+                    : ($camera->unit_id !== null ? route('cameras.show', $camera->unit_id) : null))
+                : route('cameras.images', $camera),
             'linked' => $camera->isLinked(),
         ];
     }

@@ -13,7 +13,9 @@
         "kind_unit": "Room",
         "kind_clock": "Clock",
         "linked": "Linked",
-        "unlinked": "Not linked"
+        "unlinked": "Not linked",
+        "images_subtitle": "The photos from this camera.",
+        "back": "Back to Cameras"
     },
     "title": "Camera for :name",
     "subtitle": "Photos stay on the card in the device. Only an administrator sees copies that arrive here.",

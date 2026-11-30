@@ -1927,7 +1927,7 @@
             "actions": [
                 {
                     "label": "What is this screen?",
-                    "text": "These are the cameras of your organisation. A camera belongs to a room or to a clock.<br><br>Click a camera to open the photos, where they arrive."
+                    "text": "These are the cameras of your organisation. A camera belongs to a room or to a clock.<br><br>Click a camera to open the photos, where they arrive. An administrator turns on, under Settings at the organisation, that a staff member sees this too. She only sees the cameras of her locations and can view the photos."
                 },
                 {
                     "label": "Filter by location",

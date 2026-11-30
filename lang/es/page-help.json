@@ -1927,7 +1927,7 @@
             "actions": [
                 {
                     "label": "¿Qué es esta pantalla?",
-                    "text": "Aquí están las cámaras de su organización. Una cámara pertenece a una sala o a un reloj.<br><br>Pulse una cámara para abrir las fotos, en el lugar donde llegan."
+                    "text": "Aquí están las cámaras de su organización. Una cámara pertenece a una sala o a un reloj.<br><br>Pulse una cámara para abrir las fotos, en el lugar donde llegan. Un administrador activa, en Ajustes de la organización, que un empleado también lo vea. Ese solo ve las cámaras de sus sedes y puede ver las imágenes."
                 },
                 {
                     "label": "Filtrar por sede",

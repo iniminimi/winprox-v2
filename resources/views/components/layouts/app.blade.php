@@ -529,7 +529,7 @@
                                 && (request()->query('section') === 'categories' || request()->filled('edit_category'));
                             $locationsActive = request()->routeIs('locations.index') && ! $categoriesActive;
                             $unitsActive = request()->routeIs('units.index');
-                            $camerasActive = request()->routeIs('cameras.index');
+                            $camerasActive = request()->routeIs('cameras.index') || request()->routeIs('cameras.images');
                             $showPhotoAlbumNavItem = $showPhotoAlbumNav
                                 && ($authUser?->can('viewAny', \App\Models\UnitAlbumPhoto::class) ?? false);
                             $placesGroupActive = request()->routeIs('locations.*')

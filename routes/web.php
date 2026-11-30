@@ -82,6 +82,7 @@ use App\Livewire\Esg\IndicatorsIndex as EsgIndicatorsIndex;
 use App\Livewire\Esg\MeasurementsIndex as EsgMeasurementsIndex;
 use App\Livewire\Esg\PointHistory as EsgPointHistory;
 use App\Livewire\Iot\Index as IotIndex;
+use App\Livewire\Cameras\Images as CameraImages;
 use App\Livewire\Cameras\Show as CameraShow;
 use App\Http\Controllers\Sense\SenseReadingExportController;
 use App\Http\Controllers\Sense\SenseReadingPrintController;
@@ -557,6 +558,7 @@ Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
         Route::get('/locations/{location}/qr-pack', LocationQrPackDownloadController::class)->name('locations.qr-pack');
         Route::get('/units', UnitsIndex::class)->name('units.index');
         Route::get('/cameras', CamerasIndex::class)->name('cameras.index');
+        Route::get('/cameras/{camera}/images', CameraImages::class)->name('cameras.images');
             Route::get('/units/{unit}/screen', ScreenPair::class)->name('screens.pair');
             Route::get('/units/{unit}/screen/readings', SenseReadings::class)->name('screens.sense');
             Route::get('/units/{unit}/screen/readings/export', SenseReadingExportController::class)->name('screens.sense.export');

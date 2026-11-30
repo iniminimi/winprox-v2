@@ -8,6 +8,7 @@ use App\Actions\Qr\RenderBrandedQrStickerPreviewAction;
 use App\Http\Requests\Auth\UpdateTenantLoginAlertRequest;
 use App\Actions\Settings\UpdateTenantEmployeesMayManageLocationsAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayViewOtherPresenceAction;
+use App\Actions\Settings\UpdateTenantCameraPhotosStaffAction;
 use App\Actions\Settings\UpdateTenantPhotoAlbumAction;
 use App\Actions\Settings\UpdateTenantTranslationsAction;
 use App\Actions\Settings\UpdateUserNotifyOnNewIssueEmailAction;
@@ -127,6 +128,8 @@ class Settings extends Component
 
     public bool $photoAlbumEnabled = false;
 
+    public bool $cameraPhotosStaffEnabled = false;
+
     public bool $translationsEnabled = false;
 
     public bool $employeesMayManageLocations = false;
@@ -213,6 +216,7 @@ class Settings extends Component
         $this->uiTheme = $user->uiThemeEnum()->value;
         $this->notifyOnNewIssueEmail = (bool) $user->notify_on_new_issue_email;
         $this->photoAlbumEnabled = (bool) $tenant->photo_album_enabled;
+        $this->cameraPhotosStaffEnabled = $tenant->cameraPhotosStaffEnabled();
         $this->translationsEnabled = $tenant->translationsEnabled();
         $this->employeesMayManageLocations = $tenant->employeesMayManageLocations();
         $this->employeesMayViewOtherLocationsPresence = $tenant->employeesMayViewOtherLocationsPresence();
@@ -1133,6 +1137,26 @@ class Settings extends Component
         }
 
         $this->photoAlbumEnabled = (bool) $updated->photo_album_enabled;
+    }
+
+    public function updatedCameraPhotosStaffEnabled(bool $value, UpdateTenantCameraPhotosStaffAction $update): void
+    {
+        $tenant = $this->resolveTenant();
+        if (! $tenant instanceof Tenant) {
+            return;
+        }
+
+        $this->authorize('manageOrganisation', $tenant);
+
+        try {
+            $updated = $update->handle($tenant, $value, (int) auth()->id());
+        } catch (\InvalidArgumentException) {
+            $this->cameraPhotosStaffEnabled = false;
+
+            return;
+        }
+
+        $this->cameraPhotosStaffEnabled = $updated->cameraPhotosStaffEnabled();
     }
 
     public function updatedBackofficePhoneLogin(bool $value, DecideTenantPhoneLoginAction $decide): void

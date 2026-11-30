@@ -1927,7 +1927,7 @@
             "actions": [
                 {
                     "label": "Che cos’è questa schermata?",
-                    "text": "Qui ci sono le telecamere della vostra organizzazione. Una telecamera appartiene a un locale o a un timbratore.<br><br>Fate clic su una telecamera per aprire le foto, nel punto in cui arrivano."
+                    "text": "Qui ci sono le telecamere della vostra organizzazione. Una telecamera appartiene a un locale o a un timbratore.<br><br>Fate clic su una telecamera per aprire le foto, nel punto in cui arrivano. Un amministratore attiva, in Impostazioni dell'organizzazione, che un collaboratore lo veda anche. Quello vede solo le telecamere delle sue sedi e può vedere le immagini."
                 },
                 {
                     "label": "Filtra per sede",

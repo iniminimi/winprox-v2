@@ -12,6 +12,8 @@
         "translations_hint": "Standaard uit. Aan: WinProx vertaalt namen en teksten naar de andere talen. Uit: alles blijft in de taal waarin u het schrijft.",
         "photo_album_label": "Fotoalbum",
         "photo_album_hint": "Uitvoerders maken foto's op de unit-QR. Locatie en unitnaam staan erbij. In Fotoalbum mailt u die naar een adres. De bestanden worden na een week gewist.",
+        "camera_photos_staff_label": "Medewerkers zien camerabeelden",
+        "camera_photos_staff_hint": "Aan: een medewerker ziet Camera's onder Plaatsen, alleen voor haar locaties, en kan de beelden bekijken. Koppelen en wissen blijft voor de beheerder.",
         "label_email": "E-mail",
         "label_phone": "Telefoon",
         "label_address": "Adres",

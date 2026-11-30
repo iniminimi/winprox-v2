@@ -18,8 +18,8 @@ use Livewire\WithPagination;
 
 /**
  * Foto's van de camera in de doos van een klokscherm (bij een Clock Point of
- * een Unit). Alleen een beheerder vraagt ze op en bekijkt ze; beide komen in
- * de audit (zie de Actions).
+ * een Unit). Bekijken mag wie de beelden mag zien; wissen blijft voor de
+ * beheerder. Opzoeken en bekijken komen in de audit (zie de Actions).
  */
 class BoxPhotos extends Component
 {
@@ -48,7 +48,7 @@ class BoxPhotos extends Component
     public function mount(int $cameraId): void
     {
         $this->cameraId = $cameraId;
-        $this->authorize('update', $this->camera());
+        $this->authorize('viewPhotos', $this->camera());
     }
 
     /**
@@ -83,7 +83,7 @@ class BoxPhotos extends Component
     public function showPhotos(SearchBoxCameraPhotosAction $search): void
     {
         $camera = $this->camera();
-        $this->authorize('requestPhotos', $camera);
+        $this->authorize('viewPhotos', $camera);
         $this->validate(SearchBoxCameraPhotosRequest::fieldRules());
 
         $from = $until = null;
@@ -130,7 +130,7 @@ class BoxPhotos extends Component
 
     public function openPhoto(int $photoId): void
     {
-        $this->authorize('requestPhotos', $this->camera());
+        $this->authorize('viewPhotos', $this->camera());
         $this->openPhotoId = $photoId;
     }
 
@@ -142,7 +142,8 @@ class BoxPhotos extends Component
     public function render(ListCameraPhotosAction $list, ListBoxCameraPhotoHoursAction $hours): \Illuminate\View\View
     {
         $camera = $this->camera();
-        $canSee = auth()->user()?->can('requestPhotos', $camera) ?? false;
+        $canSee = auth()->user()?->can('viewPhotos', $camera) ?? false;
+        $canDelete = auth()->user()?->can('requestPhotos', $camera) ?? false;
         $days = $canSee ? $hours->handle($camera) : [];
         $dayHours = $days[$this->photoDate] ?? [];
         $photos = $canSee && $this->shown
@@ -157,6 +158,7 @@ class BoxPhotos extends Component
         return view('livewire.cameras.box-photos', [
             'camera' => $camera,
             'canSee' => $canSee,
+            'canDelete' => $canDelete,
             'days' => array_keys($days),
             'fromOptions' => array_map(self::hourStart(...), $dayHours),
             'untilOptions' => array_map(self::hourEnd(...), $dayHours),

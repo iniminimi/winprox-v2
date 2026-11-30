@@ -12,6 +12,8 @@
         "translations_hint": "Off by default. On: WinProx translates names and texts into the other languages. Off: everything stays in the language you wrote it in.",
         "photo_album_label": "Photo album",
         "photo_album_hint": "Workers take photos on the unit QR. The location and unit name are shown. In Photo album you email them to an address. The files are deleted after a week.",
+        "camera_photos_staff_label": "Staff can view camera photos",
+        "camera_photos_staff_hint": "On: a staff member sees Cameras under Places, only for her locations, and can view the photos. Pairing and deleting stay with the administrator.",
         "label_email": "Email",
         "label_phone": "Phone",
         "label_address": "Address",

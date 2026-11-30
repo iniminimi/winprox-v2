@@ -15,17 +15,25 @@ class CameraPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $this->allowed($user);
+        return $this->canBrowse($user);
+    }
+
+    /** Beelden bekijken, locatiegebonden. Beheer altijd; een medewerker alleen als de organisatie dat aanzet. */
+    public function viewPhotos(User $user, Camera $camera): bool
+    {
+        return $this->canBrowse($user)
+            && $this->sameTenant($camera->tenant_id)
+            && $this->placeAllowed($user, $camera);
     }
 
     public function create(User $user): bool
     {
-        return $this->viewAny($user);
+        return $this->canManage($user);
     }
 
     public function update(User $user, Camera $camera): bool
     {
-        return $this->viewAny($user)
+        return $this->canManage($user)
             && $this->sameTenant($camera->tenant_id)
             && $this->placeAllowed($user, $camera);
     }
@@ -34,11 +42,8 @@ class CameraPolicy
     {
         $photo->loadMissing('camera');
 
-        return $this->viewAny($user)
-            && $this->sameTenant($photo->tenant_id)
-            && $photo->camera !== null
-            && $this->placeAllowed($user, $photo->camera)
-            && (! $photo->camera->isBox() || $user->isAdmin());
+        return $photo->camera !== null
+            && $this->viewPhotos($user, $photo->camera);
     }
 
     /** Foto's van de camera in de doos: alleen een beheerder van de tenant, geen superuser. */
@@ -48,7 +53,7 @@ class CameraPolicy
             && $this->update($user, $camera);
     }
 
-    private function allowed(User $user): bool
+    private function canManage(User $user): bool
     {
         $tenant = $this->tenant($user);
         if ($tenant === null || CheckmateMode::isActive($tenant)) {
@@ -60,6 +65,19 @@ class CameraPolicy
         }
 
         return $user->isAdmin();
+    }
+
+    private function canBrowse(User $user): bool
+    {
+        if ($this->canManage($user)) {
+            return true;
+        }
+
+        $tenant = $this->tenant($user);
+
+        return $tenant !== null
+            && $tenant->cameraPhotosStaffEnabled()
+            && $user->isEmployee();
     }
 
     private function placeAllowed(User $user, Camera $camera): bool

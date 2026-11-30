@@ -13,7 +13,9 @@
         "kind_unit": "Sala",
         "kind_clock": "Reloj",
         "linked": "Vinculada",
-        "unlinked": "Sin vincular"
+        "unlinked": "Sin vincular",
+        "images_subtitle": "Las imágenes de esta cámara.",
+        "back": "Volver a Cámaras"
     },
     "title": "Cámara de :name",
     "subtitle": "Las fotos se quedan en la tarjeta del aparato. Solo un administrador ve las copias que llegan aquí.",
