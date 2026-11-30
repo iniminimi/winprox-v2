@@ -20,6 +20,12 @@
     "title": "Camera voor :name",
     "subtitle": "Foto's blijven op de kaart in het toestel. Alleen een beheerder ziet kopieën die hier binnenkomen.",
     "back": "Terug naar Units",
+    "box_page": {
+        "subtitle": "De camera zit in de doos van het klokscherm. Ze fotografeert alleen als er een mens in beeld komt en stuurt die foto's versleuteld naar WinProx. Alleen een beheerder bekijkt ze.",
+        "camera_id": "Camera-ID",
+        "pair_hint": "De camera koppelt zich via het klokscherm in dezelfde doos. Koppel eerst het scherm aan dit lokaal; daarna geeft het scherm de camera zelf wifi en een koppeling.",
+        "to_screen": "Naar het scherm"
+    },
     "forward": {
         "title": "Doorsturen",
         "hint": "Uit: de foto's blijven alleen op de kaart. Aan: het toestel mag kopieën sturen als er wifi is.",

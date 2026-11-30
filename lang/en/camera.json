@@ -20,6 +20,12 @@
     "title": "Camera for :name",
     "subtitle": "Photos stay on the card in the device. Only an administrator sees copies that arrive here.",
     "back": "Back to Units",
+    "box_page": {
+        "subtitle": "The camera sits in the box of the clock screen. It only takes photos when a person comes into view and sends them encrypted to WinProx. Only an administrator views them.",
+        "camera_id": "Camera ID",
+        "pair_hint": "The camera pairs through the clock screen in the same box. First pair the screen with this room; the screen then gives the camera Wi-Fi and a pairing by itself.",
+        "to_screen": "Go to the screen"
+    },
     "forward": {
         "title": "Forwarding",
         "hint": "Off: photos stay on the card only. On: the device may send copies when there is Wi-Fi.",

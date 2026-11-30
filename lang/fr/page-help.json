@@ -1833,7 +1833,7 @@
                     "text": "Activez <strong>Sense</strong> s’il s’agit d’un D1S. L’écran mesure alors la température, l’humidité, le CO₂ et la qualité de l’air. Laissez éteint pour un D1. Le même interrupteur se trouve sur un local, via Écran. La carte noire n’appartient qu’à cet écran. Pour la température et l’humidité, faites glisser ou saisissez le bas, la cible et le haut, ou choisissez Hiver ou Été. Le 1er mai cela passe tout seul à l’été, le 1er octobre à l’hiver. La cible est seulement un repère. Le CO₂ demande attention au-dessus de la limite. L’indice VOC passe du vert au rouge ; l’attention suit seulement si une valeur haute dure une demi-heure. Une valeur hors limite reste sur l’accueil jusqu’à ce que la dernière mesure ait 12 heures. Ensuite, il indique qu’il n’y a pas de mesure. Sense désactivé cache la carte et arrête l’attention à l’accueil ; les repères restent enregistrés. Aucun signalement ni tâche n’est créé. <strong>Mesures</strong> ouvre les valeurs enregistrées de cet écran. Vous choisissez une période de 31 jours au plus et les téléchargez. Sous la carte, vous choisissez la langue des mots sur l’écran."
                 },
                 {
-                    "label": "Dissocier",
+                    "label": "Détacher",
                     "text": "Rompt l'association : l'écran ne peut plus afficher de QR valides et repasse en mode association. Le display_id est conservé pour la piste d'audit."
                 },
                 {
@@ -1943,24 +1943,20 @@
             "title": "Aide — Caméra",
             "actions": [
                 {
-                    "label": "Quel est cet écran ?",
-                    "text": "Une caméra pour ce local. Les photos restent sur la carte dans l’appareil. Si vous activez le <strong>transfert</strong>, l’appareil peut envoyer des copies lorsqu’il y a du Wi-Fi. Seul un administrateur voit ces copies. Aucun signalement ni tâche n’est créé."
+                    "label": "Qu'est-ce que cet écran ?",
+                    "text": "La caméra de ce local se trouve dans le boîtier de l'écran de pointage. Elle ne prend des photos que lorsqu'une personne apparaît, et seulement pendant les heures de l'écran. Chaque photo part aussitôt chiffrée vers WinProx et est conservée une semaine. Seul un administrateur peut les voir, et c'est journalisé."
                 },
                 {
-                    "label": "Transfert",
-                    "text": "<strong>Transfert désactivé</strong> laisse les photos uniquement sur la carte. <strong>Transfert activé</strong> permet à l’appareil d’envoyer des copies. Vous pouvez le couper plus tard. Les photos déjà arrivées restent jusqu’à leur expiration."
-                },
-                {
-                    "label": "Coupler",
-                    "text": "<strong>Générer un code de couplage</strong> crée un code à usage unique. La caméra n’a pas d’écran. <strong>Envoyer à la caméra</strong> met le code sur la caméra branchée à cet ordinateur. La demande apparaît ici. Confirmez seulement si vous êtes sûr que c’est votre appareil. La clé va uniquement à l’appareil, pas sur cet écran."
-                },
-                {
-                    "label": "Détacher",
-                    "text": "Détacher arrête le transfert. Cet appareil ne peut plus envoyer de copies. Les photos déjà dans WinProx restent jusqu’à leur expiration. La carte dans l’appareil n’est pas touchée."
+                    "label": "Association",
+                    "text": "Vous n'associez pas la caméra ici. Associez l'écran de pointage à ce local ; l'écran donne ensuite lui-même le Wi-Fi et l'association à la caméra du même boîtier. <strong>Vers l'écran</strong> vous y mène."
                 },
                 {
                     "label": "Photos",
-                    "text": "Seules les copies arrivées figurent ici, les plus récentes d’abord. Touchez une photo pour l’agrandir. Une liste vide signifie que la caméra garde les photos sur la carte. Les copies restent 30 jours."
+                    "text": "Choisissez un jour et des heures ; les listes ne montrent que les moments avec des photos. Survolez une photo pour voir la date et l'heure, cliquez pour l'agrandir. <strong>Supprimer les photos</strong> efface toutes les photos de cette caméra de WinProx."
+                },
+                {
+                    "label": "Détacher",
+                    "text": "Détacher retire la caméra de ce local. Elle n'envoie plus de photos jusqu'à ce que l'écran l'associe à nouveau."
                 }
             ]
         },

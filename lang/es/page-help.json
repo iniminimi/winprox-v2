@@ -1940,23 +1940,19 @@
             "actions": [
                 {
                     "label": "¿Qué es esta pantalla?",
-                    "text": "Una cámara para esta sala. Las fotos se quedan en la tarjeta del aparato. Si activa el <strong>reenvío</strong>, el aparato puede enviar copias cuando hay wifi. Solo un administrador ve esas copias. No se crea ningún aviso ni tarea."
-                },
-                {
-                    "label": "Reenvío",
-                    "text": "<strong>Reenvío desactivado</strong> deja las fotos solo en la tarjeta. <strong>Reenvío activado</strong> permite al aparato enviar copias. Puede desactivarlo más tarde. Las fotos que ya llegaron siguen hasta que caduquen."
+                    "text": "La cámara de esta sala está en la caja de la pantalla de fichaje. Solo hace fotos cuando una persona entra en el encuadre, y solo dentro del horario de la pantalla. Cada foto va cifrada a WinProx al instante y se guarda una semana. Solo un administrador puede verlas, y queda registrado."
                 },
                 {
                     "label": "Vincular",
-                    "text": "<strong>Generar código de vinculación</strong> crea un código de un solo uso. La cámara no tiene pantalla. <strong>Enviar a la cámara</strong> pone el código en la cámara conectada a este ordenador. La solicitud aparece aquí. Confirme solo si está seguro de que es su aparato. La clave va solo al aparato, no a esta pantalla."
-                },
-                {
-                    "label": "Desvincular",
-                    "text": "Desvincular detiene el reenvío. Este aparato ya no puede enviar copias. Las fotos que ya están en WinProx siguen hasta que caduquen. La tarjeta del aparato no se toca."
+                    "text": "La cámara no se vincula aquí. Vincule la pantalla de fichaje a esta sala; la pantalla da después por sí misma wifi y la vinculación a la cámara de la misma caja. <strong>Ir a la pantalla</strong> le lleva allí."
                 },
                 {
                     "label": "Fotos",
-                    "text": "Aquí solo aparecen las copias que llegaron, la más reciente primero. Toque una foto para verla más grande. Una lista vacía significa que la cámara guarda las fotos en la tarjeta. Las copias se conservan 30 días."
+                    "text": "Elija un día y unas horas; las listas solo muestran momentos con fotos. Pase el ratón sobre una foto para ver la fecha y la hora, haga clic para ampliarla. <strong>Eliminar fotos</strong> borra todas las fotos de esta cámara de WinProx."
+                },
+                {
+                    "label": "Desvincular",
+                    "text": "Desvincular quita la cámara de esta sala. Ya no envía fotos hasta que la pantalla la vuelva a vincular."
                 }
             ]
         },

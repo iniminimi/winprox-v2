@@ -121,6 +121,8 @@ class Show extends Component
         return view('livewire.cameras.show', [
             'unit' => $this->unit(),
             'camera' => $camera,
+            // Oude losse camera (kaart, code over USB) die echt gekoppeld is; anders de camera in de doos.
+            'legacy' => ! $camera->isBox() && $camera->isLinked(),
             'cameraAtClock' => PlacedOnClockPoint::current()->camera($camera),
             'cameraSerial' => app(ResolveHardwareDeviceByMacAction::class)->handle($camera->device_hint)?->serial_number,
             'pendingClaim' => $camera->claims()->activePending()->latest('id')->first(),

@@ -3,7 +3,7 @@
         <div class="wp-grow wp-stack-tight">
             <x-wp-page-head-title
                 :title="__('camera.title', ['name' => $unit->localizedName()])"
-                :subtitle="__('camera.subtitle')"
+                :subtitle="$legacy ? __('camera.subtitle') : __('camera.box_page.subtitle')"
                 help-page="cameras.show"
             />
             <p>
@@ -18,14 +18,40 @@
         <div class="wp-flash wp-flash--success">{{ session('camera_flash') }}</div>
     @endif
 
-    @unless ($camera->isBox())
+    @unless ($legacy)
+        {{-- Camera in de doos van het klokscherm: koppelt zich via dat scherm. --}}
+        @if ($camera->isBox() && $camera->isLinked())
+            <x-wp-settings-section :title="__('camera.linked.title')">
+                <p class="wp-muted">{{ __('camera.box_page.camera_id') }}: <strong>{{ $camera->shortId() }}</strong></p>
+                <p class="wp-muted">
+                    {{ __('camera.linked.paired_at') }}: {{ $camera->paired_at?->timezone(config('app.timezone'))->format('d/m/Y H:i') }}
+                </p>
+                <p class="wp-muted">
+                    {{ __('camera.linked.last_seen') }}: {{ $camera->last_seen_at?->timezone(config('app.timezone'))->format('d/m/Y H:i') ?? '—' }}
+                </p>
+                <div class="wp-cluster">
+                    <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmUnlink', true)">
+                        {{ __('camera.linked.unlink') }}
+                    </button>
+                </div>
+            </x-wp-settings-section>
+            <livewire:cameras.box-photos :camera-id="$camera->id" :key="'box-photos-'.$camera->id" />
+        @else
+            <x-wp-settings-section :title="__('camera.code.title')">
+                <p class="wp-muted">{{ __('camera.box_page.pair_hint') }}</p>
+                <div class="wp-cluster">
+                    <a href="{{ route('screens.pair', $unit) }}" class="btn btn--primary btn--sm">{{ __('camera.box_page.to_screen') }}</a>
+                </div>
+            </x-wp-settings-section>
+        @endif
+    @else
+    {{-- Oude losse camera (met kaart, gekoppeld via code over USB): blijft werken zoals vroeger. --}}
     <x-wp-settings-section :title="__('camera.forward.title')">
         <p class="wp-muted">{{ __('camera.forward.hint') }}</p>
         <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $camera->forwarding_enabled, 'btn--ghost' => ! $camera->forwarding_enabled]) wire:click="toggleForwarding">
             {{ $camera->forwarding_enabled ? __('camera.forward.on') : __('camera.forward.off') }}
         </button>
     </x-wp-settings-section>
-    @endunless
 
     <x-wp-settings-section :title="__('camera.code.title')">
         @php
@@ -96,9 +122,6 @@
         </x-wp-settings-section>
     @endif
 
-    @if ($camera->isBox() && $camera->isLinked())
-        <livewire:cameras.box-photos :camera-id="$camera->id" :key="'box-photos-'.$camera->id" />
-    @else
     <x-wp-settings-section :title="__('camera.photos.title')">
         @if ($photos->isEmpty())
             <p class="wp-muted">{{ __('camera.photos.empty') }}</p>
@@ -119,7 +142,7 @@
             @endif
         @endif
     </x-wp-settings-section>
-    @endif
+    @endunless
 
     @if ($confirmUnlink)
         <x-wp-modal closeMethod="closeUnlink" aria-labelledby="camera-unlink-title">

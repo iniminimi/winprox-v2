@@ -20,6 +20,12 @@
     "title": "Cámara de :name",
     "subtitle": "Las fotos se quedan en la tarjeta del aparato. Solo un administrador ve las copias que llegan aquí.",
     "back": "Volver a Unidades",
+    "box_page": {
+        "subtitle": "La cámara está en la caja de la pantalla de fichaje. Solo hace fotos cuando una persona entra en el encuadre y las envía cifradas a WinProx. Solo un administrador puede verlas.",
+        "camera_id": "ID de la cámara",
+        "pair_hint": "La cámara se vincula a través de la pantalla de fichaje de la misma caja. Vincule primero la pantalla a esta sala; después la pantalla da a la cámara wifi y la vinculación por sí misma.",
+        "to_screen": "Ir a la pantalla"
+    },
     "forward": {
         "title": "Reenvío",
         "hint": "Desactivado: las fotos se quedan solo en la tarjeta. Activado: el aparato puede enviar copias si hay wifi.",

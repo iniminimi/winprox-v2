@@ -20,6 +20,12 @@
     "title": "Caméra pour :name",
     "subtitle": "Les photos restent sur la carte dans l’appareil. Seul un administrateur voit les copies qui arrivent ici.",
     "back": "Retour aux unités",
+    "box_page": {
+        "subtitle": "La caméra se trouve dans le boîtier de l'écran de pointage. Elle ne prend des photos que lorsqu'une personne apparaît et les envoie chiffrées à WinProx. Seul un administrateur peut les voir.",
+        "camera_id": "ID de la caméra",
+        "pair_hint": "La caméra s'associe via l'écran de pointage du même boîtier. Associez d'abord l'écran à ce local ; l'écran donne ensuite lui-même le Wi-Fi et l'association à la caméra.",
+        "to_screen": "Vers l'écran"
+    },
     "forward": {
         "title": "Transfert",
         "hint": "Désactivé : les photos restent uniquement sur la carte. Activé : l’appareil peut envoyer des copies s’il y a du Wi-Fi.",

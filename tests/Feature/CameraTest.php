@@ -43,10 +43,12 @@ it('koppelt een camera en bewaart een kopie alleen als doorsturen aan staat', fu
         ->test(Show::class, ['unit' => $unit])
         ->assertSee('Inkomhal')
         ->assertDontSee('wpcam_')
-        ->call('issueCode')
-        ->assertSee(__('camera.code.hint'), false)
-        ->assertSee('data-wp-camera-pair-send', false)
-        ->assertDontSee(__('screen.code.hint'), false);
+        // Zonder gekoppelde camera: uitleg dat de camera in de doos via het scherm koppelt.
+        ->assertSee(__('camera.box_page.pair_hint'), false)
+        ->assertSee(route('screens.pair', $unit), false)
+        ->assertDontSee('wire:click="toggleForwarding"', false)
+        // Een oude losse camera kan nog met een code koppelen (API blijft werken).
+        ->call('issueCode');
 
     $code = $page->get('pairingCode');
     expect($code)->toHaveLength(8);

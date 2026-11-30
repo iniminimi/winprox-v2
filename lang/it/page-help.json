@@ -1939,24 +1939,20 @@
             "title": "Aiuto — Telecamera",
             "actions": [
                 {
-                    "label": "Che cos’è questa schermata?",
-                    "text": "Una telecamera per questo locale. Le foto restano sulla scheda nell’apparecchio. Se accendete l’<strong>inoltro</strong>, l’apparecchio può inviare copie quando c’è il Wi-Fi. Solo un amministratore vede quelle copie. Non nasce nessuna segnalazione né attività."
+                    "label": "Che cos'è questa schermata?",
+                    "text": "La telecamera di questo locale si trova nella scatola dello schermo di timbratura. Scatta foto solo quando una persona entra nell'inquadratura, e solo negli orari dello schermo. Ogni foto va subito cifrata a WinProx e resta una settimana. Solo un amministratore può vederle, e viene registrato."
                 },
                 {
-                    "label": "Inoltro",
-                    "text": "<strong>Inoltro spento</strong> lascia le foto solo sulla scheda. <strong>Inoltro acceso</strong> permette all’apparecchio di inviare copie. Potete spegnerlo più tardi. Le foto già arrivate restano finché non scadono."
-                },
-                {
-                    "label": "Collegare",
-                    "text": "<strong>Genera codice di collegamento</strong> crea un codice usa e getta. La telecamera non ha uno schermo. <strong>Invia alla telecamera</strong> mette il codice sulla telecamera collegata a questo computer. La richiesta compare qui. Confermate solo se siete sicuri che sia il vostro apparecchio. La chiave va solo all’apparecchio, non su questa schermata."
-                },
-                {
-                    "label": "Scollegare",
-                    "text": "Scollegare ferma l’inoltro. Questo apparecchio non può più inviare copie. Le foto già in WinProx restano finché non scadono. La scheda nell’apparecchio non viene toccata."
+                    "label": "Associare",
+                    "text": "La telecamera non si associa qui. Associa lo schermo di timbratura a questo locale; lo schermo dà poi da solo alla telecamera nella stessa scatola il Wi-Fi e l'associazione. <strong>Vai allo schermo</strong> ti porta lì."
                 },
                 {
                     "label": "Foto",
-                    "text": "Qui compaiono solo le copie arrivate, la più recente per prima. Toccate una foto per ingrandirla. Un elenco vuoto significa che la telecamera tiene le foto sulla scheda. Le copie restano 30 giorni."
+                    "text": "Scegli un giorno e delle ore; gli elenchi mostrano solo i momenti con foto. Passa il mouse su una foto per vedere data e ora, clicca per ingrandirla. <strong>Elimina foto</strong> cancella da WinProx tutte le foto di questa telecamera."
+                },
+                {
+                    "label": "Scollegare",
+                    "text": "Scollegare toglie la telecamera da questo locale. Non invia più foto finché lo schermo non la associa di nuovo."
                 }
             ]
         },

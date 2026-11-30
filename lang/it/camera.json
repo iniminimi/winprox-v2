@@ -20,6 +20,12 @@
     "title": "Telecamera per :name",
     "subtitle": "Le foto restano sulla scheda nell’apparecchio. Solo un amministratore vede le copie che arrivano qui.",
     "back": "Torna alle unità",
+    "box_page": {
+        "subtitle": "La telecamera si trova nella scatola dello schermo di timbratura. Scatta foto solo quando una persona entra nell'inquadratura e le invia cifrate a WinProx. Solo un amministratore può vederle.",
+        "camera_id": "ID telecamera",
+        "pair_hint": "La telecamera si associa tramite lo schermo di timbratura nella stessa scatola. Associa prima lo schermo a questo locale; poi lo schermo dà da solo alla telecamera il Wi-Fi e l'associazione.",
+        "to_screen": "Vai allo schermo"
+    },
     "forward": {
         "title": "Inoltro",
         "hint": "Spento: le foto restano solo sulla scheda. Acceso: l’apparecchio può inviare copie se c’è il Wi-Fi.",

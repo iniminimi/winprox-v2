@@ -1940,23 +1940,19 @@
             "actions": [
                 {
                     "label": "Wat is dit scherm?",
-                    "text": "Een camera bij dit lokaal. De foto’s blijven op de kaart in het toestel. Als u <strong>Doorsturen</strong> aanzet, mag het toestel kopieën sturen wanneer er wifi is. Alleen een beheerder ziet die kopieën. Er komt geen melding en geen taak."
-                },
-                {
-                    "label": "Doorsturen",
-                    "text": "<strong>Doorsturen uit</strong> laat de foto’s alleen op de kaart. <strong>Doorsturen aan</strong> laat het toestel kopieën sturen. U kunt dat later weer uitzetten. Foto’s die al binnen zijn, blijven tot ze verlopen."
+                    "text": "De camera bij dit lokaal zit in de doos van het klokscherm. Ze fotografeert alleen als er een mens in beeld komt, en alleen binnen de schermuren. Elke foto gaat meteen versleuteld naar WinProx en blijft een week. Alleen een beheerder bekijkt ze, en dat wordt gelogd."
                 },
                 {
                     "label": "Koppelen",
-                    "text": "<strong>Genereer koppelcode</strong> maakt een eenmalige code. De camera heeft geen scherm. <strong>Stuur naar de camera</strong> zet de code op de camera die aan deze computer hangt. De aanvraag verschijnt hier. Bevestig pas als u zeker weet dat het uw toestel is. De sleutel gaat alleen naar het toestel, niet naar dit scherm."
+                    "text": "U koppelt de camera niet hier. Koppel het klokscherm aan dit lokaal; het scherm geeft de camera in dezelfde doos dan zelf wifi en een koppeling. <strong>Naar het scherm</strong> brengt u daarheen."
+                },
+                {
+                    "label": "Foto's",
+                    "text": "Kies een dag en uren; de lijsten tonen alleen momenten waarop er foto's zijn. Met de muis op een foto ziet u datum en uur, een klik opent ze groot. <strong>Verwijder foto's</strong> wist alle foto's van deze camera uit WinProx."
                 },
                 {
                     "label": "Loskoppelen",
-                    "text": "Loskoppelen stopt het doorsturen. Dit toestel kan geen kopieën meer sturen. Foto’s die al in WinProx staan, blijven tot ze verlopen. De kaart in het toestel blijft onaangeroerd."
-                },
-                {
-                    "label": "Foto’s",
-                    "text": "Hier staan alleen kopieën die zijn aangekomen, de nieuwste eerst. Tik op een foto om ze groter te zien. Een lege lijst betekent dat de camera de foto’s op de kaart houdt. Kopieën blijven 30 dagen."
+                    "text": "Loskoppelen haalt de camera van dit lokaal. Ze stuurt dan geen foto's meer, tot het scherm ze opnieuw koppelt."
                 }
             ]
         },

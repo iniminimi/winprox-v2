@@ -20,6 +20,12 @@
     "title": "Kamera für :name",
     "subtitle": "Fotos bleiben auf der Karte im Gerät. Nur ein Administrator sieht Kopien, die hier ankommen.",
     "back": "Zurück zu Units",
+    "box_page": {
+        "subtitle": "Die Kamera sitzt im Gehäuse des Stempelbildschirms. Sie fotografiert nur, wenn eine Person ins Bild kommt, und sendet die Fotos verschlüsselt an WinProx. Nur ein Administrator sieht sie.",
+        "camera_id": "Kamera-ID",
+        "pair_hint": "Die Kamera koppelt sich über den Stempelbildschirm im selben Gehäuse. Koppeln Sie zuerst den Bildschirm mit diesem Raum; danach gibt der Bildschirm der Kamera selbst WLAN und eine Kopplung.",
+        "to_screen": "Zum Bildschirm"
+    },
     "forward": {
         "title": "Weiterleiten",
         "hint": "Aus: die Fotos bleiben nur auf der Karte. An: das Gerät darf Kopien senden, wenn WLAN da ist.",
