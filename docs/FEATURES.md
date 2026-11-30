@@ -1481,9 +1481,12 @@ binnen ~30–90 s dood.
   Upload op de Scherm-pagina met client-side vrije rechthoek
   (`wpCropImageFile`, `free: true`, langste zijde 480 px) + compressie — geen
   server-resize. `clock_display_images.clock_point_id NULL` = "toon op alle
-  klokschermen" van de tenant; het scherm krijgt eigen + globale beelden
-  (`queryForPoint` filtert expliciet op de tenant van het punt — de global
-  scope is inactief zonder sessie, bv. device-API). Sync: ping levert een
+  klokschermen" van de tenant: één gedeelde set. Het vinkje geldt bij het
+  toevoegen; foto's die er al stonden blijven van die klok. Het scherm krijgt
+  eerst de eigen beelden, daarna de globale (`queryForPoint`, expliciet op de
+  tenant van het punt — de global scope is inactief zonder sessie, bv.
+  device-API). Samen hooguit 12; eigen foto's vullen die plekken eerst. Sync:
+  ping levert een
   `album`-blok (`version`, `mode`, `windows`, `images[{id,url}]`); de versie
   wijzigt bij elke upload/delete/venster-wijziging → firmware downloadt
   ontbrekende beelden via HTTPS (public-disk URL's zoals issue-foto's), wist
