@@ -1,6 +1,20 @@
 {
     "open": "Telecamera",
     "linked_pill": "Telecamera",
+    "index": {
+        "title": "Telecamere",
+        "subtitle": "Tutte le telecamere della vostra organizzazione. Filtrate per sede, oppure aprite le foto.",
+        "filter_label": "Filtro:",
+        "location": "Sede",
+        "all_locations": "Tutte le sedi",
+        "count": ":count telecamere",
+        "empty": "Nessuna telecamera trovata.",
+        "meta": "Sede: :location, :kind",
+        "kind_unit": "Locale",
+        "kind_clock": "Timbratore",
+        "linked": "Collegata",
+        "unlinked": "Non collegata"
+    },
     "title": "Telecamera per :name",
     "subtitle": "Le foto restano sulla scheda nell’apparecchio. Solo un amministratore vede le copie che arrivano qui.",
     "back": "Torna alle unità",
@@ -44,7 +58,8 @@
         "date": "Giorno",
         "from": "Dalle",
         "until": "Alle",
-        "range_hint": "Scegli un giorno e una fascia oraria per vedere solo quelle foto. Lascia vuoto per mostrare tutte le foto conservate.",
+        "all_days": "Tutti i giorni",
+        "range_hint": "Sono elencati solo i giorni e le ore con foto. Scegli «Tutti i giorni» per vedere tutte le foto conservate.",
         "delete": "Elimina foto",
         "delete_body": "Tutte le foto di questa telecamera vengono rimosse da WinProx. Non si può annullare.",
         "errors": {

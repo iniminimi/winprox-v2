@@ -1,6 +1,20 @@
 {
     "open": "Camera",
     "linked_pill": "Camera",
+    "index": {
+        "title": "Camera's",
+        "subtitle": "Alle camera's van je organisatie. Filter op locatie, of klik om de foto's te openen.",
+        "filter_label": "Filter:",
+        "location": "Locatie",
+        "all_locations": "Alle locaties",
+        "count": ":count camera's",
+        "empty": "Geen camera's gevonden.",
+        "meta": "Locatie: :location, :kind",
+        "kind_unit": "Lokaal",
+        "kind_clock": "Prikklok",
+        "linked": "Gekoppeld",
+        "unlinked": "Niet gekoppeld"
+    },
     "title": "Camera voor :name",
     "subtitle": "Foto's blijven op de kaart in het toestel. Alleen een beheerder ziet kopieën die hier binnenkomen.",
     "back": "Terug naar Units",
@@ -44,7 +58,8 @@
         "date": "Dag",
         "from": "Van",
         "until": "Tot",
-        "range_hint": "Kies een dag en een tijdvenster om alleen die foto's te zien. Leeg laten toont alle bewaarde foto's.",
+        "all_days": "Alle dagen",
+        "range_hint": "Alleen dagen en uren met foto's staan in de lijst. Kies \"Alle dagen\" om alle bewaarde foto's te zien.",
         "delete": "Verwijder foto's",
         "delete_body": "Alle foto's van deze camera verdwijnen uit WinProx. Dit kan niet ongedaan gemaakt worden.",
         "errors": {

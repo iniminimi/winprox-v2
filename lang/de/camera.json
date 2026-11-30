@@ -1,6 +1,20 @@
 {
     "open": "Kamera",
     "linked_pill": "Kamera",
+    "index": {
+        "title": "Kameras",
+        "subtitle": "Alle Kameras Ihrer Organisation. Filtern Sie nach Standort, oder klicken Sie, um die Fotos zu öffnen.",
+        "filter_label": "Filter:",
+        "location": "Standort",
+        "all_locations": "Alle Standorte",
+        "count": ":count Kameras",
+        "empty": "Keine Kameras gefunden.",
+        "meta": "Standort: :location, :kind",
+        "kind_unit": "Raum",
+        "kind_clock": "Stechuhr",
+        "linked": "Gekoppelt",
+        "unlinked": "Nicht gekoppelt"
+    },
     "title": "Kamera für :name",
     "subtitle": "Fotos bleiben auf der Karte im Gerät. Nur ein Administrator sieht Kopien, die hier ankommen.",
     "back": "Zurück zu Units",
@@ -44,7 +58,8 @@
         "date": "Tag",
         "from": "Von",
         "until": "Bis",
-        "range_hint": "Wählen Sie einen Tag und ein Zeitfenster, um nur diese Fotos zu sehen. Leer lassen zeigt alle gespeicherten Fotos.",
+        "all_days": "Alle Tage",
+        "range_hint": "Nur Tage und Stunden mit Fotos stehen in der Liste. Wählen Sie „Alle Tage“, um alle gespeicherten Fotos zu sehen.",
         "delete": "Fotos löschen",
         "delete_body": "Alle Fotos dieser Kamera werden aus WinProx entfernt. Dies kann nicht rückgängig gemacht werden.",
         "errors": {

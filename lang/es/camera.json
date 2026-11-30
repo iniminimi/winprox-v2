@@ -1,6 +1,20 @@
 {
     "open": "Cámara",
     "linked_pill": "Cámara",
+    "index": {
+        "title": "Cámaras",
+        "subtitle": "Todas las cámaras de su organización. Filtre por sede, o pulse para abrir las fotos.",
+        "filter_label": "Filtro:",
+        "location": "Sede",
+        "all_locations": "Todas las sedes",
+        "count": ":count cámaras",
+        "empty": "No se han encontrado cámaras.",
+        "meta": "Sede: :location, :kind",
+        "kind_unit": "Sala",
+        "kind_clock": "Reloj",
+        "linked": "Vinculada",
+        "unlinked": "Sin vincular"
+    },
     "title": "Cámara de :name",
     "subtitle": "Las fotos se quedan en la tarjeta del aparato. Solo un administrador ve las copias que llegan aquí.",
     "back": "Volver a Unidades",
@@ -44,7 +58,8 @@
         "date": "Día",
         "from": "Desde",
         "until": "Hasta",
-        "range_hint": "Elija un día y una franja horaria para ver solo esas fotos. Déjelo vacío para mostrar todas las fotos guardadas.",
+        "all_days": "Todos los días",
+        "range_hint": "Solo aparecen los días y las horas con fotos. Elija «Todos los días» para ver todas las fotos guardadas.",
         "delete": "Eliminar fotos",
         "delete_body": "Todas las fotos de esta cámara se eliminan de WinProx. No se puede deshacer.",
         "errors": {

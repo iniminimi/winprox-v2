@@ -1922,6 +1922,19 @@
                 }
             ]
         },
+        "cameras.index": {
+            "title": "Help — Cameras",
+            "actions": [
+                {
+                    "label": "What is this screen?",
+                    "text": "These are the cameras of your organisation. A camera belongs to a room or to a clock.<br><br>Click a camera to open the photos, where they arrive."
+                },
+                {
+                    "label": "Filter by location",
+                    "text": "At the top you choose one location or all locations. The list then shows only the cameras of that location."
+                }
+            ]
+        },
         "cameras.show": {
             "title": "Help — Camera",
             "actions": [

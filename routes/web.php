@@ -116,6 +116,7 @@ use App\Livewire\Pages\Subscription;
 use App\Livewire\Pages\Team;
 use App\Livewire\Pages\TeamleaderManualIndex;
 use App\Livewire\Pages\UnitChecksIndex;
+use App\Livewire\Pages\CamerasIndex;
 use App\Livewire\Pages\UnitsIndex;
 use App\Livewire\Pages\WhatsNew;
 use App\Livewire\Pages\WorkerManualIndex;
@@ -555,6 +556,7 @@ Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
         Route::get('/locations/{location}', LocationShow::class)->name('locations.show');
         Route::get('/locations/{location}/qr-pack', LocationQrPackDownloadController::class)->name('locations.qr-pack');
         Route::get('/units', UnitsIndex::class)->name('units.index');
+        Route::get('/cameras', CamerasIndex::class)->name('cameras.index');
             Route::get('/units/{unit}/screen', ScreenPair::class)->name('screens.pair');
             Route::get('/units/{unit}/screen/readings', SenseReadings::class)->name('screens.sense');
             Route::get('/units/{unit}/screen/readings/export', SenseReadingExportController::class)->name('screens.sense.export');

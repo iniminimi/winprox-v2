@@ -1922,6 +1922,19 @@
                 }
             ]
         },
+        "cameras.index": {
+            "title": "Hilfe — Kameras",
+            "actions": [
+                {
+                    "label": "Was ist dieser Bildschirm?",
+                    "text": "Hier stehen die Kameras Ihrer Organisation. Eine Kamera gehört zu einem Raum oder zu einer Stechuhr.<br><br>Klicken Sie auf eine Kamera, um die Fotos zu öffnen, dort wo sie ankommen."
+                },
+                {
+                    "label": "Nach Standort filtern",
+                    "text": "Oben wählen Sie einen Standort oder alle Standorte. Die Liste zeigt dann nur die Kameras dieses Standorts."
+                }
+            ]
+        },
         "cameras.show": {
             "title": "Hilfe — Kamera",
             "actions": [

@@ -1922,6 +1922,19 @@
                 }
             ]
         },
+        "cameras.index": {
+            "title": "Ayuda — Cámaras",
+            "actions": [
+                {
+                    "label": "¿Qué es esta pantalla?",
+                    "text": "Aquí están las cámaras de su organización. Una cámara pertenece a una sala o a un reloj.<br><br>Pulse una cámara para abrir las fotos, en el lugar donde llegan."
+                },
+                {
+                    "label": "Filtrar por sede",
+                    "text": "Arriba elige una sede o todas las sedes. La lista muestra entonces solo las cámaras de esa sede."
+                }
+            ]
+        },
         "cameras.show": {
             "title": "Ayuda — Cámara",
             "actions": [

@@ -1922,6 +1922,19 @@
                 }
             ]
         },
+        "cameras.index": {
+            "title": "Guida — Telecamere",
+            "actions": [
+                {
+                    "label": "Che cos’è questa schermata?",
+                    "text": "Qui ci sono le telecamere della vostra organizzazione. Una telecamera appartiene a un locale o a un timbratore.<br><br>Fate clic su una telecamera per aprire le foto, nel punto in cui arrivano."
+                },
+                {
+                    "label": "Filtra per sede",
+                    "text": "In alto scegliete una sede o tutte le sedi. L’elenco mostra allora solo le telecamere di quella sede."
+                }
+            ]
+        },
         "cameras.show": {
             "title": "Aiuto — Telecamera",
             "actions": [

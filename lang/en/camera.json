@@ -1,6 +1,20 @@
 {
     "open": "Camera",
     "linked_pill": "Camera",
+    "index": {
+        "title": "Cameras",
+        "subtitle": "Every camera in your organisation. Filter by location, or click to open the photos.",
+        "filter_label": "Filter:",
+        "location": "Location",
+        "all_locations": "All locations",
+        "count": ":count cameras",
+        "empty": "No cameras found.",
+        "meta": "Location: :location, :kind",
+        "kind_unit": "Room",
+        "kind_clock": "Clock",
+        "linked": "Linked",
+        "unlinked": "Not linked"
+    },
     "title": "Camera for :name",
     "subtitle": "Photos stay on the card in the device. Only an administrator sees copies that arrive here.",
     "back": "Back to Units",
@@ -44,7 +58,8 @@
         "date": "Day",
         "from": "From",
         "until": "Until",
-        "range_hint": "Pick a day and a time window to see only those photos. Leave empty to show all stored photos.",
+        "all_days": "All days",
+        "range_hint": "Only days and hours with photos are listed. Choose \"All days\" to see every stored photo.",
         "delete": "Delete photos",
         "delete_body": "All photos of this camera are removed from WinProx. This cannot be undone.",
         "errors": {

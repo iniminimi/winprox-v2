@@ -1922,6 +1922,19 @@
                 }
             ]
         },
+        "cameras.index": {
+            "title": "Hulp — Camera's",
+            "actions": [
+                {
+                    "label": "Wat is dit scherm?",
+                    "text": "Hier staan de camera's van uw organisatie. Een camera hoort bij een lokaal of bij een prikklok.<br><br>Klik op een camera om de foto's te openen, op de plek waar ze binnenkomen."
+                },
+                {
+                    "label": "Filter op locatie",
+                    "text": "Bovenaan kiest u een locatie of alle locaties. De lijst toont dan alleen de camera's van die locatie."
+                }
+            ]
+        },
         "cameras.show": {
             "title": "Hulp — Camera",
             "actions": [

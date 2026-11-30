@@ -1,6 +1,20 @@
 {
     "open": "Caméra",
     "linked_pill": "Caméra",
+    "index": {
+        "title": "Caméras",
+        "subtitle": "Toutes les caméras de votre organisation. Filtrez par site, ou cliquez pour ouvrir les photos.",
+        "filter_label": "Filtre :",
+        "location": "Site",
+        "all_locations": "Tous les sites",
+        "count": ":count caméras",
+        "empty": "Aucune caméra trouvée.",
+        "meta": "Site : :location, :kind",
+        "kind_unit": "Local",
+        "kind_clock": "Pointeuse",
+        "linked": "Reliée",
+        "unlinked": "Non reliée"
+    },
     "title": "Caméra pour :name",
     "subtitle": "Les photos restent sur la carte dans l’appareil. Seul un administrateur voit les copies qui arrivent ici.",
     "back": "Retour aux unités",
@@ -44,7 +58,8 @@
         "date": "Jour",
         "from": "De",
         "until": "À",
-        "range_hint": "Choisissez un jour et une plage horaire pour ne voir que ces photos. Laissez vide pour afficher toutes les photos conservées.",
+        "all_days": "Tous les jours",
+        "range_hint": "Seuls les jours et les heures avec des photos sont proposés. Choisissez « Tous les jours » pour voir toutes les photos conservées.",
         "delete": "Supprimer les photos",
         "delete_body": "Toutes les photos de cette caméra sont supprimées de WinProx. Cette action est irréversible.",
         "errors": {

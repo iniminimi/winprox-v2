@@ -529,10 +529,12 @@
                                 && (request()->query('section') === 'categories' || request()->filled('edit_category'));
                             $locationsActive = request()->routeIs('locations.index') && ! $categoriesActive;
                             $unitsActive = request()->routeIs('units.index');
+                            $camerasActive = request()->routeIs('cameras.index');
                             $showPhotoAlbumNavItem = $showPhotoAlbumNav
                                 && ($authUser?->can('viewAny', \App\Models\UnitAlbumPhoto::class) ?? false);
                             $placesGroupActive = request()->routeIs('locations.*')
                                 || $unitsActive
+                                || $camerasActive
                                 || request()->routeIs('screens.pair')
                                 || request()->routeIs('screens.sense')
                                 || request()->routeIs('screens.sense.export')
@@ -689,6 +691,13 @@
                                        @click="nav = false">
                                         <span>{{ __('units.title') }}</span>
                                     </a>
+                                    @can('viewAny', App\Models\Camera::class)
+                                        <a href="{{ route('cameras.index') }}"
+                                           class="wp-nav-link wp-nav-link--sub {{ $camerasActive ? 'is-active' : '' }}"
+                                           @click="nav = false">
+                                            <span>{{ __('camera.index.title') }}</span>
+                                        </a>
+                                    @endcan
                                     @if ($showPhotoAlbumNavItem)
                                         <a href="{{ route('photo-album.index') }}"
                                            class="wp-nav-link wp-nav-link--sub {{ request()->routeIs('photo-album.*') ? 'is-active' : '' }}"
