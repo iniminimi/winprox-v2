@@ -30,8 +30,11 @@ class BoxPhotos extends Component
 
     public ?int $openPhotoId = null;
 
-    // Zoeken: één dag, van-tot (lokale tijd). Leeg = alle bewaarde foto's.
+    // Zoeken: één dag en eventueel één uur (lokale tijd). Leeg = alle bewaarde foto's.
     public string $photoDate = '';
+
+    // Uur 0-23 als tekst; leeg = de hele dag.
+    public string $photoHour = '';
 
     public string $photoFrom = '';
 
@@ -53,11 +56,12 @@ class BoxPhotos extends Component
     }
 
     /**
-     * Andere dag gekozen: het venster wordt meteen alle uren met foto's van die dag.
+     * Andere dag gekozen: de hele dag, tot een uur gekozen wordt.
      */
     public function updatedPhotoDate(ListBoxCameraPhotoHoursAction $hours): void
     {
         $this->resetErrorBag();
+        $this->photoHour = '';
         $list = $this->photoDate !== '' ? ($hours->handle($this->camera())[$this->photoDate] ?? []) : [];
         if ($list === []) {
             $this->photoDate = '';
@@ -66,8 +70,30 @@ class BoxPhotos extends Component
 
             return;
         }
-        $this->photoFrom = self::hourStart($list[0]);
-        $this->photoUntil = self::hourEnd($list[count($list) - 1]);
+        $this->photoFrom = '00:00';
+        $this->photoUntil = '23:59';
+    }
+
+    /**
+     * Uur gekozen: alleen de foto's van dat uur; leeg = de hele dag.
+     */
+    public function updatedPhotoHour(): void
+    {
+        $this->resetErrorBag();
+        if ($this->photoDate === '') {
+            $this->photoHour = '';
+
+            return;
+        }
+        if ($this->photoHour === '' || ! ctype_digit($this->photoHour) || (int) $this->photoHour > 23) {
+            $this->photoHour = '';
+            $this->photoFrom = '00:00';
+            $this->photoUntil = '23:59';
+
+            return;
+        }
+        $this->photoFrom = self::hourStart((int) $this->photoHour);
+        $this->photoUntil = self::hourEnd((int) $this->photoHour);
     }
 
     public static function hourStart(int $hour): string
@@ -208,8 +234,7 @@ class BoxPhotos extends Component
             'canSee' => $canSee,
             'canDelete' => $canDelete,
             'days' => array_keys($days),
-            'fromOptions' => array_map(self::hourStart(...), $dayHours),
-            'untilOptions' => array_map(self::hourEnd(...), $dayHours),
+            'hourOptions' => $dayHours,
             'photos' => $photos,
             'photoDays' => $photoDays,
             'openPhoto' => $openPhoto,

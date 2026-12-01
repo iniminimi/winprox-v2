@@ -16,26 +16,17 @@
                     </select>
                     @error('photoDate') <span class="wp-error">{{ $message }}</span> @enderror
                 </label>
-                @if ($photoDate !== '')
-                    <label class="wp-field">
-                        <span class="wp-label">{{ __('camera.box.from') }}</span>
-                        <select class="wp-input" wire:model="photoFrom">
-                            @foreach ($fromOptions as $hour)
-                                <option value="{{ $hour }}">{{ $hour }}</option>
-                            @endforeach
-                        </select>
-                        @error('photoFrom') <span class="wp-error">{{ $message }}</span> @enderror
-                    </label>
-                    <label class="wp-field">
-                        <span class="wp-label">{{ __('camera.box.until') }}</span>
-                        <select class="wp-input" wire:model="photoUntil">
-                            @foreach ($untilOptions as $hour)
-                                <option value="{{ $hour }}">{{ $hour }}</option>
-                            @endforeach
-                        </select>
-                        @error('photoUntil') <span class="wp-error">{{ $message }}</span> @enderror
-                    </label>
-                @endif
+                {{-- Alleen de uren van de gekozen dag waarin er foto's zijn. --}}
+                <label class="wp-field">
+                    <span class="wp-label">{{ __('camera.box.hour') }}</span>
+                    <select class="wp-input" wire:model.live="photoHour" @disabled($photoDate === '')>
+                        <option value="">{{ __('camera.box.all_hours') }}</option>
+                        @foreach ($hourOptions as $hour)
+                            <option value="{{ $hour }}">{{ sprintf('%02d:00 - %02d:59', $hour, $hour) }}</option>
+                        @endforeach
+                    </select>
+                    @error('photoUntil') <span class="wp-error">{{ $message }}</span> @enderror
+                </label>
                 <button type="button" class="btn btn--primary" wire:click="showPhotos">{{ __('camera.box.request') }}</button>
                 @if ($canDelete && $photos?->isNotEmpty())
                     <button type="button" class="btn btn--surface" wire:click="askDelete">{{ __('camera.box.delete') }}</button>
