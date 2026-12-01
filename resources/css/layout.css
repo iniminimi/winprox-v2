@@ -44,11 +44,13 @@
 }
 
 /* Fotoalbum: iets grotere thumbs, zoveel naast elkaar als de kaart breed is. */
-.wp-app [data-manual-capture="photo-album"] {
+.wp-app [data-manual-capture="photo-album"],
+.wp-app [data-photo-gallery] {
     --wp-photo-thumb-size: 8rem;
 }
 
-.wp-app [data-manual-capture="photo-album"] .wp-photo-grid--gallery {
+.wp-app [data-manual-capture="photo-album"] .wp-photo-grid--gallery,
+.wp-app [data-photo-gallery] .wp-photo-grid--gallery {
     grid-template-columns: repeat(auto-fill, var(--wp-photo-thumb-size));
 }
 

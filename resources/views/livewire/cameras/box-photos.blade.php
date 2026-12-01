@@ -46,10 +46,11 @@
             @elseif ($photos->isEmpty())
                 <p class="wp-muted">{{ __('camera.box.empty') }}</p>
             @else
+                {{-- Zelfde galerij als het fotoalbum: kleine tegels, zoveel naast elkaar als past. --}}
                 @foreach ($photoDays as $day => $dayPhotos)
-                    <div class="wp-box-photo-day" wire:key="box-photo-day-{{ $day }}">
+                    <div class="wp-stack" data-photo-gallery wire:key="box-photo-day-{{ $day }}">
                         <p class="wp-subhead">{{ \Illuminate\Support\Carbon::createFromFormat('Y-m-d', $day, config('app.timezone'))->translatedFormat('l d/m/Y') }}</p>
-                        <div class="wp-box-photo-day__grid">
+                        <div class="wp-photo-grid wp-photo-grid--gallery">
                             @foreach ($dayPhotos as $photo)
                                 <x-wp-tooltip class="wp-tooltip--block" :text="($photo->takenAt() ?? $photo->created_at)?->timezone(config('app.timezone'))->format('d/m/Y H:i:s')">
                                     <button type="button" class="wp-photo-thumb" wire:click="openPhoto({{ $photo->id }})" wire:key="box-photo-{{ $photo->id }}">
@@ -82,21 +83,15 @@
                     <h2 id="box-photo-title" class="wp-h2">{{ ($openPhoto->takenAt() ?? $openPhoto->created_at)?->timezone(config('app.timezone'))->format('d/m/Y H:i:s') }}</h2>
                     <x-wp-modal-close wire:click="closePhoto" />
                 </div>
-                {{-- Bladeren: zelfde pijltjes als de balk bovenaan de pagina. --}}
-                <div class="wp-photo-nav">
-                    <x-wp-tooltip class="wp-tooltip--below" :text="__('camera.box.newer')">
-                        <button type="button" class="wp-pwa-nav__btn" wire:click="previousPhoto" @disabled($openPosition === null || $openPosition <= 1) aria-label="{{ __('camera.box.newer') }}">
-                            <span class="wp-nav-icon"><x-wp-icon name="arrow-left" class="wp-icon" /></span>
-                        </button>
-                    </x-wp-tooltip>
+                {{-- Bladeren: zelfde pijltjes als bovenaan een detailpagina (x-wp-detail-nav). --}}
+                <div class="wp-cluster">
+                    <nav class="wp-pagination__pages wp-detail-nav" aria-label="{{ __('camera.box.title') }}">
+                        <button type="button" class="wp-pagination__control" wire:click="previousPhoto" @disabled($openPosition === null || $openPosition <= 1) aria-label="{{ __('camera.box.newer') }}">‹</button>
+                        <button type="button" class="wp-pagination__control" wire:click="nextPhoto" @disabled($openPosition === null || $openPosition >= $openTotal) aria-label="{{ __('camera.box.older') }}">›</button>
+                    </nav>
                     @if ($openPosition !== null)
-                        <span class="wp-photo-nav__count">{{ __('camera.box.position', ['current' => $openPosition, 'total' => $openTotal]) }}</span>
+                        <span class="wp-muted wp-text-sm">{{ __('camera.box.position', ['current' => $openPosition, 'total' => $openTotal]) }}</span>
                     @endif
-                    <x-wp-tooltip class="wp-tooltip--below" :text="__('camera.box.older')">
-                        <button type="button" class="wp-pwa-nav__btn" wire:click="nextPhoto" @disabled($openPosition === null || $openPosition >= $openTotal) aria-label="{{ __('camera.box.older') }}">
-                            <span class="wp-nav-icon"><x-wp-icon name="arrow-right" class="wp-icon" /></span>
-                        </button>
-                    </x-wp-tooltip>
                 </div>
                 <img src="{{ route('cameras.photos.show', $openPhoto) }}" alt="" class="wp-camera-box-photo" wire:key="box-photo-large-{{ $openPhoto->id }}">
             </div>

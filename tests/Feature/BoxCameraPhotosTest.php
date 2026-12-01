@@ -277,7 +277,7 @@ it('toont de foto\'s per dag en bladert in het grote venster met pijltjes', func
     Tenancy::actAs($point->tenant_id);
     Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
         ->call('showPhotos')
-        ->assertSee('wp-box-photo-day__grid', false)
+        ->assertSee('data-photo-gallery', false)
         ->call('openPhoto', $newest[0])
         ->assertSee(__('camera.box.position', ['current' => 1, 'total' => 3]))
         ->call('previousPhoto')

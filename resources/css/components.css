@@ -4071,54 +4071,6 @@ a.wp-pagination__page:active:not(.is-active) {
     min-width: 8rem;
 }
 
-/* Foto's van de camera per dag: elke dag een rij tegels die de breedte vult. */
-.wp-box-photo-day {
-    display: grid;
-    gap: 0.5rem;
-}
-
-.wp-box-photo-day__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-    gap: 0.5rem;
-}
-
-/* Bladeren in het grote venster: zelfde kader en pijltjes als de balk bovenaan (.wp-pwa-nav). */
-.wp-photo-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0.625rem;
-    border: 1px solid var(--wp-accent-border);
-    border-radius: 0.75rem;
-    background-color: var(--wp-accent-soft);
-    color: var(--wp-accent-text);
-}
-
-.wp-photo-nav .wp-nav-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    padding: 0.375rem;
-    border-radius: 0.5rem;
-    box-sizing: border-box;
-    background-color: color-mix(in srgb, var(--wp-accent-soft) 65%, var(--wp-surface));
-    color: var(--wp-accent);
-}
-
-.wp-photo-nav .wp-pwa-nav__btn:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-.wp-photo-nav__count {
-    font-size: 0.875rem;
-    font-weight: 600;
-}
-
 /* Foto's van de camera in de doos: liggend (1024x768), zonder draai; tegel 4:3 zodat niets wegvalt. */
 .wp-photo-thumb:has(> .wp-camera-box-thumb) {
     aspect-ratio: 4 / 3;
