@@ -1,0 +1,65 @@
+---
+description: Testomgeving test.winprox.app (DB winprox_test) — eerst daar testen, dan pas productie. Deploy blijft bij de gebruiker.
+alwaysApply: true
+---
+
+# Testomgeving test.winprox.app (hard)
+
+## Twee omgevingen
+Zelfde Plesk-server (Cloud86, shared200, gebruiker `winprox`). Beide deployen vanaf
+branch **`main`** van `github.com/iniminimi/winprox-v2`.
+
+- **Productie:** https://winprox.app — app-map `~/httpdocs/winprox`, docroot
+  `httpdocs/winprox/public`, DB van productie, cachemap `~/deploy-cache/winprox`.
+- **Test:** https://test.winprox.app — app-map `~/test.winprox.app/winprox`, docroot
+  `test.winprox.app/winprox/public`, DB **`winprox_test`** met eigen DB-gebruiker
+  `winprox_test` (kopie van productie), cachemap `~/deploy-cache/winprox-test`.
+
+## Werkwijze (hard)
+- Agent bouwt lokaal, test, commit + push `main` (zie `commit-and-push.mdc`).
+- Daarna deployt **de gebruiker** eerst naar **test** met `~/deploy-test.sh`, test daar,
+  en pas na diens akkoord naar **productie** met `./pull-deploy.sh` in `~/httpdocs/winprox`.
+- Melding na push: **"klaar om op test te deployen"** — niet "klaar voor productie".
+- De agent deployt **nooit**, ook niet naar test, en SSH't niet.
+- Productie deployt de **dan-actuele** `main`. Is er na de test nieuw werk gepusht, dan
+  gaat dat mee naar productie: test dan eerst opnieuw op test.
+
+## ~/deploy-test.sh
+Staat in de **thuismap**, niet in de app-map (`pull-deploy.sh` synct met `rsync --delete`
+en zou het wissen):
+
+```bash
+#!/bin/bash
+WINPROX_DEPLOY_CACHE=$HOME/deploy-cache/winprox-test exec "$HOME/test.winprox.app/winprox/pull-deploy.sh"
+```
+
+`pull-deploy.sh` werkt altijd in de map waar het zelf staat. Zonder `WINPROX_DEPLOY_CACHE`
+deelt test de cachemap met productie (niet gevaarlijk, wel verwarrend).
+
+## .env van test
+Staat niet in git; secrets nooit in chat of commits. Verschillen met productie:
+- `APP_ENV=staging`, `APP_DEBUG=false`, `APP_URL=https://test.winprox.app`
+- `DB_DATABASE` / `DB_USERNAME=winprox_test`
+- `MAIL_MAILER=log`; IMAP- en promo-IMAP-gegevens leeg; gemeentelijke promo uit;
+  `MARKETING_*_LIVE=false`
+- Stripe alleen testsleutels of leeg (`STRIPE_OFFER_CHECKOUT=false`)
+- VAPID-pushsleutels leeg of eigen
+- `SANCTUM_STATEFUL_DOMAINS=test.winprox.app`
+- `RSZ_USE_SIMULATION=true` (RSZ-client en sleutelpad liefst leeg)
+- Geen queue-worker of cron voor test.
+- `APP_KEY` **blijft gelijk** aan productie (nodig om versleutelde velden in de
+  gekopieerde DB te lezen).
+- Na elke `.env`-wijziging: `php artisan config:cache`.
+
+## Eenmalig / controle
+- Na de eerste deploy: `php artisan storage:link`. Bestanden in `storage` worden niet
+  mee gekopieerd met de DB.
+- Snelle controle op test:
+  - `php artisan about --only=environment` (staging, debug OFF, URL test.winprox.app)
+  - `php artisan config:show mail.default` (log)
+  - `php artisan migrate:status` (niets pending)
+
+## Niet doen
+- Nooit iets voorstellen dat vanuit test **echte** mails, pushberichten, betalingen of
+  RSZ-aangiftes verstuurt.
+- De test-DB bevat **echte klantgegevens**: niet exporteren of in chat plakken.

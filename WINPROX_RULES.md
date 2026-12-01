@@ -397,6 +397,8 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - **Deploy doet altijd de gebruiker zelf** op de server (`./pull-deploy.sh`).
   De agent mag **niet** SSH’en, niet `pull-deploy.sh` draaien, en niet remote
   deployen — ook niet “voor de zekerheid”.
+- Volgorde deploy (gebruiker): **eerst test.winprox.app** (`~/deploy-test.sh`), pas na
+  akkoord productie. Zie `.cursor/rules/test-omgeving.mdc`.
 - Niet afsluiten met klaar, uncommitted werk.
 
 ### Vóór commit
@@ -412,6 +414,8 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - Na commit: **`git push origin main`**, tenzij de gebruiker expliciet vraagt om niet te pushen.
 - Daarna deployt **de gebruiker** met `./pull-deploy.sh` op de server. Zonder die
   stap blijft productie op de oude code (ook bij productfiches / locales / config).
+- Eerst deploy naar **test.winprox.app** (`~/deploy-test.sh`), testen, dan productie.
+  Melding na push: “klaar om op test te deployen”. Zie `.cursor/rules/test-omgeving.mdc`.
 
 ---
 

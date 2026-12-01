@@ -17,8 +17,10 @@ We ontwikkelen en testen **lokaal** (Windows). Productie is **winprox.app** (Lin
 
 - **De gebruiker doet altijd zelf de deploy** op de server (`./pull-deploy.sh`).
 - Agent: **geen** SSH naar de server, **geen** `pull-deploy.sh`, **geen** remote
-  deploy-commando’s. Na push volstaat een korte melding dat push klaar is en
-  dat de gebruiker kan deployen.
+  deploy-commando’s. Na push volstaat een korte melding: “push klaar, gebruiker
+  kan op test deployen”.
+- Eerst deploy naar **test.winprox.app** (`~/deploy-test.sh`), dan pas productie;
+  zie `test-omgeving.mdc`.
 - Live-verificatie op winprox.app hoort bij de gebruiker na diens deploy — niet
   afdwingen of “Ctrl+F5” als excuus zonder deploy.
 
