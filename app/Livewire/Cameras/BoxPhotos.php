@@ -10,6 +10,7 @@ use App\Actions\Cameras\ListCameraPhotosAction;
 use App\Actions\Cameras\SearchBoxCameraPhotosAction;
 use App\Http\Requests\Cameras\SearchBoxCameraPhotosRequest;
 use App\Models\Camera;
+use App\Models\CameraPhoto;
 use App\Support\Tenancy;
 use Illuminate\Support\Carbon;
 use InvalidArgumentException;
@@ -139,6 +140,42 @@ class BoxPhotos extends Component
         $this->openPhotoId = null;
     }
 
+    // Pijltjes in het grote venster: vorige = nieuwere foto, volgende = oudere.
+    public function previousPhoto(ListCameraPhotosAction $list): void
+    {
+        $this->stepPhoto($list, -1);
+    }
+
+    public function nextPhoto(ListCameraPhotosAction $list): void
+    {
+        $this->stepPhoto($list, 1);
+    }
+
+    private function stepPhoto(ListCameraPhotosAction $list, int $step): void
+    {
+        $camera = $this->camera();
+        $this->authorize('viewPhotos', $camera);
+        if ($this->openPhotoId === null) {
+            return;
+        }
+        $ids = $list->ids($camera, $this->shownFromAt(), $this->shownUntilAt());
+        $index = array_search($this->openPhotoId, $ids, true);
+        if ($index === false || ! isset($ids[$index + $step])) {
+            return;
+        }
+        $this->openPhotoId = $ids[$index + $step];
+    }
+
+    private function shownFromAt(): ?Carbon
+    {
+        return $this->shownFrom !== null ? Carbon::createFromTimestamp($this->shownFrom, (string) config('app.timezone')) : null;
+    }
+
+    private function shownUntilAt(): ?Carbon
+    {
+        return $this->shownUntil !== null ? Carbon::createFromTimestamp($this->shownUntil, (string) config('app.timezone')) : null;
+    }
+
     public function render(ListCameraPhotosAction $list, ListBoxCameraPhotoHoursAction $hours): \Illuminate\View\View
     {
         $camera = $this->camera();
@@ -147,13 +184,24 @@ class BoxPhotos extends Component
         $days = $canSee ? $hours->handle($camera) : [];
         $dayHours = $days[$this->photoDate] ?? [];
         $photos = $canSee && $this->shown
-            ? $list->handle(
-                $camera,
-                24,
-                $this->shownFrom !== null ? Carbon::createFromTimestamp($this->shownFrom, (string) config('app.timezone')) : null,
-                $this->shownUntil !== null ? Carbon::createFromTimestamp($this->shownUntil, (string) config('app.timezone')) : null,
-            )
+            ? $list->handle($camera, 48, $this->shownFromAt(), $this->shownUntilAt())
             : null;
+        // Per dag (lokale tijd), nieuwste dag eerst; elke dag een rij foto's in de breedte.
+        $tz = (string) config('app.timezone');
+        $photoDays = $photos?->getCollection()
+            ->groupBy(fn (CameraPhoto $photo): string => ($photo->takenAt() ?? $photo->created_at)->timezone($tz)->format('Y-m-d'))
+            ->sortKeysDesc();
+        $openPhoto = null;
+        $openPosition = null;
+        $openTotal = 0;
+        if ($canSee && $this->openPhotoId !== null) {
+            $openPhoto = $photos?->getCollection()->firstWhere('id', $this->openPhotoId)
+                ?? CameraPhoto::query()->whereKey($this->openPhotoId)->where('camera_id', $camera->id)->first();
+            $ids = $list->ids($camera, $this->shownFromAt(), $this->shownUntilAt());
+            $found = array_search($this->openPhotoId, $ids, true);
+            $openPosition = $found === false ? null : $found + 1;
+            $openTotal = count($ids);
+        }
 
         return view('livewire.cameras.box-photos', [
             'camera' => $camera,
@@ -163,9 +211,10 @@ class BoxPhotos extends Component
             'fromOptions' => array_map(self::hourStart(...), $dayHours),
             'untilOptions' => array_map(self::hourEnd(...), $dayHours),
             'photos' => $photos,
-            'openPhoto' => $canSee && $this->openPhotoId !== null
-                ? $photos?->getCollection()->firstWhere('id', $this->openPhotoId)
-                : null,
+            'photoDays' => $photoDays,
+            'openPhoto' => $openPhoto,
+            'openPosition' => $openPosition,
+            'openTotal' => $openTotal,
         ]);
     }
 

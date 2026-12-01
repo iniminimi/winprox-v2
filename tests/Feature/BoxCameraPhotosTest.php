@@ -257,3 +257,35 @@ it('laat een medewerker de doosfoto zien als de organisatie dat aanzet, zonder z
         ->assertForbidden();
     expect(CameraPhoto::query()->withoutGlobalScopes()->count())->toBe(1);
 });
+
+it('toont de foto\'s per dag en bladert in het grote venster met pijltjes', function () {
+    [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
+    $admin = User::factory()->admin()->create(['tenant_id' => $point->tenant_id]);
+    $camera = Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->sole();
+    $headers = ['X-WinProx-Camera-Key' => $cameraKey];
+
+    $ids = [];
+    foreach ([0, 60, 120] as $offset) {
+        $name = strtoupper(dechex(now()->getTimestamp() + $offset)).'.WPX';
+        $ids[] = $this->post(route('api.v1.cameras.box-photos.store'), [
+            'name' => $name,
+            'photo' => UploadedFile::fake()->createWithContent($name, boxCameraSeal("\xFF\xD8x\xFF\xD9", $photoKey)),
+        ], $headers)->assertCreated()->json('data.id');
+    }
+    $newest = CameraPhoto::query()->withoutGlobalScopes()->orderByDesc('id')->pluck('id')->all();
+
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        ->call('showPhotos')
+        ->assertSee('wp-box-photo-day__grid', false)
+        ->call('openPhoto', $newest[0])
+        ->assertSee(__('camera.box.position', ['current' => 1, 'total' => 3]))
+        ->call('previousPhoto')
+        ->assertSet('openPhotoId', $newest[0])
+        ->call('nextPhoto')
+        ->assertSet('openPhotoId', $newest[1])
+        ->assertSee(__('camera.box.position', ['current' => 2, 'total' => 3]))
+        ->call('nextPhoto')
+        ->call('nextPhoto')
+        ->assertSet('openPhotoId', $newest[2]);
+});
