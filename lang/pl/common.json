@@ -1,4 +1,8 @@
 {
+    "env_banner": {
+        "label": "TEST",
+        "staging": "Środowisko testowe — zmiany tutaj nie trafiają na produkcję"
+    },
     "button": {
         "cancel": "Anuluj",
         "close": "Zamknij"

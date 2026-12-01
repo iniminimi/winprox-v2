@@ -3,10 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? __('error.default.title') }} — WinProx</title>
+    <title>@if (app()->environment('staging'))[TEST] @endif{{ $title ?? __('error.default.title') }} — WinProx</title>
     @vite(['resources/css/app.css'])
 </head>
 <body class="wp-error-body">
+    <x-environment-banner />
 @php
     $randomImage = '/images/error/error_' . random_int(1, 10) . '.jpg';
 @endphp

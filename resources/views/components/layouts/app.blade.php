@@ -4,13 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="wp-date-locale" content="{{ \App\Support\Translation\LocaleSupport::dateInputLang() }}">
-    <title>{{ $title ?? 'WinProx' }}</title>
+    <title>@if (app()->environment('staging'))[TEST] @endif{{ $title ?? 'WinProx' }}</title>
     <link rel="manifest" href="{{ route('backoffice.manifest') }}">
     @include('partials.favicon')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
 <body class="wp-shell"@if (($uiShellBgUrl ?? null) !== null) style="--wp-shell-bg-image: url('{{ $uiShellBgUrl }}');"@endif>
+    <x-environment-banner />
     @php
         use App\Models\Tenant;
         use App\Support\Platform\SupportTenantContext;

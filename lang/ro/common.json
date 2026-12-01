@@ -1,4 +1,8 @@
 {
+    "env_banner": {
+        "label": "TEST",
+        "staging": "Mediu de test — modificările de aici nu ajung în producție"
+    },
     "button": {
         "cancel": "Anulați",
         "close": "Închideți"

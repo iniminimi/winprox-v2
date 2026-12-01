@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="wp-date-locale" content="{{ \App\Support\Translation\LocaleSupport::dateInputLang() }}">
-    <title>{{ $title ?? __('welcome.meta_title') }}</title>
+    <title>@if (app()->environment('staging'))[TEST] @endif{{ $title ?? __('welcome.meta_title') }}</title>
     @include('partials.social-meta', [
         'title' => $socialTitle ?? __('welcome.social.og_title'),
         'description' => $socialDescription ?? __('welcome.social.og_description'),
@@ -42,6 +42,7 @@
         data-promo-track-url="{{ route('promo.track.video') }}"
     @endif
 >
+    <x-environment-banner />
     <div class="wp-welcome-top">
         @include('partials.wp-welcome-nav')
     </div>

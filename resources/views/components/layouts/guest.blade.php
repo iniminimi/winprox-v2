@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? 'WinProx' }}</title>
+    <title>@if (app()->environment('staging'))[TEST] @endif{{ $title ?? 'WinProx' }}</title>
     @include('partials.social-meta')
     @include('partials.favicon')
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -11,6 +11,7 @@
     @livewireStyles
 </head>
 <body class="wp-shell wp-auth-body">
+    <x-environment-banner />
     <div class="wp-auth">
         <div class="wp-auth-card wp-card">
             <div class="wp-auth-top">

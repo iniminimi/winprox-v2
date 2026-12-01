@@ -1987,3 +1987,63 @@ html.wp-backoffice-pwa-installed .wp-backoffice-install {
 
 
 
+
+/* Testomgeving (APP_ENV=staging): vaste balk bovenaan, zie components/environment-banner.
+   Vaste/sticky elementen die bovenaan plakken schuiven onder de balk uit. */
+:root:has(.wp-env-banner) {
+    --wp-env-banner-h: 1.75rem;
+}
+
+.wp-env-banner {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: var(--wp-env-banner-h);
+    padding-inline: 0.75rem;
+    overflow: hidden;
+    background-color: #f59e0b;
+    color: #1f2937;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-bottom: 2px solid #b45309;
+}
+
+.wp-env-banner__label {
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background-color: #1f2937;
+    color: #fbbf24;
+    letter-spacing: 0.05em;
+}
+
+.wp-env-banner-spacer {
+    height: var(--wp-env-banner-h);
+}
+
+:root:has(.wp-env-banner) .wp-sidebar {
+    top: var(--wp-env-banner-h);
+    height: calc(100dvh - var(--wp-env-banner-h));
+}
+
+:root:has(.wp-env-banner) .wp-nav-toggle-fixed.btn {
+    top: calc(max(0.75rem, env(safe-area-inset-top)) + var(--wp-env-banner-h));
+}
+
+:root:has(.wp-env-banner) .wp-welcome-nav,
+:root:has(.wp-env-banner) .wp-portal-new-team-tasks-banner {
+    top: var(--wp-env-banner-h);
+}
+
+@media print {
+    .wp-env-banner,
+    .wp-env-banner-spacer {
+        display: none;
+    }
+}

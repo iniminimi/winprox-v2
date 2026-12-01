@@ -58,7 +58,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="Permissions-Policy" content="geolocation=(self)">
-    <title>{{ $title ?? 'WinProx' }}</title>
+    <title>@if (app()->environment('staging'))[TEST] @endif{{ $title ?? 'WinProx' }}</title>
     @include('partials.social-meta', [
         'title' => $socialTitle ?? __('portal.social.og_title'),
         'description' => $socialDescription ?? __('portal.social.og_description'),
@@ -99,6 +99,7 @@
 </head>
 <body class="wp-shell {{ $bodyClass ?? 'wp-public-body' }}"
       @if ($promoTrackingToken) data-promo-tracking="1" data-promo-track-url="{{ route('promo.track.video') }}" data-promo-engage-url="{{ route('promo.track.engage') }}" @endif>
+    <x-environment-banner />
     <main class="wp-portal">
         {{ $slot }}
         

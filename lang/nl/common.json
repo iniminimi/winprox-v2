@@ -1,4 +1,8 @@
 {
+    "env_banner": {
+        "label": "TEST",
+        "staging": "Testomgeving — wijzigingen hier gaan niet naar productie"
+    },
     "app": {
         "platform": "Platform",
         "workspace": "Werkruimte"
