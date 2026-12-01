@@ -39,7 +39,7 @@
     },
     "code": {
         "title": "Vincular",
-        "first": "Todavía no hay ninguna pantalla vinculada. Vincule primero una pantalla; después aparecerán aquí el horario de pantalla, el sonido, el salvapantallas y el QR.",
+        "first": "Todavía no hay ninguna pantalla vinculada. Vincule primero una pantalla; después aparecerán aquí Sense, el horario de pantalla, el sonido, el salvapantallas y el QR.",
         "hint": "El aparato muestra una pantalla para escribir el código. Aquí confirma de qué aparato se trata.",
         "issue": "Generar código",
         "valid_until": "Válido hasta :time"

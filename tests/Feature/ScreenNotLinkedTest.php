@@ -3,10 +3,13 @@
 declare(strict_types=1);
 
 use App\Actions\Locations\DeleteUnitAction;
+use App\Actions\Screens\EnableSenseOnScreenAction;
+use App\Actions\Screens\EnsureClockScreenAction;
 use App\Actions\Screens\EnsureUnitScreenAction;
 use App\Actions\Screens\PruneOrphanScreenImagesAction;
 use App\Actions\Screens\UpdateScreenScheduleAction;
 use App\Actions\Time\UpdateClockDisplayScheduleAction;
+use App\Livewire\Screens\Pair;
 use App\Models\ClockDisplayImage;
 use App\Models\ClockPoint;
 use App\Models\Location;
@@ -15,6 +18,7 @@ use App\Models\Unit;
 use App\Models\User;
 use App\Support\Tenancy;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 
 afterEach(fn () => Tenancy::forget());
 
@@ -37,6 +41,7 @@ it('toont bij een unit zonder gekoppeld scherm alleen Koppelen', function () {
         ->assertOk()
         ->assertSee(__('screen.code.first'))
         ->assertSee(__('screen.code.title'))
+        ->assertDontSee(__('screen.sense.hint'))
         ->assertDontSee(__('time.clock_displays.schedule.hint'))
         ->assertDontSee(__('screen.qr.hint'));
 
@@ -47,6 +52,7 @@ it('toont bij een unit zonder gekoppeld scherm alleen Koppelen', function () {
         ->get(route('screens.pair', $unit))
         ->assertOk()
         ->assertDontSee(__('screen.code.first'))
+        ->assertSee(__('screen.sense.hint'))
         ->assertSee(__('time.clock_displays.schedule.title'));
 });
 
@@ -78,7 +84,40 @@ it('toont bij een clock point zonder gekoppeld scherm alleen Koppelen', function
         ->get(route('time.clock-displays.pair', $point))
         ->assertOk()
         ->assertSee(__('screen.code.first'))
+        ->assertDontSee(__('screen.sense.hint'))
         ->assertDontSee(__('time.clock_displays.schedule.hint'));
+});
+
+it('zet Sense pas aan zodra er een scherm gekoppeld is', function () {
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    Tenancy::actAs($tenant->id);
+    $unitScreen = app(EnsureUnitScreenAction::class)->handle(notLinkedUnit($tenant), (int) $tenant->id);
+
+    expect(fn () => app(EnableSenseOnScreenAction::class)->handle($unitScreen, (int) $tenant->id))
+        ->toThrow(InvalidArgumentException::class, 'display_not_linked');
+    expect($unitScreen->fresh()->has_sense)->toBeFalse();
+
+    $point = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
+    $clockScreen = app(EnsureClockScreenAction::class)->handle($point);
+
+    expect(fn () => app(EnableSenseOnScreenAction::class)->handle($clockScreen, (int) $tenant->id))
+        ->toThrow(InvalidArgumentException::class, 'display_not_linked');
+    expect($clockScreen->fresh()->has_sense)->toBeFalse();
+});
+
+it('meldt eerst koppelen als Sense aangezet wordt via een oude open pagina', function () {
+    $tenant = Tenant::factory()->create();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+    $unit = notLinkedUnit($tenant);
+
+    Livewire::actingAs($admin)
+        ->test(Pair::class, ['unit' => $unit])
+        ->call('toggleSense')
+        ->assertSee(__('screen.code.first'));
+
+    expect($unit->fresh()->screen?->has_sense)->toBeFalsy();
 });
 
 it('wist de screensaverfoto\'s van een unit mee en ruimt weesfoto\'s op', function () {

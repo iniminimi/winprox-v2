@@ -31,7 +31,8 @@
         <div class="wp-flash wp-flash--success">{{ session('screen_flash') }}</div>
     @endif
 
-    {{-- Sense blijft zichtbaar: een D1S krijgt zijn Sense-sleutel bij het koppelen. --}}
+    {{-- Zonder gekoppeld scherm alleen Koppelen: instellingen zouden niets doen. --}}
+    @if ($displayLinked)
     <x-wp-settings-section :title="__('screen.sense.title')">
         <p class="wp-muted">{{ __('screen.sense.hint') }}</p>
         <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $screen?->has_sense, 'btn--ghost' => ! $screen?->has_sense]) wire:click="toggleSense">
@@ -42,9 +43,6 @@
             <livewire:screens.sense-card :screen-id="$screen->id" :readings-url="route('screens.sense', $unit)" :key="'sense-card-'.$screen->id" />
         @endif
     </x-wp-settings-section>
-
-    {{-- Zonder gekoppeld scherm verder alleen Koppelen: instellingen zouden niets doen. --}}
-    @if ($displayLinked)
 
     <x-wp-settings-section :title="__('time.clock_displays.schedule.title')">
         <p class="wp-muted wp-text-sm">{{ __('time.clock_displays.schedule.hint') }}</p>

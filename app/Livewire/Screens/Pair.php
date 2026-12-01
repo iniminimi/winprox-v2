@@ -93,7 +93,11 @@ class Pair extends Component
             return;
         }
 
-        $enable->handle($screen, (int) Tenancy::id(), auth()->id());
+        try {
+            $enable->handle($screen, (int) Tenancy::id(), auth()->id());
+        } catch (InvalidArgumentException $e) {
+            session()->flash('screen_flash', __('screen.code.first'));
+        }
     }
 
     public function saveSenseLocale(string $locale, UpdateSenseDisplayLocaleAction $update): void

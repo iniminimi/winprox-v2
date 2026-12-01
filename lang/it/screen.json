@@ -39,7 +39,7 @@
     },
     "code": {
         "title": "Collegamento",
-        "first": "Nessuno schermo è ancora collegato. Collega prima uno schermo; poi qui compaiono gli orari dello schermo, l'audio, lo screensaver e il QR.",
+        "first": "Nessuno schermo è ancora collegato. Collega prima uno schermo; poi qui compaiono Sense, gli orari dello schermo, l'audio, lo screensaver e il QR.",
         "hint": "L’apparecchio mostra una schermata per inserire il codice. Qui confermate di quale apparecchio si tratta.",
         "issue": "Genera codice",
         "valid_until": "Valido fino alle :time"

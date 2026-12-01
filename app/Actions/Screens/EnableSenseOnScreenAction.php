@@ -17,6 +17,8 @@ class EnableSenseOnScreenAction
     public function __construct(private AuditRecorder $audit) {}
 
     /**
+     * @throws \InvalidArgumentException display_not_linked zonder gekoppeld scherm
+     *
      * @return array{point: SensePoint, plain_token: ?string}
      */
     public function handle(Screen $screen, int $tenantId, ?int $actorUserId = null): array
@@ -33,6 +35,9 @@ class EnableSenseOnScreenAction
                 'screen' => [__('sense.errors.unavailable')],
             ]);
         }
+
+        // Sense pas na het koppelen: het toestel post zijn metingen met zijn klok-sleutel.
+        app(AssertDisplayLinkedAction::class)->handle($screen);
 
         $existing = SensePoint::query()->where('screen_id', $screen->id)->first();
         $screen->update(['has_sense' => true]);

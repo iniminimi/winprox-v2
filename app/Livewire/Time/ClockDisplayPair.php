@@ -352,7 +352,11 @@ class ClockDisplayPair extends Component
             return;
         }
 
-        $enable->handle($screen, (int) $this->clockPoint->tenant_id, auth()->id());
+        try {
+            $enable->handle($screen, (int) $this->clockPoint->tenant_id, auth()->id());
+        } catch (InvalidArgumentException $e) {
+            session()->flash('time_flash', __('screen.code.first'));
+        }
     }
 
     public function saveSenseLocale(string $locale, UpdateSenseDisplayLocaleAction $update): void
