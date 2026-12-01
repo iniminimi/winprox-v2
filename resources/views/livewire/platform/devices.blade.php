@@ -26,6 +26,24 @@
     </div>
 
     <div class="wp-card wp-card-pad wp-stack">
+        {{-- Acties boven de filters. --}}
+        <div class="wp-cluster">
+            <button type="button" class="btn btn--primary" wire:click="openRegister">
+                {{ __('ops.devices.register') }}
+            </button>
+            <button type="button" class="btn btn--ghost" @click="detectLocal('d1')" :disabled="busy">
+                <span x-show="board !== 'd1' || !busy">{{ __('ops.devices.flash_d1') }}</span>
+                <span x-show="board === 'd1' && busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
+            </button>
+            <button type="button" class="btn btn--ghost" @click="detectLocal('d1s')" :disabled="busy">
+                <span x-show="board !== 'd1s' || !busy">{{ __('ops.devices.flash_d1s') }}</span>
+                <span x-show="board === 'd1s' && busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
+            </button>
+            <button type="button" class="btn btn--ghost" @click="detectLocal('cam')" :disabled="busy">
+                <span x-show="board !== 'cam' || !busy">{{ __('ops.devices.flash_cam') }}</span>
+                <span x-show="board === 'cam' && busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
+            </button>
+        </div>
         <div class="wp-cluster wp-cluster--wrap">
             <div class="wp-grow">
                 <label class="wp-label" for="ops-device-search">{{ __('ops.devices.search') }}</label>
@@ -66,19 +84,6 @@
             <input id="ops-without-mac" type="checkbox" wire:model.live="withoutMac">
             <span>{{ __('ops.devices.filter_without_mac') }}</span>
         </label>
-        <div class="wp-cluster">
-            <button type="button" class="btn btn--primary" wire:click="openRegister">
-                {{ __('ops.devices.register') }}
-            </button>
-            <button type="button" class="btn btn--ghost" @click="detectLocal('d1')" :disabled="busy">
-                <span x-show="board !== 'd1' || !busy">{{ __('ops.devices.flash_d1') }}</span>
-                <span x-show="board === 'd1' && busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
-            </button>
-            <button type="button" class="btn btn--ghost" @click="detectLocal('d1s')" :disabled="busy">
-                <span x-show="board !== 'd1s' || !busy">{{ __('ops.devices.flash_d1s') }}</span>
-                <span x-show="board === 'd1s' && busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
-            </button>
-        </div>
 
         @if ($devices->isEmpty())
             <p class="wp-muted">{{ __('ops.devices.empty') }}</p>
@@ -135,9 +140,6 @@
                             @can('testCamera', $device)
                                 <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraTest({{ $device->id }})">
                                     {{ __('ops.devices.camera_test') }}
-                                </button>
-                                <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraCard({{ $device->id }})">
-                                    {{ __('ops.devices.camera_card') }}
                                 </button>
                             @endcan
                             <button type="button" class="btn btn--ghost btn--sm" wire:click="openEdit({{ $device->id }})">
@@ -298,58 +300,6 @@
                         <label class="wp-label" for="ops-edit-notes">{{ __('ops.fields.notes') }}</label>
                         <textarea id="ops-edit-notes" class="wp-input" rows="2" wire:model="editNotes"></textarea>
                     </div>
-                    @if ($editingCamera)
-                        <div
-                            class="wp-stack"
-                            data-wp-camera-wifi
-                            data-msg-need="{{ __('ops.devices.wifi_need_both') }}"
-                            data-msg-unsupported="{{ __('ops.devices.wifi_unsupported') }}"
-                            data-msg-choose="{{ __('ops.devices.wifi_choose') }}"
-                            data-msg-sent="{{ __('ops.devices.wifi_sent') }}"
-                            data-msg-refused="{{ __('ops.devices.wifi_refused') }}"
-                            data-msg-silent="{{ __('ops.devices.wifi_silent') }}"
-                            data-msg-snap="{{ __('ops.devices.wifi_snap_working') }}"
-                            data-msg-snap-fail="{{ __('ops.devices.wifi_snap_failed') }}"
-                            data-msg-scan="{{ __('ops.devices.wifi_scan_working') }}"
-                            data-msg-scan-empty="{{ __('ops.devices.wifi_scan_empty') }}"
-                            data-msg-scan-fail="{{ __('ops.devices.wifi_scan_fail') }}"
-                        >
-                            <p class="wp-subhead">{{ __('ops.devices.wifi_title') }}</p>
-                            <p class="wp-muted">{{ __('ops.devices.wifi_hint') }}</p>
-                            <label class="wp-label" for="ops-edit-wifi-ssid">{{ __('ops.devices.wifi_ssid') }}</label>
-                            <input id="ops-edit-wifi-ssid" type="text" class="wp-input" wire:model="wifiSsid" data-wp-camera-ssid maxlength="32" autocomplete="off">
-                            <div class="wp-cluster">
-                                <button type="button" class="btn btn--surface btn--sm" data-wp-camera-scan>{{ __('ops.devices.wifi_scan') }}</button>
-                            </div>
-                            <div wire:ignore data-wp-camera-networks class="wp-cluster"></div>
-                            @error('wifiSsid') <p class="wp-error">{{ $message }}</p> @enderror
-                            <label class="wp-label" for="ops-edit-wifi-pass">{{ __('ops.devices.wifi_password') }}</label>
-                            <x-wp-password-input wireModel="wifiPassword" id="ops-edit-wifi-pass" data-wp-camera-pass maxlength="63" autocomplete="new-password" />
-                            @error('wifiPassword') <p class="wp-error">{{ $message }}</p> @enderror
-                            @if ($wifiPasswordSet)
-                                <p class="wp-muted">{{ __('ops.devices.wifi_stored') }}</p>
-                            @endif
-                            <p class="wp-muted" data-wp-camera-wifi-status hidden></p>
-                            <div class="wp-cluster">
-                                <button type="button" class="btn btn--surface btn--sm" wire:click="saveWifi">{{ __('ops.devices.wifi_save') }}</button>
-                                <button type="button" class="btn btn--primary btn--sm" data-wp-camera-wifi-send>{{ __('ops.devices.wifi_send') }}</button>
-                                <button type="button" class="btn btn--surface btn--sm" wire:click="requestEditCameraSnap">{{ __('ops.devices.wifi_snap') }}</button>
-                            </div>
-                            <p class="wp-muted">{{ __('ops.devices.wifi_snap_hint') }}</p>
-                            @if ($editCameraPull === 'snap')
-                                <p class="wp-muted" wire:poll.2s>{{ __('ops.devices.wifi_snap_working') }}</p>
-                            @elseif ($editCameraPull === 'files')
-                                <p class="wp-muted" wire:poll.2s>{{ __('ops.devices.camera_card_waiting') }}</p>
-                            @elseif ($editCameraPull === 'fail-snap')
-                                <p class="wp-muted">{{ __('ops.devices.wifi_snap_failed') }}</p>
-                            @endif
-                            @foreach ($editCameraPhotos as $photo)
-                                <div class="wp-camera-upright">
-                                    <img src="{{ route('platform.camera-card.show', $photo) }}?t={{ $photo->updated_at?->getTimestamp() }}" alt="{{ $photo->name }}" class="wp-camera-test-photo">
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
                 </div>
                 <div class="wp-modal-foot">
                     <button type="button" class="btn btn--ghost" wire:click="closeEdit">{{ __('common.button.cancel') }}</button>
@@ -373,7 +323,6 @@
                     <div class="wp-cluster">
                         <button type="button" class="btn btn--primary btn--sm" wire:click="requestCameraTest('arm')">{{ __('ops.devices.camera_arm') }}</button>
                         <button type="button" class="btn btn--surface btn--sm" wire:click="requestCameraTest('look')">{{ __('ops.devices.camera_test_look') }}</button>
-                        <button type="button" class="btn btn--surface btn--sm" wire:click="requestCameraTest('snap')">{{ __('ops.devices.camera_test_photo') }}</button>
                     </div>
                     @error('cameraTest')
                         <p class="wp-muted">{{ $message }}</p>
@@ -398,13 +347,8 @@
                             @elseif ($file->name === 's0001.jpg')
                                 <p class="wp-subhead">{{ __('ops.devices.camera_test_photo_title') }}</p>
                             @endif
-                            @if ($file->name === 'l0001.jpg')
-                                <img src="{{ route('platform.camera-card.show', $file) }}?t={{ $file->updated_at?->getTimestamp() }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
-                            @else
-                                <div class="wp-camera-upright">
-                                    <img src="{{ route('platform.camera-card.show', $file) }}?t={{ $file->updated_at?->getTimestamp() }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
-                                </div>
-                            @endif
+                            {{-- De camera ligt nu liggend in de doos: geen draai meer. --}}
+                            <img src="{{ route('platform.camera-card.show', $file) }}?t={{ $file->updated_at?->getTimestamp() }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
                         @endforeach
                     </div>
                 </div>
@@ -415,47 +359,6 @@
         </x-wp-modal>
     @endif
 
-    @if ($cameraCardId !== null)
-        <x-wp-modal closeMethod="closeCameraCard" aria-labelledby="ops-camera-card-title">
-            <div class="wp-card wp-modal-card wp-modal-card--form wp-modal-card--wide" @if ($cameraCardPulling) wire:poll.5s @endif>
-                <div class="wp-modal-head wp-modal-head--bordered">
-                    <div class="wp-stack-tight">
-                        <h2 id="ops-camera-card-title" class="wp-section-title">{{ __('ops.devices.camera_card_title', ['device' => $cameraCardLabel]) }}</h2>
-                        <p class="wp-muted wp-text-sm">{{ __('ops.devices.camera_card_hint') }}</p>
-                    </div>
-                    <x-wp-modal-close wire:click="closeCameraCard" />
-                </div>
-                <div class="wp-modal-body wp-stack">
-                    @if ($cameraCardMacMissing)
-                        <p class="wp-muted">{{ __('ops.devices.camera_card_no_mac') }}</p>
-                    @else
-                        <button type="button" class="btn btn--primary btn--sm" wire:click="pullCameraCard">{{ __('ops.devices.camera_card_pull') }}</button>
-                    @endif
-                    @error('cameraCard')
-                        <p class="wp-muted">{{ $message }}</p>
-                    @enderror
-                    @if ($cameraCardPulling)
-                        <p class="wp-muted">{{ __('ops.devices.camera_card_waiting') }}</p>
-                    @endif
-                    @forelse ($cameraCardFiles as $file)
-                        <figure class="wp-stack-tight">
-                            <div class="wp-camera-upright">
-                                <img src="{{ route('platform.camera-card.show', $file) }}" alt="{{ $file->name }}" class="wp-camera-test-photo">
-                            </div>
-                            <figcaption class="wp-muted wp-text-sm">{{ $file->name }}</figcaption>
-                        </figure>
-                    @empty
-                        @unless ($cameraCardPulling)
-                            <p class="wp-muted">{{ __('ops.devices.camera_card_empty') }}</p>
-                        @endunless
-                    @endforelse
-                </div>
-                <div class="wp-modal-foot">
-                    <button type="button" class="btn btn--ghost" wire:click="closeCameraCard">{{ __('common.button.close') }}</button>
-                </div>
-            </div>
-        </x-wp-modal>
-    @endif
 
     @if ($showFlashConfirm)
         <x-wp-modal closeMethod="cancelFlash" aria-labelledby="flash-device-title">
@@ -469,7 +372,7 @@
                     <button type="button" class="btn btn--surface" wire:click="cancelFlash">{{ __('ops.devices.flash_no') }}</button>
                     <button type="button" class="btn btn--primary" @click="confirmLocal()" :disabled="busy">
                         <span x-show="!busy">{{ __('ops.devices.flash_yes') }}</span>
-                        <span x-show="busy" x-cloak>{{ __('ops.devices.flash_working') }}</span>
+                        <span x-show="busy" x-cloak x-text="progressText || @js(__('ops.devices.flash_working'))"></span>
                     </button>
                 </div>
             </div>
@@ -482,6 +385,9 @@
             busy: false,
             board: '',
             raw: '',
+            progressText: '',
+            progressTemplate: @js(__('ops.devices.flash_progress')),
+            progressUrl: 'http://127.0.0.1/platform/usb-flash/progress',
             detectUrl: 'http://127.0.0.1/platform/usb-flash/detect',
             runUrl: 'http://127.0.0.1/platform/usb-flash/run',
             async detectLocal(board) {
@@ -515,6 +421,17 @@
                     return;
                 }
                 this.busy = true;
+                this.progressText = '';
+                // Teller: elke seconde vragen hoe ver esptool staat.
+                const timer = setInterval(async () => {
+                    try {
+                        const p = (await this.post(this.progressUrl, {})).progress;
+                        if (p) {
+                            this.progressText = this.progressTemplate
+                                .replace(':step', p.step).replace(':steps', p.steps).replace(':percent', p.percent);
+                        }
+                    } catch (e) {}
+                }, 1000);
                 try {
                     const data = await this.post(this.runUrl, { mac: this.raw, board: this.board });
                     this.raw = '';
@@ -524,6 +441,8 @@
                 } catch (e) {
                     await this.$wire.confirmFlash();
                 } finally {
+                    clearInterval(timer);
+                    this.progressText = '';
                     this.busy = false;
                 }
             },

@@ -25,7 +25,7 @@ class FlashUsbClockRequest extends FormRequest
     public static function boardRules(): array
     {
         return [
-            'board' => ['required', 'string', 'in:d1,d1s'],
+            'board' => ['required', 'string', 'in:d1,d1s,cam'],
         ];
     }
 
@@ -33,7 +33,7 @@ class FlashUsbClockRequest extends FormRequest
     public static function runRules(): array
     {
         return [
-            'board' => ['required', 'string', 'in:d1,d1s'],
+            'board' => ['required', 'string', 'in:d1,d1s,cam'],
             'mac' => ['required', 'string', 'regex:/^[0-9A-Fa-f]{12}$/'],
         ];
     }

@@ -42,8 +42,12 @@ class FakeUsbClockBridge extends UsbClockBridge
         return $this->ready;
     }
 
-    public function clockPorts(): array
+    public ?string $portsBoard = null;
+
+    public function clockPorts(string $board = 'd1s'): array
     {
+        $this->portsBoard = $board;
+
         return $this->ready ? $this->ports : [];
     }
 
@@ -119,6 +123,24 @@ it('vraagt bevestiging en flasht het klokscherm aan usb', function () {
         ->and($fake->flashedBoard)->toBe('d1')
         ->and($device->fresh()->events()->where('event_type', 'flashed')->count())->toBe(1)
         ->and(AuditLog::query()->where('action', 'hardware_device.flashed')->count())->toBe(1);
+});
+
+it('flasht de camera in de doos via usb met de knop CAM OV3660', function () {
+    $super = opsSuperuser();
+    $fake = new FakeUsbClockBridge;
+    app()->instance(UsbClockBridge::class, $fake);
+
+    Livewire::actingAs($super)
+        ->test(Devices::class)
+        ->assertSee(__('ops.devices.flash_cam'))
+        ->call('detectFlash', 'cam')
+        ->assertSet('showFlashConfirm', true)
+        ->assertSee(__('ops.devices.flash_confirm', ['type' => 'CAM OV3660', 'mac' => 'AA:BB:CC:DD:EE:01']))
+        ->call('confirmFlash')
+        ->assertSee(__('ops.devices.flash_ok', ['type' => 'CAM OV3660', 'mac' => 'AA:BB:CC:DD:EE:01']));
+
+    expect($fake->flashedBoard)->toBe('cam')
+        ->and($fake->portsBoard)->toBe('cam');
 });
 
 it('meldt een mislukte flash', function () {
@@ -201,5 +223,19 @@ it('laat een medewerker niet flashen', function () {
 
     Livewire::actingAs($employee)
         ->test(Devices::class)
+        ->assertForbidden();
+});
+
+it('geeft de voortgang van het flashen aan deze computer', function () {
+    \Illuminate\Support\Facades\Cache::put(UsbClockBridge::PROGRESS_KEY, ['step' => 3, 'steps' => 3, 'percent' => 45], 600);
+
+    $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])
+        ->postJson('/platform/usb-flash/progress', [], ['Origin' => 'https://winprox.app'])
+        ->assertOk()
+        ->assertJsonPath('progress.step', 3)
+        ->assertJsonPath('progress.percent', 45);
+
+    $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.9'])
+        ->postJson('/platform/usb-flash/progress', [], ['Origin' => 'https://winprox.app'])
         ->assertForbidden();
 });

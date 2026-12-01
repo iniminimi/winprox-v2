@@ -16,5 +16,14 @@ return [
         ],
         'vid' => 0x1A86,
         'pid' => 0x7523,
+        // Camera in de doos (XIAO ESP32-S3 Sense, OV3660): eigen USB-poort van de chip,
+        // eigen build. Alleen bootloader, partitietabel en app: de koppeling (NVS) blijft.
+        'cam' => [
+            'vid' => 0x303A,
+            'pid' => 0x1001,
+            'bootloader' => env('OPS_USB_FLASH_CAM_BOOTLOADER', 'C:\\werkmap\\winprox-camera\\.pio\\build\\xiao\\bootloader.bin'),
+            'partitions' => env('OPS_USB_FLASH_CAM_PARTITIONS', 'C:\\werkmap\\winprox-camera\\.pio\\build\\xiao\\partitions.bin'),
+            'firmware' => env('OPS_USB_FLASH_CAM_FIRMWARE', 'C:\\werkmap\\winprox-camera\\.pio\\build\\xiao\\firmware.bin'),
+        ],
     ],
 ];

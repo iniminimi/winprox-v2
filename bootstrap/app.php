@@ -48,6 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'stripe/webhook',
             'platform/usb-flash/detect',
             'platform/usb-flash/run',
+            'platform/usb-flash/progress',
         ]);
 
         $middleware->alias([

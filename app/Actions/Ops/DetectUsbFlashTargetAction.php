@@ -18,11 +18,11 @@ final class DetectUsbFlashTargetAction
     {
         set_time_limit(90);
 
-        if (! in_array($board, ['d1', 'd1s'], true) || ! $this->usb->available($board)) {
+        if (! in_array($board, UsbClockBridge::BOARDS, true) || ! $this->usb->available($board)) {
             return new UsbFlashSighting('unavailable');
         }
 
-        $ports = $this->usb->clockPorts();
+        $ports = $this->usb->clockPorts($board);
         if ($ports === []) {
             return new UsbFlashSighting('none');
         }
@@ -37,7 +37,7 @@ final class DetectUsbFlashTargetAction
 
         return new UsbFlashSighting(
             status: 'found',
-            typeLabel: $board === 'd1s' ? 'D1S' : 'D1',
+            typeLabel: UsbClockBridge::label($board),
             macDisplay: (string) HardwareMac::formatForDisplay($mac),
             mac: $mac,
         );

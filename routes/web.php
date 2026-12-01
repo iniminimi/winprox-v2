@@ -461,6 +461,9 @@ Route::match(['POST', 'OPTIONS'], '/platform/usb-flash/detect', [\App\Http\Contr
 Route::match(['POST', 'OPTIONS'], '/platform/usb-flash/run', [\App\Http\Controllers\Platform\LocalUsbFlashController::class, 'run'])
     ->middleware('usb.flash')
     ->name('platform.usb-flash.run');
+Route::match(['POST', 'OPTIONS'], '/platform/usb-flash/progress', [\App\Http\Controllers\Platform\LocalUsbFlashController::class, 'progress'])
+    ->middleware('usb.flash')
+    ->name('platform.usb-flash.progress');
 
 Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
     Route::get('/ui-theme/{theme}', UiThemeController::class)->name('ui-theme.switch');

@@ -31,7 +31,7 @@ final class FlashUsbClockAction
             return new UsbFlashSighting('changed', $seen->typeLabel, $seen->macDisplay, $seen->mac);
         }
 
-        $ports = $this->usb->clockPorts();
+        $ports = $this->usb->clockPorts($board);
         if (count($ports) !== 1) {
             return new UsbFlashSighting('changed', $seen->typeLabel, $seen->macDisplay, $seen->mac);
         }

@@ -29,8 +29,8 @@ it('laat een superuser de kaart van een camera opvragen', function () {
 
     Livewire::actingAs($superuser)
         ->test(Devices::class)
-        ->assertSee('wire:click="openCameraCard('.$camera->id.')"', false)
-        ->assertDontSee('wire:click="openCameraCard('.$clock->id.')"', false)
+        // De camera heeft geen kaart meer: de knop Kaart staat niet meer op de pagina.
+        ->assertDontSee('openCameraCard', false)
         ->call('openCameraCard', $clock->id)
         ->assertForbidden();
 
