@@ -296,7 +296,7 @@
             },
             {
                 "title": "Sense",
-                "body": "Sense is the time clock with time registration and indoor climate. The readings appear in WinProx. You look up a period and download them. Under Sense you choose the language of the words on the screen.",
+                "body": "Sense is the time clock with time registration and indoor climate. The readings appear in WinProx. You look up a period and download them. Under Sense you choose the language of the words on the screen. By default, staff see the readings of their locations and set up screens there. The administrator can turn this off under Settings.",
                 "link_route": "clock.sense",
                 "link_label": "More about Sense"
             },

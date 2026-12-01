@@ -8,6 +8,8 @@ use App\Actions\Qr\RenderBrandedQrStickerPreviewAction;
 use App\Http\Requests\Auth\UpdateTenantLoginAlertRequest;
 use App\Actions\Settings\UpdateTenantEmployeesMayManageLocationsAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayViewOtherPresenceAction;
+use App\Actions\Settings\UpdateTenantEmployeesMayManageScreensAction;
+use App\Actions\Settings\UpdateTenantEmployeesMayViewSenseAction;
 use App\Actions\Settings\UpdateTenantCameraPhotosStaffAction;
 use App\Actions\Settings\UpdateTenantPhotoAlbumAction;
 use App\Actions\Settings\UpdateTenantTranslationsAction;
@@ -21,6 +23,8 @@ use App\Actions\Team\UpdateTenantCustomersOnLocationAction;
 use App\Actions\Team\UpdateTenantWorkMenuAction;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageLocationsRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayViewOtherPresenceRequest;
+use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageScreensRequest;
+use App\Http\Requests\Settings\UpdateTenantEmployeesMayViewSenseRequest;
 use App\Http\Requests\Team\UpdateTenantCustomersOnLocationRequest;
 use App\Actions\Time\RequestPresenceComplianceAction;
 use App\Actions\Time\UpdatePresenceComplianceSettingsAction;
@@ -136,6 +140,10 @@ class Settings extends Component
 
     public bool $employeesMayViewOtherLocationsPresence = false;
 
+    public bool $employeesMayViewSense = true;
+
+    public bool $employeesMayManageScreens = true;
+
     public bool $workMenuCalendarEnabled = true;
 
     public bool $workMenuReservationsEnabled = true;
@@ -220,6 +228,8 @@ class Settings extends Component
         $this->translationsEnabled = $tenant->translationsEnabled();
         $this->employeesMayManageLocations = $tenant->employeesMayManageLocations();
         $this->employeesMayViewOtherLocationsPresence = $tenant->employeesMayViewOtherLocationsPresence();
+        $this->employeesMayViewSense = $tenant->employeesMayViewSense();
+        $this->employeesMayManageScreens = $tenant->employeesMayManageScreens();
 
         if ($this->canUpdateTenantBranding) {
             $this->fillOrganisationFromTenant($tenant);
@@ -1117,6 +1127,54 @@ class Settings extends Component
         );
 
         $this->employeesMayViewOtherLocationsPresence = $updated->employeesMayViewOtherLocationsPresence();
+    }
+
+    public function updatedEmployeesMayViewSense(bool $value, UpdateTenantEmployeesMayViewSenseAction $update): void
+    {
+        $tenant = $this->resolveTenant();
+        if (! $tenant instanceof Tenant) {
+            return;
+        }
+
+        $this->authorize('manageOrganisation', $tenant);
+
+        $validated = Validator::make(
+            ['employees_may_view_sense' => $value],
+            UpdateTenantEmployeesMayViewSenseRequest::ruleSet(),
+        )->validate();
+
+        $updated = $update->handle(
+            $tenant,
+            (bool) $validated['employees_may_view_sense'],
+            (int) auth()->id(),
+        );
+
+        $this->employeesMayViewSense = $updated->employeesMayViewSense();
+        $this->employeesMayManageScreens = $updated->employeesMayManageScreens();
+    }
+
+    public function updatedEmployeesMayManageScreens(bool $value, UpdateTenantEmployeesMayManageScreensAction $update): void
+    {
+        $tenant = $this->resolveTenant();
+        if (! $tenant instanceof Tenant) {
+            return;
+        }
+
+        $this->authorize('manageOrganisation', $tenant);
+
+        $validated = Validator::make(
+            ['employees_may_manage_screens' => $value],
+            UpdateTenantEmployeesMayManageScreensRequest::ruleSet(),
+        )->validate();
+
+        $updated = $update->handle(
+            $tenant,
+            (bool) $validated['employees_may_manage_screens'],
+            (int) auth()->id(),
+        );
+
+        $this->employeesMayViewSense = $updated->employeesMayViewSense();
+        $this->employeesMayManageScreens = $updated->employeesMayManageScreens();
     }
 
     public function updatedPhotoAlbumEnabled(bool $value, UpdateTenantPhotoAlbumAction $update): void

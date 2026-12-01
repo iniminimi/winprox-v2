@@ -41,7 +41,7 @@ class SenseReadingPrintController
     {
         Gate::authorize('viewAny', SensePoint::class);
 
-        $catalog = $screens->handle((int) Tenancy::id());
+        $catalog = $screens->handle((int) Tenancy::id(), $request->user()?->accessibleLocationIds());
         $screenId = $request->integer('screen');
         $choice = $screenId > 0 ? $catalog->find($screenId) : null;
 

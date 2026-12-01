@@ -73,7 +73,7 @@ class ClockDisplayPair extends Component
 
     public function mount(ClockPoint $clockPoint): void
     {
-        $this->authorize('update', $clockPoint);
+        $this->authorize('manageDisplay', $clockPoint);
         $this->clockPoint = $clockPoint;
         $hm = fn (?string $t) => $t !== null ? substr((string) $t, 0, 5) : null;
         $this->displayOnFrom = $hm($clockPoint->display_on_from);
@@ -127,7 +127,7 @@ class ClockDisplayPair extends Component
 
     public function issueCode(IssueClockDisplayPairingCodeAction $issue): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
         $code = $issue->handle($this->clockPoint->fresh(), (int) $this->clockPoint->tenant_id, auth()->id());
         // Toon leesbaar als XXXX-XXXX; opgeslagen staat hij genormaliseerd.
         $this->pairingCode = substr($code, 0, 4).'-'.substr($code, 4);
@@ -135,7 +135,7 @@ class ClockDisplayPair extends Component
 
     public function confirmClaim(int $claimId, ConfirmClockDisplayClaimAction $confirm): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
 
         $claim = $this->resolveClaim($claimId);
         if ($claim === null) {
@@ -158,7 +158,7 @@ class ClockDisplayPair extends Component
 
     public function denyClaim(int $claimId, DenyClockDisplayClaimAction $deny): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
 
         $claim = $this->resolveClaim($claimId);
         if ($claim === null) {
@@ -180,7 +180,7 @@ class ClockDisplayPair extends Component
 
     public function unlink(UnlinkClockPointDisplayAction $unlink): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
         $this->confirmUnlink = false;
 
         try {
@@ -196,7 +196,7 @@ class ClockDisplayPair extends Component
 
     public function saveSchedule(UpdateClockDisplayScheduleAction $update): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
 
         $validated = $this->validate([
             'displayOnFrom' => ['nullable', 'date_format:H:i', 'required_with:displayOnUntil'],
@@ -226,7 +226,7 @@ class ClockDisplayPair extends Component
     /** Schakelaar bewaart meteen; het scherm volgt bij de volgende ping. */
     public function updatedDisplaySoundEnabled(bool $enabled): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
 
         try {
             app(UpdateClockDisplaySoundAction::class)->handle(
@@ -247,7 +247,7 @@ class ClockDisplayPair extends Component
     /** Crop + compress gebeurde client-side; hier enkel valideren + opslaan. */
     public function updatedAlbumPhoto(UploadClockDisplayImageAction $upload): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
         $this->validate([
             'albumPhoto' => ['required', 'image', 'mimes:jpeg,jpg,png,webp', 'max:1024'],
         ]);
@@ -272,7 +272,7 @@ class ClockDisplayPair extends Component
 
     public function deleteAlbumImage(int $imageId, DeleteClockDisplayImageAction $delete): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
 
         $image = ClockDisplayImage::query()->find($imageId);
         if ($image === null || (int) $image->tenant_id !== (int) $this->clockPoint->tenant_id) {
@@ -294,7 +294,7 @@ class ClockDisplayPair extends Component
 
     public function saveAlbumWindows(UpdateClockDisplayAlbumWindowsAction $update): void
     {
-        $this->authorize('update', $this->clockPoint);
+        $this->authorize('manageDisplay', $this->clockPoint);
 
         $validated = $this->validate([
             'album1From' => ['nullable', 'date_format:H:i', 'required_with:album1Until'],

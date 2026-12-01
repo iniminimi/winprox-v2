@@ -121,9 +121,11 @@
                         @endcan
                         @can('update', $clockPoint)
                             @unless ($checkmateMode ?? false)
-                                <a href="{{ route('time.clock-displays.pair', $clockPoint) }}" class="btn btn--ghost btn--sm">
-                                    {{ __('time.clock_displays.button') }}
-                                </a>
+                                @can('manageDisplay', $clockPoint)
+                                    <a href="{{ route('time.clock-displays.pair', $clockPoint) }}" class="btn btn--ghost btn--sm">
+                                        {{ __('time.clock_displays.button') }}
+                                    </a>
+                                @endcan
                             @endunless
                             <button type="button" class="btn btn--ghost btn--sm" wire:click="openEdit({{ $clockPoint->id }})">{{ __('common.button.edit') }}</button>
                             @unless ($checkmateMode ?? false)

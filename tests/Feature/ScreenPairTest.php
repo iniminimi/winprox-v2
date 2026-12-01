@@ -75,8 +75,8 @@ it('koppelt een scherm aan een lokaal en geeft de sleutel alleen aan het toestel
         ->assertCreated();
 });
 
-it('verbergt het scherm voor een medewerker en voor checkmate', function () {
-    $tenant = Tenant::factory()->create();
+it('verbergt het scherm voor een medewerker als de organisatie het uitzet, en voor checkmate', function () {
+    $tenant = Tenant::factory()->create(['employees_may_manage_screens' => false]);
     $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
     $location = Location::factory()->create(['tenant_id' => $tenant->id]);
     $unit = Unit::factory()->create([

@@ -296,7 +296,7 @@
             },
             {
                 "title": "Sense",
-                "body": "Sense es el reloj de fichar con registro horario y clima interior. Las mediciones aparecen en WinProx. Puede consultar un periodo y descargarlo. En Sense elige el idioma de las palabras en la pantalla.",
+                "body": "Sense es el reloj de fichar con registro horario y clima interior. Las mediciones aparecen en WinProx. Puede consultar un periodo y descargarlo. En Sense elige el idioma de las palabras en la pantalla. Por defecto, el personal ve las mediciones de sus sedes y configura allí las pantallas. El administrador puede desactivarlo en Ajustes.",
                 "link_route": "clock.sense",
                 "link_label": "Más sobre Sense"
             },

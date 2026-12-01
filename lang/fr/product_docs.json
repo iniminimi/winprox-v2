@@ -296,7 +296,7 @@
             },
             {
                 "title": "Sense",
-                "body": "Sense est la pointeuse avec pointage et climat intérieur. Les mesures apparaissent dans WinProx. Vous consultez une période et les téléchargez. Sous Sense, vous choisissez la langue des mots sur l’écran.",
+                "body": "Sense est la pointeuse avec pointage et climat intérieur. Les mesures apparaissent dans WinProx. Vous consultez une période et les téléchargez. Sous Sense, vous choisissez la langue des mots sur l’écran. Par défaut, les collaborateurs voient les mesures de leurs sites et y configurent les écrans. L'administrateur peut le désactiver dans Paramètres.",
                 "link_route": "clock.sense",
                 "link_label": "En savoir plus sur Sense"
             },

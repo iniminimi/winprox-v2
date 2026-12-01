@@ -38,7 +38,7 @@ class ScreenPolicy
             return true;
         }
 
-        return $user->isAdmin();
+        return $user->isAdmin() || ($user->isEmployee() && $tenant->employeesMayManageScreens());
     }
 
     private function placeAllowed(User $user, Screen $screen): bool

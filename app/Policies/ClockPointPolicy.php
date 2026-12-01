@@ -44,6 +44,20 @@ class ClockPointPolicy
             && $this->locationAllowed($user, $clockPoint);
     }
 
+    /** Klokscherm instellen: beheer altijd; een medewerker alleen als de organisatie dat aanzet. */
+    public function manageDisplay(User $user, ClockPoint $clockPoint): bool
+    {
+        if (! $this->update($user, $clockPoint)) {
+            return false;
+        }
+
+        if ($user->isAdmin() || $user->is_superuser) {
+            return true;
+        }
+
+        return $this->resolveTenant($user)?->employeesMayManageScreens() ?? false;
+    }
+
     public function renewQr(User $user, ClockPoint $clockPoint): bool
     {
         return $this->update($user, $clockPoint);

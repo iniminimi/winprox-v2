@@ -296,7 +296,7 @@
             },
             {
                 "title": "Sense",
-                "body": "Sense è il timbratore con rilevazione ore e clima interno. Le misure compaiono in WinProx. Può consultare un periodo e scaricarlo. Sotto Sense si sceglie la lingua delle parole sullo schermo.",
+                "body": "Sense è il timbratore con rilevazione ore e clima interno. Le misure compaiono in WinProx. Può consultare un periodo e scaricarlo. Sotto Sense si sceglie la lingua delle parole sullo schermo. Per impostazione predefinita, i dipendenti vedono le misurazioni delle loro sedi e vi configurano gli schermi. L'amministratore può disattivarlo in Impostazioni.",
                 "link_route": "clock.sense",
                 "link_label": "Altro su Sense"
             },

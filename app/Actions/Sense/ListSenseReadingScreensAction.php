@@ -11,7 +11,8 @@ use App\Support\Sense\SenseBands;
 
 class ListSenseReadingScreensAction
 {
-    public function handle(int $tenantId): SenseReadingCatalog
+    /** @param  list<int>|null  $locationIds  null = alle locaties */
+    public function handle(int $tenantId, ?array $locationIds = null): SenseReadingCatalog
     {
         $points = SensePoint::query()
             ->where('tenant_id', $tenantId)
@@ -21,7 +22,7 @@ class ListSenseReadingScreensAction
         $screens = [];
         foreach ($points as $point) {
             $choice = $this->choice($point);
-            if ($choice !== null) {
+            if ($choice !== null && ($locationIds === null || in_array($choice->locationId, $locationIds, true))) {
                 $screens[] = $choice;
             }
         }

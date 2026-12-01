@@ -98,6 +98,6 @@ class LocationPolicy
             return true;
         }
 
-        return $user->isAdmin() || $user->isEmployee();
+        return $user->isAdmin() || ($user->isEmployee() && $tenant->employeesMayManageScreens());
     }
 }

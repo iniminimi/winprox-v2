@@ -141,6 +141,30 @@
                             </label>
                         </div>
                     @endif
+                    @unless ($organisationTenant?->checkmateMode())
+                        <div class="wp-settings-subblock">
+                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_view_sense_label') }}</h3>
+                            <label class="wp-switch wp-check--boxed">
+                                <input type="checkbox" wire:model.live="employeesMayViewSense">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>
+                                    {{ __('settings.org.employees_view_sense_label') }}
+                                    <br><span class="wp-hint">{{ __('settings.org.employees_view_sense_hint') }}</span>
+                                </span>
+                            </label>
+                        </div>
+                        <div class="wp-settings-subblock">
+                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_manage_screens_label') }}</h3>
+                            <label class="wp-switch wp-check--boxed">
+                                <input type="checkbox" wire:model.live="employeesMayManageScreens">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>
+                                    {{ __('settings.org.employees_manage_screens_label') }}
+                                    <br><span class="wp-hint">{{ __('settings.org.employees_manage_screens_hint') }}</span>
+                                </span>
+                            </label>
+                        </div>
+                    @endunless
                 @endif
 
                 @if ($canManageOrganisation)

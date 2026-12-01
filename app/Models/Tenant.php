@@ -77,6 +77,8 @@ class Tenant extends Model
         'login_alert_end',
         'employees_may_manage_locations',
         'employees_may_view_other_presence',
+        'employees_may_view_sense',
+        'employees_may_manage_screens',
         'starter_pack_key',
         'starter_pack_applied_at',
         'starter_pack_payload',
@@ -126,6 +128,8 @@ class Tenant extends Model
             'login_alert_enabled' => 'boolean',
             'employees_may_manage_locations' => 'boolean',
             'employees_may_view_other_presence' => 'boolean',
+            'employees_may_view_sense' => 'boolean',
+            'employees_may_manage_screens' => 'boolean',
             'starter_pack_applied_at' => 'datetime',
             'starter_pack_payload' => 'array',
             'starter_pack_result_dismissed_at' => 'datetime',
@@ -444,6 +448,18 @@ class Tenant extends Model
     public function employeesMayViewOtherLocationsPresence(): bool
     {
         return (bool) $this->employees_may_view_other_presence;
+    }
+
+    /** Medewerkers zien de Sense-metingen van hun locaties. Standaard aan. */
+    public function employeesMayViewSense(): bool
+    {
+        return (bool) $this->employees_may_view_sense;
+    }
+
+    /** Medewerkers koppelen en configureren schermen op hun locaties. Standaard aan. */
+    public function employeesMayManageScreens(): bool
+    {
+        return (bool) $this->employees_may_manage_screens;
     }
 
     /** Automatische vertaling voor de hele organisatie. Standaard uit. */

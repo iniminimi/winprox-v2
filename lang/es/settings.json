@@ -61,7 +61,11 @@
         "employees_manage_locations_label": "El personal puede añadir y gestionar sedes",
         "employees_manage_locations_hint": "Desactivado por defecto. Solo un administrador añade sedes, las modifica o las marca como inactivas. Activado: el personal de backoffice también puede hacerlo.",
         "employees_view_other_presence_label": "El personal puede ver la presencia de otras sedes",
-        "employees_view_other_presence_hint": "Desactivado por defecto. Un empleado solo ve quién está presente en los Clock Points de sus sedes. Activado: también ve la presencia de las otras sedes."
+        "employees_view_other_presence_hint": "Desactivado por defecto. Un empleado solo ve quién está presente en los Clock Points de sus sedes. Activado: también ve la presencia de las otras sedes.",
+        "employees_view_sense_label": "El personal ve las mediciones de los sensores",
+        "employees_view_sense_hint": "Activado por defecto. Un empleado ve las mediciones y alarmas Sense de sus sedes en la pantalla de inicio y en la lista de mediciones. Desactivado: solo el administrador.",
+        "employees_manage_screens_label": "El personal gestiona las pantallas",
+        "employees_manage_screens_hint": "Activado por defecto. Un empleado vincula una pantalla en sus sedes y la configura: horario de pantalla, álbum, Sense y límites. También activa las mediciones de los sensores. Pedir las fotos de la cámara sigue siendo del administrador."
     },
     "qr_stickers": {
         "title": "Hoja de impresión QR",

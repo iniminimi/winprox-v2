@@ -51,7 +51,7 @@ class Readings extends Component
     {
         $this->authorize('viewAny', SensePoint::class);
 
-        $catalog = $screens->handle((int) Tenancy::id());
+        $catalog = $screens->handle((int) Tenancy::id(), auth()->user()?->accessibleLocationIds());
         $this->select($catalog, true);
 
         if ($this->from === '') {
@@ -65,7 +65,7 @@ class Readings extends Component
 
     public function updatedLocationId(string $value): void
     {
-        $catalog = app(ListSenseReadingScreensAction::class)->handle((int) Tenancy::id());
+        $catalog = app(ListSenseReadingScreensAction::class)->handle((int) Tenancy::id(), auth()->user()?->accessibleLocationIds());
         $first = $catalog->firstInLocation((int) $value);
         $this->screenId = $first !== null ? (string) $first->sensePointId : '';
         $this->resetPage();
@@ -94,7 +94,7 @@ class Readings extends Component
 
     public function render(ListSenseReadingScreensAction $screens, ListSenseReadingsAction $list): View
     {
-        $catalog = $screens->handle((int) Tenancy::id());
+        $catalog = $screens->handle((int) Tenancy::id(), auth()->user()?->accessibleLocationIds());
         $choice = $this->select($catalog, false);
         $screensHere = array_values(array_filter(
             $catalog->screens,
@@ -174,6 +174,11 @@ class Readings extends Component
 
     private function backUrl(): ?string
     {
+        // Alleen wie het scherm mag instellen, krijgt de weg terug naar de scherminstellingen.
+        if (! (auth()->user()?->can('create', \App\Models\SensePoint::class) ?? false)) {
+            return null;
+        }
+
         if ($this->clockPointId !== null) {
             return route('time.clock-displays.pair', $this->clockPointId);
         }

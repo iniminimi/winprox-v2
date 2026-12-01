@@ -494,7 +494,7 @@ class Dashboard extends Component
         }
 
         $senseBoard = (! $isCheckmate && $user instanceof User && $user->can('viewAny', SensePoint::class))
-            ? $listSenseAttention->handle($tenantId)
+            ? $listSenseAttention->handle($tenantId, $user->accessibleLocationIds())
             : new SenseAttentionBoard([], null);
 
         return view('livewire.dashboard', [

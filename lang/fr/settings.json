@@ -61,7 +61,11 @@
         "employees_manage_locations_label": "Les collaborateurs peuvent ajouter et gérer des sites",
         "employees_manage_locations_hint": "Désactivé par défaut. Seul un administrateur ajoute des sites, les modifie ou les rend inactifs. Activé : les collaborateurs du backoffice peuvent le faire aussi.",
         "employees_view_other_presence_label": "Les collaborateurs peuvent voir la présence des autres sites",
-        "employees_view_other_presence_hint": "Désactivé par défaut. Un collaborateur ne voit que qui est présent aux Clock Points de ses sites. Activé : il voit aussi la présence des autres sites."
+        "employees_view_other_presence_hint": "Désactivé par défaut. Un collaborateur ne voit que qui est présent aux Clock Points de ses sites. Activé : il voit aussi la présence des autres sites.",
+        "employees_view_sense_label": "Les collaborateurs voient les mesures des capteurs",
+        "employees_view_sense_hint": "Activé par défaut. Un collaborateur voit les mesures et alarmes Sense de ses sites sur l'écran d'accueil et dans la liste des mesures. Désactivé : seulement l'administrateur.",
+        "employees_manage_screens_label": "Les collaborateurs gèrent les écrans",
+        "employees_manage_screens_hint": "Activé par défaut. Un collaborateur relie un écran sur ses sites et le configure : heures d'écran, album, Sense et limites. Active aussi les mesures des capteurs. Demander les photos de la caméra reste pour l'administrateur."
     },
     "qr_stickers": {
         "title": "Feuille d’impression QR",

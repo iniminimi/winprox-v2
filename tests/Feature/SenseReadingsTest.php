@@ -138,8 +138,8 @@ it('toont de metingen van een clock point', function () {
         ->assertSee(' °C', false);
 });
 
-it('weigert een medewerker en een scherm zonder sense', function () {
-    $tenant = Tenant::factory()->create();
+it('weigert een medewerker als de organisatie het uitzet, en een scherm zonder sense', function () {
+    $tenant = Tenant::factory()->create(['employees_may_view_sense' => false, 'employees_may_manage_screens' => false]);
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
     seedTenantPastOnboarding($tenant);

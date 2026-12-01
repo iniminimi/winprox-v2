@@ -296,7 +296,7 @@
             },
             {
                 "title": "Sense",
-                "body": "Sense is de prikklok met tijdregistratie en binnenklimaat. De metingen verschijnen in WinProx. U vraagt een periode op en downloadt ze. Onder Sense kiest u de taal van de woorden op het scherm.",
+                "body": "Sense is de prikklok met tijdregistratie en binnenklimaat. De metingen verschijnen in WinProx. U vraagt een periode op en downloadt ze. Onder Sense kiest u de taal van de woorden op het scherm. Standaard zien medewerkers de metingen van hun locaties en stellen ze er schermen in. De beheerder kan dat uitzetten onder Instellingen.",
                 "link_route": "clock.sense",
                 "link_label": "Meer over Sense"
             },

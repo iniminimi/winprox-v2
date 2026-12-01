@@ -61,7 +61,11 @@
         "employees_manage_locations_label": "Medewerkers mogen locaties toevoegen en beheren",
         "employees_manage_locations_hint": "Standaard uit. Alleen een beheerder voegt locaties toe, wijzigt ze of zet ze inactief. Aan: medewerkers van de backoffice mogen dat ook.",
         "employees_view_other_presence_label": "Medewerkers mogen de aanwezigheid van andere locaties zien",
-        "employees_view_other_presence_hint": "Standaard uit. Een medewerker ziet alleen wie aanwezig is op de Clock Points van haar locaties. Aan: ze ziet ook de aanwezigheid van de andere locaties."
+        "employees_view_other_presence_hint": "Standaard uit. Een medewerker ziet alleen wie aanwezig is op de Clock Points van haar locaties. Aan: ze ziet ook de aanwezigheid van de andere locaties.",
+        "employees_view_sense_label": "Medewerkers zien sensormetingen",
+        "employees_view_sense_hint": "Standaard aan. Een medewerker ziet de Sense-metingen en alarmen van haar locaties op het beginscherm en in de meetlijst. Uit: alleen de beheerder.",
+        "employees_manage_screens_label": "Medewerkers beheren schermen",
+        "employees_manage_screens_hint": "Standaard aan. Een medewerker koppelt een scherm op haar locaties en stelt het in: schermuren, album, Sense en grenzen. Zet ook de sensormetingen aan. Camerafoto's opvragen blijft voor de beheerder."
     },
     "qr_stickers": {
         "title": "QR-afdrukblad",

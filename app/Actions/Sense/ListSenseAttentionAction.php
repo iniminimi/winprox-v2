@@ -12,7 +12,8 @@ use App\Support\Sense\SenseBands;
 
 class ListSenseAttentionAction
 {
-    public function handle(int $tenantId): SenseAttentionBoard
+    /** @param  list<int>|null  $locationIds  null = alle locaties */
+    public function handle(int $tenantId, ?array $locationIds = null): SenseAttentionBoard
     {
         app(SyncSenseSeasonAction::class)->handleTenant($tenantId);
 
@@ -23,6 +24,8 @@ class ListSenseAttentionAction
             ->whereHas('screen', fn ($query) => $query->where('has_sense', true))
             ->with(['unit.location', 'screen.clockPoint', 'screen.unit'])
             ->get()
+            ->filter(fn (SensePoint $point): bool => $locationIds === null
+                || in_array((int) ($point->unit?->location_id ?? $point->screen?->clockPoint?->location_id), $locationIds, true))
             ->sortBy(fn (SensePoint $point): string => mb_strtolower($this->placeName($point)));
 
         foreach ($points as $point) {
