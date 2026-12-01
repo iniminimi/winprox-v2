@@ -50,6 +50,7 @@ final class StoreBoxCameraPhotoAction
             'mime' => 'image/jpeg',
             'encrypted' => true,
             'name' => $name,
+            'bytes' => strlen($blob),
         ]);
     }
 }

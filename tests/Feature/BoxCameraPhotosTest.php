@@ -296,3 +296,26 @@ it('toont de foto\'s per dag en bladert in het grote venster met pijltjes', func
         ->call('nextPhoto')
         ->assertSet('openPhotoId', $newest[2]);
 });
+
+it('toont bij Toestellen per organisatie hoeveel ruimte de camerafoto\'s innemen', function () {
+    [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
+    $name = strtoupper(dechex(now()->getTimestamp())).'.WPX';
+    $sealed = boxCameraSeal("\xFF\xD8x\xFF\xD9", $photoKey);
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => $name,
+        'photo' => UploadedFile::fake()->createWithContent($name, $sealed),
+    ], ['X-WinProx-Camera-Key' => $cameraKey])->assertCreated();
+
+    expect(CameraPhoto::query()->withoutGlobalScopes()->sole()->bytes)->toBe(strlen($sealed));
+
+    $usage = app(\App\Actions\Ops\ListCameraPhotoUsageAction::class)->handle();
+    expect($usage)->toHaveCount(1)
+        ->and($usage[0]['photos'])->toBe(1)
+        ->and($usage[0]['bytes'])->toBe(strlen($sealed))
+        ->and($usage[0]['tenant'])->toBe(\App\Models\Tenant::query()->find($point->tenant_id)->name);
+
+    Livewire::actingAs(User::factory()->superuser()->create())
+        ->test(\App\Livewire\Platform\Devices::class)
+        ->assertSee(__('ops.devices.photo_usage_title'))
+        ->assertSee(\App\Models\Tenant::query()->find($point->tenant_id)->name);
+});

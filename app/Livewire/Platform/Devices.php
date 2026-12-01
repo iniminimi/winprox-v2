@@ -13,6 +13,7 @@ use App\Actions\Ops\RequestCameraCardAction;
 use App\Actions\Ops\RequestCameraTestAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
+use App\Actions\Ops\ListCameraPhotoUsageAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
 use App\Actions\Ops\RegisterHardwareDeviceAction;
 use App\Actions\Ops\ResolveCameraStatusesAction;
@@ -506,6 +507,7 @@ class Devices extends Component
         EnsureOpsPortalAction $ensurePortal,
         ResolveHardwareDevicePlacementsAction $placements,
         ResolveCameraStatusesAction $cameraStatuses,
+        ListCameraPhotoUsageAction $photoUsage,
     ) {
         $statusEnum = $this->status !== '' ? HardwareDeviceStatus::tryFrom($this->status) : null;
         $typeEnum = $this->type !== '' ? HardwareDeviceType::tryFrom($this->type) : null;
@@ -575,6 +577,7 @@ class Devices extends Component
             'conditions' => HardwareDeviceCondition::cases(),
             'opsPortalUrl' => $portalUrl,
             'opsQrSvg' => QrSvg::svg($portalUrl, 240),
+            'photoUsage' => $photoUsage->handle(),
         ]);
     }
 

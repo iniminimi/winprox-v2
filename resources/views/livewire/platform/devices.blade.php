@@ -25,6 +25,24 @@
         </div>
     </div>
 
+    {{-- Schijfruimte van de camerafoto's per organisatie (de server heeft beperkte ruimte). --}}
+    <div class="wp-card wp-card-pad wp-stack">
+        <p class="wp-subhead">{{ __('ops.devices.photo_usage_title') }}</p>
+        @if ($photoUsage === [])
+            <p class="wp-muted">{{ __('ops.devices.photo_usage_empty') }}</p>
+        @else
+            <div class="wp-list wp-list--entity-rows">
+                @foreach ($photoUsage as $usage)
+                    <div class="wp-list-row">
+                        <p class="wp-grow wp-text-body"><strong>{{ $usage['tenant'] }}</strong></p>
+                        <p class="wp-muted">{{ __('ops.devices.photo_usage_row', ['photos' => number_format($usage['photos'], 0, ',', '.'), 'size' => number_format($usage['bytes'] / 1073741824, 2, ',', '.')]) }}</p>
+                    </div>
+                @endforeach
+            </div>
+            <p class="wp-muted wp-text-sm">{{ __('ops.devices.photo_usage_total', ['size' => number_format(array_sum(array_column($photoUsage, 'bytes')) / 1073741824, 2, ',', '.')]) }}</p>
+        @endif
+    </div>
+
     <div class="wp-card wp-card-pad wp-stack">
         {{-- Acties boven de filters. --}}
         <div class="wp-cluster">

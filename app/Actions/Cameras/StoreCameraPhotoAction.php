@@ -53,6 +53,7 @@ class StoreCameraPhotoAction
             'camera_id' => $camera->id,
             'path' => $path,
             'mime' => (string) ($file->getMimeType() ?: 'image/jpeg'),
+            'bytes' => (int) Storage::disk(CameraPhoto::DISK)->size($path),
         ]);
     }
 }

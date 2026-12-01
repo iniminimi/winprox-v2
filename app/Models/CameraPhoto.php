@@ -22,6 +22,7 @@ class CameraPhoto extends Model
         'mime',
         'encrypted',
         'name',
+        'bytes',
     ];
 
     protected function casts(): array

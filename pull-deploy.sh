@@ -74,6 +74,7 @@ php artisan migrate --force --path=database/migrations/2026_11_30_010000_add_uni
 php artisan migrate --force --path=database/migrations/2026_11_30_120000_add_photo_range_to_cameras.php
 php artisan migrate --force --path=database/migrations/2026_11_30_180000_add_unit_id_to_clock_points.php
 php artisan migrate --force --path=database/migrations/2026_11_30_210000_add_camera_photos_staff_enabled_to_tenants.php
+php artisan migrate --force --path=database/migrations/2026_12_01_130000_add_bytes_to_camera_photos.php
 php artisan schedule:clear-cache
 php artisan optimize:clear
 php artisan config:cache
