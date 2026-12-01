@@ -498,6 +498,17 @@
                             {{ __('time.portal.customer.submit') }}
                         </button>
                     </div>
+                @elseif ($albumOpen && ($photoAlbum ?? null) !== null)
+                    <div data-manual-capture="portal-clock-point-album" class="wp-stack">
+                        <x-wp-portal-back wire:click="closeAlbum" />
+                        <x-wp-page-head-title variant="portal" icon="album" :title="__('portal.album.title')">
+                            <p class="wp-muted">{{ __('portal.album.subtitle_clock_point') }}</p>
+                        </x-wp-page-head-title>
+                        <p class="wp-portal-unit-name">
+                            @if ($clockPointAlbumUnit?->location)<span>{{ $clockPointAlbumUnit->location->localizedName() }}</span> &middot; @endif<span>{{ $clockPointAlbumUnit?->localizedName() }}</span>
+                        </p>
+                        @include('partials.wp-portal-unit-album', ['photoAlbum' => $photoAlbum])
+                    </div>
                 @elseif ($checkingUnit)
                     @if ($skipRoundTaskId)
                         <x-wp-modal closeMethod="closeSkipRoundStop" aria-labelledby="skip-round-title">
@@ -1089,6 +1100,18 @@
                                 </button>
                                 @endif
                             @endunless
+                        </div>
+                    @endif
+
+                    @if ($allowsClockPointAlbum ?? false)
+                        <div class="wp-tiles">
+                            <button type="button" class="wp-tile" wire:click="openAlbum">
+                                <span class="wp-cluster">
+                                    <x-wp-icon name="album" class="wp-tile-icon" />
+                                    <span class="wp-tile-title">{{ __('portal.album.tile') }}</span>
+                                </span>
+                                <span class="wp-tile-sub">{{ __('portal.album.tile_sub_clock_point', ['unit' => $clockPointAlbumUnit?->localizedName() ?? '']) }}</span>
+                            </button>
                         </div>
                     @endif
 

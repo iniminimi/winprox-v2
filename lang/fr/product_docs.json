@@ -218,6 +218,7 @@
                 "title": "Album photo par unité",
                 "items": [
                     "Les exécutants prennent sur le QR de l'unité jusqu'à 24 photos par jour de cette unité. Le lieu et le nom de l'unité sont indiqués.",
+                    "Si un Clock Point est installé dans le local, l'exécutant peut aussi prendre des photos pour l'album de ce local après avoir scanné le Clock Point. C'est activé par défaut et se désactive par Clock Point.",
                     "Le back-office choisit des photos et les envoie à une seule adresse e-mail, jusqu'à 8 photos dans l'e-mail même. Les adresses sont enregistrées par unité. Dans la photo même, en bas, figurent la date, l'heure, l'exécutant, l'unité et le nom de l'organisation.",
                     "Les photos sont stockées de manière privée et supprimées après 7 jours. Activé ou non pour toute l'organisation, dans Paramètres → Votre organisation."
                 ],

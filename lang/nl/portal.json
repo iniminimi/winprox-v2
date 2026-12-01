@@ -43,8 +43,10 @@
     "album": {
         "tile": "Fotoalbum",
         "tile_sub": "Foto's van vandaag, om te mailen",
+        "tile_sub_clock_point": "Foto's van vandaag voor :unit",
         "title": "Fotoalbum",
         "subtitle": "Deze foto's horen bij de unit van deze QR-code.",
+        "subtitle_clock_point": "Deze foto's horen bij het lokaal waar deze Clock Point hangt.",
         "counter": "Vandaag: :count van :max foto's",
         "add": "Foto nemen",
         "hint": "De foto's worden verkleind op je gsm en na enkele dagen gewist.",

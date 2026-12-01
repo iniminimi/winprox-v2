@@ -43,8 +43,10 @@
     "album": {
         "tile": "Album foto",
         "tile_sub": "Fotografiile de azi, de trimis pe e-mail",
+        "tile_sub_clock_point": "Fotografiile de azi pentru :unit",
         "title": "Album foto",
         "subtitle": "Aceste fotografii aparțin unității de pe acest cod QR.",
+        "subtitle_clock_point": "Aceste fotografii aparțin încăperii în care se află acest Clock Point.",
         "counter": "Azi: :count din :max fotografii",
         "add": "Faceți o fotografie",
         "hint": "Fotografiile sunt redimensionate pe telefon și șterse după câteva zile.",

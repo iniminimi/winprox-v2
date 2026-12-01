@@ -43,8 +43,10 @@
     "album": {
         "tile": "Fotoalbum",
         "tile_sub": "Fotos von heute, zum Versenden",
+        "tile_sub_clock_point": "Fotos von heute für :unit",
         "title": "Fotoalbum",
         "subtitle": "Diese Fotos gehören zur Einheit dieses QR-Codes.",
+        "subtitle_clock_point": "Diese Fotos gehören zu dem Raum, in dem dieser Clock Point hängt.",
         "counter": "Heute: :count von :max Fotos",
         "add": "Foto aufnehmen",
         "hint": "Die Fotos werden auf deinem Handy verkleinert und nach einigen Tagen gelöscht.",

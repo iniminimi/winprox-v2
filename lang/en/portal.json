@@ -43,8 +43,10 @@
     "album": {
         "tile": "Photo album",
         "tile_sub": "Today's photos, to email",
+        "tile_sub_clock_point": "Today's photos for :unit",
         "title": "Photo album",
         "subtitle": "These photos belong to the unit on this QR code.",
+        "subtitle_clock_point": "These photos belong to the room where this Clock Point hangs.",
         "counter": "Today: :count of :max photos",
         "add": "Take photo",
         "hint": "Photos are resized on your phone and deleted after a few days.",

@@ -604,7 +604,7 @@ backoffice kiest welke foto's naar één e-mailadres gaan. Algemeen, niet sector
 - Nooit in Checkmate (geen tegel, geen sidebar, Policy weigert).
 
 ### Unit-QR (aangemelde uitvoerder)
-- **Fotoalbum** staat bij de fotokaarten op de unit-QR, niet op Clock Point en niet tussen de
+- **Fotoalbum** staat bij de fotokaarten op de unit-QR, niet tussen de
   navigatietegels. Zichtbaar zodra het album voor de organisatie aan staat, de uitvoerder
   aangemeld is, en `canClockAt` de locatie toelaat. Dit zijn foto's van vandaag om te mailen,
   niet de vaste foto's van de unit.
@@ -614,6 +614,19 @@ backoffice kiest welke foto's naar één e-mailadres gaan. Algemeen, niet sector
   (golden path, max. 1000 px). De server verkleint de foto niet. Onder het beeld komt een
   zwarte balk in het bestand (witte tekst, gecentreerd): datum en tijd, uitvoerder, unit en
   organisatie. De balk en de letters schalen mee met de breedte. Eigen foto's van vandaag wissen kan.
+
+### Clock Point in een lokaal (aangemelde uitvoerder)
+- Hangt een Clock Point aan een lokaal (`clock_points.unit_id`), dan toont het prikportaal na
+  aanmelden de tegel **Fotoalbum**. Die opent hetzelfde formulier als op de unit-QR (gedeelde
+  partial `wp-portal-unit-album`, trait `ManagesPortalUnitAlbum`, `UploadUnitAlbumPhotoAction`):
+  zelfde compressie, max. per dag, foto's van vandaag en eigen foto's wissen. De foto's gaan
+  naar het album van dat lokaal. Prikken verandert niet.
+- Per Clock Point: **Albumfoto's na scan** (`clock_points.album_photos_enabled`, standaard aan,
+  ook voor bestaande Clock Points). Geen tegel als de instelling uit staat, de Clock Point
+  geen lokaal heeft, het album voor de organisatie uit staat, in Checkmate, of als
+  `canClockAt` de locatie van het lokaal niet toelaat. `ClockPoint::albumUnit()` bundelt die
+  voorwaarden. Opslaan via `UpdateClockPointAction`/`CreateClockPointAction`; de audit
+  (`clock_point.created|updated`) bevat de waarde.
 
 ### Beheer (`/photo-album`, Plaatsen → Fotoalbum, onder Units)
 - Alleen units en dagen waarop nog foto's staan (binnen de bewaartermijn). Een medewerker met gekozen locaties ziet alleen de units van die locaties. Foto's als kleine thumbnails, zoals bij meldingen: aanvinken en wissen.

@@ -20,6 +20,7 @@ class ClockPoint extends Model
         'tenant_id',
         'location_id',
         'unit_id',
+        'album_photos_enabled',
         'name',
         'qr_token',
         'qr_renewed_at',
@@ -47,8 +48,13 @@ class ClockPoint extends Model
         'album_days',
     ];
 
+    protected $attributes = [
+        'album_photos_enabled' => true,
+    ];
+
     protected $casts = [
         'is_active' => 'boolean',
+        'album_photos_enabled' => 'boolean',
         'homescreen_shortcut' => 'boolean',
         'qr_renewed_at' => 'datetime',
         'qr_renewal_recommended_at' => 'datetime',
@@ -77,6 +83,21 @@ class ClockPoint extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);
+    }
+
+    /**
+     * Het lokaal waarvoor je na scan albumfoto's neemt: alleen als de instelling
+     * aan staat, de klok aan een lokaal hangt en dat lokaal een album toelaat.
+     */
+    public function albumUnit(): ?Unit
+    {
+        if (! (bool) $this->album_photos_enabled || $this->unit_id === null) {
+            return null;
+        }
+
+        $unit = $this->unit;
+
+        return $unit !== null && $unit->allowsPhotoAlbum() ? $unit : null;
     }
 
     /** null bij de kijker = alle Clock Points. Anders alleen die van haar locaties. */

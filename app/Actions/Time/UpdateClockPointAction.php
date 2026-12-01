@@ -37,6 +37,7 @@ class UpdateClockPointAction
                 ? (int) $clockPoint->sort_order
                 : (int) ($data['sort_order'] ?? $clockPoint->sort_order),
             'homescreen_shortcut' => (bool) ($data['homescreen_shortcut'] ?? $clockPoint->homescreen_shortcut),
+            'album_photos_enabled' => (bool) ($data['album_photos_enabled'] ?? $clockPoint->album_photos_enabled),
         ]);
 
         $this->audit->record(
@@ -45,7 +46,10 @@ class UpdateClockPointAction
             action: 'clock_point.updated',
             modelType: ClockPoint::class,
             modelId: $clockPoint->id,
-            payload: ['clock_point_id' => $clockPoint->id],
+            payload: [
+                'clock_point_id' => $clockPoint->id,
+                'album_photos_enabled' => (bool) $clockPoint->album_photos_enabled,
+            ],
         );
 
         return $clockPoint->fresh(['location', 'unit']);

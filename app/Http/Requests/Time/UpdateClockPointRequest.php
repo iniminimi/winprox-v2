@@ -27,6 +27,7 @@ class UpdateClockPointRequest extends FormRequest
             'unit_id' => ['nullable', 'integer', 'exists:units,id'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'homescreen_shortcut' => ['nullable', 'boolean'],
+            'album_photos_enabled' => ['nullable', 'boolean'],
         ];
     }
 }

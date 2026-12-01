@@ -28,6 +28,7 @@ class StoreClockPointRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['nullable', 'boolean'],
             'homescreen_shortcut' => ['nullable', 'boolean'],
+            'album_photos_enabled' => ['nullable', 'boolean'],
         ];
     }
 }

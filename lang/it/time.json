@@ -276,6 +276,8 @@
             "no_location": "Nessuna sede collegata",
             "unit": "Locale",
             "no_unit": "Nessun locale",
+            "album_photos": "Foto dell'album dopo la scansione",
+            "album_photos_hint": "Dopo l'accesso a questo Clock Point, un operatore può scattare foto per l'album del locale. Funziona solo se il Clock Point è collegato a un locale e l'album fotografico è attivo.",
             "sort_order": "Ordine"
         },
         "qr": {

@@ -218,6 +218,7 @@
                 "title": "Fotoalbum pro Einheit",
                 "items": [
                     "Ausführende machen über den QR-Code der Einheit bis zu 24 Fotos pro Tag von dieser Einheit. Standort und Name stehen dabei.",
+                    "Hängt ein Clock Point im Raum, kann der Mitarbeiter auch nach dem Scannen dieses Clock Points Fotos für das Album des Raums aufnehmen. Das ist standardmäßig eingeschaltet und lässt sich pro Clock Point ausschalten.",
                     "Das Backoffice wählt Fotos aus und sendet sie an eine E-Mail-Adresse, bis zu 8 Fotos in der E-Mail selbst. Adressen werden pro Einheit gespeichert. Im Foto selbst stehen unten Datum, Uhrzeit, Ausführender, Einheit und Organisationsname.",
                     "Fotos werden privat gespeichert und nach 7 Tagen gelöscht. Ein- oder ausgeschaltet für die ganze Organisation, unter Einstellungen → Ihre Organisation."
                 ],

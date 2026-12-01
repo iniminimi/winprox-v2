@@ -218,6 +218,7 @@
                 "title": "Photo album per unit",
                 "items": [
                     "Workers take up to 24 photos per day of that unit on the unit QR. The location and unit name are shown.",
+                    "If a Clock Point hangs in the room, the worker can also take photos for that room's album after scanning the Clock Point. This is on by default and can be switched off per Clock Point.",
                     "The back office selects photos and sends them to one email address, up to 8 photos inside the email. Addresses are saved per unit. Inside the photo, at the bottom, are the date, time, worker, unit and organisation name.",
                     "Photos are stored privately and deleted after 7 days. On or off for the whole organisation, under Settings → Your organisation."
                 ],

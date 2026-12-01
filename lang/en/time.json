@@ -276,6 +276,8 @@
             "no_location": "No location linked",
             "unit": "Room",
             "no_unit": "No room",
+            "album_photos": "Album photos after scan",
+            "album_photos_hint": "After signing in at this Clock Point, a worker can take photos for the room's album. Only works when the Clock Point is linked to a room and the photo album is switched on.",
             "sort_order": "Sort order"
         },
         "qr": {

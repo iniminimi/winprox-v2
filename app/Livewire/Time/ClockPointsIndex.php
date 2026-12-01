@@ -43,6 +43,7 @@ class ClockPointsIndex extends Component
     public ?int $locationId = null;
     public ?int $unitId = null;
     public int $sortOrder = 0;
+    public bool $albumPhotosEnabled = true;
     public ?int $qrRotationMonths = null;
     public ?int $renewQrClockPointId = null;
     public string $qrMailEmail = '';
@@ -82,6 +83,7 @@ class ClockPointsIndex extends Component
         $this->locationId = $clockPoint->location_id;
         $this->unitId = $clockPoint->unit_id;
         $this->sortOrder = (int) $clockPoint->sort_order;
+        $this->albumPhotosEnabled = (bool) $clockPoint->album_photos_enabled;
         $this->showModal = true;
     }
 
@@ -97,11 +99,13 @@ class ClockPointsIndex extends Component
             'locationId' => $rules['location_id'],
             'unitId' => $rules['unit_id'],
             'sortOrder' => $rules['sort_order'] ?? ['nullable', 'integer', 'min:0', 'max:9999'],
+            'albumPhotosEnabled' => $rules['album_photos_enabled'],
         ], [], [
             'name' => __('time.clock_points.fields.name'),
             'locationId' => __('time.clock_points.fields.location'),
             'unitId' => __('time.clock_points.fields.unit'),
             'sortOrder' => __('time.clock_points.fields.sort_order'),
+            'albumPhotosEnabled' => __('time.clock_points.fields.album_photos'),
         ]);
 
         $checkmate = $tenant->checkmateMode();
@@ -123,6 +127,7 @@ class ClockPointsIndex extends Component
             'location_id' => $locationId,
             'unit_id' => $checkmate || $locationId === null ? null : ($validated['unitId'] ?: null),
             'sort_order' => $checkmate ? 0 : (int) ($validated['sortOrder'] ?? 0),
+            'album_photos_enabled' => (bool) ($validated['albumPhotosEnabled'] ?? true),
         ];
 
         try {
@@ -330,6 +335,7 @@ class ClockPointsIndex extends Component
         $this->locationId = null;
         $this->unitId = null;
         $this->sortOrder = 0;
+        $this->albumPhotosEnabled = true;
         $this->resetErrorBag();
     }
 

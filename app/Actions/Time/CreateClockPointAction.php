@@ -43,6 +43,7 @@ class CreateClockPointAction
             'qr_renewed_at' => now(),
             'is_active' => (bool) ($data['is_active'] ?? true),
             'homescreen_shortcut' => (bool) ($data['homescreen_shortcut'] ?? false),
+            'album_photos_enabled' => (bool) ($data['album_photos_enabled'] ?? true),
             'sort_order' => (int) ($data['sort_order'] ?? 0),
         ]);
 
@@ -56,7 +57,10 @@ class CreateClockPointAction
             action: 'clock_point.created',
             modelType: ClockPoint::class,
             modelId: $clockPoint->id,
-            payload: ['clock_point_id' => $clockPoint->id],
+            payload: [
+                'clock_point_id' => $clockPoint->id,
+                'album_photos_enabled' => (bool) $clockPoint->album_photos_enabled,
+            ],
         );
 
         return $clockPoint->fresh(['location', 'unit']);

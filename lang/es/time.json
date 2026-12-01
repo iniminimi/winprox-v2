@@ -276,6 +276,8 @@
             "no_location": "Sin ubicación vinculada",
             "unit": "Sala",
             "no_unit": "Sin sala",
+            "album_photos": "Fotos del álbum tras el escaneo",
+            "album_photos_hint": "Tras identificarse en este Clock Point, un operario puede hacer fotos para el álbum de la sala. Solo funciona si el Clock Point está vinculado a una sala y el álbum de fotos está activado.",
             "sort_order": "Orden"
         },
         "qr": {

@@ -43,8 +43,10 @@
     "album": {
         "tile": "Album fotografico",
         "tile_sub": "Foto di oggi, da inviare",
+        "tile_sub_clock_point": "Foto di oggi per :unit",
         "title": "Album fotografico",
         "subtitle": "Queste foto appartengono all'unità di questo codice QR.",
+        "subtitle_clock_point": "Queste foto appartengono al locale in cui si trova questo Clock Point.",
         "counter": "Oggi: :count di :max foto",
         "add": "Scatta foto",
         "hint": "Le foto vengono ridotte sul telefono ed eliminate dopo alcuni giorni.",

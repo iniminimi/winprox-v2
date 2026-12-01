@@ -276,6 +276,8 @@
             "no_location": "Kein Standort verknüpft",
             "unit": "Raum",
             "no_unit": "Kein Raum",
+            "album_photos": "Albumfotos nach dem Scan",
+            "album_photos_hint": "Nach der Anmeldung an diesem Clock Point kann ein Mitarbeiter Fotos für das Album des Raums aufnehmen. Funktioniert nur, wenn der Clock Point einem Raum zugeordnet ist und das Fotoalbum eingeschaltet ist.",
             "sort_order": "Sortierreihenfolge"
         },
         "qr": {

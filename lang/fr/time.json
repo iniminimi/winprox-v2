@@ -276,6 +276,8 @@
             "no_location": "Aucun site lié",
             "unit": "Local",
             "no_unit": "Aucun local",
+            "album_photos": "Photos d'album après le scan",
+            "album_photos_hint": "Après s'être identifié à ce Clock Point, un exécutant peut prendre des photos pour l'album du local. Fonctionne uniquement si le Clock Point est lié à un local et si l'album photo est activé.",
             "sort_order": "Ordre de tri"
         },
         "qr": {

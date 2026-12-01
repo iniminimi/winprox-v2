@@ -65,6 +65,7 @@ use App\Http\Requests\Time\ListWorkerHoursRequest;
 use App\Http\Requests\Time\RequestAbsenceRequest;
 use App\Http\Requests\Time\WorkerClockPinRequest;
 use App\Http\Requests\Units\RecordUnitCheckRequest;
+use App\Livewire\Concerns\ManagesPortalUnitAlbum;
 use App\Livewire\Concerns\PortalTeamleaderManageWorkers;
 use App\Livewire\Concerns\PortalTeamleaderRelease;
 use App\Livewire\Concerns\StoresPortalFlashMessage;
@@ -123,6 +124,7 @@ use Livewire\WithFileUploads;
 #[Title('WinProx')]
 class TimePortal extends Component
 {
+    use ManagesPortalUnitAlbum;
     use PortalTeamleaderManageWorkers;
     use PortalTeamleaderRelease;
     use StoresPortalFlashMessage;
@@ -234,6 +236,9 @@ class TimePortal extends Component
 
     #[Locked]
     public bool $teamAnnouncementsOpen = false;
+
+    /** Albumfoto's voor het lokaal waar deze Clock Point hangt. */
+    public bool $albumOpen = false;
 
     /** @var list<int> */
     #[Locked]
@@ -653,6 +658,33 @@ class TimePortal extends Component
     public function closeHours(): void
     {
         $this->hoursListOpen = false;
+    }
+
+    public function openAlbum(): void
+    {
+        if (! $this->workerMayUsePhotoAlbum()) {
+            return;
+        }
+
+        $this->closeRoster();
+        $this->hoursListOpen = false;
+        $this->scheduleListOpen = false;
+        $this->teamScheduleOpen = false;
+        $this->absenceListOpen = false;
+        $this->teamleaderOpen = false;
+        $this->customerFormOpen = false;
+        $this->checkingUnitId = null;
+        $this->closeWorkerLibrary();
+        $this->clearPortalFlash();
+        $this->prepareAlbumPhotoForm();
+        $this->albumOpen = true;
+    }
+
+    public function closeAlbum(): void
+    {
+        $this->albumOpen = false;
+        $this->albumPhotos = [];
+        $this->resetErrorBag(['albumPhotos']);
     }
 
     public function openSchedule(
@@ -2345,6 +2377,12 @@ class TimePortal extends Component
             $this->teamleaderOpen = false;
         }
 
+        $allowsClockPointAlbum = $canAct && $this->workerMayUsePhotoAlbum();
+        if (! $allowsClockPointAlbum) {
+            $this->albumOpen = false;
+        }
+        $clockPointAlbumUnit = $allowsClockPointAlbum ? $this->portalAlbumUnit() : null;
+
         if (! $canAct || $verifiedWorker === null) {
             $this->closeWorkerLibrary();
         }
@@ -2569,6 +2607,9 @@ class TimePortal extends Component
             'recupHours' => $recupHours,
             'requestableAbsenceTypes' => $requestableAbsenceTypes,
             'checkmateMode' => $checkmateMode,
+            'allowsClockPointAlbum' => $allowsClockPointAlbum,
+            'clockPointAlbumUnit' => $clockPointAlbumUnit,
+            'photoAlbum' => ($allowsClockPointAlbum && $this->albumOpen) ? $this->portalPhotoAlbumView() : null,
             'customerOptions' => ($checkmateMode && $this->customerFormOpen)
                 ? Customer::query()
                     ->where('tenant_id', $this->tenantId)
@@ -3052,6 +3093,20 @@ class TimePortal extends Component
     private function authorizedWorker(): ?Worker
     {
         return $this->verifiedWorker();
+    }
+
+    protected function portalAlbumUnit(): ?Unit
+    {
+        if ($this->checkmateModeActive()) {
+            return null;
+        }
+
+        return $this->activeClockPoint()?->albumUnit();
+    }
+
+    protected function portalAlbumWorker(): ?Worker
+    {
+        return $this->authorizedWorker();
     }
 
     /**

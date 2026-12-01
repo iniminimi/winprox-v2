@@ -43,8 +43,10 @@
     "album": {
         "tile": "Album zdjęć",
         "tile_sub": "Dzisiejsze zdjęcia, do wysłania e-mailem",
+        "tile_sub_clock_point": "Dzisiejsze zdjęcia dla :unit",
         "title": "Album zdjęć",
         "subtitle": "Te zdjęcia należą do jednostki z tego kodu QR.",
+        "subtitle_clock_point": "Te zdjęcia należą do pomieszczenia, w którym wisi ten Clock Point.",
         "counter": "Dziś: :count z :max zdjęć",
         "add": "Zrób zdjęcie",
         "hint": "Zdjęcia są zmniejszane w telefonie i usuwane po kilku dniach.",

@@ -218,6 +218,7 @@
                 "title": "Fotoalbum per unit",
                 "items": [
                     "Uitvoerders nemen op de unit-QR tot 24 foto's per dag van die unit. Locatie en unitnaam staan erbij.",
+                    "Hangt er een Clock Point in het lokaal, dan neemt de uitvoerder ook na het scannen van die Clock Point foto's voor het album van dat lokaal. Dat staat standaard aan en zet u per Clock Point uit.",
                     "De backoffice kiest foto's en stuurt ze naar één e-mailadres, tot 8 foto's in de mail zelf. Adressen worden per unit bewaard. In de foto zelf staat onderaan datum, tijd, uitvoerder, unit en organisatienaam.",
                     "Foto's staan privé en worden na 7 dagen gewist. Aan of uit voor de hele organisatie, onder Instellingen → Je organisatie."
                 ],

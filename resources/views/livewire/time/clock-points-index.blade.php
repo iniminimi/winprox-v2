@@ -178,6 +178,14 @@
                             </select>
                             @error('unitId') <p class="wp-error">{{ $message }}</p> @enderror
                         </div>
+                        <label class="wp-switch wp-check--boxed" for="cp-album-photos">
+                            <input id="cp-album-photos" type="checkbox" wire:model="albumPhotosEnabled">
+                            <span class="wp-switch__track" aria-hidden="true"></span>
+                            <span>
+                                {{ __('time.clock_points.fields.album_photos') }}
+                                <br><span class="wp-hint">{{ __('time.clock_points.fields.album_photos_hint') }}</span>
+                            </span>
+                        </label>
                     @endif
                     <div class="wp-field">
                         <label class="wp-label" for="cp-sort">{{ __('time.clock_points.fields.sort_order') }}</label>

@@ -469,7 +469,7 @@ it('toont Unit check pas na Start werk en verwart Afmelden niet met inklokken', 
     expect(substr_count($portal->html(), __('portal.team.complete_needs_visit')))->toBe(1);
 });
 
-it('toont geen fotoalbum op Clock Point', function () {
+it('toont geen fotoalbum op een Clock Point zonder lokaal', function () {
     $ctx = prepareClockPointWorker(gpsVisitContext());
     [$tenant, , $clockPoint] = $ctx;
     $tenant->update(['photo_album_enabled' => true]);

@@ -276,6 +276,8 @@
             "no_location": "Geen locatie gekoppeld",
             "unit": "Lokaal",
             "no_unit": "Geen lokaal",
+            "album_photos": "Albumfoto's na scan",
+            "album_photos_hint": "Na het aanmelden aan deze Clock Point kan een uitvoerder foto's nemen voor het album van het lokaal. Werkt alleen als de Clock Point aan een lokaal hangt en het fotoalbum aan staat.",
             "sort_order": "Sorteervolgorde"
         },
         "qr": {
