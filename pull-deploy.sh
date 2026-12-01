@@ -53,28 +53,8 @@ if [[ -f composer.lock ]] && [[ -n "$COMPOSER" ]]; then
 fi
 
 echo "==> Laravel"
-# Geen volle migrate: die maakt users opnieuw aan zolang de migrations-tabel leeg is.
-php artisan migrate --force --path=database/migrations/2026_11_26_220000_add_translations_enabled_to_tenants_table.php
-php artisan migrate --force --path=database/migrations/2026_11_27_120000_add_backoffice_phone_login.php
-php artisan migrate --force --path=database/migrations/2026_11_27_143000_make_login_challenge_user_nullable.php
-php artisan migrate --force --path=database/migrations/2026_11_26_223500_comment_database_tables.php
-php artisan migrate --force --path=database/migrations/2026_11_28_150000_add_display_locale_to_sense_points.php
-php artisan migrate --force --path=database/migrations/2026_11_28_162200_add_screen_device_token.php
-php artisan migrate --force --path=database/migrations/2026_11_28_190000_add_wifi_to_cameras.php
-php artisan migrate --force --path=database/migrations/2026_11_29_001600_move_camera_wifi_to_platform.php
-php artisan migrate --force --path=database/migrations/2026_11_29_004600_add_wifi_to_hardware_devices.php
-php artisan migrate --force --path=database/migrations/2026_11_29_011000_ensure_wifi_columns_on_hardware_devices.php
-php artisan migrate --force --path=database/migrations/2026_11_29_124500_add_camera_card_files.php
-php artisan migrate --force --path=database/migrations/2026_11_29_185500_add_ble_until_to_hardware_devices.php
-php artisan migrate --force --path=database/migrations/2026_11_29_201500_link_box_camera_to_clock_point.php
-php artisan migrate --force --path=database/migrations/2026_11_29_220000_add_camera_enrollment_tickets.php
-php artisan migrate --force --path=database/migrations/2026_11_29_233000_drop_camera_box_arrivals.php
-php artisan migrate --force --path=database/migrations/2026_11_30_000500_add_box_camera_photos.php
-php artisan migrate --force --path=database/migrations/2026_11_30_010000_add_unit_to_camera_enrollment_tickets.php
-php artisan migrate --force --path=database/migrations/2026_11_30_120000_add_photo_range_to_cameras.php
-php artisan migrate --force --path=database/migrations/2026_11_30_180000_add_unit_id_to_clock_points.php
-php artisan migrate --force --path=database/migrations/2026_11_30_210000_add_camera_photos_staff_enabled_to_tenants.php
-php artisan migrate --force --path=database/migrations/2026_12_01_130000_add_bytes_to_camera_photos.php
+# Migratielijst op productie is aangevuld (1 december 2026): gewone migrate draait alleen nieuwe migraties.
+php artisan migrate --force
 php artisan schedule:clear-cache
 php artisan optimize:clear
 php artisan config:cache
