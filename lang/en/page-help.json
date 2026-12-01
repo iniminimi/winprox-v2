@@ -812,6 +812,10 @@
                     "text": "You manage the photo album via Places → Units → Photo album.<br><br><strong>How do you send photos?</strong><br>1. Choose the unit.<br>2. Select the day the photos were taken.<br>3. Tick the photos you want to send.<br>4. Enter the recipient’s email address.<br>5. Add a description if you wish, for example Mum of Lotte.<br>6. Send the photos. A staff member with selected locations only sees the units of those locations."
                 },
                 {
+                    "label": "Downloading photos",
+                    "text": "Want to keep the photos yourself, for example for a newsletter?<br><br>1. Choose the unit and the day.<br>2. Tick the photos.<br>3. Click Download photos.<br><br>You get one zip file with the selected photos. The photos stay ticked, so you can still email them afterwards."
+                },
+                {
                     "label": "Saving email addresses",
                     "text": "The email address is saved for that unit. You can select it again easily the next time you send.<br><br>You can change the description later or remove the email address."
                 },

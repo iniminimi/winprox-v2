@@ -640,7 +640,12 @@ backoffice kiest welke foto's naar één e-mailadres gaan. Algemeen, niet sector
   Afgemeld adres → meteen foutmelding; wordt het adres na het inplannen afgemeld → status
   **Niet verstuurd: afgemeld** in Verzendingen.
 - Statussen (`UnitAlbumSendStatus`): queued, sent, blocked_unsubscribed, failed. Audit op upload,
-  wissen, versturen en ontvangers.
+  wissen, versturen, downloaden en ontvangers.
+- **Foto's downloaden**: de aangevinkte foto's (zelfde max. als versturen) als één zip
+  (`BuildUnitAlbumZipAction`, Policy `download`). Namen in de zip `<unit>-<dag>-<volgnr>.jpg`,
+  zip `fotoalbum-<unit>-<dag>.zip`. Alleen foto's van die tenant en unit; ontbreekt er één (ook op
+  de disk), dan geen zip maar een foutmelding. Tijdelijk bestand wordt na het versturen gewist.
+  Audit `unit_album.photos_downloaded` (unit, aantal, foto-ids). Selectie blijft staan.
 
 ### Opslag en bewaring
 - Privé-disk `local` (`unit-album/{tenant}/{unit}/{dag}`), tonen via route met Policy.

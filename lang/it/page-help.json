@@ -812,6 +812,10 @@
                     "text": "Gestisce l’album fotografico da Sedi → Unità → Album fotografico.<br><br><strong>Come invia le foto?</strong><br>1. Scelga l’unità.<br>2. Selezioni il giorno in cui le foto sono state fatte.<br>3. Selezioni le foto che vuole inviare.<br>4. Inserisca l’indirizzo e-mail del destinatario.<br>5. Aggiunga se vuole una descrizione, per esempio Mamma di Lotte.<br>6. Invii le foto. Un dipendente con sedi scelte vede solo le unità di quelle sedi."
                 },
                 {
+                    "label": "Scaricare le foto",
+                    "text": "Vuole conservare le foto, per esempio per una newsletter?<br><br>1. Scelga l'unità e il giorno.<br>2. Spunti le foto.<br>3. Clicchi su Scarica foto.<br><br>Riceve un unico file zip con le foto scelte. Le foto restano spuntate, così può ancora inviarle per e-mail."
+                },
+                {
                     "label": "Conservare gli indirizzi e-mail",
                     "text": "L’indirizzo e-mail viene conservato per l’unità interessata. Così può selezionarlo di nuovo facilmente a un invio successivo.<br><br>Può modificare in seguito la descrizione o rimuovere l’indirizzo e-mail."
                 },

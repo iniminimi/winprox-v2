@@ -1,6 +1,6 @@
 {
     "title": "Álbum de fotos",
-    "subtitle": "Fotos que los operarios toman por unidad mediante el QR de la unidad. Seleccione fotos y envíelas a una sola dirección de correo.",
+    "subtitle": "Fotos que los operarios toman por unidad mediante el QR de la unidad. Seleccione fotos y envíelas a una sola dirección de correo o descárguelas en un zip.",
     "no_units": "Aún no hay fotos dentro del plazo de conservación. Los operarios las hacen en el QR de la unidad. Si el álbum está desactivado, actívelo en Ajustes → Su organización.",
     "photos_title": "Fotos",
     "filters": {
@@ -21,6 +21,10 @@
         "queued": "{1} :count correo en cola.|[2,*] :count correos en cola.",
         "sent": "{1} :count correo enviado.|[2,*] :count correos enviados.",
         "scheduled": "{1} :count correo programado, hacia las :time.|[2,*] :count correos programados, el último hacia las :time."
+    },
+    "download": {
+        "submit": "Descargar fotos (:count)",
+        "loading": "Creando zip…"
     },
     "recipients": {
         "title": "Destinatarios de esta unidad",

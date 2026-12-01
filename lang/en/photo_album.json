@@ -1,6 +1,6 @@
 {
     "title": "Photo album",
-    "subtitle": "Photos that workers take per unit via the unit QR. Select photos and send them to one email address.",
+    "subtitle": "Photos that workers take per unit via the unit QR. Select photos and send them to one email address or download them as a zip.",
     "no_units": "No photos within the retention period yet. Workers take them on the unit QR. If the album is off, turn it on under Settings → Your organisation.",
     "photos_title": "Photos",
     "filters": {
@@ -21,6 +21,10 @@
         "queued": "{1} :count email queued.|[2,*] :count emails queued.",
         "sent": "{1} :count email sent.|[2,*] :count emails sent.",
         "scheduled": "{1} :count email scheduled, around :time.|[2,*] :count emails scheduled, last one around :time."
+    },
+    "download": {
+        "submit": "Download photos (:count)",
+        "loading": "Creating zip…"
     },
     "recipients": {
         "title": "Recipients for this unit",

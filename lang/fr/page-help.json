@@ -816,6 +816,10 @@
                     "text": "Vous gérez l’album photo via Emplacements → Unités → Album photo.<br><br><strong>Comment envoyer des photos ?</strong><br>1. Choisissez l’unité.<br>2. Sélectionnez le jour où les photos ont été prises.<br>3. Cochez les photos que vous voulez envoyer.<br>4. Indiquez l’adresse e-mail du destinataire.<br>5. Ajoutez éventuellement une description, par exemple Maman de Lotte.<br>6. Envoyez les photos. Un collaborateur avec des sites choisis ne voit que les unités de ces sites."
                 },
                 {
+                    "label": "Télécharger des photos",
+                    "text": "Vous voulez conserver les photos vous-même, par exemple pour une newsletter ?<br><br>1. Choisissez l'unité et le jour.<br>2. Cochez les photos.<br>3. Cliquez sur Télécharger les photos.<br><br>Vous recevez un seul fichier zip avec les photos choisies. Les photos restent cochées, vous pouvez donc encore les envoyer par e-mail ensuite."
+                },
+                {
                     "label": "Conserver les adresses e-mail",
                     "text": "L’adresse e-mail est conservée pour l’unité concernée. Vous pouvez ainsi la sélectionner à nouveau facilement lors d’un prochain envoi.<br><br>Vous pouvez modifier la description par la suite ou supprimer l’adresse e-mail."
                 },

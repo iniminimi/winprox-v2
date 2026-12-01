@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\PhotoAlbum\BuildUnitAlbumZipAction;
 use App\Actions\PhotoAlbum\DeliverUnitAlbumSendAction;
 use App\Actions\PhotoAlbum\SendUnitAlbumPhotosAction;
 use App\Actions\PhotoAlbum\UploadUnitAlbumPhotoAction;
@@ -9,6 +10,7 @@ use App\Enums\UnitAlbumSendStatus;
 use App\Jobs\SendUnitAlbumMailJob;
 use App\Livewire\Pages\PhotoAlbumIndex;
 use App\Mail\UnitAlbumPhotosMail;
+use App\Models\AuditLog;
 use App\Models\EmailUnsubscribe;
 use App\Models\Location;
 use App\Models\Tenant;
@@ -293,4 +295,85 @@ it('backoffice toont het album en schermt andere tenants af', function () {
 
     [, , , $otherAdmin] = albumContext();
     $this->actingAs($otherAdmin)->get(route('photo-album.photos.show', $photo))->assertNotFound();
+});
+
+/**
+ * @return list<string>
+ */
+function albumZipNames(string $binary): array
+{
+    $path = tempnam(sys_get_temp_dir(), 'wp-test-zip-');
+    file_put_contents($path, $binary);
+    $zip = new ZipArchive;
+    $zip->open($path);
+    $names = [];
+    for ($i = 0; $i < $zip->numFiles; $i++) {
+        $names[] = (string) $zip->getNameIndex($i);
+    }
+    $zip->close();
+    unlink($path);
+    sort($names);
+
+    return $names;
+}
+
+it('downloadt precies de geselecteerde foto\'s als zip, logt dat en ruimt het tijdelijke bestand op', function () {
+    [, $unit, $worker, $admin] = albumContext();
+    $first = albumPhoto($unit, $worker);
+    albumPhoto($unit, $worker);
+    $third = albumPhoto($unit, $worker);
+    $day = $first->taken_on->toDateString();
+    $tmpBefore = glob(sys_get_temp_dir().DIRECTORY_SEPARATOR.'wp-album-*') ?: [];
+
+    $component = Livewire::actingAs($admin)->test(PhotoAlbumIndex::class)
+        ->set('selectedPhotoIds', [$first->id, $third->id])
+        ->call('download')
+        ->assertHasNoErrors()
+        ->assertFileDownloaded('fotoalbum-lokaal-1-'.$day.'.zip')
+        ->assertSet('selectedPhotoIds', [$first->id, $third->id]);
+
+    $binary = base64_decode((string) data_get($component->effects, 'download.content'));
+    expect(albumZipNames($binary))->toBe(['lokaal-1-'.$day.'-01.jpg', 'lokaal-1-'.$day.'-02.jpg'])
+        ->and(glob(sys_get_temp_dir().DIRECTORY_SEPARATOR.'wp-album-*') ?: [])->toBe($tmpBefore);
+
+    $log = AuditLog::query()->where('action', 'unit_album.photos_downloaded')->sole();
+    expect($log->user_id)->toBe($admin->id)
+        ->and($log->payload['photo_count'])->toBe(2)
+        ->and($log->payload['photo_ids'])->toBe([(int) $first->id, (int) $third->id]);
+});
+
+it('weigert foto\'s van een andere unit of tenant en ontbrekende bestanden in de zip', function () {
+    [$tenant, $unit, $worker, $admin] = albumContext();
+    $photo = albumPhoto($unit, $worker);
+    $otherUnit = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $unit->location_id, 'name' => 'Lokaal 2']);
+    $otherUnitPhoto = albumPhoto($otherUnit, $worker);
+
+    Livewire::actingAs($admin)->test(PhotoAlbumIndex::class)
+        ->set('unitId', $unit->id)
+        ->set('selectedPhotoIds', [$photo->id, $otherUnitPhoto->id])
+        ->call('download')
+        ->assertHasErrors('selectedPhotoIds')
+        ->assertNoFileDownloaded();
+
+    $build = app(BuildUnitAlbumZipAction::class);
+    [$otherTenant] = albumContext();
+    expect(fn () => $build->handle((int) $otherTenant->id, (int) $unit->id, [(int) $photo->id], (int) $admin->id))
+        ->toThrow(InvalidArgumentException::class, 'unit_unavailable');
+
+    Tenancy::actAs($tenant->id);
+    Storage::disk('local')->delete($photo->path);
+    expect(fn () => $build->handle((int) $tenant->id, (int) $unit->id, [(int) $photo->id], (int) $admin->id))
+        ->toThrow(InvalidArgumentException::class, 'photos_unavailable');
+    expect(AuditLog::query()->where('action', 'unit_album.photos_downloaded')->exists())->toBeFalse();
+});
+
+it('weigert downloaden zonder rechten op het album', function () {
+    [, $unit, $worker, $admin] = albumContext();
+    $photo = albumPhoto($unit, $worker);
+
+    $component = Livewire::actingAs($admin)->test(PhotoAlbumIndex::class)
+        ->set('selectedPhotoIds', [$photo->id]);
+    $admin->tenant->forceFill(['photo_album_enabled' => false])->save();
+
+    $component->call('download')->assertForbidden();
 });

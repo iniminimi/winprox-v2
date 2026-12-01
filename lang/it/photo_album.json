@@ -1,6 +1,6 @@
 {
     "title": "Album fotografico",
-    "subtitle": "Foto scattate dagli operatori per unità tramite il QR dell'unità. Seleziona le foto e inviale a un solo indirizzo e-mail.",
+    "subtitle": "Foto scattate dagli operatori per unità tramite il QR dell'unità. Seleziona le foto e inviale a un solo indirizzo e-mail o scaricale in uno zip.",
     "no_units": "Ancora nessuna foto nel periodo di conservazione. Gli operatori le scattano sul QR dell'unità. Se l'album è disattivato, attivalo in Impostazioni → La sua organizzazione.",
     "photos_title": "Foto",
     "filters": {
@@ -21,6 +21,10 @@
         "queued": "{1} :count e-mail in coda.|[2,*] :count e-mail in coda.",
         "sent": "{1} :count e-mail inviata.|[2,*] :count e-mail inviate.",
         "scheduled": "{1} :count e-mail pianificata, verso le :time.|[2,*] :count e-mail pianificate, l'ultima verso le :time."
+    },
+    "download": {
+        "submit": "Scarica foto (:count)",
+        "loading": "Creazione dello zip…"
     },
     "recipients": {
         "title": "Destinatari di questa unità",

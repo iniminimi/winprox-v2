@@ -1,6 +1,6 @@
 {
     "title": "Album photo",
-    "subtitle": "Photos prises par les exécutants par unité via le QR de l'unité. Sélectionnez des photos et envoyez-les à une seule adresse e-mail.",
+    "subtitle": "Photos prises par les exécutants par unité via le QR de l'unité. Sélectionnez des photos et envoyez-les à une seule adresse e-mail ou téléchargez-les en zip.",
     "no_units": "Pas encore de photos dans la période de conservation. Les exécutants les prennent sur le QR de l'unité. Si l'album est désactivé, activez-le dans Paramètres → Votre organisation.",
     "photos_title": "Photos",
     "filters": {
@@ -21,6 +21,10 @@
         "queued": "{1} :count e-mail en file d'attente.|[2,*] :count e-mails en file d'attente.",
         "sent": "{1} :count e-mail envoyé.|[2,*] :count e-mails envoyés.",
         "scheduled": "{1} :count e-mail planifié, vers :time.|[2,*] :count e-mails planifiés, le dernier vers :time."
+    },
+    "download": {
+        "submit": "Télécharger les photos (:count)",
+        "loading": "Création du zip…"
     },
     "recipients": {
         "title": "Destinataires de cette unité",

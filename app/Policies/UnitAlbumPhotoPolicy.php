@@ -33,6 +33,11 @@ class UnitAlbumPhotoPolicy
         return $this->viewAny($user);
     }
 
+    public function download(User $user): bool
+    {
+        return $this->viewAny($user);
+    }
+
     public function delete(User $user, UnitAlbumPhoto $photo): bool
     {
         return $this->view($user, $photo);

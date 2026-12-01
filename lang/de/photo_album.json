@@ -1,6 +1,6 @@
 {
     "title": "Fotoalbum",
-    "subtitle": "Fotos, die Ausführende pro Einheit über den QR-Code der Einheit aufnehmen. Wählen Sie Fotos aus und senden Sie sie an eine E-Mail-Adresse.",
+    "subtitle": "Fotos, die Ausführende pro Einheit über den QR-Code der Einheit aufnehmen. Wählen Sie Fotos aus und senden Sie sie an eine E-Mail-Adresse oder laden Sie sie als ZIP herunter.",
     "no_units": "Noch keine Fotos innerhalb der Aufbewahrungsfrist. Ausführende machen sie über den QR-Code der Einheit. Ist das Album aus, schalten Sie es unter Einstellungen → Ihre Organisation ein.",
     "photos_title": "Fotos",
     "filters": {
@@ -21,6 +21,10 @@
         "queued": "{1} :count E-Mail in der Warteschlange.|[2,*] :count E-Mails in der Warteschlange.",
         "sent": "{1} :count E-Mail gesendet.|[2,*] :count E-Mails gesendet.",
         "scheduled": "{1} :count E-Mail geplant, gegen :time.|[2,*] :count E-Mails geplant, die letzte gegen :time."
+    },
+    "download": {
+        "submit": "Fotos herunterladen (:count)",
+        "loading": "ZIP wird erstellt…"
     },
     "recipients": {
         "title": "Empfänger dieser Einheit",

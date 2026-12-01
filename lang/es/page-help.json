@@ -812,6 +812,10 @@
                     "text": "Usted gestiona el álbum de fotos en Ubicaciones → Unidades → Álbum de fotos.<br><br><strong>¿Cómo envía las fotos?</strong><br>1. Elija la unidad.<br>2. Seleccione el día en que se hicieron las fotos.<br>3. Marque las fotos que quiere enviar.<br>4. Escriba la dirección de correo del destinatario.<br>5. Añada si lo desea una descripción, por ejemplo Mamá de Lotte.<br>6. Envíe las fotos. Un empleado con sedes elegidas solo ve las unidades de esas sedes."
                 },
                 {
+                    "label": "Descargar fotos",
+                    "text": "¿Quiere guardar las fotos usted mismo, por ejemplo para un boletín?<br><br>1. Elija la unidad y el día.<br>2. Marque las fotos.<br>3. Haga clic en Descargar fotos.<br><br>Recibe un solo archivo zip con las fotos elegidas. Las fotos siguen marcadas, así que después también puede enviarlas por correo."
+                },
+                {
                     "label": "Guardar direcciones de correo",
                     "text": "La dirección de correo se guarda en la unidad correspondiente. Así puede seleccionarla de nuevo con facilidad en un envío siguiente.<br><br>Puede cambiar la descripción más tarde o eliminar la dirección de correo."
                 },

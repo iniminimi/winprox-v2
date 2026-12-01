@@ -219,7 +219,7 @@
                 "items": [
                     "Gli operatori scattano sul QR dell'unità fino a 24 foto al giorno di quell'unità. La sede e il nome dell'unità sono indicati.",
                     "Se nel locale c'è un Clock Point, l'operatore può scattare foto per l'album di quel locale anche dopo aver scansionato il Clock Point. È attivo per impostazione predefinita e si disattiva per singolo Clock Point.",
-                    "Il back office sceglie le foto e le invia a un solo indirizzo e-mail, fino a 8 foto nell'e-mail stessa. Gli indirizzi vengono salvati per unità. Nella foto stessa, in basso, compaiono data, ora, esecutore, unità e nome dell'organizzazione.",
+                    "Il back office sceglie le foto e le invia a un solo indirizzo e-mail, fino a 8 foto nell'e-mail stessa. Gli indirizzi vengono salvati per unità. Nella foto stessa, in basso, compaiono data, ora, esecutore, unità e nome dell'organizzazione. Oppure il back office scarica le foto scelte in un unico file zip.",
                     "Le foto sono archiviate in modo privato ed eliminate dopo 7 giorni. Attivo o spento per tutta l'organizzazione, in Impostazioni → La sua organizzazione."
                 ],
                 "key": "photo_album"

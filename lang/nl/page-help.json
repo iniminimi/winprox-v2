@@ -812,6 +812,10 @@
                     "text": "U beheert het fotoalbum via Plaatsen → Units → Fotoalbum.<br><br><strong>Hoe verstuurt u foto's?</strong><br>1. Kies de gewenste unit.<br>2. Selecteer de dag waarop de foto's gemaakt zijn.<br>3. Vink de foto's aan die u wilt versturen.<br>4. Vul het e-mailadres van de ontvanger in.<br>5. Voeg eventueel een omschrijving toe, bijvoorbeeld Mama van Lotte.<br>6. Verstuur de foto's. Een medewerker met gekozen locaties ziet alleen de units van die locaties."
                 },
                 {
+                    "label": "Foto's downloaden",
+                    "text": "Wilt u de foto's zelf bewaren, bijvoorbeeld voor een nieuwsbrief?<br><br>1. Kies de unit en de dag.<br>2. Vink de foto's aan.<br>3. Klik op Foto's downloaden.<br><br>U krijgt één zip-bestand met de gekozen foto's. De foto's blijven aangevinkt, zodat u ze daarna ook nog kunt mailen."
+                },
+                {
                     "label": "E-mailadressen bewaren",
                     "text": "Het e-mailadres wordt bij de betreffende unit bewaard. Zo kunt u het bij een volgende verzending gemakkelijk opnieuw selecteren.<br><br>U kunt de omschrijving achteraf aanpassen of het e-mailadres verwijderen."
                 },

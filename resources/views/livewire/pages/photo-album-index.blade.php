@@ -93,6 +93,11 @@
                 <button type="submit" class="btn btn--primary" @disabled(count($selectedPhotoIds) === 0)>
                     {{ __('photo_album.send.submit', ['count' => count($selectedPhotoIds)]) }}
                 </button>
+                <button type="button" class="btn btn--ghost" wire:click="download" wire:loading.attr="disabled" wire:target="download" @disabled(count($selectedPhotoIds) === 0)>
+                    <x-wp-spinner wire:loading wire:target="download" class="wp-mr-2" />
+                    <span wire:loading.remove wire:target="download">{{ __('photo_album.download.submit', ['count' => count($selectedPhotoIds)]) }}</span>
+                    <span wire:loading wire:target="download">{{ __('photo_album.download.loading') }}</span>
+                </button>
                 @if ($statusMessage)
                     <span class="wp-pill wp-pill--done">{{ $statusMessage }}</span>
                 @endif

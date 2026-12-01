@@ -812,6 +812,10 @@
                     "text": "Sie verwalten das Fotoalbum über Standorte → Units → Fotoalbum.<br><br><strong>Wie senden Sie Fotos?</strong><br>1. Wählen Sie die gewünschte Unit.<br>2. Wählen Sie den Tag, an dem die Fotos gemacht wurden.<br>3. Haken Sie die Fotos an, die Sie senden möchten.<br>4. Tragen Sie die E-Mail-Adresse des Empfängers ein.<br>5. Fügen Sie bei Bedarf eine Beschreibung hinzu, zum Beispiel Mama von Lotte.<br>6. Senden Sie die Fotos. Ein Mitarbeitender mit ausgewählten Standorten sieht nur die Units dieser Standorte."
                 },
                 {
+                    "label": "Fotos herunterladen",
+                    "text": "Möchten Sie die Fotos selbst aufbewahren, zum Beispiel für einen Newsletter?<br><br>1. Wählen Sie die Einheit und den Tag.<br>2. Haken Sie die Fotos an.<br>3. Klicken Sie auf Fotos herunterladen.<br><br>Sie erhalten eine ZIP-Datei mit den gewählten Fotos. Die Fotos bleiben angehakt, sodass Sie sie danach noch per E-Mail senden können."
+                },
+                {
                     "label": "E-Mail-Adressen speichern",
                     "text": "Die E-Mail-Adresse wird bei der betreffenden Unit gespeichert. So können Sie sie beim nächsten Versand leicht wieder auswählen.<br><br>Sie können die Beschreibung später ändern oder die E-Mail-Adresse entfernen."
                 },

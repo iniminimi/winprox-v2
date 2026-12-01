@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Pages;
 
+use App\Actions\PhotoAlbum\BuildUnitAlbumZipAction;
 use App\Actions\PhotoAlbum\DeleteUnitAlbumPhotoAction;
 use App\Actions\PhotoAlbum\DeleteUnitAlbumRecipientAction;
 use App\Actions\PhotoAlbum\LoadUnitPhotoAlbumAction;
@@ -25,6 +26,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 #[Layout('components.layouts.app')]
 #[Title('WinProx')]
@@ -138,6 +140,45 @@ class PhotoAlbumIndex extends Component
         $this->resetSelection();
         $this->recipientEmail = '';
         $this->recipientDescription = '';
+    }
+
+    /**
+     * Zip met de geselecteerde foto's; de selectie blijft staan.
+     */
+    public function download(BuildUnitAlbumZipAction $build): ?BinaryFileResponse
+    {
+        $this->authorize('download', UnitAlbumPhoto::class);
+        $this->statusMessage = null;
+        $this->resetErrorBag(['selectedPhotoIds', 'unitId']);
+        $unitId = $this->unitId ?? $this->currentUnitId();
+        $unit = Unit::query()->where('tenant_id', Tenancy::id())->find($unitId);
+        if ($unit instanceof Unit) {
+            $this->authorize('view', $unit);
+        }
+
+        $rules = SendUnitAlbumPhotosRequest::rulesFor();
+        $validator = Validator::make(
+            ['unit_id' => $unitId, 'photo_ids' => array_values($this->selectedPhotoIds)],
+            ['unit_id' => $rules['unit_id'], 'photo_ids' => $rules['photo_ids'], 'photo_ids.*' => $rules['photo_ids.*']],
+            SendUnitAlbumPhotosRequest::validationMessages(),
+        );
+        if ($validator->fails()) {
+            $this->addMappedErrors($validator->errors()->getMessages());
+
+            return null;
+        }
+
+        try {
+            $zip = $build->handle((int) Tenancy::id(), (int) $unitId, array_map('intval', $validator->validated()['photo_ids']), (int) auth()->id());
+        } catch (InvalidArgumentException $e) {
+            $this->addMappedErrors([
+                $e->getMessage() === 'photos_unavailable' ? 'photo_ids' : 'unit_id' => [__('photo_album.errors.'.$e->getMessage())],
+            ]);
+
+            return null;
+        }
+
+        return response()->download($zip['path'], $zip['name'], ['Content-Type' => 'application/zip'])->deleteFileAfterSend();
     }
 
     public function deletePhoto(int $photoId, DeleteUnitAlbumPhotoAction $delete): void
