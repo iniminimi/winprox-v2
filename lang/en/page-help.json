@@ -1814,7 +1814,7 @@
                 },
                 {
                     "label": "Screen hours",
-                    "text": "Set between which hours the screen is on, e.g. nursery 06:00–19:00. Outside this window the screen is off. Both fields empty = always on; an overnight window (e.g. 22:00–06:00) works too."
+                    "text": "Set between which hours the screen is on, e.g. nursery 06:00–19:00. Outside this window the screen is off. Both fields empty = always on; an overnight window (e.g. 22:00–06:00) works too. The camera in the box follows the same hours: outside them it takes no photos."
                 },
                 {
                     "label": "Sound",
@@ -1827,6 +1827,10 @@
                 {
                     "label": "Sense",
                     "text": "Turn <strong>Sense on</strong> when this is a D1S. The screen then measures temperature, humidity, CO₂ and air quality. Leave it off for a D1. The same switch is on a room, via Screen. The black card belongs only to this screen. For temperature and humidity you drag or type the low, target and high marks, or you choose Winter or Summer. On 1 May this switches to summer on its own, on 1 October to winter. The target is only a guide. CO₂ asks for attention above the mark. The VOC index colours from green to red; attention follows only when a high value lasts half an hour. A value outside the limit stays on the home screen until that reading is 12 hours old. After that it says there is no reading. Sense off hides the card and stops the attention on the home screen; the marks stay saved. No issue and no task is created. <strong>Readings</strong> opens the stored values from this screen. You choose a period of at most 31 days and download them. Under the card you choose the language of the words on the screen."
+                },
+                {
+                    "label": "Camera in the box",
+                    "text": "If there is a camera in the screen’s box, the screen gives it the Wi-Fi network and a pairing itself over Bluetooth: after Wi-Fi setup the screen asks whether to connect the camera; confirm. The camera only takes photos when a person comes into view, and only within the <strong>screen hours</strong>. A new face gets two photos straight away; a face the camera saw in the last 5 minutes does not get new ones. Someone who shows no face is photographed again after 10 seconds of empty view, or at most once every 5 minutes. Face features stay in the camera only and are forgotten after 5 minutes. Every photo goes to WinProx encrypted straight away and is kept for a week. An administrator views them under <strong>Camera photos</strong>, per day and per hour; if <strong>Staff can view camera photos</strong> is on, staff of this location can too. Every search and every viewed photo is logged. <strong>Delete photos</strong> (administrator only) removes them from WinProx."
                 },
                 {
                     "label": "Unlink",
@@ -1881,7 +1885,7 @@
                 },
                 {
                     "label": "Screen hours",
-                    "text": "Set between which hours the screen is on, e.g. nursery 06:00–19:00. Outside this window the screen is off. Both fields empty = always on; an overnight window (e.g. 22:00–06:00) works too."
+                    "text": "Set between which hours the screen is on, e.g. nursery 06:00–19:00. Outside this window the screen is off. Both fields empty = always on; an overnight window (e.g. 22:00–06:00) works too. The camera in the box follows the same hours: outside them it takes no photos."
                 },
                 {
                     "label": "Sound",
@@ -1898,6 +1902,10 @@
                 {
                     "label": "Pairing code",
                     "text": "<strong>Generate pairing code</strong> creates a one-time code (XXXX-XXXX, valid 10 minutes). Type it on the screen; the request appears here under <strong>A screen is asking to pair</strong>. Confirm only when you are sure it is your device. There is at most one screen per room — confirming a new request replaces the old device. If a screen is already linked, this page shows the serial number next to the MAC, and when it was paired. If a camera is linked to this room, it is listed too, with serial number and MAC. That is also where you unlink the screen."
+                },
+                {
+                    "label": "Camera in the box",
+                    "text": "If there is a camera in the screen’s box, the screen gives it the Wi-Fi network and a pairing itself over Bluetooth: after Wi-Fi setup the screen asks whether to connect the camera; confirm. The camera only takes photos when a person comes into view, and only within the <strong>screen hours</strong>. A new face gets two photos straight away; a face the camera saw in the last 5 minutes does not get new ones. Someone who shows no face is photographed again after 10 seconds of empty view, or at most once every 5 minutes. Face features stay in the camera only and are forgotten after 5 minutes. Every photo goes to WinProx encrypted straight away and is kept for a week. An administrator views them under <strong>Camera photos</strong>, per day and per hour; if <strong>Staff can view camera photos</strong> is on, staff of this location can too. Every search and every viewed photo is logged. <strong>Delete photos</strong> (administrator only) removes them from WinProx."
                 },
                 {
                     "label": "Unlink",

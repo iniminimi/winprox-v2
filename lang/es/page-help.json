@@ -1814,7 +1814,7 @@
                 },
                 {
                     "label": "Horario de pantalla",
-                    "text": "Define entre qué horas la pantalla está encendida, p. ej. guardería 06:00–19:00. Fuera de ese horario la pantalla está apagada. Ambos campos vacíos = siempre encendida; también vale de un día para otro (22:00–06:00)."
+                    "text": "Define entre qué horas la pantalla está encendida, p. ej. guardería 06:00–19:00. Fuera de ese horario la pantalla está apagada. Ambos campos vacíos = siempre encendida; también vale de un día para otro (22:00–06:00). La cámara de la caja sigue el mismo horario: fuera de él no hace fotos."
                 },
                 {
                     "label": "Sonido",
@@ -1827,6 +1827,10 @@
                 {
                     "label": "Sense",
                     "text": "Active <strong>Sense</strong> si es un D1S. La pantalla mide entonces temperatura, humedad, CO₂ y calidad del aire. Déjelo apagado para un D1. El mismo interruptor está en una sala, con Pantalla. La tarjeta negra pertenece solo a esta pantalla. En temperatura y humedad arrastra o escribe el valor bajo, el objetivo y el alto, o elige Invierno o Verano. El 1 de mayo pasa solo al verano y el 1 de octubre al invierno. El objetivo solo orienta. El CO₂ pide atención por encima del límite. El índice VOC pasa de verde a rojo; la atención llega solo si un valor alto se mantiene media hora. Un valor fuera del límite sigue en el inicio hasta que la última medición tiene 12 horas. Después indica que no hay medición. Sense apagado oculta la tarjeta y detiene la atención en el inicio; los límites se conservan. No se crea ningún aviso ni tarea. <strong>Mediciones</strong> abre los valores guardados de esta pantalla. Elija un periodo de como máximo 31 días y descárguelos. Bajo la tarjeta elige el idioma de las palabras en la pantalla."
+                },
+                {
+                    "label": "Cámara en la caja",
+                    "text": "Si hay una cámara en la caja de la pantalla, la pantalla le da ella misma la red wifi y la vinculación por Bluetooth: tras configurar el wifi, la pantalla pregunta si debe conectar la cámara; confírmelo. La cámara solo hace fotos cuando una persona entra en el encuadre, y solo dentro del <strong>horario de la pantalla</strong>. Una cara nueva recibe enseguida dos fotos; una cara que la cámara vio en los últimos 5 minutos no recibe nuevas. Quien no muestra la cara vuelve a ser fotografiado tras 10 segundos de imagen vacía, o como mucho una vez cada 5 minutos. Los rasgos de la cara se quedan solo en la cámara y se olvidan tras 5 minutos. Cada foto va cifrada a WinProx al instante y se guarda una semana. Un administrador las ve en <strong>Fotos de la cámara</strong>, por día y por hora; si <strong>El personal ve las imágenes</strong> está activado, también el personal de esta ubicación. Cada búsqueda y cada foto vista queda registrada. <strong>Eliminar fotos</strong> (solo administrador) las borra de WinProx."
                 },
                 {
                     "label": "Desvincular",
@@ -1881,7 +1885,7 @@
                 },
                 {
                     "label": "Horas de pantalla",
-                    "text": "Indique entre qué horas está encendida la pantalla, p. ej. guardería 06:00–19:00. Fuera de esa franja la pantalla se apaga. Los dos campos vacíos = siempre encendida; una franja que pasa de medianoche (p. ej. 22:00–06:00) también vale."
+                    "text": "Indique entre qué horas está encendida la pantalla, p. ej. guardería 06:00–19:00. Fuera de esa franja la pantalla se apaga. Los dos campos vacíos = siempre encendida; una franja que pasa de medianoche (p. ej. 22:00–06:00) también vale. La cámara de la caja sigue el mismo horario: fuera de él no hace fotos."
                 },
                 {
                     "label": "Sonido",
@@ -1898,6 +1902,10 @@
                 {
                     "label": "Código de vinculación",
                     "text": "<strong>Generar código</strong> crea un código de un solo uso (XXXX-XXXX, válido 10 minutos). Escríbalo en la pantalla; la solicitud aparece aquí bajo <strong>Una pantalla pide vincularse</strong>. Confirme solo si está seguro de que es su aparato. Como máximo una pantalla por sala — una confirmación nueva sustituye al aparato anterior. Si ya hay una pantalla vinculada, aquí ve el número de serie junto a la MAC, y cuándo se vinculó. Si hay una cámara vinculada a esta sala, también aparece, con número de serie y MAC. Ahí también desvincula la pantalla."
+                },
+                {
+                    "label": "Cámara en la caja",
+                    "text": "Si hay una cámara en la caja de la pantalla, la pantalla le da ella misma la red wifi y la vinculación por Bluetooth: tras configurar el wifi, la pantalla pregunta si debe conectar la cámara; confírmelo. La cámara solo hace fotos cuando una persona entra en el encuadre, y solo dentro del <strong>horario de la pantalla</strong>. Una cara nueva recibe enseguida dos fotos; una cara que la cámara vio en los últimos 5 minutos no recibe nuevas. Quien no muestra la cara vuelve a ser fotografiado tras 10 segundos de imagen vacía, o como mucho una vez cada 5 minutos. Los rasgos de la cara se quedan solo en la cámara y se olvidan tras 5 minutos. Cada foto va cifrada a WinProx al instante y se guarda una semana. Un administrador las ve en <strong>Fotos de la cámara</strong>, por día y por hora; si <strong>El personal ve las imágenes</strong> está activado, también el personal de esta ubicación. Cada búsqueda y cada foto vista queda registrada. <strong>Eliminar fotos</strong> (solo administrador) las borra de WinProx."
                 },
                 {
                     "label": "Desvincular",

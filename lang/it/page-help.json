@@ -1814,7 +1814,7 @@
                 },
                 {
                     "label": "Orari dello schermo",
-                    "text": "Imposta tra quali orari lo schermo è acceso, es. nido 06:00–19:00. Fuori da questa fascia lo schermo è spento. Entrambi i campi vuoti = sempre acceso; funziona anche a cavallo di mezzanotte (22:00–06:00)."
+                    "text": "Imposta tra quali orari lo schermo è acceso, es. nido 06:00–19:00. Fuori da questa fascia lo schermo è spento. Entrambi i campi vuoti = sempre acceso; funziona anche a cavallo di mezzanotte (22:00–06:00). La telecamera nella scatola segue gli stessi orari: al di fuori non scatta foto."
                 },
                 {
                     "label": "Suono",
@@ -1827,6 +1827,10 @@
                 {
                     "label": "Sense",
                     "text": "Attivate <strong>Sense</strong> se è un D1S. Lo schermo misura allora temperatura, umidità, CO₂ e qualità dell’aria. Lasciatelo spento per un D1. Lo stesso interruttore sta su un locale, tramite Schermo. La scheda nera appartiene solo a questo schermo. Per temperatura e umidità trascini o digiti il valore basso, l’obiettivo e il valore alto, oppure scegli Inverno o Estate. Il 1° maggio passa da solo all’estate, il 1° ottobre all’inverno. L’obiettivo è solo un riferimento. Il CO₂ chiede attenzione sopra il limite. L’indice VOC va dal verde al rosso; l’attenzione arriva solo se un valore alto resta per mezz’ora. Un valore fuori limite resta nella schermata iniziale finché l’ultima misura ha 12 ore. Poi compare che non c’è una misura. Sense spento nasconde la scheda e ferma l’attenzione nella schermata iniziale; i limiti restano salvati. Non nasce nessuna segnalazione né attività. <strong>Misure</strong> apre i valori salvati di questo schermo. Scelga un periodo di al massimo 31 giorni e li scarichi. Sotto la scheda sceglie la lingua delle parole sullo schermo."
+                },
+                {
+                    "label": "Telecamera nella scatola",
+                    "text": "Se nella scatola dello schermo c’è una telecamera, lo schermo le dà da solo la rete Wi-Fi e l’associazione via Bluetooth: dopo l’impostazione del Wi-Fi lo schermo chiede se collegare la telecamera; conferma. La telecamera scatta foto solo quando una persona entra nell’inquadratura, e solo negli <strong>orari dello schermo</strong>. Un volto nuovo riceve subito due foto; un volto visto negli ultimi 5 minuti non ne riceve di nuove. Chi non mostra il volto viene fotografato di nuovo dopo 10 secondi di immagine vuota, o al massimo una volta ogni 5 minuti. Le caratteristiche del volto restano solo nella telecamera e vengono dimenticate dopo 5 minuti. Ogni foto va subito cifrata a WinProx e resta una settimana. Un amministratore le vede in <strong>Foto della telecamera</strong>, per giorno e per ora; se <strong>I collaboratori vedono le immagini</strong> è attivo, anche il personale di questa sede. Ogni ricerca e ogni foto vista viene registrata. <strong>Elimina foto</strong> (solo amministratore) le cancella da WinProx."
                 },
                 {
                     "label": "Scollega",
@@ -1881,7 +1885,7 @@
                 },
                 {
                     "label": "Orari dello schermo",
-                    "text": "Impostate tra quali ore lo schermo è acceso, p. es. asilo 06:00–19:00. Fuori da quella fascia lo schermo si spegne. Entrambi i campi vuoti = sempre acceso; una fascia oltre la mezzanotte (p. es. 22:00–06:00) funziona comunque."
+                    "text": "Impostate tra quali ore lo schermo è acceso, p. es. asilo 06:00–19:00. Fuori da quella fascia lo schermo si spegne. Entrambi i campi vuoti = sempre acceso; una fascia oltre la mezzanotte (p. es. 22:00–06:00) funziona comunque. La telecamera nella scatola segue gli stessi orari: al di fuori non scatta foto."
                 },
                 {
                     "label": "Suono",
@@ -1898,6 +1902,10 @@
                 {
                     "label": "Codice di collegamento",
                     "text": "<strong>Genera codice</strong> crea un codice monouso (XXXX-XXXX, valido 10 minuti). Inseritelo sullo schermo; la richiesta compare qui sotto <strong>Uno schermo chiede di collegarsi</strong>. Confermate solo se siete sicuri che sia il vostro apparecchio. Al massimo uno schermo per locale — una nuova conferma sostituisce l’apparecchio precedente. Se uno schermo è già collegato, qui vedete il numero di serie accanto al MAC, e quando è stato collegato. Se a questo locale è collegata una fotocamera, compare anche quella, con numero di serie e MAC. Lì scollegate anche lo schermo."
+                },
+                {
+                    "label": "Telecamera nella scatola",
+                    "text": "Se nella scatola dello schermo c’è una telecamera, lo schermo le dà da solo la rete Wi-Fi e l’associazione via Bluetooth: dopo l’impostazione del Wi-Fi lo schermo chiede se collegare la telecamera; conferma. La telecamera scatta foto solo quando una persona entra nell’inquadratura, e solo negli <strong>orari dello schermo</strong>. Un volto nuovo riceve subito due foto; un volto visto negli ultimi 5 minuti non ne riceve di nuove. Chi non mostra il volto viene fotografato di nuovo dopo 10 secondi di immagine vuota, o al massimo una volta ogni 5 minuti. Le caratteristiche del volto restano solo nella telecamera e vengono dimenticate dopo 5 minuti. Ogni foto va subito cifrata a WinProx e resta una settimana. Un amministratore le vede in <strong>Foto della telecamera</strong>, per giorno e per ora; se <strong>I collaboratori vedono le immagini</strong> è attivo, anche il personale di questa sede. Ogni ricerca e ogni foto vista viene registrata. <strong>Elimina foto</strong> (solo amministratore) le cancella da WinProx."
                 },
                 {
                     "label": "Scollegare",

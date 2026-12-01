@@ -1818,7 +1818,7 @@
                 },
                 {
                     "label": "Heures d'écran",
-                    "text": "Définissez entre quelles heures l'écran est allumé, p. ex. crèche 06:00–19:00. En dehors de cette plage, l'écran est éteint. Les deux champs vides = toujours allumé ; une plage à cheval sur minuit (22:00–06:00) fonctionne aussi."
+                    "text": "Définissez entre quelles heures l'écran est allumé, p. ex. crèche 06:00–19:00. En dehors de cette plage, l'écran est éteint. Les deux champs vides = toujours allumé ; une plage à cheval sur minuit (22:00–06:00) fonctionne aussi. La caméra du boîtier suit les mêmes heures : en dehors, elle ne prend pas de photos."
                 },
                 {
                     "label": "Son",
@@ -1831,6 +1831,10 @@
                 {
                     "label": "Sense",
                     "text": "Activez <strong>Sense</strong> s’il s’agit d’un D1S. L’écran mesure alors la température, l’humidité, le CO₂ et la qualité de l’air. Laissez éteint pour un D1. Le même interrupteur se trouve sur un local, via Écran. La carte noire n’appartient qu’à cet écran. Pour la température et l’humidité, faites glisser ou saisissez le bas, la cible et le haut, ou choisissez Hiver ou Été. Le 1er mai cela passe tout seul à l’été, le 1er octobre à l’hiver. La cible est seulement un repère. Le CO₂ demande attention au-dessus de la limite. L’indice VOC passe du vert au rouge ; l’attention suit seulement si une valeur haute dure une demi-heure. Une valeur hors limite reste sur l’accueil jusqu’à ce que la dernière mesure ait 12 heures. Ensuite, il indique qu’il n’y a pas de mesure. Sense désactivé cache la carte et arrête l’attention à l’accueil ; les repères restent enregistrés. Aucun signalement ni tâche n’est créé. <strong>Mesures</strong> ouvre les valeurs enregistrées de cet écran. Vous choisissez une période de 31 jours au plus et les téléchargez. Sous la carte, vous choisissez la langue des mots sur l’écran."
+                },
+                {
+                    "label": "Caméra dans le boîtier",
+                    "text": "S’il y a une caméra dans le boîtier de l’écran, l’écran lui donne lui-même le réseau Wi-Fi et l’association par Bluetooth : après le réglage du Wi-Fi, l’écran demande s’il faut connecter la caméra ; confirmez. La caméra ne prend des photos que lorsqu’une personne apparaît, et seulement pendant les <strong>heures de l’écran</strong>. Un nouveau visage reçoit aussitôt deux photos ; un visage vu dans les 5 dernières minutes n’en reçoit pas de nouvelles. Une personne dont le visage n’est pas visible est de nouveau photographiée après 10 secondes d’image vide, ou au plus une fois toutes les 5 minutes. Les caractéristiques du visage restent uniquement dans la caméra et sont oubliées après 5 minutes. Chaque photo part aussitôt chiffrée vers WinProx et est conservée une semaine. Un administrateur les consulte sous <strong>Photos de la caméra</strong>, par jour et par heure ; si <strong>Les collaborateurs voient les images</strong> est activé, le personnel de ce site aussi. Chaque recherche et chaque photo consultée est journalisée. <strong>Supprimer les photos</strong> (administrateur uniquement) les efface de WinProx."
                 },
                 {
                     "label": "Détacher",
@@ -1885,7 +1889,7 @@
                 },
                 {
                     "label": "Heures d’écran",
-                    "text": "Indiquez entre quelles heures l’écran est allumé, p. ex. crèche 06:00–19:00. En dehors de cette plage, l’écran s’éteint. Les deux champs vides = toujours allumé ; une plage après minuit (p. ex. 22:00–06:00) fonctionne aussi."
+                    "text": "Indiquez entre quelles heures l’écran est allumé, p. ex. crèche 06:00–19:00. En dehors de cette plage, l’écran s’éteint. Les deux champs vides = toujours allumé ; une plage après minuit (p. ex. 22:00–06:00) fonctionne aussi. La caméra du boîtier suit les mêmes heures : en dehors, elle ne prend pas de photos."
                 },
                 {
                     "label": "Son",
@@ -1902,6 +1906,10 @@
                 {
                     "label": "Code de couplage",
                     "text": "<strong>Générer un code</strong> crée un code à usage unique (XXXX-XXXX, valable 10 minutes). Saisissez-le sur l’écran ; la demande apparaît ici sous <strong>Un écran demande à se relier</strong>. Confirmez seulement si vous êtes sûr que c’est votre appareil. Un seul écran par local — une nouvelle confirmation remplace l’ancien appareil. Si un écran est déjà relié, la page montre le numéro de série à côté du MAC, et quand il a été relié. Si une caméra est reliée à ce local, elle figure aussi, avec numéro de série et MAC. C’est aussi là que vous détachez l’écran."
+                },
+                {
+                    "label": "Caméra dans le boîtier",
+                    "text": "S’il y a une caméra dans le boîtier de l’écran, l’écran lui donne lui-même le réseau Wi-Fi et l’association par Bluetooth : après le réglage du Wi-Fi, l’écran demande s’il faut connecter la caméra ; confirmez. La caméra ne prend des photos que lorsqu’une personne apparaît, et seulement pendant les <strong>heures de l’écran</strong>. Un nouveau visage reçoit aussitôt deux photos ; un visage vu dans les 5 dernières minutes n’en reçoit pas de nouvelles. Une personne dont le visage n’est pas visible est de nouveau photographiée après 10 secondes d’image vide, ou au plus une fois toutes les 5 minutes. Les caractéristiques du visage restent uniquement dans la caméra et sont oubliées après 5 minutes. Chaque photo part aussitôt chiffrée vers WinProx et est conservée une semaine. Un administrateur les consulte sous <strong>Photos de la caméra</strong>, par jour et par heure ; si <strong>Les collaborateurs voient les images</strong> est activé, le personnel de ce site aussi. Chaque recherche et chaque photo consultée est journalisée. <strong>Supprimer les photos</strong> (administrateur uniquement) les efface de WinProx."
                 },
                 {
                     "label": "Détacher",
