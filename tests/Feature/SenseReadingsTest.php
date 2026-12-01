@@ -21,11 +21,14 @@ function senseReadingsRoom(Tenant $tenant, string $name = 'Babylokaal'): Unit
 {
     $location = Location::factory()->create(['tenant_id' => $tenant->id]);
 
-    return Unit::factory()->create([
+    $unit = Unit::factory()->create([
         'tenant_id' => $tenant->id,
         'location_id' => $location->id,
         'name' => $name,
     ]);
+    linkUnitScreen($unit);
+
+    return $unit;
 }
 
 it('toont de metingen van een scherm en downloadt ze', function () {
@@ -119,6 +122,10 @@ it('toont de metingen van een clock point', function () {
         'tenant_id' => $tenant->id,
         'name' => 'Duinhummeltjes',
     ]);
+    $code = app(\App\Actions\Time\IssueClockDisplayPairingCodeAction::class)->handle($clockPoint, $tenant->id, null);
+    $claim = app(\App\Actions\Time\SubmitClockDisplayClaimAction::class)->handle($code, 'esp32-duin', null);
+    app(\App\Actions\Time\ConfirmClockDisplayClaimAction::class)->handle($claim, $tenant->id, null);
+    $clockPoint = $clockPoint->fresh();
     $screen = app(EnsureClockScreenAction::class)->handle($clockPoint);
     $created = app(EnableSenseOnScreenAction::class)->handle($screen, (int) $tenant->id, (int) $admin->id);
 

@@ -26,6 +26,8 @@ class UpdateClockDisplaySoundAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($clockPoint);
+
         return DB::transaction(function () use ($clockPoint, $tenantId, $actorUserId, $enabled) {
             $locked = ClockPoint::query()
                 ->whereKey($clockPoint->id)

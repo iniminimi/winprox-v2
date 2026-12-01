@@ -41,19 +41,31 @@ it('koppelt een scherm aan een lokaal en geeft de sleutel alleen aan het toestel
     $page = Livewire::actingAs($admin)
         ->test(Pair::class, ['unit' => $unit])
         ->assertSee('Babylokaal')
-        ->call('toggleSense')
         ->call('issueCode');
 
     $code = $page->get('pairingCode');
     expect($code)->toHaveLength(8);
     $page->assertDontSee('wpsense_');
 
+    $this->postJson(route('api.v1.screens.claim'), [
+        'code' => substr($code, 0, 4).'-'.substr($code, 4),
+        'device_hint' => 'D1S-babylokaal',
+    ])->assertCreated();
+
+    // Sense kan pas aan zodra het scherm gekoppeld is.
+    $page->call('confirmClaim', ScreenClaim::query()->first()->id)
+        ->call('toggleSense')
+        ->assertDontSee('wpsense_');
+
+    // Opnieuw koppelen met Sense aan geeft de sleutel alleen aan het toestel.
+    $page->call('issueCode');
+    $code = $page->get('pairingCode');
     $claim = $this->postJson(route('api.v1.screens.claim'), [
         'code' => substr($code, 0, 4).'-'.substr($code, 4),
         'device_hint' => 'D1S-babylokaal',
     ])->assertCreated()->json('data.claim_token');
 
-    $page->call('confirmClaim', ScreenClaim::query()->first()->id)
+    $page->call('confirmClaim', ScreenClaim::query()->latest('id')->first()->id)
         ->assertDontSee('wpsense_');
 
     $status = $this->getJson(route('api.v1.screens.claim-status', $claim))->assertOk();
@@ -141,14 +153,6 @@ it('bewaart de uren per scherm en laat de QR van een lokaal een uur meegaan', fu
         'name' => 'Slaaplokaal',
     ]);
 
-    Livewire::actingAs($admin)
-        ->test(Pair::class, ['unit' => $first])
-        ->assertSee('Screen settings')
-        ->assertSee('once an hour')
-        ->set('displayOnFrom', '06:00')
-        ->set('displayOnUntil', '19:00')
-        ->call('saveSchedule');
-
     $page = Livewire::actingAs($admin)
         ->test(Pair::class, ['unit' => $first])
         ->call('issueCode');
@@ -159,6 +163,15 @@ it('bewaart de uren per scherm en laat de QR van een lokaal een uur meegaan', fu
     ])->assertCreated();
 
     $page->call('confirmClaim', ScreenClaim::query()->first()->id);
+
+    // Uren instellen kan pas zodra het scherm gekoppeld is.
+    Livewire::actingAs($admin)
+        ->test(Pair::class, ['unit' => $first])
+        ->assertSee('Screen settings')
+        ->assertSee('once an hour')
+        ->set('displayOnFrom', '06:00')
+        ->set('displayOnUntil', '19:00')
+        ->call('saveSchedule');
 
     $screen = $first->fresh()->screen;
     $other = $second->fresh()->screen;
@@ -194,7 +207,6 @@ it('aanvaardt een lokaalcode op het toestel dat de prikklok-koppeling gebruikt',
     ]);
 
     $code = app(IssueScreenPairingCodeAction::class)->handle($unit, (int) $tenant->id, (int) $admin->id);
-    $unit->screen()->update(['has_sense' => true]);
 
     $claimToken = $this->postJson(route('api.v1.time.clock-displays.claim'), [
         'code' => substr($code, 0, 4).'-'.substr($code, 4),
@@ -208,6 +220,8 @@ it('aanvaardt een lokaalcode op het toestel dat de prikklok-koppeling gebruikt',
         (int) $tenant->id,
         (int) $admin->id,
     );
+    // Sense kan pas aan zodra het scherm gekoppeld is.
+    app(\App\Actions\Screens\EnableSenseOnScreenAction::class)->handle($unit->fresh()->screen, (int) $tenant->id, (int) $admin->id);
 
     $status = $this->getJson(route('api.v1.time.clock-displays.claim-status', $claimToken))->assertOk();
     $device = $status->json('device_token');

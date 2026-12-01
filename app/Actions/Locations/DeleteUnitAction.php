@@ -3,6 +3,7 @@
 namespace App\Actions\Locations;
 
 use App\Actions\Cameras\DeleteCameraMediaForUnitAction;
+use App\Actions\Screens\DeleteScreenImagesForUnitAction;
 use App\Models\Unit;
 use App\Support\Audit\AuditRecorder;
 use App\Support\Units\UnitDeletionGuard;
@@ -13,6 +14,7 @@ class DeleteUnitAction
     public function __construct(
         private AuditRecorder $audit,
         private DeleteCameraMediaForUnitAction $cameraMedia,
+        private DeleteScreenImagesForUnitAction $screenImages,
     ) {}
 
     public function handle(Unit $unit, ?int $actorUserId = null): void
@@ -23,6 +25,7 @@ class DeleteUnitAction
         }
 
         $this->cameraMedia->handle($unit);
+        $this->screenImages->handle($unit);
 
         $tenantId = (int) $unit->tenant_id;
         $id = (int) $unit->id;

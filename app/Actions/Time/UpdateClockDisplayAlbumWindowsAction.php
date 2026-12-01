@@ -38,6 +38,8 @@ class UpdateClockDisplayAlbumWindowsAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($clockPoint);
+
         if (! in_array($albumMode, self::MODES, true)) {
             throw new InvalidArgumentException('album_mode_invalid');
         }

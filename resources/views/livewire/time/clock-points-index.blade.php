@@ -123,7 +123,7 @@
                             @unless ($checkmateMode ?? false)
                                 @can('manageDisplay', $clockPoint)
                                     <a href="{{ route('time.clock-displays.pair', $clockPoint) }}" class="btn btn--ghost btn--sm">
-                                        {{ __('time.clock_displays.button') }}
+                                        {{ $clockPoint->hasLinkedDisplay() ? __('time.clock_displays.button') : __('screen.button_pair') }}
                                     </a>
                                 @endcan
                             @endunless

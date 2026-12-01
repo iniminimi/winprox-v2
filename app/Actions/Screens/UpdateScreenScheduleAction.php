@@ -19,6 +19,8 @@ class UpdateScreenScheduleAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($screen);
+
         if (($from === null) !== ($until === null)) {
             throw new InvalidArgumentException('schedule_incomplete');
         }

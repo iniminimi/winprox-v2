@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Time;
 
+use App\Actions\Screens\AssertDisplayLinkedAction;
 use App\Actions\Screens\DisableSenseOnScreenAction;
 use App\Actions\Screens\EnableSenseOnScreenAction;
 use App\Actions\Screens\EnsureClockScreenAction;
@@ -400,6 +401,7 @@ class ClockDisplayPair extends Component
 
         return view('livewire.time.clock-display-pair', [
             'point' => $point,
+            'displayLinked' => $point !== null && app(AssertDisplayLinkedAction::class)->isLinked($point),
             'nav' => $point !== null && $viewer instanceof User
                 ? EntityDetailNavigation::forClockPoint($point, $viewer)
                 : ['firstId' => null, 'prevId' => null, 'nextId' => null, 'lastId' => null],

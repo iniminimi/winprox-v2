@@ -28,6 +28,8 @@ class UpdateClockDisplayScheduleAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($clockPoint);
+
         // Beide leeg (altijd aan) of beide gezet — nooit één open uiteinde.
         if (($from === null) !== ($until === null)) {
             throw new InvalidArgumentException('schedule_incomplete');

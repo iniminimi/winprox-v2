@@ -1,5 +1,6 @@
 {
     "button": "Display",
+    "button_pair": "Bildschirm koppeln",
     "pill": "Display",
     "title": "Display-Einstellungen für :name",
     "nav_label": "Bildschirmnavigation",
@@ -38,6 +39,7 @@
     },
     "code": {
         "title": "Koppeln",
+        "first": "Es ist noch kein Bildschirm gekoppelt. Koppeln Sie zuerst einen Bildschirm, danach erscheinen hier Sense, Bildschirmzeiten, Ton, Bildschirmschoner und der QR.",
         "hint": "Das Gerät zeigt ein Feld für den Code. Hier bestätigen Sie danach, welches Gerät es ist.",
         "issue": "Koppelcode erzeugen",
         "valid_until": "Gültig bis :time"

@@ -30,6 +30,11 @@ class UploadClockDisplayImageAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        // Globale foto (alle klokschermen) hangt aan geen enkel scherm.
+        if ($clockPoint !== null) {
+            app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($clockPoint);
+        }
+
         $scopeCount = ClockDisplayImage::query()
             ->where('tenant_id', $tenantId)
             ->when(

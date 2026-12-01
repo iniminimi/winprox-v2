@@ -19,6 +19,8 @@ class UpdateScreenSoundAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($screen);
+
         return DB::transaction(function () use ($screen, $tenantId, $actorUserId, $enabled) {
             $locked = Screen::query()->whereKey($screen->id)->lockForUpdate()->first();
             if ($locked === null) {

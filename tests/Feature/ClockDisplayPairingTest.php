@@ -417,6 +417,8 @@ it('bewaart aan-uren en stuurt ze mee in de ping-config', function () {
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     app(App\Actions\Time\UpdateClockDisplayScheduleAction::class)
@@ -491,6 +493,8 @@ it('toont een vertaalde melding bij een half ingevuld schermuren-paar', function
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     $expected = str_replace(':values', __('time.clock_displays.schedule.until'), __('validation.required_with'));
@@ -508,6 +512,8 @@ it('bewaart max. 2 album-vensters en weigert een half paar', function () {
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     $windows = app(UpdateClockDisplayAlbumWindowsAction::class);
@@ -532,6 +538,8 @@ it('weigert album-vensters buiten de schermuren', function () {
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     $windows = app(UpdateClockDisplayAlbumWindowsAction::class);
     $schedule = app(App\Actions\Time\UpdateClockDisplayScheduleAction::class);
@@ -568,6 +576,8 @@ it('bewaart de album-modus en weigert een ongeldige', function () {
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     // Nieuw clock point: geen rust-scherm, de QR-code blijft staan.
@@ -586,7 +596,6 @@ it('bewaart de album-modus en weigert een ongeldige', function () {
     // Zwart scherm: de keuze gaat mee naar het scherm in de ping.
     $windows->handle($point, $tenant->id, $admin->id, '12:00', '13:00', null, null, 'black');
     expect($point->refresh()->album_mode)->toBe('black');
-    $token = linkDisplay($point);
     Tenancy::forget();
     $this->getJson('/api/v1/time/clock-displays/ping', ['X-WinProx-Clock-Key' => $token])
         ->assertOk()
@@ -609,6 +618,8 @@ it('bewaart de album-weekdagen als bitmask en weigert buiten 0-127', function ()
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     // Nieuw punt: default ma–vr (bit 0=ma … bit 6=zo) → 31.
@@ -634,6 +645,8 @@ it('uploadt, ordent en verwijdert album-foto\'s met audit', function () {
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     $upload = app(UploadClockDisplayImageAction::class);
@@ -648,6 +661,8 @@ it('uploadt, ordent en verwijdert album-foto\'s met audit', function () {
 
     // queryForPoint: eigen + globale, niet van andere punten/tenants.
     $otherPoint = displayPoint($tenant);
+    linkDisplay($otherPoint);
+    $otherPoint->refresh();
     $otherLocal = $upload->handle(fakeAlbumFile('other.jpg'), $otherPoint, $tenant->id, $admin->id);
     $foreign = displayTenant();
     $foreignImg = $upload->handle(fakeAlbumFile('foreign.jpg'), null, $foreign->id, $admin->id);
@@ -702,6 +717,8 @@ it('beperkt het album tot '.ClockDisplayImage::MAX_PER_SCOPE.' foto\'s per scope
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     $upload = app(UploadClockDisplayImageAction::class);
@@ -718,6 +735,8 @@ it('stuurt het album-manifest mee in de ping en past de versie aan', function ()
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
     $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
     app(UpdateClockDisplayAlbumWindowsAction::class)
@@ -732,7 +751,6 @@ it('stuurt het album-manifest mee in de ping en past de versie aan', function ()
     app(UploadClockDisplayImageAction::class)
         ->handle(fakeAlbumFile('foreign.jpg'), null, $foreign->id, $admin->id);
 
-    $token = linkDisplay($point);
     Tenancy::forget(); // device-context: geen tenant-scope
 
     $album = $this->getJson('/api/v1/time/clock-displays/ping', [

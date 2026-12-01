@@ -27,6 +27,7 @@ function senseRoom(Tenant $tenant, string $name = 'Babylokaal'): array
         'location_id' => $location->id,
         'name' => $name,
     ]);
+    linkUnitScreen($unit);
 
     return [$unit, $location];
 }

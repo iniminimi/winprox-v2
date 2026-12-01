@@ -33,6 +33,8 @@
         <div class="wp-flash wp-flash--success">{{ session('time_flash') }}</div>
     @endif
 
+    {{-- Zonder gekoppeld scherm alleen Koppelen: instellingen zouden niets doen. --}}
+    @if ($displayLinked)
     <x-wp-settings-section :title="__('screen.sense.title')">
         <p class="wp-muted">{{ __('screen.sense.hint') }}</p>
         <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $screen?->has_sense, 'btn--ghost' => ! $screen?->has_sense]) wire:click="toggleSense">
@@ -230,6 +232,10 @@
         @endif
         @endif
     </x-wp-settings-section>
+
+    @else
+        <div class="wp-flash">{{ __('screen.code.first') }}</div>
+    @endif
 
     {{-- Pairing-code + gekoppeld scherm --}}
     <x-wp-settings-section :title="__('time.clock_displays.code.title')">

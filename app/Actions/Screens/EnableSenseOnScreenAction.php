@@ -34,6 +34,12 @@ class EnableSenseOnScreenAction
             ]);
         }
 
+        if (! app(AssertDisplayLinkedAction::class)->isLinked($screen)) {
+            throw ValidationException::withMessages([
+                'screen' => [__('time.clock_displays.errors.display_not_linked')],
+            ]);
+        }
+
         $existing = SensePoint::query()->where('screen_id', $screen->id)->first();
         $screen->update(['has_sense' => true]);
 

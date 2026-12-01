@@ -1,10 +1,12 @@
 <?php
 
+use App\Actions\Screens\EnsureUnitScreenAction;
 use App\Models\Category;
 use Illuminate\Support\Facades\Http;
 use App\Models\ClockPoint;
 use App\Models\InternalTeam;
 use App\Models\Location;
+use App\Models\Screen;
 use App\Models\Tenant;
 use App\Models\Unit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -50,6 +52,18 @@ function seedTenantPastOnboarding(Tenant|int $tenant): void
     if (ClockPoint::query()->where('tenant_id', $tenantId)->doesntExist()) {
         ClockPoint::factory()->create(['tenant_id' => $tenantId]);
     }
+}
+
+/**
+ * Scherminstellingen (o.a. sense aanzetten) vragen een gekoppeld scherm.
+ * Maakt het lokaalscherm aan en markeert het als gekoppeld.
+ */
+function linkUnitScreen(Unit $unit): Screen
+{
+    $screen = app(EnsureUnitScreenAction::class)->handle($unit, (int) $unit->tenant_id);
+    $screen->forceFill(['paired_at' => now(), 'device_hint' => 'D1S-test'])->save();
+
+    return $screen;
 }
 
 /**

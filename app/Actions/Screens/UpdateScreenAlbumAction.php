@@ -29,6 +29,8 @@ class UpdateScreenAlbumAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($screen);
+
         if (! in_array($albumMode, UpdateClockDisplayAlbumWindowsAction::MODES, true)) {
             throw new InvalidArgumentException('album_mode_invalid');
         }

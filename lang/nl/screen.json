@@ -1,5 +1,6 @@
 {
     "button": "Scherm",
+    "button_pair": "Scherm koppelen",
     "pill": "Scherm",
     "title": "Scherminstellingen voor :name",
     "nav_label": "Schermnavigatie",
@@ -38,6 +39,7 @@
     },
     "code": {
         "title": "Koppelen",
+        "first": "Er is nog geen scherm gekoppeld. Koppel eerst een scherm, daarna verschijnen hier Sense, de schermuren, het geluid, de screensaver en de QR.",
         "hint": "Het toestel toont een scherm om de code in te toetsen. Daarna bevestigt u hier welk toestel het is.",
         "issue": "Genereer koppelcode",
         "valid_until": "Geldig tot :time"

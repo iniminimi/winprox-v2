@@ -21,6 +21,8 @@ class UploadScreenImageAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
+        app(\App\Actions\Screens\AssertDisplayLinkedAction::class)->handle($screen);
+
         $count = ClockDisplayImage::query()
             ->where('tenant_id', $tenantId)
             ->where('screen_id', $screen->id)

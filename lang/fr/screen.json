@@ -1,5 +1,6 @@
 {
     "button": "Écran",
+    "button_pair": "Relier un écran",
     "pill": "Écran",
     "title": "Réglages de l’écran pour :name",
     "nav_label": "Navigation des écrans",
@@ -38,6 +39,7 @@
     },
     "code": {
         "title": "Couplage",
+        "first": "Aucun écran n'est encore relié. Reliez d'abord un écran ; Sense, les heures d'écran, le son, l'économiseur et le QR apparaîtront ensuite ici.",
         "hint": "L’appareil affiche un écran pour saisir le code. Vous confirmez ici de quel appareil il s’agit.",
         "issue": "Générer un code",
         "valid_until": "Valable jusqu’à :time"

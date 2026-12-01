@@ -18,11 +18,14 @@ afterEach(fn () => Tenancy::forget());
 
 function employeeSenseUnit(Tenant $tenant, Location $location, string $name): Unit
 {
-    return Unit::factory()->create([
+    $unit = Unit::factory()->create([
         'tenant_id' => $tenant->id,
         'location_id' => $location->id,
         'name' => $name,
     ]);
+    linkUnitScreen($unit);
+
+    return $unit;
 }
 
 it('zet beide schakelaars standaard aan', function () {
@@ -78,6 +81,10 @@ it('opent het klokscherm met sense voor een medewerker zonder fout', function ()
     Tenancy::actAs($tenant->id);
     $location = Location::factory()->create(['tenant_id' => $tenant->id]);
     $point = ClockPoint::factory()->forLocation($location)->create(['name' => 'Inkom']);
+    $code = app(\App\Actions\Time\IssueClockDisplayPairingCodeAction::class)->handle($point, $tenant->id, null);
+    $claim = app(\App\Actions\Time\SubmitClockDisplayClaimAction::class)->handle($code, 'esp32-inkom', null);
+    app(\App\Actions\Time\ConfirmClockDisplayClaimAction::class)->handle($claim, $tenant->id, null);
+    $point = $point->fresh();
     $screen = app(EnsureClockScreenAction::class)->handle($point);
     app(EnableSenseOnScreenAction::class)->handle($screen, (int) $tenant->id);
 

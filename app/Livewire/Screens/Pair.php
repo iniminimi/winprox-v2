@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Screens;
 
+use App\Actions\Screens\AssertDisplayLinkedAction;
 use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Screens\ConfirmScreenClaimAction;
 use App\Actions\Screens\DenyScreenClaimAction;
@@ -176,7 +177,14 @@ class Pair extends Component
     {
         $screen = $this->screen();
         $this->authorize('update', $screen);
-        $update->handle($screen, (int) Tenancy::id(), auth()->id(), $enabled);
+        try {
+            $update->handle($screen, (int) Tenancy::id(), auth()->id(), $enabled);
+        } catch (InvalidArgumentException $e) {
+            session()->flash('screen_flash', __('time.clock_displays.errors.'.$e->getMessage()));
+
+            return;
+        }
+
         session()->flash('screen_flash', __('time.clock_displays.sound.saved'));
     }
 
@@ -273,6 +281,7 @@ class Pair extends Component
 
         return view('livewire.screens.pair', [
             'unit' => $unit,
+            'displayLinked' => $screen !== null && app(AssertDisplayLinkedAction::class)->isLinked($screen),
             'screenAtClock' => $placed->screen($screen),
             'cameraAtClock' => $placed->camera($linkedCamera),
             'nav' => $viewer instanceof User

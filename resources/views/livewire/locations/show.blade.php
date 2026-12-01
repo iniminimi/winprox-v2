@@ -171,7 +171,7 @@
                         <div class="wp-unit-row__actions">
                             <button type="button" class="btn btn--ghost btn--sm" wire:click="openEditUnit({{ $unit->id }})">{{ __('common.button.edit') }}</button>
                             @can('create', \App\Models\Screen::class)
-                                <a href="{{ route('screens.pair', $unit) }}" class="btn btn--ghost btn--sm">{{ __('screen.button') }}</a>
+                                <a href="{{ route('screens.pair', $unit) }}" class="btn btn--ghost btn--sm">{{ $unit->screen?->isLinked() ? __('screen.button') : __('screen.button_pair') }}</a>
                             @endcan
                             @can('create', \App\Models\Camera::class)
                                 <a href="{{ route('cameras.show', $unit) }}" class="btn btn--ghost btn--sm">{{ __('camera.open') }}</a>
