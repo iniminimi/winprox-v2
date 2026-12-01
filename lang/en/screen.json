@@ -39,7 +39,7 @@
     },
     "code": {
         "title": "Pairing",
-        "first": "No screen is paired yet. Pair a screen first; then Sense, screen hours, sound, screensaver and the QR appear here.",
+        "first": "No screen is paired yet. Pair a screen first; then screen hours, sound, screensaver and the QR appear here.",
         "hint": "The device shows a screen where you type the code. Then you confirm here which device it is.",
         "issue": "Generate pairing code",
         "valid_until": "Valid until :time"
