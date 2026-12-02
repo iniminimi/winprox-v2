@@ -455,7 +455,8 @@
                     "**Collaborateur** : travail quotidien (signalements, tâches, sites), sans gestion des comptes ni de la facturation.",
                     "**Exécutant** : tâches via le portail de terrain, sans compte e-mail. Un chef d’équipe peut gérer les exécutants et les téléphones liés.",
                     "Les clés API ont des droits séparés, par exemple lire uniquement les signalements.",
-                    "Les rapports (CSV ou impression) suivent les mêmes droits que les listes dans l’application."
+                    "Les rapports (CSV ou impression) suivent les mêmes droits que les listes dans l’application.",
+                    "Un administrateur décide, par organisation, de ce que les collaborateurs peuvent faire en plus : gérer les sites, voir les mesures du climat, coupler et régler les écrans, et consulter les images des caméras. Toujours uniquement pour leurs propres sites."
                 ]
             },
             {
@@ -482,7 +483,7 @@
                     "Les signalements QR sur le portail public restent invisibles jusqu’à l’approbation d’un administrateur.",
                     "L’accès support est exceptionnel et en lecture seule par défaut.",
                     "Un téléphone est lié à un seul exécutant. Un administrateur ou un chef d’équipe peut libérer ce lien. Une connexion erronée répétée reste bloquée jusqu’à la libération.",
-                    "PIN ou biométrie en option. Contrôle GPS en option à l’entrée.",
+                    "Le PIN et la connexion par empreinte digitale ou visage sur Clock Point sont activés par défaut ; un administrateur peut les désactiver. Contrôle GPS en option à l’entrée.",
                     "En cas d'erreur inattendue, l'utilisateur voit un message compréhensible avec un court code de référence, jamais de détails techniques. Le même code figure dans le journal sécurisé du serveur, ce qui permet au support de retrouver l'erreur rapidement. WinProx est averti immédiatement."
                 ]
             },
@@ -517,24 +518,50 @@
             {
                 "title": "Écran de pointage (optionnel)",
                 "items": [
-                    "Écran tactile fixe optionnel sur site, lié à un Clock Point. Location à part avec l’abonnement ; pas d’achat via WinProx.",
+                    "Écran tactile fixe optionnel sur site, lié à un Clock Point ou à une unité. Sur une unité, il affiche le QR de signalement de cette unité, qui change toutes les heures. Location à part avec l’abonnement ; pas d’achat via WinProx.",
+                    "Trois versions : **Time** (pointage), **Sense** (plus le climat intérieur) et **Trace** (plus une caméra).",
                     "Réseau : **Wi‑Fi 2,4 GHz**, **WPA2** et **WPA3-Personal**. Connexion à WinProx via **HTTPS** (UE).",
                     "Couplage avec un code à usage unique dans le back-office ; l’écran envoie son numéro de série. Le découplage retire l’appareil.",
                     "Sans smartphone : prénom et PIN pour l’entrée, la sortie et la **pause**. Vous changez le code à l’écran sans pointer. Les tentatives erronées répétées sont bloquées temporairement.",
+                    "Pour chaque écran, vous réglez les heures d’allumage, le son et un écran de repos : des photos de l’organisation (jusqu’à 12), une horloge, les mesures du climat ou un écran noir, rétroéclairage éteint. Ces réglages n’apparaissent qu’une fois l’écran couplé.",
+                    "Les photos et les horloges de l’écran de repos fonctionnent aussi sans réseau.",
                     "Marquage CE pour un usage professionnel ; alimentation USB-C (5 V)."
                 ]
             },
             {
                 "title": "Sense (optionnel)",
                 "body": "Sense mesure le climat intérieur. Les mesures apparaissent dans WinProx. Vous consultez une période et les téléchargez. Sous Sense, vous choisissez la langue des mots sur l’écran.",
+                "items": [
+                    "Mesure la température, l’humidité, le CO₂ et la qualité de l’air (indice COV).",
+                    "Seuils par écran. La température et l’humidité suivent automatiquement l’été (à partir du 1er mai) et l’hiver (à partir du 1er octobre). Une mesure hors seuil apparaît sur l’écran d’accueil.",
+                    "Mesures par site, écran et période (jusqu’à 31 jours), avec un filtre sur les alarmes. Export vers Excel ou impression.",
+                    "Les collaborateurs ne voient que les mesures de leurs propres sites. Un administrateur peut désactiver cette option."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "En savoir plus sur Sense"
             },
             {
                 "title": "Trace (optionnel)",
                 "body": "Trace prend une photo selon les paramètres définis, en plus du pointage et du climat intérieur.",
+                "items": [
+                    "La caméra se trouve dans le même boîtier que l’écran de pointage et reçoit le Wi‑Fi de l’écran par Bluetooth. Le mot de passe Wi‑Fi n’est pas transmis à WinProx.",
+                    "Elle ne prend des photos que pendant les heures d’allumage de l’écran, quand une personne entre dans le champ. Pas de vidéo, pas d’image en direct, pas de reconnaissance faciale.",
+                    "Chaque photo est chiffrée sur l’appareil et conservée ainsi. Seul le serveur de WinProx peut l’ouvrir, et seulement au moment où quelqu’un la consulte.",
+                    "Par défaut, seul un administrateur voit les photos. En option, les collaborateurs aussi, uniquement pour leurs propres sites. La suppression reste réservée à l’administrateur. Chaque recherche et chaque photo consultée sont journalisées.",
+                    "Les photos sont conservées **7 jours**, puis supprimées automatiquement."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "En savoir plus sur Trace"
+            },
+            {
+                "title": "Album photo (optionnel)",
+                "items": [
+                    "Les exécutants photographient une unité après avoir scanné le QR de cette unité ou d’un Clock Point placé dans cette unité. Uniquement des exécutants connectés, autorisés à travailler sur ce site.",
+                    "En bas de la photo figurent la date et l’heure, l’exécutant, le lieu et l’organisation.",
+                    "Le back-office envoie les photos choisies à une seule adresse e-mail ou les télécharge en un seul fichier zip.",
+                    "Les photos sont conservées **7 jours**, puis supprimées automatiquement. L’album est désactivé par défaut.",
+                    "L’organisation recueille le consentement des personnes photographiées."
+                ]
             },
             {
                 "title": "Intégrations",

@@ -30,6 +30,15 @@ Op iPhone of iPad gaat een beginscherm-icoon via **Deel**, niet via deze knop.
 In dat bureaubladvenster, en alleen daar, staat op de plek van Home: terug, verder,
 vernieuwen en home. Op de gsm en in de gewone browser blijft Home staan.
 
+**Inhoudsbreedte (breed scherm).** Op een breed scherm sleept de gebruiker de rechterrand van de
+inhoud (greep met twee driehoekjes, verticaal in het midden) om de inhoud smaller of breder te maken.
+De breedte blijft in de browser bewaard (`localStorage` `wp_content_width`). De assistent blijft
+naast die rand. Hoger of lager slepen bestaat niet meer.
+
+**Klok in de paginakop.** Rechts bij de titel staat op elk beheerscherm één flipklok
+(`x-wp-flip-clock` in `wp-page-head-title`), verticaal in het midden, ook naast een knop. Eén klok
+per scherm.
+
 **Talen (gesplitst).** Beheer, website en automatische inhoudsvertaling (Ollama):
 `nl`, `en`, `fr`, `de`, `es`, `it` (`locales.supported`). Het uitvoerdersportaal
 (Clock Point en QR) gebruikt die zes plus `pt` (PO), `ro` (RO) en `pl` (PL),
@@ -859,20 +868,18 @@ stuurt events; WinProx zet die om in workflow.
 
 ## 5e. Camera
 
-Een camera hoort bij een **unit**, los van het scherm, behalve de camera in de doos van een Clock Point: die staat alleen bij die prikklok. Een scherm of camera die bij een Clock Point hoort, staat niet nog eens bij het lokaal. Serienummer en MAC staan op scherm- en camerapagina's allebei, op dezelfde manier. De firmware van de XIAO hoort niet bij deze laag.
+Een camera hoort bij een **unit** of bij een **Clock Point**. De gewone vorm is de **camera in de doos** van een klokscherm (Trace): ze schrijft zich in via het scherm, op dezelfde plek als dat scherm (Clock Point of Unit). Een scherm of camera die bij een Clock Point hoort, staat niet nog eens bij het lokaal. Serienummer en MAC staan op scherm- en camerapagina's allebei, op dezelfde manier. De firmware van de XIAO hoort niet bij deze laag.
 
-- Op de locatie, bij de unit: knop **Camera**, alleen voor een beheerder. Dezelfde code kan ook via **Toestel toevoegen** op het beginscherm; een medewerker alleen voor haar locatie. Checkmate ziet de pagina niet (`cameras.show` staat buiten de Checkmate-whitelist).
-- **Plaatsen → Camera's** (`cameras.index`, zelfde lijst als Units): alle camera's van de tenant, filter op locatie. Een beheerder opent bij een unit `cameras.show` en bij een Clock Point het scherm van die prikklok. Onder Instellingen, bij de organisatie, zet `camera_photos_staff_enabled` (standaard uit) aan dat een medewerker de lijst en de beelden ziet, alleen voor haar locaties. Koppelen en wissen blijft voor de beheerder. Zij opent `cameras.images`.
-- **Wifi en testfoto** staan bij **Bewerk** van een toestel van het type camera op Platform → **Toestellen**. Alleen een superuser. Netwerknaam en wachtwoord (versleuteld, wachtwoord niet in het auditlog). **Zoek netwerken** vraagt de camera aan deze computer om de namen die ze ziet; een klik vult de netwerknaam. **Stuur naar de camera** schrijft ze via USB naar de XIAO aan deze computer. Het venster toont alleen een Espressif-toestel, niet het klokscherm. Het wachtwoord heeft een oogje om te zien wat u typt. **Testfoto** laat de camera één JPEG op de micro-SD zetten. Daarna vraagt WinProx die foto op en toont ze rechtop in hetzelfde venster.
-- In de doos zitten een klokscherm (D1 of D1S, dezelfde firmware) en een camera. Eerst verbindt het scherm rustig met wifi. Daarna vraagt het **Camera verbinden?** Alleen bij ja gaat Bluetooth aan en krijgt de camera het wachtwoord. Beide onthouden het. De WinProx-code komt op het scherm. Online bevestigen koppelt het scherm en meteen ook de camera, aan dezelfde tenant en aan dat scherm. Een nieuwe camera in dezelfde doos vraagt opnieuw of ze mag verbinden en neemt dan de plaats van de vorige over. Het wachtwoord gaat niet via WinProx en niet in het auditlog. De minuutknop **Bluetooth** op Toestellen blijft de handmatige test.
-- Naast **Bewerken** opent **Cameratest** de test via wifi. **Neem de foto** en **Bekijk het beeld** vragen één JPEG. **Zet camera aan** laat haar kijken tot er een gezicht is, dan drie JPEG’s. De camera stuurt ze naar WinProx; het venster toont ze. Geen film en geen naam. Het wifinetwerk zelf blijft via USB, alleen zolang de camera nog niet op het netwerk zit.
-- Naast **Bewerken** opent **Kaart** de foto’s die op de micro-SD staan. Alleen een superuser. **Haal de kaart op** zet een vraag klaar; de camera stuurt de lijst en daarna elke JPEG over wifi naar WinProx. Het MAC-adres op het toestel moet kloppen. De kaart zelf wordt niet gewist. `GET/POST /api/v1/cameras/card/{mac}`.
-- Foto’s blijven op de micro-SD in het toestel. **Doorsturen** uit = geen kopie in WinProx. Aan = het toestel mag JPEG/PNG/WebP posten (max. `config/camera.php` `max_upload_kb`, standaard 8 MB).
-- Kopieën op de privé-disk `local`, pad `cameras/{tenant}/{camera}/…`. Geen publieke URL. Alleen de beheerder streamt ze via `cameras.photos.show`.
-- Bewaartermijn **30 dagen** (`camera.retention_days`), daarna `winprox:retention-prune`. Wissen van de unit of de tenant verwijdert de bestanden ook. De SD-kaart wordt niet aangeraakt.
-- Koppelen: eenmalige code, bevestigen in beheer. De camera heeft geen scherm. **Stuur naar de camera** schrijft de code via USB naar de XIAO aan deze computer; die meldt zich daarna bij WinProx. Sleutel `wpcam_…` alleen in de claim-status voor het toestel. Nooit in de beheer-HTML. Loskoppelen zet doorsturen uit en trekt de sleutel in. Al ontvangen foto’s blijven tot de bewaartermijn.
-- `POST /api/v1/cameras/claim`, `GET /api/v1/cameras/claim-status/{token}`, `GET /api/v1/cameras/status` en `POST /api/v1/cameras/photos` met `X-WinProx-Camera-Key`. Zie `docs/api/camera.md`.
-- Geen melding, geen taak, geen herkenning, geen livebeeld, geen mail, niet op het QR-portaal.
+- Op de locatie, bij de unit: knop **Camera**, alleen voor een beheerder. Die pagina legt de camera in de doos uit en toont haar foto's. Een oude losse camera (koppelcode, doorsturen, kaart) krijgt daar alleen nog **Loskoppelen**. Checkmate ziet de pagina niet (`cameras.show` staat buiten de Checkmate-whitelist).
+- **Plaatsen → Camera's** (`cameras.index`, zelfde lijst als Units, camera-icoon): alle camera's van de tenant, filter op locatie. Een beheerder opent bij een unit `cameras.show` en bij een Clock Point het scherm van die prikklok. Onder Instellingen, bij de organisatie, zet `camera_photos_staff_enabled` (standaard uit) aan dat een medewerker de lijst en de beelden ziet, alleen voor haar locaties. Zij opent `cameras.images`. Koppelen en wissen blijft voor de beheerder (`CameraPolicy::requestPhotos`). Op de scherminstellingen is het fotoblok voor medewerkers verborgen.
+- **Inschrijven (doos):** in de doos zitten een klokscherm (D1 of D1S, dezelfde firmware) en een camera. Eerst verbindt het scherm rustig met wifi. Daarna vraagt het **Camera verbinden?** Alleen bij ja gaat Bluetooth aan en krijgt de camera het wifiwachtwoord. Beide onthouden het. Het wachtwoord gaat niet via WinProx en niet in het auditlog. Elke camera maakt zelf een P-256-sleutelpaar; het scherm haalt een eenmalig ticket (10 min) en de camera schrijft zich in met een handtekening (`EnrollBoxCameraAction`). De camera-ID (`ABCD-1234`) komt uit haar publieke sleutel. Online bevestigen koppelt het scherm en meteen ook de camera, aan dezelfde tenant en aan dat scherm. Een nieuwe camera in dezelfde doos vraagt opnieuw of ze mag verbinden en neemt dan de plaats van de vorige over. De oude koppeling op MAC-adres is weg.
+- **Opnames:** de camera kijkt alleen binnen de schermuren van haar Clock Point of Unit (`on_from`/`on_until` in `GET /api/v1/cameras/status`; leeg = altijd). Ze fotografeert als er een mens in beeld komt (niet alleen bij een gezicht). Geen film, geen herkenning, geen livebeeld, geen naam.
+- **Versleuteld:** elke foto gaat meteen versleuteld naar WinProx (`POST /api/v1/cameras/box-photos`, ECDH P-256 + AES-256-GCM voor de publieke sleutel van de server, `camera.photo_key_path`). Geen SD-kaart in deze flow. De server bewaart het versleutelde bestand en opent het alleen in het geheugen bij bekijken. Onversleuteld wordt geweigerd (`409 not_encrypted`).
+- **Bekijken (`BoxPhotos`):** kies een dag en eventueel een uur; de lijsten tonen alleen dagen en uren met foto's. De foto's staan per dag in rijen kleine tegels (4:3, liggend), zoals het fotoalbum. Een klik opent de foto op ware grootte; bladeren met de pijltjes of de pijltoetsen. Elke zoekopdracht en elke bekeken foto staat in de audit (`camera.photos_searched`, `camera.photo_viewed`). **Verwijder foto's** wist de getoonde periode, alleen een beheerder, met audit (`camera.photos_deleted`).
+- **Bewaring:** **7 dagen** (`camera.box_retention_days`) en per camera hooguit `camera.box_max_photos` (4.000; de oudste eerst weg), via `winprox:retention-prune`. Wissen van de unit of de tenant verwijdert de bestanden ook. Een oude losse camera met doorsturen houdt `camera.retention_days` (30 dagen).
+- **Platform → Toestellen (superuser):** per camera of ze gekoppeld en online is, met camera-ID en laatst gezien. **Bluetooth** (één minuut, handmatige test van de wifi-overdracht) en **Cameratest** via wifi: **Zet camera aan** (kijkt tot er iemand in beeld is, dan drie JPEG's) en **Bekijk het beeld** (één stil beeld). Bovenaan per organisatie hoeveel camerafoto's er op de server staan en hoeveel GB (`ListCameraPhotoUsageAction`, kolom `camera_photos.bytes`). Knop **CAM OV3660** flasht de camera via USB, met een teller tijdens het flashen. Wifi via USB, **Kaart** en **Testfoto** staan niet meer in Toestellen: de camera in de doos heeft geen kaart en krijgt wifi van het scherm.
+- API: `POST /api/v1/time/clock-displays/camera-ticket`, `POST /api/v1/cameras/enroll`, `GET /api/v1/cameras/status`, `POST /api/v1/cameras/box-photos` met `X-WinProx-Camera-Key`; de oude losse camera nog `POST /api/v1/cameras/claim`, `GET /api/v1/cameras/claim-status/{token}` en `POST /api/v1/cameras/photos`. Zie `docs/api/camera.md`.
+- Geen melding, geen taak, geen mail, niet op het QR-portaal.
 
 ---
 
@@ -1115,7 +1122,7 @@ een samenvatting (`0700-1000 · 1800-2000`, bij gedeeltelijke afwezigheid bv.
 `0700-1000 · ZIEK`) — scheiding met ` · ` zodat kopiëren/plakken één cel blijft en de
 grid-save de blokken opnieuw aanmaakt; er overheen typen (één blok) vervangt de hele dag
 (met bevestiging); onaangeroerde multi-cellen gaan met `keep: true` mee zodat blok-ids
-behouden blijven.
+behouden blijven. Het uurrooster en zijn afdruk tonen het roostericoon bij de titel.
 **Blokbehoud bij grid- en API-save** (`SavePlannedShiftsAction`): de server zet eerst elk token
 vast dat precies één rij raakt en waarvan die rij alleen dat token raakt, ook als de tekstvolgorde
 kruist. Rijen staan in rooster-volgorde (starttijd, daarna id). Wat overblijft volgt de grootste
@@ -1440,7 +1447,7 @@ binnen ~30–90 s dood.
   Gsm-portaal (na login): menu met **toestel registreren** (foto S/N),
   **toestel zoeken** (S/N/MAC), **gebruiker / nieuw wachtwoord**, en
   **help-vragen** (doorgestuurde assistent-vragen beantwoorden of verwijderen).
-  Desktop: knoppen **Flash D1** en **Flash D1S** zoeken het klokscherm aan de USB van déze computer (CH340), ook als Toestellen op winprox.app openstaat. De knop kiest het programma: D1 is de klok van 24 november 2026 (`flash/d1/firmware.bin`), D1S is de huidige indicator-build met Sense en camera. Zelfde bootloader en partities. Type en MAC, flashen pas na Ja. Nee stopt. Het resultaat zegt of het gelukt is. Daarna MAC plakken bij het S/N (S/N↔MAC vast voor hergebruik).
+  Desktop: knoppen **Flash D1** en **Flash D1S** zoeken het klokscherm aan de USB van déze computer (CH340), ook als Toestellen op winprox.app openstaat. De knop kiest het programma: D1 is de klok van 24 november 2026 (`flash/d1/firmware.bin`), D1S is de huidige indicator-build met Sense en camera. Zelfde bootloader en partities. Type en MAC, flashen pas na Ja. Nee stopt. Het resultaat zegt of het gelukt is. Daarna MAC plakken bij het S/N (S/N↔MAC vast voor hergebruik). Een derde knop **CAM OV3660** flasht op dezelfde manier de camera (XIAO ESP32-S3) aan de USB; de knoppen staan boven de filters en tonen een teller tijdens het flashen. Bovenaan Toestellen staat per organisatie hoeveel camerafoto's er op de server staan en hoeveel GB (zie §5e).
   Tenant koppelt het scherm zelf via Klokscherm. Toewijzing + event-log;
   bevestigde claim matcht inventaris op MAC (`in_use` + clock point).
   Hangt die MAC aan een klokpunt of scherm, dan toont de rij het bedrijf

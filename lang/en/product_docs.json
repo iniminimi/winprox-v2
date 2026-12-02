@@ -455,7 +455,8 @@
                     "**Employee**: day-to-day work (issues, tasks, locations), without account or billing administration.",
                     "**Worker**: tasks via the field portal, without an email account. A team leader can manage workers and linked phones.",
                     "API keys get separate permissions, for example read issues only.",
-                    "Reports (CSV or print) follow the same permissions as the lists in the app."
+                    "Reports (CSV or print) follow the same permissions as the lists in the app.",
+                    "An administrator decides per organisation what employees may also do: manage locations, see climate readings, pair and configure screens, and view camera images. Always only for their own locations."
                 ]
             },
             {
@@ -482,7 +483,7 @@
                     "QR issues on the public portal stay invisible until an administrator approves them.",
                     "Support access is exceptional and read-only by default.",
                     "A phone is linked to one worker. An administrator or team leader can release that link. Repeated wrong sign-in stays blocked until release.",
-                    "Optional PIN or biometrics. Optional GPS check on clock-in.",
+                    "PIN and sign-in with fingerprint or face on Clock Point are on by default; an administrator can turn them off. Optional GPS check on clock-in.",
                     "If something unexpected goes wrong, the user sees a clear message with a short reference code, never technical details. The same code is in the secured server log, so support can find the error quickly. WinProx is notified immediately."
                 ]
             },
@@ -517,24 +518,50 @@
             {
                 "title": "Clock display (optional)",
                 "items": [
-                    "Optional fixed touchscreen on site, linked to a Clock Point. Rented separately with the subscription; no purchase through WinProx required.",
+                    "Optional fixed touchscreen on site, linked to a Clock Point or to a unit. On a unit it shows that unit's report QR, which changes every hour. Rented separately with the subscription; no purchase through WinProx required.",
+                    "Three versions: **Time** (time registration), **Sense** (plus indoor climate) and **Trace** (plus camera).",
                     "Network: **2.4 GHz Wi‑Fi**, **WPA2** and **WPA3-Personal**. Connection to WinProx via **HTTPS** (EU).",
                     "Pair with a one-time code in the back office; the screen sends its serial number. Unlinking revokes the device.",
                     "Without a smartphone: first name and PIN for clock-in, clock-out and **break**. You change the code on the screen without clocking in or out. Repeated wrong attempts are temporarily blocked.",
+                    "For each screen you set the on hours, the sound and a rest screen: photos of the organisation (up to 12), a clock, the climate readings or a black screen with the backlight off. These settings appear only after the screen is paired.",
+                    "Photos and clocks on the rest screen keep working without a network.",
                     "CE-marked for professional use; powered via USB-C (5 V)."
                 ]
             },
             {
                 "title": "Sense (optional)",
                 "body": "Sense measures the indoor climate. The readings appear in WinProx. You look up a period and download them. Under Sense you choose the language of the words on the screen.",
+                "items": [
+                    "Measures temperature, humidity, CO₂ and air quality (VOC index).",
+                    "Limits per screen. Temperature and humidity follow summer (from 1 May) and winter (from 1 October) automatically. A reading outside the limits appears on the home screen.",
+                    "Readings by location, screen and period (up to 31 days), with a filter for alarms. Export to Excel or print.",
+                    "Employees see only the readings of their own locations. An administrator can turn this off."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "More about Sense"
             },
             {
                 "title": "Trace (optional)",
                 "body": "Trace takes a photo according to the parameters you set, alongside time registration and the indoor climate.",
+                "items": [
+                    "The camera sits in the same housing as the clock display and gets the Wi‑Fi from the screen over Bluetooth. The Wi‑Fi password does not go to WinProx.",
+                    "It takes photos only within the screen's on hours, when someone comes into view. No video, no live view, no facial recognition.",
+                    "Each photo is encrypted on the device and stored that way. Only the WinProx server can open it, and only at the moment someone views it.",
+                    "By default only an administrator sees the photos. Optionally employees too, only for their own locations. Deleting stays with the administrator. Every search and every photo viewed is logged.",
+                    "Photos are kept for **7 days** and then deleted automatically."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "More about Trace"
+            },
+            {
+                "title": "Photo album (optional)",
+                "items": [
+                    "Workers take photos of a unit after scanning the QR of that unit or of a Clock Point in that unit. Only signed-in workers who may work at that location.",
+                    "At the bottom of the photo are the date and time, worker, place and organisation.",
+                    "The back office sends selected photos to one email address or downloads them as a single zip file.",
+                    "Photos are kept for **7 days** and then deleted automatically. The album is off by default.",
+                    "The organisation obtains the consent of the people in the photos."
+                ]
             },
             {
                 "title": "Integrations",

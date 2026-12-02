@@ -455,7 +455,8 @@
                     "**Mitarbeiter**: Tagesgeschäft (Meldungen, Aufgaben, Standorte), ohne Konto- oder Rechnungsverwaltung.",
                     "**Ausführender**: Aufgaben über das Feldportal, ohne E-Mail-Konto. Eine Teamleitung kann Ausführende und verknüpfte Telefone verwalten.",
                     "API-Schlüssel erhalten eigene Rechte, zum Beispiel nur Meldungen lesen.",
-                    "Berichte (CSV oder Druck) folgen denselben Rechten wie die Listen in der App."
+                    "Berichte (CSV oder Druck) folgen denselben Rechten wie die Listen in der App.",
+                    "Ein Administrator legt pro Organisation fest, was Mitarbeiter zusätzlich dürfen: Standorte verwalten, Klimamesswerte sehen, Displays koppeln und einstellen sowie Kamerabilder ansehen. Immer nur für ihre eigenen Standorte."
                 ]
             },
             {
@@ -482,7 +483,7 @@
                     "QR-Meldungen auf dem öffentlichen Portal bleiben unsichtbar, bis ein Administrator sie freigibt.",
                     "Supportzugang ist die Ausnahme und standardmäßig nur lesend.",
                     "Ein Telefon ist mit einem Ausführenden verknüpft. Verwaltung oder Teamleitung kann die Verknüpfung freigeben. Wiederholte Fehlanmeldung bleibt bis zur Freigabe gesperrt.",
-                    "Optionale PIN oder Biometrie. Optionale GPS-Prüfung beim Einstempeln.",
+                    "PIN und Anmeldung per Fingerabdruck oder Gesicht am Clock Point sind standardmäßig aktiv; ein Administrator kann sie ausschalten. Optionale GPS-Prüfung beim Einstempeln.",
                     "Bei einem unerwarteten Fehler sieht der Benutzer eine verständliche Meldung mit einem kurzen Referenzcode, nie technische Details. Derselbe Code steht im geschützten Serverprotokoll, sodass der Support den Fehler schnell findet. WinProx wird sofort benachrichtigt."
                 ]
             },
@@ -517,24 +518,50 @@
             {
                 "title": "Stempeldisplay (optional)",
                 "items": [
-                    "Optionales festes Touchdisplay vor Ort, verbunden mit einem Clock Point. Miete getrennt zum Abonnement; kein Kauf über WinProx nötig.",
+                    "Optionaler fester Touchscreen am Standort, verknüpft mit einem Clock Point oder einer Einheit. An einer Einheit zeigt er den Melde-QR dieser Einheit, der stündlich wechselt. Miete separat zum Abonnement; kein Kauf über WinProx nötig.",
+                    "Drei Ausführungen: **Time** (Zeiterfassung), **Sense** (plus Raumklima) und **Trace** (plus Kamera).",
                     "Netz: **WLAN 2,4 GHz**, **WPA2** und **WPA3-Personal**. Verbindung zu WinProx über **HTTPS** (EU).",
                     "Koppeln mit einem Einmalcode in der Verwaltung; das Display sendet seine Seriennummer mit. Entkoppeln zieht das Gerät ein.",
                     "Ohne Smartphone: Vorname und PIN für Ein- und Ausstempeln und **Pause**. Die PIN ändern Sie am Display, ohne ein- oder auszustempeln. Wiederholte Fehlversuche werden vorübergehend gesperrt.",
+                    "Pro Display legen Sie die Betriebszeiten, den Ton und einen Ruhebildschirm fest: Fotos der Organisation (bis zu 12), eine Uhr, die Klimamesswerte oder einen schwarzen Bildschirm mit ausgeschalteter Beleuchtung. Diese Einstellungen erscheinen erst, wenn das Display gekoppelt ist.",
+                    "Fotos und Uhren auf dem Ruhebildschirm funktionieren auch ohne Netzwerk.",
                     "CE-Kennzeichnung für den professionellen Einsatz; Versorgung über USB-C (5 V)."
                 ]
             },
             {
                 "title": "Sense (optional)",
                 "body": "Sense misst das Raumklima. Die Messwerte erscheinen in WinProx. Sie rufen einen Zeitraum ab und laden ihn herunter. Unter Sense wählen Sie die Sprache der Wörter auf dem Display.",
+                "items": [
+                    "Misst Temperatur, Luftfeuchtigkeit, CO₂ und Luftqualität (VOC-Index).",
+                    "Grenzwerte pro Display. Temperatur und Feuchtigkeit folgen automatisch dem Sommer (ab 1. Mai) und dem Winter (ab 1. Oktober). Ein Messwert außerhalb der Grenzen erscheint auf der Startseite.",
+                    "Messwerte nach Standort, Display und Zeitraum (bis zu 31 Tage), mit einem Filter für Alarme. Export nach Excel oder Druck.",
+                    "Mitarbeiter sehen nur die Messwerte ihrer eigenen Standorte. Ein Administrator kann das ausschalten."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "Mehr über Sense"
             },
             {
                 "title": "Trace (optional)",
                 "body": "Trace macht ein Foto nach den festgelegten Parametern, neben der Zeiterfassung und dem Raumklima.",
+                "items": [
+                    "Die Kamera sitzt im selben Gehäuse wie das Stempeldisplay und erhält das WLAN per Bluetooth vom Display. Das WLAN-Passwort geht nicht an WinProx.",
+                    "Sie fotografiert nur innerhalb der Betriebszeiten des Displays, wenn jemand ins Bild kommt. Kein Video, kein Livebild, keine Gesichtserkennung.",
+                    "Jedes Foto wird auf dem Gerät verschlüsselt und so gespeichert. Nur der WinProx-Server kann es öffnen, und nur in dem Moment, in dem jemand es ansieht.",
+                    "Standardmäßig sieht nur ein Administrator die Fotos. Optional auch Mitarbeiter, nur für ihre eigenen Standorte. Löschen bleibt dem Administrator vorbehalten. Jede Suche und jedes angesehene Foto wird protokolliert.",
+                    "Fotos werden **7 Tage** aufbewahrt und danach automatisch gelöscht."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "Mehr über Trace"
+            },
+            {
+                "title": "Fotoalbum (optional)",
+                "items": [
+                    "Ausführende fotografieren eine Einheit, nachdem sie den QR dieser Einheit oder eines Clock Points in dieser Einheit gescannt haben. Nur angemeldete Ausführende, die an diesem Standort arbeiten dürfen.",
+                    "Unten im Foto stehen Datum und Uhrzeit, Ausführender, Ort und Organisation.",
+                    "Die Verwaltung sendet ausgewählte Fotos an eine E-Mail-Adresse oder lädt sie als eine Zip-Datei herunter.",
+                    "Fotos werden **7 Tage** aufbewahrt und danach automatisch gelöscht. Das Album ist standardmäßig aus.",
+                    "Die Organisation holt die Einwilligung der fotografierten Personen ein."
+                ]
             },
             {
                 "title": "Integrationen",

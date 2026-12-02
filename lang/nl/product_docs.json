@@ -455,7 +455,8 @@
                     "**Medewerker**: dagelijks werk (meldingen, taken, locaties), zonder account- of facturatiebeheer.",
                     "**Uitvoerder**: taken via het veldportaal, zonder e-mailaccount. Een teamleader kan uitvoerders en gekoppelde telefoons beheren.",
                     "API-sleutels krijgen aparte rechten, bijvoorbeeld alleen meldingen lezen.",
-                    "Rapporten (CSV of afdruk) volgen dezelfde rechten als de lijsten in de app."
+                    "Rapporten (CSV of afdruk) volgen dezelfde rechten als de lijsten in de app.",
+                    "Een beheerder bepaalt per organisatie wat medewerkers extra mogen: locaties beheren, klimaatmetingen zien, schermen koppelen en instellen, en camerabeelden bekijken. Altijd alleen voor hun eigen locaties."
                 ]
             },
             {
@@ -482,7 +483,7 @@
                     "QR-meldingen op het publieke portaal blijven onzichtbaar tot een beheerder ze goedkeurt.",
                     "Supporttoegang is uitzonderlijk en standaard alleen-lezen.",
                     "Een telefoon wordt aan één uitvoerder gekoppeld. Beheer of een teamleader kan die koppeling vrijgeven. Herhaalde foute aanmelding wordt geblokkeerd tot vrijgave.",
-                    "Optionele PIN of biometrie. Optionele GPS-controle bij inklokken.",
+                    "PIN en aanmelden met vingerafdruk of gezicht op Clock Point staan standaard aan; een beheerder kan ze uitzetten. Optionele GPS-controle bij inklokken.",
                     "Bij een onverwachte fout ziet de gebruiker een begrijpelijke melding met een korte referentiecode, nooit technische details. Dezelfde code staat in het beveiligde serverlog, zodat support de fout snel terugvindt. WinProx krijgt meteen een melding."
                 ]
             },
@@ -517,24 +518,50 @@
             {
                 "title": "Klokscherm (optioneel)",
                 "items": [
-                    "Optioneel vast touchscreen op de locatie, gekoppeld aan een Clock Point. Huur apart bij het abonnement; geen aankoop via WinProx vereist.",
+                    "Optioneel vast touchscreen op de locatie, gekoppeld aan een Clock Point of aan een lokaal. Aan een lokaal toont het de meld-QR van dat lokaal, die elk uur wisselt. Huur apart bij het abonnement; geen aankoop via WinProx vereist.",
+                    "Drie uitvoeringen: **Time** (tijdregistratie), **Sense** (plus binnenklimaat) en **Trace** (plus camera).",
                     "Netwerk: **Wi‑Fi 2,4 GHz**, **WPA2** en **WPA3-Personal**. Verbinding met WinProx via **HTTPS** (EU).",
                     "Koppelen met een eenmalige code in beheer; het scherm stuurt zijn serienummer mee. Ontkoppelen trekt het toestel in.",
                     "Zonder smartphone: voornaam en PIN voor inklokken, uitklokken en **pauze**. De code wijzig je op het scherm zonder in of uit te klokken. Herhaalde foute pogingen worden tijdelijk geblokkeerd.",
+                    "Per scherm stelt u de aan-uren, het geluid en een rustscherm in: foto's van de organisatie (tot 12), een klok, de klimaatmetingen of een zwart scherm met de verlichting uit. Die instellingen verschijnen pas nadat het scherm gekoppeld is.",
+                    "Foto's en klokken op het rustscherm blijven werken zonder netwerk.",
                     "CE-gekeurd voor professioneel gebruik; voeding via USB-C (5 V)."
                 ]
             },
             {
                 "title": "Sense (optioneel)",
                 "body": "Sense meet het binnenklimaat. De metingen verschijnen in WinProx. U vraagt een periode op en downloadt ze. Onder Sense kiest u de taal van de woorden op het scherm.",
+                "items": [
+                    "Meet temperatuur, luchtvochtigheid, CO₂ en luchtkwaliteit (VOC-index).",
+                    "Grenzen per scherm. Temperatuur en vocht volgen automatisch de zomer (vanaf 1 mei) en de winter (vanaf 1 oktober). Een meting buiten de grens verschijnt op het beginscherm.",
+                    "Metingen per locatie, scherm en periode (tot 31 dagen), met een filter op alarmen. Export naar Excel of afdrukken.",
+                    "Medewerkers zien alleen de metingen van hun eigen locaties. Een beheerder kan dat uitzetten."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "Meer over Sense"
             },
             {
                 "title": "Trace (optioneel)",
                 "body": "Trace maakt een foto volgens de ingestelde parameters, naast de tijdregistratie en het binnenklimaat.",
+                "items": [
+                    "De camera zit in dezelfde behuizing als het klokscherm en krijgt de wifi via Bluetooth van het scherm. Het wifiwachtwoord gaat niet naar WinProx.",
+                    "Ze fotografeert alleen binnen de aan-uren van het scherm, wanneer er iemand in beeld komt. Geen video, geen livebeeld, geen gezichtsherkenning.",
+                    "Elke foto wordt op het toestel versleuteld en zo bewaard. Alleen de server van WinProx kan ze openen, en alleen op het moment dat iemand ze bekijkt.",
+                    "Standaard ziet alleen een beheerder de foto's. Optioneel ook medewerkers, alleen voor hun eigen locaties. Wissen blijft voor de beheerder. Elke zoekopdracht en elke bekeken foto staat in het log.",
+                    "Foto's blijven **7 dagen** en worden daarna automatisch gewist."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "Meer over Trace"
+            },
+            {
+                "title": "Fotoalbum (optioneel)",
+                "items": [
+                    "Uitvoerders nemen foto's van een lokaal na een scan van de QR van dat lokaal of van een Clock Point in dat lokaal. Alleen aangemelde uitvoerders die op die locatie mogen werken.",
+                    "Onderaan in de foto staan datum en tijd, uitvoerder, plaats en organisatie.",
+                    "Het beheer stuurt gekozen foto's naar één e-mailadres of downloadt ze als één zip-bestand.",
+                    "Foto's blijven **7 dagen** en worden daarna automatisch gewist. Het album staat standaard uit.",
+                    "De organisatie zorgt voor de toestemming van wie op de foto staat."
+                ]
             },
             {
                 "title": "Integraties",

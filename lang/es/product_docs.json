@@ -455,7 +455,8 @@
                     "**Empleado**: trabajo diario (avisos, tareas, ubicaciones), sin gestión de cuentas ni de facturación.",
                     "**Operario**: tareas por el portal de campo, sin cuenta de correo. Un jefe de equipo puede gestionar operarios y teléfonos vinculados.",
                     "Las claves API tienen permisos propios, por ejemplo solo leer avisos.",
-                    "Los informes (CSV o impresión) siguen los mismos permisos que las listas de la aplicación."
+                    "Los informes (CSV o impresión) siguen los mismos permisos que las listas de la aplicación.",
+                    "Un administrador decide, por organización, qué más pueden hacer los empleados: gestionar ubicaciones, ver las mediciones del clima, vincular y configurar pantallas y ver las imágenes de las cámaras. Siempre solo para sus propias ubicaciones."
                 ]
             },
             {
@@ -482,7 +483,7 @@
                     "Los avisos QR del portal público permanecen invisibles hasta que un administrador los aprueba.",
                     "El acceso de soporte es excepcional y de solo lectura por defecto.",
                     "Un teléfono queda vinculado a un operario. Gestión o un jefe de equipo puede liberar ese vínculo. Un acceso erróneo repetido sigue bloqueado hasta la liberación.",
-                    "PIN o biometría opcionales. Control GPS opcional al fichar la entrada.",
+                    "El PIN y el acceso con huella o rostro en Clock Point están activados por defecto; un administrador puede desactivarlos. Control GPS opcional al fichar la entrada.",
                     "Si ocurre un error inesperado, el usuario ve un mensaje comprensible con un código de referencia breve, nunca detalles técnicos. El mismo código figura en el registro protegido del servidor, para que el soporte encuentre el error rápidamente. WinProx recibe un aviso de inmediato."
                 ]
             },
@@ -517,24 +518,50 @@
             {
                 "title": "Pantalla de fichaje (opcional)",
                 "items": [
-                    "Pantalla táctil fija opcional en el sitio, vinculada a un Clock Point. Alquiler aparte con la suscripción; no hace falta comprarla a través de WinProx.",
+                    "Pantalla táctil fija opcional en el sitio, vinculada a un Clock Point o a una unidad. En una unidad muestra el QR de avisos de esa unidad, que cambia cada hora. Alquiler aparte con la suscripción; no hace falta comprarla a través de WinProx.",
+                    "Tres versiones: **Time** (registro horario), **Sense** (más clima interior) y **Trace** (más cámara).",
                     "Red: **Wi‑Fi 2,4 GHz**, **WPA2** y **WPA3-Personal**. Conexión con WinProx mediante **HTTPS** (UE).",
                     "Emparejar con un código de un solo uso en gestión; la pantalla envía su número de serie. Desvincular retira el aparato.",
                     "Sin smartphone: nombre y PIN para entrada, salida y **pausa**. El PIN se cambia en la pantalla sin fichar. Los intentos erróneos repetidos se bloquean temporalmente.",
+                    "Para cada pantalla se configuran el horario de encendido, el sonido y una pantalla de reposo: fotos de la organización (hasta 12), un reloj, las mediciones del clima o una pantalla negra con la retroiluminación apagada. Estos ajustes aparecen solo después de vincular la pantalla.",
+                    "Las fotos y los relojes de la pantalla de reposo siguen funcionando sin red.",
                     "Marcado CE para uso profesional; alimentación por USB-C (5 V)."
                 ]
             },
             {
                 "title": "Sense (opcional)",
                 "body": "Sense mide el clima interior. Las mediciones aparecen en WinProx. Puede consultar un periodo y descargarlo. En Sense elige el idioma de las palabras en la pantalla.",
+                "items": [
+                    "Mide temperatura, humedad, CO₂ y calidad del aire (índice COV).",
+                    "Límites por pantalla. La temperatura y la humedad siguen automáticamente el verano (desde el 1 de mayo) y el invierno (desde el 1 de octubre). Una medición fuera de los límites aparece en la pantalla de inicio.",
+                    "Mediciones por ubicación, pantalla y periodo (hasta 31 días), con un filtro de alarmas. Exportación a Excel o impresión.",
+                    "Los empleados solo ven las mediciones de sus propias ubicaciones. Un administrador puede desactivarlo."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "Más sobre Sense"
             },
             {
                 "title": "Trace (opcional)",
                 "body": "Trace hace una foto según los parámetros definidos, además del registro horario y el clima interior.",
+                "items": [
+                    "La cámara va en la misma carcasa que la pantalla de fichaje y recibe el wifi de la pantalla por Bluetooth. La contraseña del wifi no llega a WinProx.",
+                    "Solo hace fotos dentro del horario de encendido de la pantalla, cuando alguien entra en el encuadre. Sin vídeo, sin imagen en directo, sin reconocimiento facial.",
+                    "Cada foto se cifra en el aparato y se guarda así. Solo el servidor de WinProx puede abrirla, y solo en el momento en que alguien la mira.",
+                    "Por defecto, solo un administrador ve las fotos. Opcionalmente también los empleados, solo para sus propias ubicaciones. Borrar sigue siendo cosa del administrador. Cada búsqueda y cada foto vista quedan registradas.",
+                    "Las fotos se conservan **7 días** y después se borran automáticamente."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "Más sobre Trace"
+            },
+            {
+                "title": "Álbum de fotos (opcional)",
+                "items": [
+                    "Los operarios fotografían una unidad tras escanear el QR de esa unidad o de un Clock Point situado en ella. Solo operarios con sesión iniciada que pueden trabajar en esa ubicación.",
+                    "En la parte inferior de la foto figuran la fecha y la hora, el operario, el lugar y la organización.",
+                    "Gestión envía las fotos elegidas a una sola dirección de correo o las descarga en un único archivo zip.",
+                    "Las fotos se conservan **7 días** y después se borran automáticamente. El álbum está desactivado por defecto.",
+                    "La organización obtiene el consentimiento de las personas que aparecen en las fotos."
+                ]
             },
             {
                 "title": "Integraciones",
