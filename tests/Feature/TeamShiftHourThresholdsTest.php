@@ -61,6 +61,50 @@ it('sluit open shifts op de stale-drempel van het team', function () {
         ->and($shift->fresh()->status)->toBe(WorkShiftStatus::ForceClosed);
 });
 
+it('sluit de volgende vergeten dienst ook als een eerdere niet sluit', function () {
+    [$tenant] = shiftThresholdTenant();
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
+    $first = WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => Worker::factory()->create([
+            'tenant_id' => $tenant->id,
+            'internal_team_id' => $team->id,
+        ])->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clockPoint->id,
+        'clock_in_at' => now()->subHours(20),
+    ]);
+    $second = WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => Worker::factory()->create([
+            'tenant_id' => $tenant->id,
+            'internal_team_id' => $team->id,
+        ])->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clockPoint->id,
+        'clock_in_at' => now()->subHours(20),
+    ]);
+
+    $calls = 0;
+    $endVisit = \Mockery::mock(\App\Actions\Time\EndWorkVisitAction::class);
+    $endVisit->shouldReceive('handle')->andReturnUsing(function () use (&$calls) {
+        $calls++;
+        if ($calls === 1) {
+            throw new \RuntimeException('visit_failed');
+        }
+
+        return null;
+    });
+    app()->instance(\App\Actions\Time\EndWorkVisitAction::class, $endVisit);
+
+    $closed = app(AutoCloseStaleWorkShiftsAction::class)->handle();
+
+    expect($closed)->toBe(1)
+        ->and($first->fresh()->status)->toBe(WorkShiftStatus::Open)
+        ->and($second->fresh()->status)->toBe(WorkShiftStatus::ForceClosed);
+});
+
 it('houdt Checkmate op de globale auto-close-drempel', function () {
     [$tenant] = shiftThresholdTenant(['checkmate_mode' => true]);
     config(['time.stale_shift_hours' => 16]);

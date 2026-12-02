@@ -920,9 +920,10 @@ productsector op `Tenant`.
   `GET /api/v1/teams` bevat `required_break_minutes`.
 - **Shift-drempels per team** (alleen Facility Time, niet Checkmate): `long_shift_hours`
   (standaard 10, alarm Lange shift) en `stale_shift_hours` (standaard 16, max. 24,
-  automatisch sluiten). Kalenderuren sinds inklok. Lange-shift-drempel moet lager
-  zijn dan auto-close. Beheerder én medewerker mogen wijzigen. Checkmate blijft de
-  globale `config/time.php`-waarden gebruiken.
+  automatisch sluiten). Kalenderuren sinds inklok. De taak loopt elke vijf minuten.
+  Een dienst die daarbij mislukt, houdt de andere niet tegen. Lange-shift-drempel
+  moet lager zijn dan auto-close. Beheerder én medewerker mogen wijzigen. Checkmate
+  blijft de globale `config/time.php`-waarden gebruiken.
 - **Shift corrigeren** (Time → Uren, admin): inklok, uitklok en pauze met verplichte
   reden (`work_shift.corrected`). Uitklok **leeg** laten heropent de dienst (foutieve
   uitklok). Geweigerd als die uitvoerder al een andere open dienst heeft. Geen extra
