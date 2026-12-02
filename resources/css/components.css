@@ -4276,22 +4276,13 @@ html.wp-pwa-standalone.wp-push-blocked:not(.wp-push-ready) .wp-portal-push-card 
     display: flex !important;
 }
 
-.wp-push-help {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    display: grid;
-    place-items: center;
-    padding: 1.25rem;
-    background: color-mix(in srgb, var(--wp-ink) 55%, transparent);
+/* Hulp bij geblokkeerde meldingen: gedeelde .wp-modal, boven portaalkop, testbalk en onderbalk. */
+.wp-modal.wp-push-help {
+    z-index: 85;
 }
 
 .wp-push-help[hidden] {
     display: none !important;
-}
-
-.wp-push-help__card {
-    width: min(100%, 26rem);
 }
 
 .wp-portal-head-top .wp-lang-select,
@@ -9212,6 +9203,11 @@ a.wp-worker-hours-link:focus-visible {
 html.wp-pwa-standalone.wp-push-offer:not(.wp-push-asking):not(.wp-push-ready):not(.wp-push-declined) .wp-portal-push-card,
 html.wp-pwa-standalone.wp-push-blocked:not(.wp-push-ready) .wp-portal-push-card {
     display: block;
+}
+
+/* Knipperen alleen bij het aanbod; "Meldingen staan uit" blijft rustig leesbaar. */
+html.wp-push-blocked .wp-portal-push-card.wp-card--prio-pulse {
+    animation: none;
 }
 
 .wp-portal-push-quiet {

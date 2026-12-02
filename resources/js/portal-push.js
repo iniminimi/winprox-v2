@@ -8,6 +8,7 @@ const LEGACY_DECIDED_KEY = 'wp-push-decided';
 const DECLINED_KEY = 'wp-push-declined';
 
 let synced = false;
+let subscribeError = false;
 
 function pushRoot() {
     return document.querySelector('[data-wp-push]');
@@ -65,12 +66,21 @@ function writeDeclined(on) {
     document.documentElement.classList.toggle('wp-push-declined', on);
 }
 
+function showElement(selector, on) {
+    document.querySelectorAll(selector).forEach((element) => {
+        element.hidden = !on;
+    });
+}
+
 function setPushState(state) {
     const root = document.documentElement;
     root.classList.toggle('wp-push-offer', state === 'offer');
     root.classList.toggle('wp-push-asking', state === 'asking');
     root.classList.toggle('wp-push-blocked', state === 'blocked');
     root.classList.toggle('wp-push-ready', state === 'ready');
+    if (state !== 'offer') {
+        showElement('[data-wp-push-error]', false);
+    }
 }
 
 function openBlockedHelp() {
@@ -89,6 +99,7 @@ function closeBlockedHelp() {
     }
     panel.hidden = true;
     panel.setAttribute('aria-hidden', 'true');
+    showElement('[data-wp-push-still]', false);
 }
 
 function syncPushUi() {
@@ -103,8 +114,9 @@ function syncPushUi() {
 
     const permission = Notification.permission;
     if (permission === 'granted') {
-        setPushState('ready');
         closeBlockedHelp();
+        // Na een mislukte aanmelding blijft de foutmelding staan (poll/morph wist ze niet).
+        setPushState(subscribeError ? 'offer' : 'ready');
         return;
     }
     if (permission === 'denied') {
@@ -159,9 +171,51 @@ async function subscribe(root) {
         });
     }
     await storeSubscription(root, subscription);
+    subscribeError = false;
     writeDeclined(false);
     setPushState('ready');
     closeBlockedHelp();
+}
+
+function subscribeFailed(error) {
+    // synced blijft true: geen automatische herhaling bij elke poll; focus of de knop probeert opnieuw.
+    subscribeError = true;
+    console.error('WinProx: abonneren op meldingen mislukt', error);
+    closeBlockedHelp();
+    writeDeclined(false);
+    setPushState('offer');
+    showElement('[data-wp-push-error]', true);
+}
+
+function startSubscribe(root) {
+    synced = true;
+    subscribe(root).catch(subscribeFailed);
+}
+
+/** "Opnieuw controleren": lees de toestemming opnieuw en geef altijd zichtbare feedback. */
+function retryPermission() {
+    const root = pushRoot();
+    if (!root || !canAsk()) {
+        closeBlockedHelp();
+        syncPushUi();
+        return;
+    }
+    const permission = Notification.permission;
+    if (permission === 'granted') {
+        closeBlockedHelp();
+        setPushState('ready');
+        startSubscribe(root);
+        return;
+    }
+    if (permission === 'default') {
+        closeBlockedHelp();
+        writeDeclined(false);
+        setPushState('offer');
+        return;
+    }
+    setPushState('blocked');
+    openBlockedHelp();
+    showElement('[data-wp-push-still]', true);
 }
 
 function refreshPush() {
@@ -170,10 +224,7 @@ function refreshPush() {
     if (synced || !root || !canAsk() || Notification.permission !== 'granted') {
         return;
     }
-    synced = true;
-    subscribe(root).catch(() => {
-        synced = false;
-    });
+    startSubscribe(root);
 }
 
 document.addEventListener('click', (event) => {
@@ -188,11 +239,7 @@ document.addEventListener('click', (event) => {
     }
 
     if (target.closest('[data-wp-push-retry]')) {
-        synced = false;
-        refreshPush();
-        if (Notification.permission === 'denied') {
-            openBlockedHelp();
-        }
+        retryPermission();
         return;
     }
 
@@ -219,10 +266,7 @@ document.addEventListener('click', (event) => {
     }
     if (Notification.permission === 'granted') {
         setPushState('ready');
-        synced = true;
-        subscribe(root).catch(() => {
-            synced = false;
-        });
+        startSubscribe(root);
         return;
     }
 
@@ -230,10 +274,7 @@ document.addEventListener('click', (event) => {
     Notification.requestPermission().then((permission) => {
         if (permission === 'granted') {
             setPushState('ready');
-            synced = true;
-            subscribe(root).catch(() => {
-                synced = false;
-            });
+            startSubscribe(root);
             return;
         }
         if (permission === 'denied') {
@@ -243,6 +284,12 @@ document.addEventListener('click', (event) => {
         }
         setPushState('offer');
     });
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && helpPanel() && !helpPanel().hidden) {
+        closeBlockedHelp();
+    }
 });
 
 document.addEventListener('visibilitychange', () => {

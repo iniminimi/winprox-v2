@@ -1677,7 +1677,10 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   gepubliceerde blok van die inklokdag. Zonder rooster geen uitklokherinnering.
   Geen sms. De melding bevat geen documenttekst. Bij geweigerde of geblokkeerde
   meldingen blijft **Meldingen staan uit** zichtbaar met stappen om ze in de
-  telefooninstellingen weer toe te staan; na herstel abonneert de app opnieuw
+  telefooninstellingen weer toe te staan (Android: app-info én Chrome-site-instellingen
+  voor winprox.app); **Opnieuw controleren** abonneert bij toestemming, toont de knop
+  opnieuw als de vraag weer kan, en meldt anders dat ze nog uit staan. Lukt het
+  abonneren niet, dan verschijnt een korte foutmelding. Na herstel abonneert de app opnieuw
   zonder verversen. In de browser verdwijnt het installatie-icoon zodra Android de app als
   geïnstalleerd meldt. Op een vaste prikklok is er vanuit dat icoon geen inklokknop; Checkmate klokt
   daar wel in en uit. Geen App Store. Zonder GPS-werkbezoeken blijven

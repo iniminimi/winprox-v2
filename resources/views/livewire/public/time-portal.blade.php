@@ -85,35 +85,45 @@
                         <button type="button" class="btn btn--surface btn--block" data-wp-push-blocked>
                             {{ __('time.portal.push.blocked') }}
                         </button>
-                        <div
-                            class="wp-push-help"
-                            data-wp-push-help
-                            hidden
-                            role="dialog"
-                            aria-modal="true"
-                            aria-hidden="true"
-                            aria-labelledby="wp-push-help-title"
-                        >
-                            <div class="wp-card wp-card-pad wp-stack wp-push-help__card">
-                                <h2 id="wp-push-help-title" class="wp-h2">{{ __('time.portal.push.blocked_title') }}</h2>
-                                <p>{{ __('time.portal.push.blocked_intro') }}</p>
-                                <p class="wp-muted">{{ __('time.portal.push.blocked_android') }}</p>
-                                <p class="wp-muted">{{ __('time.portal.push.blocked_ios') }}</p>
-                                <div class="wp-cluster">
-                                    <button type="button" class="btn btn--primary" data-wp-push-retry>
-                                        {{ __('time.portal.push.blocked_retry') }}
-                                    </button>
-                                    <button type="button" class="btn btn--ghost" data-wp-push-help-close>
-                                        {{ __('common.button.close') }}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        <p class="wp-error" data-wp-push-error role="alert" hidden wire:ignore>
+                            {{ __('time.portal.push.subscribe_failed') }}
+                        </p>
                     </div>
                 </div>
             @endif
         @endunless
     </div>
+
+    @if (($canAct ?? false) && ($pushPublicKey ?? '') !== '')
+        {{-- Buiten de knipperende push-kaart: geen opacity-animatie en eigen stapelvolgorde. --}}
+        <div
+            class="wp-modal wp-push-help"
+            data-wp-push-help
+            hidden
+            wire:ignore
+            role="dialog"
+            aria-modal="true"
+            aria-hidden="true"
+            aria-labelledby="wp-push-help-title"
+        >
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+                <h2 id="wp-push-help-title" class="wp-h2">{{ __('time.portal.push.blocked_title') }}</h2>
+                <p>{{ __('time.portal.push.blocked_intro') }}</p>
+                <p class="wp-muted">{{ __('time.portal.push.blocked_android') }}</p>
+                <p class="wp-muted">{{ __('time.portal.push.blocked_android_chrome') }}</p>
+                <p class="wp-muted">{{ __('time.portal.push.blocked_ios') }}</p>
+                <p class="wp-error" data-wp-push-still role="alert" hidden>{{ __('time.portal.push.blocked_still') }}</p>
+                <div class="wp-cluster">
+                    <button type="button" class="btn btn--primary" data-wp-push-retry>
+                        {{ __('time.portal.push.blocked_retry') }}
+                    </button>
+                    <button type="button" class="btn btn--ghost" data-wp-push-help-close>
+                        {{ __('common.button.close') }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endif
 
     @if ($inactiveReasonKey !== null)
         <div class="wp-card wp-card-pad wp-stack">

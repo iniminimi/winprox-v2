@@ -115,6 +115,60 @@ it('toont het startscherm-icoon ook na aanmelden', function () {
         ->assertDontSeeHtml('<h1 class="wp-page-title">'.e(__('time.portal.title')).'</h1>');
 });
 
+it('zet het hulpvenster voor geblokkeerde meldingen buiten de knipperende push-kaart', function () {
+    [$tenant, , $clockPoint] = homescreenClockPointSetup();
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $team->id,
+        'first_name' => 'Jan',
+        'last_name' => 'Janssen',
+        'field_icon_slug' => 'heart',
+    ]);
+
+    config(['push.public_key' => 'test-public']);
+
+    $component = Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
+        ->set('first_name', 'Jan')
+        ->set('last_name', 'Janssen')
+        ->call('identifyWorker')
+        ->set('sign_in_icon_slug', 'heart')
+        ->call('signInWithIcon')
+        ->assertSee(__('time.portal.push.blocked_android_chrome'), false)
+        ->assertSee(__('time.portal.push.blocked_still'), false)
+        ->assertSee(__('time.portal.push.subscribe_failed'), false);
+
+    $dom = new DOMDocument;
+    libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="utf-8"?>'.$component->html());
+    libxml_clear_errors();
+    $xpath = new DOMXPath($dom);
+
+    expect($xpath->query('//*[@data-wp-push-help]')->length)->toBe(1)
+        ->and($xpath->query('//*[contains(@class, "wp-card--prio-pulse")]//*[@data-wp-push-help]')->length)->toBe(0)
+        ->and($xpath->query('//*[@data-wp-push-help and contains(@class, "wp-modal")]')->length)->toBe(1)
+        ->and($xpath->query('//*[@data-wp-push-help]//*[@data-wp-push-still]')->length)->toBe(1)
+        ->and($xpath->query('//*[@data-wp-push-help]//*[@data-wp-push-retry]')->length)->toBe(1);
+});
+
+it('geeft bij Opnieuw controleren altijd zichtbare feedback', function () {
+    $script = file_get_contents(resource_path('js/portal-push.js'));
+
+    expect($script)
+        ->toContain('function retryPermission()')
+        ->toContain("showElement('[data-wp-push-still]', true)")
+        ->toContain("showElement('[data-wp-push-error]', true)")
+        ->toContain('console.error(');
+});
+
+it('vertaalt de nieuwe meldingshulp in elke portaaltaal', function (string $locale) {
+    foreach (['blocked_android', 'blocked_android_chrome', 'blocked_still', 'subscribe_failed'] as $key) {
+        $value = __('time.portal.push.'.$key, [], $locale);
+        expect($value)->not->toBe('time.portal.push.'.$key)->not->toBe('');
+    }
+    expect(__('time.portal.push.blocked_android_chrome', [], $locale))->toContain('winprox.app');
+})->with(['nl', 'en', 'fr', 'de', 'es', 'it', 'pt', 'ro', 'pl']);
+
 it('levert een canoniek webmanifest per tenant', function () {
     [, , $clockPoint] = homescreenClockPointSetup();
     $home = route('public.time-portal.home', $clockPoint->tenant_id);
