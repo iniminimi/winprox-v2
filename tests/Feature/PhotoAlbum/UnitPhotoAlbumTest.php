@@ -10,7 +10,9 @@ use App\Enums\UnitAlbumSendStatus;
 use App\Jobs\SendUnitAlbumMailJob;
 use App\Livewire\Pages\PhotoAlbumIndex;
 use App\Mail\UnitAlbumPhotosMail;
+use App\Enums\WorkShiftStatus;
 use App\Models\AuditLog;
+use App\Models\ClockPoint;
 use App\Models\EmailUnsubscribe;
 use App\Models\Location;
 use App\Models\Tenant;
@@ -20,6 +22,7 @@ use App\Models\UnitAlbumRecipient;
 use App\Models\UnitAlbumSend;
 use App\Models\User;
 use App\Models\Worker;
+use App\Models\WorkShift;
 use App\Support\Tenancy;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -42,8 +45,35 @@ function albumContext(array $tenantAttrs = []): array
     return [$tenant, $unit, $worker, $admin];
 }
 
+function clockInForAlbum(Unit $unit, Worker $worker): void
+{
+    $clock = ClockPoint::factory()->create([
+        'tenant_id' => $unit->tenant_id,
+        'location_id' => $unit->location_id,
+    ]);
+    $open = WorkShift::query()
+        ->where('worker_id', $worker->id)
+        ->where('status', WorkShiftStatus::Open)
+        ->first();
+    if ($open === null) {
+        $open = WorkShift::factory()->create([
+            'tenant_id' => $unit->tenant_id,
+            'worker_id' => $worker->id,
+            'internal_team_id' => $worker->internal_team_id,
+            'status' => WorkShiftStatus::Open,
+            'clock_in_at' => now(),
+        ]);
+    }
+    $open->forceFill([
+        'clock_in_clock_point_id' => $clock->id,
+        'presence_clock_point_id' => null,
+    ])->save();
+}
+
 function albumPhoto(Unit $unit, Worker $worker): UnitAlbumPhoto
 {
+    clockInForAlbum($unit, $worker);
+
     return app(UploadUnitAlbumPhotoAction::class)->handle($unit, UploadedFile::fake()->image('a.jpg', 100, 100), (int) $unit->tenant_id, $worker);
 }
 
@@ -84,6 +114,7 @@ it('bewaart foto privé en stopt bij het maximum per dag', function () {
 
 it('tekent de stempel onderaan in de foto en schaalt mee met de breedte', function () {
     [, $unit, $worker] = albumContext();
+    clockInForAlbum($unit, $worker);
     $upload = app(UploadUnitAlbumPhotoAction::class);
 
     $narrow = $upload->handle($unit, UploadedFile::fake()->image('narrow.jpg', 300, 80), (int) $unit->tenant_id, $worker);
@@ -118,6 +149,38 @@ it('tekent de stempel onderaan in de foto en schaalt mee met de breedte', functi
 
     imagedestroy($narrowImage);
     imagedestroy($wideImage);
+});
+
+it('weigert een albumfoto zonder open dienst op die locatie', function () {
+    [, $unit, $worker] = albumContext();
+
+    expect(fn () => app(UploadUnitAlbumPhotoAction::class)->handle(
+        $unit,
+        UploadedFile::fake()->image('a.jpg', 40, 40),
+        (int) $unit->tenant_id,
+        $worker,
+    ))->toThrow(InvalidArgumentException::class, 'album_not_clocked_in');
+
+    $elsewhere = Location::factory()->create(['tenant_id' => $unit->tenant_id]);
+    $clock = ClockPoint::factory()->create([
+        'tenant_id' => $unit->tenant_id,
+        'location_id' => $elsewhere->id,
+    ]);
+    WorkShift::factory()->create([
+        'tenant_id' => $unit->tenant_id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $worker->internal_team_id,
+        'clock_in_clock_point_id' => $clock->id,
+        'status' => WorkShiftStatus::Open,
+        'clock_in_at' => now(),
+    ]);
+
+    expect(fn () => app(UploadUnitAlbumPhotoAction::class)->handle(
+        $unit,
+        UploadedFile::fake()->image('a.jpg', 40, 40),
+        (int) $unit->tenant_id,
+        $worker,
+    ))->toThrow(InvalidArgumentException::class, 'album_not_clocked_in');
 });
 
 it('weigert upload als het album uit staat of in Checkmate', function () {

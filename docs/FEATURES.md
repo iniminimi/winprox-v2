@@ -612,11 +612,12 @@ backoffice kiest welke foto's naar één e-mailadres gaan. Algemeen, niet sector
 - Eén vinkje voor de hele organisatie: **Instellingen → Je organisatie** (`tenants.photo_album_enabled`, standaard uit).
 - Nooit in Checkmate (geen tegel, geen sidebar, Policy weigert).
 
-### Unit-QR (aangemelde uitvoerder)
+### Unit-QR (ingeklokte uitvoerder)
 - **Fotoalbum** staat bij de fotokaarten op de unit-QR, niet tussen de
-  navigatietegels. Zichtbaar zodra het album voor de organisatie aan staat, de uitvoerder
-  aangemeld is, en `canClockAt` de locatie toelaat. Dit zijn foto's van vandaag om te mailen,
-  niet de vaste foto's van de unit.
+  navigatietegels. Zichtbaar voor een uitvoerder die op de locatie van dat lokaal is
+  ingeklokt, het album voor de organisatie aan staat, en `canClockAt` de locatie toelaat.
+  Een bezoeker of een uitvoerder die niet is ingeklokt, ziet het niet. Dit zijn foto's van
+  vandaag om te mailen, niet de vaste foto's van de unit.
 - De gescande unit is de enige unit. Locatie en unitnaam staan op het scherm. Geen dropdown
   en geen thuisgroep als fotokeuze.
 - Max. **24 foto's per unit per dag** (`config/unit_photo_album.php`); eerst rechthoekig bijsnijden, daarna client-side compressie
@@ -624,16 +625,17 @@ backoffice kiest welke foto's naar één e-mailadres gaan. Algemeen, niet sector
   zwarte balk in het bestand (witte tekst, gecentreerd): datum en tijd, uitvoerder, unit en
   organisatie. De balk en de letters schalen mee met de breedte. Eigen foto's van vandaag wissen kan.
 
-### Clock Point in een lokaal (aangemelde uitvoerder)
-- Hangt een Clock Point aan een lokaal (`clock_points.unit_id`), dan toont het prikportaal na
-  aanmelden de tegel **Fotoalbum**. Die opent hetzelfde formulier als op de unit-QR (gedeelde
+### Clock Point in een lokaal (ingeklokte uitvoerder)
+- Hangt een Clock Point aan een lokaal (`clock_points.unit_id`), dan toont het prikportaal
+  de tegel **Fotoalbum** zolang de uitvoerder op die locatie is ingeklokt. De aanmeldlink
+  alleen volstaat niet. Die opent hetzelfde formulier als op de unit-QR (gedeelde
   partial `wp-portal-unit-album`, trait `ManagesPortalUnitAlbum`, `UploadUnitAlbumPhotoAction`):
   zelfde compressie, max. per dag, foto's van vandaag en eigen foto's wissen. De foto's gaan
-  naar het album van dat lokaal. Prikken verandert niet.
+  naar het album van dat lokaal. Zonder open dienst op die locatie is er geen tegel.
 - Per Clock Point: **Albumfoto's na scan** (`clock_points.album_photos_enabled`, standaard aan,
   ook voor bestaande Clock Points). Geen tegel als de instelling uit staat, de Clock Point
-  geen lokaal heeft, het album voor de organisatie uit staat, in Checkmate, of als
-  `canClockAt` de locatie van het lokaal niet toelaat. `ClockPoint::albumUnit()` bundelt die
+  geen lokaal heeft, de uitvoerder niet op die locatie is ingeklokt, het album voor de
+  organisatie uit staat, in Checkmate, of als `canClockAt` de locatie van het lokaal niet toelaat. `ClockPoint::albumUnit()` bundelt die
   voorwaarden. Opslaan via `UpdateClockPointAction`/`CreateClockPointAction`; de audit
   (`clock_point.created|updated`) bevat de waarde.
 

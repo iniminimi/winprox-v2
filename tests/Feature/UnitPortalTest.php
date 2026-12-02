@@ -10,6 +10,7 @@ use App\Livewire\Public\UnitPortal;
 use App\Mail\VerifyQrReportEmailMail;
 use App\Models\Announcement;
 use App\Models\Category;
+use App\Models\ClockPoint;
 use App\Models\Document;
 use App\Models\EmailUnsubscribe;
 use App\Models\InternalTeam;
@@ -25,6 +26,7 @@ use App\Models\Unit;
 use App\Models\UnitAlbumPhoto;
 use App\Models\UnitGpsReport;
 use App\Models\Worker;
+use App\Models\WorkShift;
 use App\Support\PageHelp;
 use App\Support\Portal\WorkerDeviceSession;
 use App\Support\Portal\WorkerVerification;
@@ -1860,7 +1862,7 @@ it('laat een aangemelde uitvoerder foto\'s nemen van de gescande unit', function
     $tenant->update(['photo_album_enabled' => true]);
     $location->update(['name' => 'School Noord']);
 
-    Worker::factory()->withIcon('star')->create([
+    $worker = Worker::factory()->withIcon('star')->create([
         'tenant_id' => $tenant->id,
         'internal_team_id' => $team->id,
         'first_name' => 'Sam',
@@ -1876,6 +1878,23 @@ it('laat een aangemelde uitvoerder foto\'s nemen van de gescande unit', function
         ->call('identifyWorker')
         ->set('sign_in_icon_slug', 'star')
         ->call('signInWithIcon')
+        ->assertDontSeeHtml('wire:click="openSection(\'album\')"');
+
+    $clock = ClockPoint::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+    ]);
+    WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clock->id,
+    ]);
+
+    $portal
+        ->call('openSection', 'album')
+        ->assertSet('portalSection', 'album')
+        ->call('openSection', 'home')
         ->assertSeeHtml('wire:click="openSection(\'album\')"')
         ->call('openSection', 'album')
         ->assertSet('portalSection', 'album')
@@ -1928,6 +1947,17 @@ it('toont geen fotoalbum op de unit-QR zonder schakelaar of zonder klokrecht', f
     $worker = Worker::query()->where('internal_team_id', $team->id)->first();
     $other = Location::factory()->create(['tenant_id' => $tenant->id, 'is_active' => true]);
     $worker->locations()->attach($other->id);
+    $unit = Unit::query()->where('tenant_id', $tenant->id)->first();
+    $clock = ClockPoint::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $unit->location_id,
+    ]);
+    WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clock->id,
+    ]);
 
     Livewire::test(UnitPortal::class, ['token' => 'unit-token'])
         ->set('first_name', 'Sam')

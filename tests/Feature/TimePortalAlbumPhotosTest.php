@@ -75,6 +75,8 @@ it('laat na scan van een Clock Point foto\'s nemen voor het album van het lokaal
     [, $clockPoint, $unit, $worker] = clockPointAlbumContext();
 
     $portal = signInAlbumWorker($clockPoint)
+        ->assertDontSeeHtml('wire:click="openAlbum"')
+        ->call('clockIn')
         ->assertSeeHtml('wire:click="openAlbum"')
         ->call('openAlbum')
         ->assertSet('albumOpen', true)

@@ -805,7 +805,7 @@
                 },
                 {
                     "label": "Fare foto",
-                    "text": "Un operatore che ha effettuato l’accesso scansiona il codice QR di un’unità e apre Album fotografico.<br><br>Le foto fatte vengono collegate automaticamente a quell’unità. La posizione e il nome dell’unità vengono conservati con le foto.<br><br>Importante: sono foto che può inviare più tardi per e-mail. Non vengono usate come foto o immagini fisse dell’unità stessa.<br><br><strong>Come funziona?</strong><br>• Il telefono riduce automaticamente le foto prima di salvarle.<br>• Per ogni unità si possono fare al massimo 24 foto al giorno.<br>• Su ogni foto compaiono la data, l’ora, il nome dell’operatore, l’unità e il nome dell’organizzazione.<br>• Un operatore può eliminare le proprie foto di oggi.<br><br>Prima di salvare può ritagliare la foto in rettangolo.<br><br><strong>Tramite un Clock Point</strong><br>Il Clock Point si trova in un locale? Allora l'operatore apre l'album fotografico anche dopo aver scansionato quel Clock Point. Le foto vanno nell'album di quel locale. Si disattiva per singolo Clock Point in Time → Clock Points, alla voce Foto dell'album dopo la scansione."
+                    "text": "Solo un operatore timbrato in quella sede scatta foto per l'album. Un visitatore, o un operatore non timbrato, non vede l'album. L'operatore scansiona il codice QR di un'unità e apre Album fotografico.<br><br>Le foto fatte vengono collegate automaticamente a quell’unità. La posizione e il nome dell’unità vengono conservati con le foto.<br><br>Importante: sono foto che può inviare più tardi per e-mail. Non vengono usate come foto o immagini fisse dell’unità stessa.<br><br><strong>Come funziona?</strong><br>• Il telefono riduce automaticamente le foto prima di salvarle.<br>• Per ogni unità si possono fare al massimo 24 foto al giorno.<br>• Su ogni foto compaiono la data, l’ora, il nome dell’operatore, l’unità e il nome dell’organizzazione.<br>• Un operatore può eliminare le proprie foto di oggi.<br><br>Prima di salvare può ritagliare la foto in rettangolo.<br><br><strong>Tramite un Clock Point</strong><br>Il Clock Point si trova in un locale? Allora l'operatore vede l'album finché è timbrato in quella sede. Il solo link di accesso non basta. Le foto vanno nell'album di quel locale. Si disattiva per singolo Clock Point in Time → Clock Points, alla voce Foto dell'album dopo la scansione."
                 },
                 {
                     "label": "Inviare le foto per e-mail",
@@ -1188,7 +1188,7 @@
                 },
                 {
                     "label": "Album fotografico",
-                    "text": "Se l'album fotografico è attivo, sta con le schede foto su questo QR dell'unità. Sono le foto di oggi da inviare, non le foto fisse dell'unità. Fino a 24 al giorno; puoi eliminare le tue foto di oggi. Il back office decide cosa inviare."
+                    "text": "Se l'album fotografico è attivo, sta con le schede foto su questo QR dell'unità. Sono le foto di oggi da inviare, non le foto fisse dell'unità. Solo un operatore timbrato lo vede, un visitatore no. Fino a 24 al giorno; puoi eliminare le tue foto di oggi. Il back office decide cosa inviare."
                 }
             ],
             "status_note": "Le attività aperte su questa pagina seguono gli stati qui sotto.",

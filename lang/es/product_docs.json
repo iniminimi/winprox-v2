@@ -111,7 +111,7 @@
                     "Se elige cuándo está encendida la pantalla, por ejemplo de 06:00 a 19:00. Fuera de ese horario puede quedarse apagada o mostrar una pantalla de reposo: fotos, un reloj de agujas, un reloj de paletas, Sense o una pantalla negra. Deslice el código QR hacia la izquierda para ver Sense durante cinco segundos. El sonido se activa o desactiva por pantalla. En Sense elige el idioma de las palabras en la pantalla. Las fotos sin la casilla se quedan en ese reloj. Con Mostrar en todas las pantallas marcado antes de elegir la foto, esa foto pasa a un único conjunto compartido. Los demás relojes muestran ese conjunto cuando su salvapantallas está en fotos. Primero van las fotos propias y después las compartidas. Una pantalla muestra como máximo 12 fotos.",
                     "Sin smartphone: tocar la pantalla, buscar el nombre por letras; con turno abierto elija pausa o salida y luego el PIN personal de cuatro cifras. Quien aún no tiene PIN lo elige allí, dos veces. Bajo Salida cambia ese PIN: primero el actual y luego el nuevo dos veces.",
                     "Tras dos intentos fallidos, ese ejecutor queda bloqueado un minuto.",
-                    "Un Clock Point puede estar vinculado a un local. Tras escanear, el operario también puede hacer fotos para el álbum de ese local.",
+                    "Un Clock Point puede estar vinculado a un local. Un operario fichado allí también puede hacer fotos para el álbum de ese local.",
                     "Una pantalla de fichaje también puede colgarse en un local sin Clock Point. Muestra entonces el QR de avisos de ese local. El horario, el sonido y la pantalla de reposo se configuran en cuanto la pantalla está vinculada.",
                     "El PIN, el acceso con huella y la lista de evacuación están activados por defecto. Se desactivan en Ajustes, en Seguridad del fichaje.",
                     "El enlace de acceso de un Clock Point también se puede compartir por WhatsApp."
@@ -222,8 +222,8 @@
             {
                 "title": "Álbum de fotos por unidad",
                 "items": [
-                    "Los operarios toman en el QR de la unidad hasta 24 fotos al día de esa unidad. La sede y el nombre de la unidad aparecen.",
-                    "Si hay un Clock Point en la sala, el operario también puede hacer fotos para el álbum de esa sala después de escanear el Clock Point. Está activado por defecto y se desactiva por Clock Point.",
+                    "Los operarios fichados en esa sede toman en el QR de la unidad hasta 24 fotos al día de esa unidad. Un visitante no. La sede y el nombre de la unidad aparecen.",
+                    "Si hay un Clock Point en la sala, el operario hace fotos para el álbum de esa sala mientras está fichado allí. El enlace de acceso por sí solo no basta. Está activado por defecto y se desactiva por Clock Point.",
                     "La oficina elige fotos y las envía a una sola dirección de correo, hasta 8 fotos dentro del correo. Las direcciones se guardan por unidad. En la propia foto, abajo, figuran la fecha, la hora, el operario, la unidad y el nombre de la organización. O el back office descarga las fotos elegidas en un solo archivo zip.",
                     "Las fotos se guardan de forma privada y se eliminan a los 7 días. Activado o no para toda la organización, en Ajustes → Su organización."
                 ],
@@ -573,7 +573,7 @@
             {
                 "title": "Álbum de fotos (opcional)",
                 "items": [
-                    "Los operarios fotografían una unidad tras escanear el QR de esa unidad o de un Clock Point situado en ella. Solo operarios con sesión iniciada que pueden trabajar en esa ubicación.",
+                    "Los operarios fotografían una unidad tras escanear el QR de esa unidad o de un Clock Point situado en ella. Solo operarios fichados en esa sede. Un visitante no.",
                     "En la parte inferior de la foto figuran la fecha y la hora, el operario, el lugar y la organización.",
                     "Gestión envía las fotos elegidas a una sola dirección de correo o las descarga en un único archivo zip.",
                     "Las fotos se conservan **7 días** y después se borran automáticamente. El álbum está desactivado por defecto.",

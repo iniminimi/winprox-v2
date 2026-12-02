@@ -111,7 +111,7 @@
                     "U kiest wanneer het scherm aanstaat, bijvoorbeeld van 06:00 tot 19:00. Daarbuiten kan het uit, of een rustscherm tonen: foto’s, een wijzerklok, een flipklok, Sense of een zwart scherm. Op de QR veegt u naar links om Sense vijf seconden te zien. Het geluid van het scherm zet u per klokscherm aan of uit. Onder Sense kiest u de taal van de woorden op het scherm. Foto’s zonder vinkje blijven bij die klok. Met Toon op alle klokschermen, aangezet vóór u de foto kiest, komt die foto in één gedeelde set. Die set zien de andere prikklokken als hun screensaver op foto’s staat. Eigen foto’s gaan eerst, daarna de gedeelde. Een scherm toont hooguit 12 foto’s.",
                     "Zonder smartphone: tik op het scherm, zoek de voornaam via letters; bij een open dienst kies je pauze of uitklokken, daarna je pincode van vier cijfers. Wie nog geen code heeft, kiest die ter plaatse, twee keer. Onder Uitklokken wijzig je die code: eerst de huidige, daarna de nieuwe twee keer.",
                     "Na twee foute pogingen is die uitvoerder één minuut geblokkeerd.",
-                    "Een Clock Point kan aan een lokaal hangen. Een uitvoerder neemt dan na het scannen ook foto's voor het fotoalbum van dat lokaal.",
+                    "Een Clock Point kan aan een lokaal hangen. Een uitvoerder die daar is ingeklokt, neemt dan ook foto's voor het fotoalbum van dat lokaal.",
                     "Een klokscherm kan ook in een lokaal zonder Clock Point hangen. Het toont dan de meld-QR van dat lokaal. Uren, geluid en rustscherm stelt u in zodra het scherm gekoppeld is.",
                     "Pincode, aanmelden met vingerafdruk en de evacuatielijst staan standaard aan. U zet ze uit onder Instellingen, bij Prikklok-beveiliging.",
                     "De aanmeldlink van een Clock Point deelt u ook via WhatsApp."
@@ -222,8 +222,8 @@
             {
                 "title": "Fotoalbum per unit",
                 "items": [
-                    "Uitvoerders nemen op de unit-QR tot 24 foto's per dag van die unit. Locatie en unitnaam staan erbij.",
-                    "Hangt er een Clock Point in het lokaal, dan neemt de uitvoerder ook na het scannen van die Clock Point foto's voor het album van dat lokaal. Dat staat standaard aan en zet u per Clock Point uit.",
+                    "Uitvoerders die op die locatie zijn ingeklokt, nemen op de unit-QR tot 24 foto's per dag van die unit. Een bezoeker niet. Locatie en unitnaam staan erbij.",
+                    "Hangt er een Clock Point in het lokaal, dan neemt de uitvoerder foto's voor het album van dat lokaal zolang ze daar is ingeklokt. De aanmeldlink alleen is niet genoeg. Dat staat standaard aan en zet u per Clock Point uit.",
                     "De backoffice kiest foto's en stuurt ze naar één e-mailadres, tot 8 foto's in de mail zelf. Adressen worden per unit bewaard. In de foto zelf staat onderaan datum, tijd, uitvoerder, unit en organisatienaam. Of de backoffice downloadt de gekozen foto's in één zip-bestand.",
                     "Foto's staan privé en worden na 7 dagen gewist. Aan of uit voor de hele organisatie, onder Instellingen → Je organisatie."
                 ],
@@ -573,7 +573,7 @@
             {
                 "title": "Fotoalbum (optioneel)",
                 "items": [
-                    "Uitvoerders nemen foto's van een lokaal na een scan van de QR van dat lokaal of van een Clock Point in dat lokaal. Alleen aangemelde uitvoerders die op die locatie mogen werken.",
+                    "Uitvoerders nemen foto's van een lokaal na een scan van de QR van dat lokaal of van een Clock Point in dat lokaal. Alleen uitvoerders die op die locatie zijn ingeklokt. Een bezoeker niet.",
                     "Onderaan in de foto staan datum en tijd, uitvoerder, plaats en organisatie.",
                     "Het beheer stuurt gekozen foto's naar één e-mailadres of downloadt ze als één zip-bestand.",
                     "Foto's blijven **7 dagen** en worden daarna automatisch gewist. Het album staat standaard uit.",

@@ -222,8 +222,8 @@
             {
                 "title": "Fotoalbum pro Einheit",
                 "items": [
-                    "Ausführende machen über den QR-Code der Einheit bis zu 24 Fotos pro Tag von dieser Einheit. Standort und Name stehen dabei.",
-                    "Hängt ein Clock Point im Raum, kann der Mitarbeiter auch nach dem Scannen dieses Clock Points Fotos für das Album des Raums aufnehmen. Das ist standardmäßig eingeschaltet und lässt sich pro Clock Point ausschalten.",
+                    "Eingestempelte Ausführende an diesem Standort machen über den QR-Code der Einheit bis zu 24 Fotos pro Tag von dieser Einheit. Ein Besucher nicht. Standort und Name stehen dabei.",
+                    "Hängt ein Clock Point im Raum, nimmt die Person Fotos für das Album des Raums auf, solange sie dort eingestempelt ist. Der Anmeldelink allein reicht nicht. Das ist standardmäßig eingeschaltet und lässt sich pro Clock Point ausschalten.",
                     "Das Backoffice wählt Fotos aus und sendet sie an eine E-Mail-Adresse, bis zu 8 Fotos in der E-Mail selbst. Adressen werden pro Einheit gespeichert. Im Foto selbst stehen unten Datum, Uhrzeit, Ausführender, Einheit und Organisationsname. Oder das Backoffice lädt die gewählten Fotos als eine ZIP-Datei herunter.",
                     "Fotos werden privat gespeichert und nach 7 Tagen gelöscht. Ein- oder ausgeschaltet für die ganze Organisation, unter Einstellungen → Ihre Organisation."
                 ],
@@ -573,7 +573,7 @@
             {
                 "title": "Fotoalbum (optional)",
                 "items": [
-                    "Ausführende fotografieren eine Einheit, nachdem sie den QR dieser Einheit oder eines Clock Points in dieser Einheit gescannt haben. Nur angemeldete Ausführende, die an diesem Standort arbeiten dürfen.",
+                    "Ausführende fotografieren eine Einheit, nachdem sie den QR dieser Einheit oder eines Clock Points in dieser Einheit gescannt haben. Nur Ausführende, die an diesem Standort eingestempelt sind. Ein Besucher nicht.",
                     "Unten im Foto stehen Datum und Uhrzeit, Ausführender, Ort und Organisation.",
                     "Die Verwaltung sendet ausgewählte Fotos an eine E-Mail-Adresse oder lädt sie als eine Zip-Datei herunter.",
                     "Fotos werden **7 Tage** aufbewahrt und danach automatisch gelöscht. Das Album ist standardmäßig aus.",

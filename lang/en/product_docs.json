@@ -222,8 +222,8 @@
             {
                 "title": "Photo album per unit",
                 "items": [
-                    "Workers take up to 24 photos per day of that unit on the unit QR. The location and unit name are shown.",
-                    "If a Clock Point hangs in the room, the worker can also take photos for that room's album after scanning the Clock Point. This is on by default and can be switched off per Clock Point.",
+                    "Workers who are clocked in at that location take up to 24 photos per day of that unit on the unit QR. A visitor does not. The location and unit name are shown.",
+                    "If a Clock Point hangs in the room, the worker takes photos for that room's album while clocked in there. The sign-in link alone is not enough. This is on by default and can be switched off per Clock Point.",
                     "The back office selects photos and sends them to one email address, up to 8 photos inside the email. Addresses are saved per unit. Inside the photo, at the bottom, are the date, time, worker, unit and organisation name. Or the back office downloads the selected photos as one zip file.",
                     "Photos are stored privately and deleted after 7 days. On or off for the whole organisation, under Settings → Your organisation."
                 ],
@@ -573,7 +573,7 @@
             {
                 "title": "Photo album (optional)",
                 "items": [
-                    "Workers take photos of a unit after scanning the QR of that unit or of a Clock Point in that unit. Only signed-in workers who may work at that location.",
+                    "Workers take photos of a unit after scanning the QR of that unit or of a Clock Point in that unit. Only workers who are clocked in at that location. A visitor does not.",
                     "At the bottom of the photo are the date and time, worker, place and organisation.",
                     "The back office sends selected photos to one email address or downloads them as a single zip file.",
                     "Photos are kept for **7 days** and then deleted automatically. The album is off by default.",

@@ -222,8 +222,8 @@
             {
                 "title": "Album fotografico per unità",
                 "items": [
-                    "Gli operatori scattano sul QR dell'unità fino a 24 foto al giorno di quell'unità. La sede e il nome dell'unità sono indicati.",
-                    "Se nel locale c'è un Clock Point, l'operatore può scattare foto per l'album di quel locale anche dopo aver scansionato il Clock Point. È attivo per impostazione predefinita e si disattiva per singolo Clock Point.",
+                    "Gli operatori timbrati in quella sede scattano sul QR dell'unità fino a 24 foto al giorno di quell'unità. Un visitatore no. La sede e il nome dell'unità sono indicati.",
+                    "Se nel locale c'è un Clock Point, l'operatore scatta foto per l'album di quel locale finché è timbrato lì. Il solo link di accesso non basta. È attivo per impostazione predefinita e si disattiva per singolo Clock Point.",
                     "Il back office sceglie le foto e le invia a un solo indirizzo e-mail, fino a 8 foto nell'e-mail stessa. Gli indirizzi vengono salvati per unità. Nella foto stessa, in basso, compaiono data, ora, esecutore, unità e nome dell'organizzazione. Oppure il back office scarica le foto scelte in un unico file zip.",
                     "Le foto sono archiviate in modo privato ed eliminate dopo 7 giorni. Attivo o spento per tutta l'organizzazione, in Impostazioni → La sua organizzazione."
                 ],
@@ -573,7 +573,7 @@
             {
                 "title": "Album foto (opzionale)",
                 "items": [
-                    "Gli esecutori fotografano un’unità dopo aver scansionato il QR di quell’unità o di un Clock Point che si trova al suo interno. Solo esecutori connessi che possono lavorare in quella sede.",
+                    "Gli esecutori fotografano un’unità dopo aver scansionato il QR di quell’unità o di un Clock Point che si trova al suo interno. Solo esecutori timbrati in quella sede. Un visitatore no.",
                     "In fondo alla foto compaiono data e ora, esecutore, luogo e organizzazione.",
                     "La gestione invia le foto scelte a un solo indirizzo e-mail o le scarica in un unico file zip.",
                     "Le foto sono conservate **7 giorni** e poi eliminate automaticamente. L’album è disattivato per impostazione predefinita.",

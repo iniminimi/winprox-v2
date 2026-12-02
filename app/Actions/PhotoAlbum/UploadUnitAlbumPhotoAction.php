@@ -25,6 +25,7 @@ final class UploadUnitAlbumPhotoAction
     public function __construct(
         private AuditRecorder $audit,
         private UnitAlbumPhotoStorage $storage,
+        private WorkerMayTakeUnitAlbumPhotoAction $mayTake,
     ) {}
 
     public function handleForWorker(int $unitId, UploadedFile $file, int $tenantId, Worker $worker, ?CarbonInterface $now = null): UnitAlbumPhoto
@@ -48,12 +49,9 @@ final class UploadUnitAlbumPhotoAction
             throw new InvalidArgumentException('tenant_mismatch');
         }
 
-        if (! $unit->allowsPhotoAlbum()) {
-            throw new InvalidArgumentException('album_disabled');
-        }
-
-        if (! $worker->canClockAt((int) $unit->location_id)) {
-            throw new InvalidArgumentException('album_unit_not_allowed');
+        $denial = $this->mayTake->denial($worker, $unit);
+        if ($denial !== null) {
+            throw new InvalidArgumentException($denial);
         }
 
         $moment = $now ?? now();

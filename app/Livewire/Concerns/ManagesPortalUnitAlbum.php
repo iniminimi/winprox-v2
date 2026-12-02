@@ -7,6 +7,7 @@ namespace App\Livewire\Concerns;
 use App\Actions\PhotoAlbum\DeleteUnitAlbumPhotoAction;
 use App\Actions\PhotoAlbum\LoadWorkerPhotoAlbumAction;
 use App\Actions\PhotoAlbum\UploadUnitAlbumPhotoAction;
+use App\Actions\PhotoAlbum\WorkerMayTakeUnitAlbumPhotoAction;
 use App\Http\Requests\PhotoAlbum\UploadUnitAlbumPhotosRequest;
 use App\Models\Unit;
 use App\Models\Worker;
@@ -73,7 +74,7 @@ trait ManagesPortalUnitAlbum
     public function deleteAlbumPhoto(int $photoId, DeleteUnitAlbumPhotoAction $delete): void
     {
         $worker = $this->portalAlbumWorker();
-        if ($worker === null) {
+        if ($worker === null || ! $this->workerMayUsePhotoAlbum()) {
             return;
         }
 
@@ -92,8 +93,7 @@ trait ManagesPortalUnitAlbum
             return false;
         }
 
-        return $unit->allowsPhotoAlbum()
-            && $worker->canClockAt($unit->location_id !== null ? (int) $unit->location_id : null);
+        return app(WorkerMayTakeUnitAlbumPhotoAction::class)->handle($worker, $unit);
     }
 
     /** Leeg formulier en camera-inputs klaarzetten bij het openen van het album. */

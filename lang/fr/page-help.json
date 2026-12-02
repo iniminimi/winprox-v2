@@ -809,7 +809,7 @@
                 },
                 {
                     "label": "Prendre des photos",
-                    "text": "Un intervenant connecté scanne le code QR d’une unité et ouvre Album photo.<br><br>Les photos prises sont automatiquement liées à cette unité. Le lieu et le nom de l’unité sont conservés avec les photos.<br><br>Important : ce sont des photos que vous pouvez envoyer plus tard par e-mail. Elles ne servent pas de photos ou d’images fixes de l’unité elle-même.<br><br><strong>Comment cela fonctionne-t-il ?</strong><br>• Le téléphone réduit automatiquement les photos avant de les enregistrer.<br>• Pour chaque unité, 24 photos au maximum peuvent être prises par jour.<br>• Chaque photo indique la date, l’heure, le nom de l’intervenant, l’unité et le nom de l’organisation.<br>• Un intervenant peut supprimer ses propres photos du jour.<br><br>Avant l’enregistrement, vous pouvez recadrer la photo en rectangle.<br><br><strong>Via un Clock Point</strong><br>Le Clock Point est-il installé dans un local ? L'exécutant peut alors aussi ouvrir l'album photo après avoir scanné ce Clock Point. Les photos vont dans l'album de ce local. Vous désactivez cela par Clock Point sous Time → Clock Points, à Photos d'album après le scan."
+                    "text": "Seul un exécutant pointé sur ce site prend des photos pour l'album. Un visiteur, ou un exécutant qui n'est pas pointé, ne voit pas Album photo. L'exécutant scanne le code QR d'une unité et ouvre Album photo.<br><br>Les photos prises sont automatiquement liées à cette unité. Le lieu et le nom de l’unité sont conservés avec les photos.<br><br>Important : ce sont des photos que vous pouvez envoyer plus tard par e-mail. Elles ne servent pas de photos ou d’images fixes de l’unité elle-même.<br><br><strong>Comment cela fonctionne-t-il ?</strong><br>• Le téléphone réduit automatiquement les photos avant de les enregistrer.<br>• Pour chaque unité, 24 photos au maximum peuvent être prises par jour.<br>• Chaque photo indique la date, l’heure, le nom de l’intervenant, l’unité et le nom de l’organisation.<br>• Un intervenant peut supprimer ses propres photos du jour.<br><br>Avant l’enregistrement, vous pouvez recadrer la photo en rectangle.<br><br><strong>Via un Clock Point</strong><br>Le Clock Point est-il installé dans un local ? L'exécutant voit alors Album photo tant qu'il est pointé sur ce site. Le lien de connexion seul ne suffit pas. Les photos vont dans l'album de ce local. Vous désactivez cela par Clock Point sous Time → Clock Points, à Photos d'album après le scan."
                 },
                 {
                     "label": "Envoyer des photos par e-mail",
@@ -1192,7 +1192,7 @@
                 },
                 {
                     "label": "Album photo",
-                    "text": "Si l'album photo est activé, il se trouve avec les cartes photo sur ce QR d'unité. Ce sont les photos du jour à envoyer, pas les photos permanentes de l'unité. Jusqu'à 24 par jour ; vous pouvez supprimer vos photos du jour. Le back-office décide de ce qui est envoyé."
+                    "text": "Si l'album photo est activé, il se trouve avec les cartes photo sur ce QR d'unité. Ce sont les photos du jour à envoyer, pas les photos permanentes de l'unité. Seul un exécutant pointé le voit, pas un visiteur. Jusqu'à 24 par jour ; vous pouvez supprimer vos photos du jour. Le back-office décide de ce qui est envoyé."
                 }
             ],
             "status_note": "Les tâches ouvertes sur cette page suivent les statuts ci-dessous.",
