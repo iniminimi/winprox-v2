@@ -573,11 +573,8 @@
             "help_push": "Öffnen Sie WinProx über das Symbol auf dem Startbildschirm. Tippen Sie auf Push-Mitteilungen einschalten und wählen Sie Erlauben.",
             "help_push_examples": "Sie erhalten zum Beispiel einen Hinweis, wenn sich Ihr Dienstplan ändert, Urlaub oder Ausgleich genehmigt ist, ein neues Dokument bereitliegt oder Sie vergessen haben auszustempeln.",
             "help_push_ios": "Auf einem iPhone funktionieren Hinweise nur über das Symbol auf dem Startbildschirm.",
-            "open_title": "Fertig!",
             "installing_title": "Wird installiert…",
-            "installing_text": "Schließen Sie diesen Bildschirm und warten Sie, bis das WinProx-Symbol auf Ihrem Startbildschirm erscheint. Das kann eine Weile dauern. Öffnen Sie WinProx danach über dieses Symbol.",
-            "open_text": "WinProx liegt jetzt auf Ihrem Startbildschirm. Tippen Sie auf das Symbol, um sich anzumelden. Dafür müssen Sie keinen QR-Code scannen.",
-            "open_apps": "An einer festen Stempeluhr stempeln Sie ein, indem Sie den Aufkleber oder den Uhrenbildschirm scannen."
+            "installing_text": "Schließen Sie diesen Bildschirm und warten Sie, bis das WinProx-Symbol auf Ihrem Startbildschirm erscheint. Das kann eine Weile dauern. Öffnen Sie WinProx danach über dieses Symbol."
         },
         "absence": {
             "tile": "Urlaub / Abwesenheit",

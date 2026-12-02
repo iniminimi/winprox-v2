@@ -1191,19 +1191,11 @@
     @endif
 
     @if ($offerHomescreenShortcut ?? false)
-        <div class="wp-pwa-open-screen" hidden role="dialog" aria-modal="true" aria-labelledby="wp-pwa-open-title" data-wp-pwa-open-state="done">
+        <div class="wp-pwa-open-screen" hidden role="dialog" aria-modal="true" aria-labelledby="wp-pwa-installing-title">
             <div class="wp-card wp-card-pad wp-stack wp-pwa-open-screen__card">
                 <img src="{{ asset('images/pwa/winprox-192.png') }}" alt="" width="72" height="72">
-                <div class="wp-stack wp-pwa-open-screen__state" data-wp-pwa-open-installing>
-                    <h2 id="wp-pwa-installing-title" class="wp-h2">{{ __('time.portal.homescreen.installing_title') }}</h2>
-                    <p class="wp-muted">{{ __('time.portal.homescreen.installing_text') }}</p>
-                </div>
-                <div class="wp-stack wp-pwa-open-screen__state" data-wp-pwa-open-done>
-                    <h2 id="wp-pwa-open-title" class="wp-h2">{{ __('time.portal.homescreen.open_title') }}</h2>
-                    <p class="wp-muted">{{ __('time.portal.homescreen.open_text') }}</p>
-                    <p class="wp-muted">{{ __('time.portal.homescreen.open_apps') }}</p>
-                    <p class="wp-muted">{{ __('time.portal.homescreen.help_store') }}</p>
-                </div>
+                <h2 id="wp-pwa-installing-title" class="wp-h2">{{ __('time.portal.homescreen.installing_title') }}</h2>
+                <p class="wp-muted">{{ __('time.portal.homescreen.installing_text') }}</p>
                 <button type="button" class="btn btn--primary" data-wp-pwa-open-dismiss>{{ __('common.button.close') }}</button>
             </div>
         </div>

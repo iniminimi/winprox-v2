@@ -573,11 +573,8 @@
             "help_push": "Open WinProx via het icoon op je startscherm. Tik op Pushmeldingen aanzetten en kies Toestaan.",
             "help_push_examples": "Je krijgt bijvoorbeeld een seintje wanneer je rooster wijzigt, verlof of recup is goedgekeurd, er een nieuw document klaarstaat of je vergeten bent uit te klokken.",
             "help_push_ios": "Op een iPhone werken meldingen alleen via het icoon op je startscherm.",
-            "open_title": "Klaar!",
             "installing_title": "Bezig met installeren…",
-            "installing_text": "Sluit dit scherm en wacht tot het WinProx-icoon op je startscherm verschijnt. Dat kan even duren. Open WinProx daarna via dat icoon.",
-            "open_text": "WinProx staat nu op je startscherm. Tik op het icoon om je aan te melden. Je hoeft daarvoor geen QR-code te scannen.",
-            "open_apps": "Aan een vaste prikklok klok je in door de sticker of het klokscherm te scannen."
+            "installing_text": "Sluit dit scherm en wacht tot het WinProx-icoon op je startscherm verschijnt. Dat kan even duren. Open WinProx daarna via dat icoon."
         },
         "absence": {
             "tile": "Verlof / Afwezigheid",

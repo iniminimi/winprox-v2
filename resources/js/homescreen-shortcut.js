@@ -12,9 +12,11 @@ let deferredOpsPrompt = null;
 let homescreenCanInstall = false;
 let backofficeCanInstall = false;
 let opsCanInstall = false;
-// Android: "accepted" means the WebAPK is being built; only appinstalled means it is on the home screen.
-let installPending = false;
-let appInstalledThisPage = false;
+// No "done" screen after installing the worker or OPS app: Android Chrome fires
+// appinstalled as soon as the install request is sent, while the WebAPK is still being
+// built, so neither userChoice "accepted" nor appinstalled means the icon is there yet.
+// The screen only says the install is running and to wait for the icon.
+let installScreenClosed = false;
 
 const INSTALLED_KEY = 'wp-pwa-installed';
 const BACKOFFICE_INSTALLED_KEY = 'wp-backoffice-pwa-installed';
@@ -57,39 +59,17 @@ function openAppScreenVisible() {
     return document.documentElement.classList.contains('wp-pwa-open-app');
 }
 
-/** state: 'installing' (prompt accepted, icon not there yet) or 'done' (appinstalled). */
-function showOpenAppScreen(state) {
-    if (isStandaloneDisplay()) {
+function showInstallingScreen() {
+    // The user already closed it as asked (appinstalled after accepted): do not pop it up again.
+    if (isStandaloneDisplay() || installScreenClosed || openAppScreenVisible()) {
         return;
     }
-    const screen = document.querySelector('.wp-pwa-open-screen');
-    if (screen) {
-        screen.setAttribute('data-wp-pwa-open-state', state);
-        const title = screen.querySelector(`[data-wp-pwa-open-${state}] h2`);
-        if (title?.id) {
-            screen.setAttribute('aria-labelledby', title.id);
-        }
-        screen.removeAttribute('hidden');
-    }
+    document.querySelector('.wp-pwa-open-screen')?.removeAttribute('hidden');
     document.documentElement.classList.add('wp-pwa-open-app');
 }
 
-function showInstallingScreen() {
-    installPending = true;
-    if (!appInstalledThisPage) {
-        showOpenAppScreen('installing');
-    }
-}
-
-function showInstalledScreen() {
-    appInstalledThisPage = true;
-    // The user already closed the "installing" screen as asked: do not pop it up again.
-    if (!installPending || openAppScreenVisible()) {
-        showOpenAppScreen('done');
-    }
-}
-
 function dismissOpenAppScreen() {
+    installScreenClosed = true;
     document.documentElement.classList.remove('wp-pwa-open-app');
     document.querySelector('.wp-pwa-open-screen')?.setAttribute('hidden', '');
 }
@@ -312,11 +292,12 @@ document.addEventListener('click', (event) => {
 window.addEventListener('appinstalled', () => {
     if (document.querySelector('[data-wp-homescreen-install]')) {
         markHomescreenInstalled();
-        showInstalledScreen();
+        // Also via the Chrome menu (no own prompt): the icon is still being built.
+        showInstallingScreen();
     }
     if (document.querySelector('[data-wp-ops-homescreen-install]')) {
         markOpsInstalled();
-        showInstalledScreen();
+        showInstallingScreen();
     }
     if (document.querySelector('[data-wp-backoffice-install]')) {
         markBackofficeInstalled();

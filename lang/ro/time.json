@@ -191,11 +191,8 @@
             "help_push": "Deschideți WinProx din pictograma de pe ecranul de start. Apăsați Activați notificările push și alegeți Permite.",
             "help_push_examples": "Primiți un mesaj, de exemplu, când se schimbă programul, concediul sau recuperarea este aprobată, este gata un document nou sau ați uitat să vă pontați la ieșire.",
             "help_push_ios": "Pe un iPhone mesajele funcționează doar din pictograma de pe ecranul de start.",
-            "open_title": "Gata!",
             "installing_title": "Se instalează…",
-            "installing_text": "Închideți acest ecran și așteptați până când pictograma WinProx apare pe ecranul de start. Poate dura puțin. Apoi deschideți WinProx din acea pictogramă.",
-            "open_text": "WinProx este acum pe ecranul de start. Apăsați pictograma pentru a vă autentifica. Nu trebuie să scanați un cod QR pentru asta.",
-            "open_apps": "La un pontaj fix vă pontați la intrare scanând autocolantul sau ecranul."
+            "installing_text": "Închideți acest ecran și așteptați până când pictograma WinProx apare pe ecranul de start. Poate dura puțin. Apoi deschideți WinProx din acea pictogramă."
         },
         "absence": {
             "tile": "Concediu / recuperare",

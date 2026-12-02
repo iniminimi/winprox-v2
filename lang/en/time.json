@@ -573,11 +573,8 @@
             "help_push": "Open WinProx from the icon on your home screen. Tap Turn on push notifications and choose Allow.",
             "help_push_examples": "You get a notification, for example, when your roster changes, leave or time off in lieu is approved, a new document is ready, or you forgot to clock out.",
             "help_push_ios": "On an iPhone, notifications only work from the icon on your home screen.",
-            "open_title": "Done!",
             "installing_title": "Installing…",
-            "installing_text": "Close this screen and wait until the WinProx icon appears on your home screen. This can take a while. Then open WinProx with that icon.",
-            "open_text": "WinProx is now on your home screen. Tap the icon to sign in. You do not need to scan a QR code for that.",
-            "open_apps": "At a fixed clock you clock in by scanning the sticker or the clock screen."
+            "installing_text": "Close this screen and wait until the WinProx icon appears on your home screen. This can take a while. Then open WinProx with that icon."
         },
         "absence": {
             "tile": "Leave / Absence",

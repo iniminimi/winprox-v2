@@ -169,25 +169,29 @@ it('vertaalt de nieuwe meldingshulp in elke portaaltaal', function (string $loca
     expect(__('time.portal.push.blocked_android_chrome', [], $locale))->toContain('winprox.app');
 })->with(['nl', 'en', 'fr', 'de', 'es', 'it', 'pt', 'ro', 'pl']);
 
-it('toont na Installeren eerst een wachtscherm en pas na appinstalled Klaar', function () {
+it('toont na Installeren en na appinstalled alleen het wachtscherm, nooit Klaar', function () {
     [, , $clockPoint] = homescreenClockPointSetup();
 
     Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
-        ->assertSeeHtml('data-wp-pwa-open-installing')
-        ->assertSeeHtml('data-wp-pwa-open-done')
+        ->assertSeeHtml('wp-pwa-installing-title')
         ->assertSee(__('time.portal.homescreen.installing_title'), false)
         ->assertSee(__('time.portal.homescreen.installing_text'), false)
-        ->assertSee(__('time.portal.homescreen.open_title'), false);
+        ->assertDontSeeHtml('data-wp-pwa-open-done');
 
     $script = file_get_contents(resource_path('js/homescreen-shortcut.js'));
-    $accepted = substr_count($script, "if (choice.outcome === 'accepted') {\n            showInstallingScreen();");
+    $accepted = substr_count($script, "if (choice.outcome === 'accepted') {
+            showInstallingScreen();");
+    $appInstalled = substr($script, strpos($script, "window.addEventListener('appinstalled'"));
 
-    // Klaar (en de installed-vlag) pas bij appinstalled, niet bij userChoice "accepted".
+    // Android Chrome vuurt appinstalled al terwijl de WebAPK nog gebouwd wordt: geen Klaar-scherm.
     expect($accepted)->toBe(2)
-        ->and($script)->toContain("window.addEventListener('appinstalled'")
-        ->toContain("showOpenAppScreen('installing')")
-        ->toContain("showOpenAppScreen('done')")
-        ->not->toContain("markHomescreenInstalled();\n            showOpenAppScreen");
+        ->and($script)->not->toContain("'done'")
+        ->not->toContain('showInstalledScreen')
+        ->and($appInstalled)->toContain("markHomescreenInstalled();
+        // Also via the Chrome menu (no own prompt): the icon is still being built.
+        showInstallingScreen();")
+        ->toContain("markOpsInstalled();
+        showInstallingScreen();");
 });
 
 it('vertaalt het installeer-wachtscherm in elke portaaltaal', function (string $locale) {
