@@ -113,7 +113,7 @@
                 </article>
                 <figure class="wp-welcome-screenshot wp-welcome-screenshot--desktop wp-landing-visual wp-landing-visual--compact">
                     <img
-                        src="{{ asset('images/landing/LCD.jpg') }}"
+                        src="{{ asset('images/landing/clock_point.jpg') }}"
                         alt="{{ __('welcome.clock.image_alt') }}"
                         class="wp-welcome-screenshot__img"
                         loading="lazy"

@@ -312,7 +312,7 @@ it('toont het prikklok-blok op de welcome-pagina', function () {
     $this->get(route('welcome', ['locale' => 'nl']))
         ->assertOk()
         ->assertSee(__('welcome.clock.title', [], 'nl'))
-        ->assertSee('images/landing/LCD.jpg', false)
+        ->assertSee('images/landing/clock_point.jpg', false)
         ->assertSee('href="'.route('prikklok').'"', false)
         ->assertSee('href="'.route('features.time').'"', false);
 });
