@@ -1484,8 +1484,12 @@ binnen ~30–90 s dood.
   voornaam → bij open dienst eerst **Pauze** of **Uitklokken** (of alleen
   uitklokken als de pauze al genomen is; bij lopende pauze: **Pauze stoppen**)
   → 4-cijferige PIN. `GET .../workers` levert actieve workers binnen de
-  locatiescope (`canClockAt`) plus `presence` (`out`/`in`/`break`) en
-  `can_break`. `POST .../pin-clock` verifieert de PIN
+  locatiescope (`canClockAt`) plus `presence` (`out`/`in`/`break`),
+  `can_break` en `photo_rev` (8 hex, wijzigt met de foto; `null` zonder).
+  De foto zelf komt via `GET .../workers/{id}/photo` met dezelfde
+  kloksleutel (`ResolveClockDisplayWorkerPhotoAction`, zelfde scope als de
+  lijst; JPEG, `private, no-store`, anders 404). `photo_url` (publiek pad)
+  is verouderd en blijft enkel voor oudere firmware. `POST .../pin-clock` verifieert de PIN
   (`ConfirmWorkerClockPinAction`) en voert optioneel `action`
   `in`|`out`|`break_start`|`break_end` uit (zonder action: oude toggle
   in/uit). Pauze via `StartWorkBreakAction` / `EndWorkBreakAction` (één
@@ -1493,7 +1497,8 @@ binnen ~30–90 s dood.
   `ClockSource::ClockDisplayPin`. Lockout per **worker** na
   `time.display_pin_max_attempts` (2) fouten voor
   `time.display_pin_lockout_seconds` (60s). `POST .../pin-setup` zet een
-  ontbrekende PIN (2×) en prikt meteen. `POST .../pin-change` vervangt een
+  ontbrekende PIN (2×) en prikt meteen. Pin-clock en pin-setup geven bij
+  succes ook `worker_id` terug. `POST .../pin-change` vervangt een
   bestaande code na de huidige code, zonder te prikken. Audit:
   `worker.clock_display_pin_failed`, `worker.clock_display_pin_blocked_attempt`,
   `worker.clock_display_pin_set`, `worker.clock_display_punched`

@@ -113,6 +113,12 @@ Route::prefix('v1')->group(function () {
     Route::get('time/clock-displays/workers', [ClockDisplayController::class, 'workers'])
         ->middleware(['clock.display', 'throttle:30,1'])
         ->name('api.v1.time.clock-displays.workers');
+    // Werkerfoto achter dezelfde sleutel; eigen throttle-bucket zodat
+    // foto's ophalen de PIN-klok niet blokkeert.
+    Route::get('time/clock-displays/workers/{worker}/photo', [ClockDisplayController::class, 'workerPhoto'])
+        ->middleware(['clock.display', 'throttle:30,1,clock-photo'])
+        ->whereNumber('worker')
+        ->name('api.v1.time.clock-displays.worker-photo');
     Route::post('time/clock-displays/pin-clock', [ClockDisplayController::class, 'pinClock'])
         ->middleware(['clock.display', 'throttle:20,1'])
         ->name('api.v1.time.clock-displays.pin-clock');

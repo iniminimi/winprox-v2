@@ -7,6 +7,7 @@ use App\Actions\Cameras\IssueBoxCameraTicketAction;
 use App\Http\Requests\Cameras\IssueBoxCameraTicketRequest;
 use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Time\ListClockDisplayWorkersAction;
+use App\Actions\Time\ResolveClockDisplayWorkerPhotoAction;
 use App\Actions\Time\PinClockFromClockDisplayAction;
 use App\Actions\Time\RecordClockDisplayPingAction;
 use App\Actions\Screens\RecordUnitScreenPingAction;
@@ -36,6 +37,7 @@ use App\Models\ScreenClaim;
 use App\Support\Screens\ScreenQr;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 
@@ -255,6 +257,34 @@ class ClockDisplayController extends Controller
     }
 
     /**
+     * Werkerfoto voor het scherm (JPEG, zoals opgeslagen). 404 voor een
+     * worker buiten de lijst van dit Clock Point of zonder foto — nooit
+     * een redirect of publiek pad.
+     */
+    public function workerPhoto(
+        Request $request,
+        int $worker,
+        ResolveClockDisplayWorkerPhotoAction $resolvePhoto,
+    ): Response|JsonResponse {
+        $clockPoint = $this->linkedPoint($request);
+        if (! $clockPoint instanceof ClockPoint) {
+            return $clockPoint;
+        }
+
+        $bytes = $resolvePhoto->handle($clockPoint, $worker);
+        if ($bytes === null) {
+            return response()->json(['error' => 'not_found'], 404);
+        }
+
+        return response($bytes, 200, [
+            'Content-Type' => 'image/jpeg',
+            'Content-Length' => (string) strlen($bytes),
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /**
      * PIN-klok vanaf het scherm: worker_id + 4-cijferige PIN → in/uit/pauze.
      * Optionele `action` (in|out|break_start|break_end); zonder action = toggle.
      * Server is autoriteit voor PIN-check, worker-lockout en audit.
@@ -269,6 +299,7 @@ class ClockDisplayController extends Controller
         }
 
         $validated = $request->validated();
+        $workerId = (int) $validated['worker_id'];
         $action = isset($validated['action']) && is_string($validated['action']) && $validated['action'] !== ''
             ? ClockDisplayPinAction::from($validated['action'])
             : null;
@@ -276,7 +307,7 @@ class ClockDisplayController extends Controller
         try {
             $result = $pinClock->handle(
                 $clockPoint,
-                (int) $validated['worker_id'],
+                $workerId,
                 (string) $validated['pin'],
                 $action,
             );
@@ -290,21 +321,25 @@ class ClockDisplayController extends Controller
             ClockDisplayPinStatus::ClockedIn => response()->json([
                 'result' => 'in',
                 'worker' => $result->workerName,
+                'worker_id' => $workerId,
                 'at' => $result->clockedAt,
             ]),
             ClockDisplayPinStatus::ClockedOut => response()->json([
                 'result' => 'out',
                 'worker' => $result->workerName,
+                'worker_id' => $workerId,
                 'at' => $result->clockedAt,
             ]),
             ClockDisplayPinStatus::BreakStarted => response()->json([
                 'result' => 'break_start',
                 'worker' => $result->workerName,
+                'worker_id' => $workerId,
                 'at' => $result->clockedAt,
             ]),
             ClockDisplayPinStatus::BreakEnded => response()->json([
                 'result' => 'break_end',
                 'worker' => $result->workerName,
+                'worker_id' => $workerId,
                 'at' => $result->clockedAt,
             ]),
             ClockDisplayPinStatus::InvalidPin => response()->json(['error' => 'invalid_pin'], 401),
@@ -330,11 +365,12 @@ class ClockDisplayController extends Controller
         }
 
         $validated = $request->validated();
+        $workerId = (int) $validated['worker_id'];
 
         try {
             $result = $setup->handle(
                 $clockPoint,
-                (int) $validated['worker_id'],
+                $workerId,
                 (string) $validated['pin'],
             );
         } catch (InvalidArgumentException $e) {
@@ -348,11 +384,13 @@ class ClockDisplayController extends Controller
             ClockDisplayPinStatus::ClockedIn => response()->json([
                 'result' => 'in',
                 'worker' => $result->workerName,
+                'worker_id' => $workerId,
                 'at' => $result->clockedAt,
             ]),
             ClockDisplayPinStatus::ClockedOut => response()->json([
                 'result' => 'out',
                 'worker' => $result->workerName,
+                'worker_id' => $workerId,
                 'at' => $result->clockedAt,
             ]),
             ClockDisplayPinStatus::WorkerLocked => response()->json([

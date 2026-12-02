@@ -113,6 +113,7 @@ The API follows RESTful conventions with some specific action endpoints:
 - [Teams](./teams.md)
 - [Workers](./workers.md)
 - [Time](./time.md)
+- [Clock displays (device API)](./clock-displays.md)
 - [ESG Measurements](./esg.md)
 - [Unit Checks](./unit-checks.md)
 - [IoT Connect](./iot.md)
