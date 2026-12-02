@@ -251,7 +251,7 @@
                     $visibleWorkers = $this->visibleTeamWorkers($team);
                 @endphp
                 <div class="wp-issue-row" wire:key="team-{{ $team->id }}">
-                    <a href="{{ route('team.show', $team) }}" class="wp-issue-row-link wp-stack-tight">
+                    <a href="{{ route('team.show', $locationFilter ? ['internalTeam' => $team, 'location' => $locationFilter] : $team) }}" class="wp-issue-row-link wp-stack-tight">
                         <p class="wp-issue-card-title">{{ $team->localizedName() }}</p>
                         <p class="wp-issue-card-meta">{{ __('team.teams.worker_count', ['count' => $visibleWorkers->where('is_active', true)->count()]) }}</p>
                     </a>
@@ -274,7 +274,7 @@
                     </div>
                 </div>
             @empty
-                <p class="wp-muted">{{ __('team.teams.empty') }}</p>
+                <p class="wp-muted">{{ $locationFilter ? __('team.teams.filter_empty') : __('team.teams.empty') }}</p>
             @endforelse
         </div>
     </div>

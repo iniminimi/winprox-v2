@@ -61,6 +61,7 @@
         "add": "+ Añadir equipo",
         "hint": "Haga clic en un equipo para gestionar operarios. Todos en el mismo equipo ven las mismas tareas.",
         "empty": "Aún no hay equipos. Cree uno — por ejemplo Hotel o Facility.",
+        "filter_empty": "Ningún equipo para esta ubicación.",
         "active": "Activo",
         "inactive": "Inactivo",
         "worker_count": ":count trabajadores activos",

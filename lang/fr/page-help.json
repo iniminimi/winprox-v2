@@ -681,7 +681,7 @@
                 },
                 {
                     "label": "Sites",
-                    "text": "En haut de la liste des équipes, vous pouvez choisir un site. Vous ne voyez alors, dans chaque équipe, que les intervenants qui peuvent pointer sur ce site.<br><br>Les intervenants sans site fixe, et les équipes qui peuvent pointer partout, restent visibles.<br><br>Avec <strong>Tous les sites</strong>, vous affichez de nouveau tout le monde. Le nombre à côté d’une équipe ne compte que les intervenants visibles à ce moment."
+                    "text": "En haut de la liste des équipes, vous pouvez choisir un site. Vous ne voyez alors que les équipes qui ont des intervenants liés à ce site. Sur la page de l’équipe, vous ne voyez que ces intervenants.<br><br>Une équipe qui peut pointer partout reste affichée, avec tous ses intervenants. Les intervenants sans site disparaissent jusqu’à ce que vous choisissiez de nouveau <strong>Tous les sites</strong>.<br><br>Le nombre à côté d’une équipe ne compte que les intervenants visibles à ce moment."
                 },
                 {
                     "label": "Attribuer des sites à un intervenant",

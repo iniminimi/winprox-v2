@@ -677,7 +677,7 @@
                 },
                 {
                     "label": "Vestigingen",
-                    "text": "Bovenaan de teamlijst kunt u een vestiging kiezen. U ziet dan binnen elk team alleen de uitvoerders die op die vestiging mogen inklokken.<br><br>Uitvoerders zonder vaste vestiging en teams die overal mogen inklokken, blijven zichtbaar.<br><br>Met <strong>Alle locaties</strong> toont u opnieuw iedereen. Het aantal bij een team telt alleen de uitvoerders die op dat moment zichtbaar zijn."
+                    "text": "Bovenaan de teamlijst kunt u een vestiging kiezen. U ziet dan alleen de teams met uitvoerders die aan die vestiging gekoppeld zijn. Op de teampagina ziet u alleen die uitvoerders.<br><br>Een team dat overal mag inklokken blijft staan, met al zijn uitvoerders. Uitvoerders zonder vestiging verdwijnen tot u weer <strong>Alle locaties</strong> kiest.<br><br>Het aantal bij een team telt alleen de uitvoerders die op dat moment zichtbaar zijn."
                 },
                 {
                     "label": "Vestigingen toewijzen aan een uitvoerder",

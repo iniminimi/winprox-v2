@@ -1827,9 +1827,9 @@ class Team extends Component
     }
 
     /**
-     * Eerst alleen uitvoerders van de locaties van de kijker. Het locatiefilter
-     * daarna houdt een team dat overal mag inklokken, en uitvoerders zonder
-     * vestiging, zichtbaar voor wie alle locaties mag zien.
+     * Eerst alleen uitvoerders van de locaties van de kijker. Een gekozen
+     * vestiging toont daarna alleen wie eraan gekoppeld is. Een team dat
+     * overal mag inklokken blijft met al zijn uitvoerders zichtbaar.
      */
     public function visibleTeamWorkers(InternalTeam $team): Collection
     {
@@ -1842,23 +1842,16 @@ class Team extends Component
         }
 
         $locationId = $this->locationFilter;
-        if ($locationId === null) {
+        if ($locationId === null || $team->clocks_all_locations) {
             return $workers;
         }
 
-        return $workers
-            ->filter(function (Worker $worker) use ($team, $locationId): bool {
-                if ($team->clocks_all_locations) {
-                    return true;
-                }
-                if ($worker->locations->isEmpty()) {
-                    return true;
-                }
+        $locationId = (int) $locationId;
 
-                return $worker->locations->contains(
-                    fn (Location $location): bool => (int) $location->id === $locationId,
-                );
-            })
+        return $workers
+            ->filter(fn (Worker $worker): bool => $worker->locations->contains(
+                fn (Location $location): bool => (int) $location->id === $locationId,
+            ))
             ->values();
     }
 
@@ -1903,6 +1896,12 @@ class Team extends Component
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->get();
+
+        if (! $isBackoffice && $this->locationFilter !== null) {
+            $teams = $teams
+                ->filter(fn (InternalTeam $team): bool => $this->visibleTeamWorkers($team)->isNotEmpty())
+                ->values();
+        }
 
         if (! $isBackoffice && trim($this->search) !== '') {
             foreach ($teams as $team) {

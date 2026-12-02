@@ -677,7 +677,7 @@
                 },
                 {
                     "label": "Sedi",
-                    "text": "In alto nell’elenco dei team può scegliere una sede. In ogni team vede allora solo gli operatori che possono timbrare lì.<br><br>Gli operatori senza sede fissa e i team che possono timbrare ovunque restano visibili.<br><br>Con <strong>Tutte le sedi</strong> mostra di nuovo tutti. Il numero accanto al team conta solo gli operatori visibili in quel momento."
+                    "text": "In alto nell’elenco dei team può scegliere una sede. Vede allora solo i team con operatori collegati a quella sede. Nella pagina del team vede solo quegli operatori.<br><br>Un team che può timbrare ovunque resta visibile, con tutti i suoi operatori. Gli operatori senza sede spariscono finché non sceglie di nuovo <strong>Tutte le sedi</strong>.<br><br>Il numero accanto al team conta solo gli operatori visibili in quel momento."
                 },
                 {
                     "label": "Assegnare sedi a un operatore",

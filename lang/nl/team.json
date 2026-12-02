@@ -61,6 +61,7 @@
         "add": "+ Team toevoegen",
         "hint": "Klik op een team om uitvoerders te beheren. Iedereen in hetzelfde team ziet dezelfde taken.",
         "empty": "Nog geen teams. Maak er één aan — bijvoorbeeld Hotel of Faciliteit.",
+        "filter_empty": "Geen teams voor deze vestiging.",
         "active": "Actief",
         "inactive": "Inactief",
         "worker_count": ":count actieve uitvoerders",

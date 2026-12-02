@@ -61,6 +61,7 @@
         "add": "+ Ajouter une équipe",
         "hint": "Cliquez sur une équipe pour gérer les exécutants. Tous les membres voient les mêmes tâches.",
         "empty": "Pas encore d’équipes. Créez-en une — par exemple Hôtel ou Facility.",
+        "filter_empty": "Aucune équipe pour ce site.",
         "active": "Active",
         "inactive": "Inactive",
         "worker_count": ":count intervenants actifs",

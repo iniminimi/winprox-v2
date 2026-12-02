@@ -677,7 +677,7 @@
                 },
                 {
                     "label": "Sites",
-                    "text": "At the top of the team list you can choose a site. You then see, in each team, only the workers who may clock in at that site.<br><br>Workers without a fixed site, and teams that may clock in anywhere, stay visible.<br><br>With <strong>All locations</strong> you show everyone again. The count next to a team only includes the workers who are visible at that moment."
+                    "text": "At the top of the team list you can choose a site. You then see only the teams that have workers linked to that site. On the team page you see only those workers.<br><br>A team that may clock in anywhere stays, with all of its workers. Workers without a site disappear until you choose <strong>All locations</strong> again.<br><br>The count next to a team only includes the workers who are visible at that moment."
                 },
                 {
                     "label": "Assign sites to a worker",

@@ -55,12 +55,52 @@ it('beperkt de uitvoerders in een team tot de gekozen locatie', function () {
         ->assertSee('Nora Noord')
         ->assertSee('Zora Zuid')
         ->assertSee('Ada Overal')
-        ->set('locationFilter', $here->id)
+        ->set('locationFilter', (string) $here->id)
         ->assertSee('Nora Noord')
-        ->assertSee('Ada Overal')
+        ->assertDontSee('Ada Overal')
         ->assertDontSee('Zora Zuid')
-        ->assertSee(__('team.teams.worker_count', ['count' => 2]), false)
+        ->assertSee(__('team.teams.worker_count', ['count' => 1]), false)
         ->assertDontSeeHtml('wire:click="deleteTeam('.$team->id.')"');
+});
+
+it('verbergt op de teamlijst teams zonder uitvoerder op de gekozen vestiging', function () {
+    [$tenant, $admin] = tenantWithAdmin();
+    $here = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Depot Noord']);
+    $matched = InternalTeam::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Ploeg Noord']);
+    $matchedWorker = Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $matched->id,
+        'first_name' => 'Nora',
+        'last_name' => 'Noord',
+    ]);
+    $matchedWorker->locations()->sync([$here->id]);
+    $unassigned = InternalTeam::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Ploeg Vrij']);
+    Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $unassigned->id,
+        'first_name' => 'Ada',
+        'last_name' => 'Overal',
+    ]);
+    $floater = InternalTeam::factory()->create([
+        'tenant_id' => $tenant->id,
+        'name' => 'Invallers',
+        'clocks_all_locations' => true,
+    ]);
+    Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $floater->id,
+        'first_name' => 'Ivo',
+        'last_name' => 'Invaller',
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(Team::class)
+        ->set('locationFilter', (string) $here->id)
+        ->assertSee('Ploeg Noord')
+        ->assertSee('Invallers')
+        ->assertDontSee('Ploeg Vrij')
+        ->assertSee(__('team.teams.worker_count', ['count' => 1]), false)
+        ->assertSee(route('team.show', ['internalTeam' => $matched, 'location' => $here->id]), false);
 });
 
 it('toont de startzin tot er een team is en daarna de beheerzin', function () {

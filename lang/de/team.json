@@ -61,6 +61,7 @@
         "add": "+ Team hinzufügen",
         "hint": "Klicken Sie auf ein Team, um Ausführende zu verwalten. Alle im selben Team sehen dieselben Aufgaben.",
         "empty": "Noch keine Teams. Legen Sie eines an — zum Beispiel Hotel oder Facility.",
+        "filter_empty": "Keine Teams für diesen Standort.",
         "active": "Aktiv",
         "inactive": "Inaktiv",
         "worker_count": ":count aktive Mitarbeiter",

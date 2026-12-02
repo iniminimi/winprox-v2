@@ -1607,9 +1607,10 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   teamnaam opent de teampagina (`/team/{team}`): gegevens, documenten,
   mededelingen en de uitvoerders van dat team. Een medewerker met gekozen
   locaties ziet alleen uitvoerders die aan minstens één van die locaties
-  hangen. Filter **Locatie** staat op de lijst en op de teampagina en beperkt
-  daarna de uitvoerders voor wie alle locaties mag zien (toegewezen aan die
-  vestiging, geen vestiging, of een team dat overal mag inklokken). Het aantal
+  hangen. Filter **Locatie** staat op de lijst en op de teampagina en toont
+  alleen teams en uitvoerders die aan die vestiging gekoppeld zijn. Een team
+  dat overal mag inklokken blijft staan, met al zijn uitvoerders. Uitvoerders
+  zonder vestiging verdwijnen tot u weer alle locaties kiest. Het aantal
   volgt die filter. Verwijderen van een team kijkt nog naar alle uitvoerders,
   niet naar de gefilterde lijst.
 - **Documenten en mededelingen voor uitvoerders** hangen aan het team, niet aan

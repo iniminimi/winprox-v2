@@ -61,6 +61,7 @@
         "add": "+ Aggiungi team",
         "hint": "Clicchi su un team per gestire gli esecutori. Tutti nello stesso team vedono le stesse attività.",
         "empty": "Nessun team ancora. Ne crei uno — ad esempio Hotel o Facility.",
+        "filter_empty": "Nessun team per questa sede.",
         "active": "Attivo",
         "inactive": "Inattivo",
         "worker_count": ":count lavoratori attivi",
