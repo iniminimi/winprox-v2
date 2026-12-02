@@ -48,7 +48,7 @@
                     "Gérer les signalements, les tâches et les tournées d’inspection.",
                     "Gérer les sites, les équipes, les personnes et les unités.",
                     "L’enregistrement ONSS/CIAO peut être activé dans les paramètres. Les visites GPS facultatives relient une visite à un lieu.",
-                    "Album photo facultatif : les exécutants prennent des photos sur le QR de l'unité. Le lieu et le nom de l'unité sont indiqués. Dans la photo même, en bas, figurent la date, l'heure, l'exécutant, l'unité et le nom de l'organisation. Vous les envoyez depuis Album photo. Les fichiers sont effacés après une semaine. Activez-le dans Paramètres, sous Votre organisation. Par exemple : dans une crèche, les puéricultrices prennent des photos des enfants et les envoient aux parents.",
+                    "Album photo facultatif par local : les exécutants prennent des photos, et vous les transmettez ou les téléchargez, par exemple d’une crèche vers les parents. Voir Album photo par unité.",
                     "L’exécutant met d’abord WinProx sur l’écran d’accueil (logo avec plus). Ensuite apparaît le bouton Activer les notifications push. Après Autoriser, ce bouton disparaît aussitôt. En cas de refus ou de blocage, Notifications désactivées reste visible avec les étapes dans les réglages du téléphone ; après correction, l’app vérifie à nouveau. Une alerte peut alors apparaître si un service change, si un congé ou une récupération est approuvé, si un document ou une annonce est prêt, ou si l’exécutant est encore pointé après la fin du service. Aussi pour une nouvelle tâche pour lui ou son équipe, une fois le matin pour les tâches récurrentes, et si un congé ou une récupération est refusé. Sur iPhone, uniquement depuis l’icône de l’écran d’accueil.",
                     "Trois exécutions : Time, Sense et Trace."
                 ],
@@ -110,7 +110,11 @@
                     "Le numéro de série de l’écran est envoyé et conservé avec l’association. S’il est en inventaire, vous voyez le numéro d’autocollant ; sinon la MAC technique.",
                     "Vous choisissez quand l’écran est allumé, par exemple de 06:00 à 19:00. En dehors, il peut rester éteint ou montrer un écran de repos : photos, une horloge à aiguilles, une horloge à palettes, Sense ou un écran noir. Glissez vers la gauche sur le code QR pour voir Sense pendant cinq secondes. Le son s’active ou se désactive par écran. Sous Sense, vous choisissez la langue des mots sur l’écran. Les photos sans la case restent sur cette horloge. Avec Afficher sur tous les écrans coché avant de choisir la photo, celle-ci entre dans un seul ensemble partagé. Les autres pointeuses montrent cet ensemble lorsque leur écran de veille est réglé sur les photos. Les photos propres passent d’abord, puis les photos partagées. Un écran montre 12 photos au maximum.",
                     "Sans smartphone : touchez l’écran, cherchez le prénom par lettres ; en service ouvert choisissez pause ou sortie, puis le code personnel à quatre chiffres. Qui n’a pas encore de code le choisit sur place, deux fois. Sous Sortie, vous changez ce code : d’abord le code actuel, puis le nouveau deux fois.",
-                    "Après deux essais faux, cet exécutant est bloqué une minute."
+                    "Après deux essais faux, cet exécutant est bloqué une minute.",
+                    "Un Clock Point peut être lié à un local. Après le scan, l’exécutant peut alors aussi prendre des photos pour l’album photo de ce local.",
+                    "Un écran de pointage peut aussi être placé dans un local sans Clock Point. Il affiche alors le QR de signalement de ce local. Vous réglez les heures, le son et l’écran de repos une fois l’écran couplé.",
+                    "Le code PIN, la connexion par empreinte digitale et la liste d’évacuation sont activés par défaut. Vous les désactivez dans Paramètres, sous Sécurité de la pointeuse.",
+                    "Vous pouvez aussi partager le lien de connexion d’un Clock Point via WhatsApp."
                 ]
             },
             {
@@ -131,7 +135,8 @@
                     "Sur Clock Point, les personnes voient seulement leurs propres services publiés du mois. Après une publication ou un changement ultérieur, une indication apparaît.",
                     "Un planning d’équipe est facultatif. Les personnes voient alors les services de semaine publiés des collègues sur leur propre site, à partir d’aujourd’hui (pas de jours passés). Les absences y sont neutres.",
                     "La fonction de planning peut être coupée. Les services existants restent conservés. La pointeuse, la connexion par QR et les tâches restent disponibles.",
-                    "L’impression ouvre la période visible en A4 paysage."
+                    "L’impression ouvre la période visible en A4 paysage.",
+                    "Vous reconnaissez l’horaire à l’icône d’horaire à côté du titre."
                 ]
             },
             {
@@ -182,7 +187,7 @@
                     "Nouveaux signalements et tâches ouvertes. Avec Time : qui est présent maintenant.",
                     "Un avertissement si quelqu’un pointe pendant un congé, une récupération, un jour férié, une maladie ou Autre. Demandes de congé, de récup et Autre ouvertes.",
                     "Nouveaux exécutants qu’un chef d’équipe vient de créer, jusqu’à ce que la gestion les enregistre ou les désactive. Briefings et rapports. Les nouvelles organisations choisissent ici une configuration de départ.",
-                    "Un administrateur relie ici une pointeuse, un écran de local ou une caméra. Une collaboratrice fait de même, seulement pour ses sites. D’abord le site, puis l’unit. Si le site n’a pas encore de Clock Point, celui-ci est créé. Ensuite un code. Sur une pointeuse ou un écran de local, le technicien le saisit sur l’écran. Pour une caméra, vous envoyez le code à la caméra branchée sur cet ordinateur, car elle n’a pas d’écran. La confirmation se fait dans la même fenêtre. Un superuser définit le Wi-Fi d'une caméra enregistrée dans Modifier, sous Plateforme → Appareils. Il choisit le nom du réseau dans la liste que la caméra voit. À côté de Modifier, il teste la caméra par Wi-Fi : une photo, une image fixe, ou trois photos si elle voit un visage.  Avec Carte, il récupère les photos de la carte SD par Wi-Fi. Avec Bluetooth, allumé une minute, l’écran donne son Wi-Fi à la caméra. Le Wi-Fi saisi sur l’écran va à la caméra dans la même boîte. Confirmer l’écran couple aussi la caméra. Une nouvelle caméra prend la place de la précédente."
+                    "Avec Ajouter un appareil, un administrateur couple une pointeuse ou un écran de local. Une collaboratrice fait de même pour ses sites, tant que l’administrateur autorise la gestion des écrans. D’abord le site, puis l’unité ou le Clock Point ; si le site n’a pas encore de Clock Point, il est créé. Le technicien tape ensuite le code sur l’écran, et la confirmation suit dans la même fenêtre. Si une caméra se trouve dans le boîtier (Trace), elle se couple en même temps."
                 ]
             },
             {
@@ -298,12 +303,23 @@
             {
                 "title": "Sense",
                 "body": "Sense est la pointeuse avec pointage et climat intérieur. Les mesures apparaissent dans WinProx. Vous consultez une période et les téléchargez. Sous Sense, vous choisissez la langue des mots sur l’écran. Par défaut, les collaborateurs voient les mesures de leurs sites et y configurent les écrans. L'administrateur peut le désactiver dans Paramètres.",
+                "items": [
+                    "Vous activez Sense dans les réglages de l’écran, une fois l’écran couplé. C’est là aussi que vous fixez les seuils.",
+                    "Un local ou un Clock Point apparaît sur l’écran d’accueil quand une mesure sort des seuils : trop froid, trop chaud, trop humide, trop sec, CO₂ ou qualité de l’air. Après 12 heures sans nouvelle mesure, la carte disparaît.",
+                    "Dans la liste des mesures, vous choisissez le site, l’écran et la période, et filtrez sur les alarmes. Un chiffre hors seuil apparaît en gras et en rouge. Vous téléchargez la liste en Excel."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "En savoir plus sur Sense"
             },
             {
                 "title": "Trace",
-                "body": "Trace est la pointeuse avec pointage, climat intérieur et une photo selon les paramètres définis.",
+                "body": "Trace est la pointeuse avec pointage, climat intérieur et une caméra dans le même boîtier.",
+                "items": [
+                    "La caméra se couple en même temps que vous confirmez l’écran. Elle reçoit le Wi‑Fi de l’écran.",
+                    "Elle prend des photos pendant les heures d’allumage de l’écran, quand une personne entre dans le champ. Pas de vidéo ni d’image en direct.",
+                    "Sous Emplacements → Caméras, vous choisissez une caméra, un jour et éventuellement une heure. Les photos s’affichent côte à côte par jour ; cliquez et parcourez-les avec les flèches.",
+                    "Par défaut, seul un administrateur voit les photos. Vous pouvez laisser les collaborateurs voir les images de leurs sites. La suppression reste réservée à l’administrateur. Les photos sont conservées une semaine."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "En savoir plus sur Trace"
             },
@@ -354,7 +370,8 @@
                     "Exécutant : le travail via Clock Point et les QR, sans connexion de gestion ordinaire.",
                     "Chef d’équipe : gérer les exécutants, libérer leur icône et prendre des photos via Clock Point.",
                     "Gestionnaires et collaborateurs se connectent avec e-mail et un mot de passe long qui ne figure pas dans des fuites connues, ou via Microsoft. Un administrateur active ou désactive la connexion avec le téléphone dans les paramètres de l’organisation. L’adresse e-mail doit correspondre à un compte WinProx existant.",
-                    "Les exécutants utilisent Clock Point avec leur nom et leur icône. Un autre logiciel se relie avec des clés API, pas avec la connexion ordinaire."
+                    "Les exécutants utilisent Clock Point avec leur nom et leur icône. Un autre logiciel se relie avec des clés API, pas avec la connexion ordinaire.",
+                    "Sous Paramètres → Votre organisation, un administrateur décide de ce que les collaborateurs peuvent faire en plus : gérer les sites, voir les présences d’autres sites, voir les mesures Sense, coupler et régler les écrans, et consulter les images des caméras. Toujours uniquement pour leurs propres sites."
                 ]
             },
             {

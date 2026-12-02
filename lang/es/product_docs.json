@@ -48,7 +48,7 @@
                     "Gestionar avisos, tareas y rondas de inspección.",
                     "Gestionar sedes, equipos, personas y unidades.",
                     "El registro ONSS/CIAO se puede activar en los ajustes. Las visitas GPS opcionales vinculan una visita a un lugar.",
-                    "Álbum de fotos opcional: los operarios hacen fotos en el QR de la unidad. La sede y el nombre de la unidad aparecen. En la propia foto, abajo, figuran la fecha, la hora, el operario, la unidad y el nombre de la organización. Usted las envía desde Álbum de fotos. Los archivos se borran al cabo de una semana. Se activa en Ajustes, bajo Su organización. Por ejemplo: en una guardería, las cuidadoras hacen fotos de los niños y las envían a los padres.",
+                    "Álbum de fotos opcional por local: los operarios hacen fotos y usted las reenvía o las descarga, por ejemplo de una guardería a los padres. Vea Álbum de fotos por unidad.",
                     "El ejecutor pone primero WinProx en la pantalla de inicio (logo con más). Luego aparece Activar avisos push. Tras Permitir, ese botón desaparece enseguida. Si se deniega o bloquea, Avisos desactivados sigue visible con pasos en los ajustes del teléfono; tras corregirlo, la app vuelve a comprobar. Después puede aparecer un aviso si cambia un turno, se aprueba un permiso o una compensación, hay un documento o aviso listo, o sigue fichado tras el turno. También por una tarea nueva para él o su equipo, una vez por la mañana para las tareas recurrentes, y si se rechaza un permiso o una compensación. En un iPhone solo desde el icono de la pantalla de inicio.",
                     "Tres versiones: Time, Sense y Trace."
                 ],
@@ -110,7 +110,11 @@
                     "El número de serie de la pantalla se envía y guarda con el emparejamiento. Si está en el inventario, verá el de la pegatina; si no, la MAC técnica.",
                     "Se elige cuándo está encendida la pantalla, por ejemplo de 06:00 a 19:00. Fuera de ese horario puede quedarse apagada o mostrar una pantalla de reposo: fotos, un reloj de agujas, un reloj de paletas, Sense o una pantalla negra. Deslice el código QR hacia la izquierda para ver Sense durante cinco segundos. El sonido se activa o desactiva por pantalla. En Sense elige el idioma de las palabras en la pantalla. Las fotos sin la casilla se quedan en ese reloj. Con Mostrar en todas las pantallas marcado antes de elegir la foto, esa foto pasa a un único conjunto compartido. Los demás relojes muestran ese conjunto cuando su salvapantallas está en fotos. Primero van las fotos propias y después las compartidas. Una pantalla muestra como máximo 12 fotos.",
                     "Sin smartphone: tocar la pantalla, buscar el nombre por letras; con turno abierto elija pausa o salida y luego el PIN personal de cuatro cifras. Quien aún no tiene PIN lo elige allí, dos veces. Bajo Salida cambia ese PIN: primero el actual y luego el nuevo dos veces.",
-                    "Tras dos intentos fallidos, ese ejecutor queda bloqueado un minuto."
+                    "Tras dos intentos fallidos, ese ejecutor queda bloqueado un minuto.",
+                    "Un Clock Point puede estar vinculado a un local. Tras escanear, el operario también puede hacer fotos para el álbum de ese local.",
+                    "Una pantalla de fichaje también puede colgarse en un local sin Clock Point. Muestra entonces el QR de avisos de ese local. El horario, el sonido y la pantalla de reposo se configuran en cuanto la pantalla está vinculada.",
+                    "El PIN, el acceso con huella y la lista de evacuación están activados por defecto. Se desactivan en Ajustes, en Seguridad del fichaje.",
+                    "El enlace de acceso de un Clock Point también se puede compartir por WhatsApp."
                 ]
             },
             {
@@ -131,7 +135,8 @@
                     "En Clock Point, las personas ven solo sus turnos publicados de ese mes. Tras una publicación o un cambio posterior aparece una marca.",
                     "Un cuadrante de equipo es opcional. Las personas ven entonces los turnos de semana publicados de los compañeros en su propia sede, desde hoy (sin días pasados). Las ausencias se muestran de forma neutra.",
                     "La planificación se puede desactivar. Los turnos existentes se conservan. El reloj, el acceso por QR y las tareas siguen disponibles.",
-                    "Imprimir abre el periodo visible en A4 horizontal."
+                    "Imprimir abre el periodo visible en A4 horizontal.",
+                    "El cuadrante se reconoce por el icono de cuadrante junto al título."
                 ]
             },
             {
@@ -182,7 +187,7 @@
                     "Avisos nuevos y tareas abiertas. Con Time: quién está presente ahora.",
                     "Un aviso si alguien ficha durante vacaciones, recup, un festivo, una baja u Otro. Solicitudes abiertas de vacaciones, recup y Otro.",
                     "Ejecutores nuevos que acaba de crear un jefe de equipo, hasta que la administración los guarda o los desactiva. Briefings e informes. Las organizaciones nuevas eligen aquí una configuración de inicio.",
-                    "Un administrador vincula aquí un reloj de fichar, una pantalla de local o una cámara. Una empleada hace lo mismo, solo en sus sedes. Primero la sede, luego la unit. Si la sede aún no tiene un Clock Point, se crea. Después un código. En un reloj de fichar o una pantalla de local, el técnico lo escribe en la pantalla. En una cámara, envía el código a la cámara conectada a este ordenador, porque no tiene pantalla. La confirmación es en la misma ventana. Un superuser define el wifi de una cámara registrada en Editar, en Plataforma → Dispositivos. Elige el nombre de la red en la lista que ve la cámara. Junto a Editar prueba la cámara por wifi: una foto, una imagen fija o tres fotos si ve un rostro.  Con Tarjeta trae las fotos de la tarjeta SD por wifi. Con Bluetooth, un minuto encendido, la pantalla da su wifi a la cámara. El wifi que escribe en la pantalla pasa a la cámara de la misma caja. Si confirma la pantalla, la cámara queda vinculada también. Una cámara nueva ocupa el lugar de la anterior."
+                    "Con Añadir un dispositivo, un administrador vincula un reloj de fichar o una pantalla de local. Una empleada hace lo mismo para sus ubicaciones, siempre que el administrador permita gestionar pantallas. Primero la ubicación, luego la unidad o el Clock Point; si la ubicación aún no tiene Clock Point, se crea. Después el técnico teclea el código en la pantalla y la confirmación llega en la misma ventana. Si hay una cámara en la caja (Trace), se vincula a la vez."
                 ]
             },
             {
@@ -298,12 +303,23 @@
             {
                 "title": "Sense",
                 "body": "Sense es el reloj de fichar con registro horario y clima interior. Las mediciones aparecen en WinProx. Puede consultar un periodo y descargarlo. En Sense elige el idioma de las palabras en la pantalla. Por defecto, el personal ve las mediciones de sus sedes y configura allí las pantallas. El administrador puede desactivarlo en Ajustes.",
+                "items": [
+                    "Sense se activa en los ajustes de la pantalla, una vez vinculada. Allí también se fijan los límites.",
+                    "Un local o un Clock Point aparece en la pantalla de inicio cuando una medición queda fuera de los límites: demasiado frío, demasiado calor, demasiada humedad, demasiado seco, CO₂ o calidad del aire. Tras 12 horas sin una nueva medición, la tarjeta desaparece.",
+                    "En la lista de mediciones elige ubicación, pantalla y periodo, y filtra por alarmas. Una cifra fuera de los límites aparece en negrita y en rojo. La lista se descarga en Excel."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "Más sobre Sense"
             },
             {
                 "title": "Trace",
-                "body": "Trace es el reloj de fichar con registro horario, clima interior y una foto según los parámetros definidos.",
+                "body": "Trace es el reloj de fichar con registro horario, clima interior y una cámara en la misma caja.",
+                "items": [
+                    "La cámara se vincula a la vez cuando usted confirma la pantalla. Recibe el wifi de la pantalla.",
+                    "Hace fotos dentro del horario de la pantalla, cuando alguien entra en el encuadre. Sin vídeo ni imagen en directo.",
+                    "En Ubicaciones → Cámaras elige una cámara, un día y, si quiere, una hora. Las fotos aparecen una junto a otra por día; haga clic y pase con las flechas.",
+                    "Por defecto, solo un administrador ve las fotos. Puede dejar que los empleados vean las imágenes de sus ubicaciones. Borrar sigue siendo cosa del administrador. Las fotos se conservan una semana."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "Más sobre Trace"
             },
@@ -354,7 +370,8 @@
                     "Ejecutor: el trabajo vía Clock Point y los QR, sin un acceso de administración ordinario.",
                     "Jefe de equipo: gestionar ejecutores, liberar su icono y hacer fotos vía Clock Point.",
                     "Administradores y empleados entran con correo y una contraseña larga que no aparece en filtraciones conocidas, o con Microsoft. Un administrador activa o desactiva el acceso con el teléfono en los ajustes de la organización. El correo debe corresponder a una cuenta WinProx existente.",
-                    "Los ejecutores usan Clock Point con su nombre e icono. Otro software se conecta con claves API, no con el acceso ordinario."
+                    "Los ejecutores usan Clock Point con su nombre e icono. Otro software se conecta con claves API, no con el acceso ordinario.",
+                    "En Ajustes → Su organización, un administrador decide qué más pueden hacer los empleados: gestionar ubicaciones, ver la presencia en otras ubicaciones, ver las mediciones de Sense, vincular y configurar pantallas y ver las imágenes de las cámaras. Siempre solo para sus propias ubicaciones."
                 ]
             },
             {

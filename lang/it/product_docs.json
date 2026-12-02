@@ -48,7 +48,7 @@
                     "Gestire segnalazioni, compiti e giri di ispezione.",
                     "Gestire sedi, team, persone e unità.",
                     "La registrazione ONSS/CIAO si può attivare nelle impostazioni. Le visite GPS facoltative collegano una visita a un luogo.",
-                    "Album foto facoltativo: gli esecutori scattano foto sul QR dell'unità. La sede e il nome dell'unità sono indicati. Nella foto stessa, in basso, compaiono data, ora, esecutore, unità e nome dell'organizzazione. Le invia da Album foto. I file vengono cancellati dopo una settimana. Si attiva in Impostazioni, sotto La sua organizzazione. Per esempio: in un asilo nido, le educatrici scattano foto dei bambini e le inviano ai genitori.",
+                    "Album foto facoltativo per locale: gli esecutori scattano foto e lei le inoltra o le scarica, per esempio da un asilo nido ai genitori. Vedi Album foto per unità.",
                     "L’esecutore mette prima WinProx sulla schermata Home (logo con più). Poi compare Attiva le notifiche push. Dopo Consenti il pulsante sparisce subito. Se rifiuta o sono bloccati, Avvisi disattivati resta visibile con i passaggi nelle impostazioni del telefono; dopo la correzione l’app controlla di nuovo. Poi può comparire un avviso se cambia un turno, ferie o recupero sono approvati, un documento o una comunicazione è pronto, o risulta ancora in servizio dopo il turno. Anche per una nuova attività per lui o il suo team, una volta al mattino per le attività ricorrenti, e se ferie o recupero vengono rifiutati. Su iPhone solo dall’icona sulla schermata Home.",
                     "Tre versioni: Time, Sense e Trace."
                 ],
@@ -110,7 +110,11 @@
                     "Uno schermo timbratrice facoltativo mostra un QR che cambia da solo. Si collega con un codice monouso e una conferma. Il numero di serie del display viene inviato e salvato con l’associazione. Se è in inventario vedi quello dell’adesivo; altrimenti il MAC tecnico.",
                     "Si sceglie quando lo schermo è acceso, per esempio dalle 06:00 alle 19:00. Fuori orario può restare spento o mostrare una schermata di riposo: foto, un orologio a lancette, un orologio a palette, Sense o uno schermo nero. Scorri verso sinistra sul codice QR per vedere Sense per cinque secondi. Il suono si attiva o disattiva per ogni schermo. Sotto Sense si sceglie la lingua delle parole sullo schermo. Le foto senza la casella restano su quell’orologio. Con Mostra su tutti gli schermi attivo prima di scegliere la foto, quella foto entra in un unico insieme condiviso. Gli altri orologi mostrano quell’insieme quando il salvaschermo è impostato sulle foto. Prima le foto proprie, poi quelle condivise. Uno schermo mostra al massimo 12 foto.",
                     "Senza smartphone: toccare lo schermo, cercare il nome per lettere; con turno aperto scegliere pausa o uscita, poi il PIN personale di quattro cifre. Chi non ha ancora un PIN lo sceglie sul posto, due volte. Sotto Uscita si cambia quel PIN: prima quello attuale, poi il nuovo due volte.",
-                    "Dopo due tentativi errati, quell’esecutore resta bloccato un minuto."
+                    "Dopo due tentativi errati, quell’esecutore resta bloccato un minuto.",
+                    "Un Clock Point può essere collegato a un locale. Dopo la scansione, l’esecutore può allora scattare anche foto per l’album di quel locale.",
+                    "Uno schermo timbrature può stare anche in un locale senza Clock Point. Mostra allora il QR di segnalazione di quel locale. Orari, suono e schermo di riposo si impostano non appena lo schermo è associato.",
+                    "PIN, accesso con impronta digitale e lista di evacuazione sono attivi per impostazione predefinita. Si disattivano in Impostazioni, alla voce Sicurezza marcatura.",
+                    "Il link di accesso di un Clock Point si può condividere anche via WhatsApp."
                 ]
             },
             {
@@ -131,7 +135,8 @@
                     "Su Clock Point le persone vedono solo i propri turni pubblicati di quel mese. Dopo una pubblicazione o una modifica successiva compare un segno.",
                     "Un turno di team è facoltativo. Le persone vedono allora i turni settimanali pubblicati dei colleghi nella propria sede, da oggi in poi (niente giorni passati). Le assenze compaiono in modo neutro.",
                     "La pianificazione si può disattivare. I turni esistenti restano salvati. Timbratrice, accesso QR e compiti restano disponibili.",
-                    "La stampa apre il periodo visibile in A4 orizzontale."
+                    "La stampa apre il periodo visibile in A4 orizzontale.",
+                    "Il piano turni si riconosce dall’icona dei turni accanto al titolo."
                 ]
             },
             {
@@ -182,7 +187,7 @@
                     "Segnalazioni nuove e compiti aperti. Con Time: chi è presente adesso.",
                     "Un avviso se qualcuno timbra durante ferie, recupero, un festivo, una malattia o Altro. Richieste aperte di ferie, recupero e Altro.",
                     "Nuovi esecutori appena creati da un caposquadra, finché la gestione li salva o li disattiva. Briefing e rapporti. Le organizzazioni nuove scelgono qui una configurazione di partenza.",
-                    "Un amministratore collega qui una timbratrice, uno schermo di locale o una telecamera. Una collaboratrice fa lo stesso, solo per le sue sedi. Prima la sede, poi la unit. Se la sede non ha ancora un Clock Point, viene creato. Poi un codice. Su una timbratrice o uno schermo di locale, il tecnico lo digita sullo schermo. Per una telecamera, inviate il codice alla telecamera collegata a questo computer, perché non ha uno schermo. La conferma è nella stessa finestra. Un superuser imposta il Wi-Fi di una telecamera registrata in Modifica, in Piattaforma → Dispositivi. Sceglie il nome della rete dall'elenco che la telecamera vede. Accanto a Modifica prova la telecamera via Wi-Fi: una foto, un fermo immagine o tre foto se vede un volto.  Con Scheda recupera le foto della scheda SD via Wi-Fi. Con Bluetooth, acceso un minuto, lo schermo dà il suo Wi-Fi alla telecamera. Il Wi-Fi inserito sullo schermo va cifrato via Bluetooth alla telecamera nella stessa scatola. Quando conferma lo schermo, la telecamera si collega da sola allo stesso Clock Point. Un'altra telecamera non può semplicemente sostituire una telecamera collegata. Le sue foto vanno subito a WinProx, cifrate. Solo un amministratore può vederle, ciò viene registrato, e restano una settimana. Fuori dagli orari dello schermo la telecamera non scatta foto."
+                    "Con Aggiungi un dispositivo un amministratore associa una timbratrice o uno schermo di locale. Una collaboratrice fa lo stesso per le sue sedi, purché l’amministratore consenta la gestione degli schermi. Prima la sede, poi l’unità o il Clock Point; se la sede non ha ancora un Clock Point, viene creato. Poi il tecnico digita il codice sullo schermo e la conferma arriva nella stessa finestra. Se nella scatola c’è una telecamera (Trace), si associa insieme allo schermo."
                 ]
             },
             {
@@ -298,12 +303,23 @@
             {
                 "title": "Sense",
                 "body": "Sense è il timbratore con rilevazione ore e clima interno. Le misure compaiono in WinProx. Può consultare un periodo e scaricarlo. Sotto Sense si sceglie la lingua delle parole sullo schermo. Per impostazione predefinita, i dipendenti vedono le misurazioni delle loro sedi e vi configurano gli schermi. L'amministratore può disattivarlo in Impostazioni.",
+                "items": [
+                    "Sense si attiva nelle impostazioni dello schermo, dopo l’associazione. Lì si impostano anche le soglie.",
+                    "Un locale o un Clock Point compare nella schermata iniziale quando una misura è fuori soglia: troppo freddo, troppo caldo, troppo umido, troppo secco, CO₂ o qualità dell’aria. Dopo 12 ore senza una nuova misura, la scheda scompare.",
+                    "Nell’elenco delle misure si scelgono sede, schermo e periodo e si filtra sugli allarmi. Un valore fuori soglia è in grassetto e rosso. L’elenco si scarica in Excel."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "Altro su Sense"
             },
             {
                 "title": "Trace",
-                "body": "Trace è il timbratore con rilevazione ore, clima interno e una foto secondo i parametri impostati.",
+                "body": "Trace è il timbratore con rilevazione ore, clima interno e una telecamera nella stessa scatola.",
+                "items": [
+                    "La telecamera si associa insieme quando lei conferma lo schermo. Riceve il Wi‑Fi dallo schermo.",
+                    "Scatta foto negli orari dello schermo, quando qualcuno entra nell’inquadratura. Niente video e niente immagini in diretta.",
+                    "In Sedi → Telecamere si scelgono una telecamera, un giorno ed eventualmente un’ora. Le foto sono affiancate per giorno; clicchi e scorra con le frecce.",
+                    "Per impostazione predefinita solo un amministratore vede le foto. Può consentire ai collaboratori di vedere le immagini delle loro sedi. L’eliminazione resta all’amministratore. Le foto restano una settimana."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "Altro su Trace"
             },
@@ -354,7 +370,8 @@
                     "Esecutore: il lavoro tramite Clock Point e i QR, senza un accesso di gestione ordinario.",
                     "Caposquadra: gestire gli esecutori, liberare la loro icona e fare foto tramite Clock Point.",
                     "Amministratori e collaboratori accedono con e-mail e una password lunga che non compare in fughe note, o con Microsoft. Un amministratore attiva o disattiva l’accesso con il telefono nelle impostazioni dell’organizzazione. L’indirizzo e-mail deve appartenere a un account WinProx esistente.",
-                    "Gli esecutori usano Clock Point con nome e icona. Altro software si collega con chiavi API, non con l’accesso ordinario."
+                    "Gli esecutori usano Clock Point con nome e icona. Altro software si collega con chiavi API, non con l’accesso ordinario.",
+                    "In Impostazioni → La sua organizzazione un amministratore decide cos’altro possono fare i collaboratori: gestire le sedi, vedere le presenze di altre sedi, vedere le misure di Sense, associare e configurare gli schermi e vedere le immagini delle telecamere. Sempre solo per le proprie sedi."
                 ]
             },
             {

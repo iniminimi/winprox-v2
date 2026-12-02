@@ -7,7 +7,7 @@ it('toont de features-overzicht pagina publiek per locale', function () {
     $this->get(route('product.features', ['locale' => 'nl']))
         ->assertOk()
         ->assertSee(__('product_docs.documents.features.label', [], 'nl'), false)
-        ->assertSee('Verlof en recup', false)
+        ->assertSee('Verlof en afwezigheid', false)
         ->assertSee('Vervanging zoeken', false)
         ->assertSee('teamrooster', false)
         ->assertSee('minimumbezetting', false)

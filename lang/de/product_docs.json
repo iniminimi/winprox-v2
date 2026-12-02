@@ -48,7 +48,7 @@
                     "Meldungen, Aufgaben und Inspektionsrunden verwalten.",
                     "Standorte, Teams, Personen und Units verwalten.",
                     "Die RSZ/CIAO-Meldung kann in den Einstellungen aktiviert werden. Optionale GPS-Arbeitsbesuche verknüpfen einen Besuch mit einem Ort.",
-                    "Optionales Fotoalbum: Ausführende machen Fotos über den QR-Code der Einheit. Standort und Name stehen dabei. Im Foto selbst stehen unten Datum, Uhrzeit, Ausführender, Einheit und Organisationsname. Sie mailen sie aus dem Fotoalbum. Die Dateien werden nach einer Woche gelöscht. Sie schalten es unter Einstellungen, Ihre Organisation, ein. Zum Beispiel: in einer Kita machen Betreuerinnen Fotos von den Kindern und schicken sie an die Eltern.",
+                    "Optionales Fotoalbum pro Raum: Ausführende machen Fotos, und Sie leiten sie weiter oder laden sie herunter, zum Beispiel von einer Kita an die Eltern. Siehe Fotoalbum pro Einheit.",
                     "Die ausführende Person legt WinProx zuerst auf den Startbildschirm (Logo mit Plus). Danach erscheint Push-Mitteilungen einschalten. Nach Erlauben verschwindet die Schaltfläche sofort. Bei Ablehnung oder Sperre bleibt Mitteilungen sind aus mit Schritten in den Telefoneinstellungen sichtbar; nach der Korrektur prüft die App erneut. Danach kann ein Hinweis erscheinen, wenn sich eine Schicht ändert, Urlaub oder Ausgleich genehmigt ist, ein Dokument oder eine Mitteilung bereitliegt, oder nach Schichtende noch eingestempelt ist. Auch bei einer neuen Aufgabe für die Person oder ihr Team, einmal morgens für wiederkehrende Aufgaben und wenn Urlaub oder Ausgleich abgelehnt wird. Auf dem iPhone nur über das Symbol auf dem Startbildschirm.",
                     "Drei Ausführungen: Time, Sense und Trace."
                 ],
@@ -110,7 +110,11 @@
                     "Ein optionales Stempeldisplay zeigt einen QR-Code, der von selbst wechselt. Sie koppeln das Display mit einem Einmalcode und einer Bestätigung. Die Display-Seriennummer wird mit der Kopplung gesendet und gespeichert. Steht das Gerät im Inventar, sehen Sie die Aufkleber-Seriennummer; sonst die technische MAC.",
                     "Sie wählen, wann das Display an ist, zum Beispiel von 06:00 bis 19:00. Außerhalb kann es aus bleiben oder einen Ruhebildschirm zeigen: Fotos, eine Zeigeruhr, eine Flip-Uhr, Sense oder einen schwarzen Bildschirm. Wischen Sie auf dem QR-Code nach links, um Sense fünf Sekunden zu sehen. Den Ton schalten Sie pro Display ein oder aus. Unter Sense wählen Sie die Sprache der Wörter auf dem Display. Fotos ohne Häkchen bleiben bei dieser Uhr. Mit Auf allen Bildschirmen zeigen, aktiviert bevor Sie das Foto wählen, kommt das Foto in eine gemeinsame Sammlung. Die anderen Stechuhren zeigen diese Sammlung, wenn ihr Bildschirmschoner auf Fotos steht. Eigene Fotos kommen zuerst, danach die gemeinsamen. Ein Bildschirm zeigt höchstens 12 Fotos.",
                     "Ohne Smartphone: Display antippen, den Vornamen über Buchstaben suchen; bei offener Schicht Pause oder Ausstempeln wählen, dann die persönliche vierstellige PIN. Wer noch keine PIN hat, wählt sie vor Ort, zweimal. Unter Ausstempeln ändern Sie diese PIN: zuerst die aktuelle, dann die neue zweimal.",
-                    "Nach zwei Fehlversuchen ist dieser Ausführende eine Minute gesperrt."
+                    "Nach zwei Fehlversuchen ist dieser Ausführende eine Minute gesperrt.",
+                    "Ein Clock Point kann mit einem Raum verknüpft sein. Nach dem Scannen macht ein Ausführender dann auch Fotos für das Fotoalbum dieses Raums.",
+                    "Ein Stempeldisplay kann auch in einem Raum ohne Clock Point hängen. Es zeigt dann den Melde-QR dieses Raums. Zeiten, Ton und Ruhebildschirm stellen Sie ein, sobald das Display gekoppelt ist.",
+                    "PIN, Anmeldung per Fingerabdruck und die Evakuierungsliste sind standardmäßig aktiv. Sie schalten sie unter Einstellungen bei Stempeluhr-Sicherheit aus.",
+                    "Den Anmeldelink eines Clock Points teilen Sie auch über WhatsApp."
                 ]
             },
             {
@@ -131,7 +135,8 @@
                     "Am Clock Point sehen Mitarbeitende nur ihre eigenen veröffentlichten Schichten dieses Monats. Nach einer Veröffentlichung oder einer späteren Änderung erscheint ein Hinweis.",
                     "Ein Teamdienstplan ist optional. Mitarbeitende sehen dann die veröffentlichten Wochenschichten der Kolleginnen und Kollegen am eigenen Standort, ab heute (keine vergangenen Tage). Abwesenheiten stehen dort neutral.",
                     "Die Planungsfunktion kann ausgeschaltet werden. Bestehende Schichten bleiben gespeichert. Stempeluhr, QR-Anmeldung und Aufgaben bleiben verfügbar.",
-                    "Drucken öffnet den sichtbaren Zeitraum auf Querformat A4."
+                    "Drucken öffnet den sichtbaren Zeitraum auf Querformat A4.",
+                    "Den Dienstplan erkennen Sie am Dienstplan-Symbol beim Titel."
                 ]
             },
             {
@@ -182,7 +187,7 @@
                     "Neue Meldungen und offene Aufgaben. Mit Time: wer jetzt anwesend ist.",
                     "Eine Warnung, wenn jemand während Urlaub, Ausgleich, einem Feiertag, Krankheit oder Sonstige einstempelt. Offene Urlaubs-, Ausgleichs- und Sonstige-Anträge.",
                     "Neue Ausführende, die ein Teamleiter gerade angelegt hat, bis die Verwaltung sie speichert oder deaktiviert. Briefings und Berichte. Neue Organisationen wählen hier eine Startkonfiguration.",
-                    "Ein Administrator verbindet hier eine Stechuhr, einen Raumbildschirm oder eine Kamera. Eine Mitarbeiterin tut dasselbe, nur für ihre Standorte. Zuerst der Standort, dann die Unit. Hat der Standort noch keinen Clock Point, wird dieser angelegt. Danach ein Code. An einer Stechuhr oder einem Raumbildschirm gibt der Techniker ihn auf dem Bildschirm ein. Bei einer Kamera senden Sie den Code an die Kamera an diesem Computer, denn sie hat keinen Bildschirm. Die Bestätigung folgt im selben Fenster. Ein Superuser legt das WLAN einer registrierten Kamera unter Bearbeiten bei Plattform → Geräte fest. Er wählt den Netznamen aus der Liste, die die Kamera sieht. Neben Bearbeiten testet er die Kamera über WLAN: ein Foto, ein Standbild oder drei Fotos, wenn sie ein Gesicht sieht.  Mit Karte holt er die Fotos der SD-Karte über WLAN. Mit Bluetooth, eine Minute an, gibt der Bildschirm sein WLAN an die Kamera. WLAN, das Sie auf dem Bildschirm eingeben, geht an die Kamera in derselben Box. Bestätigen Sie den Bildschirm, wird die Kamera mitgekoppelt. Eine neue Kamera nimmt den Platz der vorigen ein."
+                    "Mit Gerät hinzufügen koppelt ein Administrator eine Stempeluhr oder ein Raumdisplay. Eine Mitarbeiterin macht dasselbe für ihre Standorte, solange der Administrator die Display-Verwaltung erlaubt. Zuerst der Standort, dann die Einheit oder der Clock Point; hat der Standort noch keinen Clock Point, wird er angelegt. Danach tippt der Techniker den Code am Display ein, und die Bestätigung folgt im selben Fenster. Ist eine Kamera im Gehäuse (Trace), wird sie mitgekoppelt."
                 ]
             },
             {
@@ -298,12 +303,23 @@
             {
                 "title": "Sense",
                 "body": "Sense ist die Stechuhr mit Zeiterfassung und Raumklima. Die Messwerte erscheinen in WinProx. Sie rufen einen Zeitraum ab und laden ihn herunter. Unter Sense wählen Sie die Sprache der Wörter auf dem Display. Standardmäßig sehen Mitarbeitende die Messwerte ihrer Standorte und richten dort Bildschirme ein. Der Administrator kann das unter Einstellungen ausschalten.",
+                "items": [
+                    "Sense schalten Sie in den Display-Einstellungen ein, sobald das Display gekoppelt ist. Dort legen Sie auch die Grenzwerte fest.",
+                    "Ein Raum oder Clock Point erscheint auf der Startseite, wenn ein Messwert außerhalb der Grenzen liegt: zu kalt, zu warm, zu feucht, zu trocken, CO₂ oder Luftqualität. Nach 12 Stunden ohne neuen Messwert verschwindet die Karte.",
+                    "In der Messwertliste wählen Sie Standort, Display und Zeitraum und filtern nach Alarmen. Ein Wert außerhalb der Grenzen steht fett und rot. Die Liste laden Sie als Excel herunter."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "Mehr über Sense"
             },
             {
                 "title": "Trace",
-                "body": "Trace ist die Stechuhr mit Zeiterfassung, Raumklima und einem Foto nach den festgelegten Parametern.",
+                "body": "Trace ist die Stechuhr mit Zeiterfassung, Raumklima und einer Kamera im selben Gehäuse.",
+                "items": [
+                    "Die Kamera wird mitgekoppelt, wenn Sie das Display bestätigen. Sie erhält das WLAN vom Display.",
+                    "Sie fotografiert innerhalb der Display-Zeiten, wenn jemand ins Bild kommt. Kein Video und kein Livebild.",
+                    "Unter Standorte → Kameras wählen Sie eine Kamera, einen Tag und optional eine Stunde. Die Fotos stehen pro Tag nebeneinander; klicken und mit den Pfeilen blättern.",
+                    "Standardmäßig sieht nur ein Administrator die Fotos. Sie können Mitarbeitende die Bilder ihrer Standorte sehen lassen. Löschen bleibt dem Administrator vorbehalten. Die Fotos bleiben eine Woche."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "Mehr über Trace"
             },
@@ -354,7 +370,8 @@
                     "Ausführender: die Arbeit über Clock Point und die QR-Codes, ohne gewöhnliche Verwaltungsanmeldung.",
                     "Teamleiter: Ausführende verwalten, ihr Symbol freigeben und über Clock Point Fotos aufnehmen.",
                     "Verwaltung und Mitarbeitende melden sich mit E-Mail und einem langen Passwort an, das nicht in bekannten Leaks steht, oder über Microsoft. Ein Administrator schaltet die Anmeldung mit dem Telefon in den Organisationseinstellungen ein oder aus. Die E-Mail-Adresse muss zu einem bestehenden WinProx-Konto gehören.",
-                    "Ausführende nutzen Clock Point mit Namen und Symbol. Andere Software verbindet sich mit API-Schlüsseln, nicht mit der gewöhnlichen Anmeldung."
+                    "Ausführende nutzen Clock Point mit Namen und Symbol. Andere Software verbindet sich mit API-Schlüsseln, nicht mit der gewöhnlichen Anmeldung.",
+                    "Unter Einstellungen → Ihre Organisation legt ein Administrator fest, was Mitarbeitende zusätzlich dürfen: Standorte verwalten, die Anwesenheit an anderen Standorten sehen, Sense-Messwerte sehen, Displays koppeln und einstellen sowie Kamerabilder ansehen. Immer nur für ihre eigenen Standorte."
                 ]
             },
             {

@@ -48,7 +48,7 @@
                     "Meldingen, taken en inspectierondes beheren.",
                     "Locaties, teams, medewerkers en units beheren.",
                     "De RSZ/CIAO-registratie kan via de instellingen worden geactiveerd. Optionele GPS-werkbezoeken koppelen een bezoek aan een locatie.",
-                    "Optioneel fotoalbum: uitvoerders maken foto's op de unit-QR. Locatie en unitnaam staan erbij. In de foto zelf staat onderaan datum, tijd, uitvoerder, unit en organisatienaam. U mailt ze vanuit Fotoalbum. De bestanden worden na een week gewist. U zet dit aan bij Instellingen, onder Je organisatie. Gebruik bijvoorbeeld: in een crèche nemen verzorgsters foto's van kindjes en sturen die door naar de ouders.",
+                    "Optioneel fotoalbum per lokaal: uitvoerders nemen foto's en u stuurt ze door of downloadt ze, bijvoorbeeld in een crèche naar de ouders. Zie Fotoalbum per unit.",
                     "De uitvoerder zet WinProx eerst op het startscherm (logo met plusje). Daarna verschijnt op de gsm de knop Pushmeldingen aanzetten. Na toestemming verdwijnt die knop meteen. Bij weigering of blokkering blijft Meldingen staan uit zichtbaar met stappen in de telefooninstellingen; na herstel controleert de app opnieuw. Daarna kan een melding verschijnen als een dienst wijzigt, verlof of recup is goedgekeurd, er een document of mededeling klaarstaat, of de uitvoerder na het einde van de dienst nog ingeklokt is. Ook bij een nieuwe taak voor hem of zijn team, één keer per ochtend voor wederkerende taken, en als verlof of recup geweigerd wordt. Op een iPhone werkt dat alleen vanuit het startscherm-icoon.",
                     "Drie uitvoeringen: Time, Sense en Trace."
                 ],
@@ -110,7 +110,11 @@
                     "Het serienummer van het scherm wordt meegezonden en bewaard bij de koppeling. Als het toestel in de inventaris staat, zie je het sticker-serienummer; anders de technische MAC.",
                     "U kiest wanneer het scherm aanstaat, bijvoorbeeld van 06:00 tot 19:00. Daarbuiten kan het uit, of een rustscherm tonen: foto’s, een wijzerklok, een flipklok, Sense of een zwart scherm. Op de QR veegt u naar links om Sense vijf seconden te zien. Het geluid van het scherm zet u per klokscherm aan of uit. Onder Sense kiest u de taal van de woorden op het scherm. Foto’s zonder vinkje blijven bij die klok. Met Toon op alle klokschermen, aangezet vóór u de foto kiest, komt die foto in één gedeelde set. Die set zien de andere prikklokken als hun screensaver op foto’s staat. Eigen foto’s gaan eerst, daarna de gedeelde. Een scherm toont hooguit 12 foto’s.",
                     "Zonder smartphone: tik op het scherm, zoek de voornaam via letters; bij een open dienst kies je pauze of uitklokken, daarna je pincode van vier cijfers. Wie nog geen code heeft, kiest die ter plaatse, twee keer. Onder Uitklokken wijzig je die code: eerst de huidige, daarna de nieuwe twee keer.",
-                    "Na twee foute pogingen is die uitvoerder één minuut geblokkeerd."
+                    "Na twee foute pogingen is die uitvoerder één minuut geblokkeerd.",
+                    "Een Clock Point kan aan een lokaal hangen. Een uitvoerder neemt dan na het scannen ook foto's voor het fotoalbum van dat lokaal.",
+                    "Een klokscherm kan ook in een lokaal zonder Clock Point hangen. Het toont dan de meld-QR van dat lokaal. Uren, geluid en rustscherm stelt u in zodra het scherm gekoppeld is.",
+                    "Pincode, aanmelden met vingerafdruk en de evacuatielijst staan standaard aan. U zet ze uit onder Instellingen, bij Prikklok-beveiliging.",
+                    "De aanmeldlink van een Clock Point deelt u ook via WhatsApp."
                 ]
             },
             {
@@ -131,7 +135,8 @@
                     "Medewerkers zien op Clock Point alleen hun eigen gepubliceerde diensten van die maand. Na een publicatie of een latere wijziging verschijnt een aanduiding.",
                     "Een teamrooster is optioneel. Medewerkers zien dan de gepubliceerde weekdiensten van collega’s op hun eigen locatie, vanaf vandaag (geen dagen in het verleden). Afwezigheden staan daar neutraal.",
                     "De planningsfunctie kan uit. Bestaande diensten blijven bewaard. De prikklok, de QR-aanmelding en de taken blijven beschikbaar.",
-                    "Afdrukken opent de zichtbare periode op liggend A4."
+                    "Afdrukken opent de zichtbare periode op liggend A4.",
+                    "Het uurrooster herkent u aan het roostericoon bij de titel."
                 ]
             },
             {
@@ -182,7 +187,7 @@
                     "Nieuwe meldingen en open taken. Met Time: wie er nu aanwezig is.",
                     "Een waarschuwing als iemand inklokt tijdens verlof, recup, een feestdag, ziekte of Andere. Openstaande verlof-, recup-, ziek- en Andere-aanvragen.",
                     "Nieuwe uitvoerders die een teamleader net aanmaakte, tot beheer ze opslaat of deactiveert. Briefings en rapporten. Nieuwe organisaties kiezen hier een startconfiguratie.",
-                    "Een beheerder koppelt hier een prikklok, een lokaalscherm of een camera. Een medewerker doet hetzelfde, alleen voor haar locaties. Eerst de locatie, dan de unit. Heeft de locatie nog geen Clock Point, dan wordt dat aangemaakt. Daarna een code. Bij een prikklok of een lokaalscherm tikt de technieker die in op het scherm. Bij een camera stuurt u de code naar de camera die aan deze computer hangt, want die heeft geen scherm. De bevestiging volgt in hetzelfde venster. Het wifinetwerk van een geregistreerde camera zet een superuser bij Bewerk op Platform → Toestellen. Hij kiest de netwerknaam uit de lijst die de camera ziet. Naast Bewerken test hij de camera via wifi: één foto, een stil beeld, of drie foto’s als ze een gezicht ziet.  Met Kaart haalt hij de foto’s van de SD-kaart via wifi op. Met Bluetooth, een minuut aan, geeft het scherm zijn wifi aan de camera. Wifi die u op het scherm intikt gaat versleuteld via Bluetooth naar de camera in dezelfde doos. Bevestigt u het scherm, dan koppelt de camera zich zelf aan hetzelfde Clock Point. Een andere camera vervangt een gekoppelde camera niet zomaar. Foto's van die camera gaan meteen versleuteld naar WinProx. Alleen een beheerder kan ze bekijken, dat wordt gelogd, en ze blijven een week. Buiten de schermuren fotografeert de camera niet."
+                    "Met Toestel toevoegen koppelt een beheerder een prikklok of een lokaalscherm. Een medewerker doet hetzelfde voor haar locaties, zolang de beheerder schermbeheer toestaat. Eerst de locatie, dan de unit of het Clock Point; heeft de locatie nog geen Clock Point, dan wordt dat aangemaakt. Daarna tikt de technieker de code in op het scherm, en de bevestiging volgt in hetzelfde venster. Zit er een camera in de doos (Trace), dan koppelt die zich mee."
                 ]
             },
             {
@@ -298,12 +303,23 @@
             {
                 "title": "Sense",
                 "body": "Sense is de prikklok met tijdregistratie en binnenklimaat. De metingen verschijnen in WinProx. U vraagt een periode op en downloadt ze. Onder Sense kiest u de taal van de woorden op het scherm. Standaard zien medewerkers de metingen van hun locaties en stellen ze er schermen in. De beheerder kan dat uitzetten onder Instellingen.",
+                "items": [
+                    "Sense zet u aan bij de scherminstellingen, nadat het scherm gekoppeld is. Daar stelt u ook de grenzen in.",
+                    "Op het beginscherm verschijnt een lokaal of Clock Point als een meting buiten de grens ligt: te koud, te warm, te vochtig, te droog, CO₂ of luchtkwaliteit. Na 12 uur zonder nieuwe meting verdwijnt die kaart.",
+                    "In de lijst met metingen kiest u locatie, scherm en periode, en filtert u op alarmen. Een cijfer buiten de grens staat vet en rood. U downloadt de lijst als Excel."
+                ],
                 "link_route": "clock.sense",
                 "link_label": "Meer over Sense"
             },
             {
                 "title": "Trace",
-                "body": "Trace is de prikklok met tijdregistratie, binnenklimaat en een foto volgens de ingestelde parameters.",
+                "body": "Trace is de prikklok met tijdregistratie, binnenklimaat en een camera in dezelfde doos.",
+                "items": [
+                    "De camera koppelt zich mee wanneer u het scherm bevestigt. Ze krijgt de wifi van het scherm.",
+                    "Ze fotografeert binnen de schermuren, wanneer er iemand in beeld komt. Geen video en geen livebeeld.",
+                    "Onder Plaatsen → Camera's kiest u een camera, een dag en eventueel een uur. De foto's staan per dag naast elkaar; klik en blader met de pijltjes.",
+                    "Standaard ziet alleen een beheerder de foto's. U kunt medewerkers de beelden van hun locaties laten zien. Wissen blijft voor de beheerder. De foto's blijven een week."
+                ],
                 "link_route": "clock.trace",
                 "link_label": "Meer over Trace"
             },
@@ -354,7 +370,8 @@
                     "Uitvoerder: het werk via Clock Point en de QR-codes, zonder gewone beheerlogin.",
                     "Teamleader: uitvoerders beheren, hun icoon vrijgeven, en via Clock Point foto’s nemen.",
                     "Beheerders en medewerkers melden zich aan met e-mail en een lang wachtwoord dat niet in bekende lekken staat, of via Microsoft. Een beheerder zet aanmelden met de telefoon aan of uit bij de organisatie. Het e-mailadres moet bij een bestaand WinProx-account horen.",
-                    "Uitvoerders gebruiken Clock Point met hun naam en icoon. Andere software koppelt met API-sleutels, niet met de gewone login."
+                    "Uitvoerders gebruiken Clock Point met hun naam en icoon. Andere software koppelt met API-sleutels, niet met de gewone login.",
+                    "Onder Instellingen → Je organisatie bepaalt een beheerder wat medewerkers extra mogen: locaties beheren, de aanwezigheid van andere locaties zien, Sense-metingen zien, schermen koppelen en instellen, en camerabeelden bekijken. Altijd alleen voor hun eigen locaties."
                 ]
             },
             {
