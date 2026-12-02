@@ -17,6 +17,7 @@
         'camera' => 'images/icons/camera.png',
         'screens' => 'images/icons/screens.png',
         'schedule' => 'images/icons/schedule.png',
+        'absence' => 'images/icons/absence.png',
         'category' => 'images/icons/category.png',
         'backoffice' => 'images/icons/backoffice.png',
     ];

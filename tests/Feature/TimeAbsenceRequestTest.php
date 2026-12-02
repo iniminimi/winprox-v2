@@ -698,6 +698,7 @@ it('laat beheer een aanvraag goedkeuren zonder reden', function () {
 
     Livewire::actingAs($admin)
         ->test(AbsenceRequestsIndex::class)
+        ->assertSee('images/icons/absence.png', false)
         ->assertSee('Jan Janssen', false)
         ->assertSee('23-09-2026', false)
         ->assertDontSee('2026-09-23', false)
