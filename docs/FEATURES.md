@@ -1657,7 +1657,10 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   tot beheer of teamleader vrijgeeft. Geen knop **Aanmelden als andere medewerker**
   (ook niet bij icoon, PIN of blokkade). Op elk Clock Point-portaal staat het WinProx-icoon
   om de aanmeldlink op het startscherm van de gsm te zetten. Op Android tikt de uitvoerder
-  het icoon: Chrome zet WinProx op het startscherm. Op iPhone via Deel → Zet op beginscherm.
+  het icoon: Chrome zet WinProx op het startscherm. Na Installeren toont het portaal eerst
+  «Bezig met installeren…» (sluiten en op het icoon wachten); «Klaar!» pas bij het
+  browser-event `appinstalled`, niet bij de keuze in het installeervenster. Ook zo in het
+  OPS-portaal. Op iPhone via Deel → Zet op beginscherm.
   Het icoon opent `/time-portal/{tenant}`, dat doorverwijst naar de vaste aanmeldlink
   (`/cp/{qr_token}`), niet de sticker-URL en niet de draaiende scherm-QR. De service
   worker laat die doorverwijzing aan de browser over; volgt hij ze zelf, dan weigert Chrome

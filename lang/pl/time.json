@@ -192,6 +192,8 @@
             "help_push_examples": "Powiadomienie przychodzi na przykład, gdy zmienia się grafik, urlop lub odbiór zostaje zatwierdzony, jest nowy dokument albo zapomnieli Państwo o wyjściu.",
             "help_push_ios": "Na iPhonie powiadomienia działają tylko z ikony na ekranie głównym.",
             "open_title": "Gotowe!",
+            "installing_title": "Trwa instalacja…",
+            "installing_text": "Proszę zamknąć ten ekran i poczekać, aż ikona WinProx pojawi się na ekranie głównym. Może to chwilę potrwać. Następnie proszę otworzyć WinProx za pomocą tej ikony.",
             "open_text": "WinProx jest już na ekranie głównym. Proszę stuknąć ikonę, aby się zalogować. Nie trzeba w tym celu skanować kodu QR.",
             "open_apps": "Przy stałym zegarze wejście rejestruje się, skanując naklejkę albo ekran zegara."
         },

@@ -574,6 +574,8 @@
             "help_push_examples": "Vous recevez par exemple une alerte lorsque votre horaire change, un congé ou une récupération est approuvé, un nouveau document est prêt, ou vous avez oublié de pointer la sortie.",
             "help_push_ios": "Sur un iPhone, les alertes ne fonctionnent que via l’icône sur l’écran d’accueil.",
             "open_title": "C’est fait !",
+            "installing_title": "Installation en cours…",
+            "installing_text": "Fermez cet écran et attendez que l’icône WinProx apparaisse sur votre écran d’accueil. Cela peut prendre un moment. Ouvrez ensuite WinProx avec cette icône.",
             "open_text": "WinProx est maintenant sur votre écran d’accueil. Touchez l’icône pour vous connecter. Vous n’avez pas besoin de scanner un code QR pour cela.",
             "open_apps": "Sur une pointeuse fixe, vous pointez en scannant l’autocollant ou l’écran de la pointeuse."
         },

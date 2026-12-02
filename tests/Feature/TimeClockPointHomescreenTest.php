@@ -169,6 +169,42 @@ it('vertaalt de nieuwe meldingshulp in elke portaaltaal', function (string $loca
     expect(__('time.portal.push.blocked_android_chrome', [], $locale))->toContain('winprox.app');
 })->with(['nl', 'en', 'fr', 'de', 'es', 'it', 'pt', 'ro', 'pl']);
 
+it('toont na Installeren eerst een wachtscherm en pas na appinstalled Klaar', function () {
+    [, , $clockPoint] = homescreenClockPointSetup();
+
+    Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
+        ->assertSeeHtml('data-wp-pwa-open-installing')
+        ->assertSeeHtml('data-wp-pwa-open-done')
+        ->assertSee(__('time.portal.homescreen.installing_title'), false)
+        ->assertSee(__('time.portal.homescreen.installing_text'), false)
+        ->assertSee(__('time.portal.homescreen.open_title'), false);
+
+    $script = file_get_contents(resource_path('js/homescreen-shortcut.js'));
+    $accepted = substr_count($script, "if (choice.outcome === 'accepted') {\n            showInstallingScreen();");
+
+    // Klaar (en de installed-vlag) pas bij appinstalled, niet bij userChoice "accepted".
+    expect($accepted)->toBe(2)
+        ->and($script)->toContain("window.addEventListener('appinstalled'")
+        ->toContain("showOpenAppScreen('installing')")
+        ->toContain("showOpenAppScreen('done')")
+        ->not->toContain("markHomescreenInstalled();\n            showOpenAppScreen");
+});
+
+it('vertaalt het installeer-wachtscherm in elke portaaltaal', function (string $locale) {
+    foreach (['installing_title', 'installing_text'] as $key) {
+        $value = __('time.portal.homescreen.'.$key, [], $locale);
+        expect($value)->not->toBe('time.portal.homescreen.'.$key)->not->toBe('');
+    }
+    expect(__('time.portal.homescreen.installing_text', [], $locale))->toContain('WinProx');
+})->with(['nl', 'en', 'fr', 'de', 'es', 'it', 'pt', 'ro', 'pl']);
+
+it('vertaalt het OPS-installeer-wachtscherm in elke beheertaal', function (string $locale) {
+    foreach (['installing_title', 'installing_text'] as $key) {
+        $value = __('ops.homescreen.'.$key, [], $locale);
+        expect($value)->not->toBe('ops.homescreen.'.$key)->not->toBe('');
+    }
+})->with(['nl', 'en', 'fr', 'de', 'es', 'it']);
+
 it('levert een canoniek webmanifest per tenant', function () {
     [, , $clockPoint] = homescreenClockPointSetup();
     $home = route('public.time-portal.home', $clockPoint->tenant_id);

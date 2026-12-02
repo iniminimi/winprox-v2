@@ -9371,6 +9371,16 @@ html.wp-pwa-open-app .wp-pwa-open-screen {
     text-align: center;
 }
 
+/* Installeren loopt (Android) vs. echt geïnstalleerd (appinstalled). */
+.wp-pwa-open-screen__state {
+    width: 100%;
+}
+
+.wp-pwa-open-screen[data-wp-pwa-open-state='installing'] [data-wp-pwa-open-done],
+.wp-pwa-open-screen[data-wp-pwa-open-state='done'] [data-wp-pwa-open-installing] {
+    display: none;
+}
+
 /* Klokscherm-koppelcode (time.clock-displays) — groot intikbaar op het scherm. */
 .wp-display-code {
     margin: 0;

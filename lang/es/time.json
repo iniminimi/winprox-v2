@@ -574,6 +574,8 @@
             "help_push_examples": "Recibes un aviso, por ejemplo, cuando cambia tu horario, se aprueba un permiso o una compensación, hay un documento nuevo o has olvidado fichar la salida.",
             "help_push_ios": "En un iPhone los avisos solo funcionan desde el icono de la pantalla de inicio.",
             "open_title": "¡Listo!",
+            "installing_title": "Instalando…",
+            "installing_text": "Cierra esta pantalla y espera a que aparezca el icono de WinProx en tu pantalla de inicio. Puede tardar un poco. Después abre WinProx desde ese icono.",
             "open_text": "WinProx ya está en tu pantalla de inicio. Toca el icono para identificarte. No hace falta escanear un código QR para eso.",
             "open_apps": "En un reloj fijo fichas la entrada escaneando la pegatina o la pantalla del reloj."
         },

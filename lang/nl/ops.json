@@ -197,6 +197,8 @@
         "help_done": "WinProx OPS staat nu op je startscherm. Tik op het icoon om aan te melden.",
         "help_store": "Geen app uit de App Store of Google Play nodig.",
         "open_title": "Klaar!",
+        "installing_title": "Bezig met installeren…",
+        "installing_text": "Sluit dit scherm en wacht tot het WinProx OPS-icoon op je startscherm verschijnt. Dat kan even duren. Open WinProx OPS daarna via dat icoon.",
         "open_text": "WinProx OPS staat nu op je startscherm. Tik op het icoon om aan te melden."
     }
 }

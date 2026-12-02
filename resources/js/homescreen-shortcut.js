@@ -12,6 +12,9 @@ let deferredOpsPrompt = null;
 let homescreenCanInstall = false;
 let backofficeCanInstall = false;
 let opsCanInstall = false;
+// Android: "accepted" means the WebAPK is being built; only appinstalled means it is on the home screen.
+let installPending = false;
+let appInstalledThisPage = false;
 
 const INSTALLED_KEY = 'wp-pwa-installed';
 const BACKOFFICE_INSTALLED_KEY = 'wp-backoffice-pwa-installed';
@@ -50,12 +53,40 @@ function markHomescreenInstalled() {
     notifyHomescreenInstall();
 }
 
-function showOpenAppScreen() {
+function openAppScreenVisible() {
+    return document.documentElement.classList.contains('wp-pwa-open-app');
+}
+
+/** state: 'installing' (prompt accepted, icon not there yet) or 'done' (appinstalled). */
+function showOpenAppScreen(state) {
     if (isStandaloneDisplay()) {
         return;
     }
+    const screen = document.querySelector('.wp-pwa-open-screen');
+    if (screen) {
+        screen.setAttribute('data-wp-pwa-open-state', state);
+        const title = screen.querySelector(`[data-wp-pwa-open-${state}] h2`);
+        if (title?.id) {
+            screen.setAttribute('aria-labelledby', title.id);
+        }
+        screen.removeAttribute('hidden');
+    }
     document.documentElement.classList.add('wp-pwa-open-app');
-    document.querySelector('.wp-pwa-open-screen')?.removeAttribute('hidden');
+}
+
+function showInstallingScreen() {
+    installPending = true;
+    if (!appInstalledThisPage) {
+        showOpenAppScreen('installing');
+    }
+}
+
+function showInstalledScreen() {
+    appInstalledThisPage = true;
+    // The user already closed the "installing" screen as asked: do not pop it up again.
+    if (!installPending || openAppScreenVisible()) {
+        showOpenAppScreen('done');
+    }
 }
 
 function dismissOpenAppScreen() {
@@ -229,8 +260,7 @@ document.addEventListener('click', (event) => {
     promptEvent.prompt();
     promptEvent.userChoice.then((choice) => {
         if (choice.outcome === 'accepted') {
-            markHomescreenInstalled();
-            showOpenAppScreen();
+            showInstallingScreen();
         }
     }).catch(() => {});
 }, true);
@@ -249,8 +279,7 @@ document.addEventListener('click', (event) => {
     promptEvent.prompt();
     promptEvent.userChoice.then((choice) => {
         if (choice.outcome === 'accepted') {
-            markOpsInstalled();
-            showOpenAppScreen();
+            showInstallingScreen();
         }
     }).catch(() => {});
 }, true);
@@ -283,11 +312,11 @@ document.addEventListener('click', (event) => {
 window.addEventListener('appinstalled', () => {
     if (document.querySelector('[data-wp-homescreen-install]')) {
         markHomescreenInstalled();
-        showOpenAppScreen();
+        showInstalledScreen();
     }
     if (document.querySelector('[data-wp-ops-homescreen-install]')) {
         markOpsInstalled();
-        showOpenAppScreen();
+        showInstalledScreen();
     }
     if (document.querySelector('[data-wp-backoffice-install]')) {
         markBackofficeInstalled();
