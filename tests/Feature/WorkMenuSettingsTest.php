@@ -501,7 +501,7 @@ it('toont werkmenu-instellingen niet aan medewerkers', function () {
         ->assertDontSee('wire:submit="saveWorkMenuSettings"', false);
 });
 
-it('weigert nieuw inschakelen van bezoekersmeldingen op een unit wanneer werkmenu uit staat', function () {
+it('negeert nieuw inschakelen van bezoekersmeldingen op een unit wanneer werkmenu uit staat', function () {
     $tenant = Tenant::factory()->create([
         'work_menu_issues_tasks_enabled' => false,
     ]);
@@ -519,12 +519,12 @@ it('weigert nieuw inschakelen van bezoekersmeldingen op een unit wanneer werkmen
         ->call('openEditUnit', $unit->id)
         ->set('unitPublicReportsEnabled', true)
         ->call('saveUnit')
-        ->assertHasErrors(['unitPublicReportsEnabled']);
+        ->assertHasNoErrors();
 
     expect($unit->fresh()->public_reports_enabled)->toBeFalse();
 });
 
-it('weigert bezoekersmeldingen in bulk-aanmaak wanneer werkmenu uit staat', function () {
+it('maakt bulk-units zonder bezoekersmeldingen wanneer werkmenu uit staat', function () {
     $tenant = Tenant::factory()->create([
         'work_menu_issues_tasks_enabled' => false,
     ]);
@@ -538,9 +538,96 @@ it('weigert bezoekersmeldingen in bulk-aanmaak wanneer werkmenu uit staat', func
         ->set('bulkRanges', [['start' => '1', 'count' => 2, 'padding' => '', 'prefix' => '', 'suffix' => '']])
         ->set('bulkPublicReportsEnabled', true)
         ->call('createBulk')
-        ->assertHasErrors(['bulkPublicReportsEnabled']);
+        ->assertHasNoErrors();
 
-    expect(Unit::query()->where('location_id', $location->id)->count())->toBe(0);
+    $units = Unit::query()->where('location_id', $location->id)->get();
+    expect($units)->toHaveCount(2)
+        ->and($units->every(fn (Unit $unit) => ! $unit->public_reports_enabled))->toBeTrue();
+});
+
+it('verbergt de portaaloptie bezoekersmeldingen bij unit toevoegen wanneer werkmenu uit staat', function () {
+    $tenant = Tenant::factory()->create([
+        'work_menu_issues_tasks_enabled' => false,
+    ]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+
+    Livewire::actingAs($admin)
+        ->test(Show::class, ['location' => $location])
+        ->call('openCreateUnit')
+        ->assertSet('unitPublicReportsEnabled', false)
+        ->assertDontSee('wire:model.live="unitPublicReportsEnabled"', false)
+        ->set('unitName', 'Lokaal 1')
+        ->call('saveUnit')
+        ->assertHasNoErrors();
+
+    $unit = Unit::query()->where('location_id', $location->id)->where('name', 'Lokaal 1')->firstOrFail();
+    expect($unit->public_reports_enabled)->toBeFalse();
+});
+
+it('negeert een meegestuurde portaaloptie bezoekersmeldingen bij unit toevoegen wanneer werkmenu uit staat', function () {
+    $tenant = Tenant::factory()->create([
+        'work_menu_issues_tasks_enabled' => false,
+    ]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+
+    Livewire::actingAs($admin)
+        ->test(Show::class, ['location' => $location])
+        ->call('openCreateUnit')
+        ->set('unitName', 'Lokaal 2')
+        ->set('unitPublicReportsEnabled', true)
+        ->call('saveUnit')
+        ->assertHasNoErrors();
+
+    $unit = Unit::query()->where('location_id', $location->id)->where('name', 'Lokaal 2')->firstOrFail();
+    expect($unit->public_reports_enabled)->toBeFalse();
+});
+
+it('verbergt de portaaloptie bezoekersmeldingen bij unit bewerken wanneer werkmenu uit staat', function () {
+    $tenant = Tenant::factory()->create([
+        'work_menu_issues_tasks_enabled' => false,
+    ]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'public_reports_enabled' => false,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(Show::class, ['location' => $location])
+        ->call('openEditUnit', $unit->id)
+        ->assertDontSee('wire:model.live="unitPublicReportsEnabled"', false)
+        ->call('saveUnit')
+        ->assertHasNoErrors();
+
+    expect($unit->fresh()->public_reports_enabled)->toBeFalse();
+});
+
+it('toont en bewaart de portaaloptie bezoekersmeldingen bij unit toevoegen wanneer werkmenu aan staat', function () {
+    $tenant = Tenant::factory()->create([
+        'work_menu_issues_tasks_enabled' => true,
+    ]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+
+    Livewire::actingAs($admin)
+        ->test(Show::class, ['location' => $location])
+        ->call('openCreateUnit')
+        ->assertSet('unitPublicReportsEnabled', true)
+        ->assertSee('wire:model.live="unitPublicReportsEnabled"', false)
+        ->set('unitName', 'Lokaal 3')
+        ->call('saveUnit')
+        ->assertHasNoErrors();
+
+    $unit = Unit::query()->where('location_id', $location->id)->where('name', 'Lokaal 3')->firstOrFail();
+    expect($unit->public_reports_enabled)->toBeTrue();
 });
 
 it('weigert nieuw inschakelen van vorige meldingen op een categorie wanneer werkmenu uit staat', function () {

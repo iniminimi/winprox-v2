@@ -8,6 +8,7 @@ use App\Models\Location;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Support\Audit\AuditRecorder;
+use App\Support\Tenant\TenantWorkMenuAccess;
 use App\Support\Translation\LocaleSupport;
 use Illuminate\Support\Facades\Schema;
 
@@ -24,7 +25,8 @@ class CreateUnitAction
      */
     public function handle(Location $location, array $data, int $tenantId, ?int $actorUserId = null, bool $translate = true): Unit
     {
-        Tenant::query()->findOrFail($tenantId)->assertCanAddUnits(1);
+        $tenant = Tenant::query()->findOrFail($tenantId);
+        $tenant->assertCanAddUnits(1);
 
         $payload = [
             'tenant_id' => $tenantId,
@@ -33,9 +35,11 @@ class CreateUnitAction
             'description' => $data['description'] ?? null,
             'original_language' => LocaleSupport::normalize($data['original_language'] ?? null),
             'is_active' => true,
-            'public_reports_enabled' => array_key_exists('public_reports_enabled', $data)
-                ? (bool) $data['public_reports_enabled']
-                : true,
+            'public_reports_enabled' => TenantWorkMenuAccess::effectivePublicReportsFlag(
+                $tenant,
+                array_key_exists('public_reports_enabled', $data) ? (bool) $data['public_reports_enabled'] : true,
+                false,
+            ),
             'allow_reservations' => array_key_exists('allow_reservations', $data)
                 ? (bool) $data['allow_reservations']
                 : false,

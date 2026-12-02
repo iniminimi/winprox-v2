@@ -11,6 +11,7 @@ use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\UnitBulkBatch;
 use App\Support\Audit\AuditRecorder;
+use App\Support\Tenant\TenantWorkMenuAccess;
 use App\Support\Translation\LocaleSupport;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -205,7 +206,8 @@ class BulkCreateUnitsAction
             throw new InvalidArgumentException('names_exist');
         }
 
-        Tenant::query()->findOrFail($tenantId)->assertCanAddUnits($total);
+        $tenant = Tenant::query()->findOrFail($tenantId);
+        $tenant->assertCanAddUnits($total);
 
         $categoryId = isset($data['category_id']) && $data['category_id'] !== ''
             ? (int) $data['category_id']
@@ -230,9 +232,11 @@ class BulkCreateUnitsAction
             : false;
 
         $portal = [
-            'public_reports_enabled' => array_key_exists('public_reports_enabled', $data)
-                ? (bool) $data['public_reports_enabled']
-                : true,
+            'public_reports_enabled' => TenantWorkMenuAccess::effectivePublicReportsFlag(
+                $tenant,
+                array_key_exists('public_reports_enabled', $data) ? (bool) $data['public_reports_enabled'] : true,
+                false,
+            ),
             'allow_reservations' => array_key_exists('allow_reservations', $data)
                 ? (bool) $data['allow_reservations']
                 : false,

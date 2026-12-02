@@ -10,6 +10,7 @@ use App\Actions\UnitMeasurements\SyncUnitMeasureFieldsAction;
 use App\Enums\QrCodeStatus;
 use App\Models\Unit;
 use App\Support\Audit\AuditRecorder;
+use App\Support\Tenant\TenantWorkMenuAccess;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Schema;
 
@@ -53,7 +54,12 @@ class UpdateUnitAction
         }
 
         if (array_key_exists('public_reports_enabled', $data)) {
-            $payload['public_reports_enabled'] = (bool) $data['public_reports_enabled'];
+            $unit->loadMissing('tenant');
+            $payload['public_reports_enabled'] = TenantWorkMenuAccess::effectivePublicReportsFlag(
+                $unit->tenant,
+                (bool) $data['public_reports_enabled'],
+                (bool) $unit->public_reports_enabled,
+            );
         }
 
         if (array_key_exists('allow_reservations', $data)) {

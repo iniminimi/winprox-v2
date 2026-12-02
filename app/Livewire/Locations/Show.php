@@ -433,7 +433,7 @@ class Show extends Component
         $this->unitCategoryId = null;
         $this->unitCheckListId = null;
         $this->unitExternalId = '';
-        $this->unitPublicReportsEnabled = true;
+        $this->unitPublicReportsEnabled = $this->locationTenant()?->workMenuIssuesTasksEnabled() ?? true;
         $this->unitAllowReservations = false;
         $this->unitAllowUnitChecks = false;
         $this->unitAllowUnitMeasurements = false;
@@ -546,7 +546,7 @@ class Show extends Component
         $this->unitCategoryId = null;
         $this->unitCheckListId = null;
         $this->unitExternalId = '';
-        $this->unitPublicReportsEnabled = true;
+        $this->unitPublicReportsEnabled = $this->locationTenant()?->workMenuIssuesTasksEnabled() ?? true;
         $this->unitAllowReservations = false;
         $this->unitAllowUnitChecks = false;
         $this->unitAllowUnitMeasurements = false;
@@ -691,16 +691,6 @@ class Show extends Component
             : null;
 
         if ($tenant instanceof Tenant) {
-            if (! TenantWorkMenuAccess::mayEnableIssuesTasks(
-                $tenant,
-                (bool) $validated['unitPublicReportsEnabled'],
-                (bool) ($currentUnit?->public_reports_enabled ?? false),
-            )) {
-                $this->addError('unitPublicReportsEnabled', __('settings.work_menu.errors.issues_tasks_disabled'));
-
-                return;
-            }
-
             if (! TenantWorkMenuAccess::mayEnableReservations(
                 $tenant,
                 (bool) $validated['unitAllowReservations'],
@@ -1190,16 +1180,6 @@ class Show extends Component
 
         $tenant = $this->locationTenant();
         if ($tenant instanceof Tenant) {
-            if (! TenantWorkMenuAccess::mayEnableIssuesTasks(
-                $tenant,
-                (bool) $validated['bulkPublicReportsEnabled'],
-                false,
-            )) {
-                $this->addError('bulkPublicReportsEnabled', __('settings.work_menu.errors.issues_tasks_disabled'));
-
-                return;
-            }
-
             if (! TenantWorkMenuAccess::mayEnableReservations(
                 $tenant,
                 (bool) $validated['bulkAllowReservations'],

@@ -132,6 +132,16 @@ final class TenantWorkMenuAccess
     }
 
     /**
+     * Portaaloptie "bezoekers kunnen melden" zoals ze mag worden opgeslagen: staat
+     * "Meldingen & taken" uit, dan wordt een aanvraag om ze aan te zetten genegeerd
+     * (geen fout), uitzetten of ongewijzigd laten blijft altijd mogelijk.
+     */
+    public static function effectivePublicReportsFlag(?Tenant $tenant, bool $newValue, bool $currentValue): bool
+    {
+        return self::mayEnableIssuesTasks($tenant, $newValue, $currentValue) ? $newValue : $currentValue;
+    }
+
+    /**
      * Een checklist loskoppelen of ongewijzigd laten is altijd toegestaan.
      * Een (nieuwe) checklist koppelen vereist dat Checklists aan staat.
      */
