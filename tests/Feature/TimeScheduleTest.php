@@ -327,6 +327,7 @@ it('opent het uurrooster voor een admin', function () {
         ->get(route('time.schedule.index'))
         ->assertOk()
         ->assertSee('wp-roster-sheet', false)
+        ->assertSee('images/icons/schedule.png', false)
         ->assertSee(__('time.schedule.legend_button'), false)
         ->assertSee(__('time.schedule.prev_week'), false)
         ->assertSee(__('time.schedule.week_current', ['number' => now()->startOfWeek(Carbon::MONDAY)->isoWeek()]), false)
