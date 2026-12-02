@@ -92,6 +92,7 @@
             "categories_title": "Catégories",
             "categories_subtitle": "Sélectionnez les catégories auxquelles cette équipe a accès.",
             "categories_empty": "Il n'y a pas encore de catégories.",
+            "categories_admin_only": "Seul un administrateur peut lier des catégories à une équipe.",
             "clocks_all_locations": "Peut pointer partout (équipe volante)",
             "clocks_all_locations_hint": "Les exécutants de cette équipe apparaissent sur chaque pointeuse, quelle que soit l'affectation au site.",
             "required_break_minutes": "Pause minimale (minutes)",

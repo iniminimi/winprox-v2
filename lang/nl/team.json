@@ -92,6 +92,7 @@
             "categories_title": "Categorieën",
             "categories_subtitle": "Selecteer de categorieën waaraan dit team toegang heeft.",
             "categories_empty": "Er zijn nog geen categorieën.",
+            "categories_admin_only": "Alleen een beheerder kan categorieën aan een team koppelen.",
             "clocks_all_locations": "Mag overal inklokken (invaller / vlinder)",
             "clocks_all_locations_hint": "Uitvoerders in dit team zien hun naam op elke Clock Point, ongeacht locatie-koppeling.",
             "required_break_minutes": "Minimumpauze (minuten)",

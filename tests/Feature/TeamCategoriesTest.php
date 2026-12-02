@@ -85,19 +85,37 @@ it('filtert categorieën van andere tenants bij synchronisatie', function () {
         ->not->toContain($otherCategory->id);
 });
 
-it('laat een medewerker categorieën synchroniseren', function () {
+it('laat een medewerker een team bewaren zonder de categorieën te wijzigen', function () {
     [$tenant] = setupTenantAndAdmin();
     $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
-    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
-    $category = Category::factory()->create(['tenant_id' => $tenant->id]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Oud team']);
+    $kept = Category::factory()->create(['tenant_id' => $tenant->id]);
+    $other = Category::factory()->create(['tenant_id' => $tenant->id]);
+    $team->categories()->attach($kept->id);
+
+    expect(\Illuminate\Support\Facades\Gate::forUser($employee)->allows('syncCategories', $team))->toBeFalse();
 
     Livewire::actingAs($employee)
         ->test(\App\Livewire\Pages\Team::class)
         ->call('openEditTeam', $team->id)
-        ->set('selectedCategoryIds', [$category->id])
+        ->assertSee(__('team.teams.modal.categories_admin_only'))
+        ->set('teamName', 'Nieuw team')
+        ->set('selectedCategoryIds', [$other->id])
         ->call('saveTeam')
         ->assertHasNoErrors();
 
-    expect($team->fresh()->categories()->pluck('categories.id')->toArray())
-        ->toContain($category->id);
+    $fresh = $team->fresh();
+    expect($fresh->name)->toBe('Nieuw team')
+        ->and($fresh->categories()->pluck('categories.id')->toArray())->toBe([$kept->id]);
+});
+
+it('toont een beheerder geen admin-only-hint bij de teamcategorieën', function () {
+    [$tenant, $admin] = setupTenantAndAdmin();
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    Category::factory()->create(['tenant_id' => $tenant->id]);
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Pages\Team::class)
+        ->call('openEditTeam', $team->id)
+        ->assertDontSee(__('team.teams.modal.categories_admin_only'));
 });

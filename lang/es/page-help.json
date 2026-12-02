@@ -374,7 +374,7 @@
             "actions": [
                 {
                     "label": "¿Para qué sirve una categoría?",
-                    "text": "Una categoría agrupa unidades del mismo tipo. Piense por ejemplo en aseos, oficinas, aparatos de fitness o máquinas. Así puede organizar sus unidades y encontrarlas con facilidad.<br><br>También puede vincular un equipo a una categoría. Los avisos y las tareas llegan entonces al equipo responsable de ese tipo de unidades. Un aviso sobre los aseos llega, por ejemplo, al equipo de aseos."
+                    "text": "Una categoría agrupa unidades del mismo tipo. Piense por ejemplo en aseos, oficinas, aparatos de fitness o máquinas. Así puede organizar sus unidades y encontrarlas con facilidad.<br><br>También puede vincular un equipo a una categoría. Los avisos y las tareas llegan entonces al equipo responsable de ese tipo de unidades. Un aviso sobre los aseos llega, por ejemplo, al equipo de aseos.<br><br>Solo un administrador puede añadir, editar, vincular a equipos o eliminar categorías. Un empleado puede consultarlas."
                 },
                 {
                     "label": "El nombre en otros idiomas",

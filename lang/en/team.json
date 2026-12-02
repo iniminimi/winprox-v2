@@ -92,6 +92,7 @@
             "categories_title": "Categories",
             "categories_subtitle": "Select the categories this team has access to.",
             "categories_empty": "There are no categories yet.",
+            "categories_admin_only": "Only an administrator can link categories to a team.",
             "clocks_all_locations": "May clock in anywhere (floater team)",
             "clocks_all_locations_hint": "Workers on this team appear on every clock point regardless of location links.",
             "required_break_minutes": "Minimum break (minutes)",

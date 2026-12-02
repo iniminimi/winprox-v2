@@ -374,7 +374,7 @@
             "actions": [
                 {
                     "label": "What is a category for?",
-                    "text": "A category groups units of the same type. Think of washrooms, offices, fitness equipment or machines. That way you can organise your units and find them easily.<br><br>You can also link a team to a category. Reports and tasks can then reach the team responsible for that type of unit. A report about washrooms, for example, goes to the washroom team."
+                    "text": "A category groups units of the same type. Think of washrooms, offices, fitness equipment or machines. That way you can organise your units and find them easily.<br><br>You can also link a team to a category. Reports and tasks can then reach the team responsible for that type of unit. A report about washrooms, for example, goes to the washroom team.<br><br>Only an administrator can add, edit, link to teams or delete categories. An employee can view them."
                 },
                 {
                     "label": "The name in other languages",

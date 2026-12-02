@@ -213,6 +213,58 @@ it('laat een admin een categorievertaling opslaan vanuit bewerken', function () 
         ->and($translation?->name)->toBe('Vehicles');
 });
 
+it('laat een medewerker categorieën zien maar niet bewerken', function () {
+    [$tenant, $admin] = setupTenantAdminForLocations();
+    $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $other = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $category = Category::factory()->create([
+        'tenant_id' => $tenant->id,
+        'name' => 'Onderhoud',
+        'original_language' => 'nl',
+        'allow_gps_location' => false,
+    ]);
+    $category->teams()->sync([$team->id]);
+
+    $gate = \Illuminate\Support\Facades\Gate::forUser($employee);
+    expect($gate->allows('view', $category))->toBeTrue()
+        ->and($gate->allows('update', $category))->toBeFalse()
+        ->and($gate->allows('syncTeams', $category))->toBeFalse()
+        ->and(\Illuminate\Support\Facades\Gate::forUser($admin)->allows('update', $category))->toBeTrue()
+        ->and(\Illuminate\Support\Facades\Gate::forUser($admin)->allows('syncTeams', $category))->toBeTrue();
+
+    $component = Livewire::actingAs($employee)
+        ->test(Index::class, ['section' => 'categories'])
+        ->assertSee('Onderhoud')
+        ->assertSee(__('common.button.view'))
+        ->call('openEditCategory', $category->id)
+        ->assertSet('showCategoriesModal', true)
+        ->assertSee(__('locations.categories.view_title'))
+        ->assertDontSee(__('locations.categories.translation_edit.save'))
+        ->assertDontSee('wire:submit="saveCategory"', false);
+
+    $component
+        ->set('categoryName', 'Gekaapt')
+        ->set('categoryAllowGpsLocation', true)
+        ->set('selectedCategoryTeamIds', [$other->id])
+        ->call('saveCategory')
+        ->assertForbidden();
+
+    Livewire::actingAs($employee)
+        ->test(Index::class, ['section' => 'categories'])
+        ->call('openEditCategory', $category->id)
+        ->set('categoryPreviewLocale', 'en')
+        ->set('categoryTranslationName', 'Hijacked')
+        ->call('saveCategoryTranslationOverride')
+        ->assertForbidden();
+
+    $fresh = $category->fresh();
+    expect($fresh->name)->toBe('Onderhoud')
+        ->and((bool) $fresh->allow_gps_location)->toBeFalse()
+        ->and($fresh->teams()->pluck('internal_teams.id')->toArray())->toBe([$team->id])
+        ->and(CategoryTranslation::query()->where('category_id', $category->id)->where('name', 'Hijacked')->exists())->toBeFalse();
+});
+
 it('laat een admin een categorie verwijderen vanuit Categorieën', function () {
     [$tenant, $admin] = setupTenantAdminForLocations();
     $category = Category::factory()->create(['tenant_id' => $tenant->id, 'name' => 'TeVerwijderen']);

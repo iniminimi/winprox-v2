@@ -374,7 +374,7 @@
             "actions": [
                 {
                     "label": "À quoi sert une catégorie ?",
-                    "text": "Une catégorie regroupe des unités du même type. Pensez par exemple aux sanitaires, aux bureaux, aux appareils de fitness ou aux machines. Vous organisez ainsi vos unités et les retrouvez facilement.<br><br>Vous pouvez aussi lier une équipe à une catégorie. Les signalements et les tâches arrivent alors auprès de l’équipe responsable de ce type d’unités. Un signalement sur les sanitaires arrive par exemple à l’équipe sanitaires."
+                    "text": "Une catégorie regroupe des unités du même type. Pensez par exemple aux sanitaires, aux bureaux, aux appareils de fitness ou aux machines. Vous organisez ainsi vos unités et les retrouvez facilement.<br><br>Vous pouvez aussi lier une équipe à une catégorie. Les signalements et les tâches arrivent alors auprès de l’équipe responsable de ce type d’unités. Un signalement sur les sanitaires arrive par exemple à l’équipe sanitaires.<br><br>Seul un administrateur peut ajouter, modifier, lier à des équipes ou supprimer des catégories. Un employé peut les consulter."
                 },
                 {
                     "label": "Le nom dans d’autres langues",

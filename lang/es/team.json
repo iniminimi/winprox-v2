@@ -92,6 +92,7 @@
             "categories_title": "Categorías",
             "categories_subtitle": "Seleccione las categorías a las que tiene acceso este equipo.",
             "categories_empty": "Aún no hay categorías.",
+            "categories_admin_only": "Solo un administrador puede vincular categorías a un equipo.",
             "clocks_all_locations": "Puede fichar en cualquier sitio (equipo flotante)",
             "clocks_all_locations_hint": "Los ejecutores de este equipo aparecen en cada punto de fichaje sin importar la ubicación.",
             "required_break_minutes": "Pausa mínima (minutos)",

@@ -92,6 +92,7 @@
             "categories_title": "Kategorien",
             "categories_subtitle": "Wählen Sie die Kategorien aus, auf die dieses Team Zugriff hat.",
             "categories_empty": "Es gibt noch keine Kategorien.",
+            "categories_admin_only": "Nur ein Administrator kann Kategorien mit einem Team verknüpfen.",
             "clocks_all_locations": "Darf überall stempeln (Springer-Team)",
             "clocks_all_locations_hint": "Mitarbeiter dieses Teams erscheinen an jedem Stempelpunkt unabhängig von Standortzuweisungen.",
             "required_break_minutes": "Mindestpause (Minuten)",

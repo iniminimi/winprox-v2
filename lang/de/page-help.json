@@ -374,7 +374,7 @@
             "actions": [
                 {
                     "label": "Wozu dient eine Kategorie?",
-                    "text": "Eine Kategorie fasst Units derselben Art zusammen. Denken Sie zum Beispiel an Sanitär, Büros, Fitnessgeräte oder Maschinen. So können Sie Ihre Units leicht ordnen und wiederfinden.<br><br>Sie können auch ein Team mit einer Kategorie verknüpfen. Meldungen und Aufgaben kommen dann bei dem Team an, das für diese Art von Units zuständig ist. Eine Meldung zum Sanitär geht zum Beispiel an das Sanitärteam."
+                    "text": "Eine Kategorie fasst Units derselben Art zusammen. Denken Sie zum Beispiel an Sanitär, Büros, Fitnessgeräte oder Maschinen. So können Sie Ihre Units leicht ordnen und wiederfinden.<br><br>Sie können auch ein Team mit einer Kategorie verknüpfen. Meldungen und Aufgaben kommen dann bei dem Team an, das für diese Art von Units zuständig ist. Eine Meldung zum Sanitär geht zum Beispiel an das Sanitärteam.<br><br>Nur ein Administrator kann Kategorien hinzufügen, bearbeiten, mit Teams verknüpfen oder löschen. Ein Mitarbeiter kann sie ansehen."
                 },
                 {
                     "label": "Der Name in anderen Sprachen",

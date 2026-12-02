@@ -6,6 +6,10 @@ use App\Models\Category;
 use App\Models\User;
 use App\Support\Platform\SuperuserTenantAccess;
 
+/**
+ * Categorieën: iedereen van de tenant mag ze zien; aanmaken, bewerken, teams koppelen en
+ * verwijderen is voorbehouden aan de beheerder (admin).
+ */
 class CategoryPolicy
 {
     public function viewAny(User $user): bool
@@ -33,7 +37,7 @@ class CategoryPolicy
             return false;
         }
 
-        return $user->isAdmin() || $user->isEmployee();
+        return $user->isAdmin();
     }
 
     public function delete(User $user, Category $category): bool
@@ -59,6 +63,6 @@ class CategoryPolicy
             return false;
         }
 
-        return $user->isAdmin() || $user->isEmployee();
+        return $user->isAdmin();
     }
 }

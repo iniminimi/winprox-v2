@@ -625,6 +625,18 @@ class Team extends Component
         $this->hydrateTeamTranslationInput($team);
     }
 
+    public function canSyncOpenedTeamCategories(): bool
+    {
+        if ($this->editingTeamId === null) {
+            return auth()->user()?->can('create', InternalTeam::class) === true;
+        }
+
+        $team = InternalTeam::query()->find($this->editingTeamId);
+
+        return $team instanceof InternalTeam
+            && auth()->user()?->can('syncCategories', $team) === true;
+    }
+
     public function saveTeam(CreateTeamAction $createTeam, UpdateTeamAction $updateTeam, SyncTeamCategoriesAction $syncCategories): void
     {
         $request = new StoreTeamRequest;
@@ -681,8 +693,11 @@ class Team extends Component
                 'session_lifespan_hours' => $sessionLifespanHours,
             ], (int) auth()->id());
 
-            Gate::authorize('syncCategories', $team);
-            $syncCategories->handle($team, $this->selectedCategoryIds, (int) auth()->id());
+            // Categorieën koppelen mag alleen een beheerder; een medewerker bewaart de rest
+            // van het team zonder de bestaande koppeling te wijzigen.
+            if (auth()->user()->can('syncCategories', $team)) {
+                $syncCategories->handle($team, $this->selectedCategoryIds, (int) auth()->id());
+            }
         } else {
             Gate::authorize('create', InternalTeam::class);
 
@@ -1985,6 +2000,7 @@ class Team extends Component
             'canManageUsers' => $canManageUsers,
             'canManageTeams' => $user->can('create', InternalTeam::class),
             'canEditContent' => $user->can('manageContent', InternalTeam::class),
+            'canSyncTeamCategories' => $this->canSyncOpenedTeamCategories(),
             'hasTimeModule' => $tenant?->hasTimeModule() ?? false,
             'requiresWorkerPin' => $tenant?->requiresWorkerPin() ?? false,
             'timeRosterEnabled' => $tenant?->timeRosterEnabled() ?? false,

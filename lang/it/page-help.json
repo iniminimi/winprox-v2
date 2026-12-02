@@ -374,7 +374,7 @@
             "actions": [
                 {
                     "label": "A che cosa serve una categoria?",
-                    "text": "Una categoria raggruppa unità dello stesso tipo. Pensi per esempio a servizi igienici, uffici, attrezzi fitness o macchine. Così può organizzare le unità e ritrovarle facilmente.<br><br>Può anche collegare un team a una categoria. Segnalazioni e attività arrivano allora al team responsabile di quel tipo di unità. Una segnalazione sui servizi igienici arriva, per esempio, al team dei servizi igienici."
+                    "text": "Una categoria raggruppa unità dello stesso tipo. Pensi per esempio a servizi igienici, uffici, attrezzi fitness o macchine. Così può organizzare le unità e ritrovarle facilmente.<br><br>Può anche collegare un team a una categoria. Segnalazioni e attività arrivano allora al team responsabile di quel tipo di unità. Una segnalazione sui servizi igienici arriva, per esempio, al team dei servizi igienici.<br><br>Solo un amministratore può aggiungere, modificare, collegare ai team o eliminare le categorie. Un dipendente può consultarle."
                 },
                 {
                     "label": "Il nome in altre lingue",

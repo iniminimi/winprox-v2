@@ -374,7 +374,7 @@
             "actions": [
                 {
                     "label": "Waarvoor dient een categorie?",
-                    "text": "Een categorie groepeert units van hetzelfde type. Denk bijvoorbeeld aan sanitair, kantoren, fitnesstoestellen of machines. Zo kunt u uw units gemakkelijk organiseren en terugvinden.<br><br>U kunt ook een team aan een categorie koppelen. Meldingen en taken kunnen zo bij het team terechtkomen dat verantwoordelijk is voor dat type units. Een melding over sanitair komt bijvoorbeeld bij het sanitairteam terecht."
+                    "text": "Een categorie groepeert units van hetzelfde type. Denk bijvoorbeeld aan sanitair, kantoren, fitnesstoestellen of machines. Zo kunt u uw units gemakkelijk organiseren en terugvinden.<br><br>U kunt ook een team aan een categorie koppelen. Meldingen en taken kunnen zo bij het team terechtkomen dat verantwoordelijk is voor dat type units. Een melding over sanitair komt bijvoorbeeld bij het sanitairteam terecht.<br><br>Alleen een beheerder kan categorieën toevoegen, bewerken, aan teams koppelen of verwijderen. Een medewerker kan ze wel bekijken."
                 },
                 {
                     "label": "De naam in andere talen",

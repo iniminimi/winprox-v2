@@ -10,6 +10,7 @@ use App\Support\Tenancy;
  * RBAC voor teams (V2-spec §6.0/§6.2):
  * - aanmaken/deactiveren = beheerder (admin)
  * - inhoud bewerken + workers beheren = beheerder OF medewerker (employee)
+ * - categorieën aan een team koppelen = beheerder (categorieën zijn admin-only)
  *
  * Acties van buiten de tenant zijn altijd geweigerd.
  */
@@ -57,7 +58,7 @@ class InternalTeamPolicy
 
     public function syncCategories(User $user, InternalTeam $team): bool
     {
-        return $user->tenant_id === $team->tenant_id && ($user->isAdmin() || $user->isEmployee());
+        return $user->tenant_id === $team->tenant_id && $user->isAdmin();
     }
 
     /** Inhoud + workers beheren (admin of medewerker). */

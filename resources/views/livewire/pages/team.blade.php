@@ -948,6 +948,9 @@
                         <div class="wp-field">
                             <h3 class="wp-label">{{ __('team.teams.modal.categories_title') }}</h3>
                             <p class="wp-hint">{{ __('team.teams.modal.categories_subtitle') }}</p>
+                            @unless ($canSyncTeamCategories)
+                                <p class="wp-hint">{{ __('team.teams.modal.categories_admin_only') }}</p>
+                            @endunless
                         </div>
 
                         @if ($categories->isNotEmpty())
@@ -956,7 +959,8 @@
                                     <label class="wp-check">
                                         <input type="checkbox"
                                                wire:model.live="selectedCategoryIds"
-                                               value="{{ $category->id }}">
+                                               value="{{ $category->id }}"
+                                               @disabled(! $canSyncTeamCategories)>
                                         <span>{{ $category->localizedName() }}</span>
                                     </label>
                                 @endforeach
