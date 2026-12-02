@@ -196,7 +196,7 @@
         "help_done_title": "Done!",
         "help_done": "WinProx OPS is on your home screen. Tap the icon to sign in.",
         "help_store": "No App Store or Google Play app needed.",
-        "installing_title": "Installing…",
-        "installing_text": "Close this screen and wait until the WinProx OPS icon appears on your home screen. This can take a while. Then open WinProx OPS with that icon."
+        "installing_title": "WinProx OPS is being installed",
+        "installing_text": "Close your browser now. This takes you back to your home screen. Then open WinProx OPS with the new WinProx OPS icon (this can take a moment)."
     }
 }

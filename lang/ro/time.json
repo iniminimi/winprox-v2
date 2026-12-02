@@ -191,8 +191,8 @@
             "help_push": "Deschideți WinProx din pictograma de pe ecranul de start. Apăsați Activați notificările push și alegeți Permite.",
             "help_push_examples": "Primiți un mesaj, de exemplu, când se schimbă programul, concediul sau recuperarea este aprobată, este gata un document nou sau ați uitat să vă pontați la ieșire.",
             "help_push_ios": "Pe un iPhone mesajele funcționează doar din pictograma de pe ecranul de start.",
-            "installing_title": "Se instalează…",
-            "installing_text": "Închideți acest ecran și așteptați până când pictograma WinProx apare pe ecranul de start. Poate dura puțin. Apoi deschideți WinProx din acea pictogramă."
+            "installing_title": "WinProx se instalează",
+            "installing_text": "Închideți acum browserul. Astfel reveniți la ecranul de start. Apoi deschideți WinProx din noua pictogramă WinProx (poate dura puțin)."
         },
         "absence": {
             "tile": "Concediu / recuperare",

@@ -191,8 +191,8 @@
             "help_push": "Abra o WinProx pelo ícone no ecrã inicial. Prima Ativar notificações push e escolha Permitir.",
             "help_push_examples": "Recebe um aviso, por exemplo, quando o horário muda, as férias ou a compensação são aprovadas, há um documento novo ou se esqueceu de registar a saída.",
             "help_push_ios": "Num iPhone os avisos só funcionam pelo ícone no ecrã inicial.",
-            "installing_title": "A instalar…",
-            "installing_text": "Feche este ecrã e aguarde até o ícone do WinProx aparecer no ecrã inicial. Pode demorar um pouco. Depois abra o WinProx através desse ícone."
+            "installing_title": "O WinProx está a ser instalado",
+            "installing_text": "Feche agora o navegador. Assim volta ao ecrã inicial. Depois abra o WinProx através do novo ícone do WinProx (pode demorar um pouco)."
         },
         "absence": {
             "tile": "Férias / compensação",

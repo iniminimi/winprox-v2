@@ -15,8 +15,10 @@ let opsCanInstall = false;
 // No "done" screen after installing the worker or OPS app: Android Chrome fires
 // appinstalled as soon as the install request is sent, while the WebAPK is still being
 // built, so neither userChoice "accepted" nor appinstalled means the icon is there yet.
-// The screen only says the install is running and to wait for the icon.
-let installScreenClosed = false;
+// The screen only says the install is running and to close the browser. It has no
+// button and blocks the page, and a sessionStorage flag brings it back on reload or
+// return in the same tab, so nobody keeps working in the browser.
+const INSTALLING_KEY = 'wp-pwa-installing';
 
 const INSTALLED_KEY = 'wp-pwa-installed';
 const BACKOFFICE_INSTALLED_KEY = 'wp-backoffice-pwa-installed';
@@ -55,23 +57,39 @@ function markHomescreenInstalled() {
     notifyHomescreenInstall();
 }
 
-function openAppScreenVisible() {
-    return document.documentElement.classList.contains('wp-pwa-open-app');
+function installScreenAllowed() {
+    return !isStandaloneDisplay()
+        && !document.documentElement.classList.contains('wp-homescreen-ios')
+        && Boolean(document.querySelector('.wp-pwa-open-screen'));
 }
 
-function showInstallingScreen() {
-    // The user already closed it as asked (appinstalled after accepted): do not pop it up again.
-    if (isStandaloneDisplay() || installScreenClosed || openAppScreenVisible()) {
-        return;
-    }
+function revealInstallingScreen() {
     document.querySelector('.wp-pwa-open-screen')?.removeAttribute('hidden');
     document.documentElement.classList.add('wp-pwa-open-app');
 }
 
-function dismissOpenAppScreen() {
-    installScreenClosed = true;
-    document.documentElement.classList.remove('wp-pwa-open-app');
-    document.querySelector('.wp-pwa-open-screen')?.setAttribute('hidden', '');
+function showInstallingScreen() {
+    if (!installScreenAllowed()) {
+        return;
+    }
+    try {
+        window.sessionStorage.setItem(INSTALLING_KEY, '1');
+    } catch {
+        // Storage denied: the screen still shows on this page.
+    }
+    revealInstallingScreen();
+}
+
+function restoreInstallingScreen() {
+    let pending = false;
+    try {
+        pending = window.sessionStorage.getItem(INSTALLING_KEY) === '1';
+    } catch {
+        pending = false;
+    }
+    if (pending && installScreenAllowed()) {
+        revealInstallingScreen();
+    }
 }
 
 function clearInstalled(key, className) {
@@ -265,12 +283,6 @@ document.addEventListener('click', (event) => {
 }, true);
 
 document.addEventListener('click', (event) => {
-    if (event.target.closest('[data-wp-pwa-open-dismiss]')) {
-        event.preventDefault();
-        dismissOpenAppScreen();
-        return;
-    }
-
     const trigger = event.target.closest('[data-wp-backoffice-install]');
     if (!trigger || isStandaloneDisplay() || !deferredBackofficePrompt) {
         return;
@@ -352,9 +364,11 @@ function bindPwaNav() {
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         hideShortcutWhenInstalled();
+        restoreInstallingScreen();
         bindPwaNav();
     }, { once: true });
 } else {
     hideShortcutWhenInstalled();
+    restoreInstallingScreen();
     bindPwaNav();
 }

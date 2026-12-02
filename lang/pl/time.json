@@ -191,8 +191,8 @@
             "help_push": "Proszę otworzyć WinProx z ikony na ekranie głównym. Proszę stuknąć Włącz powiadomienia push i wybrać Zezwól.",
             "help_push_examples": "Powiadomienie przychodzi na przykład, gdy zmienia się grafik, urlop lub odbiór zostaje zatwierdzony, jest nowy dokument albo zapomnieli Państwo o wyjściu.",
             "help_push_ios": "Na iPhonie powiadomienia działają tylko z ikony na ekranie głównym.",
-            "installing_title": "Trwa instalacja…",
-            "installing_text": "Proszę zamknąć ten ekran i poczekać, aż ikona WinProx pojawi się na ekranie głównym. Może to chwilę potrwać. Następnie proszę otworzyć WinProx za pomocą tej ikony."
+            "installing_title": "WinProx jest instalowany",
+            "installing_text": "Proszę teraz zamknąć przeglądarkę. W ten sposób nastąpi powrót do ekranu głównego. Następnie proszę otworzyć WinProx za pomocą nowej ikony WinProx (może to chwilę potrwać)."
         },
         "absence": {
             "tile": "Urlop / odbiór",

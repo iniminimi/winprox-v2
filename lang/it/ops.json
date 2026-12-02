@@ -196,7 +196,7 @@
         "help_done_title": "Fatto!",
         "help_done": "WinProx OPS è sulla Home. Tocca l’icona per accedere.",
         "help_store": "Niente App Store o Google Play.",
-        "installing_title": "Installazione in corso…",
-        "installing_text": "Chiudi questa schermata e attendi che l’icona di WinProx OPS compaia nella Home. Può richiedere un po’ di tempo. Poi apri WinProx OPS da quell’icona."
+        "installing_title": "WinProx OPS è in fase di installazione",
+        "installing_text": "Chiudi ora il browser. Così torni alla schermata Home. Poi apri WinProx OPS con la nuova icona di WinProx OPS (può richiedere un po’ di tempo)."
     }
 }

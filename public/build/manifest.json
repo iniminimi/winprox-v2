@@ -1,14 +1,14 @@
 {
-  "_index-B9EVH7vC.js": {
-    "file": "assets/index-B9EVH7vC.js",
+  "_index-CK7QJs_a.js": {
+    "file": "assets/index-CK7QJs_a.js",
     "name": "index",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js"
     ]
   },
-  "_jsQR-Dd3cRGlO.js": {
-    "file": "assets/jsQR-Dd3cRGlO.js",
+  "_jsQR-wMjnnjCF.js": {
+    "file": "assets/jsQR-wMjnnjCF.js",
     "name": "jsQR",
     "isDynamicEntry": true,
     "imports": [
@@ -53,13 +53,13 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-C5JdNh5L.js",
+    "file": "assets/app--JsZKNWi.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
-      "_jsQR-Dd3cRGlO.js",
-      "_index-B9EVH7vC.js"
+      "_jsQR-wMjnnjCF.js",
+      "_index-CK7QJs_a.js"
     ],
     "css": [
       "assets/app-C2Xlxaxh.css"

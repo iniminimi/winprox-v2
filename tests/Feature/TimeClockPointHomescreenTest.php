@@ -176,7 +176,8 @@ it('toont na Installeren en na appinstalled alleen het wachtscherm, nooit Klaar'
         ->assertSeeHtml('wp-pwa-installing-title')
         ->assertSee(__('time.portal.homescreen.installing_title'), false)
         ->assertSee(__('time.portal.homescreen.installing_text'), false)
-        ->assertDontSeeHtml('data-wp-pwa-open-done');
+        ->assertDontSeeHtml('data-wp-pwa-open-done')
+        ->assertDontSeeHtml('data-wp-pwa-open-dismiss');
 
     $script = file_get_contents(resource_path('js/homescreen-shortcut.js'));
     $accepted = substr_count($script, "if (choice.outcome === 'accepted') {
@@ -194,12 +195,38 @@ it('toont na Installeren en na appinstalled alleen het wachtscherm, nooit Klaar'
         showInstallingScreen();");
 });
 
+it('houdt het installeer-wachtscherm vast zonder sluitknop, ook na herladen in dezelfde tab', function () {
+    $script = file_get_contents(resource_path('js/homescreen-shortcut.js'));
+    $timePortal = file_get_contents(resource_path('views/livewire/public/time-portal.blade.php'));
+    $opsPortal = file_get_contents(resource_path('views/livewire/public/ops-portal.blade.php'));
+
+    expect($script)->not->toContain('data-wp-pwa-open-dismiss')
+        ->not->toContain('dismissOpenAppScreen')
+        ->toContain("const INSTALLING_KEY = 'wp-pwa-installing';")
+        ->toContain('window.sessionStorage.setItem(INSTALLING_KEY')
+        ->toContain('function restoreInstallingScreen()')
+        ->toContain("classList.contains('wp-homescreen-ios')")
+        ->toContain('return !isStandaloneDisplay()')
+        ->and(substr_count($script, 'restoreInstallingScreen();'))->toBe(2)
+        ->and($timePortal)->not->toContain('data-wp-pwa-open-dismiss')
+        ->and($opsPortal)->not->toContain('data-wp-pwa-open-dismiss');
+
+    [, , $clockPoint] = homescreenClockPointSetup();
+    Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
+        ->assertSee(__('time.portal.homescreen.installing_title'), false)
+        ->assertDontSeeHtml('data-wp-pwa-open-dismiss');
+    expect(__('time.portal.homescreen.installing_title', [], 'nl'))->toBe('WinProx wordt geïnstalleerd')
+        ->and(__('time.portal.homescreen.installing_text', [], 'nl'))->toBe('Sluit nu je browser. Zo kom je terug op je startscherm. Open WinProx daarna via het nieuwe WinProx-icoon (dat kan even duren).')
+        ->and(__('ops.homescreen.installing_title', [], 'nl'))->toBe('WinProx OPS wordt geïnstalleerd');
+});
+
 it('vertaalt het installeer-wachtscherm in elke portaaltaal', function (string $locale) {
     foreach (['installing_title', 'installing_text'] as $key) {
         $value = __('time.portal.homescreen.'.$key, [], $locale);
         expect($value)->not->toBe('time.portal.homescreen.'.$key)->not->toBe('');
     }
-    expect(__('time.portal.homescreen.installing_text', [], $locale))->toContain('WinProx');
+    expect(__('time.portal.homescreen.installing_title', [], $locale))->toContain('WinProx')
+        ->and(__('time.portal.homescreen.installing_text', [], $locale))->toContain('WinProx');
 })->with(['nl', 'en', 'fr', 'de', 'es', 'it', 'pt', 'ro', 'pl']);
 
 it('vertaalt het OPS-installeer-wachtscherm in elke beheertaal', function (string $locale) {
@@ -207,6 +234,8 @@ it('vertaalt het OPS-installeer-wachtscherm in elke beheertaal', function (strin
         $value = __('ops.homescreen.'.$key, [], $locale);
         expect($value)->not->toBe('ops.homescreen.'.$key)->not->toBe('');
     }
+    expect(__('ops.homescreen.installing_title', [], $locale))->toContain('WinProx OPS')
+        ->and(__('ops.homescreen.installing_text', [], $locale))->toContain('WinProx OPS');
 })->with(['nl', 'en', 'fr', 'de', 'es', 'it']);
 
 it('levert een canoniek webmanifest per tenant', function () {

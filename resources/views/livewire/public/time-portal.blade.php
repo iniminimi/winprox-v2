@@ -1196,7 +1196,6 @@
                 <img src="{{ asset('images/pwa/winprox-192.png') }}" alt="" width="72" height="72">
                 <h2 id="wp-pwa-installing-title" class="wp-h2">{{ __('time.portal.homescreen.installing_title') }}</h2>
                 <p class="wp-muted">{{ __('time.portal.homescreen.installing_text') }}</p>
-                <button type="button" class="btn btn--primary" data-wp-pwa-open-dismiss>{{ __('common.button.close') }}</button>
             </div>
         </div>
     @endif

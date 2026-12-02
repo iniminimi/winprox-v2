@@ -196,7 +196,7 @@
         "help_done_title": "Fertig!",
         "help_done": "WinProx OPS liegt auf dem Startbildschirm. Tippe zum Anmelden auf das Symbol.",
         "help_store": "Kein App Store oder Google Play nötig.",
-        "installing_title": "Wird installiert…",
-        "installing_text": "Schließe diesen Bildschirm und warte, bis das WinProx-OPS-Symbol auf dem Startbildschirm erscheint. Das kann eine Weile dauern. Öffne WinProx OPS danach über dieses Symbol."
+        "installing_title": "WinProx OPS wird installiert",
+        "installing_text": "Schließe jetzt deinen Browser. So kommst du zurück zu deinem Startbildschirm. Öffne WinProx OPS danach über das neue WinProx-OPS-Symbol (das kann einen Moment dauern)."
     }
 }

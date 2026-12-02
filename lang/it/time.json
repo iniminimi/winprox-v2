@@ -573,8 +573,8 @@
             "help_push": "Apri WinProx dall’icona sulla schermata Home. Tocca Attiva le notifiche push e scegli Consenti.",
             "help_push_examples": "Ricevi un avviso, per esempio, quando il tuo orario cambia, ferie o recupero sono approvati, un nuovo documento è pronto o hai dimenticato di timbrare l’uscita.",
             "help_push_ios": "Su un iPhone gli avvisi funzionano solo dall’icona sulla schermata Home.",
-            "installing_title": "Installazione in corso…",
-            "installing_text": "Chiudi questa schermata e attendi che l’icona di WinProx compaia nella schermata Home. Può richiedere un po’ di tempo. Poi apri WinProx da quell’icona."
+            "installing_title": "WinProx è in fase di installazione",
+            "installing_text": "Chiudi ora il browser. Così torni alla schermata Home. Poi apri WinProx con la nuova icona di WinProx (può richiedere un po’ di tempo)."
         },
         "absence": {
             "tile": "Ferie / Assenza",

@@ -573,8 +573,8 @@
             "help_push": "Öffnen Sie WinProx über das Symbol auf dem Startbildschirm. Tippen Sie auf Push-Mitteilungen einschalten und wählen Sie Erlauben.",
             "help_push_examples": "Sie erhalten zum Beispiel einen Hinweis, wenn sich Ihr Dienstplan ändert, Urlaub oder Ausgleich genehmigt ist, ein neues Dokument bereitliegt oder Sie vergessen haben auszustempeln.",
             "help_push_ios": "Auf einem iPhone funktionieren Hinweise nur über das Symbol auf dem Startbildschirm.",
-            "installing_title": "Wird installiert…",
-            "installing_text": "Schließen Sie diesen Bildschirm und warten Sie, bis das WinProx-Symbol auf Ihrem Startbildschirm erscheint. Das kann eine Weile dauern. Öffnen Sie WinProx danach über dieses Symbol."
+            "installing_title": "WinProx wird installiert",
+            "installing_text": "Schließen Sie jetzt Ihren Browser. So kommen Sie zurück zu Ihrem Startbildschirm. Öffnen Sie WinProx danach über das neue WinProx-Symbol (das kann einen Moment dauern)."
         },
         "absence": {
             "tile": "Urlaub / Abwesenheit",

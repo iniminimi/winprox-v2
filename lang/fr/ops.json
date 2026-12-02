@@ -196,7 +196,7 @@
         "help_done_title": "Terminé !",
         "help_done": "WinProx OPS est sur votre écran d’accueil. Touchez l’icône pour vous connecter.",
         "help_store": "Pas besoin d’App Store ni de Google Play.",
-        "installing_title": "Installation en cours…",
-        "installing_text": "Fermez cet écran et attendez que l’icône WinProx OPS apparaisse sur votre écran d’accueil. Cela peut prendre un moment. Ouvrez ensuite WinProx OPS avec cette icône."
+        "installing_title": "WinProx OPS est en cours d’installation",
+        "installing_text": "Fermez maintenant votre navigateur. Vous revenez ainsi à votre écran d’accueil. Ouvrez ensuite WinProx OPS avec la nouvelle icône WinProx OPS (cela peut prendre un moment)."
     }
 }
