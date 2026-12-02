@@ -924,6 +924,9 @@
             "deactivate": "Deaktivieren",
             "activate": "Aktivieren",
             "saved": "Schichttyp gespeichert.",
+            "org_confirm_title": "Gesamte Organisation",
+            "org_confirm_body": "Das gilt für die gesamte Organisation, alle Abteilungen.",
+            "org_confirm_submit": "Bestätigen",
             "colors": {
                 "none": "Neutral",
                 "green": "Grün",

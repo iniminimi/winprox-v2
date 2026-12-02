@@ -924,6 +924,9 @@
             "deactivate": "Desactivar",
             "activate": "Activar",
             "saved": "Tipo guardado.",
+            "org_confirm_title": "Toda la organización",
+            "org_confirm_body": "Esto afecta a toda la organización, todos los departamentos.",
+            "org_confirm_submit": "Confirmar",
             "colors": {
                 "none": "Neutro",
                 "green": "Verde",

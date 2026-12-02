@@ -924,6 +924,9 @@
             "deactivate": "Deactiveren",
             "activate": "Activeren",
             "saved": "Shifttype opgeslagen.",
+            "org_confirm_title": "Hele organisatie",
+            "org_confirm_body": "Dit heeft betrekking op de hele organisatie, alle afdelingen.",
+            "org_confirm_submit": "Bevestigen",
             "colors": {
                 "none": "Neutraal",
                 "green": "Groen",

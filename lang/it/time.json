@@ -924,6 +924,9 @@
             "deactivate": "Disattiva",
             "activate": "Attiva",
             "saved": "Tipo salvato.",
+            "org_confirm_title": "Intera organizzazione",
+            "org_confirm_body": "Questo riguarda l'intera organizzazione, tutti i reparti.",
+            "org_confirm_submit": "Conferma",
             "colors": {
                 "none": "Neutro",
                 "green": "Verde",

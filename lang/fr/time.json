@@ -924,6 +924,9 @@
             "deactivate": "Désactiver",
             "activate": "Activer",
             "saved": "Type enregistré.",
+            "org_confirm_title": "Toute l'organisation",
+            "org_confirm_body": "Cela concerne toute l'organisation, tous les départements.",
+            "org_confirm_submit": "Confirmer",
             "colors": {
                 "none": "Neutre",
                 "green": "Vert",

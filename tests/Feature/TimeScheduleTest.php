@@ -405,6 +405,24 @@ it('opent het uurrooster voor een admin', function () {
         ->set('typeReplacementPool', true)
         ->set('includeUnplanned', true)
         ->call('save')
+        ->assertHasNoErrors()
+        ->assertSet('showOrgConfirm', true)
+        ->assertSee(__('time.schedule.types.org_confirm_body'), false);
+
+    expect(ShiftType::query()->where('tenant_id', $tenant->id)->where('code', 'VM')->exists())->toBeFalse();
+
+    Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openCreate')
+        ->set('typeCode', 'VM')
+        ->set('typeLabel', 'Voormiddag')
+        ->set('typeStart', '07:00')
+        ->set('typeEnd', '15:00')
+        ->set('typeBreak', 30)
+        ->set('typeColor', 'green')
+        ->set('typeReplacementPool', true)
+        ->call('save')
+        ->call('confirmSave')
         ->assertHasNoErrors();
 
     expect(ShiftType::query()->where('tenant_id', $tenant->id)->where('code', 'VM')->value('is_replacement_pool'))->toBeTrue()

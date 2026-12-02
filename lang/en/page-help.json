@@ -2368,7 +2368,7 @@
                 },
                 {
                     "label": "Add or edit",
-                    "text": "Click <strong>Add</strong> to create a new shift type or <strong>Edit</strong> to change an existing one.<br><br>Enter at least the <strong>code</strong>, <strong>name</strong> and <strong>kind</strong>. Then choose a <strong>colour</strong> and save.<br><br>Important: changes to an existing shift type are not applied automatically to duties already on the roster. If you change the hours, name or colour, existing duties stay as they are. Only new or re-entered duties use the updated settings.<br><br>Want to change existing duties too? Edit them manually on the roster."
+                    "text": "Click <strong>Add</strong> to create a new shift type or <strong>Edit</strong> to change an existing one.<br><br>Enter at least the <strong>code</strong>, <strong>name</strong> and <strong>kind</strong>. Then choose a <strong>colour</strong> and save.<br><br>Important: changes to an existing shift type are not applied automatically to duties already on the roster. If you change the hours, name or colour, existing duties stay as they are. Only new or re-entered duties use the updated settings.<br><br>Want to change existing duties too? Edit them manually on the roster.<br><br>Before you save, WinProx asks you to confirm. A shift type applies to the whole organisation, all departments."
                 },
                 {
                     "label": "Kind: work",

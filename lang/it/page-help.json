@@ -2368,7 +2368,7 @@
                 },
                 {
                     "label": "Aggiungere o modificare",
-                    "text": "Fate clic su <strong>Aggiungi</strong> per creare un nuovo tipo o su <strong>Modifica</strong> per adattarne uno esistente.<br><br>Inserite almeno <strong>codice</strong>, <strong>nome</strong> e <strong>categoria</strong>. Poi scegliete un <strong>colore</strong> e salvate.<br><br>Importante: le modifiche a un tipo esistente non si applicano automaticamente ai servizi già presenti nel turno. Cambiate orari, nome o colore? I servizi esistenti restano invariati. Solo i servizi nuovi o reinseriti usano le impostazioni aggiornate.<br><br>Volete adattare anche i servizi esistenti? Modificateli manualmente nel turno."
+                    "text": "Fate clic su <strong>Aggiungi</strong> per creare un nuovo tipo o su <strong>Modifica</strong> per adattarne uno esistente.<br><br>Inserite almeno <strong>codice</strong>, <strong>nome</strong> e <strong>categoria</strong>. Poi scegliete un <strong>colore</strong> e salvate.<br><br>Importante: le modifiche a un tipo esistente non si applicano automaticamente ai servizi già presenti nel turno. Cambiate orari, nome o colore? I servizi esistenti restano invariati. Solo i servizi nuovi o reinseriti usano le impostazioni aggiornate.<br><br>Volete adattare anche i servizi esistenti? Modificateli manualmente nel turno.<br><br>Prima di salvare, WinProx chiede una conferma. Un tipo di turno riguarda l'intera organizzazione, tutti i reparti."
                 },
                 {
                     "label": "Categoria: lavoro",

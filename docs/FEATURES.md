@@ -1123,7 +1123,7 @@ een samenvatting (`0700-1000 · 1800-2000`, bij gedeeltelijke afwezigheid bv.
 `0700-1000 · ZIEK`) — scheiding met ` · ` zodat kopiëren/plakken één cel blijft en de
 grid-save de blokken opnieuw aanmaakt; er overheen typen (één blok) vervangt de hele dag
 (met bevestiging); onaangeroerde multi-cellen gaan met `keep: true` mee zodat blok-ids
-behouden blijven. Het uurrooster en zijn afdruk tonen het roostericoon bij de titel.
+behouden blijven. Het uurrooster en zijn afdruk tonen het roostericoon bij de titel. Toevoegen of bewerken van een shifttype vraagt eerst een bevestiging: het type geldt voor de hele organisatie.
 **Blokbehoud bij grid- en API-save** (`SavePlannedShiftsAction`): de server zet eerst elk token
 vast dat precies één rij raakt en waarvan die rij alleen dat token raakt, ook als de tekstvolgorde
 kruist. Rijen staan in rooster-volgorde (starttijd, daarna id). Wat overblijft volgt de grootste

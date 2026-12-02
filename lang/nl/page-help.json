@@ -2368,7 +2368,7 @@
                 },
                 {
                     "label": "Toevoegen of bewerken",
-                    "text": "Klik op <strong>Toevoegen</strong> om een nieuw shifttype aan te maken of op <strong>Bewerken</strong> om een bestaand type aan te passen.<br><br>Vul minstens de <strong>code</strong>, <strong>naam</strong> en <strong>soort</strong> in. Kies daarna een <strong>kleur</strong> en sla op.<br><br>Belangrijk: wijzigingen aan een bestaand shifttype worden niet automatisch toegepast op diensten die al in het uurrooster staan. Verandert u bijvoorbeeld de uren, naam of kleur? Dan blijven bestaande diensten ongewijzigd. Alleen nieuwe of opnieuw ingevoerde diensten gebruiken de aangepaste instellingen.<br><br>Wilt u ook bestaande diensten aanpassen? Dan moet u deze handmatig wijzigen in het uurrooster."
+                    "text": "Klik op <strong>Toevoegen</strong> om een nieuw shifttype aan te maken of op <strong>Bewerken</strong> om een bestaand type aan te passen.<br><br>Vul minstens de <strong>code</strong>, <strong>naam</strong> en <strong>soort</strong> in. Kies daarna een <strong>kleur</strong> en sla op.<br><br>Belangrijk: wijzigingen aan een bestaand shifttype worden niet automatisch toegepast op diensten die al in het uurrooster staan. Verandert u bijvoorbeeld de uren, naam of kleur? Dan blijven bestaande diensten ongewijzigd. Alleen nieuwe of opnieuw ingevoerde diensten gebruiken de aangepaste instellingen.<br><br>Wilt u ook bestaande diensten aanpassen? Dan moet u deze handmatig wijzigen in het uurrooster.<br><br>Voor u opslaat, vraagt WinProx een bevestiging. Een shifttype geldt voor de hele organisatie, alle afdelingen."
                 },
                 {
                     "label": "Soort: werk",

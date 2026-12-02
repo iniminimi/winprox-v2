@@ -55,7 +55,7 @@
         </div>
     </div>
 
-    @if ($showModal)
+    @if ($showModal && ! $showOrgConfirm)
         <x-wp-modal closeMethod="closeModal">
             <form wire:submit="save" class="wp-card wp-card-pad wp-stack wp-modal-card">
                 <div class="wp-modal-head">
@@ -130,6 +130,24 @@
                     <button type="submit" class="btn btn--primary">{{ __('common.button.save') }}</button>
                 </div>
             </form>
+        </x-wp-modal>
+    @endif
+
+    @if ($showOrgConfirm)
+        <x-wp-modal closeMethod="dismissOrgConfirm">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card" role="alertdialog" aria-labelledby="shift-type-org-confirm-title">
+                <div class="wp-modal-head">
+                    <h2 id="shift-type-org-confirm-title" class="wp-section-title">{{ __('time.schedule.types.org_confirm_title') }}</h2>
+                    <x-wp-modal-close wire:click="dismissOrgConfirm" />
+                </div>
+                <div class="wp-modal-body">
+                    <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.org_confirm_body') }}</div>
+                </div>
+                <div class="wp-modal-foot wp-row wp-row--gap-sm">
+                    <button type="button" class="btn btn--ghost" wire:click="dismissOrgConfirm">{{ __('common.button.cancel') }}</button>
+                    <button type="button" class="btn btn--primary" wire:click="confirmSave">{{ __('time.schedule.types.org_confirm_submit') }}</button>
+                </div>
+            </div>
         </x-wp-modal>
     @endif
 </div>

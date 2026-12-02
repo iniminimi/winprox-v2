@@ -30,6 +30,8 @@ class ShiftTypesIndex extends Component
     use ProvidesTimeNavAlarmCount;
 
     public bool $showModal = false;
+
+    public bool $showOrgConfirm = false;
     public ?int $editingTypeId = null;
     public string $typeCode = '';
     public string $typeLabel = '';
@@ -91,33 +93,34 @@ class ShiftTypesIndex extends Component
     public function closeModal(): void
     {
         $this->showModal = false;
+        $this->showOrgConfirm = false;
         $this->resetForm();
     }
 
-    public function save(SaveShiftTypeAction $save): void
+    public function save(): void
     {
-        $rules = SaveShiftTypeRequest::rulesFor();
-        $fieldRules = [
-            'typeCode' => $rules['code'],
-            'typeLabel' => $rules['label'],
-            'typeKind' => $rules['kind'],
-            'typeColor' => $rules['color'],
-        ];
-        if ($this->typeKind === ShiftTypeKind::Work->value) {
-            $fieldRules['typeStart'] = $rules['start_time'];
-            $fieldRules['typeEnd'] = $rules['end_time'];
-            $fieldRules['typeBreak'] = $rules['break_minutes'];
+        if ($this->validatedType() === null) {
+            $this->showOrgConfirm = false;
+
+            return;
         }
 
-        $validated = $this->validate($fieldRules, [], [
-            'typeCode' => __('time.schedule.types.code'),
-            'typeLabel' => __('time.schedule.types.label'),
-            'typeKind' => __('time.schedule.types.kind'),
-            'typeStart' => __('time.schedule.types.start'),
-            'typeEnd' => __('time.schedule.types.end'),
-            'typeBreak' => __('time.schedule.types.break'),
-            'typeColor' => __('time.schedule.types.color'),
-        ]);
+        $this->showOrgConfirm = true;
+    }
+
+    public function dismissOrgConfirm(): void
+    {
+        $this->showOrgConfirm = false;
+    }
+
+    public function confirmSave(SaveShiftTypeAction $save): void
+    {
+        $validated = $this->validatedType();
+        if ($validated === null) {
+            $this->showOrgConfirm = false;
+
+            return;
+        }
 
         $color = ShiftTypeColor::from($validated['typeColor']);
         $kind = ShiftTypeKind::from($validated['typeKind']);
@@ -161,6 +164,7 @@ class ShiftTypesIndex extends Component
                 );
             }
         } catch (RosterValidationException|InvalidArgumentException $e) {
+            $this->showOrgConfirm = false;
             $this->addError('typeCode', __($e->getMessage()));
 
             return;
@@ -168,6 +172,41 @@ class ShiftTypesIndex extends Component
 
         $this->closeModal();
         session()->flash('time_flash', __('time.schedule.types.saved'));
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function validatedType(): ?array
+    {
+        $rules = SaveShiftTypeRequest::rulesFor();
+        $fieldRules = [
+            'typeCode' => $rules['code'],
+            'typeLabel' => $rules['label'],
+            'typeKind' => $rules['kind'],
+            'typeColor' => $rules['color'],
+        ];
+        if ($this->typeKind === ShiftTypeKind::Work->value) {
+            $fieldRules['typeStart'] = $rules['start_time'];
+            $fieldRules['typeEnd'] = $rules['end_time'];
+            $fieldRules['typeBreak'] = $rules['break_minutes'];
+        }
+
+        try {
+            return $this->validate($fieldRules, [], [
+                'typeCode' => __('time.schedule.types.code'),
+                'typeLabel' => __('time.schedule.types.label'),
+                'typeKind' => __('time.schedule.types.kind'),
+                'typeStart' => __('time.schedule.types.start'),
+                'typeEnd' => __('time.schedule.types.end'),
+                'typeBreak' => __('time.schedule.types.break'),
+                'typeColor' => __('time.schedule.types.color'),
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->showOrgConfirm = false;
+
+            throw $e;
+        }
     }
 
     public function toggleActive(int $typeId, SetShiftTypeActiveAction $setActive): void

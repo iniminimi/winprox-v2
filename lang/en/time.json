@@ -924,6 +924,9 @@
             "deactivate": "Deactivate",
             "activate": "Activate",
             "saved": "Shift type saved.",
+            "org_confirm_title": "Whole organisation",
+            "org_confirm_body": "This applies to the whole organisation, all departments.",
+            "org_confirm_submit": "Confirm",
             "colors": {
                 "none": "Neutral",
                 "green": "Green",
