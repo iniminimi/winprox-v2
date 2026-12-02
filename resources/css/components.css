@@ -8157,7 +8157,7 @@ a.wp-worker-hours-link:focus-visible {
     font-size: 0.7rem !important;
 }
 
-.wp-roster-legend-modal .wp-roster-color-preview {
+.wp-roster-legend-modal__item .wp-roster-color-preview {
     width: 1rem;
     height: 1rem;
     flex: 0 0 1rem;

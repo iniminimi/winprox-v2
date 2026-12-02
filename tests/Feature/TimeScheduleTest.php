@@ -320,6 +320,41 @@ it('kopieert een lege doelweek als draft', function () {
         ->and($copied[0]->work_date->toDateString())->toBe($next);
 });
 
+it('toont in de legende dezelfde info als bij shifttypes', function () {
+    [$tenant, $admin] = scheduleTenant();
+    ShiftType::factory()->create([
+        'tenant_id' => $tenant->id,
+        'code' => 'D2',
+        'label' => 'Dagdienst 2',
+        'kind' => ShiftTypeKind::Work,
+        'start_time' => '08:30',
+        'end_time' => '17:30',
+        'break_minutes' => 60,
+        'is_replacement_pool' => true,
+    ]);
+    ShiftType::factory()->create([
+        'tenant_id' => $tenant->id,
+        'code' => 'JV',
+        'label' => 'Jaarlijks verlof',
+        'kind' => ShiftTypeKind::Leave,
+        'start_time' => '00:00',
+        'end_time' => '00:00',
+        'break_minutes' => 0,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(RosterIndex::class)
+        ->call('openLegendModal')
+        ->assertSee('Dagdienst 2', false)
+        ->assertSee(__('time.schedule.types.kinds.work'), false)
+        ->assertSee('08:30', false)
+        ->assertSee('17:30', false)
+        ->assertSee(__('time.schedule.types.break').' 60', false)
+        ->assertSee(__('time.shift_types.pool'), false)
+        ->assertSee('Jaarlijks verlof', false)
+        ->assertSee(__('time.schedule.types.kinds.leave'), false);
+});
+
 it('opent het uurrooster voor een admin', function () {
     [$tenant, $admin] = scheduleTenant();
 

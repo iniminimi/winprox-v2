@@ -215,13 +215,11 @@
                                 @endcan
                             </p>
                         @else
-                            <div class="wp-roster-legend-modal__grid">
+                            <div class="wp-list wp-list--entity-rows">
                                 @foreach ($workLegend as $type)
-                                    <div class="wp-roster-legend-modal__item">
-                                        <span class="wp-roster-color-preview {{ $type->color->hasFill() ? 'wp-roster-cell--'.$type->color->value : '' }}" aria-hidden="true"></span>
-                                        <div class="wp-roster-legend-modal__text">
-                                            <strong>{{ $type->code }}</strong>
-                                            <span class="wp-muted">{{ $type->start_time }}–{{ $type->end_time }}</span>
+                                    <div class="wp-issue-row" wire:key="roster-legend-{{ $type->id }}">
+                                        <div class="wp-grow wp-cluster wp-cluster--tight">
+                                            @include('partials.wp-shift-type-summary', ['type' => $type])
                                         </div>
                                     </div>
                                 @endforeach
@@ -232,13 +230,11 @@
                     @if ($absenceLegend->isNotEmpty())
                         <section class="wp-roster-legend-modal__section">
                             <h3 class="wp-roster-legend-modal__heading">{{ __('time.schedule.legend_absence') }}</h3>
-                            <div class="wp-roster-legend-modal__grid">
+                            <div class="wp-list wp-list--entity-rows">
                                 @foreach ($absenceLegend as $type)
-                                    <div class="wp-roster-legend-modal__item">
-                                        <span class="wp-roster-color-preview {{ $type->color->hasFill() ? 'wp-roster-cell--'.$type->color->value : '' }}" aria-hidden="true"></span>
-                                        <div class="wp-roster-legend-modal__text">
-                                            <strong>{{ $type->code }}</strong>
-                                            <span class="wp-muted">{{ __('time.schedule.types.kinds.'.$type->kind->value) }}</span>
+                                    <div class="wp-issue-row" wire:key="roster-legend-{{ $type->id }}">
+                                        <div class="wp-grow wp-cluster wp-cluster--tight">
+                                            @include('partials.wp-shift-type-summary', ['type' => $type])
                                         </div>
                                     </div>
                                 @endforeach
