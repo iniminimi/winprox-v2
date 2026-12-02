@@ -251,6 +251,7 @@ final class PrepareManualCaptureTenantAction
             'field_icon_slug' => $blockedIcon,
             'field_icon_locked_at' => now(),
             'is_active' => true,
+            'clocks_all_locations' => true,
             'is_teamleader' => false,
         ]);
     }

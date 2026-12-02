@@ -149,7 +149,7 @@
             "edit_subtitle": "Aktualisieren Sie die Daten dieses Mitarbeiters.",
             "save": "Mitarbeiter speichern",
             "locations_title": "Einstempeln an Standorten",
-            "locations_hint": "Ausnahme: standardmäßig darf diese Person überall einstempeln. Öffnen Sie dies nur, um auf bestimmte Standorte zu beschränken. Leer = alle Standorte.",
+            "locations_hint": "Wählen Sie, an welchen Standorten diese Ausführende Person einstempeln darf. Mindestens ein Standort.",
             "locations_empty": "Noch keine Standorte.",
             "role_title": "Rolle",
             "clock_title": "Stechuhr",
@@ -161,12 +161,16 @@
             "confirm_clear_clock_pin": "PIN entfernen? Der Ausführende kann danach optional eine neue PIN setzen.",
             "confirm_deactivate": "Diesen Ausführenden deaktivieren? Die Anmeldung über Clock Point ist dann nicht mehr möglich.",
             "confirm_delete": "Diesen Ausführenden endgültig löschen? Der Verlauf bleibt erhalten.",
-            "locations_summary_all": "Keine Einschränkung · darf überall einstempeln",
-            "locations_summary_selected": ":count Standort(e) gewählt",
+            "locations_summary_all": "Überall einstempeln (auch an neuen Standorten)",
+            "locations_summary_selected": "Standorte: :names",
             "team": "Team",
             "team_placeholder": "Team wählen",
             "team_required": "Bitte ein Team wählen.",
-            "confirm_clear_worker_passkeys": "Passkey entfernen? Der Ausführer meldet sich danach wieder mit PIN oder Symbol an und kann einen neuen Passkey aktivieren."
+            "confirm_clear_worker_passkeys": "Passkey entfernen? Der Ausführer meldet sich danach wieder mit PIN oder Symbol an und kann einen neuen Passkey aktivieren.",
+            "locations_all_label": "Überall einstempeln (auch an neuen Standorten)",
+            "locations_all_admin_only": "Nur ein Administrator kann dies ändern.",
+            "locations_summary_hidden": "+:count weitere",
+            "locations_summary_none": "Noch kein Standort gewählt"
         },
         "import_download_sample_csv": "Beispiel-CSV herunterladen",
         "import_download_sample_xlsx": "Beispiel-XLSX herunterladen",
@@ -260,7 +264,8 @@
         "long_shift_before_stale": "Der Alarm Lange Schicht muss unter dem Auto-Schließen liegen.",
         "stale_shift_hours_max": "Automatisch schließen beträgt höchstens 24 Stunden.",
         "long_shift_hours_max": "Der Alarm Lange Schicht beträgt höchstens 24 Stunden.",
-        "password_leaked": "Dieses Passwort steht in einem bekannten Leak. Wählen Sie ein anderes."
+        "password_leaked": "Dieses Passwort steht in einem bekannten Leak. Wählen Sie ein anderes.",
+        "worker_locations_required": "Wählen Sie mindestens einen Standort oder aktivieren Sie Überall einstempeln."
     },
     "show": {
         "subtitle": "Dokumente, Mitteilungen und Ausführende dieses Teams.",

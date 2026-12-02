@@ -148,8 +148,8 @@
             "edit_title": "Modifica lavoratore",
             "edit_subtitle": "Aggiorni i dati di questo lavoratore.",
             "save": "Salva lavoratore",
-            "locations_title": "Timbrare sulle sedi",
-            "locations_hint": "Eccezione: di default questo esecutore può timbrare ovunque. Apri solo per limitarlo a sedi specifiche. Vuoto = tutte le sedi.",
+            "locations_title": "Timbrare nelle sedi",
+            "locations_hint": "Scegli in quali sedi questo operatore può timbrare. Almeno una sede.",
             "locations_empty": "Nessuna sede ancora.",
             "role_title": "Ruolo",
             "clock_title": "Timbratrice",
@@ -161,12 +161,16 @@
             "confirm_clear_clock_pin": "Rimuovere il PIN? Il lavoratore potrà poi impostarne uno nuovo.",
             "confirm_deactivate": "Disattivare questo lavoratore? L’accesso tramite Clock Point non sarà più possibile.",
             "confirm_delete": "Eliminare definitivamente questo lavoratore? La cronologia viene conservata.",
-            "locations_summary_all": "Nessuna restrizione · può timbrare ovunque",
-            "locations_summary_selected": ":count sede/i selezionate",
+            "locations_summary_all": "Timbrare ovunque (anche nelle nuove sedi)",
+            "locations_summary_selected": "Sedi: :names",
             "team": "Squadra",
             "team_placeholder": "Scegli una squadra",
             "team_required": "Scegli una squadra.",
-            "confirm_clear_worker_passkeys": "Rimuovere la passkey? L'esecutore accede di nuovo con PIN o icona e può poi attivare una nuova passkey."
+            "confirm_clear_worker_passkeys": "Rimuovere la passkey? L'esecutore accede di nuovo con PIN o icona e può poi attivare una nuova passkey.",
+            "locations_all_label": "Timbrare ovunque (anche nelle nuove sedi)",
+            "locations_all_admin_only": "Solo un amministratore può modificarlo.",
+            "locations_summary_hidden": "+:count altre",
+            "locations_summary_none": "Nessuna sede scelta"
         },
         "import_download_sample_csv": "Scarica esempio CSV",
         "import_download_sample_xlsx": "Scarica esempio XLSX",
@@ -260,7 +264,8 @@
         "long_shift_before_stale": "L’allarme turno lungo deve essere inferiore alla chiusura automatica.",
         "stale_shift_hours_max": "La chiusura automatica è al massimo 24 ore.",
         "long_shift_hours_max": "L’allarme turno lungo è al massimo 24 ore.",
-        "password_leaked": "Questa password compare in una fuga nota. Sceglierne un'altra."
+        "password_leaked": "Questa password compare in una fuga nota. Sceglierne un'altra.",
+        "worker_locations_required": "Scegli almeno una sede o attiva Timbrare ovunque."
     },
     "show": {
         "subtitle": "Documenti, comunicazioni ed esecutori di questo team.",

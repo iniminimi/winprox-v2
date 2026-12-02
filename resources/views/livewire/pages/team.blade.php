@@ -561,9 +561,6 @@
                             </div>
                         @endif
                     @endif
-                    @php
-                        $workerLocationCount = count($selectedWorkerLocationIds);
-                    @endphp
                     @if (! $isCheckmate)
                     <div class="wp-field">
                         <div @class(['wp-field-panel', 'is-open' => $workerLocationsPanelOpen])>
@@ -575,26 +572,37 @@
                             >
                                 <span class="wp-stack-tight">
                                     <span class="wp-text-body">{{ __('team.workers.modal.locations_title') }}</span>
-                                    <span class="wp-muted wp-text-sm">
-                                        {{ $workerLocationCount > 0
-                                            ? __('team.workers.modal.locations_summary_selected', ['count' => $workerLocationCount])
-                                            : __('team.workers.modal.locations_summary_all') }}
-                                    </span>
+                                    <span class="wp-muted wp-text-sm">{{ $workerLocationSummary }}</span>
                                 </span>
                                 <x-wp-icon name="chevron-down" @class(['wp-disclosure-chevron', 'is-open' => $workerLocationsPanelOpen]) />
                             </button>
                             @if ($workerLocationsPanelOpen)
                                 <div class="wp-field-panel__body wp-stack-tight">
-                                    <p class="wp-hint">{{ __('team.workers.modal.locations_hint') }}</p>
                                     @if ($allLocations->isNotEmpty())
-                                        <div class="wp-form-grid-2 wp-worker-locations-list">
-                                            @foreach ($allLocations as $location)
-                                                <label class="wp-check">
-                                                    <input type="checkbox" wire:model.live="selectedWorkerLocationIds" value="{{ $location->id }}">
-                                                    <span>{{ $location->name ?: $location->address }}</span>
-                                                </label>
-                                            @endforeach
-                                        </div>
+                                        @can('changeClocksAllLocations', \App\Models\Worker::class)
+                                            <label class="wp-check wp-check--boxed">
+                                                <input type="checkbox" wire:model.live="workerClocksAllLocations">
+                                                <span>{{ __('team.workers.modal.locations_all_label') }}</span>
+                                            </label>
+                                        @else
+                                            <label class="wp-check wp-check--boxed">
+                                                <input type="checkbox" @checked($workerClocksAllLocations) disabled>
+                                                <span>{{ __('team.workers.modal.locations_all_label') }}</span>
+                                            </label>
+                                            <p class="wp-hint">{{ __('team.workers.modal.locations_all_admin_only') }}</p>
+                                        @endcan
+                                        @unless ($workerClocksAllLocations)
+                                            <p class="wp-hint">{{ __('team.workers.modal.locations_hint') }}</p>
+                                            <div class="wp-form-grid-2 wp-worker-locations-list">
+                                                @foreach ($allLocations as $location)
+                                                    <label class="wp-check">
+                                                        <input type="checkbox" wire:model.live="selectedWorkerLocationIds" value="{{ $location->id }}">
+                                                        <span>{{ $location->name ?: $location->address }}</span>
+                                                    </label>
+                                                @endforeach
+                                            </div>
+                                        @endunless
+                                        @error('selectedWorkerLocationIds') <p class="wp-error">{{ $message }}</p> @enderror
                                     @else
                                         <p class="wp-muted">{{ __('team.workers.modal.locations_empty') }}</p>
                                     @endif

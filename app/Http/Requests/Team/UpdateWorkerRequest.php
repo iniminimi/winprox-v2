@@ -36,6 +36,9 @@ class UpdateWorkerRequest extends FormRequest
             'ssin' => ['nullable', 'regex:/^\d{11}$/'],
             'photo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
             'default_unit_id' => ['nullable', 'integer'],
+            'clocks_all_locations' => ['sometimes', 'boolean'],
+            'location_ids' => ['sometimes', 'array'],
+            'location_ids.*' => ['integer'],
             'weekly_contract_minutes' => self::weeklyContractMinuteRules(),
         ];
     }

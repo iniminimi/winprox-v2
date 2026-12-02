@@ -148,8 +148,8 @@
             "edit_title": "Modifier l'exécutant",
             "edit_subtitle": "Modifiez les données de cet intervenant.",
             "save": "Enregistrer l'exécutant",
-            "locations_title": "Pointer sur les lieux",
-            "locations_hint": "Exception : par défaut cet intervenant peut pointer partout. Ouvrez ceci seulement pour le limiter à des sites précis. Vide = tous les lieux.",
+            "locations_title": "Pointer sur des sites",
+            "locations_hint": "Choisissez sur quels sites cet intervenant peut pointer. Au moins un site.",
             "locations_empty": "Pas encore de sites.",
             "role_title": "Rôle",
             "clock_title": "Pointeuse",
@@ -161,12 +161,16 @@
             "confirm_clear_clock_pin": "Supprimer le code PIN ? L’exécutant pourra ensuite en définir un nouveau.",
             "confirm_deactivate": "Désactiver cet exécutant ? La connexion via Clock Point ne sera plus possible.",
             "confirm_delete": "Supprimer définitivement cet exécutant ? L’historique est conservé.",
-            "locations_summary_all": "Aucune restriction · peut pointer partout",
-            "locations_summary_selected": ":count site(s) sélectionné(s)",
+            "locations_summary_all": "Pointer partout (y compris les nouveaux sites)",
+            "locations_summary_selected": "Sites : :names",
             "team": "Équipe",
             "team_placeholder": "Choisissez une équipe",
             "team_required": "Choisissez une équipe.",
-            "confirm_clear_worker_passkeys": "Supprimer la clé d'accès ? L'ouvrier se connecte à nouveau avec son PIN ou son icône et peut ensuite activer une nouvelle clé."
+            "confirm_clear_worker_passkeys": "Supprimer la clé d'accès ? L'ouvrier se connecte à nouveau avec son PIN ou son icône et peut ensuite activer une nouvelle clé.",
+            "locations_all_label": "Pointer partout (y compris les nouveaux sites)",
+            "locations_all_admin_only": "Seul un administrateur peut modifier ceci.",
+            "locations_summary_hidden": "+:count autre(s)",
+            "locations_summary_none": "Aucun site choisi"
         },
         "import_download_sample_csv": "Télécharger un exemple CSV",
         "import_download_sample_xlsx": "Télécharger un exemple XLSX",
@@ -260,7 +264,8 @@
         "long_shift_before_stale": "L’alerte longue vacation doit être inférieure à la fermeture automatique.",
         "stale_shift_hours_max": "La fermeture automatique est au maximum de 24 heures.",
         "long_shift_hours_max": "L’alerte longue vacation est au maximum de 24 heures.",
-        "password_leaked": "Ce mot de passe figure dans une fuite connue. Choisissez-en un autre."
+        "password_leaked": "Ce mot de passe figure dans une fuite connue. Choisissez-en un autre.",
+        "worker_locations_required": "Choisissez au moins un site ou activez Pointer partout."
     },
     "show": {
         "subtitle": "Documents, annonces et exécutants de cette équipe.",

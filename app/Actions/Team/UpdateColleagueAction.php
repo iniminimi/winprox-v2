@@ -5,6 +5,7 @@ namespace App\Actions\Team;
 use App\Actions\Locations\SyncUserLocationsAction;
 use App\Models\InternalTeam;
 use App\Models\User;
+use App\Models\Worker;
 use App\Support\Audit\AuditRecorder;
 
 class UpdateColleagueAction
@@ -13,6 +14,7 @@ class UpdateColleagueAction
         private AuditRecorder $audit,
         private SyncUserLocationsAction $syncLocations,
         private CreateLinkedWorkerForUserAction $createLinkedWorker,
+        private SetWorkerLocationScopeAction $locationScope,
     ) {}
 
     /**
@@ -54,10 +56,10 @@ class UpdateColleagueAction
             $linked = $this->createLinkedWorker->handle($user, $team, $workerLocationIds, $actorUserId);
 
             if ($linked->user_id === $user->id && array_key_exists('location_ids', $data)) {
-                $this->syncLocations->handleForWorker($linked, $data['location_ids'] ?? [], $actorUserId);
+                $this->syncLinkedWorkerScope($linked, $data['location_ids'] ?? [], $actorUserId);
             }
         } elseif ($user->linkedWorker !== null && array_key_exists('location_ids', $data)) {
-            $this->syncLocations->handleForWorker($user->linkedWorker, $data['location_ids'] ?? [], $actorUserId);
+            $this->syncLinkedWorkerScope($user->linkedWorker, $data['location_ids'] ?? [], $actorUserId);
         }
 
         $fresh = $user->fresh(['locations', 'linkedWorker']);
@@ -72,5 +74,17 @@ class UpdateColleagueAction
         );
 
         return $fresh;
+    }
+
+    /**
+     * Gekoppelde uitvoerder volgt de vestigingen van de collega; zonder
+     * vestigingen mag hij overal inklokken.
+     *
+     * @param  array<int, mixed>  $locationIds
+     */
+    private function syncLinkedWorkerScope(Worker $worker, array $locationIds, ?int $actorUserId): void
+    {
+        $ids = array_values(array_map('intval', $locationIds));
+        $this->locationScope->handle($worker, $ids === [], $ids, false, $actorUserId);
     }
 }

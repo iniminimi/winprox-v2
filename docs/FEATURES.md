@@ -1279,7 +1279,7 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   (`unit_id`, `unit_code`, `unit_name`, `location_id`). Parser lost codes op; save eist
   `Worker::canClockAt`. Zelfde code op twee locaties → `ambiguous_unit` tot locatiefilter.
   Afwezigheid + groep ongeldig. Locatiefilter op het rooster: alleen workers **toegewezen**
-  aan die locatie. Vlinders/invallers (`clocks_all_locations` of zonder locatie) blijven
+  aan die locatie. Vlinders/invallers (`clocks_all_locations` op uitvoerder of team) blijven
   overal inklokken, maar verschijnen niet op het locatie-uurrooster (wél in de platte lijst
   zonder locatiefilter). Mijn rooster toont snapshot-`unit_name`.
 - **Thuisgroep (weergave):** optioneel `workers.default_unit_id` → unit met `roster_code` op een
@@ -1705,8 +1705,17 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
 - Een teamleader maakt op Clock Point alleen voor- en achternaam. Die uitvoerder blijft
   als dashboardtegel **Nieuwe uitvoerder** tot beheer de persoon opslaat of deactiveert.
   Aanmaken in beheer zet die tegel niet.
-- Per team: workers toevoegen (voor-/achternaam), **locatie-multi-select** (leeg = overal inklokken
-  behalve Clock Point-filter op naam), lijst met **status-pills** + **Bewerken**; **teamleader-vlag**,
+- Per team: workers toevoegen (voor-/achternaam), blok **Inklokken op vestigingen**: bovenaan
+  **Overal inklokken (ook nieuwe vestigingen)** (`workers.clocks_all_locations`), anders minstens
+  één vestiging (`location_worker`). Lege koppeling zonder vlag = op geen enkele vestiging
+  (wel op een Clock Point zonder vestiging). Samenvatting «Vestigingen: A, B» of «Overal
+  inklokken». Standaard bij aanmaken/import zonder vestigingskolom: medewerker met beperkte
+  vestigingen → zijn vestigingen, Overal uit; beheerder/onbeperkt → Overal aan. Een beperkte
+  medewerker kan de vlag niet wijzigen (`WorkerPolicy::changeClocksAllLocations`), vinkt alleen
+  eigen vestigingen aan/uit en andere gekoppelde vestigingen blijven staan
+  (`SetWorkerLocationScopeAction`, audit `worker.location_scope_updated`). Zichtbaarheid voor een
+  beperkte medewerker: uitvoerders van zijn vestigingen plus wie overal inklokt (vlag of team).
+  Migratie: bestaande uitvoerders zonder vestiging kregen de vlag. Lijst met **status-pills** + **Bewerken**; **teamleader-vlag**,
   icoon/gsm/PIN-reset, actief/inactief en verwijderen zitten in de bewerk-modal.
   Staat pincode aan, dan toont de lijst geen «geen icoon bevestigd» (aanmelden
   vraagt geen icoon) en staat **Icoon resetten** niet in de modal. Het blok
@@ -1719,7 +1728,9 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   - In **beheer** (Team-hub, bewerk-modal): door admin/medewerker.
   - In het **veld-portaal**: door een **teamleader** van het team (follow-up op de portaal-build).
 - Icoon-set = **12** (zie QR-portaal); lockout automatisch na 2 foute pogingen.
-- **Clock Point-lookup** filtert op vestiging van het Clock Point; **invallerteam** (`clocks_all_locations`) ziet naam overal.
+- **Clock Point-lookup** filtert op vestiging van het Clock Point (`Worker::canClockAt` /
+  `Worker::scopeClocksAtLocation`): checkmate, punt zonder vestiging, overal-vlag van uitvoerder
+  of **invallerteam** (`clocks_all_locations`), of gekoppeld aan die vestiging.
 - **Eén open WorkShift** per worker; **Verplaats naar hier** / «andere prikklok» verschijnt pas bij aanwezigheidsbewijs op dit punt (verse QR-scan of checkmate-vrijprik). Louter het startscherm (`/cp`, onthouden van een eerdere QR) toont gewoon **Ingeklokt** met de echte prikklok — geen elders-melding. Zonder scan blijft de neutrale hoofdactie **Uitklokken** (zelfde dienst: `presence_clock_point_id` + hop in `location_hops`, geen nieuwe shift). Een ander Clock Point op de **zelfde vestiging** telt als dezelfde plek (`WorkShift::isPresentAtSamePlace` — punten zonder vestiging: zelfde punt-id, of dezelfde naam als vangnet).
 - **Thuisgroep (uurrooster):** optioneel `workers.default_unit_id` → unit met `roster_code` (zie §5g.5). Cel-plek `D1/G1` blijft apart.
 - **Licentie:** actieve users + actieve workers **zonder** `user_id` (gekoppeld collega+worker = 1 licentie).

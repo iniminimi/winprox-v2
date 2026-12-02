@@ -108,14 +108,7 @@ class WorkersIndex extends Component
             ->when($this->activeFilter === 'active', fn ($builder) => $builder->where('is_active', true))
             ->when($this->activeFilter === 'inactive', fn ($builder) => $builder->where('is_active', false))
             ->when($this->followUpOnly, fn ($builder) => $builder->where('is_active', true)->where('needs_admin_follow_up', true))
-            ->when($this->locationFilter !== null, function ($builder) {
-                $locationId = $this->locationFilter;
-                $builder->where(function ($inner) use ($locationId) {
-                    $inner->whereHas('team', fn ($teamQuery) => $teamQuery->where('clocks_all_locations', true))
-                        ->orWhereHas('locations', fn ($locationQuery) => $locationQuery->where('locations.id', $locationId))
-                        ->orWhereDoesntHave('locations');
-                });
-            })
+            ->when($this->locationFilter !== null, fn ($builder) => $builder->clocksAtLocation((int) $this->locationFilter))
             ->when($user instanceof User, fn ($builder) => $builder->visibleTo($user))
             ->orderBy('last_name')
             ->orderBy('first_name');

@@ -2,13 +2,13 @@
 
 namespace App\Actions\Team;
 
-use App\Actions\Locations\SyncUserLocationsAction;
 use App\Models\InternalTeam;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\Worker;
 use App\Support\Audit\AuditRecorder;
 use App\Support\Team\WorkerDefaultUnit;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Voegt een worker (uitvoerder zonder login) toe aan een team. De worker
@@ -18,8 +18,8 @@ class CreateWorkerAction
 {
     public function __construct(
         private AuditRecorder $audit,
-        private SyncUserLocationsAction $syncLocations,
         private SeedWorkerWeekPatternAction $seedWeekPattern,
+        private SetWorkerLocationScopeAction $locationScope,
     ) {}
 
     /**
@@ -50,39 +50,46 @@ class CreateWorkerAction
         $companyName = self::normalizedCompanyName($data['company_name'] ?? null);
         $isExternal = $companyName !== null || (bool) ($data['is_external'] ?? false);
 
-        $locationIds = array_values(array_map('intval', $data['location_ids'] ?? []));
-        $team->loadMissing('translations');
-        $defaultUnitId = WorkerDefaultUnit::normalize(
-            isset($data['default_unit_id']) ? (int) $data['default_unit_id'] : null,
-            (int) $team->tenant_id,
-            $locationIds,
-            (bool) $team->clocks_all_locations,
-        );
+        return DB::transaction(function () use ($team, $data, $linkedUserId, $companyName, $isExternal, $actorUserId, $actorWorker) {
+            $worker = Worker::create([
+                'tenant_id' => $team->tenant_id,
+                'user_id' => $linkedUserId,
+                'internal_team_id' => $team->id,
+                'first_name' => $data['first_name'],
+                'last_name' => $data['last_name'],
+                'email' => $data['email'] ?? null,
+                'phone' => $data['phone'] ?? null,
+                'ssin' => self::normalizedSsin($data['ssin'] ?? null),
+                'is_external' => $isExternal,
+                'company_name' => $companyName,
+                'weekly_contract_minutes' => array_key_exists('weekly_contract_minutes', $data)
+                    ? $data['weekly_contract_minutes']
+                    : Worker::DEFAULT_WEEKLY_CONTRACT_MINUTES,
+                'is_active' => true,
+                'created_by_worker_id' => $actorWorker?->id,
+                'needs_admin_follow_up' => $actorWorker !== null,
+            ]);
 
-        $worker = Worker::create([
-            'tenant_id' => $team->tenant_id,
-            'user_id' => $linkedUserId,
-            'internal_team_id' => $team->id,
-            'default_unit_id' => $defaultUnitId,
-            'first_name' => $data['first_name'],
-            'last_name' => $data['last_name'],
-            'email' => $data['email'] ?? null,
-            'phone' => $data['phone'] ?? null,
-            'ssin' => self::normalizedSsin($data['ssin'] ?? null),
-            'is_external' => $isExternal,
-            'company_name' => $companyName,
-            'weekly_contract_minutes' => array_key_exists('weekly_contract_minutes', $data)
-                ? $data['weekly_contract_minutes']
-                : Worker::DEFAULT_WEEKLY_CONTRACT_MINUTES,
-            'is_active' => true,
-            'created_by_worker_id' => $actorWorker?->id,
-            'needs_admin_follow_up' => $actorWorker !== null,
-        ]);
+            [$clocksAll, $locationIds] = self::requestedScope($data, $actorWorker);
+            $this->locationScope->handle($worker, $clocksAll, $locationIds, true, $actorUserId);
 
-        if (array_key_exists('location_ids', $data)) {
-            $this->syncLocations->handleForWorker($worker, $data['location_ids'] ?? [], $actorUserId);
-        }
+            $team->loadMissing('translations');
+            $defaultUnitId = WorkerDefaultUnit::normalize(
+                isset($data['default_unit_id']) ? (int) $data['default_unit_id'] : null,
+                (int) $team->tenant_id,
+                $worker->assignedLocationIds(),
+                $worker->clocksAllLocations(),
+            );
+            if ($defaultUnitId !== null) {
+                $worker->forceFill(['default_unit_id' => $defaultUnitId])->save();
+            }
 
+            return $this->finishCreate($worker, $actorUserId, $actorWorker);
+        });
+    }
+
+    private function finishCreate(Worker $worker, ?int $actorUserId, ?Worker $actorWorker): Worker
+    {
         // Expliciet leeg contract ("geen norm") krijgt geen patroon; een
         // contractnorm — al dan niet de standaard 2280 — wel de standaardweek.
         if ($worker->weekly_contract_minutes !== null) {
@@ -106,6 +113,34 @@ class CreateWorkerAction
         );
 
         return $worker->fresh(['locations', 'defaultUnit']);
+    }
+
+    /**
+     * Gevraagde scope uit de invoer. Zonder invoer: een ploegleider (portaal)
+     * geeft zijn eigen scope door; anders beslist SetWorkerLocationScopeAction
+     * de standaard op basis van de gebruiker.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array{0: bool|null, 1: list<int>|null}
+     */
+    private static function requestedScope(array $data, ?Worker $actorWorker): array
+    {
+        $clocksAll = array_key_exists('clocks_all_locations', $data)
+            ? (bool) $data['clocks_all_locations']
+            : null;
+        $locationIds = array_key_exists('location_ids', $data)
+            ? array_values(array_map('intval', (array) ($data['location_ids'] ?? [])))
+            : null;
+
+        if ($clocksAll === null && $locationIds === null && $actorWorker !== null) {
+            $leaderIds = $actorWorker->assignedLocationIds();
+
+            return $actorWorker->clocksAllLocations() || $leaderIds === []
+                ? [true, []]
+                : [false, $leaderIds];
+        }
+
+        return [$clocksAll, $locationIds];
     }
 
     private static function normalizedCompanyName(mixed $value): ?string

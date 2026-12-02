@@ -148,8 +148,8 @@
             "edit_title": "Uitvoerder bewerken",
             "edit_subtitle": "Pas de gegevens van deze uitvoerder aan.",
             "save": "Uitvoerder opslaan",
-            "locations_title": "Inklokken op Locaties",
-            "locations_hint": "Uitzondering: standaard mag deze uitvoerder overal inklokken. Open dit alleen als hij of zij tot specifieke vestigingen beperkt moet worden. Leeg laten = alle locaties.",
+            "locations_title": "Inklokken op vestigingen",
+            "locations_hint": "Kies op welke vestigingen deze uitvoerder mag inklokken. Minstens één vestiging.",
             "locations_empty": "Nog geen locaties.",
             "role_title": "Rol",
             "clock_title": "Prikklok",
@@ -161,12 +161,16 @@
             "confirm_clear_clock_pin": "Pincode verwijderen? De uitvoerder kan daarna optioneel een nieuwe pincode instellen.",
             "confirm_deactivate": "Deze uitvoerder deactiveren? Aanmelden via Clock Point is dan niet meer mogelijk.",
             "confirm_delete": "Deze uitvoerder definitief verwijderen? Historie blijft behouden.",
-            "locations_summary_all": "Geen beperking · mag overal inklokken",
-            "locations_summary_selected": ":count vestiging(en) gekozen",
+            "locations_summary_all": "Overal inklokken (ook nieuwe vestigingen)",
+            "locations_summary_selected": "Vestigingen: :names",
             "team": "Team",
             "team_placeholder": "Kies een team",
             "team_required": "Kies een team.",
-            "confirm_clear_worker_passkeys": "Passkey verwijderen? De uitvoerder meldt zich daarna weer met pincode of icoon aan en kan opnieuw een passkey inschakelen."
+            "confirm_clear_worker_passkeys": "Passkey verwijderen? De uitvoerder meldt zich daarna weer met pincode of icoon aan en kan opnieuw een passkey inschakelen.",
+            "locations_all_label": "Overal inklokken (ook nieuwe vestigingen)",
+            "locations_all_admin_only": "Alleen een beheerder kan dit wijzigen.",
+            "locations_summary_hidden": "+:count andere",
+            "locations_summary_none": "Nog geen vestiging gekozen"
         },
         "import_download_sample_csv": "Download voorbeeld-CSV",
         "import_download_sample_xlsx": "Download voorbeeld-xlsx",
@@ -260,7 +264,8 @@
         "long_shift_before_stale": "Het lange-shift-alarm moet lager zijn dan automatisch sluiten.",
         "stale_shift_hours_max": "Automatisch sluiten is maximaal 24 uur.",
         "long_shift_hours_max": "Het lange-shift-alarm is maximaal 24 uur.",
-        "password_leaked": "Dit wachtwoord komt voor in een bekend lek. Kies een ander."
+        "password_leaked": "Dit wachtwoord komt voor in een bekend lek. Kies een ander.",
+        "worker_locations_required": "Kies minstens één vestiging of zet Overal inklokken aan."
     },
     "show": {
         "subtitle": "Documenten, mededelingen en uitvoerders van dit team.",

@@ -2,11 +2,13 @@
 
 namespace App\Actions\Workers;
 
-use App\Actions\Locations\SyncUserLocationsAction;
 use App\Actions\Team\SeedWorkerWeekPatternAction;
+use App\Actions\Team\SetWorkerLocationScopeAction;
 use App\Data\Workers\ImportWorkersData;
 use App\Models\InternalTeam;
 use App\Models\Location;
+use App\Models\Tenant;
+use App\Models\User;
 use App\Models\Worker;
 use App\Support\Audit\AuditRecorder;
 use App\Support\Import\TabularImportReader;
@@ -20,7 +22,7 @@ class ImportWorkersAction
     public function __construct(
         private AuditRecorder $audit,
         private TabularImportReader $tabularReader,
-        private SyncUserLocationsAction $syncLocations,
+        private SetWorkerLocationScopeAction $locationScope,
         private SeedWorkerWeekPatternAction $seedWeekPattern,
     ) {}
 
@@ -44,7 +46,7 @@ class ImportWorkersAction
      */
     public function handle(ImportWorkersData $data, int $tenantId, ?int $actorUserId = null): array
     {
-        $tenant = \App\Models\Tenant::query()->findOrFail($tenantId);
+        $tenant = Tenant::query()->findOrFail($tenantId);
         if (! $tenant->hasCsvWorkersImport()) {
             return ['success' => false, 'errors' => [__('subscription.errors.csv_workers_not_allowed')]];
         }
@@ -88,6 +90,17 @@ class ImportWorkersAction
         }
 
         $locationsByKey = $this->locationIdsByNormalizedName($tenantId);
+        // Een medewerker met beperkte vestigingen kan alleen eigen
+        // vestigingen koppelen; andere namen gelden als onbekend.
+        $actorLocationIds = $actorUserId !== null
+            ? User::query()->find($actorUserId)?->accessibleLocationIds()
+            : null;
+        if ($actorLocationIds !== null) {
+            $locationsByKey = array_filter(
+                $locationsByKey,
+                fn (int $id): bool => in_array($id, $actorLocationIds, true),
+            );
+        }
         $headerCount = count($headers);
         $errors = [];
         $validatedRows = [];
@@ -186,10 +199,16 @@ class ImportWorkersAction
                     'is_teamleader' => false,
                 ]);
 
+                // Zonder vestigingen in de rij: standaard van de gebruiker
+                // (eigen vestigingen bij een beperkte medewerker, anders overal).
                 $locationIds = $row['_location_ids'] ?? [];
-                if ($locationIds !== []) {
-                    $this->syncLocations->handleForWorker($worker, $locationIds, $actorUserId);
-                }
+                $this->locationScope->handle(
+                    $worker,
+                    $locationIds !== [] ? false : null,
+                    $locationIds !== [] ? $locationIds : null,
+                    true,
+                    $actorUserId,
+                );
 
                 $this->seedWeekPattern->handle($worker, $actorUserId);
 

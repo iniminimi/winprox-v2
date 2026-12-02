@@ -1066,7 +1066,9 @@ it('filtert aanvragen op team, medewerker en periode', function () {
 
     $here = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Noord']);
     $away = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Zuid']);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->attach($here->id);
+    $other->forceFill(['clocks_all_locations' => false])->save();
     $other->locations()->attach($away->id);
     $point = ClockPoint::factory()->forLocation($here)->create(['name' => 'Poort Noord filter']);
 

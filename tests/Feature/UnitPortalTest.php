@@ -1946,6 +1946,7 @@ it('toont geen fotoalbum op de unit-QR zonder schakelaar of zonder klokrecht', f
     $team->update(['clocks_all_locations' => false]);
     $worker = Worker::query()->where('internal_team_id', $team->id)->first();
     $other = Location::factory()->create(['tenant_id' => $tenant->id, 'is_active' => true]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->attach($other->id);
     $unit = Unit::query()->where('tenant_id', $tenant->id)->first();
     $clock = ClockPoint::factory()->create([

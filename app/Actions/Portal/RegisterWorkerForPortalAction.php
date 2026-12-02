@@ -14,6 +14,7 @@ class RegisterWorkerForPortalAction
         private AttachWorkerDeviceAction $attachDevice,
         private SeedWorkerWeekPatternAction $seedWeekPattern,
     ) {}
+
     /**
      * @return array{worker: Worker, device_token: string}
      */
@@ -44,6 +45,7 @@ class RegisterWorkerForPortalAction
             'last_name' => trim($lastName),
             'field_icon_slug' => $iconSlug,
             'is_active' => true,
+            'clocks_all_locations' => true,
         ]);
 
         $this->seedWeekPattern->handle($worker);

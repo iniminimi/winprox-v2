@@ -44,6 +44,7 @@ it('beperkt overuren, alarmen, verlof, cijfers en zoeken tot de locaties van de 
         'first_name' => 'Nora',
         'last_name' => 'Hier',
     ]);
+    $workerHere->forceFill(['clocks_all_locations' => false])->save();
     $workerHere->locations()->sync([$here->id]);
     $workerAway = Worker::factory()->create([
         'tenant_id' => $tenant->id,
@@ -51,6 +52,7 @@ it('beperkt overuren, alarmen, verlof, cijfers en zoeken tot de locaties van de 
         'first_name' => 'Zora',
         'last_name' => 'Daar',
     ]);
+    $workerAway->forceFill(['clocks_all_locations' => false])->save();
     $workerAway->locations()->sync([$away->id]);
 
     $pointHere = ClockPoint::factory()->forLocation($here)->create(['name' => 'Punt Hier']);
@@ -191,6 +193,7 @@ it('toont aanwezigheid van andere locaties alleen als de organisatie dat aanzet'
         'first_name' => 'Nora',
         'last_name' => 'Hier',
     ]);
+    $workerHere->forceFill(['clocks_all_locations' => false])->save();
     $workerHere->locations()->sync([$here->id]);
     $workerAway = Worker::factory()->create([
         'tenant_id' => $tenant->id,
@@ -198,6 +201,7 @@ it('toont aanwezigheid van andere locaties alleen als de organisatie dat aanzet'
         'first_name' => 'Zora',
         'last_name' => 'Daar',
     ]);
+    $workerAway->forceFill(['clocks_all_locations' => false])->save();
     $workerAway->locations()->sync([$away->id]);
     $pointHere = ClockPoint::factory()->forLocation($here)->create(['name' => 'Punt Hier']);
     $pointAway = ClockPoint::factory()->forLocation($away)->create(['name' => 'Punt Daar']);
@@ -246,6 +250,7 @@ it('beperkt manueel inklokken tot uitvoerders en clock points van haar locatie',
         'first_name' => 'Nora',
         'last_name' => 'Hier',
     ]);
+    $workerHere->forceFill(['clocks_all_locations' => false])->save();
     $workerHere->locations()->sync([$here->id]);
     $workerAway = Worker::factory()->create([
         'tenant_id' => $tenant->id,
@@ -253,6 +258,7 @@ it('beperkt manueel inklokken tot uitvoerders en clock points van haar locatie',
         'first_name' => 'Zora',
         'last_name' => 'Daar',
     ]);
+    $workerAway->forceFill(['clocks_all_locations' => false])->save();
     $workerAway->locations()->sync([$away->id]);
     $pointHere = ClockPoint::factory()->forLocation($here)->create(['name' => 'Punt Hier']);
     $pointAway = ClockPoint::factory()->forLocation($away)->create(['name' => 'Punt Daar']);

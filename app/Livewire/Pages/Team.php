@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Pages;
 
-use App\Actions\Communication\ImportInternalTeamTranslationsAction;
 use App\Actions\Auth\ReleaseUserPhoneAction;
+use App\Actions\Communication\ImportInternalTeamTranslationsAction;
 use App\Actions\Portal\RevokeWorkerPasskeysAction;
 use App\Actions\Team\ClearWorkerWeekdayMinutesAction;
 use App\Actions\Team\CreateColleagueAction;
@@ -113,7 +113,7 @@ class Team extends Component
 
     public string $teamName = '';
 
-        public int $teamSortOrder = 0;
+    public int $teamSortOrder = 0;
 
     public bool $teamIsActive = true;
 
@@ -201,6 +201,9 @@ class Team extends Component
     public array $selectedWorkerLocationIds = [];
 
     public bool $workerLocationsPanelOpen = false;
+
+    /** Overal inklokken (ook nieuwe vestigingen); uit = gekozen vestigingen. */
+    public bool $workerClocksAllLocations = false;
 
     public ?int $workerDefaultUnitId = null;
 
@@ -918,8 +921,22 @@ class Team extends Component
                 $this->workerWeekdayMinutes[(string) $day] = (string) $mins;
             }
         }
-        $this->workerLocationsPanelOpen = false;
+        $this->applyNewWorkerLocationDefaults();
         $this->showWorkerModal = true;
+    }
+
+    /**
+     * Standaard voor een nieuwe uitvoerder: een medewerker met beperkte
+     * vestigingen krijgt zijn vestigingen voorgevinkt; anders overal.
+     */
+    private function applyNewWorkerLocationDefaults(): void
+    {
+        $viewer = auth()->user();
+        $allowed = $viewer instanceof User ? $viewer->accessibleLocationIds() : null;
+
+        $this->workerClocksAllLocations = $allowed === null;
+        $this->selectedWorkerLocationIds = $allowed ?? [];
+        $this->workerLocationsPanelOpen = $allowed !== null;
     }
 
     public function updatedAddingWorkerTeamId(mixed $value): void
@@ -1009,7 +1026,6 @@ class Team extends Component
         if ($this->editingWorkerId) {
             // Edit mode
             $worker = $this->authorizedWorker((int) $this->editingWorkerId);
-            $locationIds = $this->locationIdsForWorkerSave($worker);
 
             $this->validate(
                 [
@@ -1038,7 +1054,8 @@ class Team extends Component
                 'is_external' => (bool) ($validated['workerIsExternal'] ?? false),
                 'company_name' => $validated['workerCompanyName'] ?? null,
                 'internal_team_id' => (int) $team->id,
-                'location_ids' => $locationIds,
+                'clocks_all_locations' => $this->workerClocksAllLocations,
+                'location_ids' => $this->selectedWorkerLocationsForSave(),
                 'default_unit_id' => $validated['workerDefaultUnitId'] ?? null,
             ];
             if (! $this->appendContractMinutes($payload)) {
@@ -1087,7 +1104,8 @@ class Team extends Component
                     'phone' => $validated['workerPhone'] ?? null,
                     'is_external' => (bool) ($validated['workerIsExternal'] ?? false),
                     'company_name' => $validated['workerCompanyName'] ?? null,
-                    'location_ids' => $this->locationIdsForWorkerSave(new Worker),
+                    'clocks_all_locations' => $this->workerClocksAllLocations,
+                    'location_ids' => $this->selectedWorkerLocationsForSave(),
                     'default_unit_id' => $validated['workerDefaultUnitId'] ?? null,
                 ];
                 if (! $this->appendContractMinutes($payload)) {
@@ -1159,6 +1177,14 @@ class Team extends Component
 
     private function mapWorkerDefaultUnitErrors(ValidationException $e): void
     {
+        $locationMessages = $e->errors()['location_ids'] ?? null;
+        if (is_array($locationMessages) && $locationMessages !== []) {
+            $this->addError('selectedWorkerLocationIds', (string) $locationMessages[0]);
+            $this->workerLocationsPanelOpen = true;
+
+            return;
+        }
+
         $messages = $e->errors()['default_unit_id'] ?? null;
         if (is_array($messages) && $messages !== []) {
             $this->addError('workerDefaultUnitId', (string) $messages[0]);
@@ -1184,6 +1210,9 @@ class Team extends Component
             'workerCompanyName' => $requestRules['company_name'],
             'workerPhoto' => $requestRules['photo'],
             'workerDefaultUnitId' => $requestRules['default_unit_id'],
+            'workerClocksAllLocations' => $requestRules['clocks_all_locations'],
+            'selectedWorkerLocationIds' => $requestRules['location_ids'],
+            'selectedWorkerLocationIds.*' => $requestRules['location_ids.*'],
         ];
 
         if ($presenceComplianceEnabled) {
@@ -1456,7 +1485,8 @@ class Team extends Component
         $this->workerIsExternal = (bool) $worker->is_external;
         $this->workerCompanyName = $worker->company_name ?? '';
         $this->workerSsin = $worker->ssin ?? '';
-        $this->selectedWorkerLocationIds = $worker->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->all();
+        $this->selectedWorkerLocationIds = $worker->assignedLocationIds();
+        $this->workerClocksAllLocations = (bool) $worker->clocks_all_locations;
         $this->workerDefaultUnitId = $worker->default_unit_id !== null ? (int) $worker->default_unit_id : null;
         if ($worker->weekly_contract_minutes === null) {
             $this->workerContractHours = null;
@@ -1467,7 +1497,7 @@ class Team extends Component
         }
         $this->loadWorkPattern($worker);
         $this->loadLeaveEntitlement($worker);
-        $this->workerLocationsPanelOpen = $this->selectedWorkerLocationIds !== [];
+        $this->workerLocationsPanelOpen = ! $this->workerClocksAllLocations;
         $this->resetWorkerPhotoState();
         $this->existingWorkerPhotoUrl = $worker->photoPublicUrl();
         $this->showWorkerModal = true;
@@ -1493,6 +1523,7 @@ class Team extends Component
             'workerSsin',
             'selectedWorkerLocationIds',
             'workerLocationsPanelOpen',
+            'workerClocksAllLocations',
             'workerDefaultUnitId',
             'workerContractHours',
             'workerContractMinutes',
@@ -1520,14 +1551,13 @@ class Team extends Component
 
         $teamId = $this->addingWorkerTeamId ?? $this->editingWorkerRecord()?->internal_team_id;
         $team = $teamId !== null ? InternalTeam::query()->find($teamId) : null;
-        $clocksAll = $team !== null && (bool) $team->clocks_all_locations;
+        $clocksAll = $this->workerClocksAllLocations
+            || ($team !== null && (bool) $team->clocks_all_locations);
 
         if (! $clocksAll) {
             $locationIds = array_values(array_map('intval', $this->selectedWorkerLocationIds));
-            // Lege selectie = overal inklokken → alle roostercodes tonen.
-            if ($locationIds !== []) {
-                $query->whereIn('location_id', $locationIds);
-            }
+            $hidden = $this->editingWorkerRecord()?->assignedLocationIds() ?? [];
+            $query->whereIn('location_id', array_values(array_unique([...$locationIds, ...$hidden])) ?: [0]);
         }
 
         return $query->get(['id', 'name', 'roster_code', 'location_id']);
@@ -1627,25 +1657,46 @@ class Team extends Component
     }
 
     /**
+     * Gekozen vestigingen. De Action negeert ze bij overal inklokken, behoudt
+     * vestigingen buiten het bereik van een beperkte medewerker en bewaakt
+     * de overal-vlag.
+     *
      * @return list<int>
      */
-    private function locationIdsForWorkerSave(Worker $worker): array
+    private function selectedWorkerLocationsForSave(): array
     {
-        $selected = array_values(array_unique(array_map('intval', $this->selectedWorkerLocationIds)));
-        $viewer = auth()->user();
-        $allowed = $viewer instanceof User ? $viewer->accessibleLocationIds() : null;
+        return array_values(array_unique(array_map('intval', $this->selectedWorkerLocationIds)));
+    }
 
-        if ($allowed === null) {
-            return $selected;
+    /**
+     * Samenvatting in de fiche: "Overal inklokken" of "Vestigingen: A, B"
+     * (+N andere buiten het bereik van de kijker).
+     *
+     * @param  Collection<int, Location>  $visibleLocations
+     */
+    private function workerLocationSummary(Collection $visibleLocations): string
+    {
+        if ($this->workerClocksAllLocations) {
+            return __('team.workers.modal.locations_summary_all');
         }
 
-        $kept = $worker->exists
-            ? $worker->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->all()
-            : [];
-        $hidden = array_values(array_diff($kept, $allowed));
-        $chosen = array_values(array_intersect($selected, $allowed));
+        $selected = array_values(array_unique(array_map('intval', $this->selectedWorkerLocationIds)));
+        $names = $visibleLocations
+            ->filter(fn (Location $location): bool => in_array((int) $location->id, $selected, true))
+            ->map(fn (Location $location): string => (string) ($location->name ?: $location->address))
+            ->values()
+            ->all();
+        $hiddenCount = count($selected) - count($names);
 
-        return array_values(array_unique([...$chosen, ...$hidden]));
+        if ($names === [] && $hiddenCount <= 0) {
+            return __('team.workers.modal.locations_summary_none');
+        }
+
+        if ($hiddenCount > 0) {
+            $names[] = __('team.workers.modal.locations_summary_hidden', ['count' => $hiddenCount]);
+        }
+
+        return __('team.workers.modal.locations_summary_selected', ['names' => implode(', ', $names)]);
     }
 
     private function authorizedWorker(int $workerId): Worker
@@ -1864,9 +1915,10 @@ class Team extends Component
         $locationId = (int) $locationId;
 
         return $workers
-            ->filter(fn (Worker $worker): bool => $worker->locations->contains(
-                fn (Location $location): bool => (int) $location->id === $locationId,
-            ))
+            ->filter(fn (Worker $worker): bool => (bool) $worker->clocks_all_locations
+                || $worker->locations->contains(
+                    fn (Location $location): bool => (int) $location->id === $locationId,
+                ))
             ->values();
     }
 
@@ -1954,6 +2006,11 @@ class Team extends Component
             ? collect()
             : $locationQuery->get(['id', 'name', 'address']);
 
+        $allLocations = Location::query()
+            ->when($user instanceof User, fn ($query) => $query->accessibleTo($user))
+            ->orderBy('name')
+            ->get(['id', 'name', 'address']);
+
         $tenantId = Tenancy::id();
         $tenant = $tenantId !== null ? Tenant::query()->find($tenantId) : null;
         $workerImportBatches = $isBackoffice
@@ -2013,10 +2070,8 @@ class Team extends Component
             'categories' => $isBackoffice ? collect() : $categories,
             'teamTranslationLocales' => $teamTranslationLocales,
             'filterLocations' => $filterLocations,
-            'allLocations' => Location::query()
-                ->when($user instanceof User, fn ($query) => $query->accessibleTo($user))
-                ->orderBy('name')
-                ->get(['id', 'name', 'address']),
+            'allLocations' => $allLocations,
+            'workerLocationSummary' => $this->showWorkerModal ? $this->workerLocationSummary($allLocations) : '',
             'workerDefaultUnits' => $this->showWorkerModal ? $this->availableWorkerDefaultUnits() : collect(),
             'workerModalTeams' => $this->showWorkerModal
                 ? $this->workerModalTeams()

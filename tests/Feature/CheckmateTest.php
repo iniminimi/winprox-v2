@@ -611,6 +611,7 @@ it('vindt checkmate-uitvoerders ondanks legacy-locatiebeperking op het clock poi
 
     // Worker heeft een facility-erfenis: toegewezen locatie ≠ clock-point-locatie.
     $legacyLocation = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$legacyLocation->id]);
     $clockPointLocation = Location::factory()->create(['tenant_id' => $tenant->id]);
     ClockPoint::factory()->create([
@@ -634,6 +635,7 @@ it('respecteert de locatiebeperking nog wel voor facility-tenants', function () 
     Tenancy::actAs($tenant->id);
     $worker = checkmateWorker($tenant);
     $workerLocation = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$workerLocation->id]);
     $otherLocation = Location::factory()->create(['tenant_id' => $tenant->id]);
 

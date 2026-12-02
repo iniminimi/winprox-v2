@@ -62,7 +62,7 @@ class ListAbsenceRequestsAction
 
     /**
      * Zelfde regel als inklokken: een Clock Point zonder locatie geldt voor iedereen.
-     * Een uitvoerder zonder locaties, of een team dat overal mag, hoort bij elk punt.
+     * Een uitvoerder of team dat overal mag, hoort bij elk punt.
      *
      * @param  Builder<AbsenceRequest>  $query
      */
@@ -85,12 +85,6 @@ class ListAbsenceRequestsAction
 
         $locationId = (int) $point->location_id;
 
-        $query->whereHas('worker', function ($worker) use ($locationId) {
-            $worker->where(function ($eligible) use ($locationId) {
-                $eligible->whereHas('team', fn ($team) => $team->where('clocks_all_locations', true))
-                    ->orWhereDoesntHave('locations')
-                    ->orWhereHas('locations', fn ($locations) => $locations->where('locations.id', $locationId));
-            });
-        });
+        $query->whereHas('worker', fn ($worker) => $worker->clocksAtLocation($locationId));
     }
 }

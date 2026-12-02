@@ -11,7 +11,6 @@ use App\Models\Category;
 use App\Models\ClockPoint;
 use App\Models\Document;
 use App\Models\InternalTeam;
-use App\Models\Issue;
 use App\Models\IssuePhoto;
 use App\Models\Location;
 use App\Models\Tenant;
@@ -102,6 +101,7 @@ class DatabaseSeeder extends Seeder
                 'last_name' => $last,
                 'field_icon_slug' => $icon,
                 'is_active' => true,
+                'clocks_all_locations' => true,
             ]);
         }
 
@@ -112,6 +112,7 @@ class DatabaseSeeder extends Seeder
             'last_name' => 'Maes',
             'field_icon_slug' => null,
             'is_active' => true,
+            'clocks_all_locations' => true,
         ]);
 
         // Create categories and link to teams

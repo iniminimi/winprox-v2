@@ -2,24 +2,32 @@
 
 namespace App\Actions\Team;
 
-use App\Actions\Locations\SyncUserLocationsAction;
 use App\Models\TeamAnnouncement;
 use App\Models\TeamDocument;
 use App\Models\Worker;
 use App\Support\Audit\AuditRecorder;
 use App\Support\Team\WorkerDefaultUnit;
+use Illuminate\Support\Facades\DB;
 
 class UpdateWorkerAction
 {
     public function __construct(
         private AuditRecorder $audit,
-        private SyncUserLocationsAction $syncLocations,
+        private SetWorkerLocationScopeAction $locationScope,
     ) {}
 
     /**
      * @param  array<string, mixed>  $data
      */
     public function handle(Worker $worker, array $data, ?int $actorUserId = null): Worker
+    {
+        return DB::transaction(fn () => $this->apply($worker, $data, $actorUserId));
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function apply(Worker $worker, array $data, ?int $actorUserId): Worker
     {
         $companyName = self::normalizedCompanyName($data['company_name'] ?? null);
         $isExternal = $companyName !== null || (bool) ($data['is_external'] ?? false);
@@ -50,12 +58,21 @@ class UpdateWorkerAction
             $worker->unsetRelation('team');
         }
 
-        if (array_key_exists('location_ids', $data)) {
-            $this->syncLocations->handleForWorker($worker, $data['location_ids'] ?? [], $actorUserId);
+        $scopeChanged = array_key_exists('location_ids', $data) || array_key_exists('clocks_all_locations', $data);
+        if ($scopeChanged) {
+            $this->locationScope->handle(
+                $worker,
+                array_key_exists('clocks_all_locations', $data) ? (bool) $data['clocks_all_locations'] : null,
+                array_key_exists('location_ids', $data)
+                    ? array_values(array_map('intval', (array) ($data['location_ids'] ?? [])))
+                    : null,
+                false,
+                $actorUserId,
+            );
             $worker->unsetRelation('locations');
         }
 
-        if (array_key_exists('default_unit_id', $data) || array_key_exists('location_ids', $data) || $teamChanged) {
+        if (array_key_exists('default_unit_id', $data) || $scopeChanged || $teamChanged) {
             $worker->loadMissing(['team', 'locations']);
             $locationIds = $worker->locations->pluck('id')->map(fn ($id) => (int) $id)->all();
             $rawDefault = array_key_exists('default_unit_id', $data)
@@ -91,6 +108,7 @@ class UpdateWorkerAction
                 'internal_team_id' => $worker->internal_team_id,
                 'default_unit_id' => $worker->default_unit_id,
                 'weekly_contract_minutes' => $worker->weekly_contract_minutes,
+                'clocks_all_locations' => (bool) $worker->clocks_all_locations,
             ],
         );
 

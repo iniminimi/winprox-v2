@@ -51,6 +51,7 @@ class Worker extends Model
         'field_icon_failed_attempts',
         'field_icon_locked_at',
         'is_active',
+        'clocks_all_locations',
         'is_teamleader',
         'is_external',
         'company_name',
@@ -74,6 +75,7 @@ class Worker extends Model
         'field_icon_failed_attempts' => 'integer',
         'field_icon_locked_at' => 'datetime',
         'is_active' => 'boolean',
+        'clocks_all_locations' => 'boolean',
         'is_teamleader' => 'boolean',
         'needs_admin_follow_up' => 'boolean',
         'is_external' => 'boolean',
@@ -102,7 +104,8 @@ class Worker extends Model
     }
 
     /**
-     * Een medewerker met gekozen locaties ziet alleen uitvoerders van die locaties.
+     * Een medewerker met gekozen locaties ziet uitvoerders van die locaties
+     * en uitvoerders die overal mogen inklokken (eigen vlag of team).
      *
      * @param  Builder<Worker>  $query
      * @return Builder<Worker>
@@ -115,25 +118,52 @@ class Worker extends Model
             return $query;
         }
 
-        return $query->whereHas(
-            'locations',
-            fn (Builder $locations) => $locations->whereIn('locations.id', $allowed),
-        );
+        return $query->where(function (Builder $inner) use ($allowed) {
+            $inner->where('workers.clocks_all_locations', true)
+                ->orWhereHas('team', fn (Builder $team) => $team->where('clocks_all_locations', true))
+                ->orWhereHas(
+                    'locations',
+                    fn (Builder $locations) => $locations->whereIn('locations.id', $allowed),
+                );
+        });
+    }
+
+    /**
+     * Uitvoerders die op deze vestiging mogen inklokken: overal-vlag (eigen
+     * of team) of gekoppeld aan de vestiging. Lege koppeling zonder vlag =
+     * nergens.
+     *
+     * @param  Builder<Worker>  $query
+     * @return Builder<Worker>
+     */
+    public function scopeClocksAtLocation(Builder $query, int $locationId): Builder
+    {
+        return $query->where(function (Builder $inner) use ($locationId) {
+            $inner->where('workers.clocks_all_locations', true)
+                ->orWhereHas('team', fn (Builder $team) => $team->where('clocks_all_locations', true))
+                ->orWhereHas('locations', fn (Builder $locations) => $locations->where('locations.id', $locationId));
+        });
     }
 
     public function isVisibleTo(User $user): bool
     {
         $allowed = $user->accessibleLocationIds();
 
-        if ($allowed === null) {
+        if ($allowed === null || $this->clocksAllLocations()) {
             return true;
         }
 
-        $ids = $this->relationLoaded('locations')
-            ? $this->locations->pluck('id')->map(fn ($id) => (int) $id)->all()
-            : $this->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->all();
+        return array_intersect($this->assignedLocationIds(), $allowed) !== [];
+    }
 
-        return array_intersect($ids, $allowed) !== [];
+    /**
+     * @return list<int>
+     */
+    public function assignedLocationIds(): array
+    {
+        return $this->relationLoaded('locations')
+            ? $this->locations->pluck('id')->map(fn ($id) => (int) $id)->values()->all()
+            : $this->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->values()->all();
     }
 
     public function teamDocuments(): HasMany
@@ -227,14 +257,23 @@ class Worker extends Model
         return mb_strtoupper(mb_substr($name !== '' ? $name : '?', 0, 1));
     }
 
+    /** Eigen vlag of team mag overal inklokken (ook op nieuwe vestigingen). */
     public function clocksAllLocations(): bool
     {
+        if ((bool) $this->clocks_all_locations) {
+            return true;
+        }
+
         $team = $this->relationLoaded('team') ? $this->team : $this->team()->first();
 
         return $team !== null && (bool) $team->clocks_all_locations;
     }
 
-    /** null locationId op clock point = legacy tenant-breed. */
+    /**
+     * Inklokken op vestiging L: checkmate-tenant, punt zonder vestiging
+     * (null), overal-vlag (eigen of team) of gekoppeld aan L. Lege koppeling
+     * zonder vlag = op geen enkele vestiging.
+     */
     public function canClockAt(?int $locationId): bool
     {
         // Checkmate: uitvoerders werken op klantadressen, niet op vaste
@@ -244,22 +283,10 @@ class Worker extends Model
             return true;
         }
 
-        if ($this->clocksAllLocations()) {
+        if ($locationId === null || $this->clocksAllLocations()) {
             return true;
         }
 
-        if ($locationId === null) {
-            return true;
-        }
-
-        $assigned = $this->relationLoaded('locations')
-            ? $this->locations->pluck('id')->map(fn ($id) => (int) $id)->all()
-            : $this->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->all();
-
-        if ($assigned === []) {
-            return true;
-        }
-
-        return in_array($locationId, $assigned, true);
+        return in_array($locationId, $this->assignedLocationIds(), true);
     }
 }

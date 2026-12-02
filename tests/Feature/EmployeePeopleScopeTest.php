@@ -33,6 +33,7 @@ it('toont een medewerker alleen uitvoerders en collega’s van haar locatie', fu
         'first_name' => 'Nora',
         'last_name' => 'Hier',
     ]);
+    $workerHere->forceFill(['clocks_all_locations' => false])->save();
     $workerHere->locations()->sync([$here->id]);
     $workerAway = Worker::factory()->create([
         'tenant_id' => $tenant->id,
@@ -40,6 +41,7 @@ it('toont een medewerker alleen uitvoerders en collega’s van haar locatie', fu
         'first_name' => 'Zora',
         'last_name' => 'Daar',
     ]);
+    $workerAway->forceFill(['clocks_all_locations' => false])->save();
     $workerAway->locations()->sync([$away->id]);
     $unassigned = Worker::factory()->create([
         'tenant_id' => $tenant->id,
@@ -51,7 +53,8 @@ it('toont een medewerker alleen uitvoerders en collega’s van haar locatie', fu
     expect(Gate::forUser($employee)->allows('view', $workerHere))->toBeTrue()
         ->and(Gate::forUser($employee)->allows('update', $workerHere))->toBeTrue()
         ->and(Gate::forUser($employee)->allows('view', $workerAway))->toBeFalse()
-        ->and(Gate::forUser($employee)->allows('view', $unassigned))->toBeFalse()
+        // Overal inklokken = zichtbaar voor elke vestiging.
+        ->and(Gate::forUser($employee)->allows('view', $unassigned))->toBeTrue()
         ->and(Gate::forUser($employee)->allows('view', $colleague))->toBeTrue()
         ->and(Gate::forUser($employee)->allows('view', $other))->toBeFalse()
         ->and(Gate::forUser($employee)->allows('update', $colleague))->toBeFalse()
@@ -63,7 +66,7 @@ it('toont een medewerker alleen uitvoerders en collega’s van haar locatie', fu
         ->test(WorkersIndex::class)
         ->assertSee('Nora Hier')
         ->assertDontSee('Zora Daar')
-        ->assertDontSee('Ada Overal');
+        ->assertSee('Ada Overal');
 
     Livewire::actingAs($admin)
         ->test(WorkersIndex::class)
@@ -76,7 +79,7 @@ it('toont een medewerker alleen uitvoerders en collega’s van haar locatie', fu
         ->assertOk()
         ->assertSee('Nora Hier')
         ->assertDontSee('Zora Daar')
-        ->assertDontSee('Ada Overal');
+        ->assertSee('Ada Overal');
 
     Livewire::actingAs($employee)
         ->test(Team::class)
@@ -116,6 +119,7 @@ it('laat een medewerker zonder locatiebeperking iedereen zien', function () {
         'first_name' => 'Zora',
         'last_name' => 'Daar',
     ]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$location->id]);
 
     expect($employee->accessibleLocationIds())->toBeNull()
@@ -140,6 +144,7 @@ it('bewaart locaties buiten het bereik wanneer een medewerker een uitvoerder ops
         'first_name' => 'Nora',
         'last_name' => 'Beide',
     ]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$here->id, $away->id]);
 
     Livewire::actingAs($employee)

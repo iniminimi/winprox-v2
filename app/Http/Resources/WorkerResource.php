@@ -23,6 +23,7 @@ class WorkerResource extends JsonResource
             'is_teamleader' => (bool) $this->is_teamleader,
             'is_external' => (bool) $this->is_external,
             'company_name' => $this->company_name,
+            'clocks_all_locations' => (bool) $this->clocks_all_locations,
         ];
     }
 }

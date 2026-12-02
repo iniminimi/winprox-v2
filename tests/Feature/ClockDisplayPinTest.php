@@ -49,6 +49,7 @@ function pinWorker(Tenant $tenant, ?Location $location = null, string $pin = '12
 {
     $worker = Worker::factory()->create(['tenant_id' => $tenant->id]);
     if ($location !== null) {
+        $worker->forceFill(['clocks_all_locations' => false])->save();
         $worker->locations()->sync([$location->id]);
     }
     app(SetWorkerClockPinAction::class)->handle($worker, $pin, $tenant->id);
@@ -262,6 +263,7 @@ it('verbergt pin-setup voor workers buiten scope', function () {
     $otherLocation = Location::factory()->create(['tenant_id' => $tenant->id]);
     [$point, $token] = pairedPinPoint($tenant, $location->id);
     $worker = Worker::factory()->create(['tenant_id' => $tenant->id]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$otherLocation->id]);
     Tenancy::forget();
 

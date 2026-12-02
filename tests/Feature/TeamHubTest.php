@@ -34,6 +34,7 @@ it('beperkt de uitvoerders in een team tot de gekozen locatie', function () {
         'first_name' => 'Nora',
         'last_name' => 'Noord',
     ]);
+    $atHere->forceFill(['clocks_all_locations' => false])->save();
     $atHere->locations()->sync([$here->id]);
     $atAway = Worker::factory()->create([
         'tenant_id' => $tenant->id,
@@ -41,6 +42,7 @@ it('beperkt de uitvoerders in een team tot de gekozen locatie', function () {
         'first_name' => 'Zora',
         'last_name' => 'Zuid',
     ]);
+    $atAway->forceFill(['clocks_all_locations' => false])->save();
     $atAway->locations()->sync([$away->id]);
     Worker::factory()->create([
         'tenant_id' => $tenant->id,
@@ -57,9 +59,10 @@ it('beperkt de uitvoerders in een team tot de gekozen locatie', function () {
         ->assertSee('Ada Overal')
         ->set('locationFilter', (string) $here->id)
         ->assertSee('Nora Noord')
-        ->assertDontSee('Ada Overal')
+        // Overal inklokken hoort bij elke vestiging.
+        ->assertSee('Ada Overal')
         ->assertDontSee('Zora Zuid')
-        ->assertSee(__('team.teams.worker_count', ['count' => 1]), false)
+        ->assertSee(__('team.teams.worker_count', ['count' => 2]), false)
         ->assertDontSeeHtml('wire:click="deleteTeam('.$team->id.')"');
 });
 
@@ -73,13 +76,14 @@ it('verbergt op de teamlijst teams zonder uitvoerder op de gekozen vestiging', f
         'first_name' => 'Nora',
         'last_name' => 'Noord',
     ]);
+    $matchedWorker->forceFill(['clocks_all_locations' => false])->save();
     $matchedWorker->locations()->sync([$here->id]);
     $unassigned = InternalTeam::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Ploeg Vrij']);
-    Worker::factory()->create([
+    Worker::factory()->onlyAtLinkedLocations()->create([
         'tenant_id' => $tenant->id,
         'internal_team_id' => $unassigned->id,
-        'first_name' => 'Ada',
-        'last_name' => 'Overal',
+        'first_name' => 'Nina',
+        'last_name' => 'Nergens',
     ]);
     $floater = InternalTeam::factory()->create([
         'tenant_id' => $tenant->id,
@@ -98,6 +102,7 @@ it('verbergt op de teamlijst teams zonder uitvoerder op de gekozen vestiging', f
         ->set('locationFilter', (string) $here->id)
         ->assertSee('Ploeg Noord')
         ->assertSee('Invallers')
+        // Alleen een uitvoerder die nergens mag inklokken: team verborgen.
         ->assertDontSee('Ploeg Vrij')
         ->assertSee(__('team.teams.worker_count', ['count' => 1]), false)
         ->assertSee(route('team.show', ['internalTeam' => $matched, 'location' => $here->id]), false);

@@ -82,14 +82,10 @@ class ListClockDisplayWorkersAction
             ->where('is_active', true);
 
         // Locatiescope zoals canClockAt: checkmate-tenants en punten zonder
-        // locatie zijn tenant-breed; anders: pivot-gekoppeld aan deze locatie,
-        // géén locatie gekoppeld (toegelaten overal), of team klokt overal.
+        // locatie zijn tenant-breed; anders: overal-vlag (uitvoerder of team)
+        // of gekoppeld aan deze locatie. Geen koppeling zonder vlag = nergens.
         if ($locationId !== null && ! ($tenant !== null && $tenant->checkmateMode())) {
-            $query->where(function ($q) use ($locationId) {
-                $q->whereDoesntHave('locations')
-                    ->orWhereHas('locations', fn ($l) => $l->where('locations.id', $locationId))
-                    ->orWhereHas('team', fn ($t) => $t->where('clocks_all_locations', true));
-            });
+            $query->clocksAtLocation($locationId);
         }
 
         return $query;

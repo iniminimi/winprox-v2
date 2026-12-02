@@ -898,15 +898,21 @@ class ListRosterWeekAction
             });
 
         if ($actorLocationIds !== null) {
-            $query->whereHas(
-                'locations',
-                fn ($locations) => $locations->whereIn('locations.id', $actorLocationIds ?: [0]),
-            );
+            // Zelfde zichtbaarheid als Worker::scopeVisibleTo: gekoppeld aan
+            // een vestiging van de kijker, of overal inklokken.
+            $query->where(function ($visible) use ($actorLocationIds) {
+                $visible->where('workers.clocks_all_locations', true)
+                    ->orWhereHas('team', fn ($team) => $team->where('clocks_all_locations', true))
+                    ->orWhereHas(
+                        'locations',
+                        fn ($locations) => $locations->whereIn('locations.id', $actorLocationIds ?: [0]),
+                    );
+            });
         }
 
         if ($locationId !== null) {
             // Locatie-uurrooster = alleen toegewezen workers. Vlinders/invallers
-            // (lege locaties of clocks_all_locations) blijven inklokken overal, maar
+            // (overal-vlag op uitvoerder of team) mogen overal inklokken, maar
             // horen niet in dit gefilterde rooster.
             $query->whereHas(
                 'locations',

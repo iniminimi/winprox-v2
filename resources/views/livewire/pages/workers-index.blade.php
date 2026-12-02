@@ -62,9 +62,9 @@
                                 <p class="wp-issue-card-meta">
                                     {{ __('team.workers_index.row.meta', [
                                         'team' => $worker->team?->name ?? '—',
-                                        'locations' => $worker->locations->isNotEmpty()
-                                            ? $worker->locations->pluck('name')->filter()->join(', ')
-                                            : __('team.workers_index.row.all_locations'),
+                                        'locations' => $worker->clocksAllLocations()
+                                            ? __('team.workers_index.row.all_locations')
+                                            : ($worker->locations->pluck('name')->filter()->join(', ') ?: '—'),
                                     ]) }}
                                 </p>
                             </a>

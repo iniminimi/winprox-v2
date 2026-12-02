@@ -1408,6 +1408,7 @@ it('weigert manueel inklokken op een Clock Point buiten de vestiging van de uitv
         'tenant_id' => $tenant->id,
         'internal_team_id' => $team->id,
     ]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$locationA->id]);
     $clockPoint = ClockPoint::factory()->create([
         'tenant_id' => $tenant->id,

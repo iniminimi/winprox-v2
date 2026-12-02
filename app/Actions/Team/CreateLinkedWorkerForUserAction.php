@@ -45,6 +45,8 @@ class CreateLinkedWorkerForUserAction
             'last_name' => $lastName,
             'email' => $user->email,
             'is_active' => (bool) $user->is_active,
+            // Zonder vestigingen (beheerder of onbeperkte medewerker) = overal.
+            'clocks_all_locations' => $locationIds === [],
             'is_teamleader' => false,
             'is_external' => false,
         ]);

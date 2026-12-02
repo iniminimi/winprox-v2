@@ -24,12 +24,21 @@ class WorkerFactory extends Factory
             'field_icon_failed_attempts' => 0,
             'field_icon_locked_at' => null,
             'is_active' => true,
+            // Zoals een uitvoerder die een beheerder aanmaakt: overal inklokken.
+            // Tests die vestigingen koppelen zetten dit uit (onlyAtLinkedLocations).
+            'clocks_all_locations' => true,
             'is_teamleader' => false,
             'is_external' => false,
             'company_name' => null,
             // Tests kiezen zelf een norm. De productiestandaard is 38 uur.
             'weekly_contract_minutes' => null,
         ];
+    }
+
+    /** Alleen inklokken op de gekoppelde vestigingen (location_worker). */
+    public function onlyAtLinkedLocations(): static
+    {
+        return $this->state(fn () => ['clocks_all_locations' => false]);
     }
 
     public function teamleader(): static

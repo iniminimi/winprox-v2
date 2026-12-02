@@ -44,6 +44,7 @@ function photoWorker(Tenant $tenant, ?Location $location = null, ?string $photoP
 {
     $worker = Worker::factory()->create(['tenant_id' => $tenant->id]);
     if ($location !== null) {
+        $worker->forceFill(['clocks_all_locations' => false])->save();
         $worker->locations()->sync([$location->id]);
     }
     if ($photoPath !== null) {

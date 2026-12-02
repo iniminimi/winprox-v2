@@ -42,6 +42,7 @@ class LocationScopeTest extends TestCase
             'first_name' => 'Anna',
             'last_name' => 'Test',
         ]);
+        $worker->forceFill(['clocks_all_locations' => false])->save();
         $worker->locations()->sync([$locationA->id]);
 
         $foundAtA = app(ResolveWorkerIdentityForTenantAction::class)->handle(
@@ -93,6 +94,7 @@ class LocationScopeTest extends TestCase
             'tenant_id' => $tenant->id,
             'internal_team_id' => $team->id,
         ]);
+        $worker->forceFill(['clocks_all_locations' => false])->save();
         $worker->locations()->sync([$otherLocation->id]);
         $clockPoint = ClockPoint::factory()->create([
             'tenant_id' => $tenant->id,

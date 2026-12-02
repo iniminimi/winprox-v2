@@ -1209,6 +1209,7 @@ it('negeert een groepscode op een locatie waar de uitvoerder niet mag prikken', 
     [$tenant, $admin, $team, $worker] = scheduleTenant();
     $home = Location::factory()->create(['tenant_id' => $tenant->id]);
     $other = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$home->id]);
     Unit::factory()->create([
         'tenant_id' => $tenant->id,
@@ -1251,7 +1252,9 @@ it('filtert uitvoerders op locatie in het uurrooster', function () {
         'internal_team_id' => $team->id,
         'is_active' => true,
     ]);
+    $home->forceFill(['clocks_all_locations' => false])->save();
     $home->locations()->sync([$siteA->id]);
+    $away->forceFill(['clocks_all_locations' => false])->save();
     $away->locations()->sync([$siteB->id]);
 
     $snapshot = app(ListRosterWeekAction::class)->handle(
@@ -1355,6 +1358,7 @@ it('groepeert workers in sectierijen bij locatiefilter en negeert uitgevinkte gr
         'is_active' => true,
     ]);
     foreach ([$inA, $inAEarly, $inALate, $inB, $ungrouped] as $person) {
+        $person->forceFill(['clocks_all_locations' => false])->save();
         $person->locations()->sync([$location->id]);
     }
 
@@ -1457,6 +1461,7 @@ it('houdt canClockAt voor cel-plek onafhankelijk van default_unit_id', function 
         'roster_code' => 'AW',
         'is_active' => true,
     ]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
     $worker->locations()->sync([$home->id]);
     $worker->update(['default_unit_id' => $homeUnit->id]);
     $worker->refresh()->load('locations');

@@ -149,7 +149,7 @@
             "edit_subtitle": "Update this worker's details.",
             "save": "Save worker",
             "locations_title": "Clock in at locations",
-            "locations_hint": "Exception: by default this worker may clock in everywhere. Open this only to restrict them to specific sites. Leave empty = all locations.",
+            "locations_hint": "Choose at which locations this worker may clock in. At least one location.",
             "locations_empty": "No locations yet.",
             "role_title": "Role",
             "clock_title": "Time clock",
@@ -161,12 +161,16 @@
             "confirm_clear_clock_pin": "Remove the PIN? The worker can then optionally set a new PIN.",
             "confirm_deactivate": "Deactivate this worker? Sign-in via Clock Point will no longer be possible.",
             "confirm_delete": "Permanently delete this worker? History is kept.",
-            "locations_summary_all": "No restriction · may clock in everywhere",
-            "locations_summary_selected": ":count site(s) selected",
+            "locations_summary_all": "Clock in everywhere (including new locations)",
+            "locations_summary_selected": "Locations: :names",
             "team": "Team",
             "team_placeholder": "Choose a team",
             "team_required": "Choose a team.",
-            "confirm_clear_worker_passkeys": "Remove passkey? The worker signs in again with PIN or icon and can enable a new passkey afterwards."
+            "confirm_clear_worker_passkeys": "Remove passkey? The worker signs in again with PIN or icon and can enable a new passkey afterwards.",
+            "locations_all_label": "Clock in everywhere (including new locations)",
+            "locations_all_admin_only": "Only an administrator can change this.",
+            "locations_summary_hidden": "+:count other",
+            "locations_summary_none": "No location chosen yet"
         },
         "import_download_sample_csv": "Download sample CSV",
         "import_download_sample_xlsx": "Download sample XLSX",
@@ -260,7 +264,8 @@
         "long_shift_before_stale": "The long shift alert must be lower than auto-close.",
         "stale_shift_hours_max": "Auto-close is at most 24 hours.",
         "long_shift_hours_max": "The long shift alert is at most 24 hours.",
-        "password_leaked": "This password appears in a known leak. Choose another."
+        "password_leaked": "This password appears in a known leak. Choose another.",
+        "worker_locations_required": "Choose at least one location or turn on Clock in everywhere."
     },
     "show": {
         "subtitle": "Documents, announcements and workers for this team.",

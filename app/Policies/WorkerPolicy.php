@@ -25,6 +25,15 @@ class WorkerPolicy
             && ($user->isAdmin() || $user->isEmployee());
     }
 
+    /**
+     * "Overal inklokken" aan- of uitzetten: alleen wie niet tot vestigingen
+     * beperkt is. SetWorkerLocationScopeAction dwingt dit ook af.
+     */
+    public function changeClocksAllLocations(User $user): bool
+    {
+        return $user->accessibleLocationIds() === null;
+    }
+
     public function clearClockDevice(User $user, Worker $worker): bool
     {
         return $this->update($user, $worker);

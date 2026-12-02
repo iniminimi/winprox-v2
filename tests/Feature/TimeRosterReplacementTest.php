@@ -158,6 +158,7 @@ it('filtert kandidaten: overlap, afwezigheid, patroon-nuldag en locatie', functi
     }
 
     $restrictedWorker = replacementWorker($tenant, $team, 'Beperkt');
+    $restrictedWorker->forceFill(['clocks_all_locations' => false])->save();
     $restrictedWorker->locations()->sync([Location::factory()->create(['tenant_id' => $tenant->id])->id]);
     $block->update(['location_id' => Location::factory()->create(['tenant_id' => $tenant->id])->id]);
 
@@ -245,6 +246,7 @@ it('rangschikt: zelfde unit, dan zelfde locatie, dan de rest', function () {
     replacementTypedBlock($tenant, $sameUnit, $date, $reserveType);
 
     $sameLocation = replacementWorker($tenant, $team, 'LocatieWorker');
+    $sameLocation->forceFill(['clocks_all_locations' => false])->save();
     $sameLocation->locations()->sync([$location->id]);
     replacementTypedBlock($tenant, $sameLocation, $date, $reserveType);
 
