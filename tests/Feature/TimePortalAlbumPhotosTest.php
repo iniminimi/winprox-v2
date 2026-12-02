@@ -14,6 +14,7 @@ use App\Models\Unit;
 use App\Models\UnitAlbumPhoto;
 use App\Models\User;
 use App\Models\Worker;
+use App\Support\Portal\WorkerVerification;
 use App\Support\Tenancy;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -69,6 +70,35 @@ it('zet albumfoto\'s standaard aan op een nieuwe Clock Point', function () {
 
     expect($clockPoint->album_photos_enabled)->toBeTrue()
         ->and(ClockPoint::factory()->create(['tenant_id' => $tenant->id])->fresh()->album_photos_enabled)->toBeTrue();
+});
+
+it('opent de PWA-start voor een aangemelde uitvoerder die niet is ingeklokt', function () {
+    [$tenant, $clockPoint, , $worker] = clockPointAlbumContext();
+    $token = str_repeat('b', 40);
+    $clockPoint->forceFill(['qr_token' => $token])->save();
+    $worker->load('team');
+    $ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+
+    $this->withHeader('User-Agent', $ua)
+        ->withSession([
+            WorkerVerification::sessionKey((int) $worker->team->id) => [
+                'worker_id' => $worker->id,
+                'verified_at' => now()->toIso8601String(),
+            ],
+        ])
+        ->get(route('public.time-portal.home', $tenant->id))
+        ->assertRedirect(route('public.time-portal.cp', $token));
+
+    $this->withHeader('User-Agent', $ua)
+        ->withSession([
+            WorkerVerification::sessionKey((int) $worker->team->id) => [
+                'worker_id' => $worker->id,
+                'verified_at' => now()->toIso8601String(),
+            ],
+        ])
+        ->get(route('public.time-portal.cp', $token))
+        ->assertOk()
+        ->assertDontSee(__('error.404.title'));
 });
 
 it('laat na scan van een Clock Point foto\'s nemen voor het album van het lokaal', function () {

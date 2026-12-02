@@ -204,3 +204,12 @@ it('opent het startscherm op de vaste aanmeldlink, ook vanaf een scherm-QR', fun
         ->assertNotFound()
         ->assertSee(__('qr.invalid.title'), false);
 });
+
+it('laat de service worker de PWA-start doorverwijzing volgen', function () {
+    $script = file_get_contents(public_path('sw-portal.js'));
+
+    expect($script)
+        ->toContain("redirect: 'follow'")
+        ->toContain("path.startsWith('/time-portal/')")
+        ->not->toContain('return await fetch(request);');
+});

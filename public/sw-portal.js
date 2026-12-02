@@ -41,14 +41,28 @@ self.addEventListener('fetch', (event) => {
     }
 
     if (request.mode === 'navigate') {
-        const isPortal = url.pathname.startsWith('/melden') || url.pathname.startsWith('/time') || url.pathname.startsWith('/cp/');
+        const path = url.pathname;
+        // /time-portal/ hoort erbij: dat is de start van de geïnstalleerde app.
+        // /time/ alleen, anders valt /time-portal/ ook onder de sticker-paden.
+        const isPortal = path.startsWith('/melden')
+            || path.startsWith('/time/')
+            || path === '/time'
+            || path.startsWith('/cp/')
+            || path.startsWith('/time-portal/');
         if (!isPortal) {
             return;
         }
 
         event.respondWith((async () => {
             try {
-                return await fetch(request);
+                // Een navigatieverzoek heeft redirect:manual. fetch(request)
+                // geeft bij /time-portal/{tenant} (302 naar /cp/) dan een
+                // ondoorzichtige redirect terug en de app toont een foutpagina.
+                return await fetch(request.url, {
+                    redirect: 'follow',
+                    credentials: 'include',
+                    cache: 'no-store',
+                });
             } catch {
                 const cached = await caches.match(OFFLINE_URL);
                 return cached || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -1047,7 +1047,7 @@
     </script>
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('/sw-portal.js?v=4', { scope: '/', updateViaCache: 'none' }).catch(() => {});
+            navigator.serviceWorker.register('/sw-portal.js?v=5', { scope: '/', updateViaCache: 'none' }).catch(() => {});
         }
     </script>
 </body>
