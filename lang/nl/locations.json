@@ -213,7 +213,7 @@
         "advanced_portal": {
             "label": "Geavanceerde portaal-opties",
             "open": "Portaal-opties per unit",
-            "warning": "Stel dit bij voorkeur in op de categorie. Pas hier alleen aan als deze unit afwijkt — anders werkt iets soms niet terwijl het op categorie wel aan staat. GPS-locatie staat alleen op categorie.",
+            "warning": "Stel dit bij voorkeur in op de categorie. Pas hier alleen aan als deze unit afwijkt — anders werkt iets soms niet terwijl het op categorie wel aan staat. De positie van de unit via QR staat alleen op de categorie.",
             "inherits_from": "Volgt categorie :category (vinkjes worden automatisch overgenomen bij wijziging van categorie).",
             "overrides_active": "Deze unit wijkt af van de categorie-instellingen.",
             "no_category_hint": "Kies een categorie om portaal-opties over te nemen. Zonder categorie gelden alleen de unit-vinkjes hieronder."
@@ -285,7 +285,7 @@
         "fields": {
             "name": "Categorienaam",
             "teams": "Teams",
-            "allow_gps_location": "GPS-locatie toestaan",
+            "allow_gps_location": "Positie van de unit laten doorgeven via QR",
             "is_reservable": "Reserveerbaar",
             "require_reporter_contact": "Contactgegevens invullen verplicht",
             "require_reporter_email_verification": "E-mailbevestiging verplicht",
@@ -293,7 +293,7 @@
             "allow_unit_measurements": "Unitmetingen toestaan",
             "show_previous_issues": "Vroegere meldingen tonen"
         },
-        "allow_gps_location_hint": "Sta toe dat de GPS-locatie van units in deze categorie via het portaal wordt doorgegeven.",
+        "allow_gps_location_hint": "Via de unit-QR kan iemand de huidige plaats van de unit doorgeven, handig voor units die verplaatsen. Dit staat los van GPS bij het klokken in Instellingen.",
         "teams_subtitle": "Selecteer de teams die verantwoordelijk zijn voor deze categorie.",
         "teams_empty": "Geen teams beschikbaar.",
         "translation_edit": {

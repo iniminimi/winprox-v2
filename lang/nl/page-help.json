@@ -385,9 +385,9 @@
                     "text": "Met de instellingen hieronder bepaalt u welke functies beschikbaar zijn wanneer iemand de QR-code van een unit scant.<br><br>U stelt deze opties in op categorieniveau. Nieuwe units in de categorie nemen de instellingen automatisch over.<br><br>Past u later iets aan? Dan volgen de units die nog de standaardinstellingen van de categorie gebruiken. Hebt u voor een bepaalde unit eigen instellingen gekozen, dan blijven die behouden.<br><br>U kunt deze uitzonderingen instellen bij de unit zelf, onder Portaal-opties per unit.<br><br>Let op: voor Vroegere meldingen tonen geldt een uitzondering. Deze instelling geldt altijd voor alle units in de categorie en kan niet afzonderlijk per unit worden aangepast."
                 },
                 {
-                    "label": "GPS-locatie toestaan",
+                    "label": "Positie van de unit laten doorgeven via QR",
                     "nested": true,
-                    "text": "Handig voor mobiele units die regelmatig van plaats veranderen, zoals een kraan of een grote machine.<br><br>Via de QR-code kan de gebruiker doorgeven waar de unit zich op dat moment bevindt. Zo weet de administratie waar het materieel staat en vindt u het gemakkelijker terug.<br><br>Deze instelling beheert u uitsluitend op categorieniveau. U kunt ze niet afzonderlijk per unit aanpassen."
+                    "text": "Handig voor mobiele units die regelmatig van plaats veranderen, zoals een kraan of een grote machine.<br><br>Via de QR-code kan de gebruiker doorgeven waar de unit zich op dat moment bevindt. Zo weet de administratie waar het materieel staat en vindt u het gemakkelijker terug.<br><br>Deze instelling beheert u uitsluitend op categorieniveau. U kunt ze niet afzonderlijk per unit aanpassen.<br><br>Dit staat los van GPS bij het in- en uitklokken in Instellingen."
                 },
                 {
                     "label": "Reserveerbaar",
@@ -451,7 +451,7 @@
                 {
                     "label": "Wat zit in het submenu?",
                     "nested": true,
-                    "text": "Publieke meldingen, reserveringen, unit checks (+ optionele checklist), unitmetingen (+ meetvelden), contactgegevens verplicht en e-mailbevestiging. GPS-locatie staat alleen op categorie, niet per unit. Categorie én unit moeten aanstaan voordat een functie op het QR-portaal zichtbaar is."
+                    "text": "Publieke meldingen, reserveringen, unit checks (+ optionele checklist), unitmetingen (+ meetvelden), contactgegevens verplicht en e-mailbevestiging. De positie van de unit via QR staat alleen op categorie, niet per unit. Categorie én unit moeten aanstaan voordat een functie op het QR-portaal zichtbaar is."
                 },
                 {
                     "label": "Externe ID",

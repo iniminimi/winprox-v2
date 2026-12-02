@@ -213,7 +213,7 @@
         "advanced_portal": {
             "label": "Advanced portal options",
             "open": "Per-unit portal options",
-            "warning": "Prefer setting this on the category. Only change here if this unit should differ — otherwise something may not work while it is enabled on the category. GPS location is category-only.",
+            "warning": "Prefer setting this on the category. Only change here if this unit should differ — otherwise something may not work while it is enabled on the category. The unit's position via QR is category-only.",
             "inherits_from": "Follows category :category (flags are copied when you change the category).",
             "overrides_active": "This unit differs from the category settings.",
             "no_category_hint": "Choose a category to inherit portal options. Without a category, only the unit flags below apply."
@@ -285,7 +285,7 @@
         "fields": {
             "name": "Category name",
             "teams": "Teams",
-            "allow_gps_location": "Allow GPS location",
+            "allow_gps_location": "Let the unit's position be shared via QR",
             "is_reservable": "Reservable",
             "require_reporter_contact": "Require contact details",
             "require_reporter_email_verification": "Require email confirmation",
@@ -293,7 +293,7 @@
             "allow_unit_measurements": "Allow unit measurements",
             "show_previous_issues": "Show previous reports"
         },
-        "allow_gps_location_hint": "Allow the GPS location of units in this category to be submitted via the portal.",
+        "allow_gps_location_hint": "Through the unit QR, someone can share where the unit is now, handy for units that move. This is separate from GPS for clocking in Settings.",
         "teams_subtitle": "Select the teams responsible for this category.",
         "teams_empty": "No teams available.",
         "translation_edit": {

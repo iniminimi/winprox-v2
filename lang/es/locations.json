@@ -213,7 +213,7 @@
         "advanced_portal": {
             "label": "Opciones avanzadas del portal",
             "open": "Opciones de portal por unidad",
-            "warning": "Configúrelo preferiblemente en la categoría. Cambie aquí solo si esta unidad debe diferir; si no, algo puede no funcionar aunque esté activo en la categoría. La ubicación GPS solo está en la categoría.",
+            "warning": "Configúrelo preferiblemente en la categoría. Cambie aquí solo si esta unidad debe diferir; si no, algo puede no funcionar aunque esté activo en la categoría. La posición de la unidad por QR solo está en la categoría.",
             "inherits_from": "Sigue la categoría :category (las casillas se copian al cambiar de categoría).",
             "overrides_active": "Esta unidad difiere de la configuración de la categoría.",
             "no_category_hint": "Elija una categoría para heredar opciones del portal. Sin categoría, solo aplican las casillas de unidad abajo."
@@ -285,7 +285,7 @@
         "fields": {
             "name": "Nombre de la categoría",
             "teams": "Equipos",
-            "allow_gps_location": "Permitir ubicación GPS",
+            "allow_gps_location": "Permitir indicar la posición de la unidad por QR",
             "is_reservable": "Reservable",
             "require_reporter_contact": "Datos de contacto obligatorios",
             "require_reporter_email_verification": "Confirmación de correo obligatoria",
@@ -293,7 +293,7 @@
             "allow_unit_measurements": "Permitir mediciones de unit",
             "show_previous_issues": "Mostrar informes anteriores"
         },
-        "allow_gps_location_hint": "Permitir que la ubicación GPS de las unidades de esta categoría se envíe mediante el portal.",
+        "allow_gps_location_hint": "Con el QR de la unidad, alguien puede indicar dónde está ahora la unidad, útil para unidades que se desplazan. No tiene relación con el GPS al fichar en Configuración.",
         "teams_subtitle": "Seleccione los equipos responsables de esta categoría.",
         "teams_empty": "No hay equipos disponibles.",
         "translation_edit": {

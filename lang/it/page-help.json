@@ -385,9 +385,9 @@
                     "text": "Con le impostazioni qui sotto decide quali funzioni sono disponibili quando qualcuno scansiona il codice QR di un’unità.<br><br>Queste opzioni si impostano a livello di categoria. Le nuove unità della categoria prendono automaticamente le impostazioni.<br><br>Modifica qualcosa in seguito? Allora seguono le unità che usano ancora le impostazioni standard della categoria. Se ha scelto impostazioni proprie per una certa unità, quelle restano.<br><br>Queste eccezioni le imposta sull’unità stessa, sotto Opzioni portale per unità.<br><br>Attenzione: Mostra segnalazioni precedenti è un’eccezione. Questa impostazione vale sempre per tutte le unità della categoria e non si può modificare separatamente per ogni unità."
                 },
                 {
-                    "label": "Consenti posizione GPS",
+                    "label": "Consenti di indicare la posizione dell'unità tramite QR",
                     "nested": true,
-                    "text": "Utile per le unità mobili che cambiano spesso posto, come una gru o una macchina grande.<br><br>Tramite il codice QR la persona può indicare dove si trova l’unità in quel momento. Così l’amministrazione sa dove si trova il mezzo e Lei lo ritrova più facilmente.<br><br>Questa impostazione si gestisce solo a livello di categoria. Non può modificarla separatamente per ogni unità."
+                    "text": "Utile per le unità mobili che cambiano spesso posto, come una gru o una macchina grande.<br><br>Tramite il codice QR la persona può indicare dove si trova l’unità in quel momento. Così l’amministrazione sa dove si trova il mezzo e Lei lo ritrova più facilmente.<br><br>Questa impostazione si gestisce solo a livello di categoria. Non può modificarla separatamente per ogni unità.<br><br>Non ha a che fare con il GPS alla timbratura di entrata e uscita nelle Impostazioni."
                 },
                 {
                     "label": "Prenotabile",
@@ -451,7 +451,7 @@
                 {
                     "label": "Cosa c'è nel sottomenu?",
                     "nested": true,
-                    "text": "Segnalazioni pubbliche, prenotazioni, controlli unità (+ checklist opzionale), misurazioni unità (+ campi), contatto obbligatorio e conferma e-mail. La posizione GPS è solo su categoria, non per unit. Categoria e unit devono essere attive prima che una funzione appaia sul portale QR."
+                    "text": "Segnalazioni pubbliche, prenotazioni, controlli unità (+ checklist opzionale), misurazioni unità (+ campi), contatto obbligatorio e conferma e-mail. La posizione dell'unità tramite QR è solo su categoria, non per unit. Categoria e unit devono essere attive prima che una funzione appaia sul portale QR."
                 },
                 {
                     "label": "Checklist (controllo unità)",

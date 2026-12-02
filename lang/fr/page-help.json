@@ -385,9 +385,9 @@
                     "text": "Les réglages ci-dessous déterminent quelles fonctions sont disponibles lorsqu’une personne scanne le code QR d’une unité.<br><br>Vous réglez ces options au niveau de la catégorie. Les nouvelles unités de la catégorie reprennent automatiquement ces réglages.<br><br>Vous modifiez quelque chose plus tard ? Les unités qui utilisent encore les réglages standard de la catégorie suivent. Si vous avez choisi des réglages propres pour une unité, ils restent en place.<br><br>Vous réglez ces exceptions sur l’unité elle-même, sous Options portail par unité.<br><br>Attention : Afficher les signalements précédents est une exception. Ce réglage s’applique toujours à toutes les unités de la catégorie et ne peut pas être modifié séparément par unité."
                 },
                 {
-                    "label": "Autoriser la localisation GPS",
+                    "label": "Laisser transmettre la position de l'unité via QR",
                     "nested": true,
-                    "text": "Utile pour les unités mobiles qui changent souvent de place, comme une grue ou une grosse machine.<br><br>Via le code QR, l’utilisateur peut indiquer où se trouve l’unité à ce moment. L’administration sait ainsi où se trouve le matériel, et vous le retrouvez plus facilement.<br><br>Vous gérez ce réglage uniquement au niveau de la catégorie. Vous ne pouvez pas le modifier séparément par unité."
+                    "text": "Utile pour les unités mobiles qui changent souvent de place, comme une grue ou une grosse machine.<br><br>Via le code QR, l’utilisateur peut indiquer où se trouve l’unité à ce moment. L’administration sait ainsi où se trouve le matériel, et vous le retrouvez plus facilement.<br><br>Vous gérez ce réglage uniquement au niveau de la catégorie. Vous ne pouvez pas le modifier séparément par unité.<br><br>Cela n’a rien à voir avec le GPS au pointage d’entrée et de sortie dans Paramètres."
                 },
                 {
                     "label": "Réservable",
@@ -451,7 +451,7 @@
                 {
                     "label": "Que contient le sous-menu ?",
                     "nested": true,
-                    "text": "Signalements publics, réservations, contrôles unité (+ checklist optionnelle), mesures unité (+ champs), coordonnées obligatoires et confirmation e-mail. La localisation GPS est uniquement sur la catégorie, pas par unité. Catégorie et unité doivent être actives avant qu'une fonction apparaisse sur le portail QR."
+                    "text": "Signalements publics, réservations, contrôles unité (+ checklist optionnelle), mesures unité (+ champs), coordonnées obligatoires et confirmation e-mail. La position de l'unité via QR est uniquement sur la catégorie, pas par unité. Catégorie et unité doivent être actives avant qu'une fonction apparaisse sur le portail QR."
                 },
                 {
                     "label": "Checklist (contrôle d'unité)",

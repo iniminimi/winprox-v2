@@ -197,7 +197,7 @@ Locatie-lijst → klik op een locatie → **locatie-/unit-detailscherm**.
 - Superuser **support view**: categorie **bekijken** (alleen-lezen popup); geen toevoegen, opslaan of verwijderen.
 - **Alleen de beheerder** voegt categorieën toe, bewerkt ze (naam, vertaling, portaal-vinkjes, teams) en verwijdert ze (`CategoryPolicy`). Een medewerker ziet de lijst en opent een categorie met **Bekijken** (alleen-lezen popup). Op Teams kan een medewerker een team bewerken, maar de categorie-vinkjes staan uit (`InternalTeamPolicy::syncCategories`); de bestaande koppeling blijft.
 - Lege staat: onboarding-kaart (één team mag aan alle categorieën) + pulserende **Categorie toevoegen**.
-- Modal: naam, teams, GPS, reserveerbaar, unit checks, contactgegevens verplicht, e-mailbevestiging verplicht, vroegere meldingen (standaard aan; uitzetten verbergt de meldingenlijst op de unit-QR).
+- Modal: naam, teams, **positie van de unit laten doorgeven via QR** (`allow_gps_location`; vult de GPS-geschiedenis van de unit, los van GPS bij het klokken), reserveerbaar, unit checks, contactgegevens verplicht, e-mailbevestiging verplicht, vroegere meldingen (standaard aan; uitzetten verbergt de meldingenlijst op de unit-QR).
 - **Portaal-vinkjes** (checks, reserveringen, contact, e-mailbevestiging, metingen) gelden primair op **categorie**. Units **erven** bij categoriekeuze; bij categorie-wijziging krijgen units die nog de vorige categorie-defaults hadden automatisch de nieuwe waarden. Per-unit afwijkingen in uitklap **Geavanceerde portaal-opties** op unit bewerken.
 
 ### 2.1 Locatie-lijst

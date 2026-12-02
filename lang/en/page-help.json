@@ -385,9 +385,9 @@
                     "text": "The settings below decide which features are available when someone scans a unit’s QR code.<br><br>You set these options at category level. New units in the category take the settings over automatically.<br><br>Change something later? Units that still use the category’s standard settings follow along. If you chose your own settings for a particular unit, those stay as they are.<br><br>You set those exceptions on the unit itself, under Per-unit portal options.<br><br>Please note: Show previous reports is an exception. This setting always applies to every unit in the category and cannot be changed separately per unit."
                 },
                 {
-                    "label": "Allow GPS location",
+                    "label": "Let the unit's position be shared via QR",
                     "nested": true,
-                    "text": "Useful for mobile units that often change place, such as a crane or a large machine.<br><br>Through the QR code, the user can say where the unit is at that moment. Administration then knows where the equipment is, and you can find it more easily.<br><br>You manage this setting only at category level. You cannot change it separately per unit."
+                    "text": "Useful for mobile units that often change place, such as a crane or a large machine.<br><br>Through the QR code, the user can say where the unit is at that moment. Administration then knows where the equipment is, and you can find it more easily.<br><br>You manage this setting only at category level. You cannot change it separately per unit.<br><br>This is separate from GPS when clocking in and out in Settings."
                 },
                 {
                     "label": "Reservable",
@@ -451,7 +451,7 @@
                 {
                     "label": "What is in the submenu?",
                     "nested": true,
-                    "text": "Public reports, reservations, unit checks (+ optional checklist), unit measurements (+ measure fields), required contact details and email confirmation. GPS location is category-only, not per unit. Both category and unit must be on before a feature appears on the QR portal."
+                    "text": "Public reports, reservations, unit checks (+ optional checklist), unit measurements (+ measure fields), required contact details and email confirmation. The unit's position via QR is category-only, not per unit. Both category and unit must be on before a feature appears on the QR portal."
                 },
                 {
                     "label": "External ID",

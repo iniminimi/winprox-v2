@@ -239,8 +239,8 @@
             "inactive_units": "Inaktive Units",
             "inactive_teams": "Inaktive Teams",
             "inactive_workers": "Inaktive Mitarbeiter",
-            "category_gps_on": "Kategorien mit GPS",
-            "category_gps_off": "Kategorien ohne GPS",
+            "category_gps_on": "Kategorien mit Unit-Position per QR",
+            "category_gps_off": "Kategorien ohne Unit-Position per QR",
             "documents_active": "Aktive Dokumente",
             "documents_inactive": "Inaktive Dokumente"
         }

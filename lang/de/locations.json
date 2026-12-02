@@ -213,7 +213,7 @@
         "advanced_portal": {
             "label": "Erweiterte Portal-Optionen",
             "open": "Portal-Optionen pro Unit",
-            "warning": "Stellen Sie dies vorzugsweise auf der Kategorie ein. Nur hier ändern, wenn diese Unit abweichen soll — sonst funktioniert etwas ggf. nicht, obwohl es in der Kategorie aktiv ist. GPS-Standort nur auf Kategorie.",
+            "warning": "Stellen Sie dies vorzugsweise auf der Kategorie ein. Nur hier ändern, wenn diese Unit abweichen soll — sonst funktioniert etwas ggf. nicht, obwohl es in der Kategorie aktiv ist. Die Unit-Position per QR gibt es nur auf der Kategorie.",
             "inherits_from": "Folgt Kategorie :category (Häkchen werden bei Kategoriewechsel übernommen).",
             "overrides_active": "Diese Unit weicht von den Kategorie-Einstellungen ab.",
             "no_category_hint": "Wählen Sie eine Kategorie, um Portal-Optionen zu übernehmen. Ohne Kategorie gelten nur die Unit-Vinkjes unten."
@@ -285,7 +285,7 @@
         "fields": {
             "name": "Kategoriename",
             "teams": "Teams",
-            "allow_gps_location": "GPS-Standort erlauben",
+            "allow_gps_location": "Position der Unit per QR melden lassen",
             "is_reservable": "Reservierbar",
             "require_reporter_contact": "Kontaktdaten Pflicht",
             "require_reporter_email_verification": "E-Mail-Bestätigung Pflicht",
@@ -293,7 +293,7 @@
             "allow_unit_measurements": "Unit-Messungen erlauben",
             "show_previous_issues": "Frühere Meldungen anzeigen"
         },
-        "allow_gps_location_hint": "Erlaubt, den GPS-Standort von Units in dieser Kategorie über das Portal zu übermitteln.",
+        "allow_gps_location_hint": "Über den Unit-QR kann jemand melden, wo die Unit gerade steht, praktisch für Units, die bewegt werden. Das ist unabhängig von GPS beim Stempeln in den Einstellungen.",
         "teams_subtitle": "Wählen Sie die für diese Kategorie verantwortlichen Teams aus.",
         "teams_empty": "Keine Teams verfügbar.",
         "translation_edit": {

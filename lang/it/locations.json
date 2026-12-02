@@ -213,7 +213,7 @@
         "advanced_portal": {
             "label": "Opzioni portale avanzate",
             "open": "Opzioni portale per unità",
-            "warning": "Impostate preferibilmente sulla categoria. Modificate qui solo se questa unità deve differire — altrimenti qualcosa può non funzionare pur essendo attivo sulla categoria. La posizione GPS è solo sulla categoria.",
+            "warning": "Impostate preferibilmente sulla categoria. Modificate qui solo se questa unità deve differire — altrimenti qualcosa può non funzionare pur essendo attivo sulla categoria. La posizione dell'unità tramite QR è solo sulla categoria.",
             "inherits_from": "Segue la categoria :category (le spunte vengono copiate al cambio categoria).",
             "overrides_active": "Questa unità differisce dalle impostazioni della categoria.",
             "no_category_hint": "Scegliete una categoria per ereditare le opzioni portale. Senza categoria valgono solo le spunte unità sotto."
@@ -285,7 +285,7 @@
         "fields": {
             "name": "Nome categoria",
             "teams": "Team",
-            "allow_gps_location": "Consenti posizione GPS",
+            "allow_gps_location": "Consenti di indicare la posizione dell'unità tramite QR",
             "is_reservable": "Prenotabile",
             "require_reporter_contact": "Dati di contatto obbligatori",
             "require_reporter_email_verification": "Conferma e-mail obbligatoria",
@@ -293,7 +293,7 @@
             "allow_unit_measurements": "Consenti misurazioni unit",
             "show_previous_issues": "Mostra segnalazioni precedenti"
         },
-        "allow_gps_location_hint": "Consenta l'invio della posizione GPS delle unità in questa categoria tramite il portale.",
+        "allow_gps_location_hint": "Con il QR dell'unità qualcuno può indicare dove si trova ora l'unità, utile per le unità che si spostano. Non ha a che fare con il GPS alla timbratura nelle Impostazioni.",
         "teams_subtitle": "Selezioni i team responsabili per questa categoria.",
         "teams_empty": "Nessun team disponibile.",
         "translation_edit": {

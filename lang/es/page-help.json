@@ -385,9 +385,9 @@
                     "text": "Con los ajustes de abajo decide qué funciones están disponibles cuando alguien escanea el código QR de una unidad.<br><br>Estos ajustes se hacen a nivel de categoría. Las unidades nuevas de la categoría toman los ajustes automáticamente.<br><br>¿Cambia algo más tarde? Entonces siguen las unidades que todavía usan los ajustes estándar de la categoría. Si eligió ajustes propios para una unidad concreta, esos se mantienen.<br><br>Esas excepciones las configura en la propia unidad, en Opciones de portal por unidad.<br><br>Atención: Mostrar informes anteriores es una excepción. Este ajuste vale siempre para todas las unidades de la categoría y no se puede cambiar por separado en cada unidad."
                 },
                 {
-                    "label": "Permitir ubicación GPS",
+                    "label": "Permitir indicar la posición de la unidad por QR",
                     "nested": true,
-                    "text": "Útil para unidades móviles que cambian de sitio a menudo, como una grúa o una máquina grande.<br><br>A través del código QR, la persona puede indicar dónde está la unidad en ese momento. Así la administración sabe dónde está el material y usted lo encuentra con más facilidad.<br><br>Este ajuste se gestiona solo a nivel de categoría. No puede cambiarlo por separado en cada unidad."
+                    "text": "Útil para unidades móviles que cambian de sitio a menudo, como una grúa o una máquina grande.<br><br>A través del código QR, la persona puede indicar dónde está la unidad en ese momento. Así la administración sabe dónde está el material y usted lo encuentra con más facilidad.<br><br>Este ajuste se gestiona solo a nivel de categoría. No puede cambiarlo por separado en cada unidad.<br><br>No tiene relación con el GPS al fichar la entrada y la salida en Configuración."
                 },
                 {
                     "label": "Reservable",
@@ -451,7 +451,7 @@
                 {
                     "label": "¿Qué hay en el submenú?",
                     "nested": true,
-                    "text": "Avisos públicos, reservas, controles de unidad (+ checklist opcional), mediciones de unidad (+ campos), contacto obligatorio y confirmación por e-mail. La ubicación GPS solo está en categoría, no por unidad. Categoría y unidad deben estar activas antes de que una función aparezca en el portal QR."
+                    "text": "Avisos públicos, reservas, controles de unidad (+ checklist opcional), mediciones de unidad (+ campos), contacto obligatorio y confirmación por e-mail. La posición de la unidad por QR solo está en categoría, no por unidad. Categoría y unidad deben estar activas antes de que una función aparezca en el portal QR."
                 },
                 {
                     "label": "Checklist (comprobación de unit)",

@@ -385,9 +385,9 @@
                     "text": "Mit den Einstellungen unten legen Sie fest, welche Funktionen verfügbar sind, wenn jemand den QR-Code einer Unit scannt.<br><br>Sie stellen diese Optionen auf Kategorieebene ein. Neue Units in der Kategorie übernehmen die Einstellungen automatisch.<br><br>Ändern Sie später etwas? Dann folgen die Units, die noch die Standardeinstellungen der Kategorie verwenden. Haben Sie für eine bestimmte Unit eigene Einstellungen gewählt, bleiben diese erhalten.<br><br>Diese Ausnahmen stellen Sie bei der Unit selbst ein, unter Portal-Optionen pro Unit.<br><br>Achtung: Frühere Meldungen anzeigen ist eine Ausnahme. Diese Einstellung gilt immer für alle Units der Kategorie und kann nicht einzeln pro Unit geändert werden."
                 },
                 {
-                    "label": "GPS-Standort erlauben",
+                    "label": "Position der Unit per QR melden lassen",
                     "nested": true,
-                    "text": "Nützlich für mobile Units, die regelmäßig den Ort wechseln, zum Beispiel ein Kran oder eine große Maschine.<br><br>Über den QR-Code kann die Person angeben, wo sich die Unit gerade befindet. So weiß die Verwaltung, wo das Gerät steht, und Sie finden es leichter wieder.<br><br>Diese Einstellung verwalten Sie nur auf Kategorieebene. Sie können sie nicht einzeln pro Unit ändern."
+                    "text": "Nützlich für mobile Units, die regelmäßig den Ort wechseln, zum Beispiel ein Kran oder eine große Maschine.<br><br>Über den QR-Code kann die Person angeben, wo sich die Unit gerade befindet. So weiß die Verwaltung, wo das Gerät steht, und Sie finden es leichter wieder.<br><br>Diese Einstellung verwalten Sie nur auf Kategorieebene. Sie können sie nicht einzeln pro Unit ändern.<br><br>Das ist unabhängig von GPS beim Ein- und Ausstempeln in den Einstellungen."
                 },
                 {
                     "label": "Reservierbar",
@@ -451,7 +451,7 @@
                 {
                     "label": "Was steckt im Submenu?",
                     "nested": true,
-                    "text": "Öffentliche Meldungen, Reservierungen, Unit-Checks (+ optionale Checkliste), Unit-Messungen (+ Messfelder), Pflicht-Kontaktdaten und E-Mail-Bestätigung. GPS-Standort nur auf Kategorie, nicht pro Unit. Kategorie und Unit müssen aktiv sein, bevor eine Funktion im QR-Portal sichtbar ist."
+                    "text": "Öffentliche Meldungen, Reservierungen, Unit-Checks (+ optionale Checkliste), Unit-Messungen (+ Messfelder), Pflicht-Kontaktdaten und E-Mail-Bestätigung. Die Unit-Position per QR gibt es nur auf der Kategorie, nicht pro Unit. Kategorie und Unit müssen aktiv sein, bevor eine Funktion im QR-Portal sichtbar ist."
                 },
                 {
                     "label": "Checkliste (Unit-Check)",

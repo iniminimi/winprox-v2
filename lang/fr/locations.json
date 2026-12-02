@@ -213,7 +213,7 @@
         "advanced_portal": {
             "label": "Options portail avancées",
             "open": "Options portail par unité",
-            "warning": "Configurez de préférence sur la catégorie. Ne modifiez ici que si cette unité doit différer — sinon une option peut ne pas fonctionner alors qu'elle est active sur la catégorie. La localisation GPS est réservée à la catégorie.",
+            "warning": "Configurez de préférence sur la catégorie. Ne modifiez ici que si cette unité doit différer — sinon une option peut ne pas fonctionner alors qu'elle est active sur la catégorie. La position de l'unité via QR est réservée à la catégorie.",
             "inherits_from": "Suit la catégorie :category (les cases sont reprises quand vous changez de catégorie).",
             "overrides_active": "Cette unité diffère des réglages de la catégorie.",
             "no_category_hint": "Choisissez une catégorie pour hériter des options portail. Sans catégorie, seules les cases unité ci-dessous s'appliquent."
@@ -285,7 +285,7 @@
         "fields": {
             "name": "Nom de la catégorie",
             "teams": "Équipes",
-            "allow_gps_location": "Autoriser la localisation GPS",
+            "allow_gps_location": "Laisser transmettre la position de l'unité via QR",
             "is_reservable": "Réservable",
             "require_reporter_contact": "Coordonnées obligatoires",
             "require_reporter_email_verification": "Confirmation e-mail obligatoire",
@@ -293,7 +293,7 @@
             "allow_unit_measurements": "Autoriser les mesures unit",
             "show_previous_issues": "Afficher les signalements précédents"
         },
-        "allow_gps_location_hint": "Autorise la transmission de la localisation GPS des unités de cette catégorie via le portail.",
+        "allow_gps_location_hint": "Via le QR de l'unité, quelqu'un peut indiquer où se trouve l'unité maintenant, pratique pour les unités qui se déplacent. Cela n'a rien à voir avec le GPS au pointage dans Paramètres.",
         "teams_subtitle": "Sélectionnez les équipes responsables de cette catégorie.",
         "teams_empty": "Aucune équipe disponible.",
         "translation_edit": {
