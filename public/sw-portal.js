@@ -1,4 +1,4 @@
-const CACHE = 'wp-portal-shell-v2';
+const CACHE = 'wp-portal-shell-v3';
 const OFFLINE_URL = '/portal-offline.html';
 
 self.addEventListener('install', (event) => {
@@ -56,13 +56,12 @@ self.addEventListener('fetch', (event) => {
         event.respondWith((async () => {
             try {
                 // Een navigatieverzoek heeft redirect:manual. fetch(request)
-                // geeft bij /time-portal/{tenant} (302 naar /cp/) dan een
-                // ondoorzichtige redirect terug en de app toont een foutpagina.
-                return await fetch(request.url, {
-                    redirect: 'follow',
-                    credentials: 'include',
-                    cache: 'no-store',
-                });
+                // geeft bij /time-portal/{tenant} (302 naar /cp/) een
+                // opaqueredirect terug; die is geldig voor een navigatie en de
+                // browser volgt de doorverwijzing dan zelf. Zelf volgen
+                // (redirect:'follow') geeft een "redirected" antwoord, en dat
+                // weigert Chrome voor een navigatie: ERR_FAILED.
+                return await fetch(request);
             } catch {
                 const cached = await caches.match(OFFLINE_URL);
                 return cached || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
