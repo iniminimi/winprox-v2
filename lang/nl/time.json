@@ -146,7 +146,7 @@
             "shift_already_open": "Deze uitvoerder is al ingeklokt.",
             "worker_inactive": "Deze uitvoerder is niet actief.",
             "clock_point_inactive": "Dit Clock Point is niet actief.",
-            "worker_location_not_allowed": "Deze uitvoerder mag niet inklokken op deze vestiging.",
+            "worker_location_not_allowed": "Deze uitvoerder mag niet inklokken op deze locatie.",
             "clock_point_not_allowed": "Je mag dit Clock Point niet gebruiken."
         }
     },
@@ -480,7 +480,7 @@
         "break_started": "Pauze gestart.",
         "break_ended": "Pauze beëindigd.",
         "errors": {
-            "already_clocked_in": "Je bent al ingeklokt. Zie hierboven waar, of verplaats naar deze vestiging.",
+            "already_clocked_in": "Je bent al ingeklokt. Zie hierboven waar, of verplaats naar deze locatie.",
             "not_clocked_in": "Je bent niet ingeklokt.",
             "break_already_open": "Je pauze loopt al.",
             "break_already_taken": "Je hebt deze dienst al een pauze genomen.",
@@ -496,7 +496,7 @@
             "visit_not_open": "Je hebt geen open werkbezoek.",
             "gps_visits_disabled": "GPS-werkbezoeken staan uit voor deze organisatie."
         },
-        "transferred": "Aanwezigheid verplaatst naar deze vestiging (zelfde dienst).",
+        "transferred": "Aanwezigheid verplaatst naar deze locatie (zelfde dienst).",
         "hours": {
             "tile": "Mijn uren",
             "tile_sub": "Jouw geregistreerde diensten",

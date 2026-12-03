@@ -676,17 +676,17 @@
                     "text": "Via <strong>Bewerken</strong> maakt u iemand teamleader of trekt u die rol weer in.<br><br>Een teamleader kan via het Clock Point-portaal:<br>• Het icoon van een teamgenoot vrijgeven.<br>• Uitvoerders beheren.<br>• Foto's nemen."
                 },
                 {
-                    "label": "Vestigingen",
-                    "text": "Bovenaan de teamlijst kunt u een vestiging kiezen. U ziet dan alleen de teams met uitvoerders die aan die vestiging gekoppeld zijn. Op de teampagina ziet u alleen die uitvoerders.<br><br>Een team dat overal mag inklokken blijft staan, met al zijn uitvoerders. Een uitvoerder met <strong>Overal inklokken</strong> blijft ook staan.<br><br>Het aantal bij een team telt alleen de uitvoerders die op dat moment zichtbaar zijn.<br><br>Bent u medewerker met gekozen vestigingen? Dan ziet en bewerkt u alleen teams met minstens één uitvoerder van uw vestigingen, teams die overal mogen inklokken en nieuwe teams zonder uitvoerders."
+                    "label": "Locaties",
+                    "text": "Bovenaan de teamlijst kunt u een locatie kiezen. U ziet dan alleen de teams met uitvoerders die aan die locatie gekoppeld zijn. Op de teampagina ziet u alleen die uitvoerders.<br><br>Een team dat overal mag inklokken blijft staan, met al zijn uitvoerders. Een uitvoerder met <strong>Overal inklokken</strong> blijft ook staan.<br><br>Het aantal bij een team telt alleen de uitvoerders die op dat moment zichtbaar zijn.<br><br>Bent u medewerker met gekozen locaties? Dan ziet en bewerkt u alleen teams met minstens één uitvoerder van uw locaties, teams die overal mogen inklokken en nieuwe teams zonder uitvoerders."
                 },
                 {
-                    "label": "Vestigingen toewijzen aan een uitvoerder",
-                    "text": "Open de uitvoerder via <strong>Bewerken</strong> en kies één of meer vestigingen.<br><br>Mag die persoon op elke vestiging inklokken, ook op nieuwe? Kies dan <strong>Overal inklokken (ook nieuwe vestigingen)</strong>. Anders duidt u minstens één vestiging aan.<br><br>Op Clock Point ziet een uitvoerder zijn of haar naam alleen op de toegewezen vestigingen, tenzij het team <strong>Mag overal inklokken</strong> ingeschakeld heeft.<br><br>Hetzelfde geldt voor de QR-code van een unit: als uitvoerder werken (melden, checks, metingen, taken) kan alleen op een unit van een vestiging waar die persoon mag inklokken. Op andere units ziet hij of zij wat een bezoeker ziet.",
+                    "label": "Locaties toewijzen aan een uitvoerder",
+                    "text": "Open de uitvoerder via <strong>Bewerken</strong> en kies één of meer locaties.<br><br>Mag die persoon op elke locatie inklokken, ook op nieuwe? Kies dan <strong>Overal inklokken (ook nieuwe locaties)</strong>. Anders duidt u minstens één locatie aan.<br><br>Op Clock Point ziet een uitvoerder zijn of haar naam alleen op de toegewezen locaties, tenzij het team <strong>Mag overal inklokken</strong> ingeschakeld heeft.<br><br>Hetzelfde geldt voor de QR-code van een unit: als uitvoerder werken (melden, checks, metingen, taken) kan alleen op een unit van een locatie waar die persoon mag inklokken. Op andere units ziet hij of zij wat een bezoeker ziet.",
                     "nested": true
                 },
                 {
                     "label": "Mag overal inklokken",
-                    "text": "Schakel <strong>Mag overal inklokken</strong> in voor een invaller- of vlinderteam.<br><br>De uitvoerders van dat team zien hun naam dan op elke Clock Point, ook als ze zelf aan een specifieke vestiging gekoppeld zijn."
+                    "text": "Schakel <strong>Mag overal inklokken</strong> in voor een invaller- of vlinderteam.<br><br>De uitvoerders van dat team zien hun naam dan op elke Clock Point, ook als ze zelf aan een specifieke locatie gekoppeld zijn."
                 },
                 {
                     "label": "Externe uitvoerders",
@@ -777,7 +777,7 @@
                 },
                 {
                     "label": "Optionele kolommen",
-                    "text": "U kunt ook deze gegevens meegeven:<br>• <strong>email</strong><br>• <strong>phone</strong><br>• <strong>company_name</strong><br>• <strong>location_names</strong><br><br>Bij <strong>location_names</strong> vult u de namen van de vestigingen in, gescheiden door komma's.<br><br>Laat u dit veld leeg, dan mag de uitvoerder overal inklokken. Importeert een medewerker met eigen vestigingen, dan krijgt de uitvoerder die vestigingen.<br><br>Vult u een bedrijfsnaam in bij <strong>company_name</strong>, dan wordt de uitvoerder automatisch als extern aangemaakt.",
+                    "text": "U kunt ook deze gegevens meegeven:<br>• <strong>email</strong><br>• <strong>phone</strong><br>• <strong>company_name</strong><br>• <strong>location_names</strong><br><br>Bij <strong>location_names</strong> vult u de namen van de locaties in, gescheiden door komma's.<br><br>Laat u dit veld leeg, dan mag de uitvoerder overal inklokken. Importeert een medewerker met eigen locaties, dan krijgt de uitvoerder die locaties.<br><br>Vult u een bedrijfsnaam in bij <strong>company_name</strong>, dan wordt de uitvoerder automatisch als extern aangemaakt.",
                     "nested": true
                 },
                 {
@@ -898,7 +898,7 @@
                 },
                 {
                     "label": "Klanten op locatie",
-                    "text": "Alleen beheerders kunnen deze functie instellen.<br><br>Werkt uw organisatie bij klanten op locatie, bijvoorbeeld met schoonmaak- of bouwploegen? Schakel dan Werkt met klanten op locatie in.<br><br>Voor organisaties die uitsluitend op hun eigen vestigingen werken, zoals een crèche of kantoor, laat u deze instelling uitgeschakeld.<br><br>• Aan: het onderdeel Klanten verschijnt in het menu. U kunt uw locaties vervolgens aan klanten koppelen.<br>• Uit: het onderdeel verdwijnt uit het menu. Reeds aangemaakte klantgegevens blijven bewaard.<br><br>Klik op Opslaan om uw keuze te bewaren."
+                    "text": "Alleen beheerders kunnen deze functie instellen.<br><br>Werkt uw organisatie bij klanten op locatie, bijvoorbeeld met schoonmaak- of bouwploegen? Schakel dan Werkt met klanten op locatie in.<br><br>Voor organisaties die uitsluitend op hun eigen locaties werken, zoals een crèche of kantoor, laat u deze instelling uitgeschakeld.<br><br>• Aan: het onderdeel Klanten verschijnt in het menu. U kunt uw locaties vervolgens aan klanten koppelen.<br>• Uit: het onderdeel verdwijnt uit het menu. Reeds aangemaakte klantgegevens blijven bewaard.<br><br>Klik op Opslaan om uw keuze te bewaren."
                 },
                 {
                     "label": "Prikklok-beveiliging",
@@ -1360,11 +1360,11 @@
                 },
                 {
                     "label": "Open taken",
-                    "text": "Na naam en icoon zie je bovenaan de klokkaart met je toestand (niet ingeklokt, ingeklokt, pauze, andere vestiging of verlof). De plaats staat eronder, de hoofdactie naast je naam. Pauze starten en Afmelden zitten als knoppen achter de pijl. Open taken staan eronder, met aantal; extra taken via Meer taken. Met Time + GPS-werkbezoeken start of rond je teamtaken af op Clock Point zolang er een open werkbezoek is op die klantlocatie (optionele notitie en foto's). Een inspectieronde toont omschrijving, prio, status en de volgende stop. De knop Unit check verschijnt pas na Start werk op die locatie; de volledige check (OK / Niet OK / overslaan) opent daarna."
+                    "text": "Na naam en icoon zie je bovenaan de klokkaart met je toestand (niet ingeklokt, ingeklokt, pauze, andere locatie of verlof). De plaats staat eronder, de hoofdactie naast je naam. Pauze starten en Afmelden zitten als knoppen achter de pijl. Open taken staan eronder, met aantal; extra taken via Meer taken. Met Time + GPS-werkbezoeken start of rond je teamtaken af op Clock Point zolang er een open werkbezoek is op die klantlocatie (optionele notitie en foto's). Een inspectieronde toont omschrijving, prio, status en de volgende stop. De knop Unit check verschijnt pas na Start werk op die locatie; de volledige check (OK / Niet OK / overslaan) opent daarna."
                 },
                 {
                     "label": "In- en uitklokken",
-                    "text": "Elke in-/uitklok of verplaatsing vraagt een verse scan van de sticker of het klokscherm op de vestiging — de aanmeldlink, het startscherm-icoon of een open tab volstaan niet (bij Checkmate werkt het icoon wel). Eén scan geeft één prik en vervalt snel. Pauzes kan je op dezelfde gsm starten zonder nieuwe scan. Staat de instelling GPS bij inklokken aan, dan is je locatie verplicht bij het inklokken; uitklokken en pauzes vragen geen positie. Een ander toestel wordt geweigerd tot teamleader of beheer een nieuw toestel toestaat. Je hebt één open dienst tegelijk. Op een Clock Point van een andere vestiging zie je waar je bent ingeklokt en kun je aanwezigheid verplaatsen naar hier (een hop binnen 5 minuten geeft een alarm). Een ander Clock Point op dezelfde vestiging telt als dezelfde plek. Met GPS-werkbezoeken: start werk ter plaatse, daarna teamtaken en de volgende inspectiestop op Clock Point. Een rood driehoekje naast de inkloktijd verschijnt als je een gepubliceerde dienst hebt en niet of minstens 15 minuten te laat inklokt."
+                    "text": "Elke in-/uitklok of verplaatsing vraagt een verse scan van de sticker of het klokscherm op de locatie — de aanmeldlink, het startscherm-icoon of een open tab volstaan niet (bij Checkmate werkt het icoon wel). Eén scan geeft één prik en vervalt snel. Pauzes kan je op dezelfde gsm starten zonder nieuwe scan. Staat de instelling GPS bij inklokken aan, dan is je locatie verplicht bij het inklokken; uitklokken en pauzes vragen geen positie. Een ander toestel wordt geweigerd tot teamleader of beheer een nieuw toestel toestaat. Je hebt één open dienst tegelijk. Op een Clock Point van een andere locatie zie je waar je bent ingeklokt en kun je aanwezigheid verplaatsen naar hier (een hop binnen 5 minuten geeft een alarm). Een ander Clock Point op dezelfde locatie telt als dezelfde plek. Met GPS-werkbezoeken: start werk ter plaatse, daarna teamtaken en de volgende inspectiestop op Clock Point. Een rood driehoekje naast de inkloktijd verschijnt als je een gepubliceerde dienst hebt en niet of minstens 15 minuten te laat inklokt."
                 },
                 {
                     "label": "Klokscherm",
@@ -1639,11 +1639,11 @@
                 },
                 {
                     "label": "Weergave",
-                    "text": "Onder de filters kiest u hoe u de aanwezigheid wilt bekijken.<br><br>• Board: een live overzicht met wie aanwezig is en wie niet is ingeklokt. Dit is de handigste weergave om de dagelijkse aanwezigheid op te volgen.<br>• Teams: bekijk de aanwezigheid per team. U kunt elk team openklappen om te zien hoeveel uitvoerders actief zijn, pauze hebben of niet zijn ingeklokt.<br>• Locaties: bekijk wie er per vestiging is ingeklokt. Met Teams tonen krijgt u ook de teams van die locatie te zien."
+                    "text": "Onder de filters kiest u hoe u de aanwezigheid wilt bekijken.<br><br>• Board: een live overzicht met wie aanwezig is en wie niet is ingeklokt. Dit is de handigste weergave om de dagelijkse aanwezigheid op te volgen.<br>• Teams: bekijk de aanwezigheid per team. U kunt elk team openklappen om te zien hoeveel uitvoerders actief zijn, pauze hebben of niet zijn ingeklokt.<br>• Locaties: bekijk wie er per locatie is ingeklokt. Met Teams tonen krijgt u ook de teams van die locatie te zien."
                 },
                 {
                     "label": "Zoeken en filteren",
-                    "text": "Met de filters vindt u snel de juiste uitvoerders:<br>• Zoek medewerker: zoek op naam.<br>• Team: kies een specifiek team of Alle teams.<br>• Locatie: kies een vestiging of Alle locaties.<br>• Clock Point: kies een specifiek aanmeldpunt of Alle clock points.<br><br>Selecteert u een locatie of Clock Point? Dan ziet u alleen de uitvoerders die daar zijn ingeklokt.<br><br>Uitvoerders die niet zijn ingeklokt, verdwijnen dan uit het overzicht. Er is voor hen immers geen locatie of Clock Point beschikbaar."
+                    "text": "Met de filters vindt u snel de juiste uitvoerders:<br>• Zoek medewerker: zoek op naam.<br>• Team: kies een specifiek team of Alle teams.<br>• Locatie: kies een locatie of Alle locaties.<br>• Clock Point: kies een specifiek aanmeldpunt of Alle clock points.<br><br>Selecteert u een locatie of Clock Point? Dan ziet u alleen de uitvoerders die daar zijn ingeklokt.<br><br>Uitvoerders die niet zijn ingeklokt, verdwijnen dan uit het overzicht. Er is voor hen immers geen locatie of Clock Point beschikbaar."
                 },
                 {
                     "label": "Aanwezigheid van andere locaties",
@@ -1710,7 +1710,7 @@
                 },
                 {
                     "label": "De registraties bekijken",
-                    "text": "Onder <strong>Registraties</strong> vindt u alle prikmomenten van een dienst.<br><br>U ziet telkens:<br><br>• Het geregistreerde tijdstip.<br>• <strong>In</strong> of <strong>Uit</strong>.<br>• De locatie waar de uitvoerder zich heeft aangemeld.<br><br>Ook pauzes worden duidelijk weergegeven als een tijdsblok, bijvoorbeeld 12:00–12:30 Pauze. Is de pauze nog bezig? Dan loopt het tijdsblok door tot het huidige tijdstip.<br><br>Gebruikt u een Clock Point met de naam Aanmelden? Dan toont WinProx de gekoppelde vestiging. Is er geen vestiging ingesteld, dan wordt gewoon Clock Point weergegeven."
+                    "text": "Onder <strong>Registraties</strong> vindt u alle prikmomenten van een dienst.<br><br>U ziet telkens:<br><br>• Het geregistreerde tijdstip.<br>• <strong>In</strong> of <strong>Uit</strong>.<br>• De locatie waar de uitvoerder zich heeft aangemeld.<br><br>Ook pauzes worden duidelijk weergegeven als een tijdsblok, bijvoorbeeld 12:00–12:30 Pauze. Is de pauze nog bezig? Dan loopt het tijdsblok door tot het huidige tijdstip.<br><br>Gebruikt u een Clock Point met de naam Aanmelden? Dan toont WinProx de gekoppelde locatie. Is er geen locatie ingesteld, dan wordt gewoon Clock Point weergegeven."
                 },
                 {
                     "label": "Wat betekenen de statussen?",
@@ -1765,11 +1765,11 @@
             "actions": [
                 {
                     "label": "Wat is een Clock Point?",
-                    "text": "Een Clock Point is een vast aanmeldpunt op een vestiging. Dat kan een eenvoudige sticker met een QR-code zijn, maar ook een klokscherm waarop voortdurend een nieuwe QR-code verschijnt.<br><br>Uitvoerders scannen de QR-code met hun gsm en kiezen vervolgens hun naam en icoon. Zo melden ze zich aan bij WinProx.<br><br>Belangrijk: aanmelden is nog niet hetzelfde als inklokken. Om in of uit te klokken, moet de uitvoerder daarna opnieuw een verse QR-code scannen op dezelfde locatie.<br><br>Tip: maak eerst een Clock Point aan voor elke vestiging. Print daarna de QR-codes en hang ze op de juiste plaatsen. Een medewerker met gekozen locaties ziet alleen de Clock Points van die locaties."
+                    "text": "Een Clock Point is een vast aanmeldpunt op een locatie. Dat kan een eenvoudige sticker met een QR-code zijn, maar ook een klokscherm waarop voortdurend een nieuwe QR-code verschijnt.<br><br>Uitvoerders scannen de QR-code met hun gsm en kiezen vervolgens hun naam en icoon. Zo melden ze zich aan bij WinProx.<br><br>Belangrijk: aanmelden is nog niet hetzelfde als inklokken. Om in of uit te klokken, moet de uitvoerder daarna opnieuw een verse QR-code scannen op dezelfde locatie.<br><br>Tip: maak eerst een Clock Point aan voor elke locatie. Print daarna de QR-codes en hang ze op de juiste plaatsen. Een medewerker met gekozen locaties ziet alleen de Clock Points van die locaties."
                 },
                 {
                     "label": "Een Clock Point toevoegen",
-                    "text": "Klik op <strong>Toevoegen</strong> en vul de volgende gegevens in:<br>• <strong>Naam:</strong> kies een herkenbare naam, bijvoorbeeld Receptie of Magazijn.<br>• <strong>Vestiging:</strong> koppel het Clock Point eventueel aan de juiste vestiging.<br>• <strong>Sorteervolgorde:</strong> geef optioneel aan waar het Clock Point in de lijst moet verschijnen.<br><br>Klik op <strong>Opslaan</strong>. WinProx maakt automatisch een unieke QR-code aan voor dit Clock Point.<br><br>Tip: koppel elk Clock Point aan de juiste vestiging. Zo kunt u later bij de aanwezigheid en urenregistratie gemakkelijk zien waar iemand heeft ingeprikt."
+                    "text": "Klik op <strong>Toevoegen</strong> en vul de volgende gegevens in:<br>• <strong>Naam:</strong> kies een herkenbare naam, bijvoorbeeld Receptie of Magazijn.<br>• <strong>Locatie:</strong> koppel het Clock Point eventueel aan de juiste locatie.<br>• <strong>Sorteervolgorde:</strong> geef optioneel aan waar het Clock Point in de lijst moet verschijnen.<br><br>Klik op <strong>Opslaan</strong>. WinProx maakt automatisch een unieke QR-code aan voor dit Clock Point.<br><br>Tip: koppel elk Clock Point aan de juiste locatie. Zo kunt u later bij de aanwezigheid en urenregistratie gemakkelijk zien waar iemand heeft ingeprikt."
                 },
                 {
                     "label": "QR-code bekijken en delen",
@@ -2294,7 +2294,7 @@
                 },
                 {
                     "label": "Werken met groepen",
-                    "text": "Wilt u het rooster per groep bekijken? Kies dan eerst een locatie.<br><br>U ziet vervolgens alleen de uitvoerders die aan die vestiging gekoppeld zijn. Invallers die op alle locaties mogen inklokken, verschijnen niet in dit gefilterde rooster.<br><br>Daarna kunt u één of meerdere groepen aanvinken. U kunt ook kiezen voor <strong>Zonder groep</strong>.<br><br>De uitvoerders worden vervolgens onder een afzonderlijke kop per groep weergegeven.<br><br>Er zijn twee zaken die u hierbij uit elkaar moet houden:<br>• <strong>Thuisgroep:</strong> deze stelt u in bij de uitvoerder. Ze bepaalt onder welke groepskop iemand in het rooster verschijnt.<br>• <strong>Groep in de dienst:</strong> deze vult u afzonderlijk in de roostercel in, bijvoorbeeld G1. Die wordt niet automatisch overgenomen uit de thuisgroep."
+                    "text": "Wilt u het rooster per groep bekijken? Kies dan eerst een locatie.<br><br>U ziet vervolgens alleen de uitvoerders die aan die locatie gekoppeld zijn. Invallers die op alle locaties mogen inklokken, verschijnen niet in dit gefilterde rooster.<br><br>Daarna kunt u één of meerdere groepen aanvinken. U kunt ook kiezen voor <strong>Zonder groep</strong>.<br><br>De uitvoerders worden vervolgens onder een afzonderlijke kop per groep weergegeven.<br><br>Er zijn twee zaken die u hierbij uit elkaar moet houden:<br>• <strong>Thuisgroep:</strong> deze stelt u in bij de uitvoerder. Ze bepaalt onder welke groepskop iemand in het rooster verschijnt.<br>• <strong>Groep in de dienst:</strong> deze vult u afzonderlijk in de roostercel in, bijvoorbeeld G1. Die wordt niet automatisch overgenomen uit de thuisgroep."
                 },
                 {
                     "label": "Kleuren in het uurrooster",
@@ -2699,7 +2699,7 @@
                 },
                 {
                     "label": "Bewerken",
-                    "text": "U kunt de naam van het Clock Point wijzigen. Er is geen vestiging of sorteervolgorde — klantbezoeken lopen via GPS op de klantlocatie, niet via dit Clock Point."
+                    "text": "U kunt de naam van het Clock Point wijzigen. Er is geen locatie of sorteervolgorde — klantbezoeken lopen via GPS op de klantlocatie, niet via dit Clock Point."
                 },
                 {
                     "label": "Link op het startscherm van de gsm",

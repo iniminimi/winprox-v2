@@ -626,7 +626,7 @@
         },
         "eyebrow": "Schoonmaak & bouw",
         "title": "Het werk op de locatie van de klant, goed geregeld.",
-        "lead": "Schoonmaak- en bouwploegen werken bij de klant, niet op één eigen vestiging. WinProx verbindt prikklok, inspectierondes, meldingen en taken: inklokken via Clock Point, zien waar je vandaag naartoe moet, een GPS-werkbezoek starten en werk afhandelen. CIAO zet u aan via Instellingen.",
+        "lead": "Schoonmaak- en bouwploegen werken bij de klant, niet op één eigen locatie. WinProx verbindt prikklok, inspectierondes, meldingen en taken: inklokken via Clock Point, zien waar je vandaag naartoe moet, een GPS-werkbezoek starten en werk afhandelen. CIAO zet u aan via Instellingen.",
         "flow": "Inklokken → ter plaatse → werk → klaar",
         "video": {
             "title": "Zie hoe WinProx werkt",
@@ -658,7 +658,7 @@
             "items": [
                 {
                     "title": "Inklokken",
-                    "body": "De uitvoerder scant de Clock Point-QR op de vestiging of het startpunt. Dat opent de dienst — inklokken is geen bewijs van de klantlocatie."
+                    "body": "De uitvoerder scant de Clock Point-QR op de locatie of het startpunt. Dat opent de dienst — inklokken is geen bewijs van de klantlocatie."
                 },
                 {
                     "title": "Ter plaatse",
