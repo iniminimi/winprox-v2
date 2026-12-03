@@ -972,6 +972,7 @@ class Team extends Component
     {
         return InternalTeam::query()
             ->where('is_active', true)
+            ->when(auth()->user() instanceof User, fn ($query) => $query->visibleTo(auth()->user()))
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
@@ -1950,6 +1951,7 @@ class Team extends Component
                 'translations',
                 'workers' => fn ($q) => $q->with('locations')->orderBy('first_name')->orderBy('last_name'),
             ])
+                ->when($user instanceof User, fn ($query) => $query->visibleTo($user))
                 ->when(trim($this->search) !== '', function ($query) {
                     $term = '%'.trim($this->search).'%';
                     $query->where(function ($teamQuery) use ($term) {
@@ -2038,7 +2040,7 @@ class Team extends Component
                     ])
                     ->orderBy('first_name')->orderBy('last_name'),
             ]);
-            $orderedIds = InternalTeam::query()->orderBy('sort_order')->orderBy('name')->pluck('id');
+            $orderedIds = InternalTeam::query()->visibleTo($user)->orderBy('sort_order')->orderBy('name')->pluck('id');
             $position = $orderedIds->search(fn (mixed $id): bool => (int) $id === (int) $this->viewingTeam->id);
             if ($position !== false) {
                 $teamNav = [

@@ -677,7 +677,7 @@
                 },
                 {
                     "label": "Ubicaciones",
-                    "text": "Arriba en la lista de equipos puede elegir una ubicación. Entonces solo ve los equipos con operarios vinculados a esa ubicación. En la página del equipo solo ve a esos operarios.<br><br>Un equipo que puede fichar en cualquier sitio sigue visible, con todos sus operarios. Un operario con <strong>Fichar en todas partes</strong> también sigue visible.<br><br>El número junto al equipo solo cuenta a los operarios visibles en ese momento."
+                    "text": "Arriba en la lista de equipos puede elegir una ubicación. Entonces solo ve los equipos con operarios vinculados a esa ubicación. En la página del equipo solo ve a esos operarios.<br><br>Un equipo que puede fichar en cualquier sitio sigue visible, con todos sus operarios. Un operario con <strong>Fichar en todas partes</strong> también sigue visible.<br><br>El número junto al equipo solo cuenta a los operarios visibles en ese momento.<br><br>¿Es usted empleado con sedes elegidas? Entonces solo ve y edita equipos con al menos un operario de sus sedes, equipos que pueden fichar en cualquier sitio y equipos nuevos sin operarios."
                 },
                 {
                     "label": "Asignar ubicaciones a un operario",

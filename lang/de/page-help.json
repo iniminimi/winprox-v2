@@ -677,7 +677,7 @@
                 },
                 {
                     "label": "Standorte",
-                    "text": "Oben in der Teamliste können Sie einen Standort wählen. Sie sehen dann nur die Teams mit Personen, die diesem Standort zugeordnet sind. Auf der Teamseite sehen Sie nur diese Personen.<br><br>Ein Team, das überall stempeln darf, bleibt stehen, mit allen Personen. Eine Person mit <strong>Überall einstempeln</strong> bleibt ebenfalls stehen.<br><br>Die Zahl beim Team zählt nur die Personen, die gerade sichtbar sind."
+                    "text": "Oben in der Teamliste können Sie einen Standort wählen. Sie sehen dann nur die Teams mit Personen, die diesem Standort zugeordnet sind. Auf der Teamseite sehen Sie nur diese Personen.<br><br>Ein Team, das überall stempeln darf, bleibt stehen, mit allen Personen. Eine Person mit <strong>Überall einstempeln</strong> bleibt ebenfalls stehen.<br><br>Die Zahl beim Team zählt nur die Personen, die gerade sichtbar sind.<br><br>Sind Sie Mitarbeitende mit ausgewählten Standorten? Dann sehen und bearbeiten Sie nur Teams mit mindestens einer Person Ihrer Standorte, Teams, die überall stempeln dürfen, und neue Teams ohne Personen."
                 },
                 {
                     "label": "Standorte einer Person zuweisen",
