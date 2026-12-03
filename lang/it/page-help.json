@@ -12,7 +12,7 @@
             "actions": [
                 {
                     "label": "Aggiungi un dispositivo",
-                    "text": "Accanto a Vedi esecutori c’è Aggiungi un dispositivo. Un amministratore vede tutte le sedi. Una collaboratrice vede solo le sedi che le sono assegnate. Senza assegnazione valgono tutte le sedi.<br><br>Scegliete una timbratrice, uno schermo di locale o una telecamera. Poi scegliete prima la sede e dopo la unit. Una timbratrice appartiene a un Clock Point di quella sede. Se la sede non ne ha ancora uno, quel Clock Point viene creato.<br><br>Ricevete un codice. Su una timbratrice o uno schermo di locale, il tecnico lo digita sullo schermo. Per una telecamera, inviate il codice alla telecamera collegata a questo computer. Quando il dispositivo chiede di collegarsi, confermate nella stessa finestra. Il codice vale circa 10 minuti."
+                    "text": "Accanto a Vedi esecutori c’è Aggiungi un dispositivo. Un amministratore vede tutte le sedi. Una collaboratrice vede solo le sedi che le sono assegnate. Se per lei è spuntato Tutte le sedi, vede tutte le sedi.<br><br>Scegliete una timbratrice, uno schermo di locale o una telecamera. Poi scegliete prima la sede e dopo la unit. Una timbratrice appartiene a un Clock Point di quella sede. Se la sede non ne ha ancora uno, quel Clock Point viene creato.<br><br>Ricevete un codice. Su una timbratrice o uno schermo di locale, il tecnico lo digita sullo schermo. Per una telecamera, inviate il codice alla telecamera collegata a questo computer. Quando il dispositivo chiede di collegarsi, confermate nella stessa finestra. Il codice vale circa 10 minuti."
                 },
                 {
                     "label": "Vai subito a un’azione",
@@ -610,7 +610,7 @@
                 },
                 {
                     "label": "Sedi",
-                    "text": "Per un dipendente può scegliere a quali sedi ha accesso.<br><br>Selezioni le sedi desiderate.<br><br>• Una o più sedi selezionate: il dipendente ha accesso alle sedi selezionate.<br>• Nessuna sede selezionata: il dipendente ha accesso a tutte le sedi.<br><br>Un amministratore ha sempre accesso a tutte le sedi. Questo limite vale quindi solo per i dipendenti. Quel dipendente vede e modifica poi solo gli esecutori e i colleghi di quelle sedi. Le cifre della schermata iniziale, gli straordinari, gli allarmi, le richieste di assenza, i Clock Point e l’album fotografico seguono le stesse sedi. La ricerca mostra anche segnalazioni e compiti di altre sedi, ma quella pagina di dettaglio non si apre."
+                    "text": "Per un collaboratore decidete a quali sedi ha accesso. Un collaboratore non è mai senza sede.<br><br>• <strong>Tutte le sedi (anche le nuove)</strong> spuntato: il collaboratore ha accesso a tutte le sedi, anche a quelle aggiunte in seguito.<br>• Altrimenti spuntate almeno una sede: il collaboratore ha accesso solo a quelle sedi.<br><br>Un amministratore ha sempre accesso a tutte le sedi; questa limitazione vale quindi solo per i collaboratori. Quel collaboratore vede e modifica poi solo esecutori, team e colleghi di quelle sedi. Segnalazioni, attività, calendario, esportazione, ricerca, i numeri della schermata iniziale, straordinari, allarmi, richieste di assenza, Clock Point e album fotografico seguono le stesse sedi.<br><br>Una sede che è l'unica sede di un collaboratore non può essere eliminata. Assegnate prima un'altra sede o Tutte le sedi."
                 },
                 {
                     "label": "Accedi con Microsoft",

@@ -12,7 +12,7 @@
             "actions": [
                 {
                     "label": "Añadir un dispositivo",
-                    "text": "Junto a Ver ejecutores está Añadir un dispositivo. Un administrador ve todas las sedes. Una empleada ve solo las sedes que tiene asignadas. Sin asignación valen todas las sedes.<br><br>Elige un reloj de fichar, una pantalla de local o una cámara. Después elige primero la sede y luego la unit. Un reloj de fichar pertenece a un Clock Point de esa sede. Si la sede aún no tiene uno, se crea ese Clock Point.<br><br>Recibe un código. En un reloj de fichar o una pantalla de local, el técnico lo escribe en la pantalla. En una cámara, envía el código a la cámara conectada a este ordenador. Cuando el dispositivo pide vincularse, lo confirma en la misma ventana. El código vale unos 10 minutos."
+                    "text": "Junto a Ver ejecutores está Añadir un dispositivo. Un administrador ve todas las sedes. Una empleada ve solo las sedes que tiene asignadas. Si tiene marcada Todas las ubicaciones, ve todas las sedes.<br><br>Elige un reloj de fichar, una pantalla de local o una cámara. Después elige primero la sede y luego la unit. Un reloj de fichar pertenece a un Clock Point de esa sede. Si la sede aún no tiene uno, se crea ese Clock Point.<br><br>Recibe un código. En un reloj de fichar o una pantalla de local, el técnico lo escribe en la pantalla. En una cámara, envía el código a la cámara conectada a este ordenador. Cuando el dispositivo pide vincularse, lo confirma en la misma ventana. El código vale unos 10 minutos."
                 },
                 {
                     "label": "Ir rápido a una acción",
@@ -610,7 +610,7 @@
                 },
                 {
                     "label": "Ubicaciones",
-                    "text": "En un empleado puede decidir a qué ubicaciones tiene acceso.<br><br>Marque las ubicaciones que quiera.<br><br>• Una o varias ubicaciones seleccionadas: el empleado tiene acceso a esas ubicaciones.<br>• Ninguna ubicación seleccionada: el empleado tiene acceso a todas las ubicaciones.<br><br>Un administrador tiene siempre acceso a todas las ubicaciones. Este límite solo se aplica a los empleados. Ese empleado solo ve y edita después a los ejecutores y compañeros de esas ubicaciones. Las cifras de la pantalla de inicio, las horas extra, las alarmas, las solicitudes de ausencia, los Clock Points y el álbum de fotos siguen esas mismas ubicaciones. La búsqueda también muestra avisos y tareas de otras ubicaciones, pero esa página de detalle no se abre."
+                    "text": "Para un empleado usted decide a qué sedes tiene acceso. Un empleado nunca está sin sede.<br><br>• <strong>Todas las ubicaciones (también las nuevas)</strong> marcada: el empleado accede a todas las sedes, también a las que se añadan más tarde.<br>• Si no, marque al menos una sede: el empleado solo accede a esas sedes.<br><br>Un administrador siempre tiene acceso a todas las sedes; esta restricción solo se aplica a los empleados. Ese empleado solo ve y edita ejecutores, equipos y compañeros de esas sedes. Los avisos, tareas, el calendario, la exportación, la búsqueda, las cifras de la pantalla de inicio, las horas extra, las alarmas, las solicitudes de ausencia, los Clock Points y el álbum de fotos siguen esas mismas sedes.<br><br>Una sede que es la única sede de un empleado no se puede eliminar. Asigne antes otra sede o Todas las ubicaciones."
                 },
                 {
                     "label": "Iniciar sesión con Microsoft",

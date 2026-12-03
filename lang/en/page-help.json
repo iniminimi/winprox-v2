@@ -12,7 +12,7 @@
             "actions": [
                 {
                     "label": "Add a device",
-                    "text": "Next to View workers is Add a device. An administrator sees every location. An employee sees only the locations assigned to her. With no assignment, every location applies.<br><br>You choose a time clock, a room screen or a camera. Then you choose the location first and the unit after that. A time clock belongs to a Clock Point at that location. If the location does not have one yet, that Clock Point is created.<br><br>You receive a code. On a time clock or a room screen, the technician types it on the screen. For a camera, you send the code to the camera plugged into this computer. When the device asks to link, you confirm in the same window. The code lasts about 10 minutes."
+                    "text": "Next to View workers is Add a device. An administrator sees every location. An employee sees only the locations assigned to her. If All locations is ticked for her, she sees every location.<br><br>You choose a time clock, a room screen or a camera. Then you choose the location first and the unit after that. A time clock belongs to a Clock Point at that location. If the location does not have one yet, that Clock Point is created.<br><br>You receive a code. On a time clock or a room screen, the technician types it on the screen. For a camera, you send the code to the camera plugged into this computer. When the device asks to link, you confirm in the same window. The code lasts about 10 minutes."
                 },
                 {
                     "label": "Quick actions",
@@ -610,7 +610,7 @@
                 },
                 {
                     "label": "Locations",
-                    "text": "For an employee you can choose which locations they can access.<br><br>Tick the locations you want.<br><br>• One or more locations selected: the employee can access those locations.<br>• No locations selected: the employee can access all locations.<br><br>An administrator always has access to all locations. This limit applies only to employees. That employee then only sees and edits workers and colleagues from those locations. The figures on the home screen, overtime, alarms, absence requests, Clock Points and the photo album follow those same locations. Search also shows reports and tasks from other locations, but that detail page does not open."
+                    "text": "For an employee you decide which locations they can access. An employee is never without a location.<br><br>• <strong>All locations (including new ones)</strong> ticked: the employee can access every location, including locations added later.<br>• Otherwise tick at least one location: the employee can only access those locations.<br><br>An administrator always has access to every location, so this restriction only applies to employees. That employee then only sees and edits workers, teams and colleagues of those locations. Reports, tasks, the calendar, the export, search, the figures on the home screen, overtime, alarms, absence requests, Clock Points and the photo album follow the same locations.<br><br>A location that is an employee's only location cannot be deleted. First give the employee another location or All locations."
                 },
                 {
                     "label": "Sign in with Microsoft",

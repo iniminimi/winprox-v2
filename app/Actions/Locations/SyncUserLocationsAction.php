@@ -13,20 +13,31 @@ class SyncUserLocationsAction
     public function __construct(private AuditRecorder $audit) {}
 
     /**
+     * Medewerker: alle locaties, of minstens één locatie. Nooit geen.
+     *
      * @param  list<int>  $locationIds
+     * @param  bool|null  $allLocations  null = afleiden: lege lijst betekent alle locaties
      */
-    public function handle(User $user, array $locationIds, ?int $actorUserId = null): User
+    public function handle(User $user, array $locationIds, ?int $actorUserId = null, ?bool $allLocations = null): User
     {
         if ($user->hasUnrestrictedLocationAccess()) {
             $user->locations()->sync([]);
+            $user->forceFill(['sees_all_locations' => true])->save();
 
             return $user->fresh(['locations']);
         }
 
         $locationIds = array_values(array_unique(array_map('intval', $locationIds)));
+        $allLocations ??= $locationIds === [];
+        if ($allLocations) {
+            $locationIds = [];
+        } elseif ($locationIds === []) {
+            throw new InvalidArgumentException('location_required');
+        }
         $this->assertLocationsBelongToTenant($locationIds, (int) $user->tenant_id);
 
         $user->locations()->sync($locationIds);
+        $user->forceFill(['sees_all_locations' => $allLocations])->save();
 
         $fresh = $user->fresh(['locations']);
 
@@ -36,7 +47,7 @@ class SyncUserLocationsAction
             action: 'user.locations_synced',
             modelType: User::class,
             modelId: (int) $fresh->id,
-            payload: ['id' => $fresh->id, 'location_ids' => $locationIds],
+            payload: ['id' => $fresh->id, 'location_ids' => $locationIds, 'all_locations' => $allLocations],
         );
 
         return $fresh;

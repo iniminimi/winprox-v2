@@ -108,19 +108,21 @@ final class LocationDeletionGuard
         );
     }
 
-    /** Beperkte medewerker die enkel aan deze vestiging hangt (leeg = alle vestigingen). */
+    /**
+     * Medewerker die enkel aan deze locatie hangt: na het wissen zou ze geen
+     * enkele locatie meer hebben. Een medewerker is nooit zonder locatie.
+     */
     private static function isOnlyLocationOfSomeUser(Location $location): bool
     {
         $locationId = (int) $location->id;
 
         return User::query()
-            ->where('is_active', true)
             ->whereHas('locations', static fn ($query) => $query->where('locations.id', $locationId))
             ->whereDoesntHave('locations', static fn ($query) => $query->where('locations.id', '!=', $locationId))
             ->exists();
     }
 
-    /** Uitvoerder zonder overal-vlag die enkel aan deze vestiging hangt. */
+    /** Uitvoerder zonder overal-vlag die enkel aan deze locatie hangt. */
     private static function isOnlyLocationOfSomeWorker(Location $location): bool
     {
         $locationId = (int) $location->id;

@@ -42,7 +42,12 @@ class UpdateColleagueAction
         $user->update($attributes);
 
         if ($role === User::ROLE_EMPLOYEE && array_key_exists('location_ids', $data)) {
-            $this->syncLocations->handle($user, $data['location_ids'] ?? [], $actorUserId);
+            $this->syncLocations->handle(
+                $user,
+                $data['location_ids'] ?? [],
+                $actorUserId,
+                isset($data['all_locations']) ? (bool) $data['all_locations'] : null,
+            );
         } elseif ($role === User::ROLE_ADMIN) {
             $this->syncLocations->handle($user, [], $actorUserId);
         }

@@ -46,6 +46,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'is_superuser',
         'is_active',
         'role',
+        'sees_all_locations',
         'phone_reregistration_open',
         'phone_revoked_label',
     ];
@@ -107,9 +108,10 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * null = alle locaties; anders expliciete id-lijst. Een medewerker zonder
-     * gekoppelde vestiging ziet alles; daarom weigert LocationDeletionGuard de
-     * laatste vestiging van een beperkte medewerker te wissen.
+     * null = alle locaties; anders expliciete id-lijst. Een medewerker heeft
+     * ofwel de vlag "alle locaties", ofwel minstens één gekoppelde locatie.
+     * Gekoppelde locaties gaan voor. Geen vlag en geen locatie = geen enkele
+     * locatie (mag niet voorkomen: formulier en LocationDeletionGuard beletten het).
      */
     public function accessibleLocationIds(): ?array
     {
@@ -119,9 +121,8 @@ class User extends Authenticatable implements MustVerifyEmail
 
         $ids = $this->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->all();
 
-        // Lege pivot = alle locaties (bestaande tenants).
         if ($ids === []) {
-            return null;
+            return ($this->sees_all_locations ?? true) ? null : [];
         }
 
         return $ids;
@@ -175,6 +176,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'is_active' => 'boolean',
             'notify_on_new_issue_email' => 'boolean',
             'role' => 'string',
+            'sees_all_locations' => 'boolean',
             'phone_reregistration_open' => 'boolean',
             'ui_theme' => 'string',
             'dashboard_intent_order' => 'array',

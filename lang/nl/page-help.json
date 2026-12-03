@@ -12,7 +12,7 @@
             "actions": [
                 {
                     "label": "Toestel toevoegen",
-                    "text": "Naast Uitvoerders bekijken staat Toestel toevoegen. Een beheerder ziet alle locaties. Een medewerker ziet alleen de locaties die aan haar zijn toegewezen. Zonder toewijzing gelden alle locaties.<br><br>U kiest een prikklok, een lokaalscherm of een camera. Daarna kiest u eerst de locatie en dan de unit. Een prikklok hoort bij een Clock Point op die locatie. Heeft de locatie er nog geen, dan wordt dat Clock Point aangemaakt.<br><br>U krijgt een code. Bij een prikklok of een lokaalscherm tikt de technieker die in op het scherm. Bij een camera stuurt u de code naar de camera die aan deze computer hangt. Als het toestel vraagt om te koppelen, bevestigt u dat in hetzelfde venster. De code geldt ongeveer 10 minuten."
+                    "text": "Naast Uitvoerders bekijken staat Toestel toevoegen. Een beheerder ziet alle locaties. Een medewerker ziet alleen de locaties die aan haar zijn toegewezen. Staat bij haar Alle locaties aan, dan ziet ze alle locaties.<br><br>U kiest een prikklok, een lokaalscherm of een camera. Daarna kiest u eerst de locatie en dan de unit. Een prikklok hoort bij een Clock Point op die locatie. Heeft de locatie er nog geen, dan wordt dat Clock Point aangemaakt.<br><br>U krijgt een code. Bij een prikklok of een lokaalscherm tikt de technieker die in op het scherm. Bij een camera stuurt u de code naar de camera die aan deze computer hangt. Als het toestel vraagt om te koppelen, bevestigt u dat in hetzelfde venster. De code geldt ongeveer 10 minuten."
                 },
                 {
                     "label": "Snel naar een actie",
@@ -610,7 +610,7 @@
                 },
                 {
                     "label": "Locaties",
-                    "text": "Bij een medewerker kunt u bepalen tot welke locaties die toegang heeft.<br><br>Vink de gewenste locaties aan.<br><br>• Eén of meerdere locaties geselecteerd: de medewerker heeft toegang tot de geselecteerde locaties.<br>• Geen locaties geselecteerd: de medewerker krijgt toegang tot alle locaties.<br><br>Een beheerder heeft altijd toegang tot alle locaties. Deze beperking geldt dus alleen voor medewerkers. Die medewerker ziet en bewerkt daarna alleen uitvoerders en collega’s van die locaties. De cijfers op het beginscherm, overuren, alarmen, afwezigheidsaanvragen, Clock Points en het fotoalbum volgen diezelfde locaties. Zoeken toont ook meldingen en taken van andere locaties, maar die detailpagina opent niet."
+                    "text": "Bij een medewerker bepaalt u tot welke locaties die toegang heeft. Een medewerker is nooit zonder locatie.<br><br>• <strong>Alle locaties (ook nieuwe)</strong> aangevinkt: de medewerker heeft toegang tot alle locaties, ook tot locaties die later bijkomen.<br>• Anders vinkt u minstens één locatie aan: de medewerker heeft alleen toegang tot die locaties.<br><br>Een beheerder heeft altijd toegang tot alle locaties. Deze beperking geldt dus alleen voor medewerkers. Die medewerker ziet en bewerkt daarna alleen uitvoerders, teams en collega’s van die locaties. Meldingen, taken, de kalender, de export, zoeken, de cijfers op het beginscherm, overuren, alarmen, afwezigheidsaanvragen, Clock Points en het fotoalbum volgen diezelfde locaties.<br><br>Een locatie die de enige locatie van een medewerker is, kunt u niet wissen. Geef de medewerker eerst een andere locatie of Alle locaties."
                 },
                 {
                     "label": "Inloggen met Microsoft",

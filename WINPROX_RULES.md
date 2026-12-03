@@ -278,7 +278,8 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - De scope is **bewust omzeilbaar** voor de platform-**superuser** (zie §8).
 
 ### 4.4a Locaties: wie mag wat waar (hard, besliste regels)
-- **Medewerker (User):** `accessibleLocationIds()` = `null` betekent alle locaties. Lijsten,
+- **Medewerker (User):** ofwel `sees_all_locations` (Alle locaties, ook nieuwe), ofwel minstens
+  één gekoppelde locatie. **Nooit geen locatie.** `accessibleLocationIds()` = `null` betekent alle locaties. Lijsten,
   export, zoeken, kalender en API filteren op dezelfde scope als de detailpagina
   (`Issue::scopeVisibleTo`, `Task::scopeVisibleTo`, `InternalTeam::scopeVisibleTo`).
 - **Teams:** een medewerker met gekozen locaties ziet en bewerkt alleen teams met minstens
