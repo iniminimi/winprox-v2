@@ -681,7 +681,7 @@
                 },
                 {
                     "label": "Asignar ubicaciones a un operario",
-                    "text": "Abra el operario con <strong>Editar</strong> y elija una o más ubicaciones.<br><br>¿Puede esa persona fichar en cada ubicación, también en las nuevas? Elija entonces <strong>Fichar en todas partes (también en ubicaciones nuevas)</strong>. Si no, indique al menos una ubicación.<br><br>En Clock Point un operario solo ve su nombre en las ubicaciones asignadas, salvo que el equipo tenga activado <strong>Puede fichar en cualquier sitio (equipo flotante)</strong>.",
+                    "text": "Abra el operario con <strong>Editar</strong> y elija una o más ubicaciones.<br><br>¿Puede esa persona fichar en cada ubicación, también en las nuevas? Elija entonces <strong>Fichar en todas partes (también en ubicaciones nuevas)</strong>. Si no, indique al menos una ubicación.<br><br>En Clock Point un operario solo ve su nombre en las ubicaciones asignadas, salvo que el equipo tenga activado <strong>Puede fichar en cualquier sitio (equipo flotante)</strong>.<br><br>Lo mismo vale para el código QR de una unidad: trabajar como operario (avisos, controles, mediciones, tareas) solo es posible en una unidad de una ubicación donde esa persona puede fichar. En otras unidades ve lo que ve un visitante.",
                     "nested": true
                 },
                 {

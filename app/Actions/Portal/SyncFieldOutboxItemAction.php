@@ -155,7 +155,7 @@ class SyncFieldOutboxItemAction
         }
 
         if (! WorkerDeviceSession::workerCanActOnUnit($worker, $unit)) {
-            throw new FieldSyncException(__('portal.worker.errors.no_permission'), 403, storeReceipt: false);
+            throw new FieldSyncException(__('portal.worker.errors.not_your_location'), 403, storeReceipt: false);
         }
 
         if (PortalAccess::unitPortalInactiveReasonKey($unit) !== null) {

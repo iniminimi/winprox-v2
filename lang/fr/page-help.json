@@ -685,7 +685,7 @@
                 },
                 {
                     "label": "Attribuer des sites à un intervenant",
-                    "text": "Ouvrez l’intervenant via <strong>Modifier</strong> et choisissez un ou plusieurs sites.<br><br>Cette personne peut-elle pointer sur chaque site, y compris les nouveaux ? Choisissez alors <strong>Pointer partout (y compris les nouveaux sites)</strong>. Sinon, indiquez au moins un site.<br><br>Sur Clock Point, un intervenant ne voit son nom que sur les sites attribués, sauf si l’équipe a activé <strong>Peut pointer partout (équipe volante)</strong>.",
+                    "text": "Ouvrez l’intervenant via <strong>Modifier</strong> et choisissez un ou plusieurs sites.<br><br>Cette personne peut-elle pointer sur chaque site, y compris les nouveaux ? Choisissez alors <strong>Pointer partout (y compris les nouveaux sites)</strong>. Sinon, indiquez au moins un site.<br><br>Sur Clock Point, un intervenant ne voit son nom que sur les sites attribués, sauf si l’équipe a activé <strong>Peut pointer partout (équipe volante)</strong>.<br><br>Il en va de même pour le code QR d’une unité : travailler comme intervenant (signalements, contrôles, mesures, tâches) n’est possible que sur une unité d’un site où cette personne peut pointer. Sur les autres unités, elle voit ce que voit un visiteur.",
                     "nested": true
                 },
                 {

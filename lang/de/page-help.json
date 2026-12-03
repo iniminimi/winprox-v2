@@ -681,7 +681,7 @@
                 },
                 {
                     "label": "Standorte einer Person zuweisen",
-                    "text": "Öffnen Sie die Person über <strong>Bearbeiten</strong> und wählen Sie einen oder mehrere Standorte.<br><br>Darf diese Person an jedem Standort stempeln, auch an neuen? Dann wählen Sie <strong>Überall einstempeln (auch an neuen Standorten)</strong>. Sonst wählen Sie mindestens einen Standort.<br><br>Auf Clock Point sieht eine Person ihren Namen nur an den zugewiesenen Standorten, außer das Team hat <strong>Darf überall stempeln (Springer-Team)</strong> eingeschaltet.",
+                    "text": "Öffnen Sie die Person über <strong>Bearbeiten</strong> und wählen Sie einen oder mehrere Standorte.<br><br>Darf diese Person an jedem Standort stempeln, auch an neuen? Dann wählen Sie <strong>Überall einstempeln (auch an neuen Standorten)</strong>. Sonst wählen Sie mindestens einen Standort.<br><br>Auf Clock Point sieht eine Person ihren Namen nur an den zugewiesenen Standorten, außer das Team hat <strong>Darf überall stempeln (Springer-Team)</strong> eingeschaltet.<br><br>Dasselbe gilt für den QR-Code einer Einheit: Als ausführende Person arbeiten (Meldungen, Kontrollen, Messungen, Aufgaben) geht nur an einer Einheit eines Standorts, an dem die Person stempeln darf. An anderen Einheiten sieht sie, was ein Besucher sieht.",
                     "nested": true
                 },
                 {

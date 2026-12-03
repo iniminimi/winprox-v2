@@ -681,7 +681,7 @@
                 },
                 {
                     "label": "Assegnare sedi a un operatore",
-                    "text": "Apra l’operatore con <strong>Modifica</strong> e scelga una o più sedi.<br><br>Quella persona può timbrare in ogni sede, anche in quelle nuove? Scelga allora <strong>Timbrare ovunque (anche nelle nuove sedi)</strong>. Altrimenti indichi almeno una sede.<br><br>Su Clock Point un operatore vede il proprio nome solo nelle sedi assegnate, salvo che il team abbia attivo <strong>Può timbrare ovunque (team mobile)</strong>.",
+                    "text": "Apra l’operatore con <strong>Modifica</strong> e scelga una o più sedi.<br><br>Quella persona può timbrare in ogni sede, anche in quelle nuove? Scelga allora <strong>Timbrare ovunque (anche nelle nuove sedi)</strong>. Altrimenti indichi almeno una sede.<br><br>Su Clock Point un operatore vede il proprio nome solo nelle sedi assegnate, salvo che il team abbia attivo <strong>Può timbrare ovunque (team mobile)</strong>.<br><br>Lo stesso vale per il codice QR di un'unità: lavorare come operatore (segnalazioni, controlli, misurazioni, attività) è possibile solo su un'unità di una sede in cui quella persona può timbrare. Sulle altre unità vede ciò che vede un visitatore.",
                     "nested": true
                 },
                 {

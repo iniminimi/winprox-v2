@@ -165,9 +165,13 @@ final class WorkerVerification
             return null;
         }
 
-        if (! WorkerDeviceSession::workerCanActOnUnit($deviceWorker, $unit)) {
+        if (! WorkerDeviceSession::workerSharesUnitTenant($deviceWorker, $unit)) {
             self::clearUnitFieldTrustForTeam((int) $team->id);
 
+            return null;
+        }
+
+        if (! WorkerDeviceSession::workerCanActOnUnit($deviceWorker, $unit)) {
             return null;
         }
 

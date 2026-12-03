@@ -681,7 +681,7 @@
                 },
                 {
                     "label": "Vestigingen toewijzen aan een uitvoerder",
-                    "text": "Open de uitvoerder via <strong>Bewerken</strong> en kies één of meer vestigingen.<br><br>Mag die persoon op elke vestiging inklokken, ook op nieuwe? Kies dan <strong>Overal inklokken (ook nieuwe vestigingen)</strong>. Anders duidt u minstens één vestiging aan.<br><br>Op Clock Point ziet een uitvoerder zijn of haar naam alleen op de toegewezen vestigingen, tenzij het team <strong>Mag overal inklokken</strong> ingeschakeld heeft.",
+                    "text": "Open de uitvoerder via <strong>Bewerken</strong> en kies één of meer vestigingen.<br><br>Mag die persoon op elke vestiging inklokken, ook op nieuwe? Kies dan <strong>Overal inklokken (ook nieuwe vestigingen)</strong>. Anders duidt u minstens één vestiging aan.<br><br>Op Clock Point ziet een uitvoerder zijn of haar naam alleen op de toegewezen vestigingen, tenzij het team <strong>Mag overal inklokken</strong> ingeschakeld heeft.<br><br>Hetzelfde geldt voor de QR-code van een unit: als uitvoerder werken (melden, checks, metingen, taken) kan alleen op een unit van een vestiging waar die persoon mag inklokken. Op andere units ziet hij of zij wat een bezoeker ziet.",
                     "nested": true
                 },
                 {

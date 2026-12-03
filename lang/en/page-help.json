@@ -681,7 +681,7 @@
                 },
                 {
                     "label": "Assign sites to a worker",
-                    "text": "Open the worker via <strong>Edit</strong> and choose one or more sites.<br><br>May that person clock in at every site, including new ones? Then choose <strong>Clock in everywhere (including new locations)</strong>. Otherwise select at least one site.<br><br>On Clock Point a worker sees their name only at the assigned sites, unless the team has <strong>May clock in anywhere (floater team)</strong> switched on.",
+                    "text": "Open the worker via <strong>Edit</strong> and choose one or more sites.<br><br>May that person clock in at every site, including new ones? Then choose <strong>Clock in everywhere (including new locations)</strong>. Otherwise select at least one site.<br><br>On Clock Point a worker sees their name only at the assigned sites, unless the team has <strong>May clock in anywhere (floater team)</strong> switched on.<br><br>The same applies to a unit's QR code: working as a worker (reports, checks, measurements, tasks) is only possible on a unit at a site where that person may clock in. On other units they see what a visitor sees.",
                     "nested": true
                 },
                 {

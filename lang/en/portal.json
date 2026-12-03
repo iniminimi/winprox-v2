@@ -150,6 +150,7 @@
             "note_max": "The note is too long (max. 500 characters).",
             "no_permission": "You do not have permission to do this.",
             "not_this_location": "This task belongs to another location. Start work there first.",
+            "not_your_location": "You may not work at this location. Ask your administrator to link you to it.",
             "pin_required": "Enter your 4-digit PIN.",
             "pin_invalid": "The PIN must be 4 digits.",
             "pin_mismatch": "The PINs do not match.",

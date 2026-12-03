@@ -855,8 +855,11 @@ class UnitPortal extends Component
         }
 
         $worker = $identity['worker'] ?? null;
-        if ($worker === null || ! WorkerDeviceSession::workerCanActOnUnit($worker, $this->unit())) {
-            $this->addError('identify', __('portal.worker.errors.identify_unknown'));
+        $errorKey = $worker === null
+            ? 'portal.worker.errors.identify_unknown'
+            : WorkerDeviceSession::unitActErrorKey($worker, $this->unit());
+        if ($errorKey !== null) {
+            $this->addError('identify', __($errorKey));
 
             return;
         }
@@ -928,6 +931,16 @@ class UnitPortal extends Component
         );
 
         $worker = WorkerVerification::confirmIconForWorker($team, $deviceWorker, $this->sign_in_icon_slug);
+
+        if ($worker !== null
+            && WorkerDeviceSession::workerSharesUnitTenant($worker, $this->unit())
+            && ! WorkerDeviceSession::workerCanActOnUnit($worker, $this->unit())) {
+            // Juist icoon, maar niet haar vestiging: geen mislukte poging.
+            $this->sign_in_icon_slug = '';
+            $this->addError('sign_in_icon_slug', __('portal.worker.errors.not_your_location'));
+
+            return;
+        }
 
         if ($worker === null || ! WorkerDeviceSession::workerCanActOnUnit($worker, $this->unit())) {
             WorkerIconGuard::recordFailedAttempt($team);
@@ -1463,10 +1476,15 @@ class UnitPortal extends Component
             return null;
         }
 
-        if (! WorkerDeviceSession::workerCanActOnUnit($worker, $this->unit())) {
+        if (! WorkerDeviceSession::workerSharesUnitTenant($worker, $this->unit())) {
             WorkerVerification::clearForTeam((int) $team->id);
             WorkerVerification::clearUnitFieldTrustForTeam((int) $team->id);
 
+            return null;
+        }
+
+        // Andere vestiging: hier niet als uitvoerder, maar aanmelding elders blijft geldig.
+        if (! WorkerDeviceSession::workerCanActOnUnit($worker, $this->unit())) {
             return null;
         }
 
