@@ -345,7 +345,8 @@
             "unlink": "Scollega schermo",
             "serial": "Numero di serie",
             "mac": "MAC",
-            "camera": "Telecamera"
+            "camera": "Telecamera",
+            "replace_camera": "Sostituisci fotocamera"
         },
         "code": {
             "title": "Codice di collegamento",
@@ -397,7 +398,8 @@
             "album_windows_incomplete": "Compila entrambi gli orari per blocco o lascia entrambi vuoti.",
             "image_not_found": "Foto non trovata.",
             "album_days_invalid": "Selezione dei giorni non valida.",
-            "album_outside_schedule": "Una fascia del salvaschermo esce dagli orari dello schermo."
+            "album_outside_schedule": "Una fascia del salvaschermo esce dagli orari dello schermo.",
+            "camera_not_linked": "Nessuna fotocamera collegata."
         },
         "album": {
             "title": "Salvaschermo",
@@ -437,6 +439,15 @@
             "current": "Attuale",
             "paired_at": "Associato il",
             "status": "Stato"
+        },
+        "camera_replaced": "Fotocamera scollegata. Accendi la nuova fotocamera nella scatola; lo schermo le dà automaticamente il wifi e un ticket.",
+        "replace_camera_modal": {
+            "title": "Sostituire la fotocamera?",
+            "body": "Usalo quando la fotocamera nella scatola è guasta o viene sostituita. Lo schermo resta collegato.",
+            "step_unlink": "La fotocamera attuale viene scollegata e non può più inviare foto.",
+            "step_power": "Poi accendi la nuova fotocamera nella scatola. Lo schermo le dà automaticamente il wifi e un ticket.",
+            "step_status": "Segui lo stato in Piattaforma > Dispositivi.",
+            "confirm": "Scollega fotocamera"
         }
     },
     "duration": {

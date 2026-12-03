@@ -345,7 +345,8 @@
             "unlink": "Scherm ontkoppelen",
             "serial": "Serienummer",
             "mac": "MAC",
-            "camera": "Camera"
+            "camera": "Camera",
+            "replace_camera": "Camera vervangen"
         },
         "code": {
             "title": "Koppelcode",
@@ -397,7 +398,8 @@
             "album_windows_incomplete": "Vul per tijdsblok beide uren in of laat beide leeg.",
             "image_not_found": "Foto niet gevonden.",
             "album_days_invalid": "Ongeldige dagkeuze.",
-            "album_outside_schedule": "Een screensaver-tijdsblok valt buiten de schermuren."
+            "album_outside_schedule": "Een screensaver-tijdsblok valt buiten de schermuren.",
+            "camera_not_linked": "Er is geen camera gekoppeld."
         },
         "album": {
             "title": "Screensaver",
@@ -437,6 +439,15 @@
             "current": "Huidig",
             "paired_at": "Gekoppeld op",
             "status": "Status"
+        },
+        "camera_replaced": "Camera losgekoppeld. Zet de nieuwe camera aan in de doos; het scherm geeft haar automatisch wifi en een ticket.",
+        "replace_camera_modal": {
+            "title": "Camera vervangen?",
+            "body": "Gebruik dit als de camera in de doos stuk is of vervangen wordt. Het scherm blijft gekoppeld.",
+            "step_unlink": "De huidige camera wordt losgekoppeld en kan geen foto's meer sturen.",
+            "step_power": "Zet daarna de nieuwe camera aan in de doos. Het scherm geeft haar automatisch wifi en een ticket.",
+            "step_status": "Volg de status in Platform > Toestellen.",
+            "confirm": "Camera loskoppelen"
         }
     },
     "duration": {

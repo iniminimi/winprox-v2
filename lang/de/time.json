@@ -345,7 +345,8 @@
             "unlink": "Display trennen",
             "serial": "Seriennummer",
             "mac": "MAC",
-            "camera": "Kamera"
+            "camera": "Kamera",
+            "replace_camera": "Kamera ersetzen"
         },
         "code": {
             "title": "Kopplungscode",
@@ -397,7 +398,8 @@
             "album_windows_incomplete": "Pro Zeitblock beide Zeiten ausfüllen oder beide leer lassen.",
             "image_not_found": "Foto nicht gefunden.",
             "album_days_invalid": "Ungültige Tagesauswahl.",
-            "album_outside_schedule": "Ein Bildschirmschoner-Block liegt außerhalb der Bildschirmzeiten."
+            "album_outside_schedule": "Ein Bildschirmschoner-Block liegt außerhalb der Bildschirmzeiten.",
+            "camera_not_linked": "Es ist keine Kamera verknüpft."
         },
         "album": {
             "title": "Bildschirmschoner",
@@ -437,6 +439,15 @@
             "current": "Aktuell",
             "paired_at": "Gekoppelt am",
             "status": "Status"
+        },
+        "camera_replaced": "Kamera getrennt. Schalten Sie die neue Kamera in der Box ein; der Bildschirm gibt ihr automatisch WLAN und ein Ticket.",
+        "replace_camera_modal": {
+            "title": "Kamera ersetzen?",
+            "body": "Verwenden Sie dies, wenn die Kamera in der Box defekt ist oder ersetzt wird. Der Bildschirm bleibt verknüpft.",
+            "step_unlink": "Die aktuelle Kamera wird getrennt und kann keine Fotos mehr senden.",
+            "step_power": "Schalten Sie danach die neue Kamera in der Box ein. Der Bildschirm gibt ihr automatisch WLAN und ein Ticket.",
+            "step_status": "Verfolgen Sie den Status unter Plattform > Geräte.",
+            "confirm": "Kamera trennen"
         }
     },
     "duration": {

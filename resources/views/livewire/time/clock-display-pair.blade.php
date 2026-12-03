@@ -281,6 +281,13 @@
                             {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at->diffForHumans() }}
                         </p>
                     @endif
+                    @can('update', $point->boxCamera)
+                        <div class="wp-cluster">
+                            <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmReplaceCamera', true)">
+                                {{ __('time.clock_displays.linked.replace_camera') }}
+                            </button>
+                        </div>
+                    @endcan
                 @endif
                 <p class="wp-issue-card-meta">
                     {{ __('time.clock_displays.linked.paired_at') }}: {{ $point->display_paired_at?->format('d/m/Y H:i') }}
@@ -385,6 +392,27 @@
                 <div class="wp-cluster">
                     <button type="button" class="btn btn--surface" wire:click="$set('confirmUnlink', false)">{{ __('common.button.cancel') }}</button>
                     <button type="button" class="btn btn--primary" wire:click="unlink">{{ __('time.clock_displays.unlink_modal.confirm') }}</button>
+                </div>
+            </div>
+        </x-wp-modal>
+    @endif
+
+    @if ($confirmReplaceCamera)
+        <x-wp-modal closeMethod="$set('confirmReplaceCamera', false)" aria-labelledby="replace-camera-title">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+                <div class="wp-modal-head">
+                    <h2 id="replace-camera-title" class="wp-h2">{{ __('time.clock_displays.replace_camera_modal.title') }}</h2>
+                    <x-wp-modal-close wire:click="$set('confirmReplaceCamera', false)" />
+                </div>
+                <p class="wp-muted">{{ __('time.clock_displays.replace_camera_modal.body') }}</p>
+                <ol class="wp-muted wp-text-sm">
+                    <li>{{ __('time.clock_displays.replace_camera_modal.step_unlink') }}</li>
+                    <li>{{ __('time.clock_displays.replace_camera_modal.step_power') }}</li>
+                    <li>{{ __('time.clock_displays.replace_camera_modal.step_status') }}</li>
+                </ol>
+                <div class="wp-cluster">
+                    <button type="button" class="btn btn--surface" wire:click="$set('confirmReplaceCamera', false)">{{ __('common.button.cancel') }}</button>
+                    <button type="button" class="btn btn--primary" wire:click="replaceCamera">{{ __('time.clock_displays.replace_camera_modal.confirm') }}</button>
                 </div>
             </div>
         </x-wp-modal>

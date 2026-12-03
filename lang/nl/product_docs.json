@@ -316,6 +316,7 @@
                 "body": "Trace is de prikklok met tijdregistratie, binnenklimaat en een camera in dezelfde doos.",
                 "items": [
                     "De camera koppelt zich mee wanneer u het scherm bevestigt. Ze krijgt de wifi van het scherm.",
+                    "Is de camera stuk, dan kiest een beheerder op de pagina van het Clock Point **Camera vervangen**. Het scherm blijft gekoppeld en geeft de nieuwe camera vanzelf wifi.",
                     "Ze fotografeert binnen de schermuren, wanneer er iemand in beeld komt. Geen video en geen livebeeld.",
                     "Onder Plaatsen → Camera's kiest u een camera, een dag en eventueel een uur. De foto's staan per dag naast elkaar; klik en blader met de pijltjes.",
                     "Standaard ziet alleen een beheerder de foto's. U kunt medewerkers de beelden van hun locaties laten zien. Wissen blijft voor de beheerder. De foto's blijven een week."
@@ -562,6 +563,7 @@
                 "body": "Trace maakt een foto volgens de ingestelde parameters, naast de tijdregistratie en het binnenklimaat.",
                 "items": [
                     "De camera zit in dezelfde behuizing als het klokscherm en krijgt de wifi via Bluetooth van het scherm. Het wifiwachtwoord gaat niet naar WinProx.",
+                    "Is de camera stuk, dan kiest een beheerder op de pagina van het Clock Point **Camera vervangen**. Het scherm blijft gekoppeld en geeft de nieuwe camera vanzelf wifi.",
                     "Ze fotografeert alleen binnen de aan-uren van het scherm, wanneer er iemand in beeld komt. Geen video, geen livebeeld, geen gezichtsherkenning.",
                     "Elke foto wordt op het toestel versleuteld en zo bewaard. Alleen de server van WinProx kan ze openen, en alleen op het moment dat iemand ze bekijkt.",
                     "Standaard ziet alleen een beheerder de foto's. Optioneel ook medewerkers, alleen voor hun eigen locaties. Wissen blijft voor de beheerder. Elke zoekopdracht en elke bekeken foto staat in het log.",

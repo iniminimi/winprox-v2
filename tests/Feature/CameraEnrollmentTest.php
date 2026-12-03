@@ -268,3 +268,55 @@ it('weigert een ticket uit de factory dat al gebruikt is', function () {
     $ticket = CameraEnrollmentTicket::factory()->create(['used_at' => now()]);
     expect($ticket->isOpen())->toBeFalse();
 });
+
+it('vervangt de camera vanaf het clock point: camera los, scherm blijft, scherm deelt opnieuw', function () {
+    $tenant = displayTenant();
+    $tenant->update(['employees_may_manage_screens' => true]);
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    $issued = Camera::issueToken();
+    $camera = new Camera;
+    $camera->tenant_id = $tenant->id;
+    $camera->clock_point_id = $point->id;
+    $camera->device_hint = 'E072A1FB4AE4';
+    $camera->token_hash = $issued['hash'];
+    $camera->token_prefix = $issued['prefix'];
+    $camera->key_fingerprint = str_repeat('a', 64);
+    $camera->paired_at = now();
+    $camera->last_seen_at = now();
+    $camera->save();
+    Tenancy::forget();
+
+    // Een camera met eigen sleutel: het scherm deelt niet.
+    expect($this->getJson(route('api.v1.time.clock-displays.ping'), ['X-WinProx-Clock-Key' => $token])
+        ->json('camera_share'))->toBeFalse();
+
+    // Een medewerker mag het scherm beheren, maar de camera niet vervangen.
+    Tenancy::actAs($tenant->id);
+    $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
+    Livewire::actingAs($employee)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertDontSee(__('time.clock_displays.linked.replace_camera'))
+        ->call('replaceCamera')
+        ->assertForbidden();
+    expect($camera->fresh()->isLinked())->toBeTrue();
+
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSee(__('time.clock_displays.linked.replace_camera'))
+        ->set('confirmReplaceCamera', true)
+        ->assertSee(__('time.clock_displays.replace_camera_modal.title'))
+        ->call('replaceCamera')
+        ->assertSet('confirmReplaceCamera', false);
+
+    expect($camera->fresh()->isLinked())->toBeFalse()
+        ->and($point->fresh()->hasLinkedDisplay())->toBeTrue()
+        ->and(AuditLog::query()->where('action', 'camera.unlinked')->where('model_id', $camera->id)->exists())->toBeTrue();
+    Tenancy::forget();
+
+    // Het scherm geeft de nieuwe camera weer wifi en een ticket.
+    expect($this->getJson(route('api.v1.time.clock-displays.ping'), ['X-WinProx-Clock-Key' => $token])
+        ->assertOk()->json('camera_share'))->toBeTrue();
+});

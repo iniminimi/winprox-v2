@@ -345,7 +345,8 @@
             "unlink": "Desvincular pantalla",
             "serial": "Número de serie",
             "mac": "MAC",
-            "camera": "Cámara"
+            "camera": "Cámara",
+            "replace_camera": "Sustituir cámara"
         },
         "code": {
             "title": "Código de vinculación",
@@ -397,7 +398,8 @@
             "album_windows_incomplete": "Rellena ambas horas por bloque o deja ambas vacías.",
             "image_not_found": "Foto no encontrada.",
             "album_days_invalid": "Selección de días no válida.",
-            "album_outside_schedule": "Una franja del salvapantallas queda fuera del horario de pantalla."
+            "album_outside_schedule": "Una franja del salvapantallas queda fuera del horario de pantalla.",
+            "camera_not_linked": "No hay ninguna cámara vinculada."
         },
         "album": {
             "title": "Salvapantallas",
@@ -437,6 +439,15 @@
             "current": "Actual",
             "paired_at": "Vinculado el",
             "status": "Estado"
+        },
+        "camera_replaced": "Cámara desvinculada. Enciende la nueva cámara en la caja; la pantalla le da wifi y un ticket automáticamente.",
+        "replace_camera_modal": {
+            "title": "¿Sustituir la cámara?",
+            "body": "Úsalo cuando la cámara de la caja esté averiada o se sustituya. La pantalla sigue vinculada.",
+            "step_unlink": "La cámara actual se desvincula y ya no puede enviar fotos.",
+            "step_power": "Después enciende la nueva cámara en la caja. La pantalla le da wifi y un ticket automáticamente.",
+            "step_status": "Sigue el estado en Plataforma > Dispositivos.",
+            "confirm": "Desvincular cámara"
         }
     },
     "duration": {

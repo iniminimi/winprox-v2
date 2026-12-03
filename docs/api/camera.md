@@ -66,6 +66,8 @@ The `camera_key` is returned only here; WinProx keeps its hash. Errors are `422`
 
 A paired clock answers `camera_share: true` on its ping while its clock point has no camera with its own key (none yet, unlinked, or one paired by MAC with old firmware). The screen then offers Wi-Fi and a ticket again. A camera that is only silent does not reopen this. The camera checks in every minute with `GET /api/v1/cameras/status`; a `401` there means it was unlinked, and it forgets its pairing so the screen can enroll it again.
 
+To replace a broken camera, an admin uses **Replace camera** on the clock point's display settings. That unlinks only the camera (`UnlinkCameraAction`, audit `camera.unlinked`); the display stays paired, its next ping answers `camera_share: true`, and the new camera in the box gets Wi-Fi and a ticket from the screen.
+
 ## Box photos
 
 A box camera sends every photo to WinProx straight away, sealed; there is no SD card in this flow. The enroll response and `GET /api/v1/cameras/status` carry `photo_key`: the server's P-256 public key (65-byte point, base64). Each photo is sealed for that key:

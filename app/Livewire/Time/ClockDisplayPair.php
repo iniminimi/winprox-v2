@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Time;
 
+use App\Actions\Cameras\UnlinkCameraAction;
 use App\Actions\Screens\AssertDisplayLinkedAction;
 use App\Actions\Screens\DisableSenseOnScreenAction;
 use App\Actions\Screens\EnableSenseOnScreenAction;
@@ -25,6 +26,7 @@ use App\Models\HardwareDevice;
 use App\Models\User;
 use App\Support\EntityDetailNavigation;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -48,6 +50,8 @@ class ClockDisplayPair extends Component
     public ?string $pairingCode = null;
 
     public bool $confirmUnlink = false;
+
+    public bool $confirmReplaceCamera = false;
 
     public ?string $displayOnFrom = null;
 
@@ -193,6 +197,33 @@ class ClockDisplayPair extends Component
         }
 
         session()->flash('time_flash', __('time.clock_displays.unlinked'));
+    }
+
+    /**
+     * Camera vervangen: alleen de camera ontkoppelen, het scherm blijft gekoppeld.
+     * Daarna biedt het scherm wifi en een ticket aan de nieuwe camera (camera_share).
+     */
+    public function replaceCamera(UnlinkCameraAction $unlink): void
+    {
+        $this->confirmReplaceCamera = false;
+        $camera = $this->clockPoint->fresh()?->boxCamera;
+        if ($camera === null || ! $camera->isLinked()) {
+            session()->flash('time_flash', __('time.clock_displays.errors.camera_not_linked'));
+
+            return;
+        }
+
+        $this->authorize('update', $camera);
+
+        try {
+            $unlink->handle($camera, (int) $this->clockPoint->tenant_id, auth()->id());
+        } catch (ValidationException) {
+            session()->flash('time_flash', __('time.clock_displays.errors.camera_not_linked'));
+
+            return;
+        }
+
+        session()->flash('time_flash', __('time.clock_displays.camera_replaced'));
     }
 
     public function saveSchedule(UpdateClockDisplayScheduleAction $update): void

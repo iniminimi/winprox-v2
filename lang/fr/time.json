@@ -345,7 +345,8 @@
             "unlink": "Dissocier l'écran",
             "serial": "Numéro de série",
             "mac": "MAC",
-            "camera": "Caméra"
+            "camera": "Caméra",
+            "replace_camera": "Remplacer la caméra"
         },
         "code": {
             "title": "Code d'association",
@@ -397,7 +398,8 @@
             "album_windows_incomplete": "Renseignez les deux heures par plage ou laissez vide.",
             "image_not_found": "Photo introuvable.",
             "album_days_invalid": "Sélection de jours invalide.",
-            "album_outside_schedule": "Une plage de l'écran de veille sort des heures d'écran."
+            "album_outside_schedule": "Une plage de l'écran de veille sort des heures d'écran.",
+            "camera_not_linked": "Aucune caméra n'est associée."
         },
         "album": {
             "title": "Écran de veille",
@@ -437,6 +439,15 @@
             "current": "Actuel",
             "paired_at": "Associé le",
             "status": "Statut"
+        },
+        "camera_replaced": "Caméra dissociée. Allumez la nouvelle caméra dans le boîtier ; l'écran lui donne automatiquement le wifi et un ticket.",
+        "replace_camera_modal": {
+            "title": "Remplacer la caméra ?",
+            "body": "Utilisez ceci si la caméra du boîtier est en panne ou remplacée. L'écran reste associé.",
+            "step_unlink": "La caméra actuelle est dissociée et ne peut plus envoyer de photos.",
+            "step_power": "Allumez ensuite la nouvelle caméra dans le boîtier. L'écran lui donne automatiquement le wifi et un ticket.",
+            "step_status": "Suivez le statut dans Plateforme > Appareils.",
+            "confirm": "Dissocier la caméra"
         }
     },
     "duration": {

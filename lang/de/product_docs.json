@@ -316,6 +316,7 @@
                 "body": "Trace ist die Stechuhr mit Zeiterfassung, Raumklima und einer Kamera im selben Gehäuse.",
                 "items": [
                     "Die Kamera wird mitgekoppelt, wenn Sie das Display bestätigen. Sie erhält das WLAN vom Display.",
+                    "Ist die Kamera defekt, wählt ein Administrator auf der Seite des Clock Points **Kamera ersetzen**. Der Bildschirm bleibt verknüpft und gibt der neuen Kamera selbst das WLAN.",
                     "Sie fotografiert innerhalb der Display-Zeiten, wenn jemand ins Bild kommt. Kein Video und kein Livebild.",
                     "Unter Standorte → Kameras wählen Sie eine Kamera, einen Tag und optional eine Stunde. Die Fotos stehen pro Tag nebeneinander; klicken und mit den Pfeilen blättern.",
                     "Standardmäßig sieht nur ein Administrator die Fotos. Sie können Mitarbeitende die Bilder ihrer Standorte sehen lassen. Löschen bleibt dem Administrator vorbehalten. Die Fotos bleiben eine Woche."
@@ -562,6 +563,7 @@
                 "body": "Trace macht ein Foto nach den festgelegten Parametern, neben der Zeiterfassung und dem Raumklima.",
                 "items": [
                     "Die Kamera sitzt im selben Gehäuse wie das Stempeldisplay und erhält das WLAN per Bluetooth vom Display. Das WLAN-Passwort geht nicht an WinProx.",
+                    "Ist die Kamera defekt, wählt ein Administrator auf der Seite des Clock Points **Kamera ersetzen**. Der Bildschirm bleibt verknüpft und gibt der neuen Kamera selbst das WLAN.",
                     "Sie fotografiert nur innerhalb der Betriebszeiten des Displays, wenn jemand ins Bild kommt. Kein Video, kein Livebild, keine Gesichtserkennung.",
                     "Jedes Foto wird auf dem Gerät verschlüsselt und so gespeichert. Nur der WinProx-Server kann es öffnen, und nur in dem Moment, in dem jemand es ansieht.",
                     "Standardmäßig sieht nur ein Administrator die Fotos. Optional auch Mitarbeiter, nur für ihre eigenen Standorte. Löschen bleibt dem Administrator vorbehalten. Jede Suche und jedes angesehene Foto wird protokolliert.",

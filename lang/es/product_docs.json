@@ -316,6 +316,7 @@
                 "body": "Trace es el reloj de fichar con registro horario, clima interior y una cámara en la misma caja.",
                 "items": [
                     "La cámara se vincula a la vez cuando usted confirma la pantalla. Recibe el wifi de la pantalla.",
+                    "Si la cámara se avería, un administrador elige **Sustituir cámara** en la página del Clock Point. La pantalla sigue vinculada y da el wifi a la nueva cámara por sí sola.",
                     "Hace fotos dentro del horario de la pantalla, cuando alguien entra en el encuadre. Sin vídeo ni imagen en directo.",
                     "En Ubicaciones → Cámaras elige una cámara, un día y, si quiere, una hora. Las fotos aparecen una junto a otra por día; haga clic y pase con las flechas.",
                     "Por defecto, solo un administrador ve las fotos. Puede dejar que los empleados vean las imágenes de sus ubicaciones. Borrar sigue siendo cosa del administrador. Las fotos se conservan una semana."
@@ -562,6 +563,7 @@
                 "body": "Trace hace una foto según los parámetros definidos, además del registro horario y el clima interior.",
                 "items": [
                     "La cámara va en la misma carcasa que la pantalla de fichaje y recibe el wifi de la pantalla por Bluetooth. La contraseña del wifi no llega a WinProx.",
+                    "Si la cámara se avería, un administrador elige **Sustituir cámara** en la página del Clock Point. La pantalla sigue vinculada y da el wifi a la nueva cámara por sí sola.",
                     "Solo hace fotos dentro del horario de encendido de la pantalla, cuando alguien entra en el encuadre. Sin vídeo, sin imagen en directo, sin reconocimiento facial.",
                     "Cada foto se cifra en el aparato y se guarda así. Solo el servidor de WinProx puede abrirla, y solo en el momento en que alguien la mira.",
                     "Por defecto, solo un administrador ve las fotos. Opcionalmente también los empleados, solo para sus propias ubicaciones. Borrar sigue siendo cosa del administrador. Cada búsqueda y cada foto vista quedan registradas.",

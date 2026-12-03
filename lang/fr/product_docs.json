@@ -316,6 +316,7 @@
                 "body": "Trace est la pointeuse avec pointage, climat intérieur et une caméra dans le même boîtier.",
                 "items": [
                     "La caméra se couple en même temps que vous confirmez l’écran. Elle reçoit le Wi‑Fi de l’écran.",
+                    "Si la caméra tombe en panne, un administrateur choisit **Remplacer la caméra** sur la page du Clock Point. L'écran reste associé et donne lui-même le wifi à la nouvelle caméra.",
                     "Elle prend des photos pendant les heures d’allumage de l’écran, quand une personne entre dans le champ. Pas de vidéo ni d’image en direct.",
                     "Sous Emplacements → Caméras, vous choisissez une caméra, un jour et éventuellement une heure. Les photos s’affichent côte à côte par jour ; cliquez et parcourez-les avec les flèches.",
                     "Par défaut, seul un administrateur voit les photos. Vous pouvez laisser les collaborateurs voir les images de leurs sites. La suppression reste réservée à l’administrateur. Les photos sont conservées une semaine."
@@ -562,6 +563,7 @@
                 "body": "Trace prend une photo selon les paramètres définis, en plus du pointage et du climat intérieur.",
                 "items": [
                     "La caméra se trouve dans le même boîtier que l’écran de pointage et reçoit le Wi‑Fi de l’écran par Bluetooth. Le mot de passe Wi‑Fi n’est pas transmis à WinProx.",
+                    "Si la caméra tombe en panne, un administrateur choisit **Remplacer la caméra** sur la page du Clock Point. L'écran reste associé et donne lui-même le wifi à la nouvelle caméra.",
                     "Elle ne prend des photos que pendant les heures d’allumage de l’écran, quand une personne entre dans le champ. Pas de vidéo, pas d’image en direct, pas de reconnaissance faciale.",
                     "Chaque photo est chiffrée sur l’appareil et conservée ainsi. Seul le serveur de WinProx peut l’ouvrir, et seulement au moment où quelqu’un la consulte.",
                     "Par défaut, seul un administrateur voit les photos. En option, les collaborateurs aussi, uniquement pour leurs propres sites. La suppression reste réservée à l’administrateur. Chaque recherche et chaque photo consultée sont journalisées.",

@@ -345,7 +345,8 @@
             "unlink": "Unlink display",
             "serial": "Serial number",
             "mac": "MAC",
-            "camera": "Camera"
+            "camera": "Camera",
+            "replace_camera": "Replace camera"
         },
         "code": {
             "title": "Pairing code",
@@ -397,7 +398,8 @@
             "album_windows_incomplete": "Fill in both times per block or leave both empty.",
             "image_not_found": "Photo not found.",
             "album_days_invalid": "Invalid day selection.",
-            "album_outside_schedule": "A screensaver time block falls outside the screen hours."
+            "album_outside_schedule": "A screensaver time block falls outside the screen hours.",
+            "camera_not_linked": "No camera is linked."
         },
         "album": {
             "title": "Screensaver",
@@ -437,6 +439,15 @@
             "current": "Current",
             "paired_at": "Paired at",
             "status": "Status"
+        },
+        "camera_replaced": "Camera unlinked. Power on the new camera in the box; the display gives it Wi-Fi and a ticket automatically.",
+        "replace_camera_modal": {
+            "title": "Replace camera?",
+            "body": "Use this when the camera in the box is broken or being replaced. The display stays linked.",
+            "step_unlink": "The current camera is unlinked and can no longer send photos.",
+            "step_power": "Then power on the new camera in the box. The display gives it Wi-Fi and a ticket automatically.",
+            "step_status": "Follow the status in Platform > Devices.",
+            "confirm": "Unlink camera"
         }
     },
     "duration": {
