@@ -51,7 +51,8 @@
         "device": "Apparecchio",
         "paired_at": "Collegata il",
         "last_seen": "Vista l’ultima volta",
-        "unlink": "Scollegare"
+        "unlink": "Scollegare",
+        "replace_by_technician": "Un tecnico WinProx scollega o sostituisce questa fotocamera."
     },
     "pending": {
         "title": "La telecamera chiede di collegarsi",

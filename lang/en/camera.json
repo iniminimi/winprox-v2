@@ -51,7 +51,8 @@
         "device": "Device",
         "paired_at": "Linked on",
         "last_seen": "Last seen",
-        "unlink": "Unlink"
+        "unlink": "Unlink",
+        "replace_by_technician": "A WinProx technician unlinks or replaces this camera."
     },
     "pending": {
         "title": "Camera is asking to pair",

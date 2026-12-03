@@ -279,12 +279,14 @@
                     <p class="wp-issue-card-meta">
                         {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at?->diffForHumans() ?? __('time.clock_displays.linked.last_seen_never') }}
                     </p>
-                    @can('update', $point->boxCamera)
+                    @can('replace', $point->boxCamera)
                         <div class="wp-cluster">
                             <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmReplaceCamera', true)">
                                 {{ __('time.clock_displays.linked.replace_camera') }}
                             </button>
                         </div>
+                    @else
+                        <p class="wp-issue-card-meta">{{ __('time.clock_displays.linked.replace_by_technician') }}</p>
                     @endcan
                 @elseif ($point->boxCamera)
                     {{-- Camera vervangen: de oude is los, de nieuwe is nog niet ingeschreven. --}}
@@ -410,12 +412,7 @@
                 <ol class="wp-muted wp-text-sm">
                     <li>{{ __('time.clock_displays.replace_camera_modal.step_unlink') }}</li>
                     <li>{{ __('time.clock_displays.replace_camera_modal.step_power') }}</li>
-                    <li>
-                        {{ __('time.clock_displays.replace_camera_modal.step_status') }}
-                        @if (auth()->user()?->is_superuser)
-                            {{ __('time.clock_displays.replace_camera_modal.step_status_platform') }}
-                        @endif
-                    </li>
+                    <li>{{ __('time.clock_displays.replace_camera_modal.step_status') }}</li>
                 </ol>
                 <div class="wp-cluster">
                     <button type="button" class="btn btn--surface" wire:click="$set('confirmReplaceCamera', false)">{{ __('common.button.cancel') }}</button>

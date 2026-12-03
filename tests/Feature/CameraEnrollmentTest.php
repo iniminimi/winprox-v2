@@ -302,16 +302,33 @@ it('vervangt de camera vanaf het clock point: camera los, scherm blijft, scherm 
         ->assertForbidden();
     expect($camera->fresh()->isLinked())->toBeTrue();
 
+    // Een tenantbeheerder ziet alleen de status en dat een technieker vervangt; 403 bij een poging.
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     Livewire::actingAs($admin)
         ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
-        ->assertSee(__('time.clock_displays.linked.replace_camera'))
+        ->assertDontSee(__('time.clock_displays.linked.replace_camera'))
         ->assertSee(__('time.clock_displays.linked.last_seen'))
+        ->assertSee(__('time.clock_displays.linked.replace_by_technician'))
+        ->call('replaceCamera')
+        ->assertForbidden();
+    expect($camera->fresh()->isLinked())->toBeTrue();
+
+    // De technieker (superuser in de context van de tenant) vervangt de camera.
+    $technician = User::factory()->superuser()->create();
+    \App\Support\Platform\SupportTenantContext::start($tenant->id);
+    $this->actingAs($technician)
+        ->get(route('time.clock-displays.pair', $point))
+        ->assertOk()
+        ->assertSee(__('time.clock_displays.linked.replace_camera'));
+    \App\Support\Platform\SupportTenantContext::stop();
+    Tenancy::actAs($tenant->id);
+    Livewire::actingAs($technician)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSee(__('time.clock_displays.linked.replace_camera'))
+        ->assertDontSee(__('time.clock_displays.linked.replace_by_technician'))
         ->set('confirmReplaceCamera', true)
         ->assertSee(__('time.clock_displays.replace_camera_modal.title'))
         ->assertSee(__('time.clock_displays.replace_camera_modal.step_status'))
-        // Platform > Toestellen ziet alleen een superuser.
-        ->assertDontSee(__('time.clock_displays.replace_camera_modal.step_status_platform'))
         ->call('replaceCamera')
         ->assertSet('confirmReplaceCamera', false)
         ->assertSee(__('time.clock_displays.linked.camera_waiting'));
@@ -319,6 +336,11 @@ it('vervangt de camera vanaf het clock point: camera los, scherm blijft, scherm 
     expect($camera->fresh()->isLinked())->toBeFalse()
         ->and($point->fresh()->hasLinkedDisplay())->toBeTrue()
         ->and(AuditLog::query()->where('action', 'camera.unlinked')->where('model_id', $camera->id)->exists())->toBeTrue();
+
+    // De beheerder ziet intussen dat de doos op een nieuwe camera wacht.
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSee(__('time.clock_displays.linked.camera_waiting'));
     Tenancy::forget();
 
     // Het scherm geeft de nieuwe camera weer wifi en een ticket.

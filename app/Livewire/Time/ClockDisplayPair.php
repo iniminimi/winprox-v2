@@ -207,13 +207,14 @@ class ClockDisplayPair extends Component
     {
         $this->confirmReplaceCamera = false;
         $camera = $this->clockPoint->fresh()?->boxCamera;
+        if ($camera !== null) {
+            $this->authorize('replace', $camera);
+        }
         if ($camera === null || ! $camera->isLinked()) {
             session()->flash('time_flash', __('time.clock_displays.errors.camera_not_linked'));
 
             return;
         }
-
-        $this->authorize('update', $camera);
 
         try {
             $unlink->handle($camera, (int) $this->clockPoint->tenant_id, auth()->id());

@@ -51,7 +51,8 @@
         "device": "Gerät",
         "paired_at": "Gekoppelt am",
         "last_seen": "Zuletzt gesehen",
-        "unlink": "Trennen"
+        "unlink": "Trennen",
+        "replace_by_technician": "Diese Kamera trennt oder ersetzt ein Techniker von WinProx."
     },
     "pending": {
         "title": "Kamera möchte gekoppelt werden",

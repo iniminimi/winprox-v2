@@ -316,7 +316,7 @@
                 "body": "Trace è il timbratore con rilevazione ore, clima interno e una telecamera nella stessa scatola.",
                 "items": [
                     "La telecamera si associa insieme quando lei conferma lo schermo. Riceve il Wi‑Fi dallo schermo.",
-                    "Se la fotocamera si guasta, un amministratore sceglie **Sostituisci fotocamera** nella pagina del Clock Point. Lo schermo resta collegato e dà da solo il wifi alla nuova fotocamera.",
+                    "Se la fotocamera si guasta, un tecnico WinProx la sostituisce. Lo schermo resta collegato e dà da solo il wifi alla nuova fotocamera. Presso la fotocamera vede se è collegata e quando è stata vista l'ultima volta.",
                     "Scatta foto negli orari dello schermo, quando qualcuno entra nell’inquadratura. Niente video e niente immagini in diretta.",
                     "In Sedi → Telecamere si scelgono una telecamera, un giorno ed eventualmente un’ora. Le foto sono affiancate per giorno; clicchi e scorra con le frecce.",
                     "Per impostazione predefinita solo un amministratore vede le foto. Può consentire ai collaboratori di vedere le immagini delle loro sedi. L’eliminazione resta all’amministratore. Le foto restano una settimana."
@@ -563,7 +563,7 @@
                 "body": "Trace scatta una foto secondo i parametri impostati, oltre alla rilevazione ore e al clima interno.",
                 "items": [
                     "La telecamera è nello stesso involucro dello schermo timbrature e riceve il Wi‑Fi dallo schermo via Bluetooth. La password del Wi‑Fi non arriva a WinProx.",
-                    "Se la fotocamera si guasta, un amministratore sceglie **Sostituisci fotocamera** nella pagina del Clock Point. Lo schermo resta collegato e dà da solo il wifi alla nuova fotocamera.",
+                    "Se la fotocamera si guasta, un tecnico WinProx la sostituisce. Lo schermo resta collegato e dà da solo il wifi alla nuova fotocamera. Presso la fotocamera vede se è collegata e quando è stata vista l'ultima volta.",
                     "Scatta foto solo negli orari di accensione dello schermo, quando qualcuno entra nell’inquadratura. Niente video, niente immagini in diretta, niente riconoscimento facciale.",
                     "Ogni foto viene cifrata sul dispositivo e conservata così. Solo il server di WinProx può aprirla, e solo nel momento in cui qualcuno la guarda.",
                     "Per impostazione predefinita solo un amministratore vede le foto. In opzione anche i collaboratori, solo per le proprie sedi. L’eliminazione resta all’amministratore. Ogni ricerca e ogni foto vista vengono registrate.",

@@ -51,7 +51,8 @@
         "device": "Appareil",
         "paired_at": "Couplée le",
         "last_seen": "Vu pour la dernière fois",
-        "unlink": "Détacher"
+        "unlink": "Détacher",
+        "replace_by_technician": "Un technicien WinProx dissocie ou remplace cette caméra."
     },
     "pending": {
         "title": "La caméra demande à être couplée",

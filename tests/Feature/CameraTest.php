@@ -227,3 +227,39 @@ it('wist een camerafoto na de bewaartermijn en bij het verwijderen van de unit',
     expect(Camera::query()->whereKey($camera->id)->exists())->toBeFalse()
         ->and(CameraPhoto::query()->count())->toBe(0);
 });
+
+it('laat een box-camera op een unit alleen door de technieker loskoppelen, een oude camera door de beheerder', function () {
+    $tenant = Tenant::factory()->create();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+
+    $location = Location::query()->where('tenant_id', $tenant->id)->first();
+    $unit = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $location->id]);
+    $issued = Camera::issueToken();
+    $camera = new Camera;
+    $camera->tenant_id = $tenant->id;
+    $camera->unit_id = $unit->id;
+    $camera->token_hash = $issued['hash'];
+    $camera->token_prefix = $issued['prefix'];
+    $camera->key_fingerprint = str_repeat('b', 64);
+    $camera->paired_at = now();
+    $camera->save();
+
+    // Beheerder: ziet de camera, geen knop, wel de uitleg; loskoppelen geeft 403.
+    Livewire::actingAs($admin)
+        ->test(Show::class, ['unit' => $unit])
+        ->assertSee(__('camera.linked.title'))
+        ->assertDontSee('wire:click="$set(\'confirmUnlink\', true)"', false)
+        ->assertSee(__('camera.linked.replace_by_technician'))
+        ->call('unlink')
+        ->assertForbidden();
+    expect($camera->fresh()->isLinked())->toBeTrue();
+
+    // Technieker (superuser in de tenant): mag loskoppelen.
+    Livewire::actingAs(User::factory()->superuser()->create())
+        ->test(Show::class, ['unit' => $unit])
+        ->assertDontSee(__('camera.linked.replace_by_technician'))
+        ->call('unlink');
+    expect($camera->fresh()->isLinked())->toBeFalse();
+});

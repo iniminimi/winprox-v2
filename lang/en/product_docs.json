@@ -316,7 +316,7 @@
                 "body": "Trace is the time clock with time registration, indoor climate and a camera in the same box.",
                 "items": [
                     "The camera pairs along when you confirm the screen. It gets the Wi‑Fi from the screen.",
-                    "If the camera breaks, an admin chooses **Replace camera** on the Clock Point page. The display stays linked and gives the new camera Wi-Fi by itself.",
+                    "If the camera breaks, a WinProx technician replaces it. The display stays linked and gives the new camera Wi-Fi by itself. You see at the camera whether it is linked and when it was last seen.",
                     "It takes photos within the screen hours, when someone comes into view. No video and no live view.",
                     "Under Places → Cameras you choose a camera, a day and optionally an hour. The photos are shown side by side per day; click and browse with the arrows.",
                     "By default only an administrator sees the photos. You can let employees see the images of their locations. Deleting stays with the administrator. The photos are kept for a week."
@@ -563,7 +563,7 @@
                 "body": "Trace takes a photo according to the parameters you set, alongside time registration and the indoor climate.",
                 "items": [
                     "The camera sits in the same housing as the clock display and gets the Wi‑Fi from the screen over Bluetooth. The Wi‑Fi password does not go to WinProx.",
-                    "If the camera breaks, an admin chooses **Replace camera** on the Clock Point page. The display stays linked and gives the new camera Wi-Fi by itself.",
+                    "If the camera breaks, a WinProx technician replaces it. The display stays linked and gives the new camera Wi-Fi by itself. You see at the camera whether it is linked and when it was last seen.",
                     "It takes photos only within the screen's on hours, when someone comes into view. No video, no live view, no facial recognition.",
                     "Each photo is encrypted on the device and stored that way. Only the WinProx server can open it, and only at the moment someone views it.",
                     "By default only an administrator sees the photos. Optionally employees too, only for their own locations. Deleting stays with the administrator. Every search and every photo viewed is logged.",

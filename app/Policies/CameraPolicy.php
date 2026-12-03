@@ -38,6 +38,25 @@ class CameraPolicy
             && $this->placeAllowed($user, $camera);
     }
 
+    /**
+     * Een camera met eigen sleutel (in de doos) vervangen of loskoppelen: alleen een
+     * technieker van WinProx. WinProx kent geen aparte techniekerrol; dat is de
+     * superuser, in de context van de tenant. Een tenantbeheerder mag dit niet.
+     */
+    public function replace(User $user, Camera $camera): bool
+    {
+        return (bool) $user->is_superuser
+            && $this->update($user, $camera);
+    }
+
+    /** Loskoppelen: een box-camera alleen door de technieker, een oude camera (koppelcode) door de beheerder. */
+    public function unlink(User $user, Camera $camera): bool
+    {
+        return $camera->isBox()
+            ? $this->replace($user, $camera)
+            : $this->update($user, $camera);
+    }
+
     public function view(User $user, CameraPhoto $photo): bool
     {
         $photo->loadMissing('camera');

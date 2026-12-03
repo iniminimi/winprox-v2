@@ -347,6 +347,7 @@
             "mac": "MAC",
             "camera": "Camera",
             "replace_camera": "Camera vervangen",
+            "replace_by_technician": "Een camera vervangen doet een technieker van WinProx.",
             "camera_waiting": "Wacht op een nieuwe camera. Zet ze aan in de doos.",
             "last_seen_never": "nog niet"
         },
@@ -445,11 +446,10 @@
         "camera_replaced": "Camera losgekoppeld. Zet de nieuwe camera aan in de doos; het scherm geeft haar automatisch wifi en een ticket.",
         "replace_camera_modal": {
             "title": "Camera vervangen?",
-            "body": "Gebruik dit als de camera in de doos stuk is of vervangen wordt. Het scherm blijft gekoppeld.",
+            "body": "Voor de technieker: gebruik dit als de camera in de doos stuk is of vervangen wordt. Het scherm blijft gekoppeld.",
             "step_unlink": "De huidige camera wordt losgekoppeld en kan geen foto's meer sturen.",
             "step_power": "Zet daarna de nieuwe camera aan in de doos. Het scherm geeft haar automatisch wifi en een ticket.",
-            "step_status": "Volg de status bij de camera op deze pagina. Zodra de nieuwe camera ingeschreven is, staat daar wanneer ze laatst gezien is.",
-            "step_status_platform": "Superusers zien de camera ook in Platform > Toestellen.",
+            "step_status": "Volg de status bij de camera op deze pagina of in Platform > Toestellen. Zodra de nieuwe camera ingeschreven is, staat er wanneer ze laatst gezien is.",
             "confirm": "Camera loskoppelen"
         }
     },

@@ -347,6 +347,7 @@
             "mac": "MAC",
             "camera": "Telecamera",
             "replace_camera": "Sostituisci fotocamera",
+            "replace_by_technician": "La fotocamera viene sostituita da un tecnico WinProx.",
             "camera_waiting": "In attesa di una nuova fotocamera. Accendila nella scatola.",
             "last_seen_never": "non ancora"
         },
@@ -445,11 +446,10 @@
         "camera_replaced": "Fotocamera scollegata. Accendi la nuova fotocamera nella scatola; lo schermo le dà automaticamente il wifi e un ticket.",
         "replace_camera_modal": {
             "title": "Sostituire la fotocamera?",
-            "body": "Usalo quando la fotocamera nella scatola è guasta o viene sostituita. Lo schermo resta collegato.",
+            "body": "Per il tecnico: usalo quando la fotocamera nella scatola è guasta o viene sostituita. Lo schermo resta collegato.",
             "step_unlink": "La fotocamera attuale viene scollegata e non può più inviare foto.",
             "step_power": "Poi accendi la nuova fotocamera nella scatola. Lo schermo le dà automaticamente il wifi e un ticket.",
-            "step_status": "Segui lo stato della fotocamera in questa pagina. Appena la nuova fotocamera è registrata, vedi quando è stata vista l'ultima volta.",
-            "step_status_platform": "I superuser vedono la fotocamera anche in Piattaforma > Dispositivi.",
+            "step_status": "Segui lo stato della fotocamera in questa pagina o in Piattaforma > Dispositivi. Appena la nuova fotocamera è registrata, vedi quando è stata vista l'ultima volta.",
             "confirm": "Scollega fotocamera"
         }
     },

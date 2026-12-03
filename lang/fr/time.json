@@ -347,6 +347,7 @@
             "mac": "MAC",
             "camera": "Caméra",
             "replace_camera": "Remplacer la caméra",
+            "replace_by_technician": "Le remplacement de la caméra est effectué par un technicien WinProx.",
             "camera_waiting": "En attente d'une nouvelle caméra. Allumez-la dans le boîtier.",
             "last_seen_never": "pas encore"
         },
@@ -445,11 +446,10 @@
         "camera_replaced": "Caméra dissociée. Allumez la nouvelle caméra dans le boîtier ; l'écran lui donne automatiquement le wifi et un ticket.",
         "replace_camera_modal": {
             "title": "Remplacer la caméra ?",
-            "body": "Utilisez ceci si la caméra du boîtier est en panne ou remplacée. L'écran reste associé.",
+            "body": "Pour le technicien : utilisez ceci si la caméra du boîtier est en panne ou remplacée. L'écran reste associé.",
             "step_unlink": "La caméra actuelle est dissociée et ne peut plus envoyer de photos.",
             "step_power": "Allumez ensuite la nouvelle caméra dans le boîtier. L'écran lui donne automatiquement le wifi et un ticket.",
-            "step_status": "Suivez le statut de la caméra sur cette page. Dès que la nouvelle caméra est enregistrée, vous y voyez quand elle a été vue pour la dernière fois.",
-            "step_status_platform": "Les superutilisateurs voient aussi la caméra dans Plateforme > Appareils.",
+            "step_status": "Suivez le statut de la caméra sur cette page ou dans Plateforme > Appareils. Dès que la nouvelle caméra est enregistrée, vous y voyez quand elle a été vue pour la dernière fois.",
             "confirm": "Dissocier la caméra"
         }
     },

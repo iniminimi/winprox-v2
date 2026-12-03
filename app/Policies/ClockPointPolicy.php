@@ -47,6 +47,14 @@ class ClockPointPolicy
     /** Klokscherm instellen: beheer altijd; een medewerker alleen als de organisatie dat aanzet. */
     public function manageDisplay(User $user, ClockPoint $clockPoint): bool
     {
+        // Superuser (technieker van WinProx) in de supportcontext van deze tenant:
+        // opent de scherminstellingen om bv. de camera in de doos te vervangen.
+        if ($user->is_superuser) {
+            return Tenancy::id() !== null
+                && $this->moduleEnabledForUser($user)
+                && $this->sameTenant($user, (int) $clockPoint->tenant_id);
+        }
+
         if (! $this->update($user, $clockPoint)) {
             return false;
         }

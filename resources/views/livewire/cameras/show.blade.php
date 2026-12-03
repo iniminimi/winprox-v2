@@ -29,11 +29,15 @@
                 <p class="wp-muted">
                     {{ __('camera.linked.last_seen') }}: {{ $camera->last_seen_at?->timezone(config('app.timezone'))->format('d/m/Y H:i') ?? '—' }}
                 </p>
-                <div class="wp-cluster">
-                    <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmUnlink', true)">
-                        {{ __('camera.linked.unlink') }}
-                    </button>
-                </div>
+                @can('unlink', $camera)
+                    <div class="wp-cluster">
+                        <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmUnlink', true)">
+                            {{ __('camera.linked.unlink') }}
+                        </button>
+                    </div>
+                @else
+                    <p class="wp-muted">{{ __('camera.linked.replace_by_technician') }}</p>
+                @endcan
             </x-wp-settings-section>
             <livewire:cameras.box-photos :camera-id="$camera->id" :key="'box-photos-'.$camera->id" />
         @else

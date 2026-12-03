@@ -347,6 +347,7 @@
             "mac": "MAC",
             "camera": "Kamera",
             "replace_camera": "Kamera ersetzen",
+            "replace_by_technician": "Die Kamera ersetzt ein Techniker von WinProx.",
             "camera_waiting": "Wartet auf eine neue Kamera. Schalten Sie sie in der Box ein.",
             "last_seen_never": "noch nicht"
         },
@@ -445,11 +446,10 @@
         "camera_replaced": "Kamera getrennt. Schalten Sie die neue Kamera in der Box ein; der Bildschirm gibt ihr automatisch WLAN und ein Ticket.",
         "replace_camera_modal": {
             "title": "Kamera ersetzen?",
-            "body": "Verwenden Sie dies, wenn die Kamera in der Box defekt ist oder ersetzt wird. Der Bildschirm bleibt verknüpft.",
+            "body": "Für den Techniker: Verwenden Sie dies, wenn die Kamera in der Box defekt ist oder ersetzt wird. Der Bildschirm bleibt verknüpft.",
             "step_unlink": "Die aktuelle Kamera wird getrennt und kann keine Fotos mehr senden.",
             "step_power": "Schalten Sie danach die neue Kamera in der Box ein. Der Bildschirm gibt ihr automatisch WLAN und ein Ticket.",
-            "step_status": "Verfolgen Sie den Status bei der Kamera auf dieser Seite. Sobald die neue Kamera angemeldet ist, steht dort, wann sie zuletzt gesehen wurde.",
-            "step_status_platform": "Superuser sehen die Kamera auch unter Plattform > Geräte.",
+            "step_status": "Verfolgen Sie den Status bei der Kamera auf dieser Seite oder unter Plattform > Geräte. Sobald die neue Kamera angemeldet ist, steht dort, wann sie zuletzt gesehen wurde.",
             "confirm": "Kamera trennen"
         }
     },

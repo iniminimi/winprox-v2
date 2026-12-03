@@ -76,7 +76,8 @@ class Show extends Component
     public function unlink(UnlinkCameraAction $unlink): void
     {
         $camera = $this->camera();
-        $this->authorize('update', $camera);
+        // Box-camera (eigen sleutel): alleen de technieker; oude camera (koppelcode): de beheerder.
+        $this->authorize('unlink', $camera);
         $unlink->handle($camera, (int) Tenancy::id(), auth()->id());
         $this->confirmUnlink = false;
         $this->pairingCode = null;

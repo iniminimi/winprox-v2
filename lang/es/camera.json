@@ -51,7 +51,8 @@
         "device": "Aparato",
         "paired_at": "Vinculada el",
         "last_seen": "Vista por última vez",
-        "unlink": "Desvincular"
+        "unlink": "Desvincular",
+        "replace_by_technician": "Un técnico de WinProx desvincula o sustituye esta cámara."
     },
     "pending": {
         "title": "La cámara pide vincularse",

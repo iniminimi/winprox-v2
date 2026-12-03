@@ -51,7 +51,8 @@
         "device": "Toestel",
         "paired_at": "Gekoppeld op",
         "last_seen": "Laatst gezien",
-        "unlink": "Loskoppelen"
+        "unlink": "Loskoppelen",
+        "replace_by_technician": "Deze camera loskoppelen of vervangen doet een technieker van WinProx."
     },
     "pending": {
         "title": "Camera vraagt om te koppelen",
