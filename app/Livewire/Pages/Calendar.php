@@ -9,6 +9,7 @@ use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Task;
 use App\Models\Tenant;
+use App\Models\User;
 use App\Support\Onboarding\TenantOnboardingState;
 use App\Support\Tenant\TenantWorkMenuAccess;
 use Carbon\Carbon;
@@ -159,9 +160,12 @@ class Calendar extends Component
         }
 
         $entriesByDate = collect();
+        $viewer = auth()->user();
+        $viewer = $viewer instanceof User ? $viewer : null;
 
         if ($this->entryType === 'issues') {
             $issues = Issue::query()
+                ->when($viewer !== null, fn ($q) => $q->visibleTo($viewer))
                 ->with(['location', 'unit.translations', 'translations'])
                 ->whereBetween('created_at', [$gridStart->copy()->startOfDay(), $gridEnd->copy()->endOfDay()])
                 ->when($this->locationFilter, fn ($q) => $q->where('location_id', $this->locationFilter))
@@ -171,6 +175,7 @@ class Calendar extends Component
             $entriesByDate = $issues->groupBy(fn (Issue $issue) => $issue->created_at?->toDateString());
         } elseif ($this->entryType === 'reservations') {
             $reservations = Reservation::query()
+                ->when($viewer !== null, fn ($q) => $q->whereHas('unit', fn ($uq) => $uq->accessibleTo($viewer)))
                 ->with(['unit.location', 'unit.translations', 'unit.category'])
                 ->blocking()
                 ->where('start_at', '<=', $gridEnd->copy()->endOfDay())
@@ -184,6 +189,7 @@ class Calendar extends Component
         } else {
             $tasks = Task::query()
                 ->forApprovedIssue()
+                ->when($viewer !== null, fn ($q) => $q->visibleTo($viewer))
                 ->with(['issue.location', 'issue.unit.translations', 'issue.translations', 'translations', 'team'])
                 ->when($this->locationFilter, fn ($q) => $q->whereHas('issue', fn ($iq) => $iq->where('location_id', $this->locationFilter)))
                 ->where(function ($q) use ($gridStart, $gridEnd) {
@@ -237,7 +243,10 @@ class Calendar extends Component
             'currentMonth' => $month,
             'isMonthView' => $isMonthView,
             'isDayView' => $isDayView,
-            'locations' => Location::query()->orderBy('name')->get(),
+            'locations' => Location::query()
+                ->when($viewer !== null, fn ($q) => $q->accessibleTo($viewer))
+                ->orderBy('name')
+                ->get(),
             'reservableCategories' => $this->entryType === 'reservations'
                 ? Category::query()->where('is_reservable', true)->with('translations')->orderBy('name')->get(['id', 'name', 'original_language'])
                 : collect(),

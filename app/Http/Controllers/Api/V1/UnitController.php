@@ -40,7 +40,7 @@ class UnitController extends Controller
             ->whereKey((int) $request->validated('location_id'))
             ->firstOrFail();
 
-        $this->authorize('update', $location);
+        $this->authorize('operate', $location);
 
         $dto = new ImportUnitsData(
             filePath: $request->file('file')->getRealPath(),

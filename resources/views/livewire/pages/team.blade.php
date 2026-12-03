@@ -324,6 +324,11 @@
                         <div class="wp-field">
                             <h3 class="wp-label">{{ __('team.colleagues.modal.locations_title') }}</h3>
                             <p class="wp-hint">{{ __('team.colleagues.modal.locations_hint') }}</p>
+                            <label class="wp-check">
+                                <input type="checkbox" wire:model.live="colleagueAllLocations">
+                                <span>{{ __('team.colleagues.modal.locations_all_label') }}</span>
+                            </label>
+                            @unless ($colleagueAllLocations)
                             @if ($allLocations->isNotEmpty())
                                 <div class="wp-form-grid-2">
                                     @foreach ($allLocations as $location)
@@ -336,6 +341,8 @@
                             @else
                                 <p class="wp-muted">{{ __('team.colleagues.modal.locations_empty') }}</p>
                             @endif
+                            @endunless
+                            @error('colleagueLocationIds') <p class="wp-error">{{ $message }}</p> @enderror
                         </div>
                     @endif
                     @if ($hasTimeModule)

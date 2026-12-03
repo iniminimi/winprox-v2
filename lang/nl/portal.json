@@ -150,6 +150,7 @@
             "note_max": "De notitie is te lang (max. 500 tekens).",
             "no_permission": "Je hebt geen rechten om dit te doen.",
             "not_this_location": "Deze taak hoort bij een andere locatie. Start daar eerst werk.",
+            "not_your_location": "Je mag niet werken op deze locatie. Vraag je beheerder om je eraan te koppelen.",
             "pin_required": "Vul je pincode van 4 cijfers in.",
             "pin_invalid": "De pincode moet uit 4 cijfers bestaan.",
             "pin_mismatch": "De pincodes komen niet overeen.",

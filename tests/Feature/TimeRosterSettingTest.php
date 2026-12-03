@@ -77,12 +77,14 @@ it('zet het uurrooster uit en laat prikklok en aanmelden staan', function () {
         ->assertOk()
         ->assertDontSee('href="'.route('time.schedule.index').'"', false);
 
-    $this->actingAs($admin)
+    $settings = $this->actingAs($admin)
         ->get(route('settings.index'))
         ->assertOk()
         ->assertSee('id="settings-roster"', false)
-        ->assertSee(__('settings.time_clock.roster_label'), false)
-        ->assertDontSee(__('settings.time_clock.team_roster'), false);
+        ->assertSee(__('settings.time_clock.roster_label'), false);
+
+    expect(screenTextWithoutHelp($settings->getContent()))
+        ->not->toContain(__('settings.time_clock.team_roster'));
 });
 
 it('laat het uurrooster aan wanneer de schakelaar aan staat', function () {

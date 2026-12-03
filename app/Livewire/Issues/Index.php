@@ -21,6 +21,7 @@ use App\Models\InternalTeam;
 use App\Models\Issue;
 use App\Models\Location;
 use App\Models\Unit;
+use App\Models\User;
 use App\Models\Worker;
 use App\Support\Onboarding\TenantOnboardingState;
 use App\Support\Esg\EsgModuleAccess;
@@ -508,7 +509,10 @@ class Index extends Component
     {
         $this->authorize('viewAny', Issue::class);
 
+        $viewer = auth()->user();
+
         $issues = Issue::query()
+            ->when($viewer instanceof User, fn ($q) => $q->visibleTo($viewer))
             ->with(['location', 'unit.translations', 'tasks.team.translations', 'translations', 'roundStops'])
             ->when($this->statusFilter !== '', fn ($q) => $q->where('status', $this->statusFilter))
             ->when(
@@ -603,7 +607,7 @@ class Index extends Component
         $createRoundStopUnitsGrouped = collect();
         $createRoundStopUnitsHiddenCount = 0;
         if (($this->showCreateModal && $this->is_recurring) || $this->showRoundCreateModal) {
-            [$createRoundStopUnitsGrouped, $createRoundStopUnitsHiddenCount] = Unit::groupedInspectionRoundStops();
+            [$createRoundStopUnitsGrouped, $createRoundStopUnitsHiddenCount] = Unit::groupedInspectionRoundStops(auth()->user() instanceof \App\Models\User ? auth()->user() : null);
         }
 
         return view('livewire.issues.index', [
@@ -641,6 +645,7 @@ class Index extends Component
             ])),
             'favoriteRounds' => $this->showRoundCreateModal
                 ? Issue::query()
+                    ->when($viewer instanceof User, fn ($q) => $q->visibleTo($viewer))
                     ->where('is_favorite_round', true)
                     ->whereIn('id', function ($sub) {
                         $sub->select('issue_id')
@@ -652,10 +657,14 @@ class Index extends Component
                     ->get(['id', 'description'])
                 : collect(),
             'createLocations' => $this->showCreateModal
-                ? Location::query()->orderBy('name')->get()
+                ? Location::query()
+                    ->when($viewer instanceof User, fn ($q) => $q->accessibleTo($viewer))
+                    ->orderBy('name')
+                    ->get()
                 : collect(),
             'createUnits' => $this->showCreateModal && $this->location_id
                 ? Unit::query()
+                    ->when($viewer instanceof User, fn ($q) => $q->accessibleTo($viewer))
                     ->where('location_id', $this->location_id)
                     ->where('is_active', true)
                     ->with('category')

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\InternalTeamTranslationStatus;
 use App\Models\Concerns\BelongsToTenant;
 use App\Support\Translation\LocaleSupport;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -35,6 +36,37 @@ class InternalTeam extends Model
         'stale_shift_hours' => 'integer',
         'long_shift_hours' => 'integer',
     ];
+
+    /**
+     * Mag deze gebruiker het team zien en bewerken? Een medewerker met beperkte
+     * vestigingen: alleen teams die overal inklokken, teams zonder uitvoerders
+     * (nieuw, nog te vullen) of teams met minstens één uitvoerder die zij ziet.
+     */
+    public function isVisibleTo(User $user): bool
+    {
+        if ($user->accessibleLocationIds() === null || $this->clocks_all_locations) {
+            return true;
+        }
+
+        return static::query()->whereKey($this->getKey())->visibleTo($user)->exists();
+    }
+
+    /**
+     * @param  Builder<InternalTeam>  $query
+     * @return Builder<InternalTeam>
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->accessibleLocationIds() === null) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $inner) use ($user) {
+            $inner->where('internal_teams.clocks_all_locations', true)
+                ->orWhereDoesntHave('workers')
+                ->orWhereHas('workers', fn (Builder $workers) => $workers->visibleTo($user));
+        });
+    }
 
     /** Kalenderuren sinds inklok waarna de dienst automatisch wordt gesloten (1–24). */
     public function staleShiftHours(): int

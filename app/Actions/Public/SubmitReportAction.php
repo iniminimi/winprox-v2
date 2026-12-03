@@ -41,6 +41,12 @@ class SubmitReportAction
         ?Worker $fieldWorker = null,
         ?string $clientIp = null,
     ): SubmitReportResult {
+        // Meldingen & taken uit in het werkmenu: geen enkele ingang maakt nog een melding.
+        $unit->loadMissing('tenant');
+        if (! ($unit->tenant?->workMenuIssuesTasksEnabled() ?? true)) {
+            throw new \InvalidArgumentException('issues_tasks_disabled');
+        }
+
         if (! $unit->public_reports_enabled && $fieldWorker === null) {
             throw new \InvalidArgumentException('public_reports_disabled');
         }

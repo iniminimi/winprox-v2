@@ -192,13 +192,13 @@
             },
             {
                 "title": "Organisation, locations and people",
-                "body": "Administrators set up the organisation with locations, teams, people and units. A unit can be a room, a vehicle, a machine or another asset. Each location can also have a unit for the whole site. A staff member can add, edit or deactivate locations only when an administrator allows that under Settings, in the organisation section. A staff member with selected locations only sees and edits workers and colleagues from those locations. The figures on the home screen, overtime, alarms, absence requests, Clock Points and the photo album follow those same locations. Search also shows reports and tasks from other locations, but that detail page does not open. The staffing shortfall on the home screen only counts her locations that have a Clock Point. Under Settings, in the organisation section, an administrator can allow her to also see presence at the other locations. By default she only sees the Clock Points of her locations.",
+                "body": "Administrators set up the organisation with locations, teams, people and units. A unit can be a room, a vehicle, a machine or another asset. Each location can also have a unit for the whole site. A staff member can add, edit or deactivate locations only when an administrator allows that under Settings, in the organisation section. A staff member has either All locations or at least one selected location, never none. With selected locations they only see and edit workers and teams from those locations, and only see colleagues from those locations. Editing colleagues stays with the administrator. The figures on the home screen, overtime, alarms, absence requests, Clock Points and the photo album follow those same locations. Reports, tasks, the calendar, the export and search also show only those locations. The staffing shortfall on the home screen only counts her locations that have a Clock Point. Under Settings, in the organisation section, an administrator can allow her to also see presence at the other locations. By default she only sees the Clock Points of her locations.",
                 "items": [
                     "Manage categories and locations. Add units one by one or in bulk, including from CSV. Under Places → Cameras you see every camera. Filter by location. A click opens the photos of that room or that clock. An administrator can let staff view the photos of their locations.",
                     "Find and manage workers under People → Workers. A portrait photo is optional.",
                     "Make documents and notices available on the portal. Set which sites a worker may use.",
                     "Documents and announcements for workers on Clock Point: a personal file, such as a contract, or one file for the whole team, such as the house rules. Not on the report portal, and not counted in the location document quota. New content gets a blue counter and temporarily places the tile under the sign-in card; after opening, the tile returns to the bottom. In management you filter by worker, status or search term; 25 per page. For each item you see how many workers opened it and who, without date or time; after a new file or changed text it starts again.",
-                    "Floater teams can clock in at every location. Other workers only at the sites assigned to them.",
+                    "Floater teams can clock in at every location. Other workers only at the sites assigned to them. On a unit's QR code they also only work as a worker at those sites.",
                     "Setting a team leader, or changing an icon, phone, PIN or passkey, is done via Edit."
                 ]
             },
@@ -462,7 +462,7 @@
                 "items": [
                     "Each organisation sees only its own data.",
                     "A user or API key of one customer cannot read or change another customer’s data.",
-                    "Staff can be limited to the locations assigned to them."
+                    "A staff member has access to all locations or to at least one assigned location. Workers only work at the locations assigned to them."
                 ]
             },
             {

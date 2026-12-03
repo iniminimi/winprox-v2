@@ -290,7 +290,7 @@
             "slug": "multiple_locations",
             "type": "text",
             "title": "Can I manage multiple sites?",
-            "body": "Yes. Under Places you manage Categories, Locations and Units separately. Multiple locations and units on one organisation, with filters. Workers and colleagues can be linked to locations; Clock Point only shows names at assigned locations (floater teams everywhere). Limits depend on your plan.",
+            "body": "Yes. Under Places you manage Categories, Locations and Units separately. Multiple locations and units on one organisation, with filters. Workers and colleagues can be linked to locations; Clock Point only shows names at assigned locations (floater teams everywhere). Limits depend on your plan. A staff member has All locations or at least one selected location, never none. On a unit's QR code, a worker only works as a worker at the locations where they may clock in.",
             "summary": "Multiple locations via Places; workers/colleagues optionally per location; floater team everywhere."
         },
         "dashboard_cards": {
@@ -388,7 +388,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "How do I limit workers to certain locations?",
-            "body": "Under People → Teams edit a worker or import with the location_names column (comma-separated names). Empty selection = clock in anywhere (default for existing workers). For floaters: tick **May clock in anywhere** on the team. Search and filter large lists via People → Workers.",
+            "body": "Under People → Teams edit a worker or import with the location_names column (comma-separated names). Choose «Clock in everywhere (including new locations)» or at least one site. In the import, an empty location_names means clock in anywhere. For floaters: tick **May clock in anywhere** on the team. Search and filter large lists via People → Workers. The same locations apply on a unit's QR code: on units at other locations the worker sees what a visitor sees.",
             "summary": "Locations per worker in Teams; import location_names; floater team = everywhere; search via Workers."
         },
         "time_absence": {

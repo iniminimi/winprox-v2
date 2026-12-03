@@ -257,9 +257,29 @@ final class WorkerDeviceSession
         }
     }
 
+    /**
+     * Mag deze uitvoerder als uitvoerder werken op de unit? Zelfde organisatie
+     * en een vestiging waar hij mag inklokken (zelfde regel als Clock Point).
+     */
     public static function workerCanActOnUnit(Worker $worker, Unit $unit): bool
     {
+        return self::workerSharesUnitTenant($worker, $unit)
+            && $worker->canClockAt($unit->location_id !== null ? (int) $unit->location_id : null);
+    }
+
+    public static function workerSharesUnitTenant(Worker $worker, Unit $unit): bool
+    {
         return (int) $worker->tenant_id === (int) $unit->tenant_id;
+    }
+
+    /** Foutsleutel als de uitvoerder hier niet mag werken; null als het mag. */
+    public static function unitActErrorKey(Worker $worker, Unit $unit): ?string
+    {
+        if (! self::workerSharesUnitTenant($worker, $unit)) {
+            return 'portal.worker.errors.identify_unknown';
+        }
+
+        return self::workerCanActOnUnit($worker, $unit) ? null : 'portal.worker.errors.not_your_location';
     }
 
     /**

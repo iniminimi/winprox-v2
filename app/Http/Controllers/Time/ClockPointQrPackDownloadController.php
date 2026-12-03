@@ -21,7 +21,10 @@ final class ClockPointQrPackDownloadController
     ): Response|SymfonyResponse {
         Gate::authorize('view', $clockPoint);
 
-        @set_time_limit(120);
+        // Niet in tests: op Windows telt de limiet de kloktijd van de hele testrun.
+        if (! app()->runningUnitTests()) {
+            @set_time_limit(120);
+        }
 
         try {
             $pack = $action->handle(

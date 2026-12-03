@@ -59,6 +59,15 @@ class ReplacePlannedShiftAction
             throw new RosterValidationException('time.schedule.errors.unknown_worker');
         }
 
+        // Eerst de vergrendelde dag: anders lijkt het alsof de vervanger niet past.
+        $dates = PlannedShift::query()
+            ->where('tenant_id', $tenant->id)
+            ->whereIn('id', $plannedShiftIds)
+            ->pluck('work_date');
+        foreach ($dates as $workDate) {
+            RosterHistoryLock::assertWritableDate(\Illuminate\Support\Carbon::parse($workDate)->toDateString());
+        }
+
         // Server-side hercontrole: de vervanger moet in de kandidatenlijst staan.
         $eligible = collect($this->suggest->handle($tenant, $plannedShiftIds))
             ->pluck('worker_id')

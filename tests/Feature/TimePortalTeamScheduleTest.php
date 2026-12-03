@@ -194,11 +194,13 @@ it('toont afwezigheden van collega’s neutraal', function () {
         'kind' => ShiftTypeKind::Sick, 'start_time' => null, 'end_time' => null,
     ]);
 
-    teamScheduleSignIn($clockPoint)
+    $portal = teamScheduleSignIn($clockPoint)
         ->call('openTeamSchedule')
         ->assertSee(__('time.portal.team_schedule.absent'), false)
-        ->assertSee('Zieke Collega', false)
-        ->assertDontSee(__('time.schedule.types.kinds.'.ShiftTypeKind::Sick->value), false);
+        ->assertSee('Zieke Collega', false);
+
+    expect(screenTextWithoutHelp($portal->html()))
+        ->not->toContain(__('time.schedule.types.kinds.'.ShiftTypeKind::Sick->value));
 });
 
 it('verbergt de tegel als de tenant het teamrooster uitschakelt', function () {

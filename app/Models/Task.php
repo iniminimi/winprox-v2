@@ -54,6 +54,22 @@ class Task extends Model
         'hold_started_at' => 'datetime',
     ];
 
+    /**
+     * Taken van meldingen die de gebruiker mag zien (zie Issue::scopeVisibleTo).
+     * Een taak zonder melding alleen voor wie alle locaties ziet.
+     *
+     * @param  Builder<Task>  $query
+     * @return Builder<Task>
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->accessibleLocationIds() === null) {
+            return $query;
+        }
+
+        return $query->whereHas('issue', fn (Builder $issue) => $issue->visibleTo($user));
+    }
+
     public function issue(): BelongsTo
     {
         return $this->belongsTo(Issue::class);

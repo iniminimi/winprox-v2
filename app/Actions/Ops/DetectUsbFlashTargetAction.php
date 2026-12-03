@@ -16,7 +16,10 @@ final class DetectUsbFlashTargetAction
 
     public function handle(string $board): UsbFlashSighting
     {
-        set_time_limit(90);
+        // Niet in tests: op Windows telt de limiet de kloktijd van de hele testrun.
+        if (! app()->runningUnitTests()) {
+            set_time_limit(90);
+        }
 
         if (! in_array($board, UsbClockBridge::BOARDS, true) || ! $this->usb->available($board)) {
             return new UsbFlashSighting('unavailable');

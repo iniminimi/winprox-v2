@@ -37,10 +37,10 @@ it('beschrijft de locatiefilter in de hulp van teams', function (): void {
     app()->setLocale('nl');
 
     $help = PageHelp::for('team.teams');
-    $action = collect($help['actions'] ?? [])->first(fn (array $item): bool => $item['label'] === 'Vestigingen');
+    $action = collect($help['actions'] ?? [])->first(fn (array $item): bool => $item['label'] === 'Locaties');
 
     expect($action)->not->toBeNull()
-        ->and($action['text'])->toContain('vestiging');
+        ->and($action['text'])->toContain('locatie');
 });
 
 it('beschrijft Te controleren in de hulp van uitvoerders', function (): void {

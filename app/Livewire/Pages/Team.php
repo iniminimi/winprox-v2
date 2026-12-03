@@ -104,6 +104,9 @@ class Team extends Component
     /** @var list<int> */
     public array $colleagueLocationIds = [];
 
+    /** Medewerker: alle locaties (standaard) of minstens één gekozen locatie. */
+    public bool $colleagueAllLocations = true;
+
     public ?int $colleaguePunchClockTeamId = null;
 
     // Team (modal)
@@ -373,6 +376,8 @@ class Team extends Component
         $this->colleagueLocationIds = $user->role === User::ROLE_EMPLOYEE
             ? $user->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->all()
             : [];
+        $this->colleagueAllLocations = $user->role !== User::ROLE_EMPLOYEE
+            || $user->accessibleLocationIds() === null;
         $this->colleaguePunchClockTeamId = $user->linkedWorker?->internal_team_id;
         $this->resetErrorBag();
         $this->showColleagueModal = true;
@@ -392,6 +397,12 @@ class Team extends Component
 
     public function saveColleague(CreateColleagueAction $createColleague, UpdateColleagueAction $updateColleague): void
     {
+        if ($this->colleagueRole === User::ROLE_EMPLOYEE && ! $this->colleagueAllLocations && $this->colleagueLocationIds === []) {
+            $this->addError('colleagueLocationIds', __('team.colleagues.modal.locations_required'));
+
+            return;
+        }
+
         if ($this->editingColleagueId !== null) {
             $user = User::where('tenant_id', Tenancy::id())->findOrFail($this->editingColleagueId);
             $this->authorize('update', $user);
@@ -452,7 +463,8 @@ class Team extends Component
             'password' => $validated['colleaguePassword'],
             'send_account_email' => (bool) $validated['colleagueSendAccountEmail'],
             'notify_on_new_issue_email' => (bool) $validated['colleagueNotifyOnNewIssueEmail'],
-            'location_ids' => $this->colleagueLocationIds,
+            'location_ids' => $this->colleagueAllLocations ? [] : $this->colleagueLocationIds,
+            'all_locations' => $this->colleagueAllLocations,
             'punch_clock_team_id' => $this->colleaguePunchClockTeamId,
         ];
     }
@@ -490,7 +502,8 @@ class Team extends Component
             $payload['password'] = $validated['colleaguePassword'];
         }
 
-        $payload['location_ids'] = $this->colleagueLocationIds;
+        $payload['location_ids'] = $this->colleagueAllLocations ? [] : $this->colleagueLocationIds;
+        $payload['all_locations'] = $this->colleagueAllLocations;
         $payload['punch_clock_team_id'] = $this->colleaguePunchClockTeamId;
 
         return $payload;
@@ -554,6 +567,7 @@ class Team extends Component
             'colleagueSendAccountEmail',
             'colleagueNotifyOnNewIssueEmail',
             'colleagueLocationIds',
+            'colleagueAllLocations',
             'colleaguePunchClockTeamId',
             'editingColleagueId',
             'colleaguePhoneLabel',
@@ -972,6 +986,7 @@ class Team extends Component
     {
         return InternalTeam::query()
             ->where('is_active', true)
+            ->when(auth()->user() instanceof User, fn ($query) => $query->visibleTo(auth()->user()))
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
@@ -1950,6 +1965,7 @@ class Team extends Component
                 'translations',
                 'workers' => fn ($q) => $q->with('locations')->orderBy('first_name')->orderBy('last_name'),
             ])
+                ->when($user instanceof User, fn ($query) => $query->visibleTo($user))
                 ->when(trim($this->search) !== '', function ($query) {
                     $term = '%'.trim($this->search).'%';
                     $query->where(function ($teamQuery) use ($term) {
@@ -2038,7 +2054,7 @@ class Team extends Component
                     ])
                     ->orderBy('first_name')->orderBy('last_name'),
             ]);
-            $orderedIds = InternalTeam::query()->orderBy('sort_order')->orderBy('name')->pluck('id');
+            $orderedIds = InternalTeam::query()->visibleTo($user)->orderBy('sort_order')->orderBy('name')->pluck('id');
             $position = $orderedIds->search(fn (mixed $id): bool => (int) $id === (int) $this->viewingTeam->id);
             if ($position !== false) {
                 $teamNav = [

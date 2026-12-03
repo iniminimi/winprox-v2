@@ -12,6 +12,7 @@ use App\Enums\UnitTranslationStatus;
 use App\Models\InternalTeam;
 use App\Models\Issue;
 use App\Models\Task;
+use App\Models\User;
 use App\Support\Onboarding\TenantOnboardingState;
 use App\Support\PerStatusListLimit;
 use Livewire\Attributes\Layout;
@@ -72,8 +73,11 @@ class Index extends Component
     {
         $this->authorize('viewAny', Task::class);
 
+        $viewer = auth()->user();
+
         $tasks = Task::query()
             ->forApprovedIssue()
+            ->when($viewer instanceof User, fn ($q) => $q->visibleTo($viewer))
             ->with(['issue.location', 'issue.unit.translations', 'issue.translations', 'translations', 'team.translations'])
             ->when($this->statusFilter !== '', fn ($q) => $q->where('status', $this->statusFilter))
             ->when($this->statusFilter === '', fn ($q) => $q->where('status', '!=', TaskStatus::Closed))

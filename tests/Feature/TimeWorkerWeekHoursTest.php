@@ -376,7 +376,7 @@ it('zet de uren in vaste cijferkolommen', function () {
     };
     $hour = __('time.duration.hour_short');
 
-    expect($keys)->toBe(['norm', 'difference', 'planned', 'worked', 'leave', 'recup', 'sick', 'attention'])
+    expect($keys)->toBe(['norm', 'difference', 'planned', 'worked', 'leave', 'recup', 'sick', 'other', 'attention'])
         ->and($figure('norm')['value'])->toBe('2'.$hour)
         ->and($figure('difference')['value'])->toBe('+2'.$hour)
         ->and($figure('planned')['value'])->toBe('4'.$hour)

@@ -14,7 +14,7 @@ it('serveert about en feature-pagina\'s met JSON-LD', function () {
 
     $this->get(route('about', ['locale' => 'nl']))
         ->assertOk()
-        ->assertSee('Op de eigen vestiging', false)
+        ->assertSee('Op de eigen locatie', false)
         ->assertSee('Bij de klant', false)
         ->assertDontSee('Ziekenhuizen en zorgcampussen', false)
         ->assertDontSee('Vastgoed en vastgoedbeheer', false);

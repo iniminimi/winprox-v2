@@ -150,6 +150,7 @@
             "note_max": "Notatka jest za długa (maks. 500 znaków).",
             "no_permission": "Nie mają Państwo uprawnień do tej czynności.",
             "not_this_location": "To zadanie należy do innej lokalizacji. Proszę najpierw rozpocząć tam pracę.",
+            "not_your_location": "Nie możesz pracować w tej lokalizacji. Poproś administratora o przypisanie.",
             "pin_required": "Proszę podać 4-cyfrowy PIN.",
             "pin_invalid": "PIN musi mieć 4 cyfry.",
             "pin_mismatch": "Kody PIN nie są takie same.",

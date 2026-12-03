@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Password;
  *
  * Integration-first (§3.0): tenant expliciet als parameter, geen globale state.
  *
- * @phpstan-param array{name: string, email: string, role: string, locale: string, password: string, send_account_email?: bool, location_ids?: list<int>, punch_clock_team_id?: int} $data
+ * @phpstan-param array{name: string, email: string, role: string, locale: string, password: string, send_account_email?: bool, location_ids?: list<int>, all_locations?: bool, punch_clock_team_id?: int} $data
  */
 class CreateColleagueAction
 {
@@ -54,7 +54,12 @@ class CreateColleagueAction
         $user->forceFill(['email_verified_at' => now()])->save();
 
         if ($role === User::ROLE_EMPLOYEE && array_key_exists('location_ids', $data)) {
-            $this->syncLocations->handle($user, $data['location_ids'] ?? [], $actorUserId);
+            $this->syncLocations->handle(
+                $user,
+                $data['location_ids'] ?? [],
+                $actorUserId,
+                isset($data['all_locations']) ? (bool) $data['all_locations'] : null,
+            );
         }
 
         if (! empty($data['punch_clock_team_id'])) {

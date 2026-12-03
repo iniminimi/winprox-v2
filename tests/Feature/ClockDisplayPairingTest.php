@@ -31,26 +31,6 @@ use Livewire\Livewire;
 
 afterEach(fn () => Tenancy::forget());
 
-function displayTenant(): Tenant
-{
-    return Tenant::factory()->create(['has_time_module' => true]);
-}
-
-function displayPoint(Tenant $tenant): ClockPoint
-{
-    return ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
-}
-
-/** Koppelt een scherm aan het punt en geeft de device-token terug. */
-function linkDisplay(ClockPoint $point): string
-{
-    $code = app(IssueClockDisplayPairingCodeAction::class)->handle($point, $point->tenant_id, null);
-    $claim = app(SubmitClockDisplayClaimAction::class)->handle($code, 'esp32-aabbcc', null);
-    app(ConfirmClockDisplayClaimAction::class)->handle($claim, $point->tenant_id, null);
-
-    return $claim->fresh()->issued_token;
-}
-
 function fakeAlbumFile(string $name = 'album.jpg'): UploadedFile
 {
     $jpeg = base64_decode(

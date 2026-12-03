@@ -20,7 +20,7 @@ class IssueExportController
     {
         Gate::authorize('viewIssues', Issue::class);
 
-        $result = $export->handle((int) Tenancy::id(), $this->filters($request));
+        $result = $export->handle((int) Tenancy::id(), $this->filters($request), $request->user());
         $rows = IssueExportTable::rows($result->rows);
 
         if ($result->truncated) {

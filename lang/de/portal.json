@@ -150,6 +150,7 @@
             "note_max": "Die Notiz ist zu lang (max. 500 Zeichen).",
             "no_permission": "Sie haben keine Berechtigung, dies zu tun.",
             "not_this_location": "Diese Aufgabe gehört zu einem anderen Standort. Starten Sie dort zuerst die Arbeit.",
+            "not_your_location": "Sie dürfen an diesem Standort nicht arbeiten. Bitten Sie Ihre Verwaltung, Sie damit zu verknüpfen.",
             "pin_required": "Gib deine 4-stellige PIN ein.",
             "pin_invalid": "Die PIN muss aus 4 Ziffern bestehen.",
             "pin_mismatch": "Die PINs stimmen nicht überein.",

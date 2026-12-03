@@ -84,6 +84,35 @@ class Issue extends Model
     }
 
     /**
+     * Zelfde regel als isVisibleTo(), voor lijsten: een medewerker met gekozen
+     * locaties ziet alleen meldingen van haar locaties. Een ronde zonder eigen
+     * locatie alleen als elke stop bij haar hoort.
+     *
+     * @param  Builder<Issue>  $query
+     * @return Builder<Issue>
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        $allowed = $user->accessibleLocationIds();
+        if ($allowed === null) {
+            return $query;
+        }
+
+        $table = $this->getTable();
+
+        return $query->where(function (Builder $inner) use ($allowed, $table): void {
+            $inner->whereIn($table.'.location_id', $allowed)
+                ->orWhere(function (Builder $round) use ($allowed, $table): void {
+                    $round->whereNull($table.'.location_id')
+                        ->whereHas('roundStops')
+                        ->whereDoesntHave('roundStops', function (Builder $stop) use ($allowed): void {
+                            $stop->whereDoesntHave('unit', fn (Builder $unit) => $unit->whereIn('location_id', $allowed));
+                        });
+                });
+        });
+    }
+
+    /**
      * Een medewerker met gekozen locaties opent geen melding van een andere locatie.
      * Een ronde zonder eigen locatie alleen als elke stop bij haar hoort.
      */

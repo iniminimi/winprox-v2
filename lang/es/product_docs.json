@@ -192,13 +192,13 @@
             },
             {
                 "title": "Organización, sedes y personas",
-                "body": "La administración organiza la empresa con sedes, equipos, personas y unidades. Una unidad puede ser una sala, un vehículo, una máquina u otro medio. Cada sede puede tener también una unidad para toda la sede. Un empleado puede añadir, modificar o desactivar sedes solo si un administrador lo permite en Ajustes, en la organización. Un empleado con sedes elegidas solo ve y edita a los ejecutores y compañeros de esas sedes. Las cifras de la pantalla de inicio, las horas extra, las alarmas, las solicitudes de ausencia, los Clock Points y el álbum de fotos siguen esas mismas sedes. La búsqueda también muestra avisos y tareas de otras sedes, pero esa página de detalle no se abre. El déficit de personal en la pantalla de inicio solo cuenta sus sedes que tienen un Clock Point. En Ajustes, en la organización, un administrador puede permitir que también vea la presencia de las otras sedes. Por defecto solo ve los Clock Points de sus sedes.",
+                "body": "La administración organiza la empresa con sedes, equipos, personas y unidades. Una unidad puede ser una sala, un vehículo, una máquina u otro medio. Cada sede puede tener también una unidad para toda la sede. Un empleado puede añadir, modificar o desactivar sedes solo si un administrador lo permite en Ajustes, en la organización. Un empleado tiene Todas las ubicaciones o al menos una sede elegida, nunca ninguna. Con sedes elegidas solo ve y edita a los ejecutores y equipos de esas sedes, y solo ve a los compañeros de esas sedes. Editar compañeros sigue siendo cosa del administrador. Las cifras de la pantalla de inicio, las horas extra, las alarmas, las solicitudes de ausencia, los Clock Points y el álbum de fotos siguen esas mismas sedes. Los avisos, las tareas, el calendario, la exportación y la búsqueda también muestran solo esas sedes. El déficit de personal en la pantalla de inicio solo cuenta sus sedes que tienen un Clock Point. En Ajustes, en la organización, un administrador puede permitir que también vea la presencia de las otras sedes. Por defecto solo ve los Clock Points de sus sedes.",
                 "items": [
                     "Gestionar categorías y sedes. Añadir unidades una a una o en bloque, también por CSV. En Lugares → Cámaras ve todas las cámaras. Filtre por sede. Un clic abre las fotos de esa sala o de ese reloj. Un administrador puede dejar que el personal vea las imágenes de sus sedes.",
                     "Buscar y gestionar ejecutores en Personas → Ejecutores. Una foto de retrato es opcional.",
                     "Poner documentos y avisos a disposición en el portal. Definir qué sedes puede usar un ejecutor.",
                     "Documentos y avisos para los ejecutores en Clock Point: un archivo personal, como un contrato, o un solo archivo para todo el equipo, como el reglamento. No en el portal de avisos y no cuentan en la cuota de documentos de la sede. El contenido nuevo recibe un contador azul y coloca temporalmente la tarjeta bajo la tarjeta de acceso; después de abrirla, vuelve abajo. En la gestión filtre por ejecutor, estado o búsqueda; 25 por página. En cada elemento ve cuántos ejecutores lo abrieron y quiénes, sin fecha ni hora; tras un archivo nuevo o un texto modificado vuelve a empezar.",
-                    "Los equipos de refuerzo pueden fichar en todas las sedes. Los demás ejecutores solo en las sedes que tienen asignadas.",
+                    "Los equipos de refuerzo pueden fichar en todas las sedes. Los demás ejecutores solo en las sedes que tienen asignadas. En el código QR de una unidad también solo trabajan como ejecutor en esas sedes.",
                     "Definir un jefe de equipo, o cambiar un icono, un teléfono, un PIN o una clave de acceso, se hace en Editar."
                 ]
             },
@@ -462,7 +462,7 @@
                 "items": [
                     "Cada organización solo ve sus propios datos.",
                     "Un usuario o una clave API de un cliente no puede leer ni modificar los datos de otro cliente.",
-                    "El personal puede limitarse a las ubicaciones que tiene asignadas."
+                    "Un empleado tiene acceso a todas las ubicaciones o al menos a una ubicación asignada. Los ejecutores solo trabajan en las ubicaciones que tienen asignadas."
                 ]
             },
             {

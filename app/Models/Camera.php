@@ -76,6 +76,25 @@ class Camera extends Model
     }
 
     /** Camera in de doos van een klokscherm: ingeschreven met een eigen sleutel. */
+    /**
+     * Hetzelfde toestel (zelfde MAC) hangt gekoppeld aan een Clock Point. Dan toont
+     * het lokaal het niet nog eens als gekoppelde camera: het hoort bij de prikklok.
+     */
+    public function isAlsoLinkedAtClockPoint(): bool
+    {
+        if ($this->clock_point_id !== null || $this->device_hint === null || $this->device_hint === '') {
+            return false;
+        }
+
+        return static::query()
+            ->whereKeyNot($this->getKey())
+            ->whereNotNull('clock_point_id')
+            ->where('device_hint', $this->device_hint)
+            ->whereNotNull('paired_at')
+            ->whereNotNull('token_hash')
+            ->exists();
+    }
+
     public function isBox(): bool
     {
         return $this->key_fingerprint !== null;

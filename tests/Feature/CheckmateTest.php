@@ -365,8 +365,7 @@ it('toont in checkmate geen geplande-bezoekenlijst maar wel de klant-zoekknop', 
     $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
     $team = $worker->team;
 
-    WorkerVerification::markVerified($team, $worker);
-    WorkerDeviceSession::bindRememberedWorker($team, $worker);
+    signInWorkerOnPortal($team, $worker);
     app(ClockInAction::class)->handle($worker, $clockPoint);
 
     $html = Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
@@ -389,8 +388,7 @@ it('kleurt het statusblok groen met ingeklokt-icoon na inklokken', function () {
     $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
     $team = $worker->team;
 
-    WorkerVerification::markVerified($team, $worker);
-    WorkerDeviceSession::bindRememberedWorker($team, $worker);
+    signInWorkerOnPortal($team, $worker);
 
     Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
         ->assertSee('data-clock-state="out"', false)
@@ -486,8 +484,7 @@ it('laat de ingeklokt-flash na twee seconden automatisch verdwijnen', function (
     $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
     $team = $worker->team;
 
-    WorkerVerification::markVerified($team, $worker);
-    WorkerDeviceSession::bindRememberedWorker($team, $worker);
+    signInWorkerOnPortal($team, $worker);
 
     Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
         ->call('clockIn')
@@ -502,8 +499,7 @@ it('toont geen teamleader-tegel aan een gewone uitvoerder', function () {
     $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
     $team = $worker->team;
 
-    WorkerVerification::markVerified($team, $worker);
-    WorkerDeviceSession::bindRememberedWorker($team, $worker);
+    signInWorkerOnPortal($team, $worker);
 
     Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
         ->assertDontSee('openTeamleader', false)
@@ -522,8 +518,7 @@ it('verbergt teamleader-functies achter een tegel op het checkmate-portaal', fun
     ]);
     $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
 
-    WorkerVerification::markVerified($team, $leader);
-    WorkerDeviceSession::bindRememberedWorker($team, $leader);
+    signInWorkerOnPortal($team, $leader);
 
     Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
         ->assertSee('openTeamleader', false)
@@ -552,8 +547,7 @@ it('laat een teamleader enkel een zelf net aangemaakte uitvoerder verwijderen', 
     ]);
     $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
 
-    WorkerVerification::markVerified($team, $leader);
-    WorkerDeviceSession::bindRememberedWorker($team, $leader);
+    signInWorkerOnPortal($team, $leader);
 
     // Door admin aangemaakt (created_by_worker_id = null) → niet verwijderbaar.
     $adminWorker = Worker::factory()->create([
@@ -842,9 +836,10 @@ it('zet CIAO aan bij checkmate-entitlements en toont de KBO-nudge tot het nummer
     // tenant-relatie vast, zelfde patroon als Dashboard-mutaties).
     $tenant->update(['enterprise_number' => '0123456789']);
     $admin->unsetRelation('tenant');
+    // De paginahulp noemt de nudge ook; controleer het kader zelf.
     $this->get('/dashboard')
         ->assertOk()
-        ->assertDontSee(__('dashboard.checkmate.ciao.missing_employer_title'), false);
+        ->assertDontSee('<p class="wp-text-body"><strong>'.__('dashboard.checkmate.ciao.missing_employer_title').'</strong></p>', false);
 });
 
 it('laat seat-qty wijzigen maar niet onder het actieve aantal', function () {
@@ -1009,7 +1004,7 @@ it('verbergt werkmenu en configuratie-overzicht op instellingen voor checkmate',
         ->assertDontSee(__('settings.work_menu.title'), false)
         ->assertDontSee(__('settings.notifications.title'), false)
         ->assertDontSee(__('settings.notifications.new_qr_issue_label'), false)
-        ->assertDontSee(__('settings.time_clock.evacuation_list'), false);
+        ->assertDontSee('wire:model="timeEvacuationList"', false);
 
     $facilityTenant = Tenant::factory()->create([
         'checkmate_mode' => false,
@@ -1075,7 +1070,8 @@ it('houdt bij checkmate één Clock Point zonder locatie, aanmaken of deactivere
         ->assertDontSee('wire:click="openCreate"', false)
         ->assertDontSee('wire:click="setActive('.$clockPoint->id.', false)"', false)
         ->assertSee(\App\Support\PageHelp::for('checkmate.clock_points')['actions'][0]['label'], false)
-        ->assertDontSee(\App\Support\PageHelp::for('time.clock_points')['actions'][4]['label'], false)
+        // "Clock Point toevoegen" staat alleen in de facility-hulp.
+        ->assertDontSee(\App\Support\PageHelp::for('time.clock_points')['actions'][1]['label'], false)
         ->call('openEdit', $clockPoint->id)
         ->assertDontSee('id="cp-location"', false)
         ->assertDontSee('id="cp-unit"', false)
@@ -1119,14 +1115,12 @@ it('verbergt locatiebeperking in uitvoerder- en team-modals voor checkmate', fun
     Livewire::actingAs($admin)
         ->test(TeamPage::class)
         ->call('openEditWorker', $worker->id)
-        ->assertDontSee('toggleWorkerLocationsPanel', false)
-        ->assertDontSee(__('team.workers.modal.locations_summary_all'), false);
+        ->assertDontSee('toggleWorkerLocationsPanel', false);
 
     Livewire::actingAs($admin)
         ->test(TeamPage::class)
         ->call('openCreateTeam')
         ->assertDontSee('teamClocksAllLocations', false)
-        ->assertDontSee(__('team.teams.modal.clocks_all_locations'), false)
         ->assertDontSee(__('team.teams.modal.categories_title'), false)
         ->assertDontSee(__('team.teams.modal.categories_subtitle'), false)
         ->assertDontSee(__('team.teams.modal.active'), false)

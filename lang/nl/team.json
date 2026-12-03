@@ -46,7 +46,9 @@
             "edit_password_hint": "Laat wachtwoordvelden leeg om het huidige wachtwoord te behouden.",
             "save": "Gebruiker opslaan",
             "locations_title": "Locaties",
-            "locations_hint": "Leeg = alle locaties. Selecteer om te beperken tot specifieke vestigingen.",
+            "locations_hint": "Kies Alle locaties, of vink minstens één locatie aan. Een medewerker is nooit zonder locatie.",
+            "locations_all_label": "Alle locaties (ook nieuwe)",
+            "locations_required": "Kies minstens één locatie, of vink Alle locaties aan.",
             "locations_empty": "Nog geen locaties. Voeg eerst een locatie toe.",
             "punch_clock_team": "Prikklok-team",
             "punch_clock_team_none": "Geen prikklok-profiel",
@@ -61,7 +63,7 @@
         "add": "+ Team toevoegen",
         "hint": "Klik op een team om uitvoerders te beheren. Iedereen in hetzelfde team ziet dezelfde taken.",
         "empty": "Nog geen teams. Maak er één aan — bijvoorbeeld Hotel of Faciliteit.",
-        "filter_empty": "Geen teams voor deze vestiging.",
+        "filter_empty": "Geen teams voor deze locatie.",
         "active": "Actief",
         "inactive": "Inactief",
         "worker_count": ":count actieve uitvoerders",
@@ -127,7 +129,7 @@
         "activate": "Activeren",
         "import": "Import",
         "import_title": "Uitvoerders importeren (CSV / Excel)",
-        "import_hint": "Importeer uitvoerders in bulk via CSV of Excel (.xlsx). Verplichte kolommen: team_name, first_name, last_name. Optioneel: email, phone, company_name, location_names (komma-gescheiden locatienamen). Leeg location_names = overal inklokken. Een ingevulde bedrijfsnaam markeert de uitvoerder automatisch als extern. Teams worden automatisch aangemaakt als ze nog niet bestaan.",
+        "import_hint": "Importeer uitvoerders in bulk via CSV of Excel (.xlsx). Verplichte kolommen: team_name, first_name, last_name. Optioneel: email, phone, company_name, location_names (komma-gescheiden locatienamen). Leeg location_names = overal inklokken (bij import door een medewerker met eigen locaties: die locaties). Een ingevulde bedrijfsnaam markeert de uitvoerder automatisch als extern. Teams worden automatisch aangemaakt als ze nog niet bestaan.",
         "import_file_label": "CSV- of Excel-bestand (.xlsx)",
         "import_submit": "Importeren",
         "flash": {
@@ -140,7 +142,7 @@
             "email": "jan.janssen@bedrijf.be",
             "phone": "+32 470 12 34 56",
             "company_name": "Elektro Peeters",
-            "location_names": "Vestiging A, Vestiging B"
+            "location_names": "Locatie A, Locatie B"
         },
         "modal": {
             "create_title": "Uitvoerder toevoegen",
@@ -148,8 +150,8 @@
             "edit_title": "Uitvoerder bewerken",
             "edit_subtitle": "Pas de gegevens van deze uitvoerder aan.",
             "save": "Uitvoerder opslaan",
-            "locations_title": "Inklokken op vestigingen",
-            "locations_hint": "Kies op welke vestigingen deze uitvoerder mag inklokken. Minstens één vestiging.",
+            "locations_title": "Inklokken op locaties",
+            "locations_hint": "Kies op welke locaties deze uitvoerder mag inklokken. Minstens één locatie.",
             "locations_empty": "Nog geen locaties.",
             "role_title": "Rol",
             "clock_title": "Prikklok",
@@ -161,16 +163,16 @@
             "confirm_clear_clock_pin": "Pincode verwijderen? De uitvoerder kan daarna optioneel een nieuwe pincode instellen.",
             "confirm_deactivate": "Deze uitvoerder deactiveren? Aanmelden via Clock Point is dan niet meer mogelijk.",
             "confirm_delete": "Deze uitvoerder definitief verwijderen? Historie blijft behouden.",
-            "locations_summary_all": "Overal inklokken (ook nieuwe vestigingen)",
-            "locations_summary_selected": "Vestigingen: :names",
+            "locations_summary_all": "Overal inklokken (ook nieuwe locaties)",
+            "locations_summary_selected": "Locaties: :names",
             "team": "Team",
             "team_placeholder": "Kies een team",
             "team_required": "Kies een team.",
             "confirm_clear_worker_passkeys": "Passkey verwijderen? De uitvoerder meldt zich daarna weer met pincode of icoon aan en kan opnieuw een passkey inschakelen.",
-            "locations_all_label": "Overal inklokken (ook nieuwe vestigingen)",
+            "locations_all_label": "Overal inklokken (ook nieuwe locaties)",
             "locations_all_admin_only": "Alleen een beheerder kan dit wijzigen.",
             "locations_summary_hidden": "+:count andere",
-            "locations_summary_none": "Nog geen vestiging gekozen"
+            "locations_summary_none": "Nog geen locatie gekozen"
         },
         "import_download_sample_csv": "Download voorbeeld-CSV",
         "import_download_sample_xlsx": "Download voorbeeld-xlsx",
@@ -265,7 +267,7 @@
         "stale_shift_hours_max": "Automatisch sluiten is maximaal 24 uur.",
         "long_shift_hours_max": "Het lange-shift-alarm is maximaal 24 uur.",
         "password_leaked": "Dit wachtwoord komt voor in een bekend lek. Kies een ander.",
-        "worker_locations_required": "Kies minstens één vestiging of zet Overal inklokken aan."
+        "worker_locations_required": "Kies minstens één locatie of zet Overal inklokken aan."
     },
     "show": {
         "subtitle": "Documenten, mededelingen en uitvoerders van dit team.",

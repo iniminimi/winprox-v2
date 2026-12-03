@@ -27,15 +27,25 @@ class LocationPolicy
         return $this->mayManage($user, null);
     }
 
-    /** Locatiegegevens wijzigen. Bezetting en unit-import blijven via update. */
+    /** Locatiegegevens wijzigen (naam, adres, ...): alleen wie locaties beheert. */
     public function manage(User $user, Location $location): bool
     {
         return $this->mayManage($user, $location);
     }
 
-    public function update(User $user, Location $location): bool
+    /**
+     * Werk binnen de vestiging: bezetting invullen, units importeren.
+     * Elke medewerker die de vestiging ziet. Wijzigt de vestiging zelf niet.
+     */
+    public function operate(User $user, Location $location): bool
     {
         return $this->view($user, $location);
+    }
+
+    /** "De vestiging wijzigen" = beheren. Gebruik operate voor werk binnen de vestiging. */
+    public function update(User $user, Location $location): bool
+    {
+        return $this->manage($user, $location);
     }
 
     public function deactivate(User $user, Location $location): bool

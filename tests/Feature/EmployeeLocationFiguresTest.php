@@ -140,8 +140,7 @@ it('beperkt overuren, alarmen, verlof, cijfers en zoeken tot de locaties van de 
     $awayHit = $found->get('issues')?->first(fn (array $row): bool => str_contains((string) $row['title'], 'Lek Daar'));
     expect($found->get('locations'))->toBeNull()
         ->and($found->get('units'))->toBeNull()
-        ->and($awayHit)->not->toBeNull()
-        ->and($awayHit['url'])->toBe('');
+        ->and($awayHit)->toBeNull();
 
     $foundHere = app(SearchTenantGlobalAction::class)->handle($employee, $tenant->id, 'Magazijn');
     expect($foundHere->get('locations')?->pluck('title')->all())->toBe(['Magazijn A']);
@@ -151,8 +150,7 @@ it('beperkt overuren, alarmen, verlof, cijfers en zoeken tot de locaties van de 
     $thereHit = $foundIssue->get('issues')?->first(fn (array $row): bool => str_contains((string) $row['title'], 'Lek Daar'));
     expect($hereHit)->not->toBeNull()
         ->and($hereHit['url'])->not->toBe('')
-        ->and($thereHit)->not->toBeNull()
-        ->and($thereHit['url'])->toBe('');
+        ->and($thereHit)->toBeNull();
 });
 
 it('toont een medewerker alleen de clock points van haar locatie', function () {

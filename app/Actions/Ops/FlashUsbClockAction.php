@@ -21,7 +21,10 @@ final class FlashUsbClockAction
 
     public function handle(string $expectedMac, string $board, ?int $actorUserId): UsbFlashSighting
     {
-        set_time_limit(320);
+        // Niet in tests: op Windows telt de limiet de kloktijd van de hele testrun.
+        if (! app()->runningUnitTests()) {
+            set_time_limit(320);
+        }
 
         $seen = $this->detect->handle($board);
         if ($seen->status !== 'found') {

@@ -150,6 +150,7 @@
             "note_max": "Nota este prea lungă (max. 500 de caractere).",
             "no_permission": "Nu aveți permisiunea să faceți acest lucru.",
             "not_this_location": "Această sarcină aparține altei locații. Începeți mai întâi lucrul acolo.",
+            "not_your_location": "Nu puteți lucra la această locație. Cereți administratorului să vă asocieze.",
             "pin_required": "Introduceți PIN-ul de 4 cifre.",
             "pin_invalid": "PIN-ul trebuie să aibă 4 cifre.",
             "pin_mismatch": "PIN-urile nu coincid.",

@@ -62,10 +62,7 @@ function passkeyB64(string $raw): string
  */
 function fakePasskeyKeypair(): array
 {
-    $key = openssl_pkey_new([
-        'curve_name' => 'prime256v1',
-        'private_key_type' => OPENSSL_KEYTYPE_EC,
-    ]);
+    $key = openssl_pkey_new(testEcKeyOptions());
     $details = openssl_pkey_get_details($key);
     $x = str_pad((string) $details['ec']['x'], 32, "\0", STR_PAD_LEFT);
     $y = str_pad((string) $details['ec']['y'], 32, "\0", STR_PAD_LEFT);

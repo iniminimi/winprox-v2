@@ -30,7 +30,7 @@ trait ManagesInspectionRoundStopOrder
 
     public function toggleAllRoundStops(): void
     {
-        [$grouped] = Unit::groupedInspectionRoundStops();
+        [$grouped] = Unit::groupedInspectionRoundStops(auth()->user() instanceof \App\Models\User ? auth()->user() : null);
         $allIds = $grouped->flatten(1)->pluck('id')->map(fn ($id): int => (int) $id)->all();
         $selected = $this->normalizedRoundStopUnitIds();
         if ($allIds !== [] && array_diff($allIds, $selected) === []) {
@@ -93,7 +93,7 @@ trait ManagesInspectionRoundStopOrder
      */
     protected function roundStopLocationByUnitId(): array
     {
-        [$grouped] = Unit::groupedInspectionRoundStops();
+        [$grouped] = Unit::groupedInspectionRoundStops(auth()->user() instanceof \App\Models\User ? auth()->user() : null);
         $map = [];
         foreach ($grouped->flatten(1) as $unit) {
             $map[(int) $unit->id] = (int) ($unit->location_id ?? 0);

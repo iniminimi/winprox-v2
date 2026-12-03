@@ -150,6 +150,7 @@
             "note_max": "La nota è troppo lunga (max. 500 caratteri).",
             "no_permission": "Non ha l'autorizzazione per farlo.",
             "not_this_location": "Questa attività appartiene a un'altra sede. Avvia prima il lavoro lì.",
+            "not_your_location": "Non puoi lavorare in questa sede. Chiedi al tuo amministratore di collegarti.",
             "pin_required": "Inserisci il PIN di 4 cifre.",
             "pin_invalid": "Il PIN deve essere di 4 cifre.",
             "pin_mismatch": "I PIN non coincidono.",

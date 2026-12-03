@@ -286,7 +286,7 @@
             "slug": "multiple_locations",
             "type": "text",
             "title": "¿Puedo gestionar varios sitios?",
-            "body": "Sí. En Lugares gestiona Categorías, Sedes y Units por separado. Varias sedes y units en una organización, con filtros. Ejecutores y colegas pueden vincularse a sedes; Clock Point solo muestra nombres en sedes asignadas (equipos de relevo en todas). Los límites dependen del plan.",
+            "body": "Sí. En Lugares gestiona Categorías, Sedes y Units por separado. Varias sedes y units en una organización, con filtros. Ejecutores y colegas pueden vincularse a sedes; Clock Point solo muestra nombres en sedes asignadas (equipos de relevo en todas). Los límites dependen del plan. Un empleado tiene Todas las ubicaciones o al menos una ubicación elegida, nunca ninguna. En el código QR de una unidad, un ejecutor solo trabaja como ejecutor en las ubicaciones donde puede fichar.",
             "summary": "Varias sedes vía Lugares; ejecutores/colegas opcional por sede; relevo en todas."
         },
         "dashboard_cards": {
@@ -384,7 +384,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "¿Cómo limito ejecutores a ciertas sedes?",
-            "body": "En Personas → Equipos edite un ejecutor o importe con la columna location_names (nombres separados por comas). Vacío = en todas (predeterminado). Para relevos: **Puede fichar en cualquier sede** en el equipo. Busque listas grandes en Personas → Ejecutores.",
+            "body": "En Personas → Equipos edite un ejecutor o importe con la columna location_names (nombres separados por comas). Elija «Fichar en todas partes (también en ubicaciones nuevas)» o al menos una sede. En la importación, location_names vacío = en todas. Para relevos: **Puede fichar en cualquier sede** en el equipo. Busque listas grandes en Personas → Ejecutores. Las mismas ubicaciones valen en el código QR de una unidad: en unidades de otras ubicaciones el ejecutor ve lo que ve un visitante.",
             "summary": "Sedes por ejecutor en Equipos; import location_names; relevo = todas; buscar en Ejecutores."
         },
         "time_absence": {

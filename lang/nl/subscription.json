@@ -8,7 +8,7 @@
     "plans_intro": "Betaal maandelijks. 5, 10, 25 of 50 licenties (collega's + uitvoerders); units = 10× dat aantal; documenten 10/20/30/40. Locaties en foto's onbeperkt. Prikklok, uurrooster, meldingen en CIAO (RSZ, via Instellingen) inbegrepen.",
     "glossary": {
         "heading": "Licenties, units en foto's",
-        "unit": "Unit — een object of plaats met een QR-code (machine, ruimte, vestiging). Elke nieuwe locatie krijgt automatisch een unit «Hele locatie». Units = 10× je licenties: 50 / 100 / 250 / 500.",
+        "unit": "Unit — een object of plaats met een QR-code (machine, ruimte, locatie). Elke nieuwe locatie krijgt automatisch een unit «Hele locatie». Units = 10× je licenties: 50 / 100 / 250 / 500.",
         "document": "Document — een bestand op het QR-portaal, zoals een handleiding. Limiet per formule: 10 / 20 / 30 / 40.",
         "photo": "Foto's — foto's bij meldingen en taken zijn onbeperkt.",
         "seat": "Licentie — een collega met login (beheerder of medewerker) of een uitvoerder (Clock Point, zonder login). Collega met gekoppeld prikklok-profiel telt als één licentie."

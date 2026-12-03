@@ -91,12 +91,14 @@ class Show extends Component
     public function render(): \Illuminate\View\View
     {
         $camera = $this->camera();
+        $cameraAtClock = $camera->isAlsoLinkedAtClockPoint();
 
         return view('livewire.cameras.show', [
             'unit' => $this->unit(),
             'camera' => $camera,
+            'cameraAtClock' => $cameraAtClock,
             // Nog op de oude manier gekoppeld (code over USB): alleen loskoppelen.
-            'legacy' => ! $camera->isBox() && $camera->isLinked(),
+            'legacy' => ! $cameraAtClock && ! $camera->isBox() && $camera->isLinked(),
         ]);
     }
 

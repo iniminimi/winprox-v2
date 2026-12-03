@@ -22,6 +22,7 @@ use App\Models\Unit;
 use App\Models\User;
 use App\Models\Worker;
 use App\Support\Audit\AuditRecorder;
+use App\Support\Locations\LocationDeletionGuard;
 use App\Support\Translation\LocaleSupport;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -111,7 +112,9 @@ class RemoveTenantStarterPackAction
                 $this->deleteUnit->handle($unit, $actorId);
             }
 
-            if ($location !== null && $location->units()->doesntExist()) {
+            // Een vestiging die nog in gebruik is (Clock Point, enige vestiging
+            // van iemand) blijft staan, zoals klanten met werkadressen.
+            if ($location !== null && $location->units()->doesntExist() && LocationDeletionGuard::canDelete($location)) {
                 $this->deleteLocation->handle($location, $actorId);
             }
 

@@ -80,6 +80,14 @@ final class CollectTenantPurgeCountsAction
         'worker_weekday_minutes',
         'team_documents',
         'team_announcements',
+        'backoffice_login_challenges',
+        'hardware_device_events',
+        'hardware_devices',
+        'screen_claims',
+        'screens',
+        'sense_points',
+        'sense_readings',
+        'user_passkey_credentials',
     ];
 
     /**

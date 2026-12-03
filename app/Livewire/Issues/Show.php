@@ -682,7 +682,7 @@ class Show extends Component
         $roundStopUnitsGrouped = collect();
         $roundStopUnitsHiddenCount = 0;
         if ($issue->is_recurring) {
-            [$roundStopUnitsGrouped, $roundStopUnitsHiddenCount] = Unit::groupedInspectionRoundStops();
+            [$roundStopUnitsGrouped, $roundStopUnitsHiddenCount] = Unit::groupedInspectionRoundStops(auth()->user() instanceof \App\Models\User ? auth()->user() : null);
         }
 
         return view('livewire.issues.show', [
