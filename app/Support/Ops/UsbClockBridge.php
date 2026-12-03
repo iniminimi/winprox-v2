@@ -139,7 +139,8 @@ class UsbClockBridge
         $this->putProgress(1, 0);
         $onOutput = function (string $type, string $chunk) use (&$done, &$percent): void {
             $done += preg_match_all('/Wrote \d+ bytes/', $chunk);
-            if (preg_match_all('/Writing at 0x[0-9a-fA-F]+\.*\s*\((\d+)\s*%\)/', $chunk, $found) > 0) {
+            // esptool 4: "Writing at 0x... (12 %)"; esptool 5: "Writing at 0x... [===>  ] 12.3% ...".
+            if (preg_match_all('/Writing at 0x[0-9a-fA-F]+[^\r\n%]*?(\d+)(?:\.\d+)?\s*%/', $chunk, $found) > 0) {
                 $percent = (int) end($found[1]);
             }
             $this->putProgress(min($done + 1, self::STEPS), $done >= self::STEPS ? 100 : $percent);
@@ -178,14 +179,17 @@ class UsbClockBridge
     {
         $process = new Process($command);
         $profile = $this->userProfile();
+        $env = getenv() ?: [];
+        // Zonder dit buffert Python de uitvoer van esptool tot het einde. Bij de snelle
+        // USB van de camera kwam de voortgang dan pas binnen als het flashen al klaar was.
+        $env['PYTHONUNBUFFERED'] = '1';
         if ($profile !== null) {
-            $env = getenv() ?: [];
             $env['USERPROFILE'] = $profile;
             $env['APPDATA'] = $profile.'\\AppData\\Roaming';
             $env['LOCALAPPDATA'] = $profile.'\\AppData\\Local';
             $env['PYTHONPATH'] = $profile.'\\AppData\\Roaming\\Python\\Python313\\site-packages';
-            $process->setEnv($env);
         }
+        $process->setEnv($env);
         $process->setTimeout($timeout);
 
         try {
