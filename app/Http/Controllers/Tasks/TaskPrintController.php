@@ -26,7 +26,7 @@ class TaskPrintController
             priority: (string) ($request->validated('priority') ?? ''),
             search: (string) ($request->validated('q') ?? ''),
             recurringOnly: $request->boolean('recurring'),
-        ));
+        ), $request->user());
 
         return view('reports.print-tasks', [
             'tenant' => $tenant,

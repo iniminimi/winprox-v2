@@ -20,7 +20,7 @@ class TaskExportController
     {
         Gate::authorize('viewAny', Task::class);
 
-        $result = $export->handle((int) Tenancy::id(), $this->filters($request));
+        $result = $export->handle((int) Tenancy::id(), $this->filters($request), $request->user());
         $rows = TaskExportTable::rows($result->rows);
 
         if ($result->truncated) {

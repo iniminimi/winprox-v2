@@ -461,7 +461,7 @@ class Dashboard extends Component
         $stats = $isCheckmate ? null : $buildStats->handle($tenantId, $hasTimeModule, $hasIotModule, $showIssuesTasksUi, $user?->accessibleLocationIds());
         $kpiSplit = $stats?->partitionKpiTiles($user instanceof User ? ($user->dashboard_hidden_kpis ?? []) : [])
             ?? ['visible' => [], 'hidden' => []];
-        $recent = $isCheckmate || ! $showIssuesTasksUi ? collect() : $listRecentIssues->handle($tenantId);
+        $recent = $isCheckmate || ! $showIssuesTasksUi ? collect() : $listRecentIssues->handle($tenantId, actor: $user instanceof User ? $user : null);
         $starterPackSummary = ! $isCheckmate
             && $tenant !== null
             && $tenant->shouldShowStarterPackResultCard()

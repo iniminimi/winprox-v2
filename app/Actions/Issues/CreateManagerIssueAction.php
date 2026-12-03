@@ -7,10 +7,12 @@ use App\Enums\IssueSource;
 use App\Events\Issues\IssueCreated;
 use App\Models\Issue;
 use App\Models\Tenant;
+use App\Models\Unit;
 use App\Models\User;
 use App\Support\IssuePhotoStorage;
 use App\Support\Recurrence\RecurrenceSchedule;
 use App\Support\Translation\LocaleSupport;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 
 /**
@@ -36,6 +38,8 @@ class CreateManagerIssueAction
             $data['round_stop_unit_ids'] ?? [],
         )));
         $isRound = count($roundStopIds) >= 2;
+
+        $this->assertLocationsAllowed($actor, $isRound, $data, $roundStopIds);
 
         $issue = Issue::create([
             'location_id' => $isRound ? null : ($data['location_id'] ?? null),
@@ -89,5 +93,34 @@ class CreateManagerIssueAction
         $indicatorId = $data['esg_indicator_id'] ?? null;
 
         return $indicatorId !== null && $indicatorId !== '' ? (int) $indicatorId : null;
+    }
+
+    /**
+     * Een medewerker met gekozen locaties maakt geen melding (of ronde) op een
+     * locatie die ze daarna niet mag openen.
+     *
+     * @param  array<string, mixed>  $data
+     * @param  list<int>  $roundStopIds
+     */
+    private function assertLocationsAllowed(User $actor, bool $isRound, array $data, array $roundStopIds): void
+    {
+        $allowed = $actor->accessibleLocationIds();
+        if ($allowed === null) {
+            return;
+        }
+
+        if ($isRound) {
+            $outside = Unit::query()
+                ->whereIn('id', $roundStopIds)
+                ->where(fn ($query) => $query->whereNull('location_id')->orWhereNotIn('location_id', $allowed))
+                ->exists();
+        } else {
+            $locationId = isset($data['location_id']) && $data['location_id'] !== '' ? (int) $data['location_id'] : null;
+            $outside = $locationId === null || ! in_array($locationId, $allowed, true);
+        }
+
+        if ($outside) {
+            throw new AuthorizationException('location_not_allowed');
+        }
     }
 }

@@ -8,6 +8,7 @@ use App\Enums\TaskStatus;
 use App\Http\Requests\Issues\CreateIssueRequest;
 use App\Http\Resources\IssueResource;
 use App\Models\Issue;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -17,7 +18,11 @@ class IssueController extends Controller
     {
         $this->authorize('viewIssues', Issue::class);
 
-        $query = Issue::query()->with(['tasks', 'translations'])->latest();
+        $viewer = $request->user();
+        $query = Issue::query()
+            ->when($viewer instanceof User, fn ($q) => $q->visibleTo($viewer))
+            ->with(['tasks', 'translations'])
+            ->latest();
 
         if ($request->filled('status')) {
             $status = TaskStatus::tryFrom((string) $request->query('status'));

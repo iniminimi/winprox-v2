@@ -271,6 +271,7 @@ final class SearchTenantGlobalAction
     {
         $query = Issue::query()
             ->where('tenant_id', $tenantId)
+            ->visibleTo($actor)
             ->with(['location:id,name', 'unit:id,name', 'translations']);
 
         GlobalSearchQuery::applyAllTerms($query, $terms, static function (Builder $termQuery, string $term): void {
@@ -322,6 +323,7 @@ final class SearchTenantGlobalAction
         $query = Task::query()
             ->forApprovedIssue()
             ->where('tenant_id', $tenantId)
+            ->visibleTo($actor)
             ->with(['issue.location', 'issue.unit', 'team' => fn ($q) => $q->select('id', 'name', 'original_language')->with('translations')]);
 
         GlobalSearchQuery::applyAllTerms($query, $terms, static function (Builder $termQuery, string $term): void {

@@ -244,10 +244,14 @@ class Unit extends Model
      *
      * @return array{0: \Illuminate\Support\Collection, 1: int}
      */
-    public static function groupedInspectionRoundStops(): array
+    public static function groupedInspectionRoundStops(?User $viewer = null): array
     {
-        $activeCount = static::query()->where('is_active', true)->count();
+        $activeCount = static::query()
+            ->when($viewer !== null, fn (Builder $query) => $query->accessibleTo($viewer))
+            ->where('is_active', true)
+            ->count();
         $units = static::query()
+            ->when($viewer !== null, fn (Builder $query) => $query->accessibleTo($viewer))
             ->where('is_active', true)
             ->whereAllowsUnitChecks()
             ->with(['location', 'category', 'translations'])

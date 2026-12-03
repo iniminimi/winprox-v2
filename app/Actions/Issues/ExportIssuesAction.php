@@ -10,6 +10,7 @@ use App\Enums\IssueTranslationStatus;
 use App\Enums\TaskStatus;
 use App\Enums\UnitTranslationStatus;
 use App\Models\Issue;
+use App\Models\User;
 use App\Support\Reports\ListExportLimit;
 
 class ExportIssuesAction
@@ -17,10 +18,11 @@ class ExportIssuesAction
     /**
      * @return ListExportResult<Issue>
      */
-    public function handle(int $tenantId, ExportIssuesFilterData $filters): ListExportResult
+    public function handle(int $tenantId, ExportIssuesFilterData $filters, ?User $actor = null): ListExportResult
     {
         $query = Issue::query()
             ->where('tenant_id', $tenantId)
+            ->when($actor !== null, fn ($q) => $q->visibleTo($actor))
             ->with(['location.translations', 'unit.translations', 'tasks.team.translations', 'translations', 'roundStops'])
             ->when($filters->status !== '', fn ($q) => $q->where('status', $filters->status))
             ->when(

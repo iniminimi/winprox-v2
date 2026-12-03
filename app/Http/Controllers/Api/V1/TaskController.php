@@ -12,6 +12,7 @@ use App\Http\Requests\Tasks\UpdateTaskStatusRequest;
 use App\Http\Resources\TaskResource;
 use App\Models\Issue;
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -21,7 +22,12 @@ class TaskController extends Controller
     {
         $this->authorize('viewAny', Task::class);
 
-        $query = Task::query()->forApprovedIssue()->with('issue')->latest();
+        $viewer = $request->user();
+        $query = Task::query()
+            ->forApprovedIssue()
+            ->when($viewer instanceof User, fn ($q) => $q->visibleTo($viewer))
+            ->with('issue')
+            ->latest();
 
         if ($request->filled('status')) {
             $status = TaskStatus::tryFrom((string) $request->query('status'));

@@ -28,7 +28,7 @@ class IssuePrintController
             inspectionRoundOnly: $request->boolean('inspection_round'),
             favoriteRoundsOnly: $request->boolean('favorite_rounds'),
             unitId: $request->integer('unit_id') ?: null,
-        ));
+        ), $request->user());
 
         return view('reports.print-issues', [
             'tenant' => $tenant,
