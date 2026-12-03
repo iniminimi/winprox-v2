@@ -16,7 +16,6 @@ use App\Actions\Ops\FlashUsbClockAction;
 use App\Actions\Ops\ListCameraPhotoUsageAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
 use App\Actions\Ops\RegisterHardwareDeviceAction;
-use App\Actions\Ops\ResolveCameraStatusesAction;
 use App\Actions\Ops\ResolveHardwareDevicePlacementsAction;
 use App\Actions\Ops\UpdateHardwareDeviceAction;
 use App\Data\Ops\AssignHardwareDeviceTenantData;
@@ -506,7 +505,6 @@ class Devices extends Component
         ListHardwareDevicesAction $list,
         EnsureOpsPortalAction $ensurePortal,
         ResolveHardwareDevicePlacementsAction $placements,
-        ResolveCameraStatusesAction $cameraStatuses,
         ListCameraPhotoUsageAction $photoUsage,
     ) {
         $statusEnum = $this->status !== '' ? HardwareDeviceStatus::tryFrom($this->status) : null;
@@ -563,7 +561,6 @@ class Devices extends Component
         return view('livewire.platform.devices', [
             'devices' => $devices,
             'placements' => $placements->handle($devices->getCollection()),
-            'cameraStatuses' => $cameraStatuses->handle($devices->getCollection()),
             'editCameraPull' => (string) ($editDevice?->card_pull ?? ''),
             'editCameraPhotos' => $editCameraPhotos,
             'cameraTestFiles' => $testFiles,

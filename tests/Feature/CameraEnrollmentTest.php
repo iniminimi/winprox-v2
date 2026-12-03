@@ -205,7 +205,13 @@ it('toont in Toestellen of de camera gekoppeld en online is', function () {
     $superuser = User::factory()->superuser()->create();
 
     Livewire::actingAs($superuser)->test(\App\Livewire\Platform\Devices::class)
-        ->assertSee(__('ops.devices.camera_status_not_linked'));
+        ->assertSee(__('ops.devices.camera_status_never_seen'));
+
+    // De camera zit op wifi en vraagt op haar MAC naar opdrachten, maar heeft nog geen sleutel.
+    $this->getJson(route('api.v1.cameras.card.show', 'E072A1FB4AE4'))->assertOk();
+    Livewire::actingAs($superuser)->test(\App\Livewire\Platform\CameraWifiStatus::class, ['deviceId' => $device->id])
+        ->assertSee(__('ops.devices.camera_status_waiting'))
+        ->assertSee(now()->timezone(config('app.timezone'))->format('d/m/Y H:i'));
 
     $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
         'public_key' => $pair['public'],
@@ -219,11 +225,43 @@ it('toont in Toestellen of de camera gekoppeld en online is', function () {
 
     Livewire::actingAs($superuser)->test(\App\Livewire\Platform\Devices::class)
         ->assertSee(__('ops.devices.camera_status_linked'))
-        ->assertSee($cameraId);
+        ->assertSee($cameraId)
+        ->assertSee($point->name);
 
     $this->travel(5)->minutes();
     Livewire::actingAs($superuser)->test(\App\Livewire\Platform\Devices::class)
         ->assertSee(__('ops.devices.camera_status_offline'));
+});
+
+it('geeft per camera de wifi-status met laatste contact', function () {
+    $action = app(\App\Actions\Ops\ResolveCameraStatusesAction::class);
+    $never = \App\Models\HardwareDevice::factory()->create([
+        'type' => \App\Enums\HardwareDeviceType::Camera->value,
+        'mac' => 'E072A1FB4AE1',
+    ]);
+    $onWifi = \App\Models\HardwareDevice::factory()->create([
+        'type' => \App\Enums\HardwareDeviceType::Camera->value,
+        'mac' => 'E072A1FB4AE2',
+        'last_seen_at' => now()->subSeconds(20),
+    ]);
+    $silent = \App\Models\HardwareDevice::factory()->create([
+        'type' => \App\Enums\HardwareDeviceType::Camera->value,
+        'mac' => 'E072A1FB4AE3',
+        'last_seen_at' => now()->subHour(),
+    ]);
+    $clock = \App\Models\HardwareDevice::factory()->create([
+        'type' => \App\Enums\HardwareDeviceType::ClockDisplay->value,
+        'last_seen_at' => now(),
+    ]);
+
+    $statuses = $action->handle([$never, $onWifi, $silent, $clock]);
+
+    expect($statuses)->toHaveCount(3)
+        ->and($statuses[$never->id]['status'])->toBe(\App\Enums\CameraLinkStatus::NeverSeen)
+        ->and($statuses[$never->id]['last_seen'])->toBeNull()
+        ->and($statuses[$onWifi->id]['status'])->toBe(\App\Enums\CameraLinkStatus::Waiting)
+        ->and($statuses[$silent->id]['status'])->toBe(\App\Enums\CameraLinkStatus::Offline)
+        ->and($statuses[$silent->id]['last_seen']->equalTo($silent->last_seen_at))->toBeTrue();
 });
 
 it('weigert een ticket uit de factory dat al gebruikt is', function () {

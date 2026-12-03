@@ -13,8 +13,12 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 
 /**
- * Hoe een camera uit de inventaris ervoor staat in WinProx: gekoppeld en online,
- * gekoppeld maar stil (offline), of nog niet gekoppeld. Gezocht op haar MAC.
+ * Wifi-status van een camera uit de inventaris, gezocht op haar MAC:
+ * - Linked: gekoppeld (eigen camera_key) en contact in de laatste ONLINE_MINUTES;
+ * - Waiting: wel contact (de camera vraagt op MAC naar opdrachten), nog geen camera_key;
+ * - Offline: ooit contact, nu stil;
+ * - NeverSeen: nog nooit contact.
+ * Laatste contact = het jongste van cameras.last_seen_at en hardware_devices.last_seen_at.
  */
 final class ResolveCameraStatusesAction
 {
@@ -22,7 +26,7 @@ final class ResolveCameraStatusesAction
 
     /**
      * @param  iterable<int, HardwareDevice>  $devices
-     * @return array<int, array{status: CameraLinkStatus, camera_id: ?string, last_seen: ?CarbonInterface}>
+     * @return array<int, array{status: CameraLinkStatus, camera_id: ?string, last_seen: ?CarbonInterface, place: ?string, tenant: ?string}>
      */
     public function handle(iterable $devices): array
     {
@@ -41,29 +45,43 @@ final class ResolveCameraStatusesAction
             ? collect()
             : Camera::query()
                 ->withoutGlobalScopes()
+                ->with([
+                    'clockPoint' => fn ($q) => $q->withoutGlobalScopes(),
+                    'unit' => fn ($q) => $q->withoutGlobalScopes(),
+                    'tenant',
+                ])
                 ->whereIn('device_hint', $macs->all())
                 ->get()
+                // Een gekoppelde rij wint van een oude, ontkoppelde rij met dezelfde MAC.
+                ->sortBy(fn (Camera $camera) => $camera->isLinked() ? 1 : 0)
                 ->keyBy('device_hint');
 
+        $onlineAfter = now()->subMinutes(self::ONLINE_MINUTES);
         $statuses = [];
         foreach ($cameras as $device) {
             $camera = $linked->get((string) HardwareMac::normalize($device->mac));
-            if (! $camera instanceof Camera || ! $camera->isLinked()) {
-                $statuses[(int) $device->id] = [
-                    'status' => CameraLinkStatus::NotLinked,
-                    'camera_id' => $camera?->shortId(),
-                    'last_seen' => null,
-                ];
+            $isLinked = $camera instanceof Camera && $camera->isLinked();
 
-                continue;
+            $lastSeen = $device->last_seen_at;
+            if ($isLinked && $camera->last_seen_at !== null
+                && ($lastSeen === null || $camera->last_seen_at->gt($lastSeen))) {
+                $lastSeen = $camera->last_seen_at;
             }
 
-            $online = $camera->last_seen_at !== null
-                && $camera->last_seen_at->gt(now()->subMinutes(self::ONLINE_MINUTES));
+            $recent = $lastSeen !== null && $lastSeen->gt($onlineAfter);
+            $status = match (true) {
+                $recent && $isLinked => CameraLinkStatus::Linked,
+                $recent => CameraLinkStatus::Waiting,
+                $lastSeen !== null => CameraLinkStatus::Offline,
+                default => CameraLinkStatus::NeverSeen,
+            };
+
             $statuses[(int) $device->id] = [
-                'status' => $online ? CameraLinkStatus::Linked : CameraLinkStatus::Offline,
-                'camera_id' => $camera->shortId(),
-                'last_seen' => $camera->last_seen_at,
+                'status' => $status,
+                'camera_id' => $camera?->shortId(),
+                'last_seen' => $lastSeen,
+                'place' => $isLinked ? ($camera->clockPoint?->name ?? $camera->unit?->name) : null,
+                'tenant' => $isLinked ? $camera->tenant?->name : null,
             ];
         }
 

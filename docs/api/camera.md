@@ -80,7 +80,7 @@ Only the server can open a photo. The camera derives the ephemeral key ahead of 
 
 ## Card
 
-The photos stay on the SD card. A superuser asks for them on Platform → Devices → Card. The camera, once it has Wi-Fi, polls and then posts the files. The MAC in the URL is 12 hex characters and must match the MAC stored on that camera device. WinProx accepts the files only while that request is open. It does not delete the card.
+The photos stay on the SD card. A superuser asks for them on Platform → Devices → Card. The camera, once it has Wi-Fi, polls and then posts the files. The MAC in the URL is 12 hex characters and must match the MAC stored on that camera device. Every call counts as contact: Platform → Devices shows a camera that polls here without a `camera_key` as *on Wi-Fi, waiting to be linked*. WinProx accepts the files only while that request is open. It does not delete the card.
 
 `GET /api/v1/cameras/card/{mac}`
 

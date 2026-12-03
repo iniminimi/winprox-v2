@@ -88,10 +88,9 @@
         "bluetooth": "Bluetooth",
         "bluetooth_on": "Il Bluetooth resta acceso un minuto. Lo schermo può dare il suo wifi alla telecamera.",
         "bluetooth_only": "Il Bluetooth riguarda uno schermo o una telecamera.",
-        "camera_status_linked": "Fotocamera collegata",
-        "camera_status_offline": "Fotocamera offline",
-        "camera_status_not_linked": "Fotocamera non ancora collegata",
-        "camera_last_seen": "vista l'ultima volta :time",
+        "camera_status_linked": "Online, collegata",
+        "camera_status_offline": "Offline",
+        "camera_last_seen": "ultimo contatto :time (:ago)",
         "camera_card_title": "Scheda di :device",
         "camera_card_hint": "La telecamera invia le foto della scheda SD via Wi-Fi. L'indirizzo MAC in Modifica deve essere quello di questa telecamera. Deve essere sulla rete Wi-Fi che avete indicato lì.",
         "camera_card_pull": "Recupera la scheda",
@@ -113,7 +112,10 @@
         "camera_arm": "Accendi la telecamera",
         "camera_arm_watching": "La telecamera sta guardando.",
         "camera_arm_face": "È stato visto un volto.",
-        "camera_arm_failed": "La telecamera non ha restituito una foto. Controllate che sia sulla rete Wi-Fi."
+        "camera_arm_failed": "La telecamera non ha restituito una foto. Controllate che sia sulla rete Wi-Fi.",
+        "camera_status_waiting": "Sul Wi-Fi, in attesa di collegamento",
+        "camera_status_never_seen": "Mai vista",
+        "camera_offline_since": "offline da :time (:ago)"
     },
     "fields": {
         "serial_number": "Numero di serie (S/N)",

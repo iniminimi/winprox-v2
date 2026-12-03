@@ -88,10 +88,9 @@
         "bluetooth": "Bluetooth",
         "bluetooth_on": "Bluetooth is on for one minute. The screen can give its Wi-Fi to the camera.",
         "bluetooth_only": "Bluetooth belongs to a screen or a camera.",
-        "camera_status_linked": "Camera linked",
-        "camera_status_offline": "Camera offline",
-        "camera_status_not_linked": "Camera not linked yet",
-        "camera_last_seen": "last seen :time",
+        "camera_status_linked": "Online, linked",
+        "camera_status_offline": "Offline",
+        "camera_last_seen": "last contact :time (:ago)",
         "camera_card_title": "Card of :device",
         "camera_card_hint": "The camera sends the photos from the SD card over Wi-Fi. The MAC address under Edit must be that camera's address. It has to be on the Wi-Fi network you set there.",
         "camera_card_pull": "Fetch the card",
@@ -113,7 +112,10 @@
         "camera_arm": "Turn the camera on",
         "camera_arm_watching": "The camera is watching.",
         "camera_arm_face": "A face was seen.",
-        "camera_arm_failed": "The camera did not return a photo. Check that it is on the Wi-Fi network."
+        "camera_arm_failed": "The camera did not return a photo. Check that it is on the Wi-Fi network.",
+        "camera_status_waiting": "On Wi-Fi, waiting to be linked",
+        "camera_status_never_seen": "Never seen",
+        "camera_offline_since": "offline since :time (:ago)"
     },
     "fields": {
         "serial_number": "Serial number (S/N)",

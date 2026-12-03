@@ -88,10 +88,9 @@
         "bluetooth": "Bluetooth",
         "bluetooth_on": "Bluetooth staat een minuut aan. Het scherm kan zijn wifi aan de camera geven.",
         "bluetooth_only": "Bluetooth hoort bij een scherm of een camera.",
-        "camera_status_linked": "Camera gekoppeld",
-        "camera_status_offline": "Camera offline",
-        "camera_status_not_linked": "Camera nog niet gekoppeld",
-        "camera_last_seen": "laatst gezien :time",
+        "camera_status_linked": "Online, gekoppeld",
+        "camera_status_offline": "Offline",
+        "camera_last_seen": "laatste contact :time (:ago)",
         "camera_card_title": "Kaart van :device",
         "camera_card_hint": "De camera stuurt de foto’s van de SD-kaart via wifi. Het MAC-adres bij Bewerk moet het adres van die camera zijn. Ze moet op het wifi-netwerk zitten dat u daar hebt ingesteld.",
         "camera_card_pull": "Haal de kaart op",
@@ -113,7 +112,10 @@
         "camera_arm": "Zet camera aan",
         "camera_arm_watching": "De camera kijkt.",
         "camera_arm_face": "Er is een gezicht gezien.",
-        "camera_arm_failed": "De camera gaf geen foto. Kijk of ze op het wifi-netwerk zit."
+        "camera_arm_failed": "De camera gaf geen foto. Kijk of ze op het wifi-netwerk zit.",
+        "camera_status_waiting": "Op wifi, wacht op koppeling",
+        "camera_status_never_seen": "Nog nooit gezien",
+        "camera_offline_since": "offline sinds :time (:ago)"
     },
     "fields": {
         "serial_number": "Serienummer (S/N)",

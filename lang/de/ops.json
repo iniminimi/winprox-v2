@@ -88,10 +88,9 @@
         "bluetooth": "Bluetooth",
         "bluetooth_on": "Bluetooth ist eine Minute an. Der Bildschirm kann sein WLAN an die Kamera geben.",
         "bluetooth_only": "Bluetooth gehört zu einem Bildschirm oder einer Kamera.",
-        "camera_status_linked": "Kamera gekoppelt",
-        "camera_status_offline": "Kamera offline",
-        "camera_status_not_linked": "Kamera noch nicht gekoppelt",
-        "camera_last_seen": "zuletzt gesehen :time",
+        "camera_status_linked": "Online, gekoppelt",
+        "camera_status_offline": "Offline",
+        "camera_last_seen": "letzter Kontakt :time (:ago)",
         "camera_card_title": "Karte von :device",
         "camera_card_hint": "Die Kamera sendet die Fotos der SD-Karte über WLAN. Die MAC-Adresse unter Bearbeiten muss die Adresse dieser Kamera sein. Sie muss im WLAN sein, das Sie dort eingetragen haben.",
         "camera_card_pull": "Karte holen",
@@ -113,7 +112,10 @@
         "camera_arm": "Kamera einschalten",
         "camera_arm_watching": "Die Kamera schaut.",
         "camera_arm_face": "Ein Gesicht wurde gesehen.",
-        "camera_arm_failed": "Die Kamera hat kein Foto geliefert. Prüfen Sie, ob sie im WLAN ist."
+        "camera_arm_failed": "Die Kamera hat kein Foto geliefert. Prüfen Sie, ob sie im WLAN ist.",
+        "camera_status_waiting": "Im WLAN, wartet auf Kopplung",
+        "camera_status_never_seen": "Noch nie gesehen",
+        "camera_offline_since": "offline seit :time (:ago)"
     },
     "fields": {
         "serial_number": "Seriennummer (S/N)",
