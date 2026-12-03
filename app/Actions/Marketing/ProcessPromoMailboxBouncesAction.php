@@ -42,7 +42,10 @@ class ProcessPromoMailboxBouncesAction
         bool $dryRun = false,
         ?int $sinceDays = null,
     ): array {
-        @set_time_limit(120);
+        // Niet in tests: op Windows telt de limiet de kloktijd van de hele testrun.
+        if (! app()->runningUnitTests()) {
+            @set_time_limit(120);
+        }
 
         $config = config('imap.promo');
         $username = trim((string) ($config['username'] ?? ''));

@@ -36,7 +36,7 @@ class ErrorAlertMail extends Mailable
         $this->reference = (string) ($context['error_reference'] ?? '—');
         $this->exceptionClass = $e::class;
         $this->exceptionMessage = Str::limit($e->getMessage(), self::MESSAGE_LIMIT);
-        $this->location = Str::after($e->getFile(), base_path().DIRECTORY_SEPARATOR).':'.$e->getLine();
+        $this->location = Str::after(str_replace('\\', '/', $e->getFile()), str_replace('\\', '/', base_path()).'/').':'.$e->getLine();
         $appLocation = ErrorReference::appFrame($e);
         $this->appLocation = $appLocation !== $this->location ? $appLocation : null;
     }

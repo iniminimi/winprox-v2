@@ -30,7 +30,10 @@ final class LocationQrPackDownloadController
             abort(503, __('locations.qr_pack.unavailable'));
         }
 
-        @set_time_limit(120);
+        // Niet in tests: op Windows telt de limiet de kloktijd van de hele testrun.
+        if (! app()->runningUnitTests()) {
+            @set_time_limit(120);
+        }
 
         $isDynamic = $request->query('dynamic') === '1';
         $dynamicCount = (int) ($request->query('count') ?? 15);

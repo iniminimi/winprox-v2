@@ -101,14 +101,15 @@ class ErrorReference
     /** Eerste plaats in `app/` (bestand:regel), ook als de fout in vendor-code ontstond. */
     public static function appFrame(Throwable $e): ?string
     {
-        $appPath = base_path('app').DIRECTORY_SEPARATOR;
+        // Windows mengt / en \ in paden: vergelijk altijd met slashes.
+        $appPath = str_replace('\\', '/', base_path('app')).'/';
         $frames = [['file' => $e->getFile(), 'line' => $e->getLine()], ...$e->getTrace()];
 
         foreach ($frames as $frame) {
-            $file = (string) ($frame['file'] ?? '');
+            $file = str_replace('\\', '/', (string) ($frame['file'] ?? ''));
 
             if (str_starts_with($file, $appPath)) {
-                return 'app/'.str_replace(DIRECTORY_SEPARATOR, '/', substr($file, strlen($appPath))).':'.($frame['line'] ?? 0);
+                return 'app/'.substr($file, strlen($appPath)).':'.($frame['line'] ?? 0);
             }
         }
 

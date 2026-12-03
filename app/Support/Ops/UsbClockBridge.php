@@ -131,7 +131,10 @@ class UsbClockBridge
             return false;
         }
 
-        set_time_limit(320);
+        // Niet in tests: op Windows telt de limiet de kloktijd van de hele testrun.
+        if (! app()->runningUnitTests()) {
+            set_time_limit(320);
+        }
 
         // esptool meldt "Writing at 0x... (NN %)" per deel en "Wrote N bytes" als een deel klaar is.
         $done = 0;
