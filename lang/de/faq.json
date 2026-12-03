@@ -286,7 +286,7 @@
             "slug": "multiple_locations",
             "type": "text",
             "title": "Kann ich mehrere Standorte verwalten?",
-            "body": "Ja. Unter Orte verwalten Sie Kategorien, Standorte und Units getrennt. Mehrere Standorte und Units in einer Organisation, mit Filtern. Ausführende und Kollegen können Standorten zugeordnet werden; Clock Point zeigt Namen nur an zugewiesenen Standorten (Springer-Teams überall). Limits hängen vom Abonnement ab.",
+            "body": "Ja. Unter Orte verwalten Sie Kategorien, Standorte und Units getrennt. Mehrere Standorte und Units in einer Organisation, mit Filtern. Ausführende und Kollegen können Standorten zugeordnet werden; Clock Point zeigt Namen nur an zugewiesenen Standorten (Springer-Teams überall). Limits hängen vom Abonnement ab. Mitarbeitende haben Alle Standorte oder mindestens einen ausgewählten Standort, nie keinen. Am QR-Code einer Einheit arbeiten Ausführende nur an den Standorten als Ausführende, an denen sie einstempeln dürfen.",
             "summary": "Mehrere Standorte über Orte; Ausführende/Kollegen optional pro Standort; Springer-Team überall."
         },
         "dashboard_cards": {
@@ -384,7 +384,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "Wie beschränke ich Ausführende auf bestimmte Standorte?",
-            "body": "Unter Personen → Teams Ausführenden bearbeiten oder mit Spalte location_names importieren (kommagetrennte Namen). Wählen Sie «Überall einstempeln (auch an neuen Standorten)» oder mindestens einen Standort. Im Import bedeutet ein leeres location_names überall. Für Springer: **Darf überall einstempeln** am Team. Große Listen unter Personen → Ausführende suchen.",
+            "body": "Unter Personen → Teams Ausführenden bearbeiten oder mit Spalte location_names importieren (kommagetrennte Namen). Wählen Sie «Überall einstempeln (auch an neuen Standorten)» oder mindestens einen Standort. Im Import bedeutet ein leeres location_names überall. Für Springer: **Darf überall einstempeln** am Team. Große Listen unter Personen → Ausführende suchen. Dieselben Standorte gelten am QR-Code einer Einheit: An Einheiten anderer Standorte sieht die ausführende Person, was ein Besucher sieht.",
             "summary": "Standorte pro Ausführendem in Teams; Import location_names; Springer = überall; Suche unter Ausführende."
         },
         "time_absence": {

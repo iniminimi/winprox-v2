@@ -286,7 +286,7 @@
             "slug": "multiple_locations",
             "type": "text",
             "title": "Posso gestire più sedi?",
-            "body": "Sì. In Luoghi gestite Categorie, Sedi e Unit separatamente. Più sedi e unit in un'organizzazione, con filtri. Esecutori e colleghi possono essere collegati alle sedi; Clock Point mostra i nomi solo sulle sedi assegnate (team di sostituzione ovunque). Limiti in base al piano.",
+            "body": "Sì. In Luoghi gestite Categorie, Sedi e Unit separatamente. Più sedi e unit in un'organizzazione, con filtri. Esecutori e colleghi possono essere collegati alle sedi; Clock Point mostra i nomi solo sulle sedi assegnate (team di sostituzione ovunque). Limiti in base al piano. Un dipendente ha Tutte le sedi o almeno una sede scelta, mai nessuna. Sul codice QR di un'unità un esecutore lavora come esecutore solo nelle sedi in cui può timbrare.",
             "summary": "Più sedi via Luoghi; esecutori/colleghi opzionale per sede; sostituzione ovunque."
         },
         "dashboard_cards": {
@@ -384,7 +384,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "Come limito gli esecutori a certe sedi?",
-            "body": "In Persone → Team modificate un esecutore o importate con colonna location_names (nomi separati da virgola). Scegliete «Timbrare ovunque (anche nelle nuove sedi)» o almeno una sede. Nell’importazione, location_names vuoto = ovunque. Per sostituti: **Può timbrare ovunque** sul team. Cercate liste grandi in Persone → Esecutori.",
+            "body": "In Persone → Team modificate un esecutore o importate con colonna location_names (nomi separati da virgola). Scegliete «Timbrare ovunque (anche nelle nuove sedi)» o almeno una sede. Nell’importazione, location_names vuoto = ovunque. Per sostituti: **Può timbrare ovunque** sul team. Cercate liste grandi in Persone → Esecutori. Le stesse sedi valgono sul codice QR di un'unità: sulle unità di altre sedi l'esecutore vede ciò che vede un visitatore.",
             "summary": "Sedi per esecutore in Team; import location_names; sostituzione = ovunque; cerca in Esecutori."
         },
         "time_absence": {

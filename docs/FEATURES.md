@@ -1582,7 +1582,8 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
 - **Medewerker (`employee`)** — login-account; **kan minder**: operationeel (dashboard, meldingen
   incl. goedkeuren, taken, locaties/units, kalender) + workers/teams-inhoud beheren. **Geen**
   categorieën wijzigen of aan teams koppelen (alleen bekijken), **geen** accountbeheer, **geen** bedrijfsgegevens, **geen** abonnement. Optioneel **beperkt tot
-  toegewezen locaties** (leeg = alle locaties, grandfathering).
+  toegewezen locaties**: vinkje **Alle locaties (ook nieuwe)** (`users.sees_all_locations`)
+  of minstens één locatie, nooit geen.
 - **Worker** — veldmedewerker **zonder login** (identificatie via naam + persoonlijk icoon op het
   QR-portaal). **Handelt taken af.** Elke worker kan **teamleader** zijn.
 - **Teamleader** = een worker met vlag `is_teamleader`. Mag **iconen vrijgeven** (lockout + icoon van
@@ -1596,9 +1597,11 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   welkomst-/accountmail (set-password-link via reset-broker). `users.is_active` → inactief = geen login.
   Bij een nieuwe collega vult WinProx een sterk wachtwoord in (zichtbaar). De beheerder kan het
   aanpassen of een nieuw voorstel vragen. Bij bewerken blijven de velden leeg.
-- Medewerker: optioneel **locatie-multi-select** (leeg = alle vestigingen). Met Time-module:
+- Medewerker: vinkje **Alle locaties (ook nieuwe)** (standaard aan) of minstens één locatie
+  (`SyncUserLocationsAction`, fout `location_required`). Nooit geen locatie. Migratie: bestaande
+  medewerkers zonder locatie houden Alle locaties. Met Time-module:
   optioneel **prikklok-team** → gekoppeld worker-profiel (`workers.user_id`, telt niet dubbel als licentie).
-- Sidebar **Personen → Backoffice** (`/team?section=backoffice`). Een medewerker ziet de collega’s van haar locaties. Alleen een beheerder voegt collega’s toe of bewerkt hun account. De cijfers op het beginscherm, overuren, alarmen en afwezigheidsaanvragen (ook de foto), Clock Points en het fotoalbum volgen diezelfde locaties. Ook de lijsten van meldingen en taken, de kalender, de export, de zoekbalk en de API volgen die locaties; een nieuwe melding kan alleen op haar eigen locaties. Onder Je organisatie kan een beheerder toelaten dat een medewerker ook de aanwezigheid van andere Clock Points ziet. Standaard uit.
+- Sidebar **Personen → Backoffice** (`/team?section=backoffice`). Een medewerker ziet de collega’s van haar locaties (met Alle locaties: iedereen, ook beheerders). Teams: alleen teams met een uitvoerder van haar locaties, teams die overal inklokken en lege teams (`InternalTeam::scopeVisibleTo`). Alleen een beheerder voegt collega’s toe of bewerkt hun account. De cijfers op het beginscherm, overuren, alarmen en afwezigheidsaanvragen (ook de foto), Clock Points en het fotoalbum volgen diezelfde locaties. Ook de lijsten van meldingen en taken, de kalender, de export, de zoekbalk en de API volgen die locaties; een nieuwe melding kan alleen op haar eigen locaties. Onder Je organisatie kan een beheerder toelaten dat een medewerker ook de aanwezigheid van andere Clock Points ziet. Standaard uit.
 
 ### 6.2 Teams
 - Sidebar **Personen → Teams** (`/team?section=teams`): teamlijst (geen checklists).
@@ -1609,13 +1612,13 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   mededelingen en de uitvoerders van dat team. Een medewerker met gekozen
   locaties ziet alleen uitvoerders die aan minstens één van die locaties
   hangen. Filter **Locatie** staat op de lijst en op de teampagina en toont
-  alleen teams en uitvoerders die aan die vestiging gekoppeld zijn. Een team
+  alleen teams en uitvoerders die aan die locatie gekoppeld zijn. Een team
   dat overal mag inklokken blijft staan, met al zijn uitvoerders. Uitvoerders
-  zonder vestiging verdwijnen tot u weer alle locaties kiest. Het aantal
+  zonder locatie verdwijnen tot u weer alle locaties kiest. Het aantal
   volgt die filter. Verwijderen van een team kijkt nog naar alle uitvoerders,
   niet naar de gefilterde lijst.
 - **Documenten en mededelingen voor uitvoerders** hangen aan het team, niet aan
-  de vestiging. Ze staan niet op het unit-QR-portaal en tellen niet mee in het
+  de locatie. Ze staan niet op het unit-QR-portaal en tellen niet mee in het
   documentenquotum (10/20/30/40). Doelgroep: heel het team, of één uitvoerder
   (bijvoorbeeld een contract). Beheerlijst: filter **Doelgroep** (alle · heel het
   team · per uitvoerder), **Status** (actief · inactief · bij mededelingen ook
@@ -1705,19 +1708,19 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
 - Een teamleader maakt op Clock Point alleen voor- en achternaam. Die uitvoerder blijft
   als dashboardtegel **Nieuwe uitvoerder** tot beheer de persoon opslaat of deactiveert.
   Aanmaken in beheer zet die tegel niet.
-- Per team: workers toevoegen (voor-/achternaam), blok **Inklokken op vestigingen**: bovenaan
-  **Overal inklokken (ook nieuwe vestigingen)** (`workers.clocks_all_locations`), anders minstens
-  één vestiging (`location_worker`). Lege koppeling zonder vlag = op geen enkele vestiging
-  (wel op een Clock Point zonder vestiging). Een vestiging wissen (import ongedaan maken,
+- Per team: workers toevoegen (voor-/achternaam), blok **Inklokken op locaties**: bovenaan
+  **Overal inklokken (ook nieuwe locaties)** (`workers.clocks_all_locations`), anders minstens
+  één locatie (`location_worker`). Lege koppeling zonder vlag = op geen enkele locatie
+  (wel op een Clock Point zonder locatie). Een locatie wissen (import ongedaan maken,
   starterpakket, klant) weigert `LocationDeletionGuard` zolang er een Clock Point aan hangt of ze
-  de laatste vestiging is van een beperkte medewerker of van een uitvoerder zonder Overal. Samenvatting «Vestigingen: A, B» of «Overal
-  inklokken». Standaard bij aanmaken/import zonder vestigingskolom: medewerker met beperkte
-  vestigingen → zijn vestigingen, Overal uit; beheerder/onbeperkt → Overal aan. Een beperkte
+  de laatste locatie is van een beperkte medewerker of van een uitvoerder zonder Overal. Samenvatting «Locaties: A, B» of «Overal
+  inklokken». Standaard bij aanmaken/import zonder locatiekolom: medewerker met beperkte
+  locaties → zijn locaties, Overal uit; beheerder/onbeperkt → Overal aan. Een beperkte
   medewerker kan de vlag niet wijzigen (`WorkerPolicy::changeClocksAllLocations`), vinkt alleen
-  eigen vestigingen aan/uit en andere gekoppelde vestigingen blijven staan
+  eigen locaties aan/uit en andere gekoppelde locaties blijven staan
   (`SetWorkerLocationScopeAction`, audit `worker.location_scope_updated`). Zichtbaarheid voor een
-  beperkte medewerker: uitvoerders van zijn vestigingen plus wie overal inklokt (vlag of team).
-  Migratie: bestaande uitvoerders zonder vestiging kregen de vlag. Lijst met **status-pills** + **Bewerken**; **teamleader-vlag**,
+  beperkte medewerker: uitvoerders van zijn locaties plus wie overal inklokt (vlag of team).
+  Migratie: bestaande uitvoerders zonder locatie kregen de vlag. Lijst met **status-pills** + **Bewerken**; **teamleader-vlag**,
   icoon/gsm/PIN-reset, actief/inactief en verwijderen zitten in de bewerk-modal.
   Staat pincode aan, dan toont de lijst geen «geen icoon bevestigd» (aanmelden
   vraagt geen icoon) en staat **Icoon resetten** niet in de modal. Het blok
@@ -1730,10 +1733,10 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   - In **beheer** (Team-hub, bewerk-modal): door admin/medewerker.
   - In het **veld-portaal**: door een **teamleader** van het team (follow-up op de portaal-build).
 - Icoon-set = **12** (zie QR-portaal); lockout automatisch na 2 foute pogingen.
-- **Clock Point-lookup** filtert op vestiging van het Clock Point (`Worker::canClockAt` /
-  `Worker::scopeClocksAtLocation`): checkmate, punt zonder vestiging, overal-vlag van uitvoerder
-  of **invallerteam** (`clocks_all_locations`), of gekoppeld aan die vestiging.
-- **Eén open WorkShift** per worker; **Verplaats naar hier** / «andere prikklok» verschijnt pas bij aanwezigheidsbewijs op dit punt (verse QR-scan of checkmate-vrijprik). Louter het startscherm (`/cp`, onthouden van een eerdere QR) toont gewoon **Ingeklokt** met de echte prikklok — geen elders-melding. Zonder scan blijft de neutrale hoofdactie **Uitklokken** (zelfde dienst: `presence_clock_point_id` + hop in `location_hops`, geen nieuwe shift). Een ander Clock Point op de **zelfde vestiging** telt als dezelfde plek (`WorkShift::isPresentAtSamePlace` — punten zonder vestiging: zelfde punt-id, of dezelfde naam als vangnet).
+- **Clock Point-lookup** filtert op locatie van het Clock Point (`Worker::canClockAt` /
+  `Worker::scopeClocksAtLocation`): checkmate, punt zonder locatie, overal-vlag van uitvoerder
+  of **invallerteam** (`clocks_all_locations`), of gekoppeld aan die locatie.
+- **Eén open WorkShift** per worker; **Verplaats naar hier** / «andere prikklok» verschijnt pas bij aanwezigheidsbewijs op dit punt (verse QR-scan of checkmate-vrijprik). Louter het startscherm (`/cp`, onthouden van een eerdere QR) toont gewoon **Ingeklokt** met de echte prikklok — geen elders-melding. Zonder scan blijft de neutrale hoofdactie **Uitklokken** (zelfde dienst: `presence_clock_point_id` + hop in `location_hops`, geen nieuwe shift). Een ander Clock Point op de **zelfde locatie** telt als dezelfde plek (`WorkShift::isPresentAtSamePlace` — punten zonder locatie: zelfde punt-id, of dezelfde naam als vangnet).
 - **Thuisgroep (uurrooster):** optioneel `workers.default_unit_id` → unit met `roster_code` (zie §5g.5). Cel-plek `D1/G1` blijft apart.
 - **Licentie:** actieve users + actieve workers **zonder** `user_id` (gekoppeld collega+worker = 1 licentie).
 
@@ -2197,7 +2200,9 @@ Campagnes hebben een **verplichte landing**; `{{promo_url}}` bouwt die URL met `
 - **home**: tenant-logo, locatie/unit-regel, tegels: **Nieuwe melding** (altijd), en — alleen indien
   niet leeg — **Open meldingen**, **Mededelingen**, **Documenten**. **Open meldingen** verdwijnt als
   de categorie **Vroegere meldingen tonen** uit heeft. Voor veldworkers extra: blok met
-  open taken + sign-in.
+  open taken + sign-in. Als uitvoerder werken (melden, checks, metingen, taken) kan alleen op
+  units van locaties waar de uitvoerder mag inklokken (`WorkerDeviceSession::workerCanActOnUnit`
+  → `Worker::canClockAt`); elders bezoekersweergave en melding `not_your_location`.
 - **new** (melden): veld **omschrijving** (verplicht, min 3) + **tot 4 foto's** (`image`, max 10 MB).
   Optioneel voornaam/achternaam/e-mail; verplicht wanneer categorie **én** unit
   `require_reporter_contact` aan staan (alleen anonieme QR-melders — niet voor ingelogde

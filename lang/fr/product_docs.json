@@ -192,13 +192,13 @@
             },
             {
                 "title": "Organisation, sites et personnes",
-                "body": "Les gestionnaires organisent l’entreprise avec des sites, des équipes, des personnes et des unités. Une unité peut être une pièce, un véhicule, une machine ou un autre moyen. Chaque site peut aussi avoir une unité pour l’ensemble du lieu. Un collaborateur peut ajouter, modifier ou désactiver des sites seulement si un administrateur l’autorise dans Paramètres, sous l’organisation. Un collaborateur avec des sites choisis ne voit et ne modifie que les exécutants et les collègues de ces sites. Les chiffres de l’écran d’accueil, les heures supplémentaires, les alarmes, les demandes d’absence, les Clock Points et l’album photo suivent ces mêmes sites. Les signalements, les tâches, le calendrier, l’export et la recherche ne montrent eux aussi que ces sites. Le manque d’effectif sur l’écran d’accueil ne compte que ses sites qui ont un Clock Point. Dans Paramètres, sous l’organisation, un administrateur peut lui permettre de voir aussi la présence des autres sites. Par défaut, il ne voit que les Clock Points de ses sites.",
+                "body": "Les gestionnaires organisent l’entreprise avec des sites, des équipes, des personnes et des unités. Une unité peut être une pièce, un véhicule, une machine ou un autre moyen. Chaque site peut aussi avoir une unité pour l’ensemble du lieu. Un collaborateur peut ajouter, modifier ou désactiver des sites seulement si un administrateur l’autorise dans Paramètres, sous l’organisation. Un collaborateur a soit Tous les sites, soit au moins un site choisi, jamais aucun. Avec des sites choisis, il ne voit et ne modifie que les exécutants et les équipes de ces sites, et ne voit que les collègues de ces sites. Modifier les collègues reste réservé à l’administrateur. Les chiffres de l’écran d’accueil, les heures supplémentaires, les alarmes, les demandes d’absence, les Clock Points et l’album photo suivent ces mêmes sites. Les signalements, les tâches, le calendrier, l’export et la recherche ne montrent eux aussi que ces sites. Le manque d’effectif sur l’écran d’accueil ne compte que ses sites qui ont un Clock Point. Dans Paramètres, sous l’organisation, un administrateur peut lui permettre de voir aussi la présence des autres sites. Par défaut, il ne voit que les Clock Points de ses sites.",
                 "items": [
                     "Gérer les catégories et les sites. Ajouter des unités une à une ou en masse, aussi via CSV. Sous Lieux → Caméras vous voyez toutes les caméras. Filtrez par site. Un clic ouvre les photos de ce local ou de cette pointeuse. Un administrateur peut laisser les collaborateurs voir les images de leurs sites.",
                     "Chercher et gérer les exécutants sous Personnes → Exécutants. Une photo de portrait est facultative.",
                     "Mettre documents et annonces à disposition via le portail. Régler quels sites un exécutant peut utiliser.",
                     "Documents et annonces pour les exécutants sur Clock Point : un fichier personnel, comme un contrat, ou un seul fichier pour toute l'équipe, comme le règlement. Pas sur le portail de signalement, et pas comptés dans le quota de documents du site. Le nouveau contenu reçoit un compteur bleu et place temporairement la tuile sous la carte de connexion ; après ouverture, elle revient en bas. En gestion, filtrez par exécutant, statut ou mot-clé ; 25 par page. Pour chaque élément, vous voyez combien d’exécutants l’ont ouvert et qui, sans date ni heure ; après un nouveau fichier ou un texte modifié, cela recommence.",
-                    "Les équipes volantes peuvent pointer sur tous les sites. Les autres exécutants seulement sur les sites qui leur sont attribués.",
+                    "Les équipes volantes peuvent pointer sur tous les sites. Les autres exécutants seulement sur les sites qui leur sont attribués. Sur le code QR d’une unité, ils ne travaillent aussi comme exécutant que sur ces sites.",
                     "Définir un chef d’équipe, ou modifier une icône, un téléphone, un code ou une clé d’accès, se fait via Modifier."
                 ]
             },
@@ -462,7 +462,7 @@
                 "items": [
                     "Chaque organisation ne voit que ses propres données.",
                     "Un utilisateur ou une clé API d’un client ne peut pas lire ni modifier les données d’un autre client.",
-                    "Les collaborateurs peuvent être limités aux sites qui leur sont attribués."
+                    "Un collaborateur a accès à tous les sites ou à au moins un site attribué. Les exécutants ne travaillent que sur les sites qui leur sont attribués."
                 ]
             },
             {

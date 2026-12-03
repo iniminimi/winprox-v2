@@ -290,7 +290,7 @@
             "slug": "multiple_locations",
             "type": "text",
             "title": "Kan ik meerdere locaties beheren?",
-            "body": "Ja. Onder Plaatsen beheer je Categorieën, Locaties en Units apart. Meerdere locaties en units op één organisatie, met filters. Uitvoerders en collega's kunnen aan locaties gekoppeld worden; Clock Point toont alleen namen op toegewezen locaties (invallerteams overal). Limieten hangen af van uw abonnement.",
+            "body": "Ja. Onder Plaatsen beheer je Categorieën, Locaties en Units apart. Meerdere locaties en units op één organisatie, met filters. Uitvoerders en collega's kunnen aan locaties gekoppeld worden; Clock Point toont alleen namen op toegewezen locaties (invallerteams overal). Limieten hangen af van uw abonnement. Een medewerker heeft Alle locaties of minstens één gekozen locatie, nooit geen. Een uitvoerder werkt op de QR-code van een unit alleen als uitvoerder op de locaties waar hij of zij mag inklokken.",
             "summary": "Meerdere locaties via Plaatsen; uitvoerders/collega's optioneel per locatie; invallerteam overal."
         },
         "dashboard_cards": {
@@ -388,7 +388,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "Hoe beperk ik uitvoerders tot bepaalde locaties?",
-            "body": "Onder Personen → Teams bewerkt u een uitvoerder of importeert u met de kolom location_names (komma-gescheiden namen). Kies «Overal inklokken (ook nieuwe locaties)» of minstens één locatie. In de import betekent een lege location_names overal inklokken. Voor invallers of vlinders: vink bij het team **Mag overal inklokken** aan. Zoek en filter grote lijsten via Personen → Uitvoerders.",
+            "body": "Onder Personen → Teams bewerkt u een uitvoerder of importeert u met de kolom location_names (komma-gescheiden namen). Kies «Overal inklokken (ook nieuwe locaties)» of minstens één locatie. In de import betekent een lege location_names overal inklokken. Voor invallers of vlinders: vink bij het team **Mag overal inklokken** aan. Zoek en filter grote lijsten via Personen → Uitvoerders. Dezelfde locaties gelden op de QR-code van een unit: op units van andere locaties ziet de uitvoerder wat een bezoeker ziet.",
             "summary": "Locaties per uitvoerder in Teams; import location_names; invallerteam = overal; zoeken via Uitvoerders."
         },
         "time_absence": {

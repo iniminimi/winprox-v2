@@ -286,7 +286,7 @@
             "slug": "multiple_locations",
             "type": "text",
             "title": "Puis-je gérer plusieurs sites ?",
-            "body": "Oui. Sous Lieux vous gérez Catégories, Sites et Units séparément. Plusieurs sites et units sur une organisation, avec filtres. Exécutants et collègues peuvent être liés à des sites ; Clock Point n'affiche les noms que sur les sites assignés (équipes volantes partout). Limites selon l'abonnement.",
+            "body": "Oui. Sous Lieux vous gérez Catégories, Sites et Units séparément. Plusieurs sites et units sur une organisation, avec filtres. Exécutants et collègues peuvent être liés à des sites ; Clock Point n'affiche les noms que sur les sites assignés (équipes volantes partout). Limites selon l'abonnement. Un collaborateur a Tous les sites ou au moins un site choisi, jamais aucun. Sur le code QR d’une unité, un exécutant ne travaille comme exécutant que sur les sites où il peut pointer.",
             "summary": "Plusieurs sites via Lieux ; exécutants/collègues optionnel par site ; volant partout."
         },
         "dashboard_cards": {
@@ -384,7 +384,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "Comment limiter les exécutants à certains sites ?",
-            "body": "Sous Personnes → Équipes, modifiez un exécutant ou importez avec la colonne location_names (noms séparés par des virgules). Choisissez «Pointer partout (y compris les nouveaux sites)» ou au moins un site. Dans l’import, location_names vide = partout. Pour volants : **Peut pointer partout** sur l'équipe. Recherchez les grandes listes via Personnes → Exécutants.",
+            "body": "Sous Personnes → Équipes, modifiez un exécutant ou importez avec la colonne location_names (noms séparés par des virgules). Choisissez «Pointer partout (y compris les nouveaux sites)» ou au moins un site. Dans l’import, location_names vide = partout. Pour volants : **Peut pointer partout** sur l'équipe. Recherchez les grandes listes via Personnes → Exécutants. Les mêmes sites s’appliquent au code QR d’une unité : sur les unités d’autres sites, l’exécutant voit ce que voit un visiteur.",
             "summary": "Sites par exécutant dans Équipes ; import location_names ; volant = partout ; recherche Exécutants."
         },
         "time_absence": {
