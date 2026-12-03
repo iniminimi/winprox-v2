@@ -123,6 +123,14 @@ class ConfirmClockDisplayClaimAction
 
             $this->syncScreen->linked($freshPoint);
 
+            // Hetzelfde toestel elders (ander Clock Point of lokaal) vervalt.
+            app(\App\Actions\Screens\ReleaseOtherDisplayLinksAction::class)->handle(
+                $locked->device_hint,
+                $tenantId,
+                $actorUserId,
+                keepClockPoint: $freshPoint,
+            );
+
             return $locked;
         });
     }

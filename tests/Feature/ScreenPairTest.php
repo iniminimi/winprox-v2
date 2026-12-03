@@ -371,3 +371,53 @@ it('toont serienummer naast de mac en de gekoppelde camera', function () {
         ->assertSee('SN-CAMERA-1')
         ->assertSee(__('screen.linked.camera'));
 });
+
+it('geeft een oude koppeling van hetzelfde toestel vrij bij opnieuw koppelen', function () {
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    seedTenantPastOnboarding($tenant);
+    Tenancy::actAs($tenant->id);
+
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+    ]);
+    $point = \App\Models\ClockPoint::factory()->forLocation($location)->create();
+
+    // Eerst bij het lokaal.
+    $code = app(IssueScreenPairingCodeAction::class)->handle($unit, (int) $tenant->id, (int) $admin->id);
+    $screenToken = $this->postJson(route('api.v1.time.clock-displays.claim'), [
+        'code' => $code,
+        'device_hint' => '7C:4F:AD:1F:6C:E8',
+    ])->assertCreated()->json('claim_token');
+    app(ConfirmScreenClaimAction::class)->handle(
+        ScreenClaim::query()->where('claim_token', $screenToken)->first(),
+        (int) $tenant->id,
+        (int) $admin->id,
+    );
+    expect($unit->fresh()->screen->isLinked())->toBeTrue();
+
+    // Daarna hetzelfde toestel bij het Clock Point: het lokaal laat los.
+    $pointCode = app(\App\Actions\Time\IssueClockDisplayPairingCodeAction::class)->handle($point, (int) $tenant->id, null);
+    $claim = app(\App\Actions\Time\SubmitClockDisplayClaimAction::class)->handle($pointCode, '7C4FAD1F6CE8', null);
+    app(\App\Actions\Time\ConfirmClockDisplayClaimAction::class)->handle($claim, (int) $tenant->id, (int) $admin->id);
+
+    expect($unit->fresh()->screen->isLinked())->toBeFalse()
+        ->and($point->fresh()->hasLinkedDisplay())->toBeTrue();
+
+    // En terug naar het lokaal: het Clock Point laat los, zijn instellingen tonen niet meer.
+    $code = app(IssueScreenPairingCodeAction::class)->handle($unit, (int) $tenant->id, (int) $admin->id);
+    $screenToken = $this->postJson(route('api.v1.time.clock-displays.claim'), [
+        'code' => $code,
+        'device_hint' => '7C4FAD1F6CE8',
+    ])->assertCreated()->json('claim_token');
+    app(ConfirmScreenClaimAction::class)->handle(
+        ScreenClaim::query()->where('claim_token', $screenToken)->first(),
+        (int) $tenant->id,
+        (int) $admin->id,
+    );
+
+    expect($unit->fresh()->screen->isLinked())->toBeTrue()
+        ->and($point->fresh()->hasLinkedDisplay())->toBeFalse();
+});

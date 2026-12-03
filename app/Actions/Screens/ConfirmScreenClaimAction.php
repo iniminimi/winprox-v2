@@ -65,6 +65,14 @@ class ConfirmScreenClaimAction
                 'pairing_expires_at' => null,
             ]);
 
+            // Hetzelfde toestel elders (Clock Point of ander lokaal) vervalt.
+            app(ReleaseOtherDisplayLinksAction::class)->handle(
+                $locked->device_hint,
+                $tenantId,
+                $actorUserId,
+                keepScreen: $screen,
+            );
+
             $locked->update([
                 'status' => ScreenClaimStatus::Confirmed,
                 'issued_token' => $plain,
