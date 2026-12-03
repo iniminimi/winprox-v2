@@ -276,11 +276,9 @@
                         'serial' => $cameraSerial,
                         'mac' => $point->boxCamera->device_hint,
                     ])
-                    @if ($point->boxCamera->last_seen_at)
-                        <p class="wp-issue-card-meta">
-                            {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at->diffForHumans() }}
-                        </p>
-                    @endif
+                    <p class="wp-issue-card-meta">
+                        {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at?->diffForHumans() ?? __('time.clock_displays.linked.last_seen_never') }}
+                    </p>
                     @can('update', $point->boxCamera)
                         <div class="wp-cluster">
                             <button type="button" class="btn btn--surface btn--sm" wire:click="$set('confirmReplaceCamera', true)">
@@ -288,6 +286,10 @@
                             </button>
                         </div>
                     @endcan
+                @elseif ($point->boxCamera)
+                    {{-- Camera vervangen: de oude is los, de nieuwe is nog niet ingeschreven. --}}
+                    <p class="wp-issue-card-meta">{{ __('time.clock_displays.linked.camera') }}</p>
+                    <p class="wp-issue-card-meta">{{ __('time.clock_displays.linked.camera_waiting') }}</p>
                 @endif
                 <p class="wp-issue-card-meta">
                     {{ __('time.clock_displays.linked.paired_at') }}: {{ $point->display_paired_at?->format('d/m/Y H:i') }}
@@ -408,7 +410,12 @@
                 <ol class="wp-muted wp-text-sm">
                     <li>{{ __('time.clock_displays.replace_camera_modal.step_unlink') }}</li>
                     <li>{{ __('time.clock_displays.replace_camera_modal.step_power') }}</li>
-                    <li>{{ __('time.clock_displays.replace_camera_modal.step_status') }}</li>
+                    <li>
+                        {{ __('time.clock_displays.replace_camera_modal.step_status') }}
+                        @if (auth()->user()?->is_superuser)
+                            {{ __('time.clock_displays.replace_camera_modal.step_status_platform') }}
+                        @endif
+                    </li>
                 </ol>
                 <div class="wp-cluster">
                     <button type="button" class="btn btn--surface" wire:click="$set('confirmReplaceCamera', false)">{{ __('common.button.cancel') }}</button>

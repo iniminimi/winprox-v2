@@ -346,7 +346,9 @@
             "serial": "Seriennummer",
             "mac": "MAC",
             "camera": "Kamera",
-            "replace_camera": "Kamera ersetzen"
+            "replace_camera": "Kamera ersetzen",
+            "camera_waiting": "Wartet auf eine neue Kamera. Schalten Sie sie in der Box ein.",
+            "last_seen_never": "noch nicht"
         },
         "code": {
             "title": "Kopplungscode",
@@ -446,7 +448,8 @@
             "body": "Verwenden Sie dies, wenn die Kamera in der Box defekt ist oder ersetzt wird. Der Bildschirm bleibt verknüpft.",
             "step_unlink": "Die aktuelle Kamera wird getrennt und kann keine Fotos mehr senden.",
             "step_power": "Schalten Sie danach die neue Kamera in der Box ein. Der Bildschirm gibt ihr automatisch WLAN und ein Ticket.",
-            "step_status": "Verfolgen Sie den Status unter Plattform > Geräte.",
+            "step_status": "Verfolgen Sie den Status bei der Kamera auf dieser Seite. Sobald die neue Kamera angemeldet ist, steht dort, wann sie zuletzt gesehen wurde.",
+            "step_status_platform": "Superuser sehen die Kamera auch unter Plattform > Geräte.",
             "confirm": "Kamera trennen"
         }
     },

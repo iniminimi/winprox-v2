@@ -346,7 +346,9 @@
             "serial": "Numero di serie",
             "mac": "MAC",
             "camera": "Telecamera",
-            "replace_camera": "Sostituisci fotocamera"
+            "replace_camera": "Sostituisci fotocamera",
+            "camera_waiting": "In attesa di una nuova fotocamera. Accendila nella scatola.",
+            "last_seen_never": "non ancora"
         },
         "code": {
             "title": "Codice di collegamento",
@@ -446,7 +448,8 @@
             "body": "Usalo quando la fotocamera nella scatola è guasta o viene sostituita. Lo schermo resta collegato.",
             "step_unlink": "La fotocamera attuale viene scollegata e non può più inviare foto.",
             "step_power": "Poi accendi la nuova fotocamera nella scatola. Lo schermo le dà automaticamente il wifi e un ticket.",
-            "step_status": "Segui lo stato in Piattaforma > Dispositivi.",
+            "step_status": "Segui lo stato della fotocamera in questa pagina. Appena la nuova fotocamera è registrata, vedi quando è stata vista l'ultima volta.",
+            "step_status_platform": "I superuser vedono la fotocamera anche in Piattaforma > Dispositivi.",
             "confirm": "Scollega fotocamera"
         }
     },

@@ -306,10 +306,15 @@ it('vervangt de camera vanaf het clock point: camera los, scherm blijft, scherm 
     Livewire::actingAs($admin)
         ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
         ->assertSee(__('time.clock_displays.linked.replace_camera'))
+        ->assertSee(__('time.clock_displays.linked.last_seen'))
         ->set('confirmReplaceCamera', true)
         ->assertSee(__('time.clock_displays.replace_camera_modal.title'))
+        ->assertSee(__('time.clock_displays.replace_camera_modal.step_status'))
+        // Platform > Toestellen ziet alleen een superuser.
+        ->assertDontSee(__('time.clock_displays.replace_camera_modal.step_status_platform'))
         ->call('replaceCamera')
-        ->assertSet('confirmReplaceCamera', false);
+        ->assertSet('confirmReplaceCamera', false)
+        ->assertSee(__('time.clock_displays.linked.camera_waiting'));
 
     expect($camera->fresh()->isLinked())->toBeFalse()
         ->and($point->fresh()->hasLinkedDisplay())->toBeTrue()
@@ -319,4 +324,23 @@ it('vervangt de camera vanaf het clock point: camera los, scherm blijft, scherm 
     // Het scherm geeft de nieuwe camera weer wifi en een ticket.
     expect($this->getJson(route('api.v1.time.clock-displays.ping'), ['X-WinProx-Clock-Key' => $token])
         ->assertOk()->json('camera_share'))->toBeTrue();
+
+    // De nieuwe camera schrijft zich in: de pagina toont haar met "laatst gezien".
+    $pair = cameraKeypair();
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $pair['public'],
+    ], ['X-WinProx-Clock-Key' => $token])->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $pair['public'],
+        'signature' => cameraSign($pair, 'winprox-enroll:'.$ticket),
+        'mac' => 'E0:72:A1:FB:4A:E5',
+    ])->assertOk();
+
+    Tenancy::actAs($tenant->id);
+    expect($camera->fresh()->isLinked())->toBeTrue();
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertDontSee(__('time.clock_displays.linked.camera_waiting'))
+        ->assertSee(__('time.clock_displays.linked.last_seen').': '.now()->diffForHumans());
 });

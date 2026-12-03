@@ -346,7 +346,9 @@
             "serial": "Serial number",
             "mac": "MAC",
             "camera": "Camera",
-            "replace_camera": "Replace camera"
+            "replace_camera": "Replace camera",
+            "camera_waiting": "Waiting for a new camera. Power it on in the box.",
+            "last_seen_never": "not yet"
         },
         "code": {
             "title": "Pairing code",
@@ -446,7 +448,8 @@
             "body": "Use this when the camera in the box is broken or being replaced. The display stays linked.",
             "step_unlink": "The current camera is unlinked and can no longer send photos.",
             "step_power": "Then power on the new camera in the box. The display gives it Wi-Fi and a ticket automatically.",
-            "step_status": "Follow the status in Platform > Devices.",
+            "step_status": "Follow the status at the camera on this page. Once the new camera is enrolled, it shows when it was last seen.",
+            "step_status_platform": "Superusers also see the camera in Platform > Devices.",
             "confirm": "Unlink camera"
         }
     },

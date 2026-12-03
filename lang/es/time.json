@@ -346,7 +346,9 @@
             "serial": "Número de serie",
             "mac": "MAC",
             "camera": "Cámara",
-            "replace_camera": "Sustituir cámara"
+            "replace_camera": "Sustituir cámara",
+            "camera_waiting": "Esperando una cámara nueva. Enciéndela en la caja.",
+            "last_seen_never": "todavía no"
         },
         "code": {
             "title": "Código de vinculación",
@@ -446,7 +448,8 @@
             "body": "Úsalo cuando la cámara de la caja esté averiada o se sustituya. La pantalla sigue vinculada.",
             "step_unlink": "La cámara actual se desvincula y ya no puede enviar fotos.",
             "step_power": "Después enciende la nueva cámara en la caja. La pantalla le da wifi y un ticket automáticamente.",
-            "step_status": "Sigue el estado en Plataforma > Dispositivos.",
+            "step_status": "Sigue el estado de la cámara en esta página. En cuanto la nueva cámara esté registrada, verás cuándo se vio por última vez.",
+            "step_status_platform": "Los superusuarios también ven la cámara en Plataforma > Dispositivos.",
             "confirm": "Desvincular cámara"
         }
     },
