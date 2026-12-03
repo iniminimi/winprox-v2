@@ -52,6 +52,7 @@
         "flash_progress": "Flashen läuft: Teil :step von :steps, :percent %",
         "flash_ok": "Flashen von Gerät :type, :mac ist gelungen.",
         "flash_failed": "Flashen von Gerät :type, :mac ist fehlgeschlagen.",
+        "flash_not_in_inventory": "Kein Gerät mit MAC :mac im Bestand. Tragen Sie diese MAC beim richtigen Gerät ein.",
         "flash_none": "Kein Gerät dieses Typs am USB-Anschluss gefunden.",
         "flash_ambiguous": "Mehr als ein Gerät dieses Typs hängt an USB. Lassen Sie nur eines angeschlossen.",
         "flash_unavailable": "Flashen geht nur an dem Computer, an dem das Gerät hängt.",
@@ -118,6 +119,7 @@
         "camera_arm_failed": "Die Kamera hat kein Foto geliefert. Prüfen Sie, ob sie im WLAN ist.",
         "camera_status_waiting": "Im WLAN, wartet auf Kopplung",
         "camera_status_never_seen": "Noch nie gesehen",
+        "camera_status_flashed": "Geflasht am :time",
         "camera_offline_since": "offline seit :time (:ago)"
     },
     "fields": {

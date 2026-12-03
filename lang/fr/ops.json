@@ -52,6 +52,7 @@
         "flash_progress": "Flashage en cours : partie :step sur :steps, :percent %",
         "flash_ok": "Le flash de l’appareil :type, :mac a réussi.",
         "flash_failed": "Le flash de l’appareil :type, :mac a échoué.",
+        "flash_not_in_inventory": "Aucun appareil avec l’adresse MAC :mac dans l’inventaire. Indiquez cette MAC sur le bon appareil.",
         "flash_none": "Aucun appareil de ce type trouvé sur le port USB.",
         "flash_ambiguous": "Plus d'un appareil de ce type est branché en USB. N'en laissez qu'un seul.",
         "flash_unavailable": "Le flash ne fonctionne que sur l’ordinateur où l’appareil est branché.",
@@ -118,6 +119,7 @@
         "camera_arm_failed": "La caméra n’a pas renvoyé de photo. Vérifiez qu’elle est sur le réseau Wi-Fi.",
         "camera_status_waiting": "Sur le Wi-Fi, en attente d'association",
         "camera_status_never_seen": "Jamais vue",
+        "camera_status_flashed": "Flashé le :time",
         "camera_offline_since": "hors ligne depuis :time (:ago)"
     },
     "fields": {

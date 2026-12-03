@@ -10,7 +10,9 @@ use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
 use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Ops\RequestCameraCardAction;
+use App\Actions\Ops\RecordHardwareDeviceFlashAction;
 use App\Actions\Ops\RequestCameraTestAction;
+use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
 use App\Actions\Ops\ListCameraPhotoUsageAction;
@@ -35,6 +37,7 @@ use App\Models\HardwareDevice;
 use App\Models\OpsPortal;
 use App\Models\Tenant;
 use App\Support\Ops\HardwareMac;
+use App\Support\Ops\UsbClockBridge;
 use App\Support\Qr\QrSvg;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use InvalidArgumentException;
@@ -278,6 +281,33 @@ class Devices extends Component
         $this->flashMessage = null;
     }
 
+    /**
+     * De pagina flashte via de lokale USB-brug (127.0.0.1): die schrijft in de lokale
+     * databank. Hier zetten we de flash op het inventarisitem van deze omgeving.
+     */
+    public function recordLocalFlash(string $mac, string $board, RecordHardwareDeviceFlashAction $record): void
+    {
+        $this->authorize('flash', HardwareDevice::class);
+        $normalized = HardwareMac::normalize($mac);
+        if (! in_array($board, UsbClockBridge::BOARDS, true) || ! HardwareMac::isValid($normalized)) {
+            return;
+        }
+
+        $device = $record->handle((string) $normalized, $board, true, (int) auth()->id());
+        $this->warnIfNotInInventory($device !== null, (string) HardwareMac::formatForDisplay($normalized));
+    }
+
+    /** Geen toestel met de MAC die esptool las: dan klopt de MAC in de inventaris niet. */
+    private function warnIfNotInInventory(bool $found, string $macDisplay): void
+    {
+        if ($found) {
+            return;
+        }
+
+        $this->flashMessage = trim((string) $this->flashMessage.' '.__('ops.devices.flash_not_in_inventory', ['mac' => $macDisplay]));
+        $this->flashType = 'error';
+    }
+
     public function cancelFlash(): void
     {
         $this->showFlashConfirm = false;
@@ -285,7 +315,7 @@ class Devices extends Component
         $this->flashBoard = '';
     }
 
-    public function confirmFlash(FlashUsbClockAction $flash): void
+    public function confirmFlash(FlashUsbClockAction $flash, ResolveHardwareDeviceByMacAction $byMac): void
     {
         $this->authorize('flash', HardwareDevice::class);
         if (! $this->showFlashConfirm || $this->flashExpectedMac === '' || $this->flashBoard === '') {
@@ -306,6 +336,7 @@ class Devices extends Component
         if ($result->status === 'ok') {
             $this->flashMessage = __('ops.devices.flash_ok', ['type' => $type, 'mac' => $mac]);
             $this->flashType = 'success';
+            $this->warnIfNotInInventory($byMac->handle($result->mac) !== null, $mac);
 
             return;
         }

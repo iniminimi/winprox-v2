@@ -52,6 +52,7 @@
         "flash_progress": "Flash in corso: parte :step di :steps, :percent %",
         "flash_ok": "Il flash del dispositivo :type, :mac è riuscito.",
         "flash_failed": "Il flash del dispositivo :type, :mac non è riuscito.",
+        "flash_not_in_inventory": "Nessun dispositivo con MAC :mac nell’inventario. Imposta questo MAC sul dispositivo giusto.",
         "flash_none": "Nessun dispositivo di questo tipo trovato sulla porta USB.",
         "flash_ambiguous": "C'è più di un dispositivo di questo tipo collegato via USB. Lasciane collegato solo uno.",
         "flash_unavailable": "Il flash funziona solo sul computer a cui il dispositivo è collegato.",
@@ -118,6 +119,7 @@
         "camera_arm_failed": "La telecamera non ha restituito una foto. Controllate che sia sulla rete Wi-Fi.",
         "camera_status_waiting": "Sul Wi-Fi, in attesa di collegamento",
         "camera_status_never_seen": "Mai vista",
+        "camera_status_flashed": "Flashato il :time",
         "camera_offline_since": "offline da :time (:ago)"
     },
     "fields": {

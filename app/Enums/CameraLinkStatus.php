@@ -13,6 +13,8 @@ enum CameraLinkStatus: string
     case Waiting = 'waiting';
     /** Ooit gezien, nu stil. */
     case Offline = 'offline';
+    /** Via USB geflasht, maar nog nooit online geweest. */
+    case Flashed = 'flashed';
     /** Nog nooit iets van gehoord. */
     case NeverSeen = 'never_seen';
 
@@ -21,7 +23,7 @@ enum CameraLinkStatus: string
         return match ($this) {
             self::Linked => 'done',
             self::Waiting => 'progress',
-            self::Offline, self::NeverSeen => 'closed',
+            self::Offline, self::Flashed, self::NeverSeen => 'closed',
         };
     }
 }

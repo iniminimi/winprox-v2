@@ -26,7 +26,7 @@ final class ResolveCameraStatusesAction
 
     /**
      * @param  iterable<int, HardwareDevice>  $devices
-     * @return array<int, array{status: CameraLinkStatus, camera_id: ?string, last_seen: ?CarbonInterface, place: ?string, tenant: ?string}>
+     * @return array<int, array{status: CameraLinkStatus, camera_id: ?string, last_seen: ?CarbonInterface, flashed_at: ?CarbonInterface, place: ?string, tenant: ?string}>
      */
     public function handle(iterable $devices): array
     {
@@ -73,6 +73,7 @@ final class ResolveCameraStatusesAction
                 $recent && $isLinked => CameraLinkStatus::Linked,
                 $recent => CameraLinkStatus::Waiting,
                 $lastSeen !== null => CameraLinkStatus::Offline,
+                $device->flashed_at !== null => CameraLinkStatus::Flashed,
                 default => CameraLinkStatus::NeverSeen,
             };
 
@@ -80,6 +81,7 @@ final class ResolveCameraStatusesAction
                 'status' => $status,
                 'camera_id' => $camera?->shortId(),
                 'last_seen' => $lastSeen,
+                'flashed_at' => $device->flashed_at,
                 'place' => $isLinked ? ($camera->clockPoint?->name ?? $camera->unit?->name) : null,
                 'tenant' => $isLinked ? $camera->tenant?->name : null,
             ];

@@ -115,6 +115,7 @@ it('vraagt bevestiging en flasht het klokscherm aan usb', function () {
     expect($fake->flashCalls)->toBe(1)
         ->and($fake->flashedBoard)->toBe('d1')
         ->and($device->fresh()->events()->where('event_type', 'flashed')->count())->toBe(1)
+        ->and($device->fresh()->flashed_at)->not->toBeNull()
         ->and(AuditLog::query()->where('action', 'hardware_device.flashed')->count())->toBe(1);
 });
 
@@ -231,4 +232,55 @@ it('geeft de voortgang van het flashen aan deze computer', function () {
     $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.9'])
         ->postJson('/platform/usb-flash/progress', [], ['Origin' => 'https://winprox.app'])
         ->assertForbidden();
+});
+
+it('zet geflasht op het toestel na een flash via de lokale brug', function () {
+    $super = opsSuperuser();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-FLASH-1',
+        'mac' => '68EE8F4F5748',
+        'last_seen_at' => null,
+    ]);
+
+    // Voor de flash: nog nooit gezien.
+    Livewire::actingAs($super)
+        ->test(\App\Livewire\Platform\CameraWifiStatus::class, ['deviceId' => $camera->id])
+        ->assertSee(__('ops.devices.camera_status_never_seen'));
+
+    $this->travelTo(now()->setTime(19, 45));
+    Livewire::actingAs($super)
+        ->test(Devices::class)
+        ->call('recordLocalFlash', '68EE8F4F5748', 'cam')
+        ->assertDontSee(__('ops.devices.flash_not_in_inventory', ['mac' => '68:EE:8F:4F:57:48']));
+
+    $camera->refresh();
+    expect($camera->flashed_at)->not->toBeNull()
+        ->and($camera->events()->where('event_type', 'flashed')->count())->toBe(1)
+        ->and(AuditLog::query()->where('action', 'hardware_device.flashed')->where('model_id', $camera->id)->exists())->toBeTrue();
+
+    Livewire::actingAs($super)
+        ->test(\App\Livewire\Platform\CameraWifiStatus::class, ['deviceId' => $camera->id])
+        ->assertSee(__('ops.devices.camera_status_flashed', [
+            'time' => $camera->flashed_at->timezone(config('app.timezone'))->format('d/m/Y H:i'),
+        ]))
+        ->assertDontSee(__('ops.devices.camera_status_never_seen'));
+});
+
+it('zegt na een flash dat de mac niet in de inventaris staat', function () {
+    $super = opsSuperuser();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-FLASH-2',
+        'mac' => 'C156357618DE',
+    ]);
+
+    Livewire::actingAs($super)
+        ->test(Devices::class)
+        ->set('flashMessage', __('ops.devices.flash_ok', ['type' => 'CAM OV3660', 'mac' => '68:EE:8F:4F:57:48']))
+        ->call('recordLocalFlash', '68EE8F4F5748', 'cam')
+        ->assertSet('flashType', 'error')
+        ->assertSee(__('ops.devices.flash_not_in_inventory', ['mac' => '68:EE:8F:4F:57:48']));
+
+    expect($camera->fresh()->flashed_at)->toBeNull();
 });

@@ -449,9 +449,13 @@
                 try {
                     const data = await this.post(this.runUrl, { mac: this.raw, board: this.board });
                     this.raw = '';
-                    this.$wire.set('flashMessage', data.message);
-                    this.$wire.set('flashType', data.status === 'ok' ? 'success' : 'error');
-                    this.$wire.set('showFlashConfirm', false);
+                    await this.$wire.set('flashMessage', data.message);
+                    await this.$wire.set('flashType', data.status === 'ok' ? 'success' : 'error');
+                    await this.$wire.set('showFlashConfirm', false);
+                    // De brug schrijft lokaal: zet "geflasht" ook op het toestel van deze omgeving.
+                    if (data.status === 'ok' && data.raw) {
+                        await this.$wire.recordLocalFlash(data.raw, this.board);
+                    }
                 } catch (e) {
                     await this.$wire.confirmFlash();
                 } finally {

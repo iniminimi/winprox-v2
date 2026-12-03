@@ -52,6 +52,7 @@
         "flash_progress": "Bezig met flashen: deel :step van :steps, :percent %",
         "flash_ok": "Flashen van toestel :type, :mac is gelukt.",
         "flash_failed": "Flashen van toestel :type, :mac is mislukt.",
+        "flash_not_in_inventory": "Er staat geen toestel met MAC :mac in de inventaris. Zet die MAC bij het juiste toestel.",
         "flash_none": "Geen toestel van dit type gevonden aan de USB-poort.",
         "flash_ambiguous": "Er hangt meer dan één toestel van dit type aan USB. Laat er één aangesloten.",
         "flash_unavailable": "Flashen kan alleen op de computer waar het toestel aan USB hangt.",
@@ -118,6 +119,7 @@
         "camera_arm_failed": "De camera gaf geen foto. Kijk of ze op het wifi-netwerk zit.",
         "camera_status_waiting": "Op wifi, wacht op koppeling",
         "camera_status_never_seen": "Nog nooit gezien",
+        "camera_status_flashed": "Geflasht op :time",
         "camera_offline_since": "offline sinds :time (:ago)"
     },
     "fields": {

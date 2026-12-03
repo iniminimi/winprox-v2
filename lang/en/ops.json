@@ -52,6 +52,7 @@
         "flash_progress": "Flashing: part :step of :steps, :percent %",
         "flash_ok": "Flashing device :type, :mac succeeded.",
         "flash_failed": "Flashing device :type, :mac failed.",
+        "flash_not_in_inventory": "No device with MAC :mac is in the inventory. Set this MAC on the right device.",
         "flash_none": "No device of this type found on the USB port.",
         "flash_ambiguous": "More than one device of this type is connected over USB. Leave only one connected.",
         "flash_unavailable": "Flashing only works on the computer the device is plugged into.",
@@ -118,6 +119,7 @@
         "camera_arm_failed": "The camera did not return a photo. Check that it is on the Wi-Fi network.",
         "camera_status_waiting": "On Wi-Fi, waiting to be linked",
         "camera_status_never_seen": "Never seen",
+        "camera_status_flashed": "Flashed on :time",
         "camera_offline_since": "offline since :time (:ago)"
     },
     "fields": {

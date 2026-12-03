@@ -2,7 +2,9 @@
 <div wire:poll.5s.visible class="wp-cluster wp-cluster--wrap">
     @if ($state)
         <span class="wp-pill wp-pill--xs wp-pill--{{ $state['status']->pill() }}">
-            {{ __('ops.devices.camera_status_'.$state['status']->value) }}
+            {{ __('ops.devices.camera_status_'.$state['status']->value, [
+                'time' => $state['flashed_at']?->timezone(config('app.timezone'))->format('d/m/Y H:i') ?? '',
+            ]) }}
         </span>
         @php
             $parts = array_filter([$state['camera_id'], $state['place'], $state['tenant']]);
