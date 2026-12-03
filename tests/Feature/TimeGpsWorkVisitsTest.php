@@ -34,55 +34,6 @@ use Illuminate\Support\Facades\Queue;
 
 afterEach(fn () => Tenancy::forget());
 
-function gpsVisitContext(bool $ciao = false): array
-{
-    $attrs = [
-        'has_time_module' => true,
-        'time_gps_visits' => true,
-        'time_gps_visit_radius_meters' => 250,
-    ];
-    if ($ciao) {
-        $attrs = array_merge($attrs, [
-            'presence_compliance_enabled' => true,
-            'presence_compliance_scope' => PresenceComplianceScope::CiaoCleaning->value,
-            'enterprise_number' => '0123456789',
-            'presence_rsz_client_id' => 'test-client',
-            'presence_rsz_private_key' => "-----BEGIN PRIVATE KEY-----\nMIIEowIBAAKCAQEA0Z3VS5JJcds3xfn/ygWyF7PtvEj7pK8P0qK9nF0=\n-----END PRIVATE KEY-----",
-        ]);
-    }
-    $tenant = Tenant::factory()->create($attrs);
-    Tenancy::actAs($tenant->id);
-
-    $location = Location::factory()->create([
-        'tenant_id' => $tenant->id,
-        'street' => 'Teststraat',
-        'house_number' => '1',
-        'postal_code' => '1000',
-        'city' => 'Brussel',
-        'contractual_relationship_reference' => $ciao ? '1Y1003SQ5VSSZ' : null,
-    ]);
-    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
-    $clockPoint = ClockPoint::factory()->create([
-        'tenant_id' => $tenant->id,
-        'location_id' => $location->id,
-    ]);
-    $worker = Worker::factory()->create([
-        'tenant_id' => $tenant->id,
-        'internal_team_id' => $team->id,
-        'ssin' => $ciao ? '90010100123' : null,
-    ]);
-    $unit = Unit::factory()->create([
-        'tenant_id' => $tenant->id,
-        'location_id' => $location->id,
-        'latitude' => 51.05,
-        'longitude' => 3.73,
-        'is_active' => true,
-        'name' => 'Gebouw A',
-    ]);
-
-    return [$tenant, $worker, $clockPoint, $location, $unit];
-}
-
 it('opent een dienst zonder WorkVisit en zonder GPS-gate', function () {
     [$tenant, $worker, $clockPoint] = gpsVisitContext();
 

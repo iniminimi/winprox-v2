@@ -148,18 +148,6 @@ it('toont geen briefing op backoffice', function () {
         ->assertDontSee(__('team.briefing'), false);
 });
 
-/**
- * @return array{0: Tenant, 1: User}
- */
-function tenantWithAdmin(): array
-{
-    $tenant = Tenant::factory()->create(['name' => 'Acme NV']);
-    Tenancy::actAs($tenant->id);
-    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
-
-    return [$tenant, $admin];
-}
-
 // --- Collega-gebruikers (admin) -------------------------------------------
 
 it('stelt een sterk wachtwoord voor bij een nieuwe gebruiker', function () {

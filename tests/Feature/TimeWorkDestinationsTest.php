@@ -23,17 +23,6 @@ use Livewire\Livewire;
 
 afterEach(fn () => Tenancy::forget());
 
-function ensureTestEncryptionKey(): void
-{
-    if (filled((string) config('app.key'))) {
-        return;
-    }
-
-    $raw = str_repeat('w', 32);
-    config(['app.key' => 'base64:'.base64_encode($raw)]);
-    app()->instance('encrypter', new Encrypter($raw, (string) config('app.cipher')));
-}
-
 function workDestTodayTask(array $ctx, Unit $unit, Location $location, array $taskAttrs = []): Task
 {
     [$tenant, $worker] = $ctx;

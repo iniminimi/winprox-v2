@@ -30,11 +30,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 
-function opsSuperuser(): User
-{
-    return User::factory()->superuser()->create();
-}
-
 function opsTenantWithPoint(): array
 {
     $tenant = Tenant::factory()->create(['has_time_module' => true]);

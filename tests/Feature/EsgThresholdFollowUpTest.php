@@ -20,45 +20,6 @@ use App\Models\WebhookEndpoint;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 
-/**
- * @return array{
- *     tenant: Tenant,
- *     location: Location,
- *     unit: Unit,
- *     indicator: EsgIndicator,
- *     issue: Issue,
- *     task: Task,
- *     team: InternalTeam,
- * }
- */
-function esgThresholdFixture(float $thresholdMax = 100.0): array
-{
-    $tenant = Tenant::factory()->create(['has_esg_module' => true]);
-    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
-    $location = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Blok A']);
-    $unit = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $location->id, 'name' => 'Gasmeter']);
-    $indicator = EsgIndicator::factory()->numeric('m3')->create([
-        'tenant_id' => $tenant->id,
-        'name' => 'Gas m3',
-        'thresholds' => ['min' => 0, 'max' => $thresholdMax],
-    ]);
-    $issue = Issue::factory()->create([
-        'tenant_id' => $tenant->id,
-        'location_id' => $location->id,
-        'unit_id' => $unit->id,
-        'esg_indicator_id' => $indicator->id,
-        'is_recurring' => true,
-        'approved_at' => now(),
-    ]);
-    $task = Task::factory()->create([
-        'tenant_id' => $tenant->id,
-        'issue_id' => $issue->id,
-        'internal_team_id' => $team->id,
-    ]);
-
-    return compact('tenant', 'location', 'unit', 'indicator', 'issue', 'task', 'team');
-}
-
 it('maakt een opvolgtaak bij een meting buiten drempel', function () {
     $fixture = esgThresholdFixture();
 

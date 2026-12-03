@@ -14,13 +14,6 @@ use App\Models\User;
 use App\Support\Ops\UsbClockBridge;
 use Livewire\Livewire;
 
-if (! function_exists('opsSuperuser')) {
-    function opsSuperuser(): User
-    {
-        return User::factory()->superuser()->create();
-    }
-}
-
 class FakeUsbClockBridge extends UsbClockBridge
 {
     public int $flashCalls = 0;

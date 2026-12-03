@@ -10,6 +10,22 @@ use App\Models\Screen;
 use App\Models\Tenant;
 use App\Models\Unit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Actions\Marketing\CreatePromoCampaignAction;
+use App\Actions\Marketing\CreatePromoRecipientAction;
+use App\Actions\Marketing\UpdatePromoCampaignAction;
+use App\Data\Marketing\UpdatePromoCampaignData;
+use App\Enums\PresenceComplianceScope;
+use App\Livewire\Public\TimePortal;
+use App\Models\EsgIndicator;
+use App\Models\Issue;
+use App\Models\PromoCampaignImport;
+use App\Models\PromoCampaignTarget;
+use App\Models\Task;
+use App\Models\User;
+use App\Models\Worker;
+use App\Support\Tenancy;
+use Illuminate\Encryption\Encrypter;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 ini_set('memory_limit', '512M');
@@ -164,4 +180,196 @@ function screenTextWithoutHelp(string $html): string
     }
 
     return (string) $dom->textContent;
+}
+
+/* Uit TeamHubTest.php (ook gebruikt in andere testbestanden). */
+/**
+ * @return array{0: Tenant, 1: User}
+ */
+function tenantWithAdmin(): array
+{
+    $tenant = Tenant::factory()->create(['name' => 'Acme NV']);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+
+    return [$tenant, $admin];
+}
+
+/* Uit TimeGpsWorkVisitsTest.php (ook gebruikt in andere testbestanden). */
+function gpsVisitContext(bool $ciao = false): array
+{
+    $attrs = [
+        'has_time_module' => true,
+        'time_gps_visits' => true,
+        'time_gps_visit_radius_meters' => 250,
+    ];
+    if ($ciao) {
+        $attrs = array_merge($attrs, [
+            'presence_compliance_enabled' => true,
+            'presence_compliance_scope' => PresenceComplianceScope::CiaoCleaning->value,
+            'enterprise_number' => '0123456789',
+            'presence_rsz_client_id' => 'test-client',
+            'presence_rsz_private_key' => "-----BEGIN PRIVATE KEY-----\nMIIEowIBAAKCAQEA0Z3VS5JJcds3xfn/ygWyF7PtvEj7pK8P0qK9nF0=\n-----END PRIVATE KEY-----",
+        ]);
+    }
+    $tenant = Tenant::factory()->create($attrs);
+    Tenancy::actAs($tenant->id);
+
+    $location = Location::factory()->create([
+        'tenant_id' => $tenant->id,
+        'street' => 'Teststraat',
+        'house_number' => '1',
+        'postal_code' => '1000',
+        'city' => 'Brussel',
+        'contractual_relationship_reference' => $ciao ? '1Y1003SQ5VSSZ' : null,
+    ]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $clockPoint = ClockPoint::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+    ]);
+    $worker = Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $team->id,
+        'ssin' => $ciao ? '90010100123' : null,
+    ]);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'latitude' => 51.05,
+        'longitude' => 3.73,
+        'is_active' => true,
+        'name' => 'Gebouw A',
+    ]);
+
+    return [$tenant, $worker, $clockPoint, $location, $unit];
+}
+
+/* Uit TimeWorkDestinationsTest.php (ook gebruikt in andere testbestanden). */
+function ensureTestEncryptionKey(): void
+{
+    if (filled((string) config('app.key'))) {
+        return;
+    }
+
+    $raw = str_repeat('w', 32);
+    config(['app.key' => 'base64:'.base64_encode($raw)]);
+    app()->instance('encrypter', new Encrypter($raw, (string) config('app.cipher')));
+}
+
+/* Uit TimeRosterQrTest.php (ook gebruikt in andere testbestanden). */
+function signInClockPointWorker($clockPoint, string $first, string $last, string $icon)
+{
+    return Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
+        ->set('first_name', $first)
+        ->set('last_name', $last)
+        ->call('identifyWorker')
+        ->set('sign_in_icon_slug', $icon)
+        ->call('signInWithIcon');
+}
+
+/* Uit OpsHardwareInventoryTest.php (ook gebruikt in andere testbestanden). */
+function opsSuperuser(): User
+{
+    return User::factory()->superuser()->create();
+}
+
+/* Uit PromoCampaignTest.php (ook gebruikt in andere testbestanden). */
+/**
+ * @return array{0: PromoCampaign, 1: PromoCampaignTarget}
+ */
+function promoCampaignReadyForEmail(User $superuser, string $excelEmail = 'gemeente@example.com'): array
+{
+    $recipient = app(CreatePromoRecipientAction::class)->handle('Testgemeente', null, (int) $superuser->id);
+    $campaign = app(CreatePromoCampaignAction::class)->handle(
+        slug: 'queue-test',
+        name: 'Queue test',
+        locale: 'nl',
+        actorUserId: (int) $superuser->id,
+    );
+
+    app(UpdatePromoCampaignAction::class)->handle(
+        campaign: $campaign,
+        data: new UpdatePromoCampaignData(
+            name: 'Queue test',
+            locale: 'nl',
+            letterBodyHtml: '<p>Brief {{name}}</p>',
+            emailSubject: 'Test {{name}}',
+            emailBodyHtml: '<p>Email {{name}}</p>',
+            flowImagePath: null,
+            youtubeUrl: null,
+            columnMapping: null,
+        ),
+        actorUserId: (int) $superuser->id,
+    );
+
+    $import = PromoCampaignImport::query()->create([
+        'promo_campaign_id' => $campaign->id,
+        'original_filename' => 'test.xlsx',
+        'row_count' => 1,
+        'imported_by' => $superuser->id,
+        'imported_at' => now(),
+    ]);
+
+    $docxFilename = 'test-brief.docx';
+    $lettersDir = $campaign->fresh()->lettersDirectory();
+    if (! is_dir($lettersDir)) {
+        mkdir($lettersDir, 0755, true);
+    }
+    file_put_contents($lettersDir.DIRECTORY_SEPARATOR.$docxFilename, 'docx');
+
+    $target = PromoCampaignTarget::query()->create([
+        'promo_campaign_id' => $campaign->id,
+        'promo_campaign_import_id' => $import->id,
+        'promo_recipient_id' => $recipient->id,
+        'name' => 'Testgemeente',
+        'email' => $excelEmail,
+        'street_address' => 'Straat 1',
+        'postal_code' => '1000',
+        'city' => 'Brussel',
+        'docx_filename' => $docxFilename,
+        'generated_at' => now(),
+    ]);
+
+    return [$campaign->fresh(), $target];
+}
+
+/* Uit EsgThresholdFollowUpTest.php (ook gebruikt in andere testbestanden). */
+/**
+ * @return array{
+ *     tenant: Tenant,
+ *     location: Location,
+ *     unit: Unit,
+ *     indicator: EsgIndicator,
+ *     issue: Issue,
+ *     task: Task,
+ *     team: InternalTeam,
+ * }
+ */
+function esgThresholdFixture(float $thresholdMax = 100.0): array
+{
+    $tenant = Tenant::factory()->create(['has_esg_module' => true]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Blok A']);
+    $unit = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $location->id, 'name' => 'Gasmeter']);
+    $indicator = EsgIndicator::factory()->numeric('m3')->create([
+        'tenant_id' => $tenant->id,
+        'name' => 'Gas m3',
+        'thresholds' => ['min' => 0, 'max' => $thresholdMax],
+    ]);
+    $issue = Issue::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'unit_id' => $unit->id,
+        'esg_indicator_id' => $indicator->id,
+        'is_recurring' => true,
+        'approved_at' => now(),
+    ]);
+    $task = Task::factory()->create([
+        'tenant_id' => $tenant->id,
+        'issue_id' => $issue->id,
+        'internal_team_id' => $team->id,
+    ]);
+
+    return compact('tenant', 'location', 'unit', 'indicator', 'issue', 'task', 'team');
 }

@@ -63,16 +63,6 @@ function rosterTenantWithPeople(): array
     return [$tenant, $admin, $clockPoint, $worker, $adminWorker];
 }
 
-function signInClockPointWorker($clockPoint, string $first, string $last, string $icon)
-{
-    return Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
-        ->set('first_name', $first)
-        ->set('last_name', $last)
-        ->call('identifyWorker')
-        ->set('sign_in_icon_slug', $icon)
-        ->call('signInWithIcon');
-}
-
 it('toont geen aparte aanwezigheids-QR op Time aanwezigheid', function () {
     [, $admin] = rosterTenantWithPeople();
 
