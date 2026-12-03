@@ -106,7 +106,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->is_superuser || $this->isAdmin();
     }
 
-    /** null = alle locaties; anders expliciete id-lijst (leeg = geen toegang). */
+    /**
+     * null = alle locaties; anders expliciete id-lijst. Een medewerker zonder
+     * gekoppelde vestiging ziet alles; daarom weigert LocationDeletionGuard de
+     * laatste vestiging van een beperkte medewerker te wissen.
+     */
     public function accessibleLocationIds(): ?array
     {
         if ($this->hasUnrestrictedLocationAccess()) {
