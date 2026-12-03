@@ -15,6 +15,7 @@ use Illuminate\Support\Collection;
 /**
  * Wifi-status van een camera uit de inventaris, gezocht op haar MAC:
  * - Linked: gekoppeld (eigen camera_key) en contact in de laatste ONLINE_MINUTES;
+ * - Expected: in Toestellen klaargezet voor een scherm, nog niet ingeschreven;
  * - Waiting: wel contact (de camera vraagt op MAC naar opdrachten), nog geen camera_key;
  * - Offline: ooit contact, nu stil;
  * - NeverSeen: nog nooit contact.
@@ -56,6 +57,19 @@ final class ResolveCameraStatusesAction
                 ->sortBy(fn (Camera $camera) => $camera->isLinked() ? 1 : 0)
                 ->keyBy('device_hint');
 
+        $expected = $macs->isEmpty()
+            ? collect()
+            : Camera::query()
+                ->withoutGlobalScopes()
+                ->with([
+                    'clockPoint' => fn ($q) => $q->withoutGlobalScopes(),
+                    'unit' => fn ($q) => $q->withoutGlobalScopes(),
+                    'tenant',
+                ])
+                ->whereIn('expected_mac', $macs->all())
+                ->get()
+                ->keyBy('expected_mac');
+
         $onlineAfter = now()->subMinutes(self::ONLINE_MINUTES);
         $statuses = [];
         foreach ($cameras as $device) {
@@ -69,8 +83,10 @@ final class ResolveCameraStatusesAction
             }
 
             $recent = $lastSeen !== null && $lastSeen->gt($onlineAfter);
+            $waitingAt = $expected->get((string) HardwareMac::normalize($device->mac));
             $status = match (true) {
                 $recent && $isLinked => CameraLinkStatus::Linked,
+                $waitingAt !== null => CameraLinkStatus::Expected,
                 $recent => CameraLinkStatus::Waiting,
                 $lastSeen !== null => CameraLinkStatus::Offline,
                 $device->flashed_at !== null => CameraLinkStatus::Flashed,
@@ -82,8 +98,10 @@ final class ResolveCameraStatusesAction
                 'camera_id' => $camera?->shortId(),
                 'last_seen' => $lastSeen,
                 'flashed_at' => $device->flashed_at,
-                'place' => $isLinked ? ($camera->clockPoint?->name ?? $camera->unit?->name) : null,
-                'tenant' => $isLinked ? $camera->tenant?->name : null,
+                'place' => $isLinked
+                    ? ($camera->clockPoint?->name ?? $camera->unit?->name)
+                    : ($waitingAt?->clockPoint?->name ?? $waitingAt?->unit?->name),
+                'tenant' => $isLinked ? $camera->tenant?->name : $waitingAt?->tenant?->name,
             ];
         }
 

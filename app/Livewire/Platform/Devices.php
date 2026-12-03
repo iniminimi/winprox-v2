@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Platform;
 
+use App\Actions\Ops\AssignBoxCameraToScreenAction;
 use App\Actions\Ops\AssignHardwareDeviceTenantAction;
 use App\Actions\Ops\BindHardwareDeviceMacAction;
 use App\Actions\Ops\CorrectHardwareDeviceMacAction;
@@ -16,10 +17,12 @@ use App\Actions\Ops\RequestCameraTestAction;
 use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
+use App\Actions\Ops\ListBoxCameraAssignOptionsAction;
 use App\Actions\Ops\ListCameraPhotoUsageAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
 use App\Actions\Ops\RegisterHardwareDeviceAction;
 use App\Actions\Ops\ResolveHardwareDevicePlacementsAction;
+use App\Actions\Ops\ResolveScreenCameraPlacesAction;
 use App\Actions\Ops\UpdateHardwareDeviceAction;
 use App\Data\Ops\AssignHardwareDeviceTenantData;
 use App\Data\Ops\BindHardwareDeviceMacData;
@@ -28,6 +31,7 @@ use App\Data\Ops\UpdateHardwareDeviceData;
 use App\Enums\HardwareDeviceCondition;
 use App\Enums\HardwareDeviceStatus;
 use App\Enums\HardwareDeviceType;
+use App\Http\Requests\Ops\AssignBoxCameraRequest;
 use App\Http\Requests\Ops\AssignHardwareDeviceTenantRequest;
 use App\Http\Requests\Ops\BindHardwareDeviceMacRequest;
 use App\Http\Requests\Ops\FlashUsbClockRequest;
@@ -144,6 +148,15 @@ class Devices extends Component
     public ?int $cameraCardId = null;
 
     public string $cameraCardLabel = '';
+
+    /** Box-camera aan een scherm koppelen: 'camera' = geopend vanaf een camera, 'screen' = vanaf een scherm. */
+    public string $assignFrom = '';
+
+    public string $assignCameraId = '';
+
+    public string $assignScreenId = '';
+
+    public string $assignSearch = '';
 
     public function mount(): void
     {
@@ -405,6 +418,65 @@ class Devices extends Component
         $arm->handle($device, (int) auth()->id());
     }
 
+    public function openAssignCamera(int $deviceId): void
+    {
+        $device = HardwareDevice::query()->findOrFail($deviceId);
+        $this->authorize('assignCamera', $device);
+        $this->resetErrorBag();
+        $this->assignSearch = '';
+        if ($device->type === HardwareDeviceType::Camera) {
+            $this->assignFrom = 'camera';
+            $this->assignCameraId = (string) $device->id;
+            $this->assignScreenId = '';
+        } else {
+            $this->assignFrom = 'screen';
+            $this->assignScreenId = (string) $device->id;
+            $this->assignCameraId = '';
+        }
+    }
+
+    public function closeAssign(): void
+    {
+        $this->assignFrom = '';
+        $this->assignCameraId = '';
+        $this->assignScreenId = '';
+        $this->assignSearch = '';
+        $this->resetErrorBag();
+    }
+
+    public function saveAssign(AssignBoxCameraToScreenAction $assign): void
+    {
+        $rules = AssignBoxCameraRequest::ruleSet();
+        $this->validate([
+            'assignCameraId' => $rules['camera_device_id'],
+            'assignScreenId' => $rules['screen_device_id'],
+        ], [], [
+            'assignCameraId' => __('ops.devices.assign_camera'),
+            'assignScreenId' => __('ops.devices.assign_screen'),
+        ]);
+
+        $camera = HardwareDevice::query()->findOrFail((int) $this->assignCameraId);
+        $screen = HardwareDevice::query()->findOrFail((int) $this->assignScreenId);
+        $this->authorize('assignCamera', $camera);
+        $this->authorize('assignCamera', $screen);
+
+        try {
+            $result = $assign->handle($camera, $screen, (int) auth()->id());
+        } catch (InvalidArgumentException $e) {
+            $code = $e->getMessage();
+            $this->addError('assignCameraId', __(str_starts_with($code, 'assign_') ? 'ops.devices.'.$code : 'ops.devices.assign_failed'));
+
+            return;
+        }
+
+        $this->closeAssign();
+        $this->flashMessage = __('ops.devices.assign_done', [
+            'mac' => (string) HardwareMac::formatForDisplay($camera->mac),
+            'place' => $result['label'],
+        ]);
+        $this->flashType = 'success';
+    }
+
     public function requestEditCameraSnap(RequestCameraTestAction $request): void
     {
         $device = HardwareDevice::query()->findOrFail((int) $this->editDeviceId);
@@ -556,6 +628,8 @@ class Devices extends Component
         EnsureOpsPortalAction $ensurePortal,
         ResolveHardwareDevicePlacementsAction $placements,
         ListCameraPhotoUsageAction $photoUsage,
+        ResolveScreenCameraPlacesAction $screenPlaces,
+        ListBoxCameraAssignOptionsAction $assignOptions,
     ) {
         $statusEnum = $this->status !== '' ? HardwareDeviceStatus::tryFrom($this->status) : null;
         $typeEnum = $this->type !== '' ? HardwareDeviceType::tryFrom($this->type) : null;
@@ -608,8 +682,24 @@ class Devices extends Component
                 ->orderBy('name')
                 ->get();
 
+        $assign = null;
+        if ($this->assignFrom !== '') {
+            $options = $assignOptions->handle($this->assignSearch);
+            $fixed = HardwareDevice::query()->find((int) ($this->assignFrom === 'camera' ? $this->assignCameraId : $this->assignScreenId));
+            $chosenScreen = $this->assignScreenId !== '' ? HardwareDevice::query()->find((int) $this->assignScreenId) : null;
+            $assign = [
+                'fixed' => $fixed,
+                'cameras' => $options['cameras'],
+                'screens' => $options['screens'],
+                'places' => $options['places'],
+                'screenPlace' => $chosenScreen !== null ? ($screenPlaces->handle([$chosenScreen])[$chosenScreen->id] ?? null) : null,
+            ];
+        }
+
         return view('livewire.platform.devices', [
             'devices' => $devices,
+            'screenCameras' => $screenPlaces->handle($devices->getCollection()),
+            'assign' => $assign,
             'placements' => $placements->handle($devices->getCollection()),
             'editCameraPull' => (string) ($editDevice?->card_pull ?? ''),
             'editCameraPhotos' => $editCameraPhotos,

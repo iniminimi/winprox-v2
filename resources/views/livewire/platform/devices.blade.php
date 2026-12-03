@@ -134,6 +134,12 @@
                                 @endif
                             </p>
                             @include('livewire.ops.device-placement', ['placement' => $placements[$device->id] ?? null])
+                            @php $screenCamera = $screenCameras[$device->id]['camera'] ?? null; @endphp
+                            @if ($screenCamera?->expected_mac)
+                                <p class="wp-muted wp-text-sm">{{ __('ops.devices.screen_camera_expected', ['mac' => \App\Support\Ops\HardwareMac::formatForDisplay($screenCamera->expected_mac)]) }}</p>
+                            @elseif ($screenCamera?->isLinked())
+                                <p class="wp-muted wp-text-sm">{{ __('ops.devices.screen_camera_linked', ['mac' => \App\Support\Ops\HardwareMac::formatForDisplay($screenCamera->device_hint) ?? '—']) }}</p>
+                            @endif
                             @if ($device->type === \App\Enums\HardwareDeviceType::Camera)
                                 <livewire:platform.camera-wifi-status :device-id="$device->id" :key="'camera-wifi-'.$device->id" />
                             @endif
@@ -146,6 +152,17 @@
                                 <button type="button" class="btn btn--surface btn--sm" wire:click="armBluetooth({{ $device->id }})">
                                     {{ __('ops.devices.bluetooth') }}
                                 </button>
+                            @endcan
+                            @can('assignCamera', $device)
+                                @if ($device->type === \App\Enums\HardwareDeviceType::Camera)
+                                    <button type="button" class="btn btn--surface btn--sm" wire:click="openAssignCamera({{ $device->id }})">
+                                        {{ __('ops.devices.assign_to_screen') }}
+                                    </button>
+                                @elseif (isset($screenCameras[$device->id]))
+                                    <button type="button" class="btn btn--surface btn--sm" wire:click="openAssignCamera({{ $device->id }})">
+                                        {{ __('ops.devices.assign_replace_camera') }}
+                                    </button>
+                                @endif
                             @endcan
                             @can('testCamera', $device)
                                 <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraTest({{ $device->id }})">
@@ -323,6 +340,78 @@
                 <div class="wp-modal-foot">
                     <button type="button" class="btn btn--ghost" wire:click="closeEdit">{{ __('common.button.cancel') }}</button>
                     <button type="submit" class="btn btn--primary">{{ __('ops.devices.save') }}</button>
+                </div>
+            </form>
+        </x-wp-modal>
+    @endif
+
+    @if ($assign !== null)
+        @php
+            $fmt = fn ($mac) => \App\Support\Ops\HardwareMac::formatForDisplay($mac) ?? '—';
+            $current = $assign['screenPlace']['camera'] ?? null;
+        @endphp
+        <x-wp-modal closeMethod="closeAssign" aria-labelledby="ops-assign-title">
+            <form wire:submit="saveAssign" class="wp-card wp-modal-card wp-modal-card--form">
+                <div class="wp-modal-head wp-modal-head--bordered">
+                    <div class="wp-stack-tight">
+                        <h2 id="ops-assign-title" class="wp-section-title">
+                            {{ __($assignFrom === 'camera' ? 'ops.devices.assign_to_screen' : 'ops.devices.assign_replace_camera') }}
+                        </h2>
+                        @if ($assign['fixed'])
+                            <p class="wp-muted wp-text-sm">
+                                {{ $assign['fixed']->serial_number }} · MAC {{ $fmt($assign['fixed']->mac) }}
+                                @if ($assignFrom === 'screen' && isset($assign['places'][$assign['fixed']->id]))
+                                    · {{ $assign['places'][$assign['fixed']->id]['label'] }}
+                                @endif
+                            </p>
+                        @endif
+                    </div>
+                    <x-wp-modal-close wire:click="closeAssign" />
+                </div>
+                <div class="wp-modal-body wp-stack">
+                    <div>
+                        <label class="wp-label" for="ops-assign-search">{{ __('ops.devices.assign_search') }}</label>
+                        <input id="ops-assign-search" type="search" class="wp-input" wire:model.live.debounce.300ms="assignSearch" autocomplete="off">
+                    </div>
+                    @if ($assignFrom === 'camera')
+                        <div>
+                            <label class="wp-label" for="ops-assign-screen">{{ __('ops.devices.assign_screen') }}</label>
+                            <select id="ops-assign-screen" class="wp-input" wire:model.live="assignScreenId">
+                                <option value="">{{ __('ops.devices.assign_choose') }}</option>
+                                @foreach ($assign['screens'] as $option)
+                                    <option value="{{ $option->id }}">{{ $option->serial_number }} · {{ $fmt($option->mac) }} · {{ $assign['places'][$option->id]['label'] }}</option>
+                                @endforeach
+                            </select>
+                            @error('assignScreenId') <p class="wp-error">{{ $message }}</p> @enderror
+                        </div>
+                    @else
+                        <div>
+                            <label class="wp-label" for="ops-assign-camera">{{ __('ops.devices.assign_camera') }}</label>
+                            <select id="ops-assign-camera" class="wp-input" wire:model="assignCameraId">
+                                <option value="">{{ __('ops.devices.assign_choose') }}</option>
+                                @foreach ($assign['cameras'] as $option)
+                                    <option value="{{ $option->id }}">{{ $option->serial_number }} · {{ $fmt($option->mac) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
+                    @if ($assign['screenPlace'])
+                        <p class="wp-muted wp-text-sm">
+                            @if ($current?->isLinked())
+                                {{ __('ops.devices.assign_current', ['mac' => $fmt($current->device_hint), 'time' => $current->last_seen_at?->diffForHumans() ?? '—']) }}
+                            @elseif ($current?->expected_mac)
+                                {{ __('ops.devices.screen_camera_expected', ['mac' => $fmt($current->expected_mac)]) }}
+                            @else
+                                {{ __('ops.devices.assign_current_none') }}
+                            @endif
+                        </p>
+                    @endif
+                    <p class="wp-muted wp-text-sm">{{ __('ops.devices.assign_hint') }}</p>
+                    @error('assignCameraId') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
+                <div class="wp-modal-foot">
+                    <button type="button" class="btn btn--ghost" wire:click="closeAssign">{{ __('common.button.cancel') }}</button>
+                    <button type="submit" class="btn btn--primary">{{ __('ops.devices.assign_confirm') }}</button>
                 </div>
             </form>
         </x-wp-modal>

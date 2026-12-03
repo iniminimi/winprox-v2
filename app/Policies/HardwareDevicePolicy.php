@@ -52,6 +52,13 @@ class HardwareDevicePolicy
             && in_array($device->type, [HardwareDeviceType::ClockDisplay, HardwareDeviceType::Camera], true);
     }
 
+    /** Box-camera aan een scherm koppelen (of de camera van een scherm vervangen): alleen de technieker. */
+    public function assignCamera(User $user, HardwareDevice $device): bool
+    {
+        return $user->is_superuser
+            && in_array($device->type, [HardwareDeviceType::ClockDisplay, HardwareDeviceType::Camera], true);
+    }
+
     public function update(User $user, HardwareDevice $device): bool
     {
         return $user->is_superuser;

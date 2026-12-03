@@ -48,4 +48,21 @@ final class HardwareMac
 
         return implode(':', str_split($normalized, 2));
     }
+
+    /**
+     * Schrijfwijzen waarmee een toestel zijn MAC als device_hint opslaat
+     * (12 hex of AA:BB:..., hoofd- of kleine letters).
+     *
+     * @return list<string>
+     */
+    public static function hintVariants(?string $value): array
+    {
+        $normalized = self::normalize($value);
+        if (! self::isValid($normalized)) {
+            return [];
+        }
+        $display = (string) self::formatForDisplay($normalized);
+
+        return array_values(array_unique([$normalized, strtolower((string) $normalized), $display, strtolower($display)]));
+    }
 }

@@ -1,0 +1,172 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Actions\Ops\AssignBoxCameraToScreenAction;
+use App\Enums\CameraLinkStatus;
+use App\Enums\HardwareDeviceType;
+use App\Livewire\Platform\CameraWifiStatus;
+use App\Livewire\Platform\Devices;
+use App\Models\AuditLog;
+use App\Models\Camera;
+use App\Models\ClockPoint;
+use App\Models\HardwareDevice;
+use App\Models\User;
+use App\Support\Tenancy;
+use Livewire\Livewire;
+
+afterEach(fn () => Tenancy::forget());
+
+/** Clock Point met gekoppeld scherm (MAC 68EE8F519094) en een oude, ingeschreven camera. */
+function assignSetup(): array
+{
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    Tenancy::forget();
+    ClockPoint::query()->withoutGlobalScopes()->whereKey($point->id)
+        ->update(['display_device_hint' => '68:ee:8f:51:90:94']);
+
+    // Oude camera ingeschreven via ticket van het scherm.
+    $old = cameraKeypair();
+    $ticket = test()->postJson(route('api.v1.time.clock-displays.camera-ticket'), ['public_key' => $old['public']], ['X-WinProx-Clock-Key' => $token])->json('ticket');
+    test()->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $old['public'],
+        'signature' => cameraSign($old, 'winprox-enroll:'.$ticket),
+        'mac' => 'E0:72:A1:FB:4A:E4',
+    ])->assertOk();
+
+    $screen = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay->value,
+        'serial_number' => 'SCR-ASSIGN',
+        'mac' => '68EE8F519094',
+    ]);
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-NEW',
+        'mac' => '68EE8F4F5748',
+    ]);
+
+    return compact('tenant', 'point', 'token', 'screen', 'camera');
+}
+
+it('koppelt in Toestellen een nieuwe camera aan een scherm en vervangt de oude', function () {
+    ['point' => $point, 'token' => $token, 'screen' => $screen, 'camera' => $camera] = assignSetup();
+    $superuser = User::factory()->superuser()->create();
+
+    $this->getJson('/api/v1/time/clock-displays/ping', ['X-WinProx-Clock-Key' => $token])
+        ->assertOk()->assertJsonPath('camera_share', false);
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('openAssignCamera', $camera->id)
+        ->assertSee(__('ops.devices.assign_to_screen'))
+        ->set('assignScreenId', (string) $screen->id)
+        ->assertSee('E0:72:A1:FB:4A:E4')
+        ->call('saveAssign')
+        ->assertHasNoErrors()
+        ->assertSet('assignFrom', '');
+
+    $row = Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->sole();
+    expect($row->isLinked())->toBeFalse()
+        ->and($row->expected_mac)->toBe('68EE8F4F5748');
+    expect(AuditLog::query()->where('action', 'camera.unlinked')->count())->toBe(1);
+    expect(AuditLog::query()->where('action', 'hardware_device.camera_assigned')->sole()->payload)
+        ->toMatchArray(['camera_mac' => '68EE8F4F5748', 'replaced_mac' => 'E072A1FB4AE4']);
+
+    // Scherm: camera delen + Bluetooth aan.
+    $this->getJson('/api/v1/time/clock-displays/ping', ['X-WinProx-Clock-Key' => $token, 'X-WinProx-Mac' => '68EE8F519094'])
+        ->assertOk()
+        ->assertJsonPath('camera_share', true)
+        ->assertJsonPath('bluetooth', true);
+
+    $status = app(\App\Actions\Ops\ResolveCameraStatusesAction::class)->handle([$camera])[$camera->id];
+    expect($status['status'])->toBe(CameraLinkStatus::Expected)
+        ->and($status['place'])->toBe($point->name);
+
+    // Een andere camera (de oude, dichtbij) krijgt wel een ticket, maar mag zich niet inschrijven.
+    $stranger = cameraKeypair();
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), ['public_key' => $stranger['public']], ['X-WinProx-Clock-Key' => $token])
+        ->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $stranger['public'],
+        'signature' => cameraSign($stranger, 'winprox-enroll:'.$ticket),
+        'mac' => 'AA:BB:CC:DD:EE:01',
+    ])->assertStatus(422)->assertJsonPath('error', 'camera_not_expected');
+
+    // De klaargezette camera wel.
+    $new = cameraKeypair();
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), ['public_key' => $new['public']], ['X-WinProx-Clock-Key' => $token])
+        ->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $new['public'],
+        'signature' => cameraSign($new, 'winprox-enroll:'.$ticket),
+        'mac' => '68EE8F4F5748',
+    ])->assertOk();
+
+    $row->refresh();
+    expect($row->isLinked())->toBeTrue()
+        ->and($row->device_hint)->toBe('68EE8F4F5748')
+        ->and($row->expected_mac)->toBeNull();
+
+    Livewire::actingAs($superuser)
+        ->test(CameraWifiStatus::class, ['deviceId' => $camera->id])
+        ->assertSee(__('ops.devices.camera_status_linked'))
+        ->assertSee($point->name);
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->assertSee(__('ops.devices.screen_camera_linked', ['mac' => '68:EE:8F:4F:57:48']));
+});
+
+it('vervangt vanaf de rij van het scherm de camera', function () {
+    ['point' => $point, 'screen' => $screen, 'camera' => $camera] = assignSetup();
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->assertSee(__('ops.devices.assign_replace_camera'))
+        ->call('openAssignCamera', $screen->id)
+        ->assertSet('assignFrom', 'screen')
+        ->assertSee('E0:72:A1:FB:4A:E4')
+        ->set('assignCameraId', (string) $camera->id)
+        ->call('saveAssign')
+        ->assertHasNoErrors()
+        ->assertSee(__('ops.devices.screen_camera_expected', ['mac' => '68:EE:8F:4F:57:48']));
+
+    expect(Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->sole()->expected_mac)
+        ->toBe('68EE8F4F5748');
+});
+
+it('weigert een scherm zonder plek, een camera die al hangt en een gewone gebruiker', function () {
+    ['screen' => $screen, 'camera' => $camera] = assignSetup();
+    $superuser = User::factory()->superuser()->create();
+    $loose = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay->value,
+        'serial_number' => 'SCR-LOOSE',
+        'mac' => '68EE8F000001',
+    ]);
+    $oldCamera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-OLD',
+        'mac' => 'E072A1FB4AE4',
+    ]);
+
+    $assign = app(AssignBoxCameraToScreenAction::class);
+    expect(fn () => $assign->handle($camera, $loose, $superuser->id))->toThrow(InvalidArgumentException::class, 'assign_screen_unlinked');
+    expect(fn () => $assign->handle($oldCamera, $screen, $superuser->id))->toThrow(InvalidArgumentException::class, 'assign_already_linked');
+    expect(fn () => $assign->handle($screen, $screen, $superuser->id))->toThrow(InvalidArgumentException::class, 'assign_not_camera');
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('openAssignCamera', $oldCamera->id)
+        ->set('assignScreenId', (string) $screen->id)
+        ->call('saveAssign')
+        ->assertHasErrors('assignCameraId');
+
+    $admin = User::factory()->admin()->create();
+    expect($admin->can('assignCamera', $camera))->toBeFalse();
+});

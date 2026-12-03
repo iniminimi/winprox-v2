@@ -69,7 +69,12 @@ final class EnrollBoxCameraAction
                 ->lockForUpdate()
                 ->first() ?? new Camera;
 
+            // De technieker zette hier een camera klaar: alleen die MAC mag erin.
             $label = HardwareMac::normalize($mac);
+            if ($camera->expected_mac !== null && $label !== $camera->expected_mac) {
+                return ['refused' => 'camera_not_expected', 'row' => $row];
+            }
+
             $token = Camera::issueToken();
             $camera->tenant_id = $row->tenant_id;
             $camera->{$column} = $placeId;
@@ -82,6 +87,7 @@ final class EnrollBoxCameraAction
             $camera->last_seen_at = now();
             $camera->pairing_code = null;
             $camera->pairing_expires_at = null;
+            $camera->expected_mac = null;
             $camera->save();
 
             $row->used_at = now();

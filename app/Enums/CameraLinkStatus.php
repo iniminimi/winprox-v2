@@ -9,6 +9,8 @@ enum CameraLinkStatus: string
 {
     /** Gekoppeld (eigen sleutel) en recent contact. */
     case Linked = 'linked';
+    /** Klaargezet voor een scherm in Toestellen; wacht op de inschrijving via dat scherm. */
+    case Expected = 'expected';
     /** Recent contact op MAC, maar nog geen camera_key: op wifi, wacht op koppeling. */
     case Waiting = 'waiting';
     /** Ooit gezien, nu stil. */
@@ -22,7 +24,7 @@ enum CameraLinkStatus: string
     {
         return match ($this) {
             self::Linked => 'done',
-            self::Waiting => 'progress',
+            self::Expected, self::Waiting => 'progress',
             self::Offline, self::Flashed, self::NeverSeen => 'closed',
         };
     }
