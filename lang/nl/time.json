@@ -348,6 +348,7 @@
             "camera": "Camera",
             "replace_camera": "Camera vervangen",
             "replace_by_technician": "Een camera vervangen doet een technieker van WinProx.",
+            "camera_title": "Gekoppelde camera",
             "camera_waiting": "Wacht op een nieuwe camera. Zet ze aan in de doos.",
             "last_seen_never": "nog niet"
         },

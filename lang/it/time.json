@@ -348,6 +348,7 @@
             "camera": "Telecamera",
             "replace_camera": "Sostituisci fotocamera",
             "replace_by_technician": "La fotocamera viene sostituita da un tecnico WinProx.",
+            "camera_title": "Fotocamera collegata",
             "camera_waiting": "In attesa di una nuova fotocamera. Accendila nella scatola.",
             "last_seen_never": "non ancora"
         },

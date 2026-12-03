@@ -262,22 +262,24 @@
             @endif
         </div>
 
-        {{-- Gekoppeld scherm: serienummer + status bij de koppelcode --}}
+        {{-- Gekoppeld scherm en camera: elk op één regel met serienummer, MAC en laatst gezien --}}
         @if ($point?->hasLinkedDisplay())
+            @php
+                $fmtMac = fn ($mac) => \App\Support\Ops\HardwareMac::formatForDisplay($mac) ?: '—';
+            @endphp
             <div class="wp-settings-subblock wp-stack-tight">
-                <h3 class="wp-settings-subblock-title">{{ __('time.clock_displays.linked.title') }}</h3>
-                @include('partials.wp-device-identity', [
-                    'serial' => $linkedInventory?->serial_number,
-                    'mac' => $point->display_device_hint,
-                ])
+                <p class="wp-issue-card-meta">
+                    <strong>{{ __('time.clock_displays.linked.title') }}</strong>
+                    ({{ __('time.clock_displays.linked.serial') }}: <strong>{{ $linkedInventory?->serial_number ?: '—' }}</strong>,
+                    {{ __('time.clock_displays.linked.mac') }}: <strong>{{ $fmtMac($point->display_device_hint) }}</strong>),
+                    {{ __('time.clock_displays.linked.last_seen') }}: <strong>{{ $point->display_last_seen_at?->diffForHumans() ?? __('time.clock_displays.linked.last_seen_never') }}</strong>
+                </p>
                 @if ($point->boxCamera?->isLinked())
-                    <p class="wp-issue-card-meta">{{ __('time.clock_displays.linked.camera') }}</p>
-                    @include('partials.wp-device-identity', [
-                        'serial' => $cameraSerial,
-                        'mac' => $point->boxCamera->device_hint,
-                    ])
                     <p class="wp-issue-card-meta">
-                        {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->boxCamera->last_seen_at?->diffForHumans() ?? __('time.clock_displays.linked.last_seen_never') }}
+                        <strong>{{ __('time.clock_displays.linked.camera_title') }}</strong>
+                        ({{ __('time.clock_displays.linked.serial') }}: <strong>{{ $cameraSerial ?: '—' }}</strong>,
+                        {{ __('time.clock_displays.linked.mac') }}: <strong>{{ $fmtMac($point->boxCamera->device_hint) }}</strong>),
+                        {{ __('time.clock_displays.linked.last_seen') }}: <strong>{{ $point->boxCamera->last_seen_at?->diffForHumans() ?? __('time.clock_displays.linked.last_seen_never') }}</strong>
                     </p>
                     @can('replace', $point->boxCamera)
                         <div class="wp-cluster">
@@ -290,15 +292,11 @@
                     @endcan
                 @elseif ($point->boxCamera)
                     {{-- Camera vervangen: de oude is los, de nieuwe is nog niet ingeschreven. --}}
-                    <p class="wp-issue-card-meta">{{ __('time.clock_displays.linked.camera') }}</p>
-                    <p class="wp-issue-card-meta">{{ __('time.clock_displays.linked.camera_waiting') }}</p>
+                    <p class="wp-issue-card-meta">
+                        <strong>{{ __('time.clock_displays.linked.camera_title') }}</strong>:
+                        {{ __('time.clock_displays.linked.camera_waiting') }}
+                    </p>
                 @endif
-                <p class="wp-issue-card-meta">
-                    {{ __('time.clock_displays.linked.paired_at') }}: {{ $point->display_paired_at?->format('d/m/Y H:i') }}
-                    @if ($point->display_last_seen_at)
-                        — {{ __('time.clock_displays.linked.last_seen') }}: {{ $point->display_last_seen_at->diffForHumans() }}
-                    @endif
-                </p>
             </div>
         @endif
 

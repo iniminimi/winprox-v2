@@ -348,6 +348,7 @@
             "camera": "Kamera",
             "replace_camera": "Kamera ersetzen",
             "replace_by_technician": "Die Kamera ersetzt ein Techniker von WinProx.",
+            "camera_title": "Verbundene Kamera",
             "camera_waiting": "Wartet auf eine neue Kamera. Schalten Sie sie in der Box ein.",
             "last_seen_never": "noch nicht"
         },

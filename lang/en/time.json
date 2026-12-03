@@ -348,6 +348,7 @@
             "camera": "Camera",
             "replace_camera": "Replace camera",
             "replace_by_technician": "A WinProx technician replaces the camera.",
+            "camera_title": "Linked camera",
             "camera_waiting": "Waiting for a new camera. Power it on in the box.",
             "last_seen_never": "not yet"
         },

@@ -410,7 +410,7 @@ class ClockDisplayPair extends Component
         $point = $this->clockPoint->fresh();
         $point?->load('boxCamera');
         $pendingClaim = $point?->displayClaims()->activePending()->latest('id')->first();
-        $pairHistory = $point !== null
+        $pairHistory = $point !== null && auth()->user()?->can('viewPairHistory', $point)
             ? $listHistory->handle($point, (int) $point->tenant_id)
             : collect();
 

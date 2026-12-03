@@ -66,6 +66,13 @@ class ClockPointPolicy
         return $this->resolveTenant($user)?->employeesMayManageScreens() ?? false;
     }
 
+    /** Koppelgeschiedenis van het scherm: alleen de technieker van WinProx (superuser). */
+    public function viewPairHistory(User $user, ClockPoint $clockPoint): bool
+    {
+        return (bool) $user->is_superuser
+            && $this->manageDisplay($user, $clockPoint);
+    }
+
     public function renewQr(User $user, ClockPoint $clockPoint): bool
     {
         return $this->update($user, $clockPoint);

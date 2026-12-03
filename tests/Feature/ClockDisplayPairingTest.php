@@ -190,10 +190,18 @@ it('bewaart serienummers in de koppelgeschiedenis nieuwste eerst', function () {
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     $this->actingAs($admin);
 
+    // De beheerder ziet het gekoppelde scherm, maar niet de koppelgeschiedenis.
     Livewire::test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
         ->assertSee('AA:BB:CC:DD:EE:02', false)
         ->assertSee(__('time.clock_displays.linked.serial'), false)
-        ->assertSee(__('time.clock_displays.history.title'), false);
+        ->assertDontSee(__('time.clock_displays.history.title'), false)
+        ->assertDontSee('AA:BB:CC:DD:EE:01', false);
+
+    // De technieker van WinProx (superuser) wel.
+    Livewire::actingAs(User::factory()->superuser()->create())
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSee(__('time.clock_displays.history.title'), false)
+        ->assertSee('AA:BB:CC:DD:EE:01', false);
 });
 
 it('ontkoppelt een scherm en houdt display_id voor het audit-spoor', function () {

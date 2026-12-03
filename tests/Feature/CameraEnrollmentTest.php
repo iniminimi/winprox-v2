@@ -60,7 +60,7 @@ it('schrijft de camera in de doos in met een ticket van het gekoppelde scherm', 
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     Livewire::actingAs($admin)
         ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
-        ->assertSee(__('time.clock_displays.linked.camera'))
+        ->assertSee(__('time.clock_displays.linked.camera_title'))
         ->assertSee('E0:72:A1:FB:4A:E4');
 });
 
@@ -364,5 +364,5 @@ it('vervangt de camera vanaf het clock point: camera los, scherm blijft, scherm 
     Livewire::actingAs($admin)
         ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
         ->assertDontSee(__('time.clock_displays.linked.camera_waiting'))
-        ->assertSee(__('time.clock_displays.linked.last_seen').': '.now()->diffForHumans());
+        ->assertSeeHtml(e(__('time.clock_displays.linked.last_seen')).': <strong>'.e(now()->diffForHumans()).'</strong>');
 });
