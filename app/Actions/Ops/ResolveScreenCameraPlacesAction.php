@@ -22,7 +22,7 @@ final class ResolveScreenCameraPlacesAction
 {
     /**
      * @param  iterable<int, HardwareDevice>  $devices
-     * @return array<int, array{place: ClockPoint|Unit, column: string, tenant_id: int, label: string, camera: ?Camera}>
+     * @return array<int, array{place: ClockPoint|Unit, column: string, tenant_id: int, label: string, last_seen: ?\Carbon\CarbonInterface, camera: ?Camera}>
      */
     public function handle(iterable $devices): array
     {
@@ -68,24 +68,23 @@ final class ResolveScreenCameraPlacesAction
         foreach ($screens as $device) {
             $mac = HardwareMac::normalize($device->mac);
             $point = $points->first(fn (ClockPoint $p) => HardwareMac::normalize($p->display_device_hint) === $mac);
-            $unit = $point === null
-                ? $unitScreens->first(fn (Screen $s) => HardwareMac::normalize($s->device_hint) === $mac)?->unit
+            $unitScreen = $point === null
+                ? $unitScreens->first(fn (Screen $s) => HardwareMac::normalize($s->device_hint) === $mac)
                 : null;
-            $place = $point ?? $unit;
+            $place = $point ?? $unitScreen?->unit;
             if ($place === null) {
                 continue;
             }
 
             $column = $place instanceof ClockPoint ? 'clock_point_id' : 'unit_id';
             $tenantName = trim((string) ($place->tenant?->name ?? ''));
-            $placeLabel = __($place instanceof ClockPoint ? 'ops.devices.placement_clock_point' : 'ops.devices.placement_unit')
-                .': '.$place->name;
 
             $places[(int) $device->id] = [
                 'place' => $place,
                 'column' => $column,
                 'tenant_id' => (int) $place->tenant_id,
-                'label' => $tenantName !== '' ? $tenantName.' · '.$placeLabel : $placeLabel,
+                'label' => $tenantName !== '' ? $place->name.' · '.$tenantName : (string) $place->name,
+                'last_seen' => $point?->display_last_seen_at ?? $unitScreen?->last_seen_at,
                 'camera' => $cameras->first(fn (Camera $camera) => (int) $camera->{$column} === (int) $place->id),
             ];
         }

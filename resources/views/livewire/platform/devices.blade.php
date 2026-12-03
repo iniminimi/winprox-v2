@@ -347,7 +347,8 @@
 
     @if ($assign !== null)
         @php
-            $fmt = fn ($mac) => \App\Support\Ops\HardwareMac::formatForDisplay($mac) ?? '—';
+            $cameraName = fn ($mac) => $assign['cameraNames'][\App\Support\Ops\HardwareMac::normalize($mac)] ?? (\App\Support\Ops\HardwareMac::formatForDisplay($mac) ?? '—');
+            $fixed = $assign['fixed'];
             $current = $assign['screenPlace']['camera'] ?? null;
         @endphp
         <x-wp-modal closeMethod="closeAssign" aria-labelledby="ops-assign-title">
@@ -357,29 +358,22 @@
                         <h2 id="ops-assign-title" class="wp-section-title">
                             {{ __($assignFrom === 'camera' ? 'ops.devices.assign_to_screen' : 'ops.devices.assign_replace_camera') }}
                         </h2>
-                        @if ($assign['fixed'])
-                            <p class="wp-muted wp-text-sm">
-                                {{ $assign['fixed']->serial_number }} · MAC {{ $fmt($assign['fixed']->mac) }}
-                                @if ($assignFrom === 'screen' && isset($assign['places'][$assign['fixed']->id]))
-                                    · {{ $assign['places'][$assign['fixed']->id]['label'] }}
-                                @endif
-                            </p>
+                        @if ($fixed && $assignFrom === 'camera')
+                            <p class="wp-muted wp-text-sm">{{ __('ops.devices.assign_fixed_camera', ['camera' => $cameraName($fixed->mac)]) }}</p>
+                        @elseif ($fixed && isset($assign['places'][$fixed->id]))
+                            <p class="wp-muted wp-text-sm">{{ __('ops.devices.assign_fixed_screen', ['place' => $assign['places'][$fixed->id]['label']]) }}</p>
                         @endif
                     </div>
                     <x-wp-modal-close wire:click="closeAssign" />
                 </div>
                 <div class="wp-modal-body wp-stack">
-                    <div>
-                        <label class="wp-label" for="ops-assign-search">{{ __('ops.devices.assign_search') }}</label>
-                        <input id="ops-assign-search" type="search" class="wp-input" wire:model.live.debounce.300ms="assignSearch" autocomplete="off">
-                    </div>
                     @if ($assignFrom === 'camera')
                         <div>
                             <label class="wp-label" for="ops-assign-screen">{{ __('ops.devices.assign_screen') }}</label>
                             <select id="ops-assign-screen" class="wp-input" wire:model.live="assignScreenId">
                                 <option value="">{{ __('ops.devices.assign_choose') }}</option>
                                 @foreach ($assign['screens'] as $option)
-                                    <option value="{{ $option->id }}">{{ $option->serial_number }} · {{ $fmt($option->mac) }} · {{ $assign['places'][$option->id]['label'] }}</option>
+                                    <option value="{{ $option->id }}">{{ $assign['places'][$option->id]['label'] }} · {{ $option->serial_number }}</option>
                                 @endforeach
                             </select>
                             @error('assignScreenId') <p class="wp-error">{{ $message }}</p> @enderror
@@ -390,17 +384,17 @@
                             <select id="ops-assign-camera" class="wp-input" wire:model="assignCameraId">
                                 <option value="">{{ __('ops.devices.assign_choose') }}</option>
                                 @foreach ($assign['cameras'] as $option)
-                                    <option value="{{ $option->id }}">{{ $option->serial_number }} · {{ $fmt($option->mac) }}</option>
+                                    <option value="{{ $option->id }}">{{ $cameraName($option->mac) }}</option>
                                 @endforeach
                             </select>
                         </div>
                     @endif
                     @if ($assign['screenPlace'])
-                        <p class="wp-muted wp-text-sm">
+                        <p class="wp-text-body">
                             @if ($current?->isLinked())
-                                {{ __('ops.devices.assign_current', ['mac' => $fmt($current->device_hint), 'time' => $current->last_seen_at?->diffForHumans() ?? '—']) }}
+                                {{ __('ops.devices.assign_current', ['camera' => $cameraName($current->device_hint)]) }}
                             @elseif ($current?->expected_mac)
-                                {{ __('ops.devices.screen_camera_expected', ['mac' => $fmt($current->expected_mac)]) }}
+                                {{ __('ops.devices.assign_current_expected', ['camera' => $cameraName($current->expected_mac)]) }}
                             @else
                                 {{ __('ops.devices.assign_current_none') }}
                             @endif

@@ -156,8 +156,6 @@ class Devices extends Component
 
     public string $assignScreenId = '';
 
-    public string $assignSearch = '';
-
     public function mount(): void
     {
         $this->authorize('viewAny', HardwareDevice::class);
@@ -423,7 +421,6 @@ class Devices extends Component
         $device = HardwareDevice::query()->findOrFail($deviceId);
         $this->authorize('assignCamera', $device);
         $this->resetErrorBag();
-        $this->assignSearch = '';
         if ($device->type === HardwareDeviceType::Camera) {
             $this->assignFrom = 'camera';
             $this->assignCameraId = (string) $device->id;
@@ -440,7 +437,6 @@ class Devices extends Component
         $this->assignFrom = '';
         $this->assignCameraId = '';
         $this->assignScreenId = '';
-        $this->assignSearch = '';
         $this->resetErrorBag();
     }
 
@@ -471,7 +467,7 @@ class Devices extends Component
 
         $this->closeAssign();
         $this->flashMessage = __('ops.devices.assign_done', [
-            'mac' => (string) HardwareMac::formatForDisplay($camera->mac),
+            'camera' => ListBoxCameraAssignOptionsAction::cameraName($camera->serial_number, $camera->mac),
             'place' => $result['label'],
         ]);
         $this->flashType = 'success';
@@ -684,7 +680,7 @@ class Devices extends Component
 
         $assign = null;
         if ($this->assignFrom !== '') {
-            $options = $assignOptions->handle($this->assignSearch);
+            $options = $assignOptions->handle();
             $fixed = HardwareDevice::query()->find((int) ($this->assignFrom === 'camera' ? $this->assignCameraId : $this->assignScreenId));
             $chosenScreen = $this->assignScreenId !== '' ? HardwareDevice::query()->find((int) $this->assignScreenId) : null;
             $assign = [
@@ -692,6 +688,7 @@ class Devices extends Component
                 'cameras' => $options['cameras'],
                 'screens' => $options['screens'],
                 'places' => $options['places'],
+                'cameraNames' => $options['cameraNames'],
                 'screenPlace' => $chosenScreen !== null ? ($screenPlaces->handle([$chosenScreen])[$chosenScreen->id] ?? null) : null,
             ];
         }

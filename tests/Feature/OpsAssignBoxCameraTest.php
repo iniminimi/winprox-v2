@@ -63,8 +63,10 @@ it('koppelt in Toestellen een nieuwe camera aan een scherm en vervangt de oude',
         ->test(Devices::class)
         ->call('openAssignCamera', $camera->id)
         ->assertSee(__('ops.devices.assign_to_screen'))
+        ->assertSee(__('ops.devices.assign_fixed_camera', ['camera' => 'CAM-NEW']))
+        ->assertSee($point->name.' · '.$point->tenant->name.' · SCR-ASSIGN')
         ->set('assignScreenId', (string) $screen->id)
-        ->assertSee('E0:72:A1:FB:4A:E4')
+        ->assertSee(__('ops.devices.assign_current', ['camera' => 'E0:72:A1:FB:4A:E4']))
         ->call('saveAssign')
         ->assertHasNoErrors()
         ->assertSet('assignFrom', '');
