@@ -277,6 +277,25 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - Gebruik een **global scope via trait** (bv. `BelongsToTenant`) zodat elke query automatisch op de tenant filtert. Nooit handmatig vergeten.
 - De scope is **bewust omzeilbaar** voor de platform-**superuser** (zie §8).
 
+### 4.4a Vestigingen: wie mag wat waar (hard, besliste regels)
+- **Medewerker (User):** `accessibleLocationIds()` = `null` betekent alle vestigingen. Lijsten,
+  export, zoeken, kalender en API filteren op dezelfde scope als de detailpagina
+  (`Issue::scopeVisibleTo`, `Task::scopeVisibleTo`, `InternalTeam::scopeVisibleTo`).
+- **Teams:** een medewerker met gekozen vestigingen ziet en bewerkt alleen teams met minstens
+  één uitvoerder van haar vestigingen, teams die overal inklokken en lege teams.
+- **Organisatiebrede instellingen** (shifttypes, feestdagen): elke medewerker mag ze wijzigen,
+  bewust (beslist 3 dec 2026). Het scherm waarschuwt dat het voor de hele organisatie geldt.
+- **Locatierechten:** `manage`/`update` = de vestiging zelf wijzigen (beheerder);
+  `operate` = werk binnen de vestiging (bezetting, unit-import), elke medewerker die ze ziet.
+- **Uitvoerder op een unit-QR:** alleen als uitvoerder werken op units van vestigingen waar
+  die mag inklokken (`WorkerDeviceSession::workerCanActOnUnit` → `Worker::canClockAt`).
+  Elders: bezoekersweergave.
+- **Ingeklokt zijn** is alleen nodig voor het **fotoalbum** (foto's van kinderen). Melden,
+  checks, metingen en taken vragen alleen de juiste vestiging: de uitvoerder scant de QR
+  ter plaatse.
+- **Vestiging wissen** mag nooit rechten verruimen: `LocationDeletionGuard` blokkeert bij een
+  Clock Point of bij de laatste vestiging van een beperkte medewerker of uitvoerder.
+
 ---
 
 ## 5. Lokalisatie (4 talen, klein & per pagina)
