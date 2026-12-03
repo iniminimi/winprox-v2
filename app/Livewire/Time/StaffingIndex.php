@@ -81,7 +81,7 @@ class StaffingIndex extends Component
     {
         $location = $this->scopedLocations()->firstWhere('id', $locationId);
         abort_if($location === null, 404);
-        $this->authorize('update', $location);
+        $this->authorize('operate', $location);
 
         if (! $this->typeIdsValid($location)) {
             $this->addError('staffingRows', __('time.staffing.errors.type_invalid'));
@@ -150,7 +150,7 @@ class StaffingIndex extends Component
             'hasCopyableStaffing' => $this->normalizedRows((int) $this->selectedLocationId) !== [],
             'copyTargets' => $locations
                 ->reject(fn (Location $location): bool => (int) $location->id === (int) $this->selectedLocationId)
-                ->filter(fn (Location $location): bool => auth()->user()?->can('update', $location) ?? false)
+                ->filter(fn (Location $location): bool => auth()->user()?->can('operate', $location) ?? false)
                 ->values(),
             'alarmCount' => $this->timeNavAlarmCount(),
         ]);

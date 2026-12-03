@@ -26,7 +26,8 @@ it('laat een beheerder het vinkje zetten en een medewerker daarna locaties beher
     expect(Gate::forUser($employee)->allows('create', Location::class))->toBeFalse()
         ->and(Gate::forUser($employee)->allows('manage', $location))->toBeFalse()
         ->and(Gate::forUser($employee)->allows('deactivate', $location))->toBeFalse()
-        ->and(Gate::forUser($employee)->allows('update', $location))->toBeTrue()
+        ->and(Gate::forUser($employee)->allows('update', $location))->toBeFalse()
+        ->and(Gate::forUser($employee)->allows('operate', $location))->toBeTrue()
         ->and(Gate::forUser($admin)->allows('create', Location::class))->toBeTrue();
 
     Livewire::actingAs($employee)
