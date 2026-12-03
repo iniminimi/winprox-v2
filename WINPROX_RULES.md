@@ -420,6 +420,9 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - Volgorde deploy (gebruiker): **eerst test.winprox.app** (`~/deploy-test.sh`), pas na
   akkoord productie. Zie `.cursor/rules/test-omgeving.mdc`.
 - Niet afsluiten met klaar, uncommitted werk.
+- **Toestel-firmware (hard):** geen flash zonder dat de geflashte binaries in
+  `C:\werkmap\winprox-clock\flash\<toestel>\` bewaard, gecommit en gepusht zijn;
+  `laatst-goed` alleen na bewijs op het toestel. Zie `AGENTS.md` in die repo.
 
 ### Vóór commit
 - `php artisan test` (relevante tests)
