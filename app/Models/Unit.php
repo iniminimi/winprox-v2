@@ -149,6 +149,11 @@ class Unit extends Model
 
     public function isReservable(): bool
     {
+        $this->loadMissing('tenant');
+        if (! ($this->tenant?->workMenuReservationsEnabled() ?? true)) {
+            return false;
+        }
+
         $this->loadMissing('category');
 
         return (bool) $this->category?->is_reservable && $this->allow_reservations;
@@ -190,6 +195,11 @@ class Unit extends Model
     public function allowsUnitMeasurements(): bool
     {
         if (! (bool) $this->allow_unit_measurements) {
+            return false;
+        }
+
+        $this->loadMissing('tenant');
+        if (! ($this->tenant?->workMenuUnitMeasurementsEnabled() ?? true)) {
             return false;
         }
 
