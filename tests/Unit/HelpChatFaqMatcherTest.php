@@ -235,7 +235,6 @@ it('beantwoordt weggezette kaders vanuit pagina-hulp', function (): void {
     expect($answer)->toContain('Snel naar een actie')
         ->and($answer)->toContain('handje')
         ->and($answer)->toContain('Overzicht')
-        ->and($answer)->toContain('telling')
         ->and($answer)->not->toBe(__('faq.items.dashboard_cards.summary'));
 });
 

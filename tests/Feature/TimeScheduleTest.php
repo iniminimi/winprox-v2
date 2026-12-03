@@ -58,10 +58,14 @@ function scheduleTenant(): array
         'role' => User::ROLE_ADMIN,
     ]);
     $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    // Vaste, unieke naam: een willekeurige naam (O'Brien, "Hand") maakt
+    // assertSee/assertDontSee onbetrouwbaar.
     $worker = Worker::factory()->create([
         'tenant_id' => $tenant->id,
         'internal_team_id' => $team->id,
         'is_active' => true,
+        'first_name' => 'Roosje',
+        'last_name' => 'Zwartwerkpunt',
     ]);
 
     return [$tenant, $admin, $team, $worker];

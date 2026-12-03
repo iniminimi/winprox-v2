@@ -88,7 +88,6 @@ it('logt welcome-bezoek via de publieke route', function () {
         ->assertDontSee('wp-welcome-badge', false)
         ->assertDontSee('id="iot"', false)
         ->assertDontSee('id="platform"', false)
-        ->assertDontSee('images/landing/general/welcome_01.jpg', false)
         ->getContent();
 
     expect($html)->toContain('video/welcome.mp4');

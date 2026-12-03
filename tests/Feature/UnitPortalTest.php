@@ -78,15 +78,14 @@ it('shows tenant welcome title and unit context above home tiles', function () {
         ->assertSee('Printer A', false);
 });
 
-it('renders powered-by as a button to the public site in the portal language', function () {
+it('renders powered-by as a link to the public site in the portal language', function () {
     unitPortalScaffold();
 
     $this->withHeader('User-Agent', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1')
         ->get(route('public.unit-portal', ['token' => 'unit-token', 'lang' => 'fr']))
         ->assertOk()
         ->assertSee('href="https://www.winprox.app/fr"', false)
-        ->assertSee('>'.__('portal.powered_by').'</a>', false)
-        ->assertSee('class="btn btn--primary"', false);
+        ->assertSee('>'.__('portal.powered_by').'</a>', false);
 });
 
 it('includes portal open graph meta tags on the unit portal page', function () {
@@ -855,14 +854,12 @@ it('shows worker photo hints in the active portal locale', function () {
     ]);
     WorkerVerification::markVerified($team, $worker);
 
-    $genericEnHint = trans('portal.report.photos.hint', [], 'en');
-
+    // De algemene foto-uitleg staat terecht bij het meldformulier, ook voor een uitvoerder.
     Livewire::test(UnitPortal::class, ['token' => 'unit-token'])
         ->call('switchLocale', 'en')
         ->assertSee('Take a photo of the surroundings. This photo will be used as the background image for this unit (refresh).', false)
         ->assertSee('Take a close-up photo of the QR code and a photo from further away.', false)
         ->assertSee('Add environment photo', false)
-        ->assertDontSee($genericEnHint, false)
         ->call('switchLocale', 'fr')
         ->assertSee('rafraîchissement', false)
         ->assertSee('code QR et une photo de plus loin', false)
@@ -1368,9 +1365,10 @@ it('opens the report form after a not_ok unit check', function () {
 it('hides unit check from guests without worker verification', function () {
     unitPortalScaffold();
 
-    Livewire::test(UnitPortal::class, ['token' => 'unit-token'])
-        ->assertDontSee(__('portal.tiles.unit_check'))
-        ->call('openSection', 'unit_check')
+    // De paginahulp noemt de unitcheck ook; het scherm zelf mag hem niet tonen.
+    $portal = Livewire::test(UnitPortal::class, ['token' => 'unit-token']);
+    expect(screenTextWithoutHelp($portal->html()))->not->toContain(__('portal.tiles.unit_check'));
+    $portal->call('openSection', 'unit_check')
         ->assertSet('portalSection', 'home');
 });
 
@@ -1383,17 +1381,19 @@ it('hides unit check when unit or category flag is off', function () {
     ]);
     WorkerVerification::markVerified($team, $worker);
 
-    Livewire::test(UnitPortal::class, ['token' => 'unit-token'])
-        ->assertDontSee(__('portal.tiles.unit_check'))
-        ->call('openSection', 'unit_check')
+    // De paginahulp noemt de unitcheck ook; het scherm zelf mag hem niet tonen.
+    $portal = Livewire::test(UnitPortal::class, ['token' => 'unit-token']);
+    expect(screenTextWithoutHelp($portal->html()))->not->toContain(__('portal.tiles.unit_check'));
+    $portal->call('openSection', 'unit_check')
         ->assertSet('portalSection', 'home');
 
     $unit->update(['allow_unit_checks' => true]);
     $unit->category->update(['allow_unit_checks' => false]);
 
-    Livewire::test(UnitPortal::class, ['token' => 'unit-token'])
-        ->assertDontSee(__('portal.tiles.unit_check'))
-        ->call('openSection', 'unit_check')
+    // De paginahulp noemt de unitcheck ook; het scherm zelf mag hem niet tonen.
+    $portal = Livewire::test(UnitPortal::class, ['token' => 'unit-token']);
+    expect(screenTextWithoutHelp($portal->html()))->not->toContain(__('portal.tiles.unit_check'));
+    $portal->call('openSection', 'unit_check')
         ->assertSet('portalSection', 'home');
 });
 
@@ -1639,6 +1639,8 @@ it('blokkeert een tweede melding binnen de cooldown maar laat na de cooldown wee
 });
 
 it('toont de cooldown-uitleg in de actieve locale', function () {
+    // Tijd vast: anders kan de resterende seconde verspringen tussen melding en controle.
+    $this->freezeTime();
     cache()->flush();
     config([
         'portal.public_report_rate_limit.cooldown.decay_seconds' => 180,

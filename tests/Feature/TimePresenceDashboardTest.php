@@ -62,9 +62,8 @@ it('detecteert lange shifts als aandacht', function () {
     $tenant = Tenant::factory()->create(['has_time_module' => true]);
     Tenancy::actAs($tenant->id);
 
-    config(['time.long_shift_hours' => 8]);
-
-    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    // De drempel staat per team (standaard 10 uur).
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id, 'long_shift_hours' => 8]);
     $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
     $worker = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id]);
 

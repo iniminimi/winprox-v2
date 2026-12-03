@@ -130,3 +130,38 @@ function cameraSign(array $pair, string $message): string
 
     return base64_encode($signature);
 }
+
+/**
+ * Uitvoerder aangemeld op het prikportaal, zoals na echt aanmelden: geverifieerd,
+ * onthouden op dit toestel én met een gekoppeld prik-toestel (toestelbeveiliging).
+ */
+function signInWorkerOnPortal(\App\Models\InternalTeam $team, \App\Models\Worker $worker): string
+{
+    $token = app(\App\Actions\Portal\AttachWorkerDeviceAction::class)->handle($worker)['device_token'];
+    $device = $worker->devices()->where('device_token', $token)->firstOrFail();
+    $worker->forceFill(['clock_device_id' => $device->id])->save();
+    session([\App\Support\Portal\WorkerDeviceSession::DEVICE_TOKEN_SESSION => $token]);
+    \App\Support\Portal\WorkerVerification::markVerified($team, $worker);
+    \App\Support\Portal\WorkerDeviceSession::bindRememberedWorker($team, $worker);
+
+    return $token;
+}
+
+/**
+ * Tekst van het scherm zonder de paginahulp (venster met uitleg). De hulp noemt bewust
+ * knoppen en woorden die op het scherm zelf verborgen kunnen zijn; "ziet dit niet"
+ * moet het scherm testen, niet de hulp.
+ */
+function screenTextWithoutHelp(string $html): string
+{
+    $dom = new \DOMDocument();
+    libxml_use_internal_errors(true);
+    $dom->loadHTML('<?xml encoding="UTF-8">'.$html, LIBXML_NOERROR | LIBXML_NOWARNING);
+    libxml_clear_errors();
+    $xpath = new \DOMXPath($dom);
+    foreach (iterator_to_array($xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " wp-page-help ")]')) as $node) {
+        $node->parentNode?->removeChild($node);
+    }
+
+    return (string) $dom->textContent;
+}

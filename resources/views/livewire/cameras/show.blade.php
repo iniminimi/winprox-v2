@@ -20,7 +20,7 @@
 
     @unless ($legacy)
         {{-- Camera in de doos van het klokscherm: koppelt zich via dat scherm. --}}
-        @if ($camera->isBox() && $camera->isLinked())
+        @if (! $cameraAtClock && $camera->isBox() && $camera->isLinked())
             <x-wp-settings-section :title="__('camera.linked.title')">
                 <p class="wp-muted">{{ __('camera.box_page.camera_id') }}: <strong>{{ $camera->shortId() }}</strong></p>
                 <p class="wp-muted">

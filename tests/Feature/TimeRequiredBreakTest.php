@@ -295,6 +295,8 @@ it('stuurt geen extra CIAO-pauze bij een toegepast teamminimum', function () {
 });
 
 it('laat een admin het teamminimum manueel toepassen met auditlog', function () {
+    // Vast tijdstip: 's avonds laat loopt de dienst anders over middernacht (Brussel).
+    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-10-14 10:00:00', 'Europe/Brussels'));
     [$tenant, $admin] = requiredBreakTenant();
     $team = InternalTeam::factory()->create([
         'tenant_id' => $tenant->id,

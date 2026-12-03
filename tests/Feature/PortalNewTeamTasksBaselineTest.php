@@ -151,8 +151,7 @@ it('markeert nieuwe taken als gezien na dismiss', function () {
 it('vernieuwt baseline via time-portaal openen zodat zichtbare taken geen banner meer geven', function () {
     ['tenant' => $tenant, 'team' => $team, 'worker' => $worker, 'unitA' => $unitA, 'unitB' => $unitB, 'location' => $location] = newTeamTasksScaffold();
 
-    WorkerVerification::markVerified($team, $worker);
-    WorkerDeviceSession::bindRememberedWorker($team, $worker);
+    signInWorkerOnPortal($team, $worker);
     app(SyncWorkerOpenTaskBaselineAction::class)->handle($worker);
 
     approvedTeamTask($tenant, $location, $unitB, $team);
@@ -169,8 +168,7 @@ it('vernieuwt baseline via time-portaal openen zodat zichtbare taken geen banner
 it('neemt nieuwe taken niet op in baseline bij poll/refresh van een open time-portaal', function () {
     ['tenant' => $tenant, 'team' => $team, 'worker' => $worker, 'unitA' => $unitA, 'unitB' => $unitB, 'location' => $location] = newTeamTasksScaffold();
 
-    WorkerVerification::markVerified($team, $worker);
-    WorkerDeviceSession::bindRememberedWorker($team, $worker);
+    signInWorkerOnPortal($team, $worker);
 
     $component = Livewire::test(TimePortal::class, ['token' => 'clock-baseline-token']);
     expect($component->get('taskBaselineSyncedThisVisit'))->toBeTrue();

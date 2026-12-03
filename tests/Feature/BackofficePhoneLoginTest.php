@@ -240,6 +240,8 @@ it('laat alleen een beheerder een gsm vrijgeven en schrijft dat in het auditlog'
 });
 
 it('noteert een aanmelding buiten de uren en een reeks nieuwe aanmeldingen', function () {
+    // Vast tijdstip: rond middernacht valt de reeks anders over twee dagen.
+    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-10-14 10:00:00', 'Europe/Brussels'));
     $tenant = Tenant::factory()->create([
         'login_alert_enabled' => true,
         'login_alert_start' => '00:00',
