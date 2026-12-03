@@ -1598,7 +1598,7 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   aanpassen of een nieuw voorstel vragen. Bij bewerken blijven de velden leeg.
 - Medewerker: optioneel **locatie-multi-select** (leeg = alle vestigingen). Met Time-module:
   optioneel **prikklok-team** → gekoppeld worker-profiel (`workers.user_id`, telt niet dubbel als licentie).
-- Sidebar **Personen → Backoffice** (`/team?section=backoffice`). Een medewerker ziet de collega’s van haar locaties. Alleen een beheerder voegt collega’s toe of bewerkt hun account. De cijfers op het beginscherm, overuren, alarmen en afwezigheidsaanvragen (ook de foto), Clock Points en het fotoalbum volgen diezelfde locaties. Zoeken toont ook meldingen en taken van andere locaties, maar die detailpagina opent niet. Onder Je organisatie kan een beheerder toelaten dat een medewerker ook de aanwezigheid van andere Clock Points ziet. Standaard uit.
+- Sidebar **Personen → Backoffice** (`/team?section=backoffice`). Een medewerker ziet de collega’s van haar locaties. Alleen een beheerder voegt collega’s toe of bewerkt hun account. De cijfers op het beginscherm, overuren, alarmen en afwezigheidsaanvragen (ook de foto), Clock Points en het fotoalbum volgen diezelfde locaties. Ook de lijsten van meldingen en taken, de kalender, de export, de zoekbalk en de API volgen die locaties; een nieuwe melding kan alleen op haar eigen locaties. Onder Je organisatie kan een beheerder toelaten dat een medewerker ook de aanwezigheid van andere Clock Points ziet. Standaard uit.
 
 ### 6.2 Teams
 - Sidebar **Personen → Teams** (`/team?section=teams`): teamlijst (geen checklists).
@@ -1708,7 +1708,9 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
 - Per team: workers toevoegen (voor-/achternaam), blok **Inklokken op vestigingen**: bovenaan
   **Overal inklokken (ook nieuwe vestigingen)** (`workers.clocks_all_locations`), anders minstens
   één vestiging (`location_worker`). Lege koppeling zonder vlag = op geen enkele vestiging
-  (wel op een Clock Point zonder vestiging). Samenvatting «Vestigingen: A, B» of «Overal
+  (wel op een Clock Point zonder vestiging). Een vestiging wissen (import ongedaan maken,
+  starterpakket, klant) weigert `LocationDeletionGuard` zolang er een Clock Point aan hangt of ze
+  de laatste vestiging is van een beperkte medewerker of van een uitvoerder zonder Overal. Samenvatting «Vestigingen: A, B» of «Overal
   inklokken». Standaard bij aanmaken/import zonder vestigingskolom: medewerker met beperkte
   vestigingen → zijn vestigingen, Overal uit; beheerder/onbeperkt → Overal aan. Een beperkte
   medewerker kan de vlag niet wijzigen (`WorkerPolicy::changeClocksAllLocations`), vinkt alleen

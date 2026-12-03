@@ -388,7 +388,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "How do I limit workers to certain locations?",
-            "body": "Under People → Teams edit a worker or import with the location_names column (comma-separated names). Empty selection = clock in anywhere (default for existing workers). For floaters: tick **May clock in anywhere** on the team. Search and filter large lists via People → Workers.",
+            "body": "Under People → Teams edit a worker or import with the location_names column (comma-separated names). Choose «Clock in everywhere (including new locations)» or at least one site. In the import, an empty location_names means clock in anywhere. For floaters: tick **May clock in anywhere** on the team. Search and filter large lists via People → Workers.",
             "summary": "Locations per worker in Teams; import location_names; floater team = everywhere; search via Workers."
         },
         "time_absence": {

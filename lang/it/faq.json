@@ -384,7 +384,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "Come limito gli esecutori a certe sedi?",
-            "body": "In Persone → Team modificate un esecutore o importate con colonna location_names (nomi separati da virgola). Vuoto = ovunque (default esistenti). Per sostituti: **Può timbrare ovunque** sul team. Cercate liste grandi in Persone → Esecutori.",
+            "body": "In Persone → Team modificate un esecutore o importate con colonna location_names (nomi separati da virgola). Scegliete «Timbrare ovunque (anche nelle nuove sedi)» o almeno una sede. Nell’importazione, location_names vuoto = ovunque. Per sostituti: **Può timbrare ovunque** sul team. Cercate liste grandi in Persone → Esecutori.",
             "summary": "Sedi per esecutore in Team; import location_names; sostituzione = ovunque; cerca in Esecutori."
         },
         "time_absence": {

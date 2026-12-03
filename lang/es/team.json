@@ -127,7 +127,7 @@
         "activate": "Activar",
         "import": "Importación",
         "import_title": "Importar trabajadores (CSV / Excel)",
-        "import_hint": "Importe ejecutores mediante CSV o Excel (.xlsx). Columnas obligatorias: team_name, first_name, last_name. Opcional: email, phone, company_name, location_names (nombres de sede separados por comas). location_names vacío = fichar en cualquier sitio. Un nombre de empresa relleno marca al ejecutor como externo. Los equipos se crean automáticamente si no existen.",
+        "import_hint": "Importe ejecutores mediante CSV o Excel (.xlsx). Columnas obligatorias: team_name, first_name, last_name. Opcional: email, phone, company_name, location_names (nombres de sede separados por comas). location_names vacío = fichar en cualquier sitio (importación por un empleado limitado a sus sedes: esas sedes). Un nombre de empresa relleno marca al ejecutor como externo. Los equipos se crean automáticamente si no existen.",
         "import_file_label": "Archivo CSV o Excel (.xlsx)",
         "import_submit": "Importar",
         "flash": {

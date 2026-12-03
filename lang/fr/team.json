@@ -127,7 +127,7 @@
         "activate": "Activer",
         "import": "Import",
         "import_title": "Importer des intervenants (CSV / Excel)",
-        "import_hint": "Importez des exécutants via CSV ou Excel (.xlsx). Colonnes obligatoires : team_name, first_name, last_name. Optionnel : email, phone, company_name, location_names (noms de sites séparés par des virgules). location_names vide = pointer partout. Un nom d’entreprise rempli marque l’exécutant comme externe. Les équipes sont créées automatiquement si besoin.",
+        "import_hint": "Importez des exécutants via CSV ou Excel (.xlsx). Colonnes obligatoires : team_name, first_name, last_name. Optionnel : email, phone, company_name, location_names (noms de sites séparés par des virgules). location_names vide = pointer partout (import par un employé limité à ses sites : ces sites). Un nom d’entreprise rempli marque l’exécutant comme externe. Les équipes sont créées automatiquement si besoin.",
         "import_file_label": "Fichier CSV ou Excel (.xlsx)",
         "import_submit": "Importer",
         "flash": {

@@ -384,7 +384,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "Wie beschränke ich Ausführende auf bestimmte Standorte?",
-            "body": "Unter Personen → Teams Ausführenden bearbeiten oder mit Spalte location_names importieren (kommagetrennte Namen). Leere Auswahl = überall (Standard für bestehende). Für Springer: **Darf überall einstempeln** am Team. Große Listen unter Personen → Ausführende suchen.",
+            "body": "Unter Personen → Teams Ausführenden bearbeiten oder mit Spalte location_names importieren (kommagetrennte Namen). Wählen Sie «Überall einstempeln (auch an neuen Standorten)» oder mindestens einen Standort. Im Import bedeutet ein leeres location_names überall. Für Springer: **Darf überall einstempeln** am Team. Große Listen unter Personen → Ausführende suchen.",
             "summary": "Standorte pro Ausführendem in Teams; Import location_names; Springer = überall; Suche unter Ausführende."
         },
         "time_absence": {

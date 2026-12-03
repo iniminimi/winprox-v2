@@ -127,7 +127,7 @@
         "activate": "Activate",
         "import": "Import",
         "import_title": "Import workers (CSV / Excel)",
-        "import_hint": "Import workers in bulk via CSV or Excel (.xlsx). Required columns: team_name, first_name, last_name. Optional: email, phone, company_name, location_names (comma-separated location names). Empty location_names = clock in anywhere. A filled company name marks the worker as external. Teams are created automatically if they do not exist yet.",
+        "import_hint": "Import workers in bulk via CSV or Excel (.xlsx). Required columns: team_name, first_name, last_name. Optional: email, phone, company_name, location_names (comma-separated location names). Empty location_names = clock in anywhere (when an employee with their own sites imports: those sites). A filled company name marks the worker as external. Teams are created automatically if they do not exist yet.",
         "import_file_label": "CSV or Excel file (.xlsx)",
         "import_submit": "Import",
         "flash": {

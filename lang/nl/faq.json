@@ -388,7 +388,7 @@
             "slug": "worker_locations",
             "type": "text",
             "title": "Hoe beperk ik uitvoerders tot bepaalde vestigingen?",
-            "body": "Onder Personen → Teams bewerkt u een uitvoerder of importeert u met de kolom location_names (komma-gescheiden namen). Lege selectie = overal inklokken (standaard voor bestaande uitvoerders). Voor invallers of vlinders: vink bij het team **Mag overal inklokken** aan. Zoek en filter grote lijsten via Personen → Uitvoerders.",
+            "body": "Onder Personen → Teams bewerkt u een uitvoerder of importeert u met de kolom location_names (komma-gescheiden namen). Kies «Overal inklokken (ook nieuwe vestigingen)» of minstens één vestiging. In de import betekent een lege location_names overal inklokken. Voor invallers of vlinders: vink bij het team **Mag overal inklokken** aan. Zoek en filter grote lijsten via Personen → Uitvoerders.",
             "summary": "Vestigingen per uitvoerder in Teams; import location_names; invallerteam = overal; zoeken via Uitvoerders."
         },
         "time_absence": {

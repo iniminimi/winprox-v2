@@ -24,7 +24,7 @@
                 },
                 {
                     "label": "Overview",
-                    "text": "Under the Dashboard title you find cards with current counts and attention points.<br><br>Examples are:<br>• Open reports.<br>• Open tasks.<br>• Who is present now, if Time is active.<br><br>Some cards appear only when there is something to do — for example reports to review, attention points in Time, a new worker to check, or open requests or IoT alarms.<br><br>Click a card to go straight to the matching screen. A card in this grid keeps a count you drag onto it. The shortcuts above do not go in there. Tap it and drag the card back onto the grid. A count does not go into the card at the top. That is only for you.<br><br>Open leave, time-off-in-lieu, sick or Other requests appear as a separate card. You see the count per type. Click it to go to Time → Requests.<br><br>If photos with an absence are older than 5 months, a card appears. They will be deleted within a month. Click it to view them under Requests and keep your own copy.<br><br>A staff member with selected locations only sees the figures for those locations. The staffing shortfall only counts locations where she has a Clock Point. The search bar at the top finds locations, units, workers and colleagues from those locations. Reports and tasks from the whole organisation still appear. The detail page of another location does not open. A Sense alarm opens the readings for that screen, with Alarms on. Without an alarm, one card opens the readings without that filter."
+                    "text": "Under the Dashboard title you find cards with current counts and attention points.<br><br>Examples are:<br>• Open reports.<br>• Open tasks.<br>• Who is present now, if Time is active.<br><br>Some cards appear only when there is something to do — for example reports to review, attention points in Time, a new worker to check, or open requests or IoT alarms.<br><br>Click a card to go straight to the matching screen. A card in this grid keeps a count you drag onto it. The shortcuts above do not go in there. Tap it and drag the card back onto the grid. A count does not go into the card at the top. That is only for you.<br><br>Open leave, time-off-in-lieu, sick or Other requests appear as a separate card. You see the count per type. Click it to go to Time → Requests.<br><br>If photos with an absence are older than 5 months, a card appears. They will be deleted within a month. Click it to view them under Requests and keep your own copy.<br><br>A staff member with selected locations only sees the figures for those locations. The staffing shortfall only counts locations where she has a Clock Point. The search bar at the top finds locations, units, workers and colleagues from those locations. The lists of reports and tasks, the calendar and the export also show only those locations. A Sense alarm opens the readings for that screen, with Alarms on. Without an alarm, one card opens the readings without that filter."
                 },
                 {
                     "label": "WinProx on your desktop",
@@ -677,11 +677,11 @@
                 },
                 {
                     "label": "Sites",
-                    "text": "At the top of the team list you can choose a site. You then see only the teams that have workers linked to that site. On the team page you see only those workers.<br><br>A team that may clock in anywhere stays, with all of its workers. Workers without a site disappear until you choose <strong>All locations</strong> again.<br><br>The count next to a team only includes the workers who are visible at that moment."
+                    "text": "At the top of the team list you can choose a site. You then see only the teams that have workers linked to that site. On the team page you see only those workers.<br><br>A team that may clock in anywhere stays, with all of its workers. A worker with <strong>Clock in everywhere</strong> stays as well.<br><br>The count next to a team only includes the workers who are visible at that moment."
                 },
                 {
                     "label": "Assign sites to a worker",
-                    "text": "Open the worker via <strong>Edit</strong> and choose one or more sites.<br><br>If you leave this field empty, that person may clock in anywhere. That is also the default for existing workers.<br><br>On Clock Point a worker sees their name only at the assigned sites, unless the team has <strong>May clock in anywhere (floater team)</strong> switched on.",
+                    "text": "Open the worker via <strong>Edit</strong> and choose one or more sites.<br><br>May that person clock in at every site, including new ones? Then choose <strong>Clock in everywhere (including new locations)</strong>. Otherwise select at least one site.<br><br>On Clock Point a worker sees their name only at the assigned sites, unless the team has <strong>May clock in anywhere (floater team)</strong> switched on.",
                     "nested": true
                 },
                 {
@@ -777,7 +777,7 @@
                 },
                 {
                     "label": "Optional columns",
-                    "text": "You can also include these details:<br>• <strong>email</strong><br>• <strong>phone</strong><br>• <strong>company_name</strong><br>• <strong>location_names</strong><br><br>In <strong>location_names</strong> you enter the site names, separated by commas.<br><br>If you leave this field empty, the worker may clock in anywhere.<br><br>If you enter a company name in <strong>company_name</strong>, the worker is created as external automatically.",
+                    "text": "You can also include these details:<br>• <strong>email</strong><br>• <strong>phone</strong><br>• <strong>company_name</strong><br>• <strong>location_names</strong><br><br>In <strong>location_names</strong> you enter the site names, separated by commas.<br><br>If you leave this field empty, the worker may clock in anywhere. If an employee with their own sites imports, the worker gets those sites.<br><br>If you enter a company name in <strong>company_name</strong>, the worker is created as external automatically.",
                     "nested": true
                 },
                 {
