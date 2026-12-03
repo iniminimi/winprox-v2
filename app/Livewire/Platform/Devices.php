@@ -6,6 +6,7 @@ namespace App\Livewire\Platform;
 
 use App\Actions\Ops\AssignHardwareDeviceTenantAction;
 use App\Actions\Ops\BindHardwareDeviceMacAction;
+use App\Actions\Ops\CorrectHardwareDeviceMacAction;
 use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
 use App\Actions\Ops\ArmHardwareBluetoothAction;
@@ -108,6 +109,9 @@ class Devices extends Component
     public string $editMac = '';
 
     public bool $editMacLocked = false;
+
+    /** Superuser heeft "MAC corrigeren" gekozen: het vergrendelde veld mag dan wijzigen. */
+    public bool $editMacCorrecting = false;
 
     public string $editTenantId = '';
 
@@ -440,6 +444,7 @@ class Devices extends Component
             ? (string) (HardwareMac::formatForDisplay($device->mac) ?? $device->mac)
             : '';
         $this->editMacLocked = $device->mac !== null;
+        $this->editMacCorrecting = false;
         $this->editTenantId = $device->tenant_id !== null ? (string) $device->tenant_id : '';
         $this->wifiSsid = (string) ($device->wifi_ssid ?? '');
         $this->wifiPassword = '';
@@ -447,8 +452,16 @@ class Devices extends Component
         $this->editingCamera = $device->type === HardwareDeviceType::Camera;
     }
 
+    public function startMacCorrection(): void
+    {
+        $device = HardwareDevice::query()->findOrFail((int) $this->editDeviceId);
+        $this->authorize('correctMac', $device);
+        $this->editMacCorrecting = true;
+    }
+
     public function closeEdit(): void
     {
+        $this->editMacCorrecting = false;
         $this->editDeviceId = null;
         $this->editingCamera = false;
         $this->wifiPassword = '';
@@ -459,6 +472,7 @@ class Devices extends Component
         UpdateHardwareDeviceAction $update,
         BindHardwareDeviceMacAction $bindMac,
         AssignHardwareDeviceTenantAction $assignTenant,
+        CorrectHardwareDeviceMacAction $correctMac,
     ): void {
         if ($this->editDeviceId === null) {
             return;
@@ -503,7 +517,12 @@ class Devices extends Component
 
             $device->refresh();
 
-            if (trim($this->editMac) !== '' && $device->mac === null) {
+            if ($this->editMacCorrecting && $device->mac !== null
+                && HardwareMac::normalize($this->editMac) !== $device->mac) {
+                $this->authorize('correctMac', $device);
+                $correctMac->handle($device, $this->editMac, (int) $user->id);
+                $device->refresh();
+            } elseif (trim($this->editMac) !== '' && $device->mac === null) {
                 $this->validate(['editMac' => BindHardwareDeviceMacRequest::ruleSet()['mac']]);
                 $bindMac->handle(
                     $device,

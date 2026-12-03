@@ -91,6 +91,7 @@ it('toont de cameratest naast bewerken alleen bij een camera', function () {
 });
 
 it('zegt in de cameratest wanneer de camera laatst gezien is en dat ze niet reageert', function () {
+    $this->freezeTime();
     $superuser = User::factory()->superuser()->create();
     $camera = HardwareDevice::factory()->create([
         'type' => HardwareDeviceType::Camera->value,

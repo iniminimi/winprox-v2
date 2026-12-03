@@ -288,8 +288,17 @@
                     <div>
                         <label class="wp-label" for="ops-edit-mac">{{ __('ops.fields.mac') }}</label>
                         <input id="ops-edit-mac" type="text" class="wp-input" wire:model="editMac" autocomplete="off"
-                               @disabled($editMacLocked)>
-                        <p class="wp-muted wp-text-sm">{{ __('ops.devices.mac_hint') }}</p>
+                               @disabled($editMacLocked && ! $editMacCorrecting)>
+                        @if ($editMacCorrecting)
+                            <p class="wp-muted wp-text-sm">{{ __('ops.devices.mac_correct_hint') }}</p>
+                        @else
+                            <p class="wp-muted wp-text-sm">{{ __('ops.devices.mac_hint') }}</p>
+                        @endif
+                        @if ($editMacLocked && ! $editMacCorrecting && $editDeviceId !== null)
+                            @can('correctMac', \App\Models\HardwareDevice::find($editDeviceId))
+                                <button type="button" class="btn btn--surface btn--sm" wire:click="startMacCorrection">{{ __('ops.devices.mac_correct') }}</button>
+                            @endcan
+                        @endif
                         @error('editMac') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
                     <div>

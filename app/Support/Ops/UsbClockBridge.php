@@ -116,13 +116,27 @@ class UsbClockBridge
             'read_mac',
         ], 45);
 
-        if (! preg_match('/MAC:\s*([0-9A-Fa-f:]{17})/', $ran['output'], $match)) {
+        return self::parseMac($ran['output']);
+    }
+
+    /**
+     * De wifi-MAC uit de uitvoer van esptool read_mac. Chips met een EUI64 melden
+     * eerst "MAC:" (8 bytes) en dan "BASE MAC:"; die laatste is de wifi-MAC.
+     * Een adres met de multicast-bit is nooit de MAC van een toestel.
+     */
+    public static function parseMac(string $output): ?string
+    {
+        if (preg_match('/^\s*BASE MAC:\s*([0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5})\s*$/m', $output, $match) !== 1
+            && preg_match('/^\s*MAC:\s*([0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5})\s*$/m', $output, $match) !== 1) {
             return null;
         }
 
         $mac = HardwareMac::normalize($match[1]);
+        if (! HardwareMac::isValid($mac) || (hexdec(substr((string) $mac, 0, 2)) & 1) === 1) {
+            return null;
+        }
 
-        return HardwareMac::isValid($mac) ? $mac : null;
+        return $mac;
     }
 
     public function flash(string $port, string $board): bool

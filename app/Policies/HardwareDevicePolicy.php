@@ -25,6 +25,12 @@ class HardwareDevicePolicy
         return $user->is_superuser;
     }
 
+    /** Een verkeerde MAC vervangen: alleen de technieker (superuser). */
+    public function correctMac(User $user, HardwareDevice $device): bool
+    {
+        return $user->is_superuser;
+    }
+
     public function flash(User $user): bool
     {
         return $user->is_superuser;

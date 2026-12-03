@@ -284,3 +284,100 @@ it('zegt na een flash dat de mac niet in de inventaris staat', function () {
 
     expect($camera->fresh()->flashed_at)->toBeNull();
 });
+
+it('laat de superuser een verkeerde mac corrigeren, met audit', function () {
+    $super = opsSuperuser();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-MAC-1',
+        'mac' => 'C156357618DE',
+    ]);
+    $other = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-MAC-2',
+        'mac' => 'E072A1FB4AE4',
+    ]);
+
+    $page = Livewire::actingAs($super)
+        ->test(Devices::class)
+        ->call('openEdit', $camera->id)
+        ->assertSet('editMacLocked', true)
+        ->assertSee('wire:click="startMacCorrection"', false)
+        ->call('startMacCorrection')
+        ->assertSet('editMacCorrecting', true)
+        ->assertSee(__('ops.devices.mac_correct_hint'));
+
+    // Ongeldig, multicast, of al bij een ander toestel: geweigerd.
+    $page->set('editMac', 'niet-een-mac')->call('saveEdit')->assertHasErrors('editMac');
+    $page->set('editMac', 'C1:56:35:76:18:DF')->call('saveEdit')
+        ->assertHasErrors(['editMac'])->assertSee(__('ops.errors.mac_not_unicast'));
+    $page->set('editMac', 'E0:72:A1:FB:4A:E4')->call('saveEdit')
+        ->assertSee(__('ops.errors.mac_already_linked'));
+    expect($camera->fresh()->mac)->toBe('C156357618DE');
+
+    $page->set('editMac', '68:ee:8f:4f:57:48')->call('saveEdit')->assertHasNoErrors();
+
+    expect($camera->fresh()->mac)->toBe('68EE8F4F5748')
+        ->and($other->fresh()->mac)->toBe('E072A1FB4AE4')
+        ->and($camera->fresh()->events()->where('event_type', 'mac_corrected')->count())->toBe(1);
+
+    $audit = AuditLog::query()->where('action', 'hardware_device.mac_corrected')->sole();
+    expect($audit->model_id)->toBe($camera->id)
+        ->and($audit->payload['old_mac'])->toBe('C156357618DE')
+        ->and($audit->payload['mac'])->toBe('68EE8F4F5748');
+});
+
+it('wijzigt een gezette mac niet zonder mac corrigeren', function () {
+    $super = opsSuperuser();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-MAC-3',
+        'mac' => 'C156357618DE',
+    ]);
+
+    Livewire::actingAs($super)
+        ->test(Devices::class)
+        ->call('openEdit', $camera->id)
+        ->set('editMac', '68:EE:8F:4F:57:48')
+        ->call('saveEdit');
+
+    expect($camera->fresh()->mac)->toBe('C156357618DE')
+        ->and(AuditLog::query()->where('action', 'hardware_device.mac_corrected')->exists())->toBeFalse();
+});
+
+it('leest de wifi-mac uit echte esptool-uitvoer', function () {
+    // esptool 4.11 read_mac, camera in de doos (XIAO ESP32-S3 via eigen USB).
+    $camera = <<<'OUT'
+esptool.py v4.11.0
+Serial port COM10
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: 68:ee:8f:4f:57:48
+Uploading stub...
+MAC: 68:ee:8f:4f:57:48
+Hard resetting via RTS pin...
+OUT;
+    // D1S (ESP32-S3 via CH340).
+    $d1s = <<<'OUT'
+esptool.py v4.11.0
+Serial port COM3
+Connecting....
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: 68:ee:8f:51:90:94
+MAC: 68:ee:8f:51:90:94
+Hard resetting via RTS pin...
+OUT;
+    // Chip met EUI64: "MAC:" is 8 bytes, "BASE MAC:" is de wifi-MAC.
+    $eui64 = "MAC: 40:4c:ca:ff:fe:4f:57:48\nBASE MAC: 40:4c:ca:4f:57:48\nMAC_EXT: ff:fe\n";
+
+    expect(UsbClockBridge::parseMac($camera))->toBe('68EE8F4F5748')
+        ->and(UsbClockBridge::parseMac($d1s))->toBe('68EE8F519094')
+        ->and(UsbClockBridge::parseMac($eui64))->toBe('404CCA4F5748')
+        // Multicast-bit (zoals C1:…): nooit de MAC van een toestel.
+        ->and(UsbClockBridge::parseMac("MAC: c1:56:35:76:18:de\n"))->toBeNull()
+        ->and(UsbClockBridge::parseMac("Crystal is 40MHz\n"))->toBeNull();
+});

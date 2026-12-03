@@ -17,4 +17,5 @@ enum HardwareDeviceEventType: string
     case Lost = 'lost';
     case Updated = 'updated';
     case Flashed = 'flashed';
+    case MacCorrected = 'mac_corrected';
 }
