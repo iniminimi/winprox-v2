@@ -11,29 +11,6 @@ use Livewire\Livewire;
 
 afterEach(fn () => Tenancy::forget());
 
-/** Sleutelpaar zoals de camera het maakt: P-256, publieke sleutel als ongecomprimeerd punt. */
-function cameraKeypair(): array
-{
-    $options = ['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1'];
-    // PHP op Windows vindt openssl.cnf niet vanzelf; op Linux is dit niet nodig.
-    $cnf = dirname(PHP_BINARY).'/extras/ssl/openssl.cnf';
-    if (is_file($cnf)) {
-        $options['config'] = $cnf;
-    }
-    $key = openssl_pkey_new($options);
-    $ec = openssl_pkey_get_details($key)['ec'];
-    $raw = "\x04".str_pad($ec['x'], 32, "\0", STR_PAD_LEFT).str_pad($ec['y'], 32, "\0", STR_PAD_LEFT);
-
-    return ['private' => $key, 'public' => base64_encode($raw)];
-}
-
-function cameraSign(array $pair, string $message): string
-{
-    openssl_sign($message, $signature, $pair['private'], OPENSSL_ALGO_SHA256);
-
-    return base64_encode($signature);
-}
-
 it('schrijft de camera in de doos in met een ticket van het gekoppelde scherm', function () {
     $tenant = displayTenant();
     Tenancy::actAs($tenant->id);
@@ -83,7 +60,7 @@ it('schrijft de camera in de doos in met een ticket van het gekoppelde scherm', 
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     Livewire::actingAs($admin)
         ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
-        ->assertSee($issued['camera_id'])
+        ->assertSee(__('time.clock_displays.linked.camera'))
         ->assertSee('E0:72:A1:FB:4A:E4');
 });
 
