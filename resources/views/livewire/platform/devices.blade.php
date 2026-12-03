@@ -334,10 +334,14 @@
                         <button type="button" class="btn btn--primary btn--sm" wire:click="requestCameraTest('arm')">{{ __('ops.devices.camera_arm') }}</button>
                         <button type="button" class="btn btn--surface btn--sm" wire:click="requestCameraTest('look')">{{ __('ops.devices.camera_test_look') }}</button>
                     </div>
+                    <p class="wp-muted wp-text-sm">{{ __('ops.devices.camera_test_last_seen', ['when' => $cameraTestLastSeen ?? __('ops.devices.camera_test_never')]) }}</p>
                     @error('cameraTest')
                         <p class="wp-muted">{{ $message }}</p>
                     @enderror
-                    @if (in_array($cameraTestPull, ['snap', 'look'], true))
+                    @if ($cameraTestSilent)
+                        {{-- Opdracht klaar, maar de camera vroeg ze al 20 s niet op: niet eindeloos "kijkt" tonen. --}}
+                        <p class="wp-muted">{{ __('ops.devices.camera_test_silent', ['when' => $cameraTestLastSeen ?? __('ops.devices.camera_test_never')]) }}</p>
+                    @elseif (in_array($cameraTestPull, ['snap', 'look'], true))
                         <p class="wp-muted">{{ __('ops.devices.wifi_snap_working') }}</p>
                     @elseif ($cameraTestPull === 'arm')
                         <p class="wp-muted">{{ __('ops.devices.camera_arm_watching') }}</p>

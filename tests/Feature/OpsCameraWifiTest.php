@@ -89,3 +89,35 @@ it('toont de cameratest naast bewerken alleen bij een camera', function () {
         ->call('openCameraTest', $clock->id)
         ->assertForbidden();
 });
+
+it('zegt in de cameratest wanneer de camera laatst gezien is en dat ze niet reageert', function () {
+    $superuser = User::factory()->superuser()->create();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-STIL-1',
+        'mac' => 'E072A1FB4AE4',
+        'last_seen_at' => now()->subSeconds(5),
+    ]);
+
+    $test = Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('openCameraTest', $camera->id)
+        ->assertSee(__('ops.devices.camera_test_last_seen', ['when' => now()->subSeconds(5)->diffForHumans()]), false)
+        ->call('requestCameraTest', 'look')
+        // Net gezien: de camera haalt de opdracht nog op.
+        ->assertSee(__('ops.devices.wifi_snap_working'), false)
+        ->assertDontSee(__('ops.devices.camera_test_silent', ['when' => now()->subSeconds(5)->diffForHumans()]), false);
+
+    // 20 s zonder poll: niet eindeloos wachten.
+    $this->travel(30)->seconds();
+    $when = $camera->fresh()->last_seen_at->diffForHumans();
+    $test->call('$refresh')
+        ->assertSee(__('ops.devices.camera_test_silent', ['when' => $when]), false)
+        ->assertDontSee(__('ops.devices.wifi_snap_working'), false);
+
+    // De camera pollt weer: de opdracht loopt.
+    $this->getJson(route('api.v1.cameras.card.show', ['mac' => 'E072A1FB4AE4']))
+        ->assertOk()->assertJsonPath('data.pull', 'look');
+    $test->call('$refresh')
+        ->assertSee(__('ops.devices.wifi_snap_working'), false);
+});

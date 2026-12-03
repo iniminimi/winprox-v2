@@ -565,6 +565,11 @@ class Devices extends Component
             'editCameraPhotos' => $editCameraPhotos,
             'cameraTestFiles' => $testFiles,
             'cameraTestPull' => (string) ($testDevice?->card_pull ?? ''),
+            'cameraTestLastSeen' => $testDevice?->last_seen_at?->diffForHumans(),
+            // De camera vraagt elke 2 s op; 20 s stil met een open opdracht = ze reageert niet.
+            'cameraTestSilent' => $testDevice !== null
+                && in_array($testDevice->card_pull, ['snap', 'look', 'arm'], true)
+                && ($testDevice->last_seen_at === null || $testDevice->last_seen_at->lt(now()->subSeconds(20))),
             'cameraCardFiles' => $cardFiles,
             'cameraCardPulling' => $cardDevice?->card_pull === 'files',
             'cameraCardMacMissing' => $cardDevice !== null && ! HardwareMac::isValid(HardwareMac::normalize($cardDevice->mac)),
