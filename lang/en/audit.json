@@ -174,7 +174,14 @@
         "time.absence.approved": "Leave or TOIL request approved",
         "time.absence.rejected": "Leave or TOIL request rejected",
         "locations.import": "Locations imported",
-        "locations.delete_import_batch": "Location import batch deleted"
+        "locations.delete_import_batch": "Location import batch deleted",
+        "firmware.release_uploaded": "Firmware version uploaded",
+        "firmware.rollout_started": "Firmware rollout started",
+        "firmware.rollout_stopped": "Firmware rollout stopped",
+        "firmware.rollout_auto_stopped": "Firmware rollout stopped automatically",
+        "firmware.updates_stopped": "All firmware updates stopped",
+        "firmware.updates_resumed": "Firmware updates allowed again",
+        "hardware_device.ota_rollback_requested": "Time clock rollback to previous version requested"
     },
     "context_ref_field": ":field #:id",
     "page": {

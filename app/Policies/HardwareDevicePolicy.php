@@ -52,6 +52,12 @@ class HardwareDevicePolicy
             && in_array($device->type, [HardwareDeviceType::ClockDisplay, HardwareDeviceType::Camera], true);
     }
 
+    /** Update op afstand terugdraaien ("Terug naar vorige versie"): alleen een prikklok. */
+    public function otaRollback(User $user, HardwareDevice $device): bool
+    {
+        return $user->is_superuser && $device->type === HardwareDeviceType::ClockDisplay;
+    }
+
     /** Box-camera aan een scherm koppelen (of de camera van een scherm vervangen): alleen de technieker. */
     public function assignCamera(User $user, HardwareDevice $device): bool
     {

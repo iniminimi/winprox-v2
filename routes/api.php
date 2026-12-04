@@ -1,29 +1,29 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AnnouncementController;
+use App\Http\Controllers\Api\V1\CameraCardController;
+use App\Http\Controllers\Api\V1\CameraClaimController;
+use App\Http\Controllers\Api\V1\CameraPhotoController;
 use App\Http\Controllers\Api\V1\ClockDisplayController;
 use App\Http\Controllers\Api\V1\EsgMeasurementController;
 use App\Http\Controllers\Api\V1\HookController;
 use App\Http\Controllers\Api\V1\IotEventController;
 use App\Http\Controllers\Api\V1\IssueController;
 use App\Http\Controllers\Api\V1\LocationController;
-use App\Http\Controllers\Api\V1\TaskController;
-use App\Http\Controllers\Api\V1\TeamController;
-use App\Http\Controllers\Api\V1\TranslationController;
-use App\Http\Controllers\Api\V1\UnitController;
-use App\Http\Controllers\Api\V1\UnitGpsReportController;
-use App\Http\Controllers\Api\V1\UnitCheckController;
-use App\Http\Controllers\Api\V1\UnitMeasurementController;
 use App\Http\Controllers\Api\V1\PromoCampaignController;
 use App\Http\Controllers\Api\V1\ReservationController;
-use App\Http\Controllers\Api\V1\CameraCardController;
-use App\Http\Controllers\Api\V1\CameraClaimController;
-use App\Http\Controllers\Api\V1\CameraPhotoController;
 use App\Http\Controllers\Api\V1\ScreenClaimController;
 use App\Http\Controllers\Api\V1\SenseReadingController;
+use App\Http\Controllers\Api\V1\TaskController;
+use App\Http\Controllers\Api\V1\TeamController;
+use App\Http\Controllers\Api\V1\TimeScheduleController;
+use App\Http\Controllers\Api\V1\TranslationController;
+use App\Http\Controllers\Api\V1\UnitCheckController;
+use App\Http\Controllers\Api\V1\UnitController;
+use App\Http\Controllers\Api\V1\UnitGpsReportController;
+use App\Http\Controllers\Api\V1\UnitMeasurementController;
 use App\Http\Controllers\Api\V1\WorkerController;
 use App\Http\Controllers\Api\V1\WorkShiftController;
-use App\Http\Controllers\Api\V1\TimeScheduleController;
 use App\Http\Middleware\CheckTokenAbilities;
 use App\Http\Middleware\SetTenantFromToken;
 use Illuminate\Support\Facades\Route;
@@ -107,6 +107,11 @@ Route::prefix('v1')->group(function () {
     Route::post('time/clock-displays/camera-ticket', [ClockDisplayController::class, 'cameraTicket'])
         ->middleware(['clock.display', 'throttle:10,1,camera-ticket'])
         ->name('api.v1.time.clock-displays.camera-ticket');
+    // Update op afstand (OTA): ondertekende, tijdelijke url per toestel + dezelfde sleutel als de ping.
+    Route::get('time/clock-displays/firmware/{release}/{device}', [ClockDisplayController::class, 'firmware'])
+        ->middleware(['clock.display', 'signed', 'throttle:6,1,clock-firmware'])
+        ->whereNumber(['release', 'device'])
+        ->name('api.v1.time.clock-displays.firmware');
 
     // No-phone fallback: lettertrie-lijst + PIN-klok achter dezelfde
     // wpclk_-token; PIN-verify + worker-lockout leven in de Action.

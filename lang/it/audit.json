@@ -174,7 +174,14 @@
         "time.absence.approved": "Richiesta di ferie o recupero approvata",
         "time.absence.rejected": "Richiesta di ferie o recupero rifiutata",
         "locations.import": "Sedi importate",
-        "locations.delete_import_batch": "Batch import sedi eliminato"
+        "locations.delete_import_batch": "Batch import sedi eliminato",
+        "firmware.release_uploaded": "Versione firmware caricata",
+        "firmware.rollout_started": "Distribuzione firmware avviata",
+        "firmware.rollout_stopped": "Distribuzione firmware fermata",
+        "firmware.rollout_auto_stopped": "Distribuzione firmware fermata automaticamente",
+        "firmware.updates_stopped": "Tutti gli aggiornamenti firmware fermati",
+        "firmware.updates_resumed": "Aggiornamenti firmware di nuovo consentiti",
+        "hardware_device.ota_rollback_requested": "Richiesto il ritorno del marcatempo alla versione precedente"
     },
     "context_ref_field": ":field #:id",
     "page": {

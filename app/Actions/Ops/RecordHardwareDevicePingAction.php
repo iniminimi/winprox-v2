@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Ops;
 
+use App\Actions\Ota\RecordDeviceOtaReportAction;
 use App\Enums\HardwareDeviceType;
 use App\Models\HardwareDevice;
 use App\Support\Ops\HardwareMac;
@@ -19,8 +20,17 @@ final class RecordHardwareDevicePingAction
 {
     private const MAX_HEAP = 16_777_216;
 
-    public function handle(string $mac, ?string $version, ?string $heapFree, ?string $heapMax): ?HardwareDevice
-    {
+    public function __construct(private RecordDeviceOtaReportAction $ota) {}
+
+    public function handle(
+        string $mac,
+        ?string $version,
+        ?string $heapFree,
+        ?string $heapMax,
+        ?string $otaVariant = null,
+        ?string $otaSlot = null,
+        ?string $otaResult = null,
+    ): ?HardwareDevice {
         // Code vóór de migratie (deploy zonder migrate): niets doen in plaats van falen.
         if (! self::columnsReady()) {
             return null;
@@ -38,6 +48,7 @@ final class RecordHardwareDevicePingAction
             return null;
         }
 
+        $previousVersion = $device->firmware_version;
         $device->forceFill([
             'last_ping_at' => now(),
             'firmware_version' => self::version($version),
@@ -45,7 +56,8 @@ final class RecordHardwareDevicePingAction
             'heap_max_alloc' => self::bytes($heapMax),
         ])->save();
 
-        return $device;
+        // Variant, plaats en resultaat van updates op afstand (OTA).
+        return $this->ota->handle($device, $previousVersion, $otaVariant, $otaSlot, $otaResult);
     }
 
     private static ?bool $columnsReady = null;

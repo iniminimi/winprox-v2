@@ -18,4 +18,6 @@ enum HardwareDeviceEventType: string
     case Updated = 'updated';
     case Flashed = 'flashed';
     case MacCorrected = 'mac_corrected';
+    case OtaResult = 'ota_result';
+    case OtaRollbackRequested = 'ota_rollback_requested';
 }

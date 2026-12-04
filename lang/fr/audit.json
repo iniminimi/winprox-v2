@@ -174,7 +174,14 @@
         "time.absence.approved": "Demande de congé ou de récup approuvée",
         "time.absence.rejected": "Demande de congé ou de récup refusée",
         "locations.import": "Lieux importés",
-        "locations.delete_import_batch": "Lot d'import de lieux supprimé"
+        "locations.delete_import_batch": "Lot d'import de lieux supprimé",
+        "firmware.release_uploaded": "Version de firmware chargée",
+        "firmware.rollout_started": "Déploiement du firmware démarré",
+        "firmware.rollout_stopped": "Déploiement du firmware arrêté",
+        "firmware.rollout_auto_stopped": "Déploiement du firmware arrêté automatiquement",
+        "firmware.updates_stopped": "Toutes les mises à jour du firmware arrêtées",
+        "firmware.updates_resumed": "Mises à jour du firmware à nouveau autorisées",
+        "hardware_device.ota_rollback_requested": "Retour de la pointeuse à la version précédente demandé"
     },
     "context_ref_field": ":field #:id",
     "page": {

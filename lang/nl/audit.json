@@ -174,7 +174,14 @@
         "time.absence.approved": "Verlof- of recupaanvraag goedgekeurd",
         "time.absence.rejected": "Verlof- of recupaanvraag geweigerd",
         "locations.import": "Locaties geïmporteerd",
-        "locations.delete_import_batch": "Locatie-importbatch verwijderd"
+        "locations.delete_import_batch": "Locatie-importbatch verwijderd",
+        "firmware.release_uploaded": "Firmwareversie opgeladen",
+        "firmware.rollout_started": "Firmware-uitrol gestart",
+        "firmware.rollout_stopped": "Firmware-uitrol gestopt",
+        "firmware.rollout_auto_stopped": "Firmware-uitrol automatisch gestopt",
+        "firmware.updates_stopped": "Alle firmware-updates gestopt",
+        "firmware.updates_resumed": "Firmware-updates weer toegelaten",
+        "hardware_device.ota_rollback_requested": "Prikklok terug naar vorige versie gevraagd"
     },
     "context_ref_field": ":field #:id",
     "page": {

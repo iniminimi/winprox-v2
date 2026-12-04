@@ -44,6 +44,9 @@
         @endif
     </div>
 
+    {{-- Updates op afstand (OTA) voor prikklokken. --}}
+    <livewire:platform.firmware-updates />
+
     <div class="wp-card wp-card-pad wp-stack">
         {{-- Acties boven de filters. --}}
         <div class="wp-cluster">

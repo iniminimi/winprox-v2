@@ -4,44 +4,50 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Cameras\BoxCameraShareAction;
 use App\Actions\Cameras\IssueBoxCameraTicketAction;
-use App\Http\Requests\Cameras\IssueBoxCameraTicketRequest;
 use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Ops\RecordHardwareDevicePingAction;
-use App\Actions\Time\ListClockDisplayWorkersAction;
-use App\Actions\Time\ResolveClockDisplayWorkerPhotoAction;
-use App\Actions\Time\PinClockFromClockDisplayAction;
-use App\Actions\Time\RecordClockDisplayPingAction;
+use App\Actions\Ota\BuildOtaPingPayloadAction;
+use App\Actions\Ota\ResolveFirmwareDownloadAction;
 use App\Actions\Screens\RecordUnitScreenPingAction;
 use App\Actions\Screens\SubmitScreenClaimAction;
 use App\Actions\Sense\RecordUnitScreenSenseReadingAction;
+use App\Actions\Time\ChangeClockDisplayPinAction;
+use App\Actions\Time\ListClockDisplayWorkersAction;
+use App\Actions\Time\PinClockFromClockDisplayAction;
+use App\Actions\Time\RecordClockDisplayPingAction;
 use App\Actions\Time\RecordClockSenseReadingAction;
-use App\Data\Sense\RecordSenseReadingData;
-use App\Http\Requests\Sense\RecordSenseReadingRequest;
-use App\Models\SensePoint;
-use App\Support\Sense\SenseScreenWords;
+use App\Actions\Time\ResolveClockDisplayWorkerPhotoAction;
 use App\Actions\Time\SetupClockDisplayPinAction;
 use App\Actions\Time\SubmitClockDisplayClaimAction;
+use App\Data\Sense\RecordSenseReadingData;
 use App\Enums\ClockDisplayClaimStatus;
-use App\Enums\ScreenClaimStatus;
 use App\Enums\ClockDisplayPinAction;
 use App\Enums\ClockDisplayPinStatus;
-use App\Actions\Time\ChangeClockDisplayPinAction;
+use App\Enums\ScreenClaimStatus;
 use App\Http\Requests\Api\V1\ChangePinClockDisplayRequest;
 use App\Http\Requests\Api\V1\PinClockDisplayRequest;
 use App\Http\Requests\Api\V1\SetupPinClockDisplayRequest;
 use App\Http\Requests\Api\V1\SubmitClockDisplayClaimRequest;
+use App\Http\Requests\Cameras\IssueBoxCameraTicketRequest;
+use App\Http\Requests\Sense\RecordSenseReadingRequest;
 use App\Models\ClockDisplayClaim;
 use App\Models\ClockDisplayImage;
 use App\Models\ClockPoint;
+use App\Models\FirmwareRelease;
+use App\Models\HardwareDevice;
 use App\Models\Screen;
 use App\Models\ScreenClaim;
+use App\Models\SensePoint;
 use App\Support\Screens\ScreenQr;
+use App\Support\Sense\SenseScreenWords;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 /**
  * Device-API voor klokschermen (ESP32): claim → claim-status (poll) → ping.
@@ -145,14 +151,14 @@ class ClockDisplayController extends Controller
         $screen = $request->attributes->get('clock_display_screen');
         if ($screen instanceof Screen) {
             $screen = $pingScreen->handle($screen);
-            $this->recordDevicePing($request);
+            $device = $this->recordDevicePing($request);
 
             $body = $this->screenPingBody($screen);
             $body['bluetooth'] = $this->bluetoothArmed($request);
             $body['camera_share'] = $screen->unit !== null
                 && app(BoxCameraShareAction::class)->handle($screen->unit);
 
-            return response()->json($body);
+            return response()->json([...$body, ...$this->otaPayload($device)]);
         }
 
         $clockPoint = $this->linkedPoint($request);
@@ -161,7 +167,7 @@ class ClockDisplayController extends Controller
         }
 
         $clockPoint = $ping->handle($clockPoint);
-        $this->recordDevicePing($request);
+        $device = $this->recordDevicePing($request);
 
         return response()->json([
             'state' => $clockPoint->is_active ? 'active' : 'inactive',
@@ -170,7 +176,45 @@ class ClockDisplayController extends Controller
             'bluetooth' => $this->bluetoothArmed($request),
             'camera_share' => app(BoxCameraShareAction::class)->handle($clockPoint),
             ...$this->displayConfig($clockPoint),
+            ...$this->otaPayload($device),
         ]);
+    }
+
+    /**
+     * Firmware voor een update op afstand. Ondertekende url (per toestel, tijdelijk),
+     * dezelfde sleutel als de ping, en het toestel moet in een actieve uitrol van
+     * deze release zitten (ResolveFirmwareDownloadAction).
+     */
+    public function firmware(
+        Request $request,
+        FirmwareRelease $release,
+        HardwareDevice $device,
+        ResolveFirmwareDownloadAction $resolve,
+    ): SymfonyResponse {
+        $path = $resolve->handle($release, $device, (string) $request->header('X-WinProx-Mac', ''));
+        if ($path === null) {
+            return response()->json(['error' => 'not_available'], 403);
+        }
+
+        return Storage::disk((string) config('ota.disk'))->response($path, $release->version.'.bin', [
+            'Content-Type' => 'application/octet-stream',
+        ]);
+    }
+
+    /**
+     * OTA-velden in het ping-antwoord. Mag de ping nooit laten falen.
+     *
+     * @return array<string, mixed>
+     */
+    private function otaPayload(?HardwareDevice $device): array
+    {
+        try {
+            return app(BuildOtaPingPayloadAction::class)->handle($device);
+        } catch (\Throwable $e) {
+            Log::warning('OTA-velden niet toegevoegd; ping gaat door.', ['error' => $e->getMessage()]);
+
+            return [];
+        }
     }
 
     /** Eenmalig ticket voor de camera in de doos; het scherm geeft het via Bluetooth door. */
@@ -197,17 +241,22 @@ class ClockDisplayController extends Controller
      * Versie en geheugen van het scherm in de inventaris (Platform > Toestellen).
      * Telemetrie mag de ping nooit laten falen: zonder ping valt de prikklok uit.
      */
-    private function recordDevicePing(Request $request): void
+    private function recordDevicePing(Request $request): ?HardwareDevice
     {
         try {
-            app(RecordHardwareDevicePingAction::class)->handle(
+            return app(RecordHardwareDevicePingAction::class)->handle(
                 (string) $request->header('X-WinProx-Mac', ''),
                 $request->header('X-WinProx-Firmware'),
                 $request->header('X-WinProx-Heap-Free'),
                 $request->header('X-WinProx-Heap-Max'),
+                $request->header('X-WinProx-Variant'),
+                $request->header('X-WinProx-Ota-Slot'),
+                $request->header('X-WinProx-Ota-Result'),
             );
         } catch (\Throwable $e) {
             Log::warning('Klokscherm-telemetrie niet bewaard; ping gaat door.', ['error' => $e->getMessage()]);
+
+            return null;
         }
     }
 

@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\HardwareDeviceCondition;
 use App\Enums\HardwareDeviceStatus;
 use App\Enums\HardwareDeviceType;
+use App\Enums\OtaDeviceState;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -46,6 +47,15 @@ class HardwareDevice extends Model
         'firmware_version',
         'heap_free',
         'heap_max_alloc',
+        'ota_variant',
+        'ota_slot',
+        'ota_previous_version',
+        'ota_rollout_id',
+        'ota_state',
+        'ota_last_result',
+        'ota_last_result_at',
+        'ota_rollback_requested_at',
+        'ota_rollback_from',
     ];
 
     protected $hidden = [
@@ -72,6 +82,9 @@ class HardwareDevice extends Model
             'last_ping_at' => 'datetime',
             'heap_free' => 'integer',
             'heap_max_alloc' => 'integer',
+            'ota_state' => OtaDeviceState::class,
+            'ota_last_result_at' => 'datetime',
+            'ota_rollback_requested_at' => 'datetime',
         ];
     }
 
@@ -97,6 +110,17 @@ class HardwareDevice extends Model
     public function clockPoint(): BelongsTo
     {
         return $this->belongsTo(ClockPoint::class);
+    }
+
+    public function otaRollout(): BelongsTo
+    {
+        return $this->belongsTo(FirmwareRollout::class, 'ota_rollout_id');
+    }
+
+    /** Draait firmware met twee plaatsen (ota_0/ota_1) en een gekende variant. */
+    public function otaCapable(): bool
+    {
+        return $this->ota_variant !== null && str_starts_with((string) $this->ota_slot, 'ota_');
     }
 
     public function events(): HasMany

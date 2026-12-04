@@ -2976,7 +2976,11 @@
                 },
                 {
                     "label": "Back-ups en updates",
-                    "text": "Elke firmware die werkt, staat als back-up met datum en versie. <em>laatst-goed</em> verandert alleen nadat de toesteltest helemaal groen is. Updates gebeuren nu alleen via USB, niet op afstand. Toestellen bij een klant flash je dus alleen als ze hier aan de computer hangen."
+                    "text": "Elke firmware die werkt, staat als back-up met datum en versie. <em>laatst-goed</em> verandert alleen nadat de toesteltest helemaal groen is. Een prikklok krijgt de firmware voor updates op afstand de eerste keer via USB, hier op kantoor."
+                },
+                {
+                    "label": "Updates op afstand",
+                    "text": "Bij <strong>Updates op afstand</strong> laad je een nieuwe versie op: het bestand <em>firmware.bin</em> en de handtekening (<em>.json</em>) uit <em>laatst-goed</em>, met het bewijs van de toesteltest. Kies daarna een paar prikklokken en klik <strong>Uitrol starten</strong>. Een prikklok haalt de update alleen 's nachts op, als niemand inklokt. Werkt de nieuwe versie niet, dan keert de prikklok vanzelf terug naar de vorige versie. Dan stopt WinProx de uitrol voor alle prikklokken. Met <strong>Alle updates stoppen</strong> krijgt geen enkele prikklok nog een update. Met <strong>Terug naar vorige versie</strong> zet je één prikklok terug."
                 },
                 {
                     "label": "Camerafoto’s per organisatie",

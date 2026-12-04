@@ -21,8 +21,10 @@ class UsbClockBridge
     /** Voortgang van het lopende flashen (één USB-toestel tegelijk op deze computer). */
     public const PROGRESS_KEY = 'ops.usb_flash.progress';
 
-    /** esptool schrijft drie delen: bootloader, partitietabel, programma. */
+    /** esptool schrijft drie delen (bootloader, partitietabel, programma); vier met boot_app0 (OTA-tabel). */
     public const STEPS = 3;
+
+    private int $steps = self::STEPS;
 
     /**
      * @return array{step: int, steps: int, percent: int}|null
@@ -50,10 +52,8 @@ class UsbClockBridge
         }
 
         foreach ($board === null ? ['d1', 'd1s'] : [$board] as $name) {
-            foreach ([$this->firmwarePath($name), $this->bootloaderPath($name), $this->partitionsPath($name)] as $file) {
-                if ($file === '' || ! is_file($file)) {
-                    return false;
-                }
+            if ($this->images($name) === null) {
+                return false;
             }
         }
 
@@ -150,6 +150,17 @@ class UsbClockBridge
             set_time_limit(320);
         }
 
+        $images = $this->images($board);
+        if ($images === null) {
+            return false;
+        }
+        $this->steps = count($images);
+        $writeArgs = [];
+        foreach ($images as $image) {
+            $writeArgs[] = $image['offset'];
+            $writeArgs[] = $image['path'];
+        }
+
         // esptool meldt "Writing at 0x... (NN %)" per deel en "Wrote N bytes" als een deel klaar is.
         $done = 0;
         $percent = 0;
@@ -160,7 +171,7 @@ class UsbClockBridge
             if (preg_match_all('/Writing at 0x[0-9a-fA-F]+[^\r\n%]*?(\d+)(?:\.\d+)?\s*%/', $chunk, $found) > 0) {
                 $percent = (int) end($found[1]);
             }
-            $this->putProgress(min($done + 1, self::STEPS), $done >= self::STEPS ? 100 : $percent);
+            $this->putProgress(min($done + 1, $this->steps), $done >= $this->steps ? 100 : $percent);
         };
 
         $ran = $this->run([
@@ -174,9 +185,7 @@ class UsbClockBridge
             '--connect-attempts', '5',
             '--no-stub',
             'write_flash', '-z',
-            '0x0000', $this->bootloaderPath($board),
-            '0x8000', $this->partitionsPath($board),
-            '0x10000', $this->firmwarePath($board),
+            ...$writeArgs,
         ], 300, $onOutput);
         Cache::forget(self::PROGRESS_KEY);
 
@@ -185,7 +194,7 @@ class UsbClockBridge
 
     private function putProgress(int $step, int $percent): void
     {
-        Cache::put(self::PROGRESS_KEY, ['step' => $step, 'steps' => self::STEPS, 'percent' => $percent], 600);
+        Cache::put(self::PROGRESS_KEY, ['step' => $step, 'steps' => $this->steps, 'percent' => $percent], 600);
     }
 
     /**
@@ -255,6 +264,16 @@ class UsbClockBridge
     private function bootloaderPath(string $board): string
     {
         return $board === 'cam' ? (string) config('ops.usb_flash.cam.bootloader') : $this->path('bootloader');
+    }
+
+    /**
+     * Adressen uit flash.json in de map van firmware.bin, anders de oude indeling.
+     *
+     * @return list<array{offset: string, path: string}>|null
+     */
+    public function images(string $board): ?array
+    {
+        return FlashLayout::images($this->bootloaderPath($board), $this->partitionsPath($board), $this->firmwarePath($board));
     }
 
     private function partitionsPath(string $board): string

@@ -1,0 +1,85 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Ota;
+
+use App\Actions\Audit\LogAuditAction;
+use App\Data\Ota\StoreFirmwareReleaseData;
+use App\Models\FirmwareRelease;
+use App\Support\Ota\FirmwareImage;
+use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
+
+/**
+ * Bewaart een ondertekende release. Eerst alles controleren, pas dan opslaan:
+ * grootte, sha256, handtekening (publieke sleutel uit config/ota.php),
+ * project_name winprox-<variant> en versie in esp_app_desc, geen "-dirty".
+ */
+final class StoreFirmwareReleaseAction
+{
+    public function __construct(private LogAuditAction $audit) {}
+
+    public function handle(StoreFirmwareReleaseData $data, string $firmwareBytes, int $actorUserId): FirmwareRelease
+    {
+        if ($data->testEvidence === '') {
+            throw new InvalidArgumentException('ota_evidence_missing');
+        }
+        if (str_ends_with($data->version, '-dirty') || $data->version === 'onbekend') {
+            throw new InvalidArgumentException('ota_version_dirty');
+        }
+        if (strlen($firmwareBytes) !== $data->size || $data->size > (int) config('ota.max_size')) {
+            throw new InvalidArgumentException('ota_size_mismatch');
+        }
+        if (! hash_equals($data->sha256, hash('sha256', $firmwareBytes))) {
+            throw new InvalidArgumentException('ota_sha256_mismatch');
+        }
+        if (! FirmwareImage::signatureValid($firmwareBytes, $data->signature, (string) config('ota.public_key'))) {
+            throw new InvalidArgumentException('ota_signature_invalid');
+        }
+        $desc = FirmwareImage::describe($firmwareBytes);
+        if ($desc === null) {
+            throw new InvalidArgumentException('ota_image_invalid');
+        }
+        if ($desc['project'] !== $data->variant->projectName()) {
+            throw new InvalidArgumentException('ota_variant_mismatch');
+        }
+        if ($desc['version'] !== $data->version) {
+            throw new InvalidArgumentException('ota_version_mismatch');
+        }
+        if (FirmwareRelease::query()->where('variant', $data->variant->value)->where('version', $data->version)->exists()) {
+            throw new InvalidArgumentException('ota_release_exists');
+        }
+
+        $path = 'firmware/'.$data->variant->value.'/'.$data->version.'.bin';
+        Storage::disk((string) config('ota.disk'))->put($path, $firmwareBytes);
+
+        $release = FirmwareRelease::query()->create([
+            'variant' => $data->variant->value,
+            'version' => $data->version,
+            'size' => $data->size,
+            'sha256' => $data->sha256,
+            'signature' => $data->signature,
+            'path' => $path,
+            'test_evidence' => $data->testEvidence,
+            'created_by' => $actorUserId,
+        ]);
+
+        $this->audit->handle(
+            userId: $actorUserId,
+            tenantId: null,
+            action: 'firmware.release_uploaded',
+            modelType: FirmwareRelease::class,
+            modelId: (int) $release->id,
+            payload: [
+                'name' => $data->variant->label().' '.$data->version,
+                'variant' => $data->variant->value,
+                'version' => $data->version,
+                'size' => $data->size,
+                'sha256' => $data->sha256,
+            ],
+        );
+
+        return $release;
+    }
+}

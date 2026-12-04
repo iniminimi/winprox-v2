@@ -174,7 +174,14 @@
         "time.absence.approved": "Solicitud de permiso o compensación aprobada",
         "time.absence.rejected": "Solicitud de permiso o compensación rechazada",
         "locations.import": "Ubicaciones importadas",
-        "locations.delete_import_batch": "Lote de importación de ubicaciones eliminado"
+        "locations.delete_import_batch": "Lote de importación de ubicaciones eliminado",
+        "firmware.release_uploaded": "Versión de firmware subida",
+        "firmware.rollout_started": "Despliegue de firmware iniciado",
+        "firmware.rollout_stopped": "Despliegue de firmware detenido",
+        "firmware.rollout_auto_stopped": "Despliegue de firmware detenido automáticamente",
+        "firmware.updates_stopped": "Todas las actualizaciones de firmware detenidas",
+        "firmware.updates_resumed": "Actualizaciones de firmware permitidas de nuevo",
+        "hardware_device.ota_rollback_requested": "Solicitada la vuelta del reloj a la versión anterior"
     },
     "context_ref_field": ":field #:id",
     "page": {
