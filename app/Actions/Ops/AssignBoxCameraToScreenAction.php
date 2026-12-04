@@ -71,10 +71,8 @@ final class AssignBoxCameraToScreenAction
                 ->lockForUpdate()
                 ->first();
 
-            if ($existing !== null && $existing->isLinked() && $existing->device_hint === $mac) {
-                throw new InvalidArgumentException('assign_already_linked');
-            }
-
+            // Dezelfde camera opnieuw (bv. na een reset van de camera): ook loskoppelen en
+            // op dezelfde MAC klaarzetten, zodat het scherm ze opnieuw inschrijft.
             $replaced = null;
             if ($existing !== null && $existing->isLinked()) {
                 $replaced = $existing->device_hint;

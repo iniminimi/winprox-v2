@@ -143,7 +143,7 @@ it('vervangt vanaf de rij van het scherm de camera', function () {
         ->toBe('68EE8F4F5748');
 });
 
-it('weigert een scherm zonder plek, een camera die al hangt en een gewone gebruiker', function () {
+it('weigert een scherm zonder plek, geen camera en een gewone gebruiker', function () {
     ['screen' => $screen, 'camera' => $camera] = assignSetup();
     $superuser = User::factory()->superuser()->create();
     $loose = HardwareDevice::factory()->create([
@@ -159,16 +159,25 @@ it('weigert een scherm zonder plek, een camera die al hangt en een gewone gebrui
 
     $assign = app(AssignBoxCameraToScreenAction::class);
     expect(fn () => $assign->handle($camera, $loose, $superuser->id))->toThrow(InvalidArgumentException::class, 'assign_screen_unlinked');
-    expect(fn () => $assign->handle($oldCamera, $screen, $superuser->id))->toThrow(InvalidArgumentException::class, 'assign_already_linked');
     expect(fn () => $assign->handle($screen, $screen, $superuser->id))->toThrow(InvalidArgumentException::class, 'assign_not_camera');
-
-    Livewire::actingAs($superuser)
-        ->test(Devices::class)
-        ->call('openAssignCamera', $oldCamera->id)
-        ->set('assignScreenId', (string) $screen->id)
-        ->call('saveAssign')
-        ->assertHasErrors('assignCameraId');
 
     $admin = User::factory()->admin()->create();
     expect($admin->can('assignCamera', $camera))->toBeFalse();
+});
+
+it('dezelfde camera opnieuw aan haar scherm koppelen laat ze opnieuw inschrijven', function () {
+    ['screen' => $screen] = assignSetup();
+    $superuser = User::factory()->superuser()->create();
+    $same = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-SAME',
+        'mac' => 'E072A1FB4AE4',
+    ]);
+
+    $result = app(AssignBoxCameraToScreenAction::class)->handle($same, $screen, $superuser->id);
+
+    expect($result['replaced_mac'])->toBe('E072A1FB4AE4');
+    $row = \App\Models\Camera::query()->withoutGlobalScopes()->where('expected_mac', 'E072A1FB4AE4')->first();
+    expect($row)->not->toBeNull()
+        ->and($row->isLinked())->toBeFalse();
 });
