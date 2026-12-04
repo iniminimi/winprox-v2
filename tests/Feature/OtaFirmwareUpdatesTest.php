@@ -18,6 +18,7 @@ use App\Models\PlatformOtaSetting;
 use App\Models\User;
 use App\Support\Ops\FlashLayout;
 use App\Support\Tenancy;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
@@ -311,4 +312,22 @@ it('uitrol, noodrem en opladen alleen voor de superuser', function () {
         ->and(PlatformOtaSetting::updatesStopped())->toBeTrue()
         ->and(AuditLog::where('action', 'firmware.rollout_started')->exists())->toBeTrue()
         ->and(AuditLog::where('action', 'firmware.updates_stopped')->exists())->toBeTrue();
+});
+
+it('aanvaardt een echte release van sign_release.py via het oplaadformulier', function () {
+    $dir = 'C:/werkmap/winprox-clock/flash/d1s';
+    $manifest = $dir.'/ota/ba3ab8e.json';
+    $firmware = $dir.'/laatst-goed/firmware.bin';
+    if (! is_file($manifest) || ! is_file($firmware)) {
+        $this->markTestSkipped('Echte release-bestanden van winprox-clock ontbreken op deze machine.');
+    }
+
+    Livewire::actingAs(User::factory()->superuser()->create())->test(FirmwareUpdates::class)
+        ->set('firmware', UploadedFile::fake()->createWithContent('firmware.bin', (string) file_get_contents($firmware)))
+        ->set('manifest', UploadedFile::fake()->createWithContent('ba3ab8e.json', (string) file_get_contents($manifest)))
+        ->set('test_evidence', 'toesteltest GROEN 13/13')
+        ->call('storeRelease')
+        ->assertHasNoErrors();
+
+    expect(FirmwareRelease::where('variant', 'd1s')->where('version', 'ba3ab8e')->exists())->toBeTrue();
 });

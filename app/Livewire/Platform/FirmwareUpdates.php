@@ -18,6 +18,7 @@ use App\Models\FirmwareRollout;
 use App\Models\HardwareDevice;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
 use Livewire\Component;
@@ -59,9 +60,18 @@ class FirmwareUpdates extends Component
         $this->authorize('create', FirmwareRelease::class);
         $this->validate(StoreFirmwareReleaseRequest::ruleSet());
 
-        $manifest = json_decode((string) file_get_contents($this->manifest->getRealPath()), true);
+        $raw = (string) $this->manifest->get();
+        // BOM of Windows-regeleinden mogen een geldig manifest niet doen falen.
+        $manifest = json_decode(trim(preg_replace('/^\xEF\xBB\xBF/', '', $raw) ?? ''), true);
         $check = Validator::make(is_array($manifest) ? $manifest : [], StoreFirmwareReleaseRequest::manifestRules());
         if ($check->fails()) {
+            Log::warning('ota.manifest_invalid', [
+                'bytes' => strlen($raw),
+                // Geen inhoud loggen (§16): alleen vorm en welke velden faalden.
+                'bom' => str_starts_with($raw, "\xEF\xBB\xBF"),
+                'json_error' => json_last_error_msg(),
+                'failed_fields' => $check->errors()->keys(),
+            ]);
             $this->addError('manifest', __('ops.ota.errors.ota_manifest_invalid'));
 
             return;
@@ -70,7 +80,7 @@ class FirmwareUpdates extends Component
         try {
             $release = $store->handle(
                 StoreFirmwareReleaseData::fromManifest($check->validated(), $this->test_evidence),
-                (string) file_get_contents($this->firmware->getRealPath()),
+                (string) $this->firmware->get(),
                 (int) auth()->id(),
             );
         } catch (InvalidArgumentException $e) {
