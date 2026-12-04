@@ -7,6 +7,7 @@ use App\Actions\Customers\SuggestCustomerNameMatchesAction;
 use App\Actions\Notifications\ListWorkerNotificationsAction;
 use App\Actions\Notifications\MarkWorkerNotificationsReadAction;
 use App\Actions\Portal\ConfirmWorkerIconAction;
+use App\Actions\Portal\FindWorkerPhoneReleaseNoticeAction;
 use App\Actions\Portal\SyncWorkerOpenTaskBaselineAction;
 use App\Actions\Portal\TeamleaderReleaseWorkerClockDeviceAction;
 use App\Actions\Tasks\CompleteTaskAction;
@@ -2282,6 +2283,9 @@ class TimePortal extends Component
         $showPinSetup = $requirePin && $this->activeClockPoint() !== null && ! $canAct
             && $deviceWorker !== null && ! $deviceWorker->hasClockPin()
             && ! $showRegisterForm && ! $registerOnly && ! $iconBlocked;
+        $phoneReleaseNotice = $showPinSetup && $deviceWorker !== null
+            ? app(FindWorkerPhoneReleaseNoticeAction::class)->handle($deviceWorker)
+            : null;
         $showPinVerify = $requirePin && $this->activeClockPoint() !== null && ! $canAct
             && $deviceWorker !== null && $deviceWorker->hasClockPin()
             && ! $showRegisterForm && ! $registerOnly && ! $iconBlocked;
@@ -2547,6 +2551,11 @@ class TimePortal extends Component
             'showIdentify' => $showIdentify,
             'showVerify' => $showVerify,
             'showPinSetup' => $showPinSetup,
+            'phoneReleaseNotice' => $phoneReleaseNotice === null ? null : [
+                'name' => $phoneReleaseNotice['name'],
+                'date' => $phoneReleaseNotice['at']->copy()->timezone(config('app.timezone'))->format('d/m/Y'),
+                'time' => $phoneReleaseNotice['at']->copy()->timezone(config('app.timezone'))->format('H:i'),
+            ],
             'showPinVerify' => $showPinVerify,
             'showNoWorkers' => $showNoWorkers,
             'iconBlocked' => $iconBlocked,

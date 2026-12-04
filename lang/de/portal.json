@@ -159,6 +159,7 @@
         },
         "pin": "PIN (4 Ziffern)",
         "pin_confirm": "PIN bestätigen",
+        "phone_released": "Dein Handy wurde am :date um :time von :name freigegeben.",
         "pin_setup_title": "PIN wählen",
         "pin_setup_hint": "Wähle einen geheimen 4-stelligen Code, wie eine Bank-PIN.",
         "pin_verify_hint": "Gib deine PIN ein",

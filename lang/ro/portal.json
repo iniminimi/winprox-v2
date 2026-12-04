@@ -159,6 +159,7 @@
         },
         "pin": "PIN (4 cifre)",
         "pin_confirm": "Confirmați PIN-ul",
+        "phone_released": "Telefonul dvs. a fost eliberat de :name pe :date la ora :time.",
         "pin_setup_title": "Alegeți un PIN",
         "pin_setup_hint": "Alegeți un cod secret de 4 cifre, ca un PIN de card.",
         "pin_verify_hint": "Introduceți PIN-ul",

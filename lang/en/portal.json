@@ -159,6 +159,7 @@
         },
         "pin": "PIN (4 digits)",
         "pin_confirm": "Confirm PIN",
+        "phone_released": "Your phone was released by :name on :date at :time.",
         "pin_setup_title": "Choose a PIN",
         "pin_setup_hint": "Choose a secret 4-digit code, like a bank PIN.",
         "pin_verify_hint": "Enter your PIN",

@@ -159,6 +159,7 @@
         },
         "pin": "Pincode (4 cijfers)",
         "pin_confirm": "Pincode bevestigen",
+        "phone_released": "Je gsm werd vrijgegeven door :name op :date om :time.",
         "pin_setup_title": "Kies een pincode",
         "pin_setup_hint": "Kies een geheime code van 4 cijfers, zoals een bankcode.",
         "pin_verify_hint": "Voer je pincode in",

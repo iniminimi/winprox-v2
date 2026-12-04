@@ -159,6 +159,7 @@
         },
         "pin": "PIN (4 cyfry)",
         "pin_confirm": "Potwierdź PIN",
+        "phone_released": "Twój telefon został zwolniony przez :name dnia :date o :time.",
         "pin_setup_title": "Wybierz PIN",
         "pin_setup_hint": "Proszę wybrać tajny kod z 4 cyfr, jak PIN do karty.",
         "pin_verify_hint": "Proszę podać PIN",

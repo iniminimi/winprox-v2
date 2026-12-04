@@ -159,6 +159,7 @@
         },
         "pin": "Code PIN (4 chiffres)",
         "pin_confirm": "Confirmer le PIN",
+        "phone_released": "Votre GSM a été libéré par :name le :date à :time.",
         "pin_setup_title": "Choisissez un code PIN",
         "pin_setup_hint": "Choisissez un code secret à 4 chiffres, comme un code bancaire.",
         "pin_verify_hint": "Entrez votre code PIN",

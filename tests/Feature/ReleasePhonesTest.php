@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Actions\Dashboard\HideDashboardIntentTileAction;
 use App\Actions\Workers\ReleaseWorkerPhoneAction;
 use App\Livewire\Dashboard;
+use App\Livewire\Public\TimePortal;
 use App\Livewire\ReleasePhones;
 use App\Models\AuditLog;
 use App\Models\Category;
@@ -30,6 +31,14 @@ function releasePhonesWorker(Tenant $tenant, InternalTeam $team, array $attribut
         'internal_team_id' => $team->id,
         ...$attributes,
     ]);
+}
+
+function releasePhonesTimeTenant(): array
+{
+    [$tenant, $admin] = tenantWithAdmin();
+    $tenant->update(['has_time_module' => true]);
+
+    return [$tenant->fresh(), $admin];
 }
 
 function releasePhonesLinkPhone(Worker $worker): WorkerDevice
@@ -209,4 +218,68 @@ it('weigert vrijgeven voor een andere organisatie', function () {
         ->toThrow(InvalidArgumentException::class, 'tenant_mismatch');
 
     expect($worker->refresh()->clock_device_id)->not->toBeNull();
+});
+
+it('toont op het portaal boven "Kies een pincode" wie de gsm vrijgaf en wanneer', function () {
+    [$tenant, $admin] = releasePhonesTimeTenant();
+    $admin->update(['name' => 'Sofie Janssens']);
+    $tenant->update([
+        'time_require_worker_pin' => true,
+        'time_gps_on_clock' => false,
+        'time_gps_visits' => false,
+    ]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = releasePhonesWorker($tenant, $team, [
+        'first_name' => 'Piet',
+        'last_name' => 'Peters',
+        'clock_pin_hash' => Hash::make('1234'),
+    ]);
+    releasePhonesLinkPhone($worker);
+    ClockPoint::factory()->create(['tenant_id' => $tenant->id, 'qr_token' => 'release-notice-clock']);
+
+    $this->travelTo(now()->setTimezone(config('app.timezone'))->setTime(9, 15));
+    app(ReleaseWorkerPhoneAction::class)->handle($worker, (int) $tenant->id, (int) $admin->id);
+    $notice = __('portal.worker.phone_released', [
+        'name' => 'Sofie Janssens',
+        'date' => now()->timezone(config('app.timezone'))->format('d/m/Y'),
+        'time' => '09:15',
+    ]);
+    $this->travel(5)->minutes();
+
+    Livewire::test(TimePortal::class, ['token' => 'release-notice-clock'])
+        ->set('first_name', 'Piet')
+        ->set('last_name', 'Peters')
+        ->call('identifyWorker')
+        ->assertSee($notice)
+        ->assertSeeHtmlInOrder(['data-wp-signin="phone-released"', 'data-wp-signin="pin-setup"'])
+        ->set('pin_code', '4321')
+        ->set('pin_code_confirm', '4321')
+        ->call('completePinSetup')
+        ->assertDontSee($notice);
+
+    expect(app(\App\Actions\Portal\FindWorkerPhoneReleaseNoticeAction::class)->handle($worker->fresh()))->toBeNull();
+});
+
+it('toont geen vrijgavemelding zonder vrijgave door een gebruiker', function () {
+    [$tenant] = releasePhonesTimeTenant();
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = releasePhonesWorker($tenant, $team);
+    releasePhonesLinkPhone($worker);
+
+    // Vrijgave zonder gebruiker (zoals door een teamleader op het portaal).
+    app(\App\Actions\Time\ClearWorkerClockDeviceAction::class)->handle($worker, (int) $tenant->id);
+
+    expect(app(\App\Actions\Portal\FindWorkerPhoneReleaseNoticeAction::class)->handle($worker->fresh()))->toBeNull();
+});
+
+it('toont geen vrijgavemelding van meer dan 30 dagen geleden', function () {
+    [$tenant, $admin] = releasePhonesTimeTenant();
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = releasePhonesWorker($tenant, $team);
+    releasePhonesLinkPhone($worker);
+
+    app(ReleaseWorkerPhoneAction::class)->handle($worker, (int) $tenant->id, (int) $admin->id);
+
+    expect(app(\App\Actions\Portal\FindWorkerPhoneReleaseNoticeAction::class)->handle($worker->fresh()))->not->toBeNull()
+        ->and(app(\App\Actions\Portal\FindWorkerPhoneReleaseNoticeAction::class)->handle($worker->fresh(), now()->addDays(31)))->toBeNull();
 });
