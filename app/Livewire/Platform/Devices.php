@@ -4,25 +4,25 @@ declare(strict_types=1);
 
 namespace App\Livewire\Platform;
 
+use App\Actions\Ops\ArmHardwareBluetoothAction;
 use App\Actions\Ops\AssignBoxCameraToScreenAction;
 use App\Actions\Ops\AssignHardwareDeviceTenantAction;
 use App\Actions\Ops\BindHardwareDeviceMacAction;
 use App\Actions\Ops\CorrectHardwareDeviceMacAction;
 use App\Actions\Ops\DetectUsbFlashTargetAction;
 use App\Actions\Ops\EnsureOpsPortalAction;
-use App\Actions\Ops\ArmHardwareBluetoothAction;
-use App\Actions\Ops\RequestCameraCardAction;
-use App\Actions\Ops\RecordHardwareDeviceFlashAction;
-use App\Actions\Ops\RequestCameraTestAction;
-use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
-use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\FlashUsbClockAction;
 use App\Actions\Ops\ListBoxCameraAssignOptionsAction;
 use App\Actions\Ops\ListCameraPhotoUsageAction;
 use App\Actions\Ops\ListHardwareDevicesAction;
+use App\Actions\Ops\RecordHardwareDeviceFlashAction;
 use App\Actions\Ops\RegisterHardwareDeviceAction;
+use App\Actions\Ops\RequestCameraCardAction;
+use App\Actions\Ops\RequestCameraTestAction;
+use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Ops\ResolveHardwareDevicePlacementsAction;
 use App\Actions\Ops\ResolveScreenCameraPlacesAction;
+use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\UpdateHardwareDeviceAction;
 use App\Data\Ops\AssignHardwareDeviceTenantData;
 use App\Data\Ops\BindHardwareDeviceMacData;
@@ -32,7 +32,6 @@ use App\Enums\HardwareDeviceCondition;
 use App\Enums\HardwareDeviceStatus;
 use App\Enums\HardwareDeviceType;
 use App\Http\Requests\Ops\AssignBoxCameraRequest;
-use App\Http\Requests\Ops\AssignHardwareDeviceTenantRequest;
 use App\Http\Requests\Ops\BindHardwareDeviceMacRequest;
 use App\Http\Requests\Ops\FlashUsbClockRequest;
 use App\Http\Requests\Ops\RegisterHardwareDeviceRequest;
@@ -702,6 +701,8 @@ class Devices extends Component
             'editCameraPhotos' => $editCameraPhotos,
             'cameraTestFiles' => $testFiles,
             'cameraTestPull' => (string) ($testDevice?->card_pull ?? ''),
+            // Ingeschreven camera in de doos: Foto (grote beeld), niet het oude wachten op een gezicht.
+            'cameraTestBox' => $testDevice !== null && RequestCameraTestAction::isBoxCamera($testDevice),
             'cameraTestLastSeen' => $testDevice?->last_seen_at?->diffForHumans(),
             // De camera vraagt elke 2 s op; 20 s stil met een open opdracht = ze reageert niet.
             'cameraTestSilent' => $testDevice !== null

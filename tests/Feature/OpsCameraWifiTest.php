@@ -5,7 +5,9 @@ declare(strict_types=1);
 use App\Enums\HardwareDeviceType;
 use App\Livewire\Platform\Devices;
 use App\Models\AuditLog;
+use App\Models\Camera;
 use App\Models\HardwareDevice;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
@@ -121,4 +123,45 @@ it('zegt in de cameratest wanneer de camera laatst gezien is en dat ze niet reag
         ->assertOk()->assertJsonPath('data.pull', 'look');
     $test->call('$refresh')
         ->assertSee(__('ops.devices.wifi_snap_working'), false);
+});
+
+it('geeft een ingeschreven camera in de doos de knop Foto en zet arm om naar snap', function () {
+    $superuser = User::factory()->superuser()->create();
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-DOOS-1',
+        'mac' => '68EE8F4F5748',
+    ]);
+    // Ingeschreven via het scherm: Camera-rij met dezelfde MAC, eigen sleutel en token.
+    $tenant = Tenant::factory()->create();
+    $issued = Camera::issueToken();
+    $enrolled = new Camera;
+    $enrolled->tenant_id = $tenant->id;
+    $enrolled->device_hint = '68EE8F4F5748';
+    $enrolled->token_hash = $issued['hash'];
+    $enrolled->token_prefix = $issued['prefix'];
+    $enrolled->key_fingerprint = str_repeat('a', 64);
+    $enrolled->paired_at = now();
+    $enrolled->save();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('openCameraTest', $camera->id)
+        // Het kleine beeld (arm) vindt naast het personenmodel geen geheugen: geen foto.
+        ->assertSee('wire:click="requestCameraTest(\'snap\')"', false)
+        ->assertDontSee('wire:click="requestCameraTest(\'arm\')"', false)
+        ->assertSee(__('ops.devices.camera_test_snap'), false)
+        ->call('requestCameraTest', 'arm')
+        ->assertHasNoErrors();
+
+    expect($camera->refresh()->card_pull)->toBe('snap');
+
+    $camera->card_pull = 'fail-snap';
+    $camera->save();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('openCameraTest', $camera->id)
+        ->assertSee(__('ops.devices.camera_arm_failed'), false)
+        ->assertDontSee(__('ops.devices.wifi_snap_failed'), false);
 });

@@ -438,7 +438,11 @@
                 </div>
                 <div class="wp-modal-body wp-stack">
                     <div class="wp-cluster">
-                        <button type="button" class="btn btn--primary btn--sm" wire:click="requestCameraTest('arm')">{{ __('ops.devices.camera_arm') }}</button>
+                        @if ($cameraTestBox)
+                            <button type="button" class="btn btn--primary btn--sm" wire:click="requestCameraTest('snap')">{{ __('ops.devices.camera_test_snap') }}</button>
+                        @else
+                            <button type="button" class="btn btn--primary btn--sm" wire:click="requestCameraTest('arm')">{{ __('ops.devices.camera_arm') }}</button>
+                        @endif
                         <button type="button" class="btn btn--surface btn--sm" wire:click="requestCameraTest('look')">{{ __('ops.devices.camera_test_look') }}</button>
                     </div>
                     <p class="wp-muted wp-text-sm">{{ __('ops.devices.camera_test_last_seen', ['when' => $cameraTestLastSeen ?? __('ops.devices.camera_test_never')]) }}</p>
@@ -453,7 +457,7 @@
                     @elseif ($cameraTestPull === 'arm')
                         <p class="wp-muted">{{ __('ops.devices.camera_arm_watching') }}</p>
                     @elseif ($cameraTestPull === 'fail-snap')
-                        <p class="wp-muted">{{ __('ops.devices.wifi_snap_failed') }}</p>
+                        <p class="wp-muted">{{ $cameraTestBox ? __('ops.devices.camera_arm_failed') : __('ops.devices.wifi_snap_failed') }}</p>
                     @elseif ($cameraTestPull === 'fail-look')
                         <p class="wp-muted">{{ __('ops.devices.camera_test_look_failed') }}</p>
                     @elseif ($cameraTestPull === 'fail-arm')

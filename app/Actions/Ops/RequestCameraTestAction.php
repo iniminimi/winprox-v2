@@ -6,6 +6,7 @@ namespace App\Actions\Ops;
 
 use App\Actions\Audit\LogAuditAction;
 use App\Enums\HardwareDeviceType;
+use App\Models\Camera;
 use App\Models\CameraCardFile;
 use App\Models\HardwareDevice;
 use App\Support\Ops\HardwareMac;
@@ -29,6 +30,13 @@ final class RequestCameraTestAction
             throw ValidationException::withMessages([
                 'cameraTest' => [__('ops.devices.camera_card_no_mac')],
             ]);
+        }
+
+        // Camera in de doos (ingeschreven): 'arm' schakelt naar het kleine beeld en wacht op
+        // een gezicht voor de SD-kaart. Dat vindt naast het personenmodel geen intern
+        // geheugen en geeft nooit een foto. Zij krijgt 'snap': het grote beeld meteen.
+        if ($mode === 'arm' && self::isBoxCamera($device)) {
+            $mode = 'snap';
         }
 
         $names = match ($mode) {
@@ -65,5 +73,21 @@ final class RequestCameraTestAction
         );
 
         return $device;
+    }
+
+    /** Ingeschreven camera in de doos: een Camera-rij met deze MAC, sleutel en token. */
+    public static function isBoxCamera(HardwareDevice $device): bool
+    {
+        $mac = HardwareMac::normalize($device->mac);
+        if (! HardwareMac::isValid($mac)) {
+            return false;
+        }
+
+        return Camera::query()
+            ->withoutGlobalScopes()
+            ->where('device_hint', $mac)
+            ->whereNotNull('key_fingerprint')
+            ->whereNotNull('token_hash')
+            ->exists();
     }
 }

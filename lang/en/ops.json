@@ -121,6 +121,7 @@
         "camera_test_photo_title": "Photo",
         "camera_test_preview_alt": "Still frame from the camera",
         "camera_test_photo_alt": "Photo from the camera",
+        "camera_test_snap": "Take a photo",
         "camera_arm": "Turn the camera on",
         "camera_arm_watching": "The camera is watching.",
         "camera_arm_face": "A face was seen.",
