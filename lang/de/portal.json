@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Als Mitarbeiter anmelden",
+        "sign_in_at": "Anmelden bei :tenant",
         "identify_hint": "Geben Sie Ihren Namen ein, um Ihre Aufgaben zu sehen.",
         "first_name": "Vorname",
         "last_name": "Nachname",

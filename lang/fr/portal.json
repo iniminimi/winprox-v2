@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Se connecter en tant qu'employé",
+        "sign_in_at": "Se connecter chez :tenant",
         "identify_hint": "Saisissez votre nom pour voir vos tâches.",
         "first_name": "Prénom",
         "last_name": "Nom",

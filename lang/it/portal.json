@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Accedi come lavoratore",
+        "sign_in_at": "Accedi presso :tenant",
         "identify_hint": "Inserisca il Suo nome per vedere le Sue attività.",
         "first_name": "Nome",
         "last_name": "Cognome",

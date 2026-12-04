@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Iniciar sessão como trabalhador",
+        "sign_in_at": "Iniciar sessão em :tenant",
         "identify_hint": "Introduza o nome para ver as tarefas.",
         "first_name": "Nome próprio",
         "last_name": "Apelido",

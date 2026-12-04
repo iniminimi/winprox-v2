@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Zaloguj się jako pracownik",
+        "sign_in_at": "Zaloguj się w :tenant",
         "identify_hint": "Proszę podać imię i nazwisko, aby zobaczyć zadania.",
         "first_name": "Imię",
         "last_name": "Nazwisko",

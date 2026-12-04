@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Sign in as worker",
+        "sign_in_at": "Sign in to :tenant",
         "identify_hint": "Enter your name to see your tasks.",
         "first_name": "First name",
         "last_name": "Last name",

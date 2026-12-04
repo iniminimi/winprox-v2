@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Autentificare ca lucrător",
+        "sign_in_at": "Autentificare la :tenant",
         "identify_hint": "Introduceți numele pentru a vedea sarcinile.",
         "first_name": "Prenume",
         "last_name": "Nume",

@@ -198,8 +198,8 @@
             </div>
         @elseif ($showIdentify)
             <div class="wp-card wp-card-pad wp-stack" data-wp-signin="identify" data-manual-capture="portal-team-identify">
-                <h2 class="wp-section-title">{{ __('portal.worker.title') }}</h2>
-                <p class="wp-muted">{{ __('portal.worker.identify_hint') }}</p>
+                <h2 class="wp-section-title">{{ __('portal.worker.sign_in_at', ['tenant' => $tenantName]) }}</h2>
+                <p class="wp-muted" aria-hidden="true">&nbsp;</p>
                 <form wire:submit="identifyWorker" class="wp-stack">
                     <div class="wp-field">
                         <label class="wp-label" for="first_name">{{ __('portal.worker.first_name') }}</label>

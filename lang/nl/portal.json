@@ -109,6 +109,7 @@
     },
     "worker": {
         "title": "Aanmelden als medewerker",
+        "sign_in_at": "Aanmelden bij :tenant",
         "identify_hint": "Vul je naam in om je taken te zien.",
         "first_name": "Voornaam",
         "last_name": "Achternaam",
