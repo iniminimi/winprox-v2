@@ -28,6 +28,8 @@ branch **`main`** van `github.com/iniminimi/winprox-v2`.
 - Elke deploy schrijft `storage/app/deployed-version.txt` (commit + commitdatum). Die
   versie staat onderaan de aanmeldpagina en het portaal: gelijk op test en productie =
   zelfde code.
+- De deploy stopt met een rode melding als er na `php artisan migrate --force` nog
+  migraties openstaan (`migrate:status` toont dan `Pending`).
 
 ## ~/deploy-test.sh
 Staat in de **thuismap**, niet in de app-map (`pull-deploy.sh` synct met `rsync --delete`

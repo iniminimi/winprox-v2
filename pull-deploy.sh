@@ -95,6 +95,15 @@ fi
 echo "==> Laravel"
 # Migratielijst op productie is aangevuld (1 december 2026): gewone migrate draait alleen nieuwe migraties.
 php artisan migrate --force
+echo "==> Controle: openstaande migraties"
+PENDING="$(php artisan migrate:status 2>&1 | grep -E 'Pending' || true)"
+if [[ -n "$PENDING" ]]; then
+    printf '\033[1;41;97m%s\033[0m\n' "!! DEPLOY NIET VOLLEDIG: deze migraties zijn NIET gedraaid:" >&2
+    echo "$PENDING" >&2
+    echo "!! Draai op de server: php artisan migrate --force   en kijk naar de fout." >&2
+    exit 1
+fi
+echo "    Geen openstaande migraties."
 php artisan schedule:clear-cache
 php artisan optimize:clear
 php artisan config:cache
