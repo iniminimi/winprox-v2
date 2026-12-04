@@ -39,6 +39,7 @@ use App\Support\Screens\ScreenQr;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 
@@ -192,15 +193,22 @@ class ClockDisplayController extends Controller
         }
     }
 
-    /** Versie en geheugen van het scherm in de inventaris (Platform > Toestellen). */
+    /**
+     * Versie en geheugen van het scherm in de inventaris (Platform > Toestellen).
+     * Telemetrie mag de ping nooit laten falen: zonder ping valt de prikklok uit.
+     */
     private function recordDevicePing(Request $request): void
     {
-        app(RecordHardwareDevicePingAction::class)->handle(
-            (string) $request->header('X-WinProx-Mac', ''),
-            $request->header('X-WinProx-Firmware'),
-            $request->header('X-WinProx-Heap-Free'),
-            $request->header('X-WinProx-Heap-Max'),
-        );
+        try {
+            app(RecordHardwareDevicePingAction::class)->handle(
+                (string) $request->header('X-WinProx-Mac', ''),
+                $request->header('X-WinProx-Firmware'),
+                $request->header('X-WinProx-Heap-Free'),
+                $request->header('X-WinProx-Heap-Max'),
+            );
+        } catch (\Throwable $e) {
+            Log::warning('Klokscherm-telemetrie niet bewaard; ping gaat door.', ['error' => $e->getMessage()]);
+        }
     }
 
     private function bluetoothArmed(Request $request): bool

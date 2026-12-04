@@ -114,3 +114,30 @@ it('Toestellen toont versie en geheugen, en waarschuwt bij weinig geheugen of ge
         ->assertSee(__('ops.devices.memory_low', ['block' => 18, 'min' => 25]))
         ->assertSee(__('ops.devices.ping_stale', ['minutes' => 5, 'ago' => $low->last_ping_at->diffForHumans()]));
 });
+
+it('de ping blijft 200 als het bewaren van de telemetrie faalt', function () {
+    HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay->value,
+        'serial_number' => 'CLK-HEALTH-FAIL',
+        'mac' => 'AABBCCDDEE06',
+    ]);
+    $token = healthPingToken();
+    app()->bind(\App\Actions\Ops\RecordHardwareDevicePingAction::class, function () {
+        throw new RuntimeException("SQLSTATE[42S22]: Unknown column 'last_ping_at'");
+    });
+
+    $this->getJson('/api/v1/time/clock-displays/ping', [
+        'X-WinProx-Clock-Key' => $token,
+        'X-WinProx-Mac' => 'AABBCCDDEE06',
+        'X-WinProx-Firmware' => 'be7d8e6',
+    ])->assertOk()->assertJsonStructure(['state', 'bluetooth', 'camera_share']);
+});
+
+it('zonder de nieuwe kolommen doet de telemetrie niets en faalt niet', function () {
+    \App\Actions\Ops\RecordHardwareDevicePingAction::forgetColumnCheck();
+    Illuminate\Support\Facades\Schema::shouldReceive('hasColumns')->andReturn(false);
+
+    expect(app(\App\Actions\Ops\RecordHardwareDevicePingAction::class)->handle('AABBCCDDEE07', 'abc', '1', '2'))->toBeNull();
+
+    \App\Actions\Ops\RecordHardwareDevicePingAction::forgetColumnCheck();
+});

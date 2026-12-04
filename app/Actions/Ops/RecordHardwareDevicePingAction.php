@@ -7,6 +7,8 @@ namespace App\Actions\Ops;
 use App\Enums\HardwareDeviceType;
 use App\Models\HardwareDevice;
 use App\Support\Ops\HardwareMac;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Ping van een klokscherm in de inventaris: tijdstip, firmwareversie en geheugen.
@@ -19,6 +21,10 @@ final class RecordHardwareDevicePingAction
 
     public function handle(string $mac, ?string $version, ?string $heapFree, ?string $heapMax): ?HardwareDevice
     {
+        // Code vóór de migratie (deploy zonder migrate): niets doen in plaats van falen.
+        if (! self::columnsReady()) {
+            return null;
+        }
         $normalized = HardwareMac::normalize($mac);
         if (! HardwareMac::isValid($normalized)) {
             return null;
@@ -40,6 +46,24 @@ final class RecordHardwareDevicePingAction
         ])->save();
 
         return $device;
+    }
+
+    private static ?bool $columnsReady = null;
+
+    private static function columnsReady(): bool
+    {
+        // Eén keer per proces, en 10 minuten in de cache: niet bij elke ping de schema-query.
+        return self::$columnsReady ??= (bool) Cache::remember('ops.hardware_ping_columns', 600, fn (): bool => Schema::hasColumns(
+            'hardware_devices',
+            ['last_ping_at', 'firmware_version', 'heap_free', 'heap_max_alloc'],
+        ));
+    }
+
+    /** Voor tests: kolomcheck opnieuw laten doen. */
+    public static function forgetColumnCheck(): void
+    {
+        self::$columnsReady = null;
+        Cache::forget('ops.hardware_ping_columns');
     }
 
     private static function version(?string $value): ?string
