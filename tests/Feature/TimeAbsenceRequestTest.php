@@ -690,6 +690,8 @@ it('toont de periodekalender en weigert verlof in het verleden', function () {
 });
 it('laat beheer een aanvraag goedkeuren zonder reden', function () {
     [$tenant, $admin, , $worker] = absenceTenant();
+    // Vaste naam: een Faker-naam met apostrof (O'Hara) wordt in de HTML ge-escaped.
+    $admin->forceFill(['name' => 'Lavina Hara'])->save();
     $request = app(RequestAbsenceAction::class)->handle(
         $tenant,
         $worker,
