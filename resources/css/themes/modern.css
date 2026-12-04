@@ -273,6 +273,12 @@
     -webkit-backdrop-filter: var(--wp-card-backdrop);
 }
 
+/* Vensters in het portaal (startscherm-uitleg, rooster, ...): volle witte kaart.
+   De doorschijnende portaalkaart liet de pagina eronder door het venster schemeren. */
+[data-theme='modern'] .wp-portal .wp-modal .wp-card {
+    background-color: #ffffff;
+}
+
 [data-theme='modern'] .wp-portal .wp-tile:not(.wp-tile--primary):not(.wp-tile--static):active {
     background-color: rgba(226, 232, 240, 0.94);
 }
