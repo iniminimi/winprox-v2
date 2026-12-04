@@ -2919,7 +2919,7 @@
                 },
                 {
                     "label": "Stap 2 · Flashen",
-                    "text": "Hang het toestel met een USB-kabel aan deze computer. Klik op <strong>Flash D1</strong>, <strong>Flash D1S</strong> of <strong>CAM OV3660</strong>. WinProx leest het MAC-adres en vraagt of je wil flashen. Klik <strong>Ja</strong>. Er wordt altijd geflasht vanuit de back-up <em>laatst-goed</em>: de laatste versie die de toesteltest doorstond."
+                    "text": "Hang het toestel met een USB-kabel aan deze computer. Klik op <strong>Flash D1</strong>, <strong>Flash D1S</strong> of <strong>CAM OV3660</strong>. WinProx leest het MAC-adres en vraagt of je wil flashen. Klik <strong>Ja</strong>. Er wordt altijd geflasht vanuit de back-up <em>laatst-goed</em>: de laatste versie die de toesteltest doorstond. Flashen gebeurt alleen hier op kantoor, voor het toestel naar de klant gaat."
                 },
                 {
                     "label": "Toestel niet in de inventaris",
@@ -2937,7 +2937,7 @@
                 },
                 {
                     "label": "Stap 4 · Wifi van de camera",
-                    "text": "Een camera heeft geen scherm en krijgt haar wifi van de prikklok. Het scherm moet dus eerst zelf op wifi zitten. Hangt de camera aan deze computer, dan kan je ook bij <strong>Wifi voor de camera</strong> een netwerk kiezen en <strong>Stuur naar de camera</strong> klikken (alleen in Chrome of Edge)."
+                    "text": "Een camera heeft geen scherm en krijgt haar wifi vanzelf van het scherm, via Bluetooth, bij het koppelen in stap 5. Bij de klant hangt een camera nooit aan een laptop. Alleen het scherm moet zelf op wifi zitten."
                 },
                 {
                     "label": "Stap 5 · Camera aan een scherm koppelen",
@@ -2951,6 +2951,11 @@
                 {
                     "label": "Het scherm koppelt niet",
                     "text": "Toont het scherm <em>bad_camera</em> of <em>write_failed</em>, of gebeurt er niets? Klik bij het scherm op <strong>Bluetooth</strong>. Bluetooth staat dan een minuut aan en het scherm probeert opnieuw. Lukt het niet, haal dan één keer de stroom van de camera af en zet ze terug aan.",
+                    "nested": true
+                },
+                {
+                    "label": "Wifi via USB (alleen op kantoor)",
+                    "text": "Het vak <strong>Wifi voor de camera</strong> is enkel een hulpmiddel om een camera hier op kantoor te testen terwijl ze aan deze computer hangt (Chrome of Edge). Bij de klant gebruik je het niet.",
                     "nested": true
                 },
                 {
