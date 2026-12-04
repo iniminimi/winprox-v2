@@ -418,7 +418,10 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
   De agent mag **niet** SSH’en, niet `pull-deploy.sh` draaien, en niet remote
   deployen — ook niet “voor de zekerheid”.
 - Volgorde deploy (gebruiker): **eerst test.winprox.app** (`~/deploy-test.sh`), pas na
-  akkoord productie. Zie `.cursor/rules/test-omgeving.mdc`.
+  akkoord productie met **`./pull-deploy.sh --van-test`**: dat zet exact de commit van
+  test op productie, niet wat er intussen op `main` bijkwam. De draaiende versie
+  (commit + datum) staat onderaan de aanmeldpagina en het portaal; zo zijn test en
+  productie te vergelijken. Zie `.cursor/rules/test-omgeving.mdc`.
 - Niet afsluiten met klaar, uncommitted werk.
 - **Toestel-firmware (hard):** geen flash zonder dat de geflashte binaries in
   `C:\werkmap\winprox-clock\flash\<toestel>\` bewaard, gecommit en gepusht zijn;

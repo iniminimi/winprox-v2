@@ -18,11 +18,16 @@ branch **`main`** van `github.com/iniminimi/winprox-v2`.
 ## Werkwijze (hard)
 - Agent bouwt lokaal, test, commit + push `main` (zie `commit-and-push.mdc`).
 - Daarna deployt **de gebruiker** eerst naar **test** met `~/deploy-test.sh`, test daar,
-  en pas na diens akkoord naar **productie** met `./pull-deploy.sh` in `~/httpdocs/winprox`.
+  en pas na diens akkoord naar **productie** met `./pull-deploy.sh --van-test` in
+  `~/httpdocs/winprox`. Dat deployt exact de commit die op test draait.
 - Melding na push: **"klaar om op test te deployen"** — niet "klaar voor productie".
 - De agent deployt **nooit**, ook niet naar test, en SSH't niet.
-- Productie deployt de **dan-actuele** `main`. Is er na de test nieuw werk gepusht, dan
-  gaat dat mee naar productie: test dan eerst opnieuw op test.
+- Zonder argument deployt `pull-deploy.sh` de **dan-actuele** `main`; met `--van-test`
+  de versie van test (uit `~/test.winprox.app/winprox/storage/app/deployed-version.txt`),
+  met een volledige commit-sha precies die commit.
+- Elke deploy schrijft `storage/app/deployed-version.txt` (commit + commitdatum). Die
+  versie staat onderaan de aanmeldpagina en het portaal: gelijk op test en productie =
+  zelfde code.
 
 ## ~/deploy-test.sh
 Staat in de **thuismap**, niet in de app-map (`pull-deploy.sh` synct met `rsync --delete`

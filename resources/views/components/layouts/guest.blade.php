@@ -40,6 +40,7 @@
             @include('partials.wp-auth-legal-links')
 
             <p class="wp-auth-copyright">&copy; {{ date('Y') }} WinProx</p>
+            <x-deployed-version />
         </div>
     </div>
 

@@ -110,6 +110,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >{{ __('portal.powered_by') }}</a>
+            <x-deployed-version />
         </div>
     </main>
 

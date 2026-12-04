@@ -1895,6 +1895,15 @@ html.wp-backoffice-pwa-installed .wp-backoffice-install {
     padding: 2rem 1rem 1rem;
 }
 
+/* Draaiende versie (commit + datum), zie components/deployed-version. */
+.wp-deployed-version {
+    margin: 0.5rem 0 0;
+    font-size: 0.6875rem;
+    text-align: center;
+    color: var(--wp-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
 .wp-portal-footer__link {
     display: inline-block;
     padding: 0.35rem 0.75rem;
