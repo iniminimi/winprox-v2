@@ -6,8 +6,9 @@
  */
 return [
     // Publieke sleutel (ECDSA P-256) van scripts/sign_release.py. Dezelfde als src/ota_pubkey.h.
-    // De privésleutel staat nooit op de server.
-    'public_key' => env('OTA_PUBLIC_KEY', "-----BEGIN PUBLIC KEY-----\n"
+    // De privésleutel staat nooit op de server. Alleen de lokale testbank zet
+    // OTA_PUBLIC_KEY_FILE op de test-sleutel (test-builds kennen alleen die).
+    'public_key' => is_file((string) env('OTA_PUBLIC_KEY_FILE', '')) ? (string) file_get_contents((string) env('OTA_PUBLIC_KEY_FILE')) : (string) env('OTA_PUBLIC_KEY', "-----BEGIN PUBLIC KEY-----\n"
         ."MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8ZcJiXBfvmh5NjyRuEtpq3F3gAhY\n"
         ."ZV7Cn892KPuQzE+tcPVbrpFaBod8yvI7fN1iBvMNiwUsIRYojB2s8FuFrQ==\n"
         ."-----END PUBLIC KEY-----\n"),
