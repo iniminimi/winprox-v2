@@ -254,6 +254,7 @@
         "manifest_file": "Signatur (.json von sign_release.py)",
         "evidence": "Nachweis des Gerätetests",
         "evidence_placeholder": "Z. B. Gerätetest 4.12. 10:15 GRÜN 13/13 auf der D1S",
+        "uploading": "Wird hochgeladen…",
         "upload": "Hochladen",
         "uploaded": ":release wurde hochgeladen und geprüft.",
         "release_meta": ":size KB · :date · :by",

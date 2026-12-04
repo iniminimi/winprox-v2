@@ -254,6 +254,7 @@
         "manifest_file": "Handtekening (.json van sign_release.py)",
         "evidence": "Bewijs van de toesteltest",
         "evidence_placeholder": "Bv. toesteltest 4/12 10:15 GROEN 13/13 op de D1S",
+        "uploading": "Bezig met opladen…",
         "upload": "Opladen",
         "uploaded": ":release is opgeladen en gecontroleerd.",
         "release_meta": ":size KB · :date · :by",

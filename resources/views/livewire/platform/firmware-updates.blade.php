@@ -18,7 +18,7 @@
     @endif
 
     {{-- 1. Ondertekende release opladen (scripts/sign_release.py) --}}
-    <form wire:submit="upload" class="wp-stack">
+    <form wire:submit="storeRelease" class="wp-stack">
         <p class="wp-label">{{ __('ops.ota.upload_title') }}</p>
         <div class="wp-cluster wp-cluster--wrap">
             <div class="wp-grow">
@@ -39,8 +39,9 @@
             @error('test_evidence') <p class="wp-error">{{ $message }}</p> @enderror
         </div>
         <div>
-            <button type="submit" class="btn btn--primary btn--sm" wire:loading.attr="disabled">{{ __('ops.ota.upload') }}</button>
+            <button type="submit" class="btn btn--primary btn--sm" wire:loading.attr="disabled" wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.upload') }}</button>
         </div>
+        <p class="wp-muted wp-text-sm" wire:loading wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.uploading') }}</p>
     </form>
 
     @if ($releases->isNotEmpty())
@@ -120,7 +121,7 @@
                             <p class="wp-muted wp-text-sm">{{ __('ops.ota.last_result', ['result' => $device->ota_last_result, 'ago' => $device->ota_last_result_at?->diffForHumans() ?? '—']) }}</p>
                         @endif
                     </div>
-                    @if ($device->firmware_version && $device->ota_rollback_requested_at === null)
+                    @if ($device->firmware_version && $device->ota_previous_version && $device->ota_rollback_requested_at === null)
                         <button type="button" class="btn btn--surface btn--sm" wire:click="rollback({{ $device->id }})"
                             wire:confirm="{{ __('ops.ota.rollback_confirm') }}">{{ __('ops.ota.rollback') }}</button>
                     @endif

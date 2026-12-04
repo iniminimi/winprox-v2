@@ -254,6 +254,7 @@
         "manifest_file": "Firma (.json de sign_release.py)",
         "evidence": "Prueba del test del dispositivo",
         "evidence_placeholder": "P. ej. test del dispositivo 4/12 10:15 VERDE 13/13 en la D1S",
+        "uploading": "Subiendo…",
         "upload": "Subir",
         "uploaded": ":release se ha subido y comprobado.",
         "release_meta": ":size KB · :date · :by",

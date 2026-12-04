@@ -255,6 +255,19 @@ it('stopt de hele uitrol bij een crash na de update, niet bij een gemiste ping',
         ->and(AuditLog::where('action', 'firmware.rollout_auto_stopped')->exists())->toBeTrue();
 });
 
+it('toont de knop terug naar de vorige versie alleen als er een vorige versie is', function () {
+    [$device] = otaClock();
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertSee($device->serial_number)
+        ->assertDontSeeHtml('wire:click="rollback('.$device->id.')"');
+
+    $device->forceFill(['ota_previous_version' => 'prev111'])->save();
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertSeeHtml('wire:click="rollback('.$device->id.')"');
+});
+
 it('zet een prikklok terug naar de vorige versie na een klik van de superuser', function () {
     [$device, $token] = otaClock();
     $device->forceFill(['ota_previous_version' => 'prev111'])->save();
@@ -288,7 +301,11 @@ it('uitrol, noodrem en opladen alleen voor de superuser', function () {
         ->set('device_ids', [$device->id])
         ->call('startRollout')
         ->assertHasNoErrors()
-        ->call('setStopped', true);
+        ->call('setStopped', true)
+        // Niet `upload`: dat botst met Livewire's eigen $wire.upload() voor bestanden.
+        ->assertSeeHtml('wire:submit="storeRelease"')
+        ->call('storeRelease')
+        ->assertHasErrors(['firmware', 'manifest']);
 
     expect($device->fresh()->ota_rollout_id)->not->toBeNull()
         ->and(PlatformOtaSetting::updatesStopped())->toBeTrue()

@@ -254,6 +254,7 @@
         "manifest_file": "Signature (.json from sign_release.py)",
         "evidence": "Device test evidence",
         "evidence_placeholder": "E.g. device test 4/12 10:15 GREEN 13/13 on the D1S",
+        "uploading": "Uploading…",
         "upload": "Upload",
         "uploaded": ":release has been uploaded and checked.",
         "release_meta": ":size KB · :date · :by",

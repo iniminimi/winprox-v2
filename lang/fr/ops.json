@@ -254,6 +254,7 @@
         "manifest_file": "Signature (.json de sign_release.py)",
         "evidence": "Preuve du test de l'appareil",
         "evidence_placeholder": "Ex. test de l'appareil 4/12 10:15 VERT 13/13 sur la D1S",
+        "uploading": "Envoi en cours…",
         "upload": "Charger",
         "uploaded": ":release a été chargée et vérifiée.",
         "release_meta": ":size Ko · :date · :by",

@@ -53,7 +53,8 @@ class FirmwareUpdates extends Component
         $this->authorize('viewAny', FirmwareRelease::class);
     }
 
-    public function upload(StoreFirmwareReleaseAction $store): void
+    /** Bewust niet `upload`: dat botst met Livewire's ingebouwde $wire.upload() voor bestanden. */
+    public function storeRelease(StoreFirmwareReleaseAction $store): void
     {
         $this->authorize('create', FirmwareRelease::class);
         $this->validate(StoreFirmwareReleaseRequest::ruleSet());
