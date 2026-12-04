@@ -39,6 +39,7 @@ use App\Models\Location;
 use App\Models\SensePoint;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Models\Worker;
 use App\Support\Checkmate\CheckmateMode;
 use App\Support\Onboarding\TenantOnboardingState;
 use App\Support\Onboarding\TenantStarterPackCatalog;
@@ -88,6 +89,12 @@ class Dashboard extends Component
     {
         $this->authorize('pairDeviceAny', Location::class);
         $this->dispatch('open-add-device');
+    }
+
+    public function openReleasePhones(): void
+    {
+        $this->authorize('releasePhoneAny', Worker::class);
+        $this->dispatch('open-release-phones');
     }
 
     /**
@@ -540,6 +547,7 @@ class Dashboard extends Component
             'senseAttention' => $senseBoard->lines,
             'senseReadingsUrl' => $senseBoard->readingsUrl,
             'canAddDevice' => $user instanceof User && $user->can('pairDeviceAny', Location::class),
+            'canReleasePhones' => $user instanceof User && $user->can('releasePhoneAny', Worker::class),
         ]);
     }
 

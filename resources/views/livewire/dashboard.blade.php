@@ -557,6 +557,9 @@
                     @if ($canAddDevice)
                         <livewire:add-device />
                     @endif
+                    @if ($canReleasePhones)
+                        <livewire:release-phones />
+                    @endif
                 @endif
 
                 @if ($showHiddenTiles && $intentHub->hiddenTiles !== [])

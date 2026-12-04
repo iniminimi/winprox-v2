@@ -219,6 +219,11 @@
                 @endif
             </div>
         @elseif ($showPinSetup)
+            @if ($phoneReleaseNotice)
+                <div class="wp-card wp-card-pad" data-wp-signin="phone-released">
+                    <p class="wp-text-body">{{ __('portal.worker.phone_released', $phoneReleaseNotice) }}</p>
+                </div>
+            @endif
             <div class="wp-card wp-card-pad wp-stack" data-wp-signin="pin-setup">
                 <h2 class="wp-section-title">{{ __('portal.worker.pin_setup_title') }}</h2>
                 <p class="wp-muted">

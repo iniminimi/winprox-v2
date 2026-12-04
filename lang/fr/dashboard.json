@@ -258,6 +258,21 @@
         "confirm": "Relier",
         "deny": "Refuser"
     },
+    "release_phone": {
+        "title": "Libérer le GSM",
+        "body": "Libérez un GSM, le code PIN et la clé d'accès",
+        "intro": "Un clic libère le GSM, efface le code PIN et supprime la clé d'accès. L'exécutant reconfigure tout sur le nouveau GSM.",
+        "search": "Rechercher un exécutant",
+        "has_phone": "GSM lié",
+        "has_pin": "code PIN",
+        "has_passkey": "clé d'accès",
+        "locked": "bloqué",
+        "action": "Libérer",
+        "confirm": "Libérer le GSM, le code PIN et la clé d'accès de :name ?",
+        "released": ":name a été libéré.",
+        "failed": "La libération n'a pas réussi.",
+        "empty": "Aucun exécutant avec un GSM, un code PIN ou une clé d'accès liés."
+    },
     "security": {
         "prompt_title": "Connexion avec le téléphone",
         "prompt_body": "Voulez-vous que les gestionnaires et les collaborateurs puissent aussi se connecter en scannant un code sur l'écran de connexion et en confirmant avec l'empreinte ou le visage sur le téléphone ? L'e-mail et le mot de passe restent possibles.",

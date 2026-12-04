@@ -159,6 +159,7 @@
         },
         "pin": "PIN (4 dígitos)",
         "pin_confirm": "Confirmar o PIN",
+        "phone_released": "O seu telemóvel foi libertado por :name em :date às :time.",
         "pin_setup_title": "Escolha um PIN",
         "pin_setup_hint": "Escolha um código secreto de 4 dígitos, como o PIN de um cartão.",
         "pin_verify_hint": "Introduza o PIN",

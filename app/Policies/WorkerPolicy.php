@@ -48,4 +48,23 @@ class WorkerPolicy
     {
         return $this->update($user, $worker);
     }
+
+    /** Beginschermtegel "GSM vrijgeven": beheerder of medewerker van de tenant. */
+    public function releasePhoneAny(User $user): bool
+    {
+        return $user->tenant_id !== null && ($user->isAdmin() || $user->isEmployee());
+    }
+
+    /**
+     * Gsm, pincode en passkey in één klik: dezelfde rechten als de losse
+     * knoppen in het uitvoerdersvenster (team bewerken + uitvoerder bewerken).
+     */
+    public function releasePhone(User $user, Worker $worker): bool
+    {
+        return $worker->team !== null
+            && $user->can('update', $worker->team)
+            && $this->clearClockDevice($user, $worker)
+            && $this->clearClockPin($user, $worker)
+            && $this->clearWorkerPasskeys($user, $worker);
+    }
 }

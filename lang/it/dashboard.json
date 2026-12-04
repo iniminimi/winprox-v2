@@ -258,6 +258,21 @@
         "confirm": "Collega",
         "deny": "Rifiuta"
     },
+    "release_phone": {
+        "title": "Libera cellulare",
+        "body": "Libera un cellulare, il PIN e la passkey",
+        "intro": "Un clic libera il cellulare, cancella il PIN e rimuove la passkey. L'esecutore configura tutto di nuovo sul nuovo cellulare.",
+        "search": "Cerca un esecutore",
+        "has_phone": "cellulare collegato",
+        "has_pin": "PIN",
+        "has_passkey": "passkey",
+        "locked": "bloccato",
+        "action": "Libera",
+        "confirm": "Liberare il cellulare, il PIN e la passkey di :name?",
+        "released": ":name è stato liberato.",
+        "failed": "Non è stato possibile liberare.",
+        "empty": "Nessun esecutore con cellulare, PIN o passkey collegati."
+    },
     "security": {
         "prompt_title": "Accesso con il telefono",
         "prompt_body": "Vuoi che amministratori e collaboratori possano entrare anche scansionando un codice nella schermata di accesso e confermando con impronta o volto sul telefono? E-mail e password restano possibili.",

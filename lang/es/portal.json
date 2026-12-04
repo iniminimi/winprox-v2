@@ -159,6 +159,7 @@
         },
         "pin": "PIN (4 dígitos)",
         "pin_confirm": "Confirmar PIN",
+        "phone_released": "Tu móvil fue liberado por :name el :date a las :time.",
         "pin_setup_title": "Elige un PIN",
         "pin_setup_hint": "Elige un código secreto de 4 dígitos, como un PIN bancario.",
         "pin_verify_hint": "Introduce tu PIN",
