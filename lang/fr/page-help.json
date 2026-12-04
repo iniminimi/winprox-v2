@@ -2909,6 +2909,75 @@
                     "text": "Seuls les administrateurs de votre organisation ont accès à cet écran.<br><br>Les exécutants, chefs d’équipe et collègues avec un rôle d’employé ordinaire ne peuvent pas consulter le journal d’activité.<br><br>Bon à savoir : ce journal vous aide à vérifier ensuite ce qui a changé, qui l’a fait et quand. Ce n’est pas un remplacement des rapports ou des états d’heures."
                 }
             ]
+        },
+        "platform.devices": {
+            "title": "Hulp — Toestellen",
+            "actions": [
+                {
+                    "label": "Wat is deze pagina?",
+                    "text": "Hier staan alle toestellen van WinProx: schermen (D1, D1S) en camera’s. Je volgt een toestel van ontvangst tot het bij de klant werkt. Volg de stappen hieronder in deze volgorde."
+                },
+                {
+                    "label": "Stap 1 · Registreren",
+                    "text": "Klik op <strong>Toestel registreren</strong> en scan of typ het serienummer van de sticker. Het toestel staat dan <em>Op voorraad</em>."
+                },
+                {
+                    "label": "Stap 2 · Flashen",
+                    "text": "Hang het toestel met een USB-kabel aan deze computer. Klik op <strong>Flash D1</strong>, <strong>Flash D1S</strong> of <strong>CAM OV3660</strong>. WinProx leest het MAC-adres en vraagt of je wil flashen. Klik <strong>Ja</strong>. Er wordt altijd geflasht vanuit de back-up <em>laatst-goed</em>: de laatste versie die de toesteltest doorstond."
+                },
+                {
+                    "label": "Toestel niet in de inventaris",
+                    "text": "Krijg je de melding dat er geen toestel met dit MAC-adres in de inventaris staat? Open het juiste toestel met <strong>Bewerken</strong> en vul het MAC-adres in dat de melding toont. Flash daarna opnieuw.",
+                    "nested": true
+                },
+                {
+                    "label": "Verkeerd MAC-adres",
+                    "text": "Staat er al een verkeerd MAC-adres bij het toestel, gebruik dan <strong>MAC corrigeren</strong>. Gebruik altijd het wifi-MAC-adres dat bij het flashen verschijnt, niet een Bluetooth-adres. Met een verkeerd adres blijft het toestel <em>Nog nooit gezien</em>.",
+                    "nested": true
+                },
+                {
+                    "label": "Stap 3 · Plaatsen",
+                    "text": "Open het toestel met <strong>Bewerken</strong> en kies organisatie, locatie, unit en Clock Point. Een scherm koppel je daarna bij de klant: op de Clock Point-pagina klik je <strong>Genereer koppelcode</strong> en tik je die code in op het scherm. De code is 10 minuten geldig."
+                },
+                {
+                    "label": "Stap 4 · Wifi van de camera",
+                    "text": "Een camera heeft geen scherm en krijgt haar wifi van de prikklok. Het scherm moet dus eerst zelf op wifi zitten. Hangt de camera aan deze computer, dan kan je ook bij <strong>Wifi voor de camera</strong> een netwerk kiezen en <strong>Stuur naar de camera</strong> klikken (alleen in Chrome of Edge)."
+                },
+                {
+                    "label": "Stap 5 · Camera aan een scherm koppelen",
+                    "text": "Klik bij de camera op <strong>Aan scherm koppelen</strong> en kies het scherm. Leg de camera naast het scherm en zet beide aan. Binnen een minuut geeft het scherm via Bluetooth zijn wifi en een sleutel aan de camera. De camera staat eerst op <em>Wacht op inschrijving via het scherm</em> en daarna op <em>Online, gekoppeld</em>."
+                },
+                {
+                    "label": "Een camera vervangen",
+                    "text": "Kies <strong>Camera vervangen</strong> bij het scherm en kies de nieuwe camera. De oude camera wordt losgekoppeld. Een camera die al aan een ander scherm hangt, moet je daar eerst vervangen.",
+                    "nested": true
+                },
+                {
+                    "label": "Het scherm koppelt niet",
+                    "text": "Toont het scherm <em>bad_camera</em> of <em>write_failed</em>, of gebeurt er niets? Klik bij het scherm op <strong>Bluetooth</strong>. Bluetooth staat dan een minuut aan en het scherm probeert opnieuw. Lukt het niet, haal dan één keer de stroom van de camera af en zet ze terug aan.",
+                    "nested": true
+                },
+                {
+                    "label": "Stap 6 · Cameratest",
+                    "text": "Klik bij de camera op <strong>Cameratest</strong>. Met <strong>Bekijk het beeld</strong> zie je wat de lens nu ziet en of er een gezicht in beeld is. Met <strong>Neem een foto</strong> neemt de camera één foto en stuurt ze versleuteld via wifi naar WinProx. Er is geen SD-kaart nodig en niemand hoeft voor de camera te gaan staan."
+                },
+                {
+                    "label": "Foto’s zien in de organisatie",
+                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Je organisatie › Medewerkers zien camerabeelden</em>."
+                },
+                {
+                    "label": "Gezondheid van een toestel",
+                    "text": "Onder elk toestel staan firmware, geheugen en laatste ping. <em>Weinig geheugen</em> betekent dat ping, Sense of Bluetooth kunnen falen. <em>Geen ping meer</em> betekent dat het toestel geen stroom of geen wifi heeft. Een camera toont <em>laatste contact</em>."
+                },
+                {
+                    "label": "Back-ups en updates",
+                    "text": "Elke firmware die werkt, staat als back-up met datum en versie. <em>laatst-goed</em> verandert alleen nadat de toesteltest helemaal groen is. Updates gebeuren nu alleen via USB, niet op afstand. Toestellen bij een klant flash je dus alleen als ze hier aan de computer hangen."
+                },
+                {
+                    "label": "Camerafoto’s per organisatie",
+                    "text": "Bovenaan zie je hoeveel camerafoto’s elke organisatie op de server heeft en hoeveel ruimte dat inneemt."
+                }
+            ]
         }
     }
 }

@@ -2,6 +2,7 @@
     <x-wp-page-head-title
         icon="document"
         :title="__('ops.devices.title')"
+        help-page="platform.devices"
         :subtitle="__('ops.devices.subtitle')"
     />
 
