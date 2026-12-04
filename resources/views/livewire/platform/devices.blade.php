@@ -143,6 +143,21 @@
                             @if ($device->type === \App\Enums\HardwareDeviceType::Camera)
                                 <livewire:platform.camera-wifi-status :device-id="$device->id" :key="'camera-wifi-'.$device->id" />
                             @endif
+                            @if ($device->type === \App\Enums\HardwareDeviceType::ClockDisplay && $device->last_ping_at)
+                                <p class="wp-muted wp-text-sm">
+                                    {{ __('ops.devices.firmware', ['version' => $device->firmware_version ?? __('ops.devices.firmware_unknown')]) }}
+                                    @if ($device->heap_max_alloc !== null)
+                                        · {{ __('ops.devices.memory', ['free' => intdiv((int) $device->heap_free, 1000), 'block' => intdiv($device->heap_max_alloc, 1000)]) }}
+                                    @endif
+                                    · {{ __('ops.devices.last_ping', ['when' => $device->last_ping_at->format('d-m-Y H:i')]) }}
+                                </p>
+                                @if ($device->lowMemory())
+                                    <p class="wp-error wp-text-sm">{{ __('ops.devices.memory_low', ['block' => intdiv($device->heap_max_alloc, 1000), 'min' => intdiv((int) config('ops.device_health.min_max_alloc'), 1000)]) }}</p>
+                                @endif
+                                @if ($device->pingStale())
+                                    <p class="wp-error wp-text-sm">{{ __('ops.devices.ping_stale', ['minutes' => (int) config('ops.device_health.ping_stale_minutes'), 'ago' => $device->last_ping_at->diffForHumans()]) }}</p>
+                                @endif
+                            @endif
                             @if ($device->ble_until?->isFuture())
                                 <p class="wp-muted wp-text-sm">{{ __('ops.devices.bluetooth_on') }}</p>
                             @endif
