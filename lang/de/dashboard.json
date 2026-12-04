@@ -258,6 +258,21 @@
         "confirm": "Verbinden",
         "deny": "Ablehnen"
     },
+    "release_phone": {
+        "title": "Handy freigeben",
+        "body": "Handy, PIN und Passkey freigeben",
+        "intro": "Ein Klick gibt das Handy frei, löscht die PIN und entfernt den Passkey. Der Ausführende richtet alles auf dem neuen Handy neu ein.",
+        "search": "Ausführenden suchen",
+        "has_phone": "Handy verknüpft",
+        "has_pin": "PIN",
+        "has_passkey": "Passkey",
+        "locked": "gesperrt",
+        "action": "Freigeben",
+        "confirm": "Handy, PIN und Passkey von :name freigeben?",
+        "released": ":name wurde freigegeben.",
+        "failed": "Die Freigabe hat nicht funktioniert.",
+        "empty": "Kein Ausführender mit verknüpftem Handy, PIN oder Passkey."
+    },
     "security": {
         "prompt_title": "Mit dem Telefon anmelden",
         "prompt_body": "Sollen Administratoren und Mitarbeitende sich auch anmelden können, indem sie einen Code auf dem Anmeldebildschirm scannen und auf dem Telefon mit Fingerabdruck oder Gesicht bestätigen? E-Mail und Passwort bleiben möglich.",

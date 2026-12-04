@@ -258,6 +258,21 @@
         "confirm": "Koppelen",
         "deny": "Weigeren"
     },
+    "release_phone": {
+        "title": "GSM vrijgeven",
+        "body": "Geef een GSM vrij, pincode en passkey",
+        "intro": "Eén klik geeft de gsm vrij, wist de pincode en verwijdert de passkey. De uitvoerder stelt alles opnieuw in op de nieuwe gsm.",
+        "search": "Zoek een uitvoerder",
+        "has_phone": "gsm gekoppeld",
+        "has_pin": "pincode",
+        "has_passkey": "passkey",
+        "locked": "geblokkeerd",
+        "action": "Vrijgeven",
+        "confirm": "Gsm, pincode en passkey van :name vrijgeven?",
+        "released": ":name is vrijgegeven.",
+        "failed": "Vrijgeven is niet gelukt.",
+        "empty": "Geen uitvoerder met een gekoppelde gsm, pincode of passkey."
+    },
     "security": {
         "prompt_title": "Aanmelden met je telefoon",
         "prompt_body": "Wil je dat beheerders en medewerkers ook kunnen aanmelden door een code op het loginscherm te scannen en op de telefoon te bevestigen met vingerafdruk of gezicht? E-mail en wachtwoord blijven werken.",

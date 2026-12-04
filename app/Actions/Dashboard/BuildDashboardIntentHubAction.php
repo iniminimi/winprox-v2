@@ -10,6 +10,7 @@ use App\Models\Issue;
 use App\Models\Location;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Models\Worker;
 use App\Models\WorkShift;
 use Carbon\CarbonInterface;
 
@@ -27,6 +28,7 @@ class BuildDashboardIntentHubAction
         'roster',
         'workers',
         'add_device',
+        'release_phone',
     ];
 
     public const BOX_KEY = 'hidden_box';
@@ -160,6 +162,17 @@ class BuildDashboardIntentHubAction
                 'title' => 'dashboard.add_device.title',
                 'body' => 'dashboard.add_device.body',
                 'action' => 'openAddDevice',
+            ];
+        }
+
+        if ($user->can('releasePhoneAny', Worker::class)) {
+            $tiles[] = [
+                'key' => 'release_phone',
+                'icon' => 'fingerprint',
+                'tone' => 'open_tasks',
+                'title' => 'dashboard.release_phone.title',
+                'body' => 'dashboard.release_phone.body',
+                'action' => 'openReleasePhones',
             ];
         }
 

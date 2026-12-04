@@ -258,6 +258,21 @@
         "confirm": "Vincular",
         "deny": "Rechazar"
     },
+    "release_phone": {
+        "title": "Liberar móvil",
+        "body": "Libera un móvil, el PIN y la clave de acceso",
+        "intro": "Un clic libera el móvil, borra el PIN y elimina la clave de acceso. El ejecutor lo vuelve a configurar todo en el nuevo móvil.",
+        "search": "Buscar un ejecutor",
+        "has_phone": "móvil vinculado",
+        "has_pin": "PIN",
+        "has_passkey": "clave de acceso",
+        "locked": "bloqueado",
+        "action": "Liberar",
+        "confirm": "¿Liberar el móvil, el PIN y la clave de acceso de :name?",
+        "released": ":name se ha liberado.",
+        "failed": "No se ha podido liberar.",
+        "empty": "Ningún ejecutor con móvil, PIN o clave de acceso vinculados."
+    },
     "security": {
         "prompt_title": "Entrar con el teléfono",
         "prompt_body": "¿Quiere que administradores y empleados también puedan entrar escaneando un código en la pantalla de acceso y confirmando con huella o rostro en el teléfono? El correo y la contraseña siguen funcionando.",
