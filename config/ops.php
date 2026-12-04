@@ -7,6 +7,13 @@
  * winprox-clock-repo), niet de bouwmap: die bevat de laatste, nog niet geteste build.
  */
 return [
+    // Platform > Toestellen: waarschuwing bij weinig geheugen of een uitblijvende ping.
+    // Zelfde drempel als scripts/toesteltest.py in de winprox-clock-repo.
+    'device_health' => [
+        'min_max_alloc' => 25_000,
+        'ping_stale_minutes' => 5,
+    ],
+
     'usb_flash' => [
         'python' => env('OPS_USB_FLASH_PYTHON', 'C:\\Users\\domin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'),
         'esptool' => env('OPS_USB_FLASH_ESPTOOL', 'C:\\Users\\domin\\.platformio\\packages\\tool-esptoolpy\\esptool.py'),

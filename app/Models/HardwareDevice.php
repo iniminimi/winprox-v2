@@ -42,6 +42,10 @@ class HardwareDevice extends Model
         'wifi_password',
         'card_pull',
         'ble_until',
+        'last_ping_at',
+        'firmware_version',
+        'heap_free',
+        'heap_max_alloc',
     ];
 
     protected $hidden = [
@@ -65,7 +69,24 @@ class HardwareDevice extends Model
             'purchased_at' => 'datetime',
             'wifi_password' => 'encrypted',
             'ble_until' => 'datetime',
+            'last_ping_at' => 'datetime',
+            'heap_free' => 'integer',
+            'heap_max_alloc' => 'integer',
         ];
+    }
+
+    /** Grootste interne blok onder de drempel (config ops.device_health): ping, TLS en Bluetooth wankelen. */
+    public function lowMemory(): bool
+    {
+        return $this->heap_max_alloc !== null
+            && $this->heap_max_alloc < (int) config('ops.device_health.min_max_alloc');
+    }
+
+    /** Het scherm pingde ooit, maar al langer dan de drempel niet meer. */
+    public function pingStale(): bool
+    {
+        return $this->last_ping_at !== null
+            && $this->last_ping_at->lt(now()->subMinutes((int) config('ops.device_health.ping_stale_minutes')));
     }
 
     public function tenant(): BelongsTo

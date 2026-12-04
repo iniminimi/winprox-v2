@@ -6,6 +6,7 @@ use App\Actions\Cameras\BoxCameraShareAction;
 use App\Actions\Cameras\IssueBoxCameraTicketAction;
 use App\Http\Requests\Cameras\IssueBoxCameraTicketRequest;
 use App\Actions\Ops\ArmHardwareBluetoothAction;
+use App\Actions\Ops\RecordHardwareDevicePingAction;
 use App\Actions\Time\ListClockDisplayWorkersAction;
 use App\Actions\Time\ResolveClockDisplayWorkerPhotoAction;
 use App\Actions\Time\PinClockFromClockDisplayAction;
@@ -143,6 +144,7 @@ class ClockDisplayController extends Controller
         $screen = $request->attributes->get('clock_display_screen');
         if ($screen instanceof Screen) {
             $screen = $pingScreen->handle($screen);
+            $this->recordDevicePing($request);
 
             $body = $this->screenPingBody($screen);
             $body['bluetooth'] = $this->bluetoothArmed($request);
@@ -158,6 +160,7 @@ class ClockDisplayController extends Controller
         }
 
         $clockPoint = $ping->handle($clockPoint);
+        $this->recordDevicePing($request);
 
         return response()->json([
             'state' => $clockPoint->is_active ? 'active' : 'inactive',
@@ -187,6 +190,17 @@ class ClockDisplayController extends Controller
         } catch (InvalidArgumentException $e) {
             return response()->json(['error' => $e->getMessage()], $e->getMessage() === 'camera_present' ? 409 : 422);
         }
+    }
+
+    /** Versie en geheugen van het scherm in de inventaris (Platform > Toestellen). */
+    private function recordDevicePing(Request $request): void
+    {
+        app(RecordHardwareDevicePingAction::class)->handle(
+            (string) $request->header('X-WinProx-Mac', ''),
+            $request->header('X-WinProx-Firmware'),
+            $request->header('X-WinProx-Heap-Free'),
+            $request->header('X-WinProx-Heap-Max'),
+        );
     }
 
     private function bluetoothArmed(Request $request): bool
