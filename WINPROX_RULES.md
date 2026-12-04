@@ -425,7 +425,18 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - Niet afsluiten met klaar, uncommitted werk.
 - **Toestel-firmware (hard):** geen flash zonder dat de geflashte binaries in
   `C:\werkmap\winprox-clock\flash\<toestel>\` bewaard, gecommit en gepusht zijn;
-  `laatst-goed` alleen na bewijs op het toestel. Zie `AGENTS.md` in die repo.
+  voor de camera in `C:\werkmap\winprox-camera\flash\camera\`. Zie `AGENTS.md` in beide repo's.
+  - **`laatst-goed` wijzigt alleen na een groene toesteltest** op het testtoestel:
+    `scripts\toesteltest.py` in winprox-clock (ping 200 ≥3x, maxAlloc ≥25 kB na ping,
+    werkerlijst en Bluetooth, geen crash/Malloc failed/overgeslagen/json err, Sense 201
+    als Sense aan staat, camera statuscheck 200). Het resultaat (GROEN n/n) staat in de
+    commit die `laatst-goed` bijwerkt. Rood = niet bijwerken, geen uitzondering.
+  - **Klanttoestellen alleen vanuit `laatst-goed`** (Ops-flash in `config/ops.php` wijst
+    daarheen, ook voor de camera). Nooit uit `.pio\build` of een datummap.
+  - **Een serverwijziging mag de ping nooit breken:** extra's in de ping (telemetrie,
+    nieuwe velden) staan in try/catch en werken ook zonder hun migratie.
+  - Het testtoestel hangt bij voorkeur aan een test-Clock Point, niet aan een klant
+    (anders komen pings, metingen en camerafoto's van thuis bij die klant).
 
 ### Vóór commit
 - `php artisan test` (relevante tests)
