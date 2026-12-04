@@ -164,6 +164,21 @@
     "image_alt": "Die WinProx-Stempeluhr: ein kompakter weißer Bildschirm mit QR-Code.",
     "cta_demo": "Demo vereinbaren"
   },
+  "case": {
+    "badge": "Praxisbeispiel",
+    "title": "130 Mitarbeitende an 12 Standorten",
+    "paragraphs": [
+      "Wenn mehrere Standorte jeweils auf ihre eigene Art arbeiten, wird es immer schwieriger, den Überblick zu behalten.",
+      "Deshalb setzt diese Organisation WinProx als zentrale Plattform für Zeiterfassung, Dienstpläne, Stechuhren und die Nachverfolgung der Arbeit ein.",
+      "Mit 26 Stechuhren, verteilt über verschiedene Standorte und Räume, führt WinProx alle Buchungen zusammen. Eine zentrale Übersicht, klare Benutzerrollen und eine einfach zu bedienende PWA für Mitarbeitende sorgen für ein einheitliches Vorgehen und bilden die Grundlage für mehr Kontrolle und weniger Verwaltung."
+    ],
+    "close": "Von mehreren Standorten zu einer zentralen Übersicht.",
+    "stats": {
+      "workers": { "value": "130", "label": "Mitarbeitende" },
+      "locations": { "value": "12", "label": "Standorte" },
+      "clocks": { "value": "26", "label": "Stechuhren" }
+    }
+  },
   "footer": {
     "contact": "Kontakt",
     "rights": "Alle Rechte vorbehalten."

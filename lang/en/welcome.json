@@ -164,6 +164,21 @@
     "image_alt": "The WinProx time clock: a compact white screen with QR code.",
     "cta_demo": "Book a demo"
   },
+  "case": {
+    "badge": "Case study",
+    "title": "130 employees across 12 locations",
+    "paragraphs": [
+      "When several sites each work in their own way, it becomes harder and harder to keep the overview.",
+      "That is why this organisation uses WinProx as the central platform for time tracking, rosters, time clocks and work follow-up.",
+      "With 26 time clocks, spread across different locations and rooms, WinProx brings every registration together. One central overview, clear user roles and an easy-to-use PWA for employees create a uniform approach and form the basis for more control and less administration."
+    ],
+    "close": "From several locations to one central overview.",
+    "stats": {
+      "workers": { "value": "130", "label": "Employees" },
+      "locations": { "value": "12", "label": "Locations" },
+      "clocks": { "value": "26", "label": "Time clocks" }
+    }
+  },
   "footer": {
     "contact": "Contact",
     "rights": "All rights reserved."

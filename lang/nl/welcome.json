@@ -164,6 +164,21 @@
     "image_alt": "De WinProx-prikklok: een compact wit scherm met QR-code.",
     "cta_demo": "Plan een demonstratie"
   },
+  "case": {
+    "badge": "Praktijkcase",
+    "title": "130 medewerkers verspreid over 12 locaties",
+    "paragraphs": [
+      "Wanneer meerdere vestigingen elk hun eigen werkwijze hanteren, wordt het steeds moeilijker om het overzicht te bewaren.",
+      "Daarom implementeert deze organisatie WinProx als centraal platform voor tijdregistratie, uurroosters, prikklokken en werkopvolging.",
+      "Met 26 prikklokken, verspreid over verschillende locaties en lokalen, brengt WinProx alle registraties samen. Eén centraal overzicht, duidelijke gebruikersrollen en een gebruiksvriendelijke PWA voor medewerkers zorgen voor een uniforme aanpak en vormen de basis voor meer controle en minder administratie."
+    ],
+    "close": "Van meerdere locaties naar één centraal overzicht.",
+    "stats": {
+      "workers": { "value": "130", "label": "Medewerkers" },
+      "locations": { "value": "12", "label": "Locaties" },
+      "clocks": { "value": "26", "label": "Prikklokken" }
+    }
+  },
   "footer": {
     "contact": "Contact",
     "rights": "Alle rechten voorbehouden."

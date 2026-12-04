@@ -164,6 +164,21 @@
     "image_alt": "La timbratrice WinProx: uno schermo bianco compatto con codice QR.",
     "cta_demo": "Richiedi una demo"
   },
+  "case": {
+    "badge": "Caso pratico",
+    "title": "130 collaboratori distribuiti su 12 sedi",
+    "paragraphs": [
+      "Quando più sedi seguono ciascuna il proprio modo di lavorare, diventa sempre più difficile mantenere la visione d'insieme.",
+      "Per questo questa organizzazione adotta WinProx come piattaforma centrale per la rilevazione delle presenze, i turni, i timbratori e il seguito del lavoro.",
+      "Con 26 timbratori, distribuiti su sedi e locali diversi, WinProx riunisce tutte le registrazioni. Una visione centrale, ruoli chiari e una PWA semplice per i collaboratori garantiscono un approccio uniforme e pongono le basi per più controllo e meno amministrazione."
+    ],
+    "close": "Da più sedi a una sola visione centrale.",
+    "stats": {
+      "workers": { "value": "130", "label": "Collaboratori" },
+      "locations": { "value": "12", "label": "Sedi" },
+      "clocks": { "value": "26", "label": "Timbratori" }
+    }
+  },
   "footer": {
     "contact": "Contatto",
     "rights": "Tutti i diritti riservati."

@@ -84,6 +84,38 @@
         </header>
     </div>
 
+    <section class="wp-welcome-section wp-welcome-case" aria-labelledby="welcome-case-title">
+        <div class="wp-welcome-main">
+            <article class="wp-card wp-card-pad wp-welcome-case__panel">
+                <p class="wp-welcome-case__badge">
+                    <span class="wp-pill wp-pill--done">{{ __('welcome.case.badge') }}</span>
+                </p>
+                <h2 id="welcome-case-title" class="wp-welcome-h2">{{ __('welcome.case.title') }}</h2>
+                <div class="wp-welcome-case__body">
+                    @foreach (__('welcome.case.paragraphs') as $paragraph)
+                        <p class="wp-text-body">{{ $paragraph }}</p>
+                    @endforeach
+                </div>
+                <ul class="wp-stats wp-welcome-case__stats">
+                    @foreach ([
+                        ['key' => 'workers', 'icon' => 'team'],
+                        ['key' => 'locations', 'icon' => 'locations'],
+                        ['key' => 'clocks', 'icon' => 'clock'],
+                    ] as $stat)
+                        <li class="wp-card wp-card-pad wp-stat wp-welcome-case__stat">
+                            <span class="wp-welcome-case__icon" aria-hidden="true">
+                                <x-wp-icon :name="$stat['icon']" />
+                            </span>
+                            <span class="wp-stat-value">{{ __('welcome.case.stats.'.$stat['key'].'.value') }}</span>
+                            <span class="wp-stat-label">{{ __('welcome.case.stats.'.$stat['key'].'.label') }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+                <p class="wp-welcome-case__close">{{ __('welcome.case.close') }}</p>
+            </article>
+        </div>
+    </section>
+
     <section class="wp-welcome-clock-section" aria-label="{{ __('welcome.clock.title') }}">
         <div class="wp-welcome-main">
             <div class="wp-welcome-split wp-welcome-split--qr">

@@ -164,6 +164,21 @@
     "image_alt": "El reloj de fichar WinProx: una pantalla blanca compacta con código QR.",
     "cta_demo": "Solicitar una demostración"
   },
+  "case": {
+    "badge": "Caso práctico",
+    "title": "130 empleados repartidos en 12 centros",
+    "paragraphs": [
+      "Cuando varias sedes trabajan cada una a su manera, cada vez es más difícil mantener la visión de conjunto.",
+      "Por eso esta organización implanta WinProx como plataforma central para el registro horario, los turnos, los relojes de fichar y el seguimiento del trabajo.",
+      "Con 26 relojes de fichar, repartidos por distintos centros y locales, WinProx reúne todos los registros. Una visión central, roles claros y una PWA fácil de usar para los empleados dan un enfoque uniforme y son la base de más control y menos administración."
+    ],
+    "close": "De varios centros a una sola visión central.",
+    "stats": {
+      "workers": { "value": "130", "label": "Empleados" },
+      "locations": { "value": "12", "label": "Centros" },
+      "clocks": { "value": "26", "label": "Relojes de fichar" }
+    }
+  },
   "footer": {
     "contact": "Contacto",
     "rights": "Todos los derechos reservados."

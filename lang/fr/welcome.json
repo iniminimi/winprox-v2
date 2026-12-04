@@ -164,6 +164,21 @@
     "image_alt": "La pointeuse WinProx : un écran blanc compact avec code QR.",
     "cta_demo": "Planifier une démonstration"
   },
+  "case": {
+    "badge": "Cas pratique",
+    "title": "130 collaborateurs répartis sur 12 sites",
+    "paragraphs": [
+      "Lorsque plusieurs établissements appliquent chacun leur propre façon de travailler, il devient de plus en plus difficile de garder la vue d'ensemble.",
+      "C'est pourquoi cette organisation déploie WinProx comme plateforme centrale pour l'enregistrement du temps, les horaires, les pointeuses et le suivi du travail.",
+      "Avec 26 pointeuses, réparties sur différents sites et locaux, WinProx rassemble tous les pointages. Une vue centrale, des rôles clairs et une PWA simple pour les collaborateurs assurent une approche uniforme et posent les bases de plus de contrôle et de moins d'administration."
+    ],
+    "close": "De plusieurs sites vers une seule vue d'ensemble.",
+    "stats": {
+      "workers": { "value": "130", "label": "Collaborateurs" },
+      "locations": { "value": "12", "label": "Sites" },
+      "clocks": { "value": "26", "label": "Pointeuses" }
+    }
+  },
   "footer": {
     "contact": "Contact",
     "rights": "Tous droits réservés."
