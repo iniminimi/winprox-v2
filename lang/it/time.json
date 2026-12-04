@@ -431,6 +431,7 @@
             "max_reached": "Massimo raggiunto (12 foto)",
             "mode_label": "Mostra in questi orari",
             "mode_photos": "Foto (slideshow)",
+            "mode_unavailable": "al momento non disponibile",
             "mode_clock": "Orologio analogico",
             "mode_flipclock": "Orologio flip",
             "mode_black": "Schermo nero",

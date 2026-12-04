@@ -431,6 +431,7 @@
             "max_reached": "Maximum reached (12 photos)",
             "mode_label": "Show during these times",
             "mode_photos": "Photos (slideshow)",
+            "mode_unavailable": "currently unavailable",
             "mode_clock": "Analog clock",
             "mode_flipclock": "Flip clock",
             "mode_black": "Black screen",

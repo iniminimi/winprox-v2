@@ -431,6 +431,7 @@
             "max_reached": "Máximo alcanzado (12 fotos)",
             "mode_label": "Mostrar durante estos horarios",
             "mode_photos": "Fotos (presentación)",
+            "mode_unavailable": "no disponible por ahora",
             "mode_clock": "Reloj analógico",
             "mode_flipclock": "Reloj flip",
             "mode_black": "Pantalla negra",

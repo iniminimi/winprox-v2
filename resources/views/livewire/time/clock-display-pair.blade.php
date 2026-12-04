@@ -114,7 +114,11 @@
             <label class="wp-label" for="album-mode">{{ __('time.clock_displays.album.mode_label') }}</label>
             <select id="album-mode" class="wp-input wp-input--auto" wire:model.live="albumMode">
                 <option value="none">{{ __('time.clock_displays.album.mode_none') }}</option>
-                <option value="photos">{{ __('time.clock_displays.album.mode_photos') }}</option>
+                @if (config('screens.slideshow_ui') || $albumMode === 'photos')
+                    <option value="photos">{{ __('time.clock_displays.album.mode_photos') }}</option>
+                @else
+                    <option value="photos" disabled>{{ __('time.clock_displays.album.mode_photos') }} ({{ __('time.clock_displays.album.mode_unavailable') }})</option>
+                @endif
                 <option value="clock">{{ __('time.clock_displays.album.mode_clock') }}</option>
                 <option value="flipclock">{{ __('time.clock_displays.album.mode_flipclock') }}</option>
                 <option value="sense">{{ __('time.clock_displays.album.mode_sense') }}</option>
@@ -161,7 +165,7 @@
             </button>
         </div>
 
-        @if ($albumMode === 'photos')
+        @if ($albumMode === 'photos' && config('screens.slideshow_ui'))
         <div class="wp-cluster wp-cluster--wrap">
             <input
                 wire:ignore

@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Actions\Screens\EnableSenseOnScreenAction;
+use App\Actions\Screens\EnsureClockScreenAction;
+use App\Actions\Sense\UpdateSenseDisplayLocaleAction;
 use App\Actions\Time\ConfirmClockDisplayClaimAction;
 use App\Actions\Time\DeleteClockDisplayImageAction;
 use App\Actions\Time\DenyClockDisplayClaimAction;
@@ -13,8 +16,11 @@ use App\Actions\Time\RotateClockPointDisplaySecretAction;
 use App\Actions\Time\SubmitClockDisplayClaimAction;
 use App\Actions\Time\UnlinkClockPointDisplayAction;
 use App\Actions\Time\UpdateClockDisplayAlbumWindowsAction;
+use App\Actions\Time\UpdateClockDisplayScheduleAction;
+use App\Actions\Time\UpdateClockDisplaySoundAction;
 use App\Actions\Time\UploadClockDisplayImageAction;
 use App\Enums\ClockDisplayClaimStatus;
+use App\Livewire\Time\ClockDisplayPair;
 use App\Models\AuditLog;
 use App\Models\ClockDisplayClaim;
 use App\Models\ClockDisplayImage;
@@ -191,7 +197,7 @@ it('bewaart serienummers in de koppelgeschiedenis nieuwste eerst', function () {
     $this->actingAs($admin);
 
     // De beheerder ziet het gekoppelde scherm, maar niet de koppelgeschiedenis.
-    Livewire::test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+    Livewire::test(ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
         ->assertSee('AA:BB:CC:DD:EE:02', false)
         ->assertSee(__('time.clock_displays.linked.serial'), false)
         ->assertDontSee(__('time.clock_displays.history.title'), false)
@@ -199,7 +205,7 @@ it('bewaart serienummers in de koppelgeschiedenis nieuwste eerst', function () {
 
     // De technieker van WinProx (superuser) wel.
     Livewire::actingAs(User::factory()->superuser()->create())
-        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
         ->assertSee(__('time.clock_displays.history.title'), false)
         ->assertSee('AA:BB:CC:DD:EE:01', false);
 });
@@ -409,7 +415,7 @@ it('bewaart aan-uren en stuurt ze mee in de ping-config', function () {
     $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
 
-    app(App\Actions\Time\UpdateClockDisplayScheduleAction::class)
+    app(UpdateClockDisplayScheduleAction::class)
         ->handle($point, $tenant->id, $admin->id, '06:00', '19:00');
 
     $point->refresh();
@@ -418,12 +424,12 @@ it('bewaart aan-uren en stuurt ze mee in de ping-config', function () {
     expect(AuditLog::where('action', 'clock_point.display_schedule_updated')->exists())->toBeTrue();
 
     // Één open uiteinde is ongeldig.
-    expect(fn () => app(App\Actions\Time\UpdateClockDisplayScheduleAction::class)
+    expect(fn () => app(UpdateClockDisplayScheduleAction::class)
         ->handle($point, $tenant->id, $admin->id, '06:00', null))
         ->toThrow(InvalidArgumentException::class, 'schedule_incomplete');
 
     // Leeg/leeg = weer altijd aan.
-    app(App\Actions\Time\UpdateClockDisplayScheduleAction::class)
+    app(UpdateClockDisplayScheduleAction::class)
         ->handle($point, $tenant->id, $admin->id, null, null);
     expect($point->refresh()->display_on_from)->toBeNull();
 
@@ -433,7 +439,7 @@ it('bewaart aan-uren en stuurt ze mee in de ping-config', function () {
     app(ConfirmClockDisplayClaimAction::class)->handle($claim, $tenant->id, null);
     Tenancy::forget();
 
-    app(App\Actions\Time\UpdateClockDisplayScheduleAction::class)
+    app(UpdateClockDisplayScheduleAction::class)
         ->handle($point->fresh(), $tenant->id, $admin->id, '06:00', '19:00');
     $token = $claim->fresh()->issued_token;
 
@@ -459,7 +465,7 @@ it('zet het geluid van het scherm uit en stuurt dat mee in de ping-config', func
 
     // Schakelaar op de Scherm-pagina bewaart meteen.
     Livewire::actingAs($admin)
-        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point])
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point])
         ->assertSet('displaySoundEnabled', true)
         ->set('displaySoundEnabled', false)
         ->assertSee(__('time.clock_displays.sound.saved'));
@@ -472,7 +478,7 @@ it('zet het geluid van het scherm uit en stuurt dat mee in de ping-config', func
         ->assertJsonPath('sound_enabled', false);
 
     // Ander tenant-id wordt geweigerd.
-    expect(fn () => app(App\Actions\Time\UpdateClockDisplaySoundAction::class)
+    expect(fn () => app(UpdateClockDisplaySoundAction::class)
         ->handle($point, $tenant->id + 1, $admin->id, true))
         ->toThrow(InvalidArgumentException::class, 'tenant_mismatch');
 });
@@ -488,7 +494,7 @@ it('toont een vertaalde melding bij een half ingevuld schermuren-paar', function
     $expected = str_replace(':values', __('time.clock_displays.schedule.until'), __('validation.required_with'));
 
     Livewire::actingAs($admin)
-        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point])
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point])
         ->set('displayOnUntil', '19:00')
         ->call('saveSchedule')
         ->assertHasErrors('displayOnFrom')
@@ -530,7 +536,7 @@ it('weigert album-vensters buiten de schermuren', function () {
     $point->refresh();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     $windows = app(UpdateClockDisplayAlbumWindowsAction::class);
-    $schedule = app(App\Actions\Time\UpdateClockDisplayScheduleAction::class);
+    $schedule = app(UpdateClockDisplayScheduleAction::class);
 
     // Schermuren 08:00–18:00: venster erbinnen mag, erbuiten niet.
     $schedule->handle($point, $tenant->id, $admin->id, '08:00', '18:00');
@@ -571,7 +577,7 @@ it('bewaart de album-modus en weigert een ongeldige', function () {
     // Nieuw clock point: geen rust-scherm, de QR-code blijft staan.
     expect($point->refresh()->album_mode)->toBe('none');
     Livewire::actingAs($admin)
-        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point])
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point])
         ->assertSet('albumMode', 'none');
 
     $windows = app(UpdateClockDisplayAlbumWindowsAction::class);
@@ -683,7 +689,7 @@ it('toont een screensaverfoto van één klok ook op de andere klokken', function
     $token = linkDisplay($other);
 
     Livewire::actingAs($admin)
-        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point])
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point])
         ->set('albumGlobal', true)
         ->set('albumPhoto', fakeAlbumFile('shared.jpg'))
         ->assertHasNoErrors();
@@ -781,8 +787,8 @@ it('bewaart een Sense-meting van het klokscherm wanneer Sense aan staat', functi
         'X-WinProx-Clock-Key' => $token,
     ])->assertOk()->assertJsonPath('sense.enabled', false);
 
-    $screen = app(\App\Actions\Screens\EnsureClockScreenAction::class)->handle($point->fresh());
-    app(\App\Actions\Screens\EnableSenseOnScreenAction::class)->handle($screen, $tenant->id, null);
+    $screen = app(EnsureClockScreenAction::class)->handle($point->fresh());
+    app(EnableSenseOnScreenAction::class)->handle($screen, $tenant->id, null);
 
     $this->getJson('/api/v1/time/clock-displays/ping', [
         'X-WinProx-Clock-Key' => $token,
@@ -794,7 +800,7 @@ it('bewaart een Sense-meting van het klokscherm wanneer Sense aan staat', functi
         ->assertJsonPath('sense.words.pure', 'Zuiver');
 
     $screen->refresh();
-    app(\App\Actions\Sense\UpdateSenseDisplayLocaleAction::class)
+    app(UpdateSenseDisplayLocaleAction::class)
         ->handle($screen->sensePoint, 'fr', $tenant->id, null);
 
     $this->getJson('/api/v1/time/clock-displays/ping', [
@@ -816,7 +822,7 @@ it('bewaart een Sense-meting van het klokscherm wanneer Sense aan staat', functi
 
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     $this->actingAs($admin);
-    Livewire::test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+    Livewire::test(ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
         ->assertSee(__('screen.sense.language'))
         ->call('saveSenseLocale', 'fr');
     expect($screen->fresh()->sensePoint->display_locale)->toBe('fr');
@@ -857,4 +863,37 @@ it('bladert bovenaan tussen de scherminstellingen van clock points', function ()
     $this->actingAs($employee)
         ->get(route('time.clock-displays.pair', $other))
         ->assertForbidden();
+});
+
+it('toont de diavoorstelling als niet beschikbaar zolang de UI-vlag uit staat', function () {
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    linkDisplay($point);
+    $point->refresh();
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $unavailable = __('time.clock_displays.album.mode_photos').' ('.__('time.clock_displays.album.mode_unavailable').')';
+
+    config(['screens.slideshow_ui' => false]);
+    Livewire::actingAs($admin)
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point])
+        ->assertSeeHtml('<option value="photos" disabled>')
+        ->assertSee($unavailable, false)
+        ->assertDontSeeHtml('id="albumPhotoInput"');
+
+    // Een scherm dat al op 'photos' staat, houdt die keuze zichtbaar en werkend.
+    $point->forceFill(['album_mode' => 'photos'])->save();
+    Livewire::actingAs($admin)
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSet('albumMode', 'photos')
+        ->assertSeeHtml('<option value="photos">')
+        ->assertDontSeeHtml('<option value="photos" disabled>')
+        ->assertDontSeeHtml('id="albumPhotoInput"');
+
+    // Vlag aan: beheer van schermfoto's is terug.
+    config(['screens.slideshow_ui' => true]);
+    Livewire::actingAs($admin)
+        ->test(ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSeeHtml('id="albumPhotoInput"')
+        ->assertDontSee($unavailable, false);
 });

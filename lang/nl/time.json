@@ -431,6 +431,7 @@
             "max_reached": "Maximum bereikt (12 foto’s)",
             "mode_label": "Tijdens deze tijden tonen",
             "mode_photos": "Foto's (slideshow)",
+            "mode_unavailable": "momenteel niet beschikbaar",
             "mode_clock": "Wijzerklok",
             "mode_flipclock": "Flipklok",
             "mode_black": "Zwart scherm",
