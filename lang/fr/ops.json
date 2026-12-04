@@ -250,14 +250,15 @@
         "all_stopped": "Toutes les mises à jour sont arrêtées.",
         "all_resumed": "Les mises à jour sont à nouveau autorisées.",
         "upload_title": "1. Charger une version signée",
-        "firmware_file": "firmware.bin",
-        "manifest_file": "Signature (.json de sign_release.py)",
-        "evidence": "Preuve du test de l'appareil",
-        "evidence_placeholder": "Ex. test de l'appareil 4/12 10:15 VERT 13/13 sur la D1S",
+        "upload_hint": "Choisis les deux fichiers dans le même dossier : werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<version>",
+        "firmware_file": "Programme (firmware.bin)",
+        "manifest_file": "Signature (handtekening.json)",
         "uploading": "Envoi en cours…",
         "upload": "Charger",
         "uploaded": ":release a été chargée et vérifiée.",
         "release_meta": ":size Ko · :date · :by",
+        "releases_title": "Versions chargées",
+        "release_evidence": "Preuve : :evidence",
         "rollout_title": "2. Déployer vers un groupe de pointeuses",
         "release": "Version",
         "rollout_start": "Démarrer le déploiement",
@@ -288,7 +289,7 @@
             "rollback_refused": "Retour refusé"
         },
         "errors": {
-            "ota_manifest_invalid": "Le fichier .json n'est pas une signature valide de sign_release.py.",
+            "ota_manifest_invalid": "Ce n’est pas la signature. Choisis handtekening.json dans le même dossier que firmware.bin.",
             "ota_evidence_missing": "Indiquez la preuve du test de l'appareil.",
             "ota_version_dirty": "Seule une build d'un commit propre est autorisée (pas de \"-dirty\").",
             "ota_size_mismatch": "La taille de firmware.bin ne correspond pas à la signature.",
@@ -301,7 +302,8 @@
             "ota_no_devices": "Choisissez au moins une pointeuse.",
             "ota_device_invalid": "Un appareil choisi n'est pas une pointeuse.",
             "ota_device_variant": "Chaque pointeuse choisie doit avoir le firmware de mise à jour à distance, avec la même variante que la version.",
-            "ota_rollback_unavailable": "Cette pointeuse ne peut pas encore revenir en arrière à distance."
+            "ota_rollback_unavailable": "Cette pointeuse ne peut pas encore revenir en arrière à distance.",
+            "ota_evidence_invalid": "La preuve du test de l’appareil dans handtekening.json n’est pas signée valablement."
         }
     }
 }

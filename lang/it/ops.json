@@ -250,14 +250,15 @@
         "all_stopped": "Tutti gli aggiornamenti sono fermati.",
         "all_resumed": "Gli aggiornamenti sono di nuovo consentiti.",
         "upload_title": "1. Carica una versione firmata",
-        "firmware_file": "firmware.bin",
-        "manifest_file": "Firma (.json di sign_release.py)",
-        "evidence": "Prova del test del dispositivo",
-        "evidence_placeholder": "Es. test del dispositivo 4/12 10:15 VERDE 13/13 sulla D1S",
+        "upload_hint": "Scegli entrambi i file dalla stessa cartella: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<versione>",
+        "firmware_file": "Programma (firmware.bin)",
+        "manifest_file": "Firma (handtekening.json)",
         "uploading": "Caricamento in corso…",
         "upload": "Carica",
         "uploaded": ":release è stata caricata e verificata.",
         "release_meta": ":size KB · :date · :by",
+        "releases_title": "Versioni caricate",
+        "release_evidence": "Prova: :evidence",
         "rollout_title": "2. Distribuisci a un gruppo di marcatempo",
         "release": "Versione",
         "rollout_start": "Avvia distribuzione",
@@ -288,7 +289,7 @@
             "rollback_refused": "Ritorno rifiutato"
         },
         "errors": {
-            "ota_manifest_invalid": "Il file .json non è una firma valida di sign_release.py.",
+            "ota_manifest_invalid": "Questa non è la firma. Scegli handtekening.json dalla stessa cartella di firmware.bin.",
             "ota_evidence_missing": "Inserisci la prova del test del dispositivo.",
             "ota_version_dirty": "È ammessa solo una build da un commit pulito (niente \"-dirty\").",
             "ota_size_mismatch": "La dimensione di firmware.bin non corrisponde alla firma.",
@@ -301,7 +302,8 @@
             "ota_no_devices": "Scegli almeno un marcatempo.",
             "ota_device_invalid": "Un dispositivo scelto non è un marcatempo.",
             "ota_device_variant": "Ogni marcatempo scelto deve avere il firmware per aggiornamenti a distanza, con la stessa variante della versione.",
-            "ota_rollback_unavailable": "Questo marcatempo non può ancora tornare indietro a distanza."
+            "ota_rollback_unavailable": "Questo marcatempo non può ancora tornare indietro a distanza.",
+            "ota_evidence_invalid": "La prova del test del dispositivo in handtekening.json non ha una firma valida."
         }
     }
 }

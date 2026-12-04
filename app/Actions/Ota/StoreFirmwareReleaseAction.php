@@ -14,7 +14,8 @@ use InvalidArgumentException;
 /**
  * Bewaart een ondertekende release. Eerst alles controleren, pas dan opslaan:
  * grootte, sha256, handtekening (publieke sleutel uit config/ota.php),
- * project_name winprox-<variant> en versie in esp_app_desc, geen "-dirty".
+ * project_name winprox-<variant> en versie in esp_app_desc, geen "-dirty",
+ * en het bewijs van de toesteltest (bewijs_sig, gebonden aan variant, versie en sha256).
  */
 final class StoreFirmwareReleaseAction
 {
@@ -36,6 +37,10 @@ final class StoreFirmwareReleaseAction
         }
         if (! FirmwareImage::signatureValid($firmwareBytes, $data->signature, (string) config('ota.public_key'))) {
             throw new InvalidArgumentException('ota_signature_invalid');
+        }
+        $evidence = FirmwareImage::evidenceMessage($data->variant->value, $data->version, $data->sha256, $data->testEvidence);
+        if (! FirmwareImage::signatureValid($evidence, $data->evidenceSignature, (string) config('ota.public_key'))) {
+            throw new InvalidArgumentException('ota_evidence_invalid');
         }
         $desc = FirmwareImage::describe($firmwareBytes);
         if ($desc === null) {

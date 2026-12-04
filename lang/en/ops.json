@@ -250,14 +250,15 @@
         "all_stopped": "All updates have been stopped.",
         "all_resumed": "Updates are allowed again.",
         "upload_title": "1. Upload a signed version",
-        "firmware_file": "firmware.bin",
-        "manifest_file": "Signature (.json from sign_release.py)",
-        "evidence": "Device test evidence",
-        "evidence_placeholder": "E.g. device test 4/12 10:15 GREEN 13/13 on the D1S",
+        "upload_hint": "Choose both files from the same folder: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<version>",
+        "firmware_file": "Program (firmware.bin)",
+        "manifest_file": "Signature (handtekening.json)",
         "uploading": "Uploading…",
         "upload": "Upload",
         "uploaded": ":release has been uploaded and checked.",
         "release_meta": ":size KB · :date · :by",
+        "releases_title": "Uploaded versions",
+        "release_evidence": "Proof: :evidence",
         "rollout_title": "2. Roll out to a group of time clocks",
         "release": "Version",
         "rollout_start": "Start rollout",
@@ -288,7 +289,7 @@
             "rollback_refused": "Rollback refused"
         },
         "errors": {
-            "ota_manifest_invalid": "The .json file is not a valid signature from sign_release.py.",
+            "ota_manifest_invalid": "This is not the signature. Choose handtekening.json from the same folder as firmware.bin.",
             "ota_evidence_missing": "Enter the device test evidence.",
             "ota_version_dirty": "Only a build from a clean commit is allowed (no \"-dirty\").",
             "ota_size_mismatch": "The size of firmware.bin does not match the signature.",
@@ -301,7 +302,8 @@
             "ota_no_devices": "Choose at least one time clock.",
             "ota_device_invalid": "A selected device is not a time clock.",
             "ota_device_variant": "Every selected time clock needs remote-update firmware with the same variant as the version.",
-            "ota_rollback_unavailable": "This time clock cannot go back remotely yet."
+            "ota_rollback_unavailable": "This time clock cannot go back remotely yet.",
+            "ota_evidence_invalid": "The device test proof in handtekening.json is not validly signed."
         }
     }
 }

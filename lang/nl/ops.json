@@ -250,14 +250,15 @@
         "all_stopped": "Alle updates zijn gestopt.",
         "all_resumed": "Updates zijn weer toegelaten.",
         "upload_title": "1. Ondertekende versie opladen",
-        "firmware_file": "firmware.bin",
-        "manifest_file": "Handtekening (.json van sign_release.py)",
-        "evidence": "Bewijs van de toesteltest",
-        "evidence_placeholder": "Bv. toesteltest 4/12 10:15 GROEN 13/13 op de D1S",
+        "upload_hint": "Kies beide bestanden uit dezelfde map: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<versie>",
+        "firmware_file": "Programma (firmware.bin)",
+        "manifest_file": "Handtekening (handtekening.json)",
         "uploading": "Bezig met opladen…",
         "upload": "Opladen",
         "uploaded": ":release is opgeladen en gecontroleerd.",
         "release_meta": ":size KB · :date · :by",
+        "releases_title": "Opgeladen versies",
+        "release_evidence": "Bewijs: :evidence",
         "rollout_title": "2. Uitrollen naar een groepje prikklokken",
         "release": "Versie",
         "rollout_start": "Uitrol starten",
@@ -288,7 +289,7 @@
             "rollback_refused": "Terugzetten geweigerd"
         },
         "errors": {
-            "ota_manifest_invalid": "Het .json-bestand is geen geldige handtekening van sign_release.py.",
+            "ota_manifest_invalid": "Dit is niet de handtekening. Kies handtekening.json uit dezelfde map als firmware.bin.",
             "ota_evidence_missing": "Vul het bewijs van de toesteltest in.",
             "ota_version_dirty": "Alleen een build van een schone commit mag (geen \"-dirty\").",
             "ota_size_mismatch": "De grootte van firmware.bin klopt niet met de handtekening.",
@@ -301,7 +302,8 @@
             "ota_no_devices": "Kies minstens één prikklok.",
             "ota_device_invalid": "Een gekozen toestel is geen prikklok.",
             "ota_device_variant": "Elke gekozen prikklok moet firmware voor updates op afstand hebben, met dezelfde variant als de versie.",
-            "ota_rollback_unavailable": "Deze prikklok kan nog niet op afstand terug."
+            "ota_rollback_unavailable": "Deze prikklok kan nog niet op afstand terug.",
+            "ota_evidence_invalid": "Het bewijs van de toesteltest in handtekening.json is niet geldig ondertekend."
         }
     }
 }

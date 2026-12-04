@@ -17,9 +17,10 @@
         <div @class(['wp-flash', 'wp-flash--success' => $messageType !== 'error', 'wp-flash--danger' => $messageType === 'error'])>{{ $message }}</div>
     @endif
 
-    {{-- 1. Ondertekende release opladen (scripts/sign_release.py) --}}
+    {{-- 1. Ondertekende versie opladen: de twee bestanden uit flash/<variant>/upload/<variant>-<versie> (scripts/sign_release.py) --}}
     <form wire:submit="storeRelease" class="wp-stack">
         <p class="wp-label">{{ __('ops.ota.upload_title') }}</p>
+        <p class="wp-muted wp-text-sm">{{ __('ops.ota.upload_hint') }}</p>
         <div class="wp-cluster wp-cluster--wrap">
             <div class="wp-grow">
                 <label class="wp-label" for="ota-firmware">{{ __('ops.ota.firmware_file') }}</label>
@@ -33,23 +34,21 @@
             </div>
         </div>
         <div>
-            <label class="wp-label" for="ota-evidence">{{ __('ops.ota.evidence') }}</label>
-            <textarea id="ota-evidence" class="wp-input" rows="2" wire:model="test_evidence"
-                placeholder="{{ __('ops.ota.evidence_placeholder') }}"></textarea>
-            @error('test_evidence') <p class="wp-error">{{ $message }}</p> @enderror
-        </div>
-        <div>
             <button type="submit" class="btn btn--primary btn--sm" wire:loading.attr="disabled" wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.upload') }}</button>
         </div>
         <p class="wp-muted wp-text-sm" wire:loading wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.uploading') }}</p>
     </form>
 
     @if ($releases->isNotEmpty())
+        <p class="wp-label">{{ __('ops.ota.releases_title') }}</p>
         <div class="wp-list wp-list--entity-rows">
             @foreach ($releases as $release)
                 <div class="wp-list-row">
-                    <p class="wp-grow wp-text-body"><strong>{{ $release->variant->label() }} {{ $release->version }}</strong></p>
-                    <p class="wp-muted wp-text-sm">{{ __('ops.ota.release_meta', ['size' => number_format($release->size / 1024, 0, ',', '.'), 'date' => $release->created_at?->format('d/m/Y H:i'), 'by' => $release->creator?->name ?? '—']) }}</p>
+                    <div class="wp-grow wp-stack-tight">
+                        <p class="wp-text-body"><strong>{{ $release->variant->label() }} {{ $release->version }}</strong></p>
+                        <p class="wp-muted wp-text-sm">{{ __('ops.ota.release_meta', ['size' => number_format($release->size / 1024, 0, ',', '.'), 'date' => $release->created_at?->format('d/m/Y H:i'), 'by' => $release->creator?->name ?? '—']) }}</p>
+                        <p class="wp-muted wp-text-sm">{{ __('ops.ota.release_evidence', ['evidence' => $release->test_evidence ?: '—']) }}</p>
+                    </div>
                 </div>
             @endforeach
         </div>

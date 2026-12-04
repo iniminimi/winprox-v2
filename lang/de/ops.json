@@ -250,14 +250,15 @@
         "all_stopped": "Alle Updates sind gestoppt.",
         "all_resumed": "Updates sind wieder zugelassen.",
         "upload_title": "1. Signierte Version hochladen",
-        "firmware_file": "firmware.bin",
-        "manifest_file": "Signatur (.json von sign_release.py)",
-        "evidence": "Nachweis des Gerätetests",
-        "evidence_placeholder": "Z. B. Gerätetest 4.12. 10:15 GRÜN 13/13 auf der D1S",
+        "upload_hint": "Wähle beide Dateien aus demselben Ordner: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<Version>",
+        "firmware_file": "Programm (firmware.bin)",
+        "manifest_file": "Signatur (handtekening.json)",
         "uploading": "Wird hochgeladen…",
         "upload": "Hochladen",
         "uploaded": ":release wurde hochgeladen und geprüft.",
         "release_meta": ":size KB · :date · :by",
+        "releases_title": "Hochgeladene Versionen",
+        "release_evidence": "Nachweis: :evidence",
         "rollout_title": "2. An eine Gruppe von Stempeluhren verteilen",
         "release": "Version",
         "rollout_start": "Rollout starten",
@@ -288,7 +289,7 @@
             "rollback_refused": "Zurücksetzen abgelehnt"
         },
         "errors": {
-            "ota_manifest_invalid": "Die .json-Datei ist keine gültige Signatur von sign_release.py.",
+            "ota_manifest_invalid": "Das ist nicht die Signatur. Wähle handtekening.json aus demselben Ordner wie firmware.bin.",
             "ota_evidence_missing": "Geben Sie den Nachweis des Gerätetests an.",
             "ota_version_dirty": "Nur ein Build aus einem sauberen Commit ist erlaubt (kein \"-dirty\").",
             "ota_size_mismatch": "Die Größe von firmware.bin passt nicht zur Signatur.",
@@ -301,7 +302,8 @@
             "ota_no_devices": "Wählen Sie mindestens eine Stempeluhr.",
             "ota_device_invalid": "Ein gewähltes Gerät ist keine Stempeluhr.",
             "ota_device_variant": "Jede gewählte Stempeluhr braucht Firmware für Updates aus der Ferne mit derselben Variante wie die Version.",
-            "ota_rollback_unavailable": "Diese Stempeluhr kann noch nicht aus der Ferne zurück."
+            "ota_rollback_unavailable": "Diese Stempeluhr kann noch nicht aus der Ferne zurück.",
+            "ota_evidence_invalid": "Der Nachweis des Gerätetests in handtekening.json ist nicht gültig signiert."
         }
     }
 }

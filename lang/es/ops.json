@@ -250,14 +250,15 @@
         "all_stopped": "Se han detenido todas las actualizaciones.",
         "all_resumed": "Las actualizaciones vuelven a estar permitidas.",
         "upload_title": "1. Subir una versión firmada",
-        "firmware_file": "firmware.bin",
-        "manifest_file": "Firma (.json de sign_release.py)",
-        "evidence": "Prueba del test del dispositivo",
-        "evidence_placeholder": "P. ej. test del dispositivo 4/12 10:15 VERDE 13/13 en la D1S",
+        "upload_hint": "Elige ambos archivos de la misma carpeta: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<versión>",
+        "firmware_file": "Programa (firmware.bin)",
+        "manifest_file": "Firma (handtekening.json)",
         "uploading": "Subiendo…",
         "upload": "Subir",
         "uploaded": ":release se ha subido y comprobado.",
         "release_meta": ":size KB · :date · :by",
+        "releases_title": "Versiones subidas",
+        "release_evidence": "Prueba: :evidence",
         "rollout_title": "2. Desplegar a un grupo de relojes de fichaje",
         "release": "Versión",
         "rollout_start": "Iniciar despliegue",
@@ -288,7 +289,7 @@
             "rollback_refused": "Vuelta atrás rechazada"
         },
         "errors": {
-            "ota_manifest_invalid": "El archivo .json no es una firma válida de sign_release.py.",
+            "ota_manifest_invalid": "Esta no es la firma. Elige handtekening.json de la misma carpeta que firmware.bin.",
             "ota_evidence_missing": "Indique la prueba del test del dispositivo.",
             "ota_version_dirty": "Solo se admite una compilación de un commit limpio (sin \"-dirty\").",
             "ota_size_mismatch": "El tamaño de firmware.bin no coincide con la firma.",
@@ -301,7 +302,8 @@
             "ota_no_devices": "Elija al menos un reloj de fichaje.",
             "ota_device_invalid": "Un dispositivo elegido no es un reloj de fichaje.",
             "ota_device_variant": "Cada reloj elegido necesita firmware de actualización a distancia con la misma variante que la versión.",
-            "ota_rollback_unavailable": "Este reloj aún no puede volver atrás a distancia."
+            "ota_rollback_unavailable": "Este reloj aún no puede volver atrás a distancia.",
+            "ota_evidence_invalid": "La prueba del test del dispositivo en handtekening.json no tiene una firma válida."
         }
     }
 }

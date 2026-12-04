@@ -38,8 +38,6 @@ class FirmwareUpdates extends Component
 
     public ?TemporaryUploadedFile $manifest = null;
 
-    public string $test_evidence = '';
-
     public ?int $release_id = null;
 
     /** @var list<int> */
@@ -60,6 +58,7 @@ class FirmwareUpdates extends Component
         $this->authorize('create', FirmwareRelease::class);
         $this->validate(StoreFirmwareReleaseRequest::ruleSet());
 
+        // Verkeerd bestand (bv. flash.json of een oude handtekening): één duidelijke melding.
         $raw = (string) $this->manifest->get();
         // BOM of Windows-regeleinden mogen een geldig manifest niet doen falen.
         $manifest = json_decode(trim(preg_replace('/^\xEF\xBB\xBF/', '', $raw) ?? ''), true);
@@ -79,7 +78,7 @@ class FirmwareUpdates extends Component
 
         try {
             $release = $store->handle(
-                StoreFirmwareReleaseData::fromManifest($check->validated(), $this->test_evidence),
+                StoreFirmwareReleaseData::fromManifest($check->validated()),
                 (string) $this->firmware->get(),
                 (int) auth()->id(),
             );
@@ -89,7 +88,7 @@ class FirmwareUpdates extends Component
             return;
         }
 
-        $this->reset(['firmware', 'manifest', 'test_evidence']);
+        $this->reset(['firmware', 'manifest']);
         $this->say(__('ops.ota.uploaded', ['release' => $release->variant->label().' '.$release->version]));
     }
 

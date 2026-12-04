@@ -25,12 +25,11 @@ class StoreFirmwareReleaseRequest extends FormRequest
         return [
             'firmware' => ['required', 'file', 'max:'.(int) ceil((int) config('ota.max_size') / 1024)],
             'manifest' => ['required', 'file', 'max:4'],
-            'test_evidence' => ['required', 'string', 'min:10', 'max:2000'],
         ];
     }
 
     /**
-     * Velden van het manifest (sign_release.py), na json_decode.
+     * Velden van handtekening.json (sign_release.py), na json_decode.
      *
      * @return array<string, mixed>
      */
@@ -42,6 +41,8 @@ class StoreFirmwareReleaseRequest extends FormRequest
             'size' => ['required', 'integer', 'min:1', 'max:'.(int) config('ota.max_size')],
             'sha256' => ['required', 'string', 'regex:/^[0-9a-fA-F]{64}$/'],
             'sig' => ['required', 'string', 'max:200'],
+            'bewijs' => ['required', 'string', 'min:10', 'max:500'],
+            'bewijs_sig' => ['required', 'string', 'max:200'],
         ];
     }
 }

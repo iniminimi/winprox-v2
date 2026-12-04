@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Actions\Ops\RecordHardwareDevicePingAction;
+use App\Actions\Ota\ListOtaOverviewAction;
 use App\Actions\Ota\RecordDeviceOtaReportAction;
+use App\Actions\Ota\StopFirmwareRolloutAction;
 use App\Actions\Ota\StoreFirmwareReleaseAction;
 use App\Data\Ota\StoreFirmwareReleaseData;
 use App\Enums\FirmwareRolloutStatus;
@@ -17,6 +19,7 @@ use App\Models\HardwareDevice;
 use App\Models\PlatformOtaSetting;
 use App\Models\User;
 use App\Support\Ops\FlashLayout;
+use App\Support\Ota\FirmwareImage;
 use App\Support\Tenancy;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -73,15 +76,25 @@ function otaSign(string $bytes, OpenSSLAsymmetricKey $key): string
     return base64_encode($signature);
 }
 
-function otaData(string $bytes, OpenSSLAsymmetricKey $key, string $variant = 'd1s', string $version = 'abc1234'): StoreFirmwareReleaseData
+/** Inhoud van handtekening.json zoals scripts/sign_release.py die schrijft (met getekend bewijs). */
+function otaManifest(string $bytes, OpenSSLAsymmetricKey $key, string $variant = 'd1s', string $version = 'abc1234', string $evidence = 'toesteltest GROEN 13/13'): array
 {
-    return StoreFirmwareReleaseData::fromManifest([
+    $sha256 = hash('sha256', $bytes);
+
+    return [
         'variant' => $variant,
         'version' => $version,
         'size' => strlen($bytes),
-        'sha256' => hash('sha256', $bytes),
+        'sha256' => $sha256,
         'sig' => otaSign($bytes, $key),
-    ], 'toesteltest GROEN 13/13');
+        'bewijs' => $evidence,
+        'bewijs_sig' => otaSign(FirmwareImage::evidenceMessage($variant, $version, $sha256, $evidence), $key),
+    ];
+}
+
+function otaData(string $bytes, OpenSSLAsymmetricKey $key, string $variant = 'd1s', string $version = 'abc1234'): StoreFirmwareReleaseData
+{
+    return StoreFirmwareReleaseData::fromManifest(otaManifest($bytes, $key, $variant, $version));
 }
 
 function otaRelease(string $version = 'abc1234'): FirmwareRelease
@@ -314,20 +327,138 @@ it('uitrol, noodrem en opladen alleen voor de superuser', function () {
         ->and(AuditLog::where('action', 'firmware.updates_stopped')->exists())->toBeTrue();
 });
 
-it('aanvaardt een echte release van sign_release.py via het oplaadformulier', function () {
-    $dir = 'C:/werkmap/winprox-clock/flash/d1s';
-    $manifest = $dir.'/ota/ba3ab8e.json';
-    $firmware = $dir.'/laatst-goed/firmware.bin';
-    if (! is_file($manifest) || ! is_file($firmware)) {
-        $this->markTestSkipped('Echte release-bestanden van winprox-clock ontbreken op deze machine.');
+it('aanvaardt een echte uploadmap van sign_release.py via het oplaadformulier', function () {
+    $dir = 'C:/werkmap/winprox-clock/flash/d1s/upload/d1s-ba3ab8e';
+    if (! is_file($dir.'/handtekening.json') || ! is_file($dir.'/firmware.bin')) {
+        $this->markTestSkipped('Uploadmap van winprox-clock ontbreekt op deze machine.');
     }
 
     Livewire::actingAs(User::factory()->superuser()->create())->test(FirmwareUpdates::class)
-        ->set('firmware', UploadedFile::fake()->createWithContent('firmware.bin', (string) file_get_contents($firmware)))
-        ->set('manifest', UploadedFile::fake()->createWithContent('ba3ab8e.json', (string) file_get_contents($manifest)))
-        ->set('test_evidence', 'toesteltest GROEN 13/13')
+        ->set('firmware', UploadedFile::fake()->createWithContent('firmware.bin', (string) file_get_contents($dir.'/firmware.bin')))
+        ->set('manifest', UploadedFile::fake()->createWithContent('handtekening.json', (string) file_get_contents($dir.'/handtekening.json')))
         ->call('storeRelease')
-        ->assertHasNoErrors();
+        ->assertHasNoErrors()
+        ->assertSee('GROEN 12/12');
 
-    expect(FirmwareRelease::where('variant', 'd1s')->where('version', 'ba3ab8e')->exists())->toBeTrue();
+    expect(FirmwareRelease::where('variant', 'd1s')->where('version', 'ba3ab8e')->value('test_evidence'))->toContain('GROEN 12/12');
+});
+
+it('neemt het bewijs uit handtekening.json en toont het bij de versie', function () {
+    $key = otaKey();
+    $bytes = otaImage('winprox-d1s', 'abc1234');
+
+    Livewire::actingAs(User::factory()->superuser()->create())->test(FirmwareUpdates::class)
+        ->set('firmware', UploadedFile::fake()->createWithContent('firmware.bin', $bytes))
+        ->set('manifest', UploadedFile::fake()->createWithContent('handtekening.json', (string) json_encode(otaManifest($bytes, $key, evidence: 'toesteltest 18:02 GROEN 12/12'))))
+        ->call('storeRelease')
+        ->assertHasNoErrors()
+        ->assertSee(__('ops.ota.releases_title'))
+        ->assertSee('toesteltest 18:02 GROEN 12/12');
+
+    expect(FirmwareRelease::query()->value('test_evidence'))->toBe('toesteltest 18:02 GROEN 12/12');
+});
+
+it('weigert een gewijzigd of ontbrekend bewijs', function () {
+    $key = otaKey();
+    $actor = User::factory()->superuser()->create();
+    $bytes = otaImage('winprox-d1s', 'abc1234');
+
+    // Bewijs achteraf aangepast: bewijs_sig klopt niet meer.
+    $manifest = otaManifest($bytes, $key, evidence: 'toesteltest FOUT 11/12');
+    $manifest['bewijs'] = 'toesteltest GROEN 12/12';
+    expect(fn () => app(StoreFirmwareReleaseAction::class)->handle(StoreFirmwareReleaseData::fromManifest($manifest), $bytes, $actor->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_evidence_invalid');
+
+    // Bewijs van een andere versie (zelfde sleutel) hoort niet bij dit beeld.
+    $other = otaManifest(otaImage('winprox-d1s', 'def5678'), $key, 'd1s', 'def5678');
+    $manifest = [...otaManifest($bytes, $key), 'bewijs' => $other['bewijs'], 'bewijs_sig' => $other['bewijs_sig']];
+    expect(fn () => app(StoreFirmwareReleaseAction::class)->handle(StoreFirmwareReleaseData::fromManifest($manifest), $bytes, $actor->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_evidence_invalid');
+
+    // Oude handtekening zonder bewijs: niet de handtekening.
+    $old = otaManifest($bytes, $key);
+    unset($old['bewijs'], $old['bewijs_sig']);
+    Livewire::actingAs($actor)->test(FirmwareUpdates::class)
+        ->set('firmware', UploadedFile::fake()->createWithContent('firmware.bin', $bytes))
+        ->set('manifest', UploadedFile::fake()->createWithContent('ba3ab8e.json', (string) json_encode($old)))
+        ->call('storeRelease')
+        ->assertHasErrors(['manifest']);
+
+    expect(FirmwareRelease::count())->toBe(0);
+});
+
+it('zegt duidelijk dat een verkeerd json-bestand niet de handtekening is', function () {
+    otaKey();
+    $bytes = otaImage('winprox-d1s', 'abc1234');
+
+    Livewire::actingAs(User::factory()->superuser()->create())->test(FirmwareUpdates::class)
+        ->set('firmware', UploadedFile::fake()->createWithContent('firmware.bin', $bytes))
+        ->set('manifest', UploadedFile::fake()->createWithContent('flash.json', (string) json_encode([
+            'bootloader' => '0x0', 'partitions' => '0x8000', 'boot_app0' => '0x10000', 'firmware' => '0x20000',
+        ])))
+        ->call('storeRelease')
+        ->assertHasErrors(['manifest'])
+        ->assertSee(__('ops.ota.errors.ota_manifest_invalid'));
+
+    expect(FirmwareRelease::count())->toBe(0)
+        ->and(trans('ops.ota.errors.ota_manifest_invalid', [], 'nl'))->toBe('Dit is niet de handtekening. Kies handtekening.json uit dezelfde map als firmware.bin.');
+});
+
+it('stopt een uitrol met de hand: geen update meer in de ping', function () {
+    $release = otaRelease('abc1234');
+    [$device, $token] = otaClock();
+    $rollout = otaRollout($release, $device);
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertSeeHtml('wire:click="stopRollout('.$rollout->id.')"')
+        ->call('stopRollout', $rollout->id)
+        ->assertSee(__('ops.ota.rollout_stopped'));
+
+    $rollout->refresh();
+    expect($rollout->status)->toBe(FirmwareRolloutStatus::Stopped)
+        ->and($rollout->stopped_by)->toBe($superuser->id)
+        ->and($rollout->stopped_reason)->toBe(__('ops.ota.stopped_by_hand'))
+        ->and(AuditLog::where('action', 'firmware.rollout_stopped')->where('user_id', $superuser->id)->exists())->toBeTrue()
+        ->and(AuditLog::where('action', 'firmware.rollout_auto_stopped')->exists())->toBeFalse();
+
+    $this->getJson('/api/v1/time/clock-displays/ping', [
+        'X-WinProx-Clock-Key' => $token, 'X-WinProx-Mac' => 'AABBCCDDEE10', 'X-WinProx-Firmware' => 'old1234',
+        'X-WinProx-Variant' => 'd1s', 'X-WinProx-Ota-Slot' => 'ota_0',
+    ])->assertOk()->assertJsonMissingPath('update');
+
+    // Nog eens stoppen verandert niets.
+    app(StopFirmwareRolloutAction::class)->handle($rollout, $superuser->id, 'opnieuw');
+    expect($rollout->fresh()->stopped_reason)->toBe(__('ops.ota.stopped_by_hand'));
+});
+
+it('telt in het overzicht bijgewerkt, wacht, probleem en offline per uitrol', function () {
+    $release = otaRelease('abc1234');
+    $rollout = FirmwareRollout::query()->create(['firmware_release_id' => $release->id, 'status' => 'active']);
+    $make = fn (string $mac, ?string $version, ?OtaDeviceState $state, $pingAt) => HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay->value,
+        'serial_number' => 'CLK-'.$mac,
+        'mac' => $mac,
+        'firmware_version' => $version,
+        'ota_variant' => 'd1s',
+        'ota_rollout_id' => $rollout->id,
+        'ota_state' => $state?->value,
+        'last_ping_at' => $pingAt,
+    ]);
+    $make('AA0000000001', 'abc1234', OtaDeviceState::Updated, now());
+    $make('AA0000000002', 'old1234', OtaDeviceState::Waiting, now());
+    $make('AA0000000003', 'old1234', OtaDeviceState::Failed, now());
+    $make('AA0000000004', 'old1234', OtaDeviceState::Waiting, null);
+    $make('AA0000000005', 'old1234', OtaDeviceState::Waiting, now()->subDays(2));
+
+    $overview = app(ListOtaOverviewAction::class)->handle();
+
+    expect($overview['stopped'])->toBeFalse()
+        ->and($overview['releases']->pluck('version')->all())->toBe(['abc1234'])
+        ->and($overview['devices'])->toHaveCount(5)
+        ->and($overview['rollouts'])->toHaveCount(1)
+        ->and($overview['rollouts'][0]['updated'])->toBe(1)
+        ->and($overview['rollouts'][0]['waiting'])->toBe(1)
+        ->and($overview['rollouts'][0]['problems'])->toBe(1)
+        ->and($overview['rollouts'][0]['offline'])->toBe(2);
 });
