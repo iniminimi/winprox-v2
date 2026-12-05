@@ -11,6 +11,7 @@ use App\Models\WorkShift;
 use App\Support\Time\TimeModuleAccess;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 
 /**
  * Weekraster van geklokte diensten voor één uitvoerder: per dag de blokken
@@ -35,12 +36,6 @@ class BuildWorkShiftWeekGridAction
     public function handle(int $tenantId, int $workerId, string $cursor, ?int $clockPointId = null, bool $includeWeekends = true): array
     {
         [$monday, $sunday, $dates] = $this->resolveWeek->handle($cursor);
-        if (! $includeWeekends) {
-            $dates = array_values(array_filter(
-                $dates,
-                fn (string $date): bool => ! Carbon::parse($date)->isWeekend(),
-            ));
-        }
         $now = now();
 
         $shifts = WorkShift::query()
@@ -52,6 +47,16 @@ class BuildWorkShiftWeekGridAction
             ->with(['breaks', 'clockInClockPoint.location', 'clockOutClockPoint.location', 'team'])
             ->orderBy('clock_in_at')
             ->get();
+
+        if (! $includeWeekends) {
+            // Zonder weekends vallen alleen lege zaterdagen en zondagen weg:
+            // wie in het weekend werkte, blijft altijd zichtbaar.
+            $dates = array_values(array_filter(
+                $dates,
+                fn (string $date): bool => ! Carbon::parse($date)->isWeekend()
+                    || $this->hasShiftOn($shifts, $date, $now),
+            ));
+        }
 
         $days = [];
         foreach ($dates as $date) {
@@ -218,5 +223,19 @@ class BuildWorkShiftWeekGridAction
         }
 
         return __('time.status.'.$shift->status->value);
+    }
+
+    /**
+     * @param  Collection<int, WorkShift>  $shifts
+     */
+    private function hasShiftOn(Collection $shifts, string $date, Carbon $now): bool
+    {
+        $dayStart = Carbon::parse($date)->startOfDay();
+        $dayEnd = $dayStart->copy()->addDay();
+
+        return $shifts->contains(
+            fn (WorkShift $shift): bool => $shift->clock_in_at->lessThan($dayEnd)
+                && ($shift->clock_out_at ?? $now)->greaterThan($dayStart),
+        );
     }
 }

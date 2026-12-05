@@ -1698,7 +1698,7 @@
                 },
                 {
                     "label": "List or week?",
-                    "text": "You can view the clocked hours in two ways: List or Week.<br><br>• <strong>List</strong>: all shifts one under the other, with their registrations.<br>• <strong>Week</strong>: the days of one worker, with the shifts on the hours.<br><br>Weekends are hidden by default. Turn <strong>Weekends</strong> on if you also want to see Saturday and Sunday. The change applies straight away."
+                    "text": "You can view the clocked hours in two ways: List or Week.<br><br>• <strong>List</strong>: all shifts one under the other, with their registrations.<br>• <strong>Week</strong>: the days of one worker, with the shifts on the hours.<br><br>Weekend work is always shown. In <strong>Week</strong>, an empty Saturday and Sunday are hidden by default. Turn <strong>Weekends</strong> on to show them anyway."
                 },
                 {
                     "label": "Viewing the list",
@@ -1739,7 +1739,7 @@
                 },
                 {
                     "label": "Downloading a report",
-                    "text": "Do you want to keep the clocked hours, process them further or print them? Click <strong>Download report</strong>.<br><br>You can choose:<br><br>• <strong>CSV</strong>: download a file you can open and edit in Excel, among other tools.<br>• <strong>Print (PDF)</strong>: open an overview you can print or save as a pdf.<br><br>The report uses the same filters as the screen. Shifts that are not on the current page are included too.<br><br>Is <strong>Weekends</strong> off? Then Saturday and Sunday are left out of the report as well.<br><br>A report contains at most 5,000 shifts. Are there more? Shorten the period or use extra filters."
+                    "text": "Do you want to keep the clocked hours, process them further or print them? Click <strong>Download report</strong>.<br><br>You can choose:<br><br>• <strong>CSV</strong>: download a file you can open and edit in Excel, among other tools.<br>• <strong>Print (PDF)</strong>: open an overview you can print or save as a pdf.<br><br>The report uses the same filters as the screen. Shifts that are not on the current page are included too.<br><br>Weekend shifts are always in the report.<br><br>A report contains at most 5,000 shifts. Are there more? Shorten the period or use extra filters."
                 },
                 {
                     "label": "From other screens",
