@@ -32,6 +32,8 @@ function senseReadingsRoom(Tenant $tenant, string $name = 'Babylokaal'): Unit
 }
 
 it('toont de metingen van een scherm en downloadt ze', function () {
+    // Het scherm toont standaard de laatste 7 dagen: zet de klok vast zodat de metingen van 28 november erin vallen.
+    $this->travelTo(CarbonImmutable::parse('2026-11-30 10:00:00', config('app.timezone')));
     $tenant = Tenant::factory()->create();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
     seedTenantPastOnboarding($tenant);

@@ -246,6 +246,8 @@ it('start en stopt een bezoek via de API met time:write', function () {
 });
 
 it('toont het open werkbezoek op aanwezigheid en de historiek op uren', function () {
+    // Uren verbergt standaard het weekend: zet de klok op een weekdag zodat de test niet op zaterdag of zondag faalt.
+    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-02 14:00:00'));
     [$tenant, $worker, $clockPoint, $location, $unit] = gpsVisitContext();
     $admin = User::factory()->create([
         'tenant_id' => $tenant->id,
