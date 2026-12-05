@@ -137,6 +137,16 @@ it('toont de briefing-afdrukknop op de teamspagina', function () {
         ->assertDontSee(__('team.colleagues.title'), false);
 });
 
+it('verbergt de briefing-afdrukknop als meldingen en taken uit staan', function () {
+    [$tenant, $admin] = tenantWithAdmin();
+    $tenant->update(['work_menu_issues_tasks_enabled' => false]);
+
+    $this->actingAs($admin)
+        ->get(route('team.index', ['section' => 'teams']))
+        ->assertOk()
+        ->assertDontSee(route('briefing.print'), false);
+});
+
 it('toont geen briefing op backoffice', function () {
     [, $admin] = tenantWithAdmin();
 

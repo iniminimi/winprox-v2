@@ -31,7 +31,7 @@
                 @endif
             </x-wp-page-head-title>
         </div>
-        @unless ($this->isBackofficeSection() || $isCheckmate)
+        @unless ($this->isBackofficeSection() || $isCheckmate || ! ($workMenuIssuesTasksEnabled ?? true))
             <div class="wp-cluster">
                 <a href="{{ route('briefing.print') }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">{{ __('team.briefing') }}</a>
             </div>
