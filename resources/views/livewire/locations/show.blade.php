@@ -393,7 +393,7 @@
                     @error('unitCategoryId') <span class="wp-error">{{ $message }}</span> @enderror
                 </label>
 
-                @if ($hasApiAccess)
+                @if ($canEditUnitExternalId)
                     <x-wp-tooltip :text="__('locations.units.external_id_hint')" wrap class="wp-tooltip--block">
                         <label class="wp-field">
                             <span class="wp-label">{{ __('locations.units.fields.external_id') }}</span>

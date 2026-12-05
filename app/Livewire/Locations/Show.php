@@ -35,6 +35,7 @@ use App\Models\QrLinkPhoto;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\UnitBulkBatch;
+use App\Models\WebhookEndpoint;
 use App\Models\UnitCheckList;
 use App\Models\UnitMeasureField;
 use App\Support\Devices\PlacedOnClockPoint;
@@ -630,9 +631,20 @@ class Show extends Component
 
     public function saveUnit(CreateUnitAction $createUnit, UpdateUnitAction $updateUnit): void
     {
+        $tenantId = (int) (auth()->user()->tenant_id ?: $this->location->tenant_id);
+
+        if (! $this->canEditUnitExternalId()) {
+            $this->unitExternalId = $this->editingUnitId === null
+                ? ''
+                : (string) (Unit::query()
+                    ->where('location_id', $this->location->id)
+                    ->whereKey($this->editingUnitId)
+                    ->value('external_id') ?? '');
+        }
+
         $rules = $this->editingUnitId === null
-            ? StoreUnitRequest::ruleSet($this->location->id, null, (int) auth()->user()->tenant_id)
-            : UpdateUnitRequest::ruleSetFor($this->location->id, $this->editingUnitId, (int) auth()->user()->tenant_id);
+            ? StoreUnitRequest::ruleSet($this->location->id, null, $tenantId)
+            : UpdateUnitRequest::ruleSetFor($this->location->id, $this->editingUnitId, $tenantId);
 
         $photoSlotsLeft = 4;
         if ($this->editingUnitId !== null) {
@@ -754,7 +766,7 @@ class Show extends Component
         if ($this->editingUnitId === null) {
             $this->authorize('create', Unit::class);
             try {
-                $unit = $createUnit->handle($this->location, $payload, (int) auth()->user()->tenant_id, (int) auth()->id());
+                $unit = $createUnit->handle($this->location, $payload, $tenantId, (int) auth()->id());
             } catch (InvalidArgumentException $e) {
                 if ($e->getMessage() === 'unit_limit_exceeded') {
                     $this->addError('unitName', __('locations.errors.unit_limit'));
@@ -1128,6 +1140,13 @@ class Show extends Component
         return Tenant::query()->find($this->location->tenant_id);
     }
 
+    private function canEditUnitExternalId(): bool
+    {
+        $user = auth()->user();
+
+        return $user !== null && $user->can('viewAny', WebhookEndpoint::class);
+    }
+
     public function getEditingUnitProperty(): ?Unit
     {
         if ($this->editingUnitId === null) {
@@ -1473,7 +1492,7 @@ class Show extends Component
             'categories' => $categories,
             'unitCheckLists' => $unitCheckLists,
             'availableMeasureFields' => UnitMeasureField::query()->where('is_active', true)->orderBy('name')->get(),
-            'hasApiAccess' => (bool) $tenant?->hasApiAccess(),
+            'canEditUnitExternalId' => $this->canEditUnitExternalId(),
             'hasEsgModule' => (bool) ($tenant?->has_esg_module),
             'unitIdsWithEsgMeasurements' => EsgMeasurement::query()
                 ->where('location_id', $this->location->id)
