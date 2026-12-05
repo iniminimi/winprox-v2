@@ -145,6 +145,42 @@ it('verbergt roostercode in portaal-opties wanneer het uurrooster uit staat', fu
         ->assertDontSee(__('locations.bulk.advanced_portal.warning'), false);
 });
 
+it('opent portaal-opties meteen als roostercode de enige optie is', function () {
+    $tenant = Tenant::factory()->create([
+        'has_time_module' => true,
+        'work_menu_issues_tasks_enabled' => false,
+        'time_gps_visits' => false,
+    ]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $label = preg_quote(__('locations.units.advanced_portal.label'), '/');
+
+    $html = Livewire::actingAs($admin)
+        ->test(Show::class, ['location' => $location])
+        ->call('openCreateUnit')
+        ->assertSee('wire:model="unitRosterCode"', false)
+        ->html();
+
+    expect($html)->toMatch('/x-data="\{ open: true \}">\s*<span class="wp-label">'.$label.'/');
+});
+
+it('houdt portaal-opties dicht wanneer er meer is dan roostercode', function () {
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $label = preg_quote(__('locations.units.advanced_portal.label'), '/');
+
+    $html = Livewire::actingAs($admin)
+        ->test(Show::class, ['location' => $location])
+        ->call('openCreateUnit')
+        ->assertSee('wire:model="unitRosterCode"', false)
+        ->html();
+
+    expect($html)->toMatch('/x-data="\{ open: false \}">\s*<span class="wp-label">'.$label.'/');
+});
+
 it('toont roostercode in portaal-opties wanneer het uurrooster aan staat', function () {
     $tenant = Tenant::factory()->create(['has_time_module' => true]);
     Tenancy::actAs($tenant->id);

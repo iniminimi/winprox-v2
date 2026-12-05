@@ -404,10 +404,17 @@
                 @endif
 
                 @php
+                    $advancedPortalHasOtherOptions = ($workMenuIssuesTasksEnabled || $unitPublicReportsEnabled)
+                        || ($workMenuReservationsEnabled || $unitAllowReservations)
+                        || ($workMenuUnitChecksEnabled || $unitAllowUnitChecks)
+                        || ($workMenuUnitMeasurementsEnabled || $unitAllowUnitMeasurements)
+                        || (($gpsWorkVisitsEnabled ?? false) || $this->unitLatitude !== '' || $this->unitLongitude !== '');
+                    $rosterIsOnlyAdvancedOption = ($timeRosterEnabled ?? false) && ! $advancedPortalHasOtherOptions;
                     $advancedPortalStartsOpen = ! $unitPortalFlagsMatchCategory
                         || $this->unitLatitude !== ''
                         || $this->unitLongitude !== ''
-                        || (($timeRosterEnabled ?? false) && $this->unitRosterCode !== '');
+                        || (($timeRosterEnabled ?? false) && $this->unitRosterCode !== '')
+                        || $rosterIsOnlyAdvancedOption;
                 @endphp
                 <div class="wp-field" x-data="{ open: {{ $advancedPortalStartsOpen ? 'true' : 'false' }} }">
                     <span class="wp-label">{{ __('locations.units.advanced_portal.label') }}</span>
