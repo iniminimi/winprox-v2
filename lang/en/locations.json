@@ -280,7 +280,7 @@
         "edit_title": "Edit category",
         "view_title": "View category",
         "add_title": "Add category",
-        "add": "Add category",
+        "add": "+ Add new category",
         "confirm_delete": "Delete this category? Linked units will lose their category.",
         "fields": {
             "name": "Category name",

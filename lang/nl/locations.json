@@ -280,7 +280,7 @@
         "edit_title": "Categorie bewerken",
         "view_title": "Categorie bekijken",
         "add_title": "Categorie toevoegen",
-        "add": "Categorie toevoegen",
+        "add": "+ Nieuwe categorie toevoegen",
         "confirm_delete": "Deze categorie verwijderen? Gekoppelde units verliezen hun categorie.",
         "fields": {
             "name": "Categorienaam",

@@ -280,7 +280,7 @@
         "edit_title": "Modifica categoria",
         "view_title": "Visualizza categoria",
         "add_title": "Aggiungi categoria",
-        "add": "Aggiungi categoria",
+        "add": "+ Aggiungi nuova categoria",
         "confirm_delete": "Eliminare questa categoria? Le unità collegate perderanno la categoria.",
         "fields": {
             "name": "Nome categoria",

@@ -498,7 +498,7 @@
                         <span wire:loading wire:target="saveCategory" class="wp-mr-2">
                             <x-wp-spinner size="sm" />
                         </span>
-                        <span>{{ $editingCategoryId !== null ? __('common.button.save') : __('locations.categories.add') }}</span>
+                        <span>{{ $editingCategoryId !== null ? __('common.button.save') : __('locations.categories.add_title') }}</span>
                     </button>
                     @endif
                 </div>
