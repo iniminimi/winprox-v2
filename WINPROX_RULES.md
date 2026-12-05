@@ -437,6 +437,8 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
     nieuwe velden) staan in try/catch en werken ook zonder hun migratie.
   - Het testtoestel hangt bij voorkeur aan een test-Clock Point, niet aan een klant
     (anders komen pings, metingen en camerafoto's van thuis bij die klant).
+  - **Updates op afstand:** agent bouwt, test en vraagt de gebruiker te ondertekenen;
+    goedkeuren en uitrollen doet alleen de superuser. Zie §17.
 
 ### Vóór commit
 - `php artisan test` (relevante tests)
@@ -729,3 +731,48 @@ verwijder je het concept. Wijzigingen niet tot morgen verzwijgen. Een nota met e
   mislukte mail wordt alleen als waarschuwing gelogd (geen nieuwe foutmail). Geen stack trace
   in de mail; die blijft in het log.
 - Geen externe of betaalde monitoringdienst zonder kostenmelding (`disclose-costs.mdc`).
+
+---
+
+## 17. Prikklok-updates op afstand (hard voor AI)
+
+Nieuwe prikklokversies komen vanzelf klaar te staan. **Alleen de superuser keurt goed.**
+Zie ook `AGENTS.md` en `docs/ota.md` in winprox-clock.
+
+**De agent mag:**
+1. bouwen (zonder `src/secrets.h`), back-up in `flash/<toestel>/<datum>-<commit>/`, committen en pushen;
+2. de toesteltest draaien op het testtoestel (`scripts\toesteltest.py --flash …`);
+3. `laatst-goed` bijwerken, **alleen** bij **GROEN n/n** (resultaat in de commitboodschap);
+4. daarna de gebruiker vragen **één** opdracht te typen:
+   `python scripts\sign_release.py d1s --upload`. Die vraagt het **wachtwoord** van de sleutel,
+   toont de veranderingstekst, tekent alles en laadt de versie op. Ze staat dan in WinProx als
+   **Wacht op goedkeuring**.
+
+**De agent mag nooit:**
+- een versie goedkeuren of afwijzen, een tijdstip kiezen of een uitrol starten;
+- de noodrem **Alle updates stoppen** lossen;
+- een klanttoestel flashen (ook niet via USB of Ops);
+- de privésleutel, het wachtwoord of de uploadsleutel in git, chat, log, commit of
+  testuitvoer zetten. De uploadsleutel staat alleen in
+  `C:\werkmap\winprox-signing\upload_token.txt` (buiten git).
+
+**Elke versie** heeft een tekst **"Wat is er veranderd"** in mensentaal, in de stijl van de
+release notes (§15.2): voor een beheerder zonder technische kennis, kort, geen codes,
+bestandsnamen of vaktaal. De tekst wordt mee ondertekend (`veranderingen_sig`); de server
+weigert een versie zonder geldige tekst. Ondertekenen kan **alleen uit `laatst-goed`** met
+**GROEN n/n** in `LEESMIJ.txt`.
+
+**Verloop op de server (Toestellen › Updates op afstand):**
+- Opladen via `POST /api/v1/platform/firmware-releases` met de uploadsleutel (alleen
+  `firmware:upload`; de superuser maakt of trekt ze in op Toestellen, ze wordt één keer
+  getoond). Zelfde controles als het formulier. Status: wacht op goedkeuring / goedgekeurd /
+  afgewezen (met reden).
+- Na het opladen: melding bovenaan Tenants en Platform-dashboard + e-mail aan alle superusers.
+- Goedkeuren = één klik met **Vannacht** (standaard, 02:00–05:00), **Op een tijdstip**
+  (Europe/Brussels) of **Onmiddellijk**. Fase 1 = prikklokken met het vinkje **Testtoestel**;
+  pas als die allemaal gezond terug zijn volgt fase 2: klanten in groepjes (grootte instelbaar),
+  één groep per nacht of venster; bij Onmiddellijk eerst ~10 minuten wachten, daarna om de paar
+  minuten een groep.
+- Automatische stop bij een slecht beeld, noodrem en terug naar de vorige versie blijven.
+  Een automatische stop geeft een melding en een e-mail aan alle superusers.
+- Een prikklok kan een eigen tijdvenster krijgen (geen stroom 's nachts).
