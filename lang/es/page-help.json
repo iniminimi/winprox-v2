@@ -1698,7 +1698,7 @@
                 },
                 {
                     "label": "¿Lista o semana?",
-                    "text": "Puede ver las horas fichadas de dos maneras: Lista o Semana.<br><br>• <strong>Lista</strong>: todos los turnos uno debajo de otro, con los registros.<br>• <strong>Semana</strong>: los días de un solo ejecutor, con los turnos sobre las horas.<br><br>Los fines de semana están ocultos de forma predeterminada. Active <strong>Fines de semana</strong> si también quiere ver el sábado y el domingo. El cambio se aplica enseguida."
+                    "text": "Puede ver las horas fichadas de dos maneras: Lista o Semana.<br><br>• <strong>Lista</strong>: todos los turnos uno debajo de otro, con los registros.<br>• <strong>Semana</strong>: los días de un solo ejecutor, con los turnos sobre las horas.<br><br>El trabajo del fin de semana siempre se muestra. En <strong>Semana</strong>, un sábado y un domingo vacíos están ocultos de forma predeterminada. Active <strong>Fines de semana</strong> para mostrarlos igualmente."
                 },
                 {
                     "label": "Ver la lista",
@@ -1739,7 +1739,7 @@
                 },
                 {
                     "label": "Descargar un informe",
-                    "text": "¿Quiere guardar las horas fichadas, seguir trabajándolas o imprimirlas? Haga clic en <strong>Descargar informe</strong>.<br><br>Puede elegir:<br><br>• <strong>CSV</strong>: descargue un archivo que puede abrir y editar en Excel, entre otros.<br>• <strong>Imprimir (PDF)</strong>: abra un resumen que puede imprimir o guardar como pdf.<br><br>El informe usa los mismos filtros que la pantalla. También se incluyen los turnos que no están en la página actual.<br><br>¿Tiene <strong>Fines de semana</strong> desactivado? Entonces el sábado y el domingo tampoco entran en el informe.<br><br>Un informe contiene como máximo 5.000 turnos. ¿Hay más? Reduzca el periodo o use más filtros."
+                    "text": "¿Quiere guardar las horas fichadas, seguir trabajándolas o imprimirlas? Haga clic en <strong>Descargar informe</strong>.<br><br>Puede elegir:<br><br>• <strong>CSV</strong>: descargue un archivo que puede abrir y editar en Excel, entre otros.<br>• <strong>Imprimir (PDF)</strong>: abra un resumen que puede imprimir o guardar como pdf.<br><br>El informe usa los mismos filtros que la pantalla. También se incluyen los turnos que no están en la página actual.<br><br>Los turnos del fin de semana siempre están en el informe.<br><br>Un informe contiene como máximo 5.000 turnos. ¿Hay más? Reduzca el periodo o use más filtros."
                 },
                 {
                     "label": "Desde otras pantallas",

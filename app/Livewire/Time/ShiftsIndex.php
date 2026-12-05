@@ -18,7 +18,6 @@ use App\Support\Checkmate\CheckmateMode;
 use App\Support\Tenancy;
 use Carbon\Carbon;
 use App\Support\Time\TimeModuleAccess;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
@@ -262,7 +261,6 @@ class ShiftsIndex extends Component
             ->when($this->teamFilter, fn ($q) => $q->where('internal_team_id', $this->teamFilter))
             ->when($this->workerFilter, fn ($q) => $q->where('worker_id', $this->workerFilter))
             ->when($this->clockPointFilter, fn ($q) => $q->where('clock_in_clock_point_id', $this->clockPointFilter))
-            ->when(! $this->showWeekends, fn ($q) => $this->withoutWeekendClockIns($q))
             ->orderByDesc('clock_in_at');
 
         $shifts = $isWeek ? null : $query->paginate(25);
@@ -306,18 +304,7 @@ class ShiftsIndex extends Component
             'team' => $this->teamFilter,
             'worker' => $this->workerFilter,
             'clock_point' => $this->clockPointFilter,
-            'weekends' => $this->showWeekends ? 1 : 0,
         ], fn (mixed $value): bool => $value !== null && $value !== '');
-    }
-
-    /** @param  Builder<WorkShift>  $query */
-    private function withoutWeekendClockIns(Builder $query): Builder
-    {
-        $driver = $query->getConnection()->getDriverName();
-
-        return $driver === 'sqlite'
-            ? $query->whereRaw("cast(strftime('%w', clock_in_at) as integer) not in (0, 6)")
-            : $query->whereRaw('DAYOFWEEK(clock_in_at) not in (1, 7)');
     }
 
     private function weekCursor(): Carbon

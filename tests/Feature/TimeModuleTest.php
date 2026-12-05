@@ -1224,6 +1224,8 @@ it('weigert heropenen als de uitvoerder al een andere open dienst heeft', functi
 });
 
 it('toont in- en uitklokken als tijden met locatie, niet Aanmelden', function () {
+    // Uren verbergt standaard het weekend: zet de klok op een weekdag zodat de test niet op zaterdag of zondag faalt.
+    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-02 14:00:00'));
     [$tenant, $admin] = timeTenantWithAdmin();
     $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
     $location = Location::factory()->create([

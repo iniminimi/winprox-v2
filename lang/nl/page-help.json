@@ -1698,7 +1698,7 @@
                 },
                 {
                     "label": "Lijst of week?",
-                    "text": "U kunt de geklokte uren op twee manieren bekijken: Lijst of Week.<br><br>• <strong>Lijst</strong>: alle diensten onder elkaar, met de bijbehorende registraties.<br>• <strong>Week</strong>: de dagen van één uitvoerder, met de diensten op het uur.<br><br>Standaard zijn de weekends verborgen. Zet <strong>Weekends</strong> aan als u ook zaterdag en zondag wilt zien. De wijziging wordt meteen toegepast."
+                    "text": "U kunt de geklokte uren op twee manieren bekijken: Lijst of Week.<br><br>• <strong>Lijst</strong>: alle diensten onder elkaar, met de bijbehorende registraties.<br>• <strong>Week</strong>: de dagen van één uitvoerder, met de diensten op het uur.<br><br>Wie in het weekend werkte, ziet u altijd. In <strong>Week</strong> zijn een lege zaterdag en zondag standaard verborgen. Zet <strong>Weekends</strong> aan om ze toch te tonen."
                 },
                 {
                     "label": "De lijst bekijken",
@@ -1739,7 +1739,7 @@
                 },
                 {
                     "label": "Een rapport downloaden",
-                    "text": "Wilt u de geklokte uren bewaren, verder verwerken of afdrukken? Klik dan op <strong>Download rapport</strong>.<br><br>U kunt kiezen uit:<br><br>• <strong>CSV</strong>: download een bestand dat u onder andere in Excel kunt openen en verder bewerken.<br>• <strong>Afdrukken (PDF)</strong>: open een overzicht dat u kunt afdrukken of als pdf bewaren.<br><br>Het rapport houdt rekening met dezelfde filters als het scherm. Ook diensten die niet op de huidige pagina zichtbaar zijn, worden meegenomen.<br><br>Hebt u <strong>Weekends</strong> uitgeschakeld? Dan worden zaterdag en zondag ook niet in het rapport opgenomen.<br><br>Een rapport bevat maximaal 5.000 diensten. Zijn het er meer? Verklein dan de gekozen periode of gebruik extra filters."
+                    "text": "Wilt u de geklokte uren bewaren, verder verwerken of afdrukken? Klik dan op <strong>Download rapport</strong>.<br><br>U kunt kiezen uit:<br><br>• <strong>CSV</strong>: download een bestand dat u onder andere in Excel kunt openen en verder bewerken.<br>• <strong>Afdrukken (PDF)</strong>: open een overzicht dat u kunt afdrukken of als pdf bewaren.<br><br>Het rapport houdt rekening met dezelfde filters als het scherm. Ook diensten die niet op de huidige pagina zichtbaar zijn, worden meegenomen.<br><br>Diensten in het weekend staan altijd in het rapport.<br><br>Een rapport bevat maximaal 5.000 diensten. Zijn het er meer? Verklein dan de gekozen periode of gebruik extra filters."
                 },
                 {
                     "label": "Vanuit andere schermen",

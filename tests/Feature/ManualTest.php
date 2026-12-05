@@ -158,7 +158,6 @@ it('bevat alle hoofdstukken in de correcte onboarding-volgorde inclusief QR-port
         'chapter-time-shifts',
         'chapter-time-clock_points',
         'chapter-settings',
-        'chapter-settings-api',
         'chapter-subscription',
         'chapter-activity',
         'chapter-statuses-admin-portal',
@@ -178,7 +177,8 @@ it('bevat alle hoofdstukken in de correcte onboarding-volgorde inclusief QR-port
         expect($html)->toContain($anchor);
     }
 
-    expect($html)->toContain('API &amp; webhooks');
+    // API en webhooks staan sinds 5 december alleen in de supportweergave van de superuser.
+    expect($html)->not->toContain('id="chapter-settings-api"');
 
     $positions = [];
 
@@ -213,16 +213,16 @@ it('toont portaal-statussen als hoofdstukken met pillen en geen statussen per pa
 
     $adminStatusPos = mb_strpos($html, 'id="chapter-statuses-admin-portal"');
     $internetStatusPos = mb_strpos($html, 'id="chapter-statuses-internet-portal"');
-    $settingsApiPos = mb_strpos($html, 'id="chapter-settings-api"');
+    $activityPos = mb_strpos($html, 'id="chapter-activity"');
     $qrPos = mb_strpos($html, 'id="chapter-portal-worker-qr"');
     $lastPortalPos = mb_strpos($html, 'id="chapter-portal-teamleader-tasks"');
 
     expect($adminStatusPos)->not->toBeFalse()
         ->and($internetStatusPos)->not->toBeFalse()
-        ->and($settingsApiPos)->not->toBeFalse()
+        ->and($activityPos)->not->toBeFalse()
         ->and($qrPos)->not->toBeFalse()
         ->and($lastPortalPos)->not->toBeFalse()
-        ->and($settingsApiPos)->toBeLessThan($adminStatusPos)
+        ->and($activityPos)->toBeLessThan($adminStatusPos)
         ->and($adminStatusPos)->toBeLessThan($qrPos)
         ->and($qrPos)->toBeLessThan($internetStatusPos)
         ->and($lastPortalPos)->toBeLessThan($internetStatusPos);

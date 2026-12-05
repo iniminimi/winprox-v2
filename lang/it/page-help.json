@@ -1698,7 +1698,7 @@
                 },
                 {
                     "label": "Elenco o settimana?",
-                    "text": "Può vedere le ore timbrate in due modi: Elenco o Settimana.<br><br>• <strong>Elenco</strong>: tutti i turni uno sotto l’altro, con le registrazioni.<br>• <strong>Settimana</strong>: i giorni di un solo esecutore, con i turni sulle ore.<br><br>I fine settimana sono nascosti per impostazione predefinita. Attivi <strong>Weekend</strong> se vuole vedere anche il sabato e la domenica. La modifica si applica subito."
+                    "text": "Può vedere le ore timbrate in due modi: Elenco o Settimana.<br><br>• <strong>Elenco</strong>: tutti i turni uno sotto l’altro, con le registrazioni.<br>• <strong>Settimana</strong>: i giorni di un solo esecutore, con i turni sulle ore.<br><br>Il lavoro nel fine settimana è sempre visibile. In <strong>Settimana</strong>, un sabato e una domenica vuoti sono nascosti per impostazione predefinita. Attivi <strong>Weekend</strong> per mostrarli comunque."
                 },
                 {
                     "label": "Vedere l’elenco",
@@ -1739,7 +1739,7 @@
                 },
                 {
                     "label": "Scaricare un rapporto",
-                    "text": "Vuole conservare le ore timbrate, elaborarle o stamparle? Faccia clic su <strong>Scarica rapporto</strong>.<br><br>Può scegliere:<br><br>• <strong>CSV</strong>: scarichi un file che può aprire e modificare in Excel, tra gli altri.<br>• <strong>Stampa (PDF)</strong>: apra una panoramica che può stampare o salvare come pdf.<br><br>Il rapporto usa gli stessi filtri della schermata. Sono inclusi anche i turni che non sono nella pagina attuale.<br><br><strong>Weekend</strong> è disattivato? Allora sabato e domenica non entrano nemmeno nel rapporto.<br><br>Un rapporto contiene al massimo 5.000 turni. Sono di più? Riduca il periodo o usi altri filtri."
+                    "text": "Vuole conservare le ore timbrate, elaborarle o stamparle? Faccia clic su <strong>Scarica rapporto</strong>.<br><br>Può scegliere:<br><br>• <strong>CSV</strong>: scarichi un file che può aprire e modificare in Excel, tra gli altri.<br>• <strong>Stampa (PDF)</strong>: apra una panoramica che può stampare o salvare come pdf.<br><br>Il rapporto usa gli stessi filtri della schermata. Sono inclusi anche i turni che non sono nella pagina attuale.<br><br>I turni del fine settimana sono sempre nel rapporto.<br><br>Un rapporto contiene al massimo 5.000 turni. Sono di più? Riduca il periodo o usi altri filtri."
                 },
                 {
                     "label": "Da altre schermate",

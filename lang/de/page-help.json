@@ -1698,7 +1698,7 @@
                 },
                 {
                     "label": "Liste oder Woche?",
-                    "text": "Sie können die gestempelten Stunden auf zwei Arten ansehen: Liste oder Woche.<br><br>• <strong>Liste</strong>: alle Schichten untereinander, mit den Stempelungen.<br>• <strong>Woche</strong>: die Tage einer ausführenden Person, mit den Schichten auf den Stunden.<br><br>Wochenenden sind standardmäßig ausgeblendet. Schalten Sie <strong>Wochenenden</strong> ein, wenn Sie auch Samstag und Sonntag sehen wollen. Die Änderung gilt sofort."
+                    "text": "Sie können die gestempelten Stunden auf zwei Arten ansehen: Liste oder Woche.<br><br>• <strong>Liste</strong>: alle Schichten untereinander, mit den Stempelungen.<br>• <strong>Woche</strong>: die Tage einer ausführenden Person, mit den Schichten auf den Stunden.<br><br>Arbeit am Wochenende wird immer angezeigt. In <strong>Woche</strong> sind ein leerer Samstag und Sonntag standardmäßig ausgeblendet. Schalten Sie <strong>Wochenenden</strong> ein, um sie trotzdem zu zeigen."
                 },
                 {
                     "label": "Die Liste ansehen",
@@ -1739,7 +1739,7 @@
                 },
                 {
                     "label": "Einen Bericht herunterladen",
-                    "text": "Möchten Sie die gestempelten Stunden aufbewahren, weiterverarbeiten oder drucken? Klicken Sie auf <strong>Bericht herunterladen</strong>.<br><br>Sie können wählen:<br><br>• <strong>CSV</strong>: laden Sie eine Datei herunter, die Sie unter anderem in Excel öffnen und weiterbearbeiten können.<br>• <strong>Drucken (PDF)</strong>: öffnen Sie eine Übersicht, die Sie drucken oder als PDF speichern können.<br><br>Der Bericht berücksichtigt dieselben Filter wie der Bildschirm. Auch Schichten, die nicht auf der aktuellen Seite stehen, werden übernommen.<br><br>Ist <strong>Wochenenden</strong> ausgeschaltet? Dann fehlen Samstag und Sonntag auch im Bericht.<br><br>Ein Bericht enthält höchstens 5.000 Schichten. Sind es mehr? Verkleinern Sie den Zeitraum oder nutzen Sie zusätzliche Filter."
+                    "text": "Möchten Sie die gestempelten Stunden aufbewahren, weiterverarbeiten oder drucken? Klicken Sie auf <strong>Bericht herunterladen</strong>.<br><br>Sie können wählen:<br><br>• <strong>CSV</strong>: laden Sie eine Datei herunter, die Sie unter anderem in Excel öffnen und weiterbearbeiten können.<br>• <strong>Drucken (PDF)</strong>: öffnen Sie eine Übersicht, die Sie drucken oder als PDF speichern können.<br><br>Der Bericht berücksichtigt dieselben Filter wie der Bildschirm. Auch Schichten, die nicht auf der aktuellen Seite stehen, werden übernommen.<br><br>Schichten am Wochenende stehen immer im Bericht.<br><br>Ein Bericht enthält höchstens 5.000 Schichten. Sind es mehr? Verkleinern Sie den Zeitraum oder nutzen Sie zusätzliche Filter."
                 },
                 {
                     "label": "Aus anderen Bildschirmen",

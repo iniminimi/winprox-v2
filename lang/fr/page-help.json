@@ -1702,7 +1702,7 @@
                 },
                 {
                     "label": "Liste ou semaine ?",
-                    "text": "Vous pouvez voir les heures pointées de deux façons : Liste ou Semaine.<br><br>• <strong>Liste</strong> : tous les services l’un sous l’autre, avec les pointages.<br>• <strong>Semaine</strong> : les jours d’un seul exécutant, avec les services sur les heures.<br><br>Les week-ends sont masqués par défaut. Activez <strong>Week-ends</strong> si vous voulez aussi voir le samedi et le dimanche. Le changement s’applique tout de suite."
+                    "text": "Vous pouvez voir les heures pointées de deux façons : Liste ou Semaine.<br><br>• <strong>Liste</strong> : tous les services l’un sous l’autre, avec les pointages.<br>• <strong>Semaine</strong> : les jours d’un seul exécutant, avec les services sur les heures.<br><br>Le travail du week-end est toujours affiché. Dans <strong>Semaine</strong>, un samedi et un dimanche vides sont masqués par défaut. Activez <strong>Week-ends</strong> pour les afficher quand même."
                 },
                 {
                     "label": "Consulter la liste",
@@ -1743,7 +1743,7 @@
                 },
                 {
                     "label": "Télécharger un rapport",
-                    "text": "Vous voulez conserver les heures pointées, les traiter ou les imprimer ? Cliquez sur <strong>Télécharger le rapport</strong>.<br><br>Vous pouvez choisir :<br><br>• <strong>CSV</strong> : téléchargez un fichier que vous pouvez ouvrir et modifier dans Excel, entre autres.<br>• <strong>Imprimer (PDF)</strong> : ouvrez un aperçu que vous pouvez imprimer ou enregistrer en pdf.<br><br>Le rapport tient compte des mêmes filtres que l’écran. Les services qui ne sont pas sur la page actuelle sont aussi repris.<br><br><strong>Week-ends</strong> est désactivé ? Le samedi et le dimanche ne figurent alors pas non plus dans le rapport.<br><br>Un rapport contient au maximum 5 000 services. Il y en a plus ? Réduisez la période ou ajoutez des filtres."
+                    "text": "Vous voulez conserver les heures pointées, les traiter ou les imprimer ? Cliquez sur <strong>Télécharger le rapport</strong>.<br><br>Vous pouvez choisir :<br><br>• <strong>CSV</strong> : téléchargez un fichier que vous pouvez ouvrir et modifier dans Excel, entre autres.<br>• <strong>Imprimer (PDF)</strong> : ouvrez un aperçu que vous pouvez imprimer ou enregistrer en pdf.<br><br>Le rapport tient compte des mêmes filtres que l’écran. Les services qui ne sont pas sur la page actuelle sont aussi repris.<br><br>Les services du week-end figurent toujours dans le rapport.<br><br>Un rapport contient au maximum 5 000 services. Il y en a plus ? Réduisez la période ou ajoutez des filtres."
                 },
                 {
                     "label": "Depuis d’autres écrans",

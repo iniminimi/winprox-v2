@@ -122,7 +122,7 @@ it('toont geen diensten van een andere uitvoerder of tenant', function () {
         ->and(collect($otherTenant['days'])->sum(fn ($day) => count($day['blocks'])))->toBe(0);
 });
 
-it('laat zaterdag en zondag weg tot weekends aan staat', function () {
+it('verbergt alleen lege weekenddagen en toont weekendwerk altijd', function () {
     [$tenant, $admin, $worker, $clockPoint] = weekViewSetup();
     $this->travelTo(Carbon::parse('2026-11-18 10:00:00'));
     weekViewShift($worker, $clockPoint, '2026-11-21 10:00:00', '2026-11-21 14:00:00');
@@ -130,9 +130,13 @@ it('laat zaterdag en zondag weg tot weekends aan staat', function () {
 
     $grid = app(BuildWorkShiftWeekGridAction::class)->handle($tenant->id, $worker->id, '2026-11-18', null, false);
 
+    // Zaterdag blijft omdat er gewerkt is, de lege zondag valt weg.
     expect(array_column($grid['days'], 'date'))->toBe([
-        '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20',
-    ])->and($grid['workedMinutes'])->toBe(240);
+        '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21',
+    ])->and($grid['workedMinutes'])->toBe(480);
+
+    $withWeekends = app(BuildWorkShiftWeekGridAction::class)->handle($tenant->id, $worker->id, '2026-11-18', null, true);
+    expect(array_column($withWeekends['days'], 'date'))->toContain('2026-11-22');
 
     Livewire::actingAs($admin)
         ->withQueryParams([
@@ -143,15 +147,43 @@ it('laat zaterdag en zondag weg tot weekends aan staat', function () {
         ])
         ->test(ShiftsIndex::class)
         ->assertSet('showWeekends', false)
-        ->assertDontSee(__('time.shifts.punch_in', ['time' => '10:00']))
-        ->assertSee(__('time.shifts.punch_in', ['time' => '08:00']))
-        ->set('showWeekends', true)
+        ->assertSeeHtml('id="shifts-weekends"')
         ->assertSee(__('time.shifts.punch_in', ['time' => '10:00']))
+        ->assertSee(__('time.shifts.punch_in', ['time' => '08:00']))
         ->call('setView', 'list')
+        ->assertDontSeeHtml('id="shifts-weekends"')
         ->assertSee('21-11-2026')
-        ->set('showWeekends', false)
-        ->assertDontSee('21-11-2026')
         ->assertSee('18-11-2026');
+});
+
+it('toont op zaterdag standaard de diensten van vandaag', function () {
+    [, $admin, $worker, $clockPoint] = weekViewSetup();
+    $this->travelTo(Carbon::parse('2026-11-21 15:00:00'));
+    weekViewShift($worker, $clockPoint, '2026-11-21 10:00:00', '2026-11-21 14:00:00');
+
+    Livewire::actingAs($admin)
+        ->test(ShiftsIndex::class)
+        ->assertSee('21-11-2026')
+        ->assertSee(__('time.shifts.punch_in', ['time' => '10:00']));
+});
+
+it('neemt weekenddiensten altijd op in het rapport', function () {
+    [, $admin, $worker, $clockPoint] = weekViewSetup();
+    $this->travelTo(Carbon::parse('2026-11-23 10:00:00'));
+    $saturday = weekViewShift($worker, $clockPoint, '2026-11-21 10:00:00', '2026-11-21 14:00:00');
+
+    $rows = app(\App\Actions\Time\ExportWorkShiftsAction::class)->handle(
+        (int) $worker->tenant_id,
+        Carbon::parse('2026-11-16'),
+        Carbon::parse('2026-11-22'),
+    )->rows;
+
+    expect($rows->pluck('id')->all())->toContain($saturday->id);
+
+    $this->actingAs($admin)
+        ->get(route('time.shifts.print', ['from' => '2026-11-16', 'to' => '2026-11-22', 'weekends' => 0]))
+        ->assertOk()
+        ->assertSee('21-11-2026');
 });
 
 it('opent vanuit de lijst van alle uitvoerders het weekoverzicht van die persoon', function () {
