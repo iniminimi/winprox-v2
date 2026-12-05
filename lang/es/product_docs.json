@@ -328,7 +328,7 @@
                 "title": "API y webhooks",
                 "body": "La API y los webhooks permiten que otro software intercambie datos con WinProx. Una API obtiene datos o los envía. Un webhook manda un mensaje por sí solo en cuanto ocurre algo.",
                 "items": [
-                    "Los tokens y los webhooks salientes se configuran en Configuración → API.",
+                    "WinProx configura las claves y los webhooks salientes. Escriba a info@winprox.app.",
                     "El detalle técnico está en las fichas API & Webhooks y Ficha técnica."
                 ],
                 "badge": "Corporate",
@@ -618,7 +618,7 @@
         "label": "API & Webhooks",
         "tagline": "Integre WinProx con su software existente mediante API y webhooks.",
         "highlight": "WinProx no sustituye los sistemas IWMS o ERP existentes. Gracias a las API y webhooks, WinProx trabaja con ellos.",
-        "intro": "WinProx está pensado para que otro software use los mismos datos, avisos, tareas y controles de unidad que WinProx. Gestión y docs están en Ajustes → API. Iniciar sesión con Microsoft en el escritorio no es un enlace API: el otro software usa tokens, no SSO. Las solicitudes de vacaciones, recup u Otro tienen eventos time.absence.* (sin API REST de escritura en este corte).",
+        "intro": "WinProx está pensado para que otro software use los mismos datos, avisos, tareas y controles de unidad que WinProx. WinProx configura la conexión. La documentación está en esta página. Iniciar sesión con Microsoft en el escritorio no es un enlace API: el otro software usa tokens, no SSO. Las solicitudes de vacaciones, recup u Otro tienen eventos time.absence.* (sin API REST de escritura en este corte).",
         "footer_left": "WinProx · info@winprox.app · API & Webhooks (Corporate)",
         "footer_right": "Véase también: Funciones y posibilidades · Ficha técnica",
         "left": [
@@ -667,7 +667,7 @@
                 "title": "Qué no es esto",
                 "items": [
                     "No todas las acciones están disponibles vía API. Algunas partes son solo de lectura o solo admiten acciones concretas. Así la integración es segura y controlable.",
-                    "Los webhooks se gestionan en la aplicación, no vía API.",
+                    "WinProx configura los webhooks, no vía API.",
                     "Un webhook de entrada genérico para sistemas externos arbitrarios aún no es una función de producto (IoT y Stripe tienen sus propias rutas).",
                     "API y webhooks salientes: Corporate (API de prueba bajo petición)."
                 ]
@@ -719,7 +719,7 @@
                 "badge_mod": "corp",
                 "body": "WinProx envía un HTTP POST a una URL que usted indica cuando ocurre algo.",
                 "items": [
-                    "**Configuración:** Ajustes → API → Webhooks (URL + eventos). El secreto se muestra una vez — guárdelo bien.",
+                    "**Configuración:** WinProx indica la dirección y los eventos. El secreto se muestra una vez — guárdelo bien.",
                     "**Prueba de origen:** cada mensaje lleva una firma HMAC (verificable con su secreto).",
                     "**Fiabilidad:** si falla, WinProx reintenta (con pausa creciente). Las entregas aparecen en un registro.",
                     "**Otros eventos p. ej.:** aviso creado / aprobado / estado cambiado · tarea creada / iniciada / completada · Time (incl. presencia CIAO) · GPS · ESG · reservas · botón de prueba · comprobación de unit registrada. Con confirmación por correo: **aviso creado** solo tras el enlace. time.visit.started / time.visit.ended."
@@ -741,7 +741,7 @@
                     "Software propio",
                     "Plataformas IoT"
                 ],
-                "emphasis": "¿Tiene un entorno IT existente? Con gusto vemos juntos cómo encaja WinProx. Contacto: info@winprox.app · Documentación: Ajustes → API → Docs"
+                "emphasis": "¿Tiene un entorno IT existente? Con gusto vemos juntos cómo encaja WinProx. Contacto: info@winprox.app · La documentación está en esta página."
             }
         ]
     }

@@ -8,9 +8,12 @@ use App\Actions\Webhooks\DeleteWebhookEndpointAction;
 use App\Actions\Webhooks\SetWebhookEndpointActiveAction;
 use App\Actions\Webhooks\StoreWebhookEndpointAction;
 use App\Actions\Webhooks\TestWebhookEndpointAction;
+use App\Models\User;
 use App\Models\WebhookDelivery;
 use App\Models\WebhookEndpoint;
 use App\Support\Tenancy;
+use InvalidArgumentException;
+use Laravel\Sanctum\PersonalAccessToken;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -89,7 +92,21 @@ class ApiSettings extends Component
 
         $this->validate(['newTokenName' => ['required', 'string', 'max:80']]);
 
-        $plain = $createToken->handle(auth()->user(), $this->newTokenName, $this->tokenAbilities, (int) auth()->id());
+        $tenantId = Tenancy::id();
+        abort_unless($tenantId !== null, 403);
+
+        try {
+            $plain = $createToken->handle($tenantId, $this->newTokenName, $this->tokenAbilities, (int) auth()->id());
+        } catch (InvalidArgumentException $e) {
+            if ($e->getMessage() !== 'api_token_no_admin') {
+                throw $e;
+            }
+
+            $this->addError('newTokenName', __('settings.api.token_no_admin'));
+
+            return;
+        }
+
         session()->flash('api_token_plain', $plain);
         $this->newTokenName = 'api';
         $this->tokenAbilities = [];
@@ -99,7 +116,10 @@ class ApiSettings extends Component
     {
         $this->authorize('manageApiTokens', WebhookEndpoint::class);
 
-        $revokeToken->handle(auth()->user(), $tokenId, (int) auth()->id());
+        $tenantId = Tenancy::id();
+        abort_unless($tenantId !== null, 403);
+
+        $revokeToken->handle($tenantId, $tokenId, (int) auth()->id());
     }
 
     public function testWebhook(int $id, TestWebhookEndpointAction $testWebhook): void
@@ -126,7 +146,14 @@ class ApiSettings extends Component
                 ->orderByDesc('id')
                 ->limit(20)
                 ->get(),
-            'tokens' => auth()->user()->tokens()->orderByDesc('id')->get(),
+            'tokens' => $tenantId
+                ? PersonalAccessToken::query()
+                    ->where('tokenable_type', (new User)->getMorphClass())
+                    ->whereIn('tokenable_id', User::query()->where('tenant_id', $tenantId)->select('id'))
+                    ->with('tokenable')
+                    ->orderByDesc('id')
+                    ->get()
+                : collect(),
             'availableEvents' => WebhookEndpoint::AVAILABLE_EVENTS,
             'availableAbilities' => [
                 'issues:read' => __('settings.api.ability_issues_read'),

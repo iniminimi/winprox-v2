@@ -328,7 +328,7 @@
                 "title": "API and webhooks",
                 "body": "The API and webhooks let other software exchange data with WinProx. An API fetches data or sends it in. A webhook sends a message on its own as soon as something happens.",
                 "items": [
-                    "You set tokens and outbound webhooks under Settings → API.",
+                    "WinProx sets up the keys and outbound webhooks for you. Email info@winprox.app.",
                     "The technical detail is in the API & Webhooks sheet and the Technical fact sheet."
                 ],
                 "badge": "Corporate",
@@ -618,7 +618,7 @@
         "label": "API & Webhooks",
         "tagline": "Integrate WinProx with your existing software via APIs and webhooks.",
         "highlight": "WinProx is not a replacement for existing IWMS or ERP systems. Thanks to APIs and webhooks, WinProx works alongside them.",
-        "intro": "WinProx is built so other software can use the same data, issues, tasks and unit checks as WinProx itself. Admin and docs live under Settings → API. Desktop Sign in with Microsoft is not an API link: other software uses tokens, not SSO. Leave, TOIL and Other requests have time.absence.* events (no write REST API in this slice).",
+        "intro": "WinProx is built so other software can use the same data, issues, tasks and unit checks as WinProx itself. WinProx sets up the connection for you. The documentation is on this page. Desktop Sign in with Microsoft is not an API link: other software uses tokens, not SSO. Leave, TOIL and Other requests have time.absence.* events (no write REST API in this slice).",
         "footer_left": "WinProx · info@winprox.app · API & Webhooks (Corporate)",
         "footer_right": "See also: Features and capabilities · Technical fact sheet",
         "left": [
@@ -668,7 +668,7 @@
                 "title": "What this is not",
                 "items": [
                     "Not every action is available via the API. Some parts are intentionally read-only or support only specific actions. That keeps integrations safe and manageable.",
-                    "You manage webhooks in the app, not via the API.",
+                    "WinProx sets up webhooks, not via the API.",
                     "A generic inbound webhook endpoint for arbitrary external systems is not a product feature yet (IoT and Stripe have their own paths).",
                     "API & outbound webhooks: Corporate (trial API on request)."
                 ]
@@ -720,7 +720,7 @@
                 "badge_mod": "corp",
                 "body": "WinProx sends an HTTP POST to a URL you provide whenever something happens.",
                 "items": [
-                    "**Setup:** Settings → API → Webhooks (URL + which events). The secret is shown once — store it safely.",
+                    "**Setup:** WinProx sets the address and the events. The secret is shown once — store it safely.",
                     "**Proof of origin:** each message has an HMAC signature (verifiable with your secret).",
                     "**Reliability:** if delivery fails, WinProx retries (with increasing delay). Deliveries appear in a log.",
                     "**Other events include:** issue created / approved / status changed · task created / started / completed · Time (incl. CIAO presence) · GPS · ESG · reservations · test button · unit check recorded. With email confirmation: **issue created** only after the link. time.visit.started / time.visit.ended."
@@ -742,7 +742,7 @@
                     "Custom software",
                     "IoT platforms"
                 ],
-                "emphasis": "Have an existing IT landscape? We are happy to explore how WinProx fits. Contact: info@winprox.app · Documentation: Settings → API → Docs"
+                "emphasis": "Have an existing IT landscape? We are happy to explore how WinProx fits. Contact: info@winprox.app · The documentation is on this page."
             }
         ]
     }

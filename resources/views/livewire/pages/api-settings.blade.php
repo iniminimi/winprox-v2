@@ -54,6 +54,7 @@
                 <div class="wp-data-row" wire:key="token-{{ $token->id }}">
                     <div>
                         <p class="wp-text-body">{{ $token->name }}</p>
+                        <p class="wp-muted">{{ __('settings.api.token_account', ['name' => $token->tokenable->name ?? '—']) }}</p>
                         <p class="wp-muted">{{ implode(', ', $token->abilities ?? ['*']) }}</p>
                     </div>
                     <button type="button" class="btn btn--ghost btn--sm" wire:click="revokeToken({{ $token->id }})">

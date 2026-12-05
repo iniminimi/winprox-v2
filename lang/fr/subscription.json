@@ -19,6 +19,7 @@
     "activate_plan": "Choisir cette formule",
     "current_plan": "Formule actuelle",
     "corporate_locked": "Cette organisation est en Corporate. Seul WinProx peut changer la formule.",
+    "api_via_winprox": "WinProx règle les liaisons avec d'autres logiciels. Écrivez à info@winprox.app.",
     "admin_required": "Seul un administrateur peut choisir un abonnement. Contactez l'administrateur de votre organisation.",
     "activated": "Vous avez choisi :plan. Votre abonnement est actif pour la période configurée.",
     "facility_not_included": "Signalements, tâches et calendrier nécessitent WinProx Facility ou Corporate. Mettez à niveau votre formule.",

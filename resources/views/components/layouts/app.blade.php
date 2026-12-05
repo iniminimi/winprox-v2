@@ -83,7 +83,7 @@
             ...($showSettingsNav ? [
                 ['route' => 'settings.index', 'active' => 'settings.index', 'icon' => 'settings', 'label' => 'common.nav.settings'],
             ] : []),
-            ...($showTenantAdminNav && ($activeTenant?->hasApiAccess() ?? false) ? [
+            ...($authUser?->can('viewAny', \App\Models\WebhookEndpoint::class) ? [
                 ['route' => 'settings.api', 'active' => 'settings.api', 'icon' => 'api', 'label' => 'settings.api.nav'],
             ] : []),
             ...($showTenantAdminNav ? [
@@ -817,7 +817,7 @@
                                                 <span>{{ __('common.nav.settings') }}</span>
                                             </a>
                                         @endif
-                                        @if ($showTenantAdminNav && ($activeTenant?->hasApiAccess() ?? false))
+                                        @if ($authUser?->can('viewAny', \App\Models\WebhookEndpoint::class))
                                             <a href="{{ route('settings.api') }}"
                                                class="wp-nav-link wp-nav-link--sub {{ request()->routeIs('settings.api') ? 'is-active' : '' }}"
                                                @click="nav = false">

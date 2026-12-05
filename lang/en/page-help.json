@@ -1083,7 +1083,7 @@
                 },
                 {
                     "label": "Corporate",
-                    "text": "Corporate is for larger organisations or organisations that need extra options.<br><br>This plan is available from about 100 licences, but can also make sense when you need API or webhooks.<br><br>Depending on your agreement, the following can be included:<br>• Time.<br>• IoT.<br>• ESG.<br>• API and webhooks.<br><br>The price and the number of licences are agreed with you. Documents are limited to 500. Units are unlimited.<br><br>Is your organisation on Corporate? Then you cannot switch to another plan yourself from this screen. Only a Superuser can do that.<br><br>Here you do see the number of licences agreed for your organisation.<br><br>More information or a proposal? Contact us at info@winprox.app."
+                    "text": "Corporate is for larger organisations or organisations that need extra options.<br><br>This plan is available from about 100 licences, but can also make sense when you need API or webhooks.<br><br>Depending on your agreement, the following can be included:<br>• Time.<br>• IoT.<br>• ESG.<br>• API and webhooks.<br><br>The price and the number of licences are agreed with you. Documents are limited to 500. Units are unlimited.<br><br>Is your organisation on Corporate? Then you cannot switch to another plan yourself from this screen. Only a Superuser can do that.<br><br>Here you do see the number of licences agreed for your organisation.<br><br>WinProx sets up an API token and webhooks for an integration.<br><br>More information or a proposal? Contact us at info@winprox.app."
                 },
                 {
                     "label": "CIAO (NSSO)",
@@ -1626,7 +1626,7 @@
                 },
                 {
                     "label": "External integration",
-                    "text": "Readings can also arrive automatically via an API connection (Settings → API). This is optional — most organisations collect data through the unit QR portal."
+                    "text": "Readings can also arrive automatically via an API connection. WinProx sets that up via info@winprox.app. This is optional — most organisations collect data through the unit QR portal."
                 }
             ]
         },
@@ -2121,7 +2121,7 @@
                 },
                 {
                     "label": "API & webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update ability). Each new reading fires webhook unit.measurement.recorded. Manage under Settings → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update ability). Each new reading fires webhook unit.measurement.recorded. WinProx sets up that connection.",
                     "requires_api": true
                 }
             ]
@@ -2151,7 +2151,7 @@
                 },
                 {
                     "label": "API & webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update ability). Each new reading fires webhook unit.measurement.recorded. Manage under Settings → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update ability). Each new reading fires webhook unit.measurement.recorded. WinProx sets up that connection.",
                     "requires_api": true
                 }
             ]
@@ -2185,7 +2185,7 @@
                 },
                 {
                     "label": "API & webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update ability). Each new reading fires webhook unit.measurement.recorded. Manage under Settings → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update ability). Each new reading fires webhook unit.measurement.recorded. WinProx sets up that connection.",
                     "requires_api": true
                 }
             ]

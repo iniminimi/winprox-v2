@@ -3,6 +3,8 @@
 namespace App\Livewire\Pages;
 
 use App\Actions\Api\ParseMarkdownAction;
+use App\Models\WebhookEndpoint;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Response;
 use Livewire\Attributes\Layout;
@@ -14,15 +16,21 @@ use ZipArchive;
 #[Title('WinProx')]
 class ApiDocumentation extends Component
 {
+    use AuthorizesRequests;
+
     public string $current = 'README';
 
     public function mount(string $file = 'README'): void
     {
+        $this->authorize('viewAny', WebhookEndpoint::class);
+
         $this->current = $file;
     }
 
     public function download()
     {
+        $this->authorize('viewAny', WebhookEndpoint::class);
+
         $docsPath = base_path('docs/api');
         $zipPath = storage_path('app/api-docs.zip');
         

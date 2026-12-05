@@ -364,7 +364,7 @@ return [
         ],
         [
             'patterns' => ['api', 'webhook', 'token', 'integratie'],
-            'page' => 'settings.api',
+            'page' => 'subscription',
         ],
         [
             'patterns' => ['gegevens wissen', 'data wissen', 'abonnement opzeg', 'cancel subscription'],

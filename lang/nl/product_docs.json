@@ -328,7 +328,7 @@
                 "title": "API en webhooks",
                 "body": "De API en de webhooks laten andere software gegevens met WinProx uitwisselen. Een API haalt gegevens op of stuurt ze door. Een webhook stuurt zelf een bericht zodra er iets gebeurt.",
                 "items": [
-                    "Tokens en uitgaande webhooks stelt u in via Instellingen → API.",
+                    "WinProx stelt de sleutels en uitgaande webhooks voor u in. Mail daarvoor naar info@winprox.app.",
                     "De technische details staan in de fiches API & Webhooks en Technische fiche."
                 ],
                 "badge": "Corporate",
@@ -618,7 +618,7 @@
         "label": "API & Webhooks",
         "tagline": "Integreer WinProx met je bestaande software via API's en webhooks.",
         "highlight": "WinProx is geen vervanger van bestaande IWMS- of ERP-systemen. Dankzij API's en webhooks werkt WinProx er net mee samen.",
-        "intro": "WinProx is gebouwd zodat andere software dezelfde gegevens, meldingen, taken en unit checks kan gebruiken als WinProx zelf. Beheer en documentatie staan onder Instellingen → API. Desktop Inloggen met Microsoft is geen API-koppeling: andere software gebruikt tokens, niet SSO. Verlof-, recup- en Andere-aanvragen hebben events time.absence.* (geen REST-schrijf-API in deze slice).",
+        "intro": "WinProx is gebouwd zodat andere software dezelfde gegevens, meldingen, taken en unit checks kan gebruiken als WinProx zelf. WinProx stelt de koppeling voor u in. De documentatie staat op deze pagina. Desktop Inloggen met Microsoft is geen API-koppeling: andere software gebruikt tokens, niet SSO. Verlof-, recup- en Andere-aanvragen hebben events time.absence.* (geen REST-schrijf-API in deze slice).",
         "footer_left": "WinProx · info@winprox.app · API & Webhooks (Corporate)",
         "footer_right": "Zie ook: Functies en mogelijkheden · Technische fiche",
         "left": [
@@ -668,7 +668,7 @@
                 "title": "Wat dit níet is",
                 "items": [
                     "Niet elke actie is via de API beschikbaar. Sommige onderdelen zijn bewust alleen leesbaar of ondersteunen enkel specifieke acties. Zo blijft de integratie veilig en beheersbaar.",
-                    "Webhooks beheer je in de app, niet via de API.",
+                    "Webhooks stelt WinProx in, niet via de API.",
                     "Een generiek “inkomend webhook-adres” voor willekeurige externe systemen is nog geen productfunctie (IoT en Stripe hebben hun eigen paden).",
                     "API & uitgaande webhooks: Corporate (proef-API op verzoek).",
                     "een unitmeting registreren (POST /units/{unit}/measurements);"
@@ -721,7 +721,7 @@
                 "badge_mod": "corp",
                 "body": "WinProx doet een HTTP POST naar een URL die jij opgeeft, zodra iets gebeurt.",
                 "items": [
-                    "**Instellen:** Instellingen → API → Webhooks (URL + welke events). Secret één keer tonen — bewaar die veilig.",
+                    "**Instellen:** WinProx zet het adres en de gebeurtenissen. Het geheim wordt één keer getoond — bewaar dat veilig.",
                     "**Bewijs van herkomst:** elk bericht heeft een HMAC-handtekening (controleerbaar met jouw secret).",
                     "**Betrouwbaarheid:** mislukt het? WinProx probeert opnieuw (met oplopende pauze). Leveringen zie je in een log.",
                     "**Andere events o.a.:** melding aangemaakt / goedgekeurd / status gewijzigd · taak aangemaakt / gestart / afgerond · Time (incl. CIAO presence) · GPS · ESG · reserveringen · testknop · unit check geregistreerd. Bij e-mailbevestiging: **melding aangemaakt** pas na de link. time.visit.started / time.visit.ended."
@@ -743,7 +743,7 @@
                     "Eigen software",
                     "IoT-platformen"
                 ],
-                "emphasis": "Heb je een bestaande IT-omgeving? Dan bekijken we graag samen hoe WinProx daarin past. Contact: info@winprox.app · Documentatie: Instellingen → API → Docs"
+                "emphasis": "Heb je een bestaande IT-omgeving? Dan bekijken we graag samen hoe WinProx daarin past. Contact: info@winprox.app · De documentatie staat op deze pagina."
             }
         ]
     }

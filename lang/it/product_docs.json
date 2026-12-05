@@ -328,7 +328,7 @@
                 "title": "API e webhook",
                 "body": "L’API e i webhook permettono ad altro software di scambiare dati con WinProx. Un’API legge dati o li invia. Un webhook manda da solo un messaggio appena succede qualcosa.",
                 "items": [
-                    "Token e webhook in uscita si impostano in Impostazioni → API.",
+                    "WinProx imposta le chiavi e i webhook in uscita. Scrivete a info@winprox.app.",
                     "Il dettaglio tecnico sta nelle schede API & Webhooks e Scheda tecnica."
                 ],
                 "badge": "Corporate",
@@ -618,7 +618,7 @@
         "label": "API & Webhooks",
         "tagline": "Integra WinProx con il tuo software esistente tramite API e webhook.",
         "highlight": "WinProx non sostituisce i sistemi IWMS o ERP esistenti. Grazie ad API e webhook, WinProx lavora insieme a loro.",
-        "intro": "WinProx è pensato perché altri software usino gli stessi dati, segnalazioni, compiti e controlli unità di WinProx. Gestione e docs sono in Impostazioni → API. Accedi con Microsoft sul desktop non è un collegamento API: gli altri software usano token, non SSO. Le richieste di ferie, recupero o Altro hanno eventi time.absence.* (niente API REST di scrittura in questa slice).",
+        "intro": "WinProx è pensato perché altri software usino gli stessi dati, segnalazioni, compiti e controlli unità di WinProx. WinProx imposta il collegamento. La documentazione è in questa pagina. Accedi con Microsoft sul desktop non è un collegamento API: gli altri software usano token, non SSO. Le richieste di ferie, recupero o Altro hanno eventi time.absence.* (niente API REST di scrittura in questa slice).",
         "footer_left": "WinProx · info@winprox.app · API & Webhooks (Corporate)",
         "footer_right": "Vedi anche: Funzioni e possibilità · Scheda tecnica",
         "left": [
@@ -667,7 +667,7 @@
                 "title": "Cosa non è",
                 "items": [
                     "Non ogni azione è disponibile via API. Alcune parti sono di sola lettura o supportano solo azioni specifiche. Così l’integrazione resta sicura e gestibile.",
-                    "I webhook si gestiscono nell’app, non via API.",
+                    "I webhook li imposta WinProx, non via API.",
                     "Un webhook in ingresso generico per sistemi esterni arbitrari non è ancora una funzione di prodotto (IoT e Stripe hanno percorsi propri).",
                     "API e webhook in uscita: Corporate (API di prova su richiesta)."
                 ]
@@ -719,7 +719,7 @@
                 "badge_mod": "corp",
                 "body": "WinProx invia un HTTP POST a un URL che indichi quando succede qualcosa.",
                 "items": [
-                    "**Configurazione:** Impostazioni → API → Webhook (URL + eventi). Il secret viene mostrato una volta — conservalo in sicurezza.",
+                    "**Configurazione:** WinProx indica l'indirizzo e gli eventi. Il secret viene mostrato una volta — conservalo in sicurezza.",
                     "**Prova di origine:** ogni messaggio ha una firma HMAC (verificabile con il tuo secret).",
                     "**Affidabilità:** se fallisce, WinProx riprova (con pausa crescente). Le consegne appaiono in un registro.",
                     "**Altri eventi es.:** segnalazione creata / approvata / stato modificato · compito creato / avviato / completato · Time (incl. presenza CIAO) · GPS · ESG · prenotazioni · pulsante di test · controllo unità registrato. Con conferma e-mail: **segnalazione creata** solo dopo il link. time.visit.started / time.visit.ended."
@@ -741,7 +741,7 @@
                     "Software proprietario",
                     "Piattaforme IoT"
                 ],
-                "emphasis": "Hai già un ambiente IT? Esploriamo volentieri insieme come inserire WinProx. Contatto: info@winprox.app · Documentazione: Impostazioni → API → Docs"
+                "emphasis": "Hai già un ambiente IT? Esploriamo volentieri insieme come inserire WinProx. Contatto: info@winprox.app · La documentazione è in questa pagina."
             }
         ]
     }

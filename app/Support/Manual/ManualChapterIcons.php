@@ -41,7 +41,6 @@ final class ManualChapterIcons
         'time.clock_points' => 'map-pin',
         'photo-album' => 'document',
         'settings' => 'settings',
-        'settings.api' => 'api',
         'subscription' => 'subscription',
         'activity' => 'document',
         'statuses.admin-portal' => 'dashboard',

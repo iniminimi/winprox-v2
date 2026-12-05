@@ -1083,7 +1083,7 @@
                 },
                 {
                     "label": "Corporate",
-                    "text": "Corporate is bedoeld voor grotere organisaties of organisaties die extra mogelijkheden nodig hebben.<br><br>Deze formule is beschikbaar vanaf ongeveer 100 licenties, maar kan ook interessant zijn wanneer u API of webhooks nodig hebt.<br><br>Afhankelijk van uw afspraken kunnen de volgende onderdelen inbegrepen zijn:<br>• Time.<br>• IoT.<br>• ESG.<br>• API en webhooks.<br><br>De prijs en het aantal licenties worden samen met u vastgelegd. Documenten zijn beperkt tot 500. Units zijn onbeperkt.<br><br>Gebruikt uw organisatie Corporate? Dan kunt u niet zelf overschakelen naar een andere formule via dit scherm. Dat kan alleen een Superuser.<br><br>U ziet hier wel het aantal licenties dat voor uw organisatie werd afgesproken.<br><br>Meer informatie of een voorstel aanvragen? Contacteer ons via info@winprox.app."
+                    "text": "Corporate is bedoeld voor grotere organisaties of organisaties die extra mogelijkheden nodig hebben.<br><br>Deze formule is beschikbaar vanaf ongeveer 100 licenties, maar kan ook interessant zijn wanneer u API of webhooks nodig hebt.<br><br>Afhankelijk van uw afspraken kunnen de volgende onderdelen inbegrepen zijn:<br>• Time.<br>• IoT.<br>• ESG.<br>• API en webhooks.<br><br>De prijs en het aantal licenties worden samen met u vastgelegd. Documenten zijn beperkt tot 500. Units zijn onbeperkt.<br><br>Gebruikt uw organisatie Corporate? Dan kunt u niet zelf overschakelen naar een andere formule via dit scherm. Dat kan alleen een Superuser.<br><br>U ziet hier wel het aantal licenties dat voor uw organisatie werd afgesproken.<br><br>Een API-token en webhooks voor een integratie stelt WinProx voor u in.<br><br>Meer informatie of een voorstel aanvragen? Contacteer ons via info@winprox.app."
                 },
                 {
                     "label": "CIAO (RSZ)",
@@ -1626,7 +1626,7 @@
                 },
                 {
                     "label": "Externe koppeling",
-                    "text": "Metingen kunnen ook automatisch binnenkomen via een API-koppeling (Instellingen → API). Dat is optioneel — de meeste organisaties verzamelen gegevens via het unit-QR-portaal."
+                    "text": "Metingen kunnen ook automatisch binnenkomen via een API-koppeling. Dat regelt WinProx via info@winprox.app. Dat is optioneel — de meeste organisaties verzamelen gegevens via het unit-QR-portaal."
                 }
             ]
         },
@@ -2121,7 +2121,7 @@
                 },
                 {
                     "label": "API & webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (ability units:update). Elke nieuwe meting triggert webhook unit.measurement.recorded. Beheer onder Instellingen → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (ability units:update). Elke nieuwe meting triggert webhook unit.measurement.recorded. Die koppeling stelt WinProx in.",
                     "requires_api": true
                 }
             ]
@@ -2151,7 +2151,7 @@
                 },
                 {
                     "label": "API & webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (ability units:update). Elke nieuwe meting triggert webhook unit.measurement.recorded. Beheer onder Instellingen → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (ability units:update). Elke nieuwe meting triggert webhook unit.measurement.recorded. Die koppeling stelt WinProx in.",
                     "requires_api": true
                 }
             ]
@@ -2185,7 +2185,7 @@
                 },
                 {
                     "label": "API & webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (ability units:update). Elke nieuwe meting triggert webhook unit.measurement.recorded. Beheer onder Instellingen → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (ability units:update). Elke nieuwe meting triggert webhook unit.measurement.recorded. Die koppeling stelt WinProx in.",
                     "requires_api": true
                 }
             ]

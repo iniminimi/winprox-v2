@@ -186,6 +186,8 @@
         "token_create": "Créer un jeton",
         "token_revoke": "Révoquer",
         "token_created": "Nouveau jeton (affiché une fois) :",
+        "token_account": "Compte : :name",
+        "token_no_admin": "Cette organisation n'a pas d'administrateur actif. Créez-en un d'abord.",
         "tokens_empty": "Aucun jeton pour l'instant.",
         "webhooks_heading": "Points de terminaison webhook",
         "endpoint_url_invalid": "Cette URL n’est pas autorisée comme destination de webhook. Utilisez une URL http(s) publique.",

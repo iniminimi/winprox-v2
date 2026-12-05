@@ -112,6 +112,9 @@
                         <li>{{ __('subscription.status_module_time') }}</li>
                     @endif
                 </ul>
+                @if ($tenant->hasApiAccess() && auth()->user()?->can('manageSubscription', $tenant) && ! auth()->user()?->can('viewAny', \App\Models\WebhookEndpoint::class))
+                    <p class="wp-muted">{{ __('subscription.api_via_winprox') }}</p>
+                @endif
                 @if (! in_array($billingStatus, ['paid', 'grace'], true))
                     <p class="wp-muted">{{ __($checkmateMode ? 'subscription.checkmate_page.pricing_intro' : 'subscription.pricing_intro') }}</p>
                 @endif

@@ -186,6 +186,8 @@
         "token_create": "Create token",
         "token_revoke": "Revoke",
         "token_created": "New token (shown once):",
+        "token_account": "Account: :name",
+        "token_no_admin": "This organisation has no active administrator. Create one first.",
         "tokens_empty": "No tokens yet.",
         "webhooks_heading": "Webhook endpoints",
         "endpoint_url_invalid": "This URL is not allowed as a webhook destination. Use a public http(s) URL.",

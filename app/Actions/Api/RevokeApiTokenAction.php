@@ -10,9 +10,17 @@ class RevokeApiTokenAction
 {
     public function __construct(private AuditRecorder $audit) {}
 
-    public function handle(User $user, int $tokenId, ?int $actorUserId = null): void
+    public function handle(int $tenantId, int $tokenId, int $actorUserId): void
     {
-        $token = $user->tokens()->whereKey($tokenId)->first();
+        $token = PersonalAccessToken::query()
+            ->whereKey($tokenId)
+            ->where('tokenable_type', (new User)->getMorphClass())
+            ->whereIn(
+                'tokenable_id',
+                User::query()->where('tenant_id', $tenantId)->select('id'),
+            )
+            ->first();
+
         if (! $token instanceof PersonalAccessToken) {
             return;
         }
@@ -22,8 +30,8 @@ class RevokeApiTokenAction
         $token->delete();
 
         $this->audit->record(
-            userId: $actorUserId ?? $user->id,
-            tenantId: (int) $user->tenant_id,
+            userId: $actorUserId,
+            tenantId: $tenantId,
             action: 'api_token.revoked',
             modelType: PersonalAccessToken::class,
             modelId: $id,

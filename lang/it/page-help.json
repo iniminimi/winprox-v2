@@ -1083,7 +1083,7 @@
                 },
                 {
                     "label": "Corporate",
-                    "text": "Corporate è pensato per organizzazioni più grandi o che necessitano di opzioni extra.<br><br>Questa formula è disponibile da circa 100 licenze, ma può interessare anche se servono API o webhook.<br><br>A seconda degli accordi possono essere inclusi:<br>• Time.<br>• IoT.<br>• ESG.<br>• API e webhook.<br><br>Prezzo e numero di licenze vengono definiti con voi. I documenti sono limitati a 500. Le units sono illimitate.<br><br>La vostra organizzazione usa Corporate? Allora non potete passare da soli a un’altra formula da questa schermata. Può farlo solo un Superuser.<br><br>Qui vedete comunque il numero di licenze concordato per la vostra organizzazione.<br><br>Maggiori informazioni o una proposta? Contattateci a info@winprox.app."
+                    "text": "Corporate è pensato per organizzazioni più grandi o che necessitano di opzioni extra.<br><br>Questa formula è disponibile da circa 100 licenze, ma può interessare anche se servono API o webhook.<br><br>A seconda degli accordi possono essere inclusi:<br>• Time.<br>• IoT.<br>• ESG.<br>• API e webhook.<br><br>Prezzo e numero di licenze vengono definiti con voi. I documenti sono limitati a 500. Le units sono illimitate.<br><br>La vostra organizzazione usa Corporate? Allora non potete passare da soli a un’altra formula da questa schermata. Può farlo solo un Superuser.<br><br>Qui vedete comunque il numero di licenze concordato per la vostra organizzazione.<br><br>WinProx imposta il token API e i webhook per un'integrazione.<br><br>Maggiori informazioni o una proposta? Contattateci a info@winprox.app."
                 },
                 {
                     "label": "CIAO (previdenza sociale)",
@@ -1626,7 +1626,7 @@
                 },
                 {
                     "label": "Collegamento esterno",
-                    "text": "Le misurazioni possono arrivare anche automaticamente via API (Impostazioni → API). È facoltativo — la maggior parte delle organizzazioni raccoglie i dati tramite il portale QR unità."
+                    "text": "Le misurazioni possono arrivare anche automaticamente via API. Lo imposta WinProx tramite info@winprox.app. È facoltativo — la maggior parte delle organizzazioni raccoglie i dati tramite il portale QR unità."
                 }
             ]
         },
@@ -2121,7 +2121,7 @@
                 },
                 {
                     "label": "API e webhook",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Ogni misurazione attiva unit.measurement.recorded. Gestione in Impostazioni → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Ogni misurazione attiva unit.measurement.recorded. Quel collegamento lo imposta WinProx.",
                     "requires_api": true
                 }
             ]
@@ -2151,7 +2151,7 @@
                 },
                 {
                     "label": "API e webhook",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Ogni misurazione attiva unit.measurement.recorded. Gestione in Impostazioni → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Ogni misurazione attiva unit.measurement.recorded. Quel collegamento lo imposta WinProx.",
                     "requires_api": true
                 }
             ]
@@ -2185,7 +2185,7 @@
                 },
                 {
                     "label": "API e webhook",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Ogni misurazione attiva unit.measurement.recorded. Gestione in Impostazioni → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Ogni misurazione attiva unit.measurement.recorded. Quel collegamento lo imposta WinProx.",
                     "requires_api": true
                 }
             ]

@@ -7,16 +7,25 @@ use App\Actions\Tasks\UpdateTaskStatusAction;
 use App\Enums\TaskStatus;
 use App\Events\Issues\IssueApproved;
 use App\Events\Tasks\TaskStarted;
+use App\Actions\Api\CreateApiTokenAction;
+use App\Actions\Api\RevokeApiTokenAction;
+use App\Livewire\Pages\ApiSettings;
 use App\Models\InternalTeam;
 use App\Models\Issue;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\WebhookEndpoint;
+use App\Support\Platform\SupportTenantContext;
 use App\Support\Tenancy;
+use Laravel\Sanctum\PersonalAccessToken;
+use Livewire\Livewire;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 
-afterEach(fn () => Tenancy::forget());
+afterEach(function () {
+    Tenancy::forget();
+    SupportTenantContext::stop();
+});
 
 it('weigert API zonder token', function () {
     $this->getJson('/api/v1/issues')->assertUnauthorized();
@@ -199,4 +208,135 @@ it('logt failed delivery correct bij permanente fout', function () {
 
     // Verify delivery model has required fields for failure logging
     expect($delivery->getFillable())->toContain('status', 'error', 'attempts');
+});
+
+it('verbergt API-beheer voor de organisatiebeheerder', function () {
+    $tenant = Tenant::factory()->create([
+        'billing_plan' => 'corporate',
+        'billing_active_until' => now()->addMonth(),
+        'trial_ends_at' => now()->subDay(),
+    ]);
+    $admin = User::factory()->admin()->for($tenant)->create();
+
+    $this->actingAs($admin)
+        ->get(route('settings.api'))
+        ->assertForbidden();
+
+    $this->actingAs($admin)
+        ->get(route('settings.api.docs'))
+        ->assertForbidden();
+
+    $this->actingAs($admin)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertDontSee(route('settings.api'), false);
+
+    $this->actingAs($admin)
+        ->get(route('subscription.index'))
+        ->assertOk()
+        ->assertSee(__('subscription.api_via_winprox'));
+});
+
+it('laat de superuser API-beheer alleen in support van een corporate organisatie', function () {
+    $tenant = Tenant::factory()->create([
+        'billing_plan' => 'corporate',
+        'billing_active_until' => now()->addMonth(),
+        'trial_ends_at' => now()->subDay(),
+    ]);
+    $admin = User::factory()->admin()->for($tenant)->create();
+    $superuser = User::factory()->superuser()->create();
+
+    $this->actingAs($superuser)
+        ->get(route('settings.api'))
+        ->assertRedirect(route('platform.tenants'));
+
+    $plain = Tenant::factory()->create([
+        'billing_plan' => 'winprox_5',
+        'billing_active_until' => now()->addMonth(),
+        'trial_ends_at' => now()->subDay(),
+    ]);
+
+    $this->actingAs($superuser)
+        ->withSession([SupportTenantContext::SESSION_KEY => $plain->id])
+        ->get(route('settings.api'))
+        ->assertForbidden();
+
+    $this->actingAs($superuser)
+        ->withSession([SupportTenantContext::SESSION_KEY => $tenant->id])
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee(route('settings.api'), false);
+
+    $this->actingAs($superuser)
+        ->withSession([SupportTenantContext::SESSION_KEY => $tenant->id])
+        ->get(route('settings.api'))
+        ->assertOk()
+        ->assertSee(__('settings.api.tokens_heading'));
+
+    $this->actingAs($superuser)
+        ->withSession([SupportTenantContext::SESSION_KEY => $tenant->id])
+        ->get(route('settings.api.docs'))
+        ->assertOk();
+
+    $this->actingAs($superuser)
+        ->withSession([SupportTenantContext::SESSION_KEY => $tenant->id])
+        ->get(route('subscription.index'))
+        ->assertOk()
+        ->assertDontSee(__('subscription.api_via_winprox'));
+
+    SupportTenantContext::start($tenant->id);
+    Tenancy::actAs($tenant->id);
+
+    Livewire::actingAs($superuser)
+        ->test(ApiSettings::class)
+        ->set('newTokenName', 'koppeling')
+        ->set('tokenAbilities', ['issues:read'])
+        ->call('createToken')
+        ->assertHasNoErrors();
+
+    $token = PersonalAccessToken::query()->where('name', 'koppeling')->first();
+    expect($token)->not->toBeNull()
+        ->and((int) $token->tokenable_id)->toBe($admin->id)
+        ->and((int) $token->tokenable_id)->not->toBe($superuser->id);
+});
+
+it('hangt een nieuwe API-sleutel aan de oudste beheerder en weigert een andere organisatie', function () {
+    $tenant = Tenant::factory()->create([
+        'billing_plan' => 'corporate',
+        'billing_active_until' => now()->addMonth(),
+        'trial_ends_at' => now()->subDay(),
+    ]);
+    $older = User::factory()->admin()->for($tenant)->create();
+    User::factory()->admin()->for($tenant)->create();
+    $superuser = User::factory()->superuser()->create();
+
+    $plain = app(CreateApiTokenAction::class)->handle($tenant->id, 'koppeling', ['issues:read'], $superuser->id);
+
+    expect(PersonalAccessToken::query()->where('tokenable_id', $older->id)->where('name', 'koppeling')->exists())->toBeTrue();
+
+    $this->withToken($plain)
+        ->getJson('/api/v1/issues')
+        ->assertOk();
+
+    $other = Tenant::factory()->create([
+        'billing_plan' => 'corporate',
+        'billing_active_until' => now()->addMonth(),
+        'trial_ends_at' => now()->subDay(),
+    ]);
+    $otherAdmin = User::factory()->admin()->for($other)->create();
+    app(CreateApiTokenAction::class)->handle($other->id, 'andere', ['issues:read'], $otherAdmin->id);
+    $otherId = (int) PersonalAccessToken::query()->where('name', 'andere')->value('id');
+
+    app(RevokeApiTokenAction::class)->handle($tenant->id, $otherId, $superuser->id);
+
+    expect(PersonalAccessToken::query()->whereKey($otherId)->exists())->toBeTrue();
+
+    $withoutAdmin = Tenant::factory()->create([
+        'billing_plan' => 'corporate',
+        'billing_active_until' => now()->addMonth(),
+        'trial_ends_at' => now()->subDay(),
+    ]);
+
+    expect(fn () => app(CreateApiTokenAction::class)->handle($withoutAdmin->id, 'geen', [], $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'api_token_no_admin');
 });

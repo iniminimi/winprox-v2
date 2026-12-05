@@ -1083,7 +1083,7 @@
                 },
                 {
                     "label": "Corporate",
-                    "text": "Corporate ist für größere Organisationen oder Organisationen mit zusätzlichem Bedarf gedacht.<br><br>Diese Formel ist ab etwa 100 Lizenzen verfügbar, kann aber auch sinnvoll sein, wenn Sie API oder Webhooks brauchen.<br><br>Je nach Vereinbarung können folgende Teile enthalten sein:<br>• Time.<br>• IoT.<br>• ESG.<br>• API und Webhooks.<br><br>Preis und Anzahl der Lizenzen werden mit Ihnen festgelegt. Dokumente sind auf 500 begrenzt. Units sind unbegrenzt.<br><br>Nutzt Ihre Organisation Corporate? Dann können Sie auf diesem Bildschirm nicht selbst zu einer anderen Formel wechseln. Das kann nur ein Superuser.<br><br>Hier sehen Sie die für Ihre Organisation vereinbarte Anzahl Lizenzen.<br><br>Mehr Informationen oder ein Angebot? Kontaktieren Sie uns unter info@winprox.app."
+                    "text": "Corporate ist für größere Organisationen oder Organisationen mit zusätzlichem Bedarf gedacht.<br><br>Diese Formel ist ab etwa 100 Lizenzen verfügbar, kann aber auch sinnvoll sein, wenn Sie API oder Webhooks brauchen.<br><br>Je nach Vereinbarung können folgende Teile enthalten sein:<br>• Time.<br>• IoT.<br>• ESG.<br>• API und Webhooks.<br><br>Preis und Anzahl der Lizenzen werden mit Ihnen festgelegt. Dokumente sind auf 500 begrenzt. Units sind unbegrenzt.<br><br>Nutzt Ihre Organisation Corporate? Dann können Sie auf diesem Bildschirm nicht selbst zu einer anderen Formel wechseln. Das kann nur ein Superuser.<br><br>Hier sehen Sie die für Ihre Organisation vereinbarte Anzahl Lizenzen.<br><br>Ein API-Token und Webhooks für eine Integration richtet WinProx für Sie ein.<br><br>Mehr Informationen oder ein Angebot? Kontaktieren Sie uns unter info@winprox.app."
                 },
                 {
                     "label": "CIAO (LSS)",
@@ -1626,7 +1626,7 @@
                 },
                 {
                     "label": "Externe Anbindung",
-                    "text": "Messungen können auch automatisch per API eintreffen (Einstellungen → API). Das ist optional — die meisten Organisationen erfassen Daten über das Unit-QR-Portal."
+                    "text": "Messungen können auch automatisch per API eintreffen. Das richtet WinProx über info@winprox.app ein. Das ist optional — die meisten Organisationen erfassen Daten über das Unit-QR-Portal."
                 }
             ]
         },
@@ -2121,7 +2121,7 @@
                 },
                 {
                     "label": "API & Webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Jede Messung löst unit.measurement.recorded aus. Verwaltung unter Einstellungen → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Jede Messung löst unit.measurement.recorded aus. Diese Verknüpfung richtet WinProx ein.",
                     "requires_api": true
                 }
             ]
@@ -2151,7 +2151,7 @@
                 },
                 {
                     "label": "API & Webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Jede Messung löst unit.measurement.recorded aus. Verwaltung unter Einstellungen → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Jede Messung löst unit.measurement.recorded aus. Diese Verknüpfung richtet WinProx ein.",
                     "requires_api": true
                 }
             ]
@@ -2185,7 +2185,7 @@
                 },
                 {
                     "label": "API & Webhooks",
-                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Jede Messung löst unit.measurement.recorded aus. Verwaltung unter Einstellungen → API.",
+                    "text": "Corporate: POST /api/v1/units/{unit}/measurements (units:update). Jede Messung löst unit.measurement.recorded aus. Diese Verknüpfung richtet WinProx ein.",
                     "requires_api": true
                 }
             ]

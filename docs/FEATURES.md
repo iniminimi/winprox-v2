@@ -1853,6 +1853,9 @@ Bron: `Subscription.php`, `subscription.blade.php`, `Tenant.php`, `config/billin
   Superuser zet `billing_plan=corporate` + `billing_units_cap` via Platform → Organisaties
   (zelfde plan-kiezer). Op dat scherm heet het getal **licenties**. Zolang de tenant op Corporate zit, kan die zelf geen andere
   formule kiezen, ook niet via Stripe. Alleen een Superuser wijzigt het plan.
+  **API & webhooks:** het scherm staat alleen voor de superuser in de supportweergave van die organisatie.
+  De beheerder ziet het menu-item niet. Op Abonnement staat dat WinProx de koppeling regelt (`info@winprox.app`).
+  Een nieuwe sleutel hangt aan de oudste actieve beheerder van die organisatie, zodat de API op die tenant blijft.
   De status op Abonnement toont het afgesproken aantal licenties (`billing_units_cap`).
   Dat getal is de seatlimiet (collega's + uitvoerders). Documenten zijn beperkt tot 500.
   Units, locaties en foto's zijn onbeperkt.

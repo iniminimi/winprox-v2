@@ -43,7 +43,6 @@ final class ManualChapters
         'time.clock_display',
         'photo-album',
         'settings',
-        'settings.api',
         'subscription',
         'activity',
     ];
