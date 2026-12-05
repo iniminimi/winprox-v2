@@ -263,7 +263,8 @@
         "rollout_start": {
             "tonight": "Cette nuit, à partir du :date",
             "scheduled": "À une heure précise : :date",
-            "immediate": "Immédiatement, à partir du :date"
+            "immediate": "Immédiatement, à partir du :date",
+            "device": "Mise à jour immédiate, demandée le :date"
         },
         "rollout_stop": "Arrêter le déploiement",
         "rollout_stopped": "Déploiement arrêté.",
@@ -306,8 +307,14 @@
             "ota_changes_missing": "La signature n'indique pas ce qui a changé. Signez à nouveau avec la dernière version de sign_release.py.",
             "ota_changes_invalid": "Le texte « Ce qui a changé » n'est pas signé valablement.",
             "ota_not_pending": "Cette version a déjà été approuvée ou refusée.",
-            "ota_no_test_device": "Il n'y a pas d'appareil de test pour cette variante. Cochez d'abord Appareil de test sur une pointeuse.",
-            "ota_time_past": "Cette heure est déjà passée."
+            "ota_no_test_device": "Il n’y a pas d’appareil de test pour cette variante. Cochez d’abord Appareil de test sur une pointeuse (Appareils › Modifier).",
+            "ota_time_past": "Cette heure est déjà passée.",
+            "ota_now_stopped": "Toutes les mises à jour sont arrêtées. Réactivez-les d’abord pour mettre à jour une pointeuse.",
+            "ota_now_not_capable": "Cette pointeuse ne peut pas encore recevoir de mises à jour à distance. Ce firmware s’installe d’abord une fois par USB.",
+            "ota_now_no_release": "Il n’y a pas encore de version approuvée pour cette pointeuse.",
+            "ota_now_latest": "Cette pointeuse utilise déjà la dernière version approuvée (:version).",
+            "ota_now_requested": "La mise à jour vers :version est demandée. La pointeuse la récupère lors de son prochain contact.",
+            "ota_now_not_tested": "La version :version n’a encore réussi sur aucun appareil de test. Mettez d’abord un appareil de test à jour ; ensuite cette pointeuse pourra suivre."
         },
         "no_releases": "Aucune version chargée pour l'instant.",
         "release_status": {
@@ -349,8 +356,6 @@
         "window_hint": "Pour une pointeuse sans courant la nuit. Laisser vide = la fenêtre de nuit habituelle.",
         "window_own": "Fenêtre propre : :from–:until",
         "window_default": "Fenêtre : nuit habituelle",
-        "window_edit": "Modifier la fenêtre",
-        "window_saved": "Fenêtre de :serial enregistrée.",
         "settings_title": "Paramètres",
         "batch_size": "Pointeuses par groupe (actuellement :size)",
         "batch_size_saved": "Taille de groupe enregistrée.",
@@ -368,6 +373,29 @@
         "reminder_pending": "Un nouveau fichier de flash est prêt : :release.",
         "reminder_stopped": "Le déploiement de :release a été arrêté automatiquement.",
         "reminder_button": "Vers Appareils",
-        "version_word": "version"
+        "version_word": "version",
+        "rollout_device": "Une pointeuse : :serial. Pas un déploiement par groupe.",
+        "count": {
+            "latest": ":count sur la dernière version",
+            "waiting": ":count en attente",
+            "returned": ":count revenues en arrière",
+            "test": ":count appareils de test"
+        },
+        "show_all": "Afficher toutes les pointeuses",
+        "search": "Rechercher",
+        "search_placeholder": "Numéro de série, MAC ou organisation",
+        "hide_list": "Fermer la liste",
+        "now_button": "Mettre à jour maintenant vers :version",
+        "now_confirm": "Mettre à jour la pointeuse :serial vers la version :version maintenant ? Elle récupère la mise à jour lors de son prochain contact, dans quelques minutes.",
+        "now_requested": ":serial reçoit la version :version lors de son prochain contact, dans quelques minutes.",
+        "now_hint": "La pointeuse récupère la mise à jour lors de son prochain contact, aussi en journée. Pas pendant un pointage. En cas d’échec, elle revient d’elle-même à la version précédente.",
+        "now_blocked": {
+            "stopped": "Toutes les mises à jour sont arrêtées. Réactivez-les d’abord pour mettre à jour une pointeuse.",
+            "not_capable": "Cette pointeuse ne peut pas encore recevoir de mises à jour à distance. Ce firmware s’installe d’abord une fois par USB.",
+            "no_release": "Il n’y a pas encore de version approuvée pour cette pointeuse.",
+            "latest": "Cette pointeuse utilise déjà la dernière version approuvée (:version).",
+            "requested": "La mise à jour vers :version est demandée. La pointeuse la récupère lors de son prochain contact.",
+            "not_tested": "La version :version n’a encore réussi sur aucun appareil de test. Mettez d’abord un appareil de test à jour ; ensuite cette pointeuse pourra suivre."
+        }
     }
 }

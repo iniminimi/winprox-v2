@@ -24,6 +24,7 @@ use Carbon\CarbonInterface;
  *   Onmiddellijk: eerst ~10 minuten wachten na fase 1, daarna om de paar minuten een groep.
  * Met de noodrem aan of een gestopte uitrol komt er geen nieuwe groep bij.
  * Oude uitrollen zonder mode (met de hand gekozen toestellen) blijven zoals ze zijn.
+ * "Nu bijwerken" (één prikklok, mode device) is geen groepsuitrol: die heeft geen fasen.
  */
 final class AdvanceFirmwareRolloutsAction
 {
@@ -42,6 +43,7 @@ final class AdvanceFirmwareRolloutsAction
         $rollouts = FirmwareRollout::query()
             ->where('status', FirmwareRolloutStatus::Active->value)
             ->whereNotNull('mode')
+            ->where('mode', '!=', FirmwareRolloutMode::Device->value)
             ->where('starts_at', '<=', $now)
             ->with('release')
             ->get();
@@ -66,8 +68,12 @@ final class AdvanceFirmwareRolloutsAction
 
     private function testPhaseHealthy(FirmwareRollout $rollout): bool
     {
+        // Een testtoestel dat met "Nu bijwerken" dezelfde versie kreeg, telt ook mee.
         $devices = HardwareDevice::query()
-            ->where('ota_rollout_id', $rollout->id)
+            ->where(fn ($q) => $q->where('ota_rollout_id', $rollout->id)
+                ->orWhereIn('ota_rollout_id', FirmwareRollout::query()->select('id')
+                    ->where('firmware_release_id', $rollout->firmware_release_id)
+                    ->where('mode', FirmwareRolloutMode::Device->value)))
             ->where('is_test_device', true)
             ->get(['id', 'firmware_version', 'ota_state', 'last_ping_at']);
         if ($devices->isEmpty()) {
@@ -115,7 +121,12 @@ final class AdvanceFirmwareRolloutsAction
             ->where('is_test_device', false)
             ->where('ota_variant', $release->variant->value)
             ->where('ota_slot', 'like', 'ota%')
-            ->where(fn ($q) => $q->whereNull('ota_rollout_id')->orWhere('ota_rollout_id', '!=', $rollout->id))
+            // Niet in deze uitrol en niet midden in een "Nu bijwerken".
+            ->where(fn ($q) => $q->whereNull('ota_rollout_id')->orWhere(fn ($q) => $q
+                ->where('ota_rollout_id', '!=', $rollout->id)
+                ->whereNotIn('ota_rollout_id', FirmwareRollout::query()->select('id')
+                    ->where('mode', FirmwareRolloutMode::Device->value)
+                    ->where('status', FirmwareRolloutStatus::Active->value))))
             ->where(fn ($q) => $q->whereNull('firmware_version')->orWhere('firmware_version', '!=', $release->version))
             ->orderBy('id')
             ->limit($size)

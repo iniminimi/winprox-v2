@@ -32,7 +32,7 @@ final class OtaSchedule
 
     /**
      * Venster in de ping voor één prikklok:
-     * Onmiddellijk → hele dag; eigen venster van de prikklok (geen stroom 's nachts);
+     * Onmiddellijk of Nu bijwerken (één prikklok) → hele dag; eigen venster van de prikklok (geen stroom 's nachts);
      * Op een tijdstip → dat uur + 3 u; anders het nachtvenster.
      *
      * @return array{from: string, until: string}
@@ -40,6 +40,11 @@ final class OtaSchedule
     public static function windowFor(?HardwareDevice $device, ?FirmwareRollout $rollout): array
     {
         if ($rollout?->mode === FirmwareRolloutMode::Immediate && $rollout->isActive()) {
+            return self::ALL_DAY;
+        }
+        // "Nu bijwerken" voor één prikklok: niet wachten op de nacht, tot ze de versie draait.
+        if ($rollout?->mode === FirmwareRolloutMode::Device && $rollout->isActive()
+            && $device !== null && $device->firmware_version !== $rollout->release?->version) {
             return self::ALL_DAY;
         }
         if ($device !== null && self::validTime($device->ota_window_from) && self::validTime($device->ota_window_until)) {

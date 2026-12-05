@@ -190,7 +190,8 @@
         "firmware.upload_key_created": "Upload-Schlüssel für Stempeluhr-Versionen erstellt",
         "firmware.upload_key_revoked": "Upload-Schlüssel für Stempeluhr-Versionen widerrufen",
         "firmware.batch_size_changed": "Gruppengröße für Updates geändert",
-        "hardware_device.ota_settings_updated": "Testgerät oder Zeitfenster einer Stempeluhr geändert"
+        "hardware_device.ota_settings_updated": "Testgerät oder Zeitfenster einer Stempeluhr geändert",
+        "firmware.device_update_now": "Zeiterfassungsgerät sofort aktualisiert (Jetzt aktualisieren)"
     },
     "context_ref_field": ":field #:id",
     "page": {

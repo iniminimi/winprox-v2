@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\FirmwareRolloutStatus;
 use App\Enums\HardwareDeviceCondition;
 use App\Enums\HardwareDeviceStatus;
 use App\Enums\HardwareDeviceType;
+use App\Enums\OtaDeviceFilter;
 use App\Enums\OtaDeviceState;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -127,6 +130,39 @@ class HardwareDevice extends Model
     public function otaCapable(): bool
     {
         return $this->ota_variant !== null && str_starts_with((string) $this->ota_slot, 'ota_');
+    }
+
+    /** Prikklokken die firmware voor updates op afstand draaien (gekende variant). */
+    public function scopeOtaClocks(Builder $query): void
+    {
+        $query->where('type', HardwareDeviceType::ClockDisplay->value)->whereNotNull('ota_variant');
+    }
+
+    /**
+     * Filter van de tellers op "Updates op afstand".
+     *
+     * @param  array<string, string>  $latestVersions  variant => nieuwste goedgekeurde versie
+     */
+    public function scopeOtaFilter(Builder $query, OtaDeviceFilter $filter, array $latestVersions): void
+    {
+        match ($filter) {
+            OtaDeviceFilter::Latest => $latestVersions === []
+                ? $query->whereRaw('1 = 0')
+                : $query->where(function (Builder $q) use ($latestVersions): void {
+                    foreach ($latestVersions as $variant => $version) {
+                        $q->orWhere(fn (Builder $v) => $v->where('ota_variant', $variant)->where('firmware_version', $version));
+                    }
+                }),
+            OtaDeviceFilter::Waiting => $query->where('ota_state', OtaDeviceState::Waiting->value)
+                ->whereHas('otaRollout', fn (Builder $r) => $r->where('status', FirmwareRolloutStatus::Active->value)),
+            OtaDeviceFilter::Returned => $query->whereIn('ota_state', [
+                OtaDeviceState::RolledBack->value,
+                OtaDeviceState::Failed->value,
+                OtaDeviceState::RollbackDone->value,
+            ]),
+            OtaDeviceFilter::Test => $query->where('is_test_device', true),
+            OtaDeviceFilter::All => $query,
+        };
     }
 
     public function events(): HasMany

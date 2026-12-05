@@ -190,7 +190,8 @@
         "firmware.upload_key_created": "Clé de chargement des versions de pointeuse créée",
         "firmware.upload_key_revoked": "Clé de chargement des versions de pointeuse révoquée",
         "firmware.batch_size_changed": "Taille de groupe des mises à jour modifiée",
-        "hardware_device.ota_settings_updated": "Appareil de test ou fenêtre d'une pointeuse modifié"
+        "hardware_device.ota_settings_updated": "Appareil de test ou fenêtre d'une pointeuse modifié",
+        "firmware.device_update_now": "Pointeuse mise à jour immédiatement (Mettre à jour maintenant)"
     },
     "context_ref_field": ":field #:id",
     "page": {

@@ -190,7 +190,8 @@
         "firmware.upload_key_created": "Upload key for time clock versions created",
         "firmware.upload_key_revoked": "Upload key for time clock versions revoked",
         "firmware.batch_size_changed": "Group size for updates changed",
-        "hardware_device.ota_settings_updated": "Test device or time window of a time clock changed"
+        "hardware_device.ota_settings_updated": "Test device or time window of a time clock changed",
+        "firmware.device_update_now": "Time clock updated right away (Update now)"
     },
     "context_ref_field": ":field #:id",
     "page": {

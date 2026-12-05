@@ -263,7 +263,8 @@
         "rollout_start": {
             "tonight": "Heute Nacht, ab :date",
             "scheduled": "Zu einem Zeitpunkt: :date",
-            "immediate": "Sofort, ab :date"
+            "immediate": "Sofort, ab :date",
+            "device": "Jetzt aktualisieren, angefordert am :date"
         },
         "rollout_stop": "Rollout stoppen",
         "rollout_stopped": "Rollout gestoppt.",
@@ -306,8 +307,14 @@
             "ota_changes_missing": "In der Signatur steht nicht, was sich geändert hat. Signieren Sie erneut mit der neuesten sign_release.py.",
             "ota_changes_invalid": "Der Text „Was hat sich geändert“ ist nicht gültig signiert.",
             "ota_not_pending": "Diese Version wurde bereits freigegeben oder abgelehnt.",
-            "ota_no_test_device": "Es gibt kein Testgerät für diese Variante. Haken Sie zuerst bei einer Stempeluhr Testgerät an.",
-            "ota_time_past": "Dieser Zeitpunkt ist bereits vorbei."
+            "ota_no_test_device": "Für diese Variante gibt es kein Testgerät. Haken Sie zuerst bei einem Gerät Testgerät an (Geräte › Bearbeiten).",
+            "ota_time_past": "Dieser Zeitpunkt ist bereits vorbei.",
+            "ota_now_stopped": "Alle Updates sind gestoppt. Schalten Sie sie zuerst wieder ein, um ein Gerät zu aktualisieren.",
+            "ota_now_not_capable": "Dieses Gerät kann noch keine Updates aus der Ferne erhalten. Diese Firmware kommt zuerst einmal per USB drauf.",
+            "ota_now_no_release": "Für dieses Gerät gibt es noch keine freigegebene Version.",
+            "ota_now_latest": "Dieses Gerät läuft bereits mit der neuesten freigegebenen Version (:version).",
+            "ota_now_requested": "Das Update auf :version ist angefordert. Das Gerät holt es bei seiner nächsten Meldung.",
+            "ota_now_not_tested": "Version :version war noch auf keinem Testgerät erfolgreich. Aktualisieren Sie zuerst ein Testgerät; danach kann dieses Gerät folgen."
         },
         "no_releases": "Noch keine Versionen hochgeladen.",
         "release_status": {
@@ -349,8 +356,6 @@
         "window_hint": "Für eine Stempeluhr, die nachts keinen Strom hat. Leer lassen = das normale Nachtfenster.",
         "window_own": "Eigenes Zeitfenster: :from–:until",
         "window_default": "Zeitfenster: normale Nacht",
-        "window_edit": "Zeitfenster ändern",
-        "window_saved": "Zeitfenster von :serial gespeichert.",
         "settings_title": "Einstellungen",
         "batch_size": "Stempeluhren pro Gruppe (jetzt :size)",
         "batch_size_saved": "Gruppengröße gespeichert.",
@@ -368,6 +373,29 @@
         "reminder_pending": "Eine neue Flash-Datei steht bereit: :release.",
         "reminder_stopped": "Die Verteilung von :release wurde automatisch gestoppt.",
         "reminder_button": "Zu Geräte",
-        "version_word": "Version"
+        "version_word": "Version",
+        "rollout_device": "Ein Zeiterfassungsgerät: :serial. Keine Gruppenverteilung.",
+        "count": {
+            "latest": ":count auf der neuesten Version",
+            "waiting": ":count wartend",
+            "returned": ":count zurückgekehrt",
+            "test": ":count Testgeräte"
+        },
+        "show_all": "Alle Zeiterfassungsgeräte anzeigen",
+        "search": "Suchen",
+        "search_placeholder": "Seriennummer, MAC oder Organisation",
+        "hide_list": "Liste schließen",
+        "now_button": "Jetzt auf :version aktualisieren",
+        "now_confirm": "Zeiterfassungsgerät :serial jetzt auf Version :version aktualisieren? Es holt das Update bei seiner nächsten Meldung, innerhalb weniger Minuten.",
+        "now_requested": ":serial erhält Version :version bei seiner nächsten Meldung, innerhalb weniger Minuten.",
+        "now_hint": "Das Gerät holt das Update bei seiner nächsten Meldung, auch tagsüber. Nicht während jemand stempelt. Klappt es nicht, kehrt es von selbst zur vorherigen Version zurück.",
+        "now_blocked": {
+            "stopped": "Alle Updates sind gestoppt. Schalten Sie sie zuerst wieder ein, um ein Gerät zu aktualisieren.",
+            "not_capable": "Dieses Gerät kann noch keine Updates aus der Ferne erhalten. Diese Firmware kommt zuerst einmal per USB drauf.",
+            "no_release": "Für dieses Gerät gibt es noch keine freigegebene Version.",
+            "latest": "Dieses Gerät läuft bereits mit der neuesten freigegebenen Version (:version).",
+            "requested": "Das Update auf :version ist angefordert. Das Gerät holt es bei seiner nächsten Meldung.",
+            "not_tested": "Version :version war noch auf keinem Testgerät erfolgreich. Aktualisieren Sie zuerst ein Testgerät; danach kann dieses Gerät folgen."
+        }
     }
 }

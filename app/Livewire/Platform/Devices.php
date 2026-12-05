@@ -24,10 +24,14 @@ use App\Actions\Ops\ResolveHardwareDevicePlacementsAction;
 use App\Actions\Ops\ResolveScreenCameraPlacesAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\UpdateHardwareDeviceAction;
+use App\Actions\Ota\ResolveFirmwareNowAction;
+use App\Actions\Ota\UpdateDeviceFirmwareNowAction;
+use App\Actions\Ota\UpdateDeviceOtaSettingsAction;
 use App\Data\Ops\AssignHardwareDeviceTenantData;
 use App\Data\Ops\BindHardwareDeviceMacData;
 use App\Data\Ops\RegisterHardwareDeviceData;
 use App\Data\Ops\UpdateHardwareDeviceData;
+use App\Data\Ota\DeviceOtaSettingsData;
 use App\Enums\HardwareDeviceCondition;
 use App\Enums\HardwareDeviceStatus;
 use App\Enums\HardwareDeviceType;
@@ -36,6 +40,8 @@ use App\Http\Requests\Ops\BindHardwareDeviceMacRequest;
 use App\Http\Requests\Ops\FlashUsbClockRequest;
 use App\Http\Requests\Ops\RegisterHardwareDeviceRequest;
 use App\Http\Requests\Ops\UpdateHardwareDeviceRequest;
+use App\Http\Requests\Ota\UpdateDeviceFirmwareNowRequest;
+use App\Http\Requests\Ota\UpdateDeviceOtaSettingsRequest;
 use App\Models\CameraCardFile;
 use App\Models\HardwareDevice;
 use App\Models\OpsPortal;
@@ -117,6 +123,15 @@ class Devices extends Component
     public bool $editMacCorrecting = false;
 
     public string $editTenantId = '';
+
+    /** Updates op afstand (alleen prikklok): testtoestel en eigen tijdvenster. */
+    public bool $editIsClock = false;
+
+    public bool $editIsTestDevice = false;
+
+    public string $editWindowFrom = '';
+
+    public string $editWindowUntil = '';
 
     public ?string $flashMessage = null;
 
@@ -517,6 +532,33 @@ class Devices extends Component
         $this->wifiPassword = '';
         $this->wifiPasswordSet = $device->wifi_password !== null && $device->wifi_password !== '';
         $this->editingCamera = $device->type === HardwareDeviceType::Camera;
+        $this->editIsClock = $device->type === HardwareDeviceType::ClockDisplay;
+        $this->editIsTestDevice = (bool) $device->is_test_device;
+        $this->editWindowFrom = (string) ($device->ota_window_from ?? '');
+        $this->editWindowUntil = (string) ($device->ota_window_until ?? '');
+    }
+
+    /** "Nu bijwerken naar <versie>": in de lijst en bij Bewerken. */
+    public function updateFirmwareNow(int $deviceId, UpdateDeviceFirmwareNowAction $updateNow): void
+    {
+        validator(['device_id' => $deviceId], UpdateDeviceFirmwareNowRequest::ruleSet())->validate();
+        $device = HardwareDevice::query()->findOrFail($deviceId);
+        $this->authorize('otaUpdateNow', $device);
+
+        try {
+            $rollout = $updateNow->handle($device, (int) auth()->id());
+        } catch (InvalidArgumentException $e) {
+            $this->flashMessage = __('ops.ota.errors.'.$e->getMessage());
+            $this->flashType = 'error';
+
+            return;
+        }
+
+        $this->flashMessage = __('ops.ota.now_requested', [
+            'serial' => $device->serial_number,
+            'version' => $rollout->release?->version,
+        ]);
+        $this->flashType = 'success';
     }
 
     public function startMacCorrection(): void
@@ -540,6 +582,7 @@ class Devices extends Component
         BindHardwareDeviceMacAction $bindMac,
         AssignHardwareDeviceTenantAction $assignTenant,
         CorrectHardwareDeviceMacAction $correctMac,
+        UpdateDeviceOtaSettingsAction $otaSettings,
     ): void {
         if ($this->editDeviceId === null) {
             return;
@@ -565,6 +608,27 @@ class Devices extends Component
             'editMac' => ['nullable', 'string', 'max:64'],
             'editTenantId' => ['nullable', 'integer', 'exists:tenants,id'],
         ]);
+        $otaRules = UpdateDeviceOtaSettingsRequest::ruleSet();
+        $otaInput = [
+            'is_test_device' => $this->editIsTestDevice,
+            'window_from' => $this->editWindowFrom !== '' ? $this->editWindowFrom : null,
+            'window_until' => $this->editWindowUntil !== '' ? $this->editWindowUntil : null,
+        ];
+        $otaChanged = $device->type === HardwareDeviceType::ClockDisplay && (
+            $otaInput['is_test_device'] !== (bool) $device->is_test_device
+            || $otaInput['window_from'] !== $device->ota_window_from
+            || $otaInput['window_until'] !== $device->ota_window_until);
+        if ($otaChanged) {
+            $this->authorize('otaSettings', $device);
+            $this->validate([
+                'editIsTestDevice' => $otaRules['is_test_device'],
+                'editWindowFrom' => ['nullable', 'required_with:editWindowUntil', 'date_format:H:i'],
+                'editWindowUntil' => ['nullable', 'required_with:editWindowFrom', 'date_format:H:i', 'different:editWindowFrom'],
+            ], [], [
+                'editWindowFrom' => __('ops.ota.window_from'),
+                'editWindowUntil' => __('ops.ota.window_until'),
+            ]);
+        }
 
         try {
             $update->handle(
@@ -606,6 +670,10 @@ class Devices extends Component
                 ]),
                 (int) $user->id,
             );
+
+            if ($otaChanged) {
+                $otaSettings->handle($device, DeviceOtaSettingsData::fromValidated($otaInput), (int) $user->id);
+            }
         } catch (InvalidArgumentException $e) {
             $key = str_starts_with($e->getMessage(), 'mac_') ? 'editMac' : 'editTenantId';
             $this->addError($key, __('ops.errors.'.$e->getMessage()));
@@ -625,6 +693,7 @@ class Devices extends Component
         ListCameraPhotoUsageAction $photoUsage,
         ResolveScreenCameraPlacesAction $screenPlaces,
         ListBoxCameraAssignOptionsAction $assignOptions,
+        ResolveFirmwareNowAction $resolveNow,
     ) {
         $statusEnum = $this->status !== '' ? HardwareDeviceStatus::tryFrom($this->status) : null;
         $typeEnum = $this->type !== '' ? HardwareDeviceType::tryFrom($this->type) : null;
@@ -692,8 +761,17 @@ class Devices extends Component
             ];
         }
 
+        // "Nu bijwerken": vaste queries voor de hele pagina (geen N+1).
+        $clocks = $devices->getCollection()->filter(fn (HardwareDevice $d): bool => $d->type === HardwareDeviceType::ClockDisplay);
+        if ($editDevice !== null && $editDevice->type === HardwareDeviceType::ClockDisplay && ! $clocks->contains('id', $editDevice->id)) {
+            $clocks->push($editDevice->load('otaRollout'));
+        }
+        $updateNow = $resolveNow->handle($clocks);
+
         return view('livewire.platform.devices', [
             'devices' => $devices,
+            'updateNow' => $updateNow,
+            'editSerial' => (string) ($editDevice?->serial_number ?? ''),
             'screenCameras' => $screenPlaces->handle($devices->getCollection()),
             'assign' => $assign,
             'placements' => $placements->handle($devices->getCollection()),

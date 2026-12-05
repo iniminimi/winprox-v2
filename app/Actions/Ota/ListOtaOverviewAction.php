@@ -6,24 +6,26 @@ namespace App\Actions\Ota;
 
 use App\Enums\FirmwareReleaseStatus;
 use App\Enums\FirmwareRolloutStatus;
-use App\Enums\HardwareDeviceType;
+use App\Enums\OtaDeviceFilter;
 use App\Enums\OtaDeviceState;
 use App\Models\FirmwareRelease;
 use App\Models\FirmwareRollout;
 use App\Models\HardwareDevice;
 use App\Models\PlatformOtaSetting;
-use App\Support\Ota\OtaSchedule;
 use Illuminate\Support\Collection;
 use Laravel\Sanctum\PersonalAccessToken;
 
 /**
  * Overzicht voor "Updates op afstand": noodrem, groepsgrootte, uploadsleutel, versies
- * (met status), uitrollen met fase en tellers, en de prikklokken die OTA-firmware draaien
- * (met "wacht al N nachten"). Toestellen zonder recente ping (offline) tellen niet mee
- * in de tellers van een uitrol.
+ * (met status), uitrollen met fase en tellers, en de tellers van de prikklokken
+ * (nieuwste versie, wachten, teruggekeerd, testtoestellen; geteld in de database).
+ * De lijst van prikklokken zelf komt op vraag uit ListOtaDevicesAction.
+ * Toestellen zonder recente ping (offline) tellen niet mee in de tellers van een uitrol.
  */
 final class ListOtaOverviewAction
 {
+    public function __construct(private ListLatestApprovedFirmwareAction $latest) {}
+
     /**
      * @return array{
      *     stopped: bool,
@@ -31,8 +33,7 @@ final class ListOtaOverviewAction
      *     uploadKeys: Collection<int, PersonalAccessToken>,
      *     releases: Collection<int, FirmwareRelease>,
      *     rollouts: list<array{rollout: FirmwareRollout, updated: int, waiting: int, problems: int, offline: int, tests: int, testsOk: int}>,
-     *     devices: Collection<int, HardwareDevice>,
-     *     nights: array<int, int>
+     *     counts: array<string, int>
      * }
      */
     public function handle(): array
@@ -44,18 +45,15 @@ final class ListOtaOverviewAction
             ->limit(20)
             ->get();
 
-        $devices = HardwareDevice::query()
-            ->where('type', HardwareDeviceType::ClockDisplay->value)
-            ->whereNotNull('ota_variant')
-            ->with(['tenant:id,name', 'otaRollout.release'])
-            ->orderByDesc('is_test_device')
-            ->orderBy('serial_number')
-            ->limit(200)
-            ->get();
+        $latest = array_map(fn (FirmwareRelease $r): string => $r->version, $this->latest->handle());
+        $counts = [];
+        foreach (OtaDeviceFilter::counters() as $filter) {
+            $counts[$filter->value] = HardwareDevice::query()->otaClocks()->otaFilter($filter, $latest)->count();
+        }
 
         $rollouts = FirmwareRollout::query()
             ->with('release')
-            ->with(['devices' => fn ($q) => $q->select(['id', 'ota_rollout_id', 'ota_state', 'firmware_version', 'last_ping_at', 'is_test_device'])])
+            ->with(['devices' => fn ($q) => $q->select(['id', 'serial_number', 'ota_rollout_id', 'ota_state', 'firmware_version', 'last_ping_at', 'is_test_device'])])
             ->orderByRaw('case when status = ? then 0 else 1 end', [FirmwareRolloutStatus::Active->value])
             ->latest('id')
             ->limit(10)
@@ -78,18 +76,6 @@ final class ListOtaOverviewAction
             })
             ->all();
 
-        // "Wacht al N nachten": de update staat klaar, maar de prikklok draait ze nog niet.
-        $now = now();
-        $nights = [];
-        foreach ($devices as $device) {
-            $rollout = $device->otaRollout;
-            if ($rollout === null || ! $rollout->isActive() || $device->firmware_version === $rollout->release?->version) {
-                continue;
-            }
-            $from = OtaSchedule::windowFor($device, $rollout)['from'];
-            $nights[$device->id] = OtaSchedule::nightsWaiting($device->ota_offered_at, $now, $from);
-        }
-
         return [
             'stopped' => PlatformOtaSetting::updatesStopped(),
             'batchSize' => PlatformOtaSetting::batchSize(),
@@ -100,8 +86,7 @@ final class ListOtaOverviewAction
                 ->get(['id', 'tokenable_type', 'tokenable_id', 'name', 'last_used_at', 'created_at']),
             'releases' => $releases,
             'rollouts' => $rollouts,
-            'devices' => $devices,
-            'nights' => $nights,
+            'counts' => $counts,
         ];
     }
 }

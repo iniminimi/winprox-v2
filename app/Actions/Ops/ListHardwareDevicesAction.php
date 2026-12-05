@@ -24,7 +24,7 @@ final class ListHardwareDevicesAction
         int $perPage = 25,
     ): LengthAwarePaginator {
         $query = HardwareDevice::query()
-            ->with(['tenant:id,name', 'clockPoint:id,name,tenant_id'])
+            ->with(['tenant:id,name', 'clockPoint:id,name,tenant_id', 'otaRollout'])
             ->orderByDesc('sn_scanned_at')
             ->orderByDesc('id');
 

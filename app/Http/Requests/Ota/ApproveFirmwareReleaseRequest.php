@@ -25,7 +25,7 @@ class ApproveFirmwareReleaseRequest extends FormRequest
     public static function ruleSet(): array
     {
         return [
-            'mode' => ['required', Rule::enum(FirmwareRolloutMode::class)],
+            'mode' => ['required', Rule::enum(FirmwareRolloutMode::class)->only(FirmwareRolloutMode::approvalModes())],
             'date' => ['nullable', 'required_if:mode,'.FirmwareRolloutMode::Scheduled->value, 'date_format:Y-m-d'],
             'time' => ['nullable', 'required_if:mode,'.FirmwareRolloutMode::Scheduled->value, 'date_format:H:i'],
         ];

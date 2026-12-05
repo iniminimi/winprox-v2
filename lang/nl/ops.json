@@ -263,7 +263,8 @@
         "rollout_start": {
             "tonight": "Vannacht, vanaf :date",
             "scheduled": "Op een tijdstip: :date",
-            "immediate": "Onmiddellijk, vanaf :date"
+            "immediate": "Onmiddellijk, vanaf :date",
+            "device": "Nu bijwerken, gevraagd op :date"
         },
         "rollout_stop": "Uitrol stoppen",
         "rollout_stopped": "Uitrol gestopt.",
@@ -306,8 +307,14 @@
             "ota_changes_missing": "In de handtekening staat niet wat er veranderd is. Onderteken opnieuw met de nieuwste sign_release.py.",
             "ota_changes_invalid": "De tekst \"Wat is er veranderd\" is niet geldig ondertekend.",
             "ota_not_pending": "Deze versie werd al goedgekeurd of afgewezen.",
-            "ota_no_test_device": "Er is geen testtoestel voor deze variant. Vink eerst bij een prikklok Testtoestel aan.",
-            "ota_time_past": "Dit tijdstip is al voorbij."
+            "ota_no_test_device": "Er is geen testtoestel voor deze variant. Vink eerst bij een prikklok Testtoestel aan (Toestellen › Bewerken).",
+            "ota_time_past": "Dit tijdstip is al voorbij.",
+            "ota_now_stopped": "Alle updates zijn gestopt. Zet ze eerst weer aan om een prikklok bij te werken.",
+            "ota_now_not_capable": "Deze prikklok kan nog geen updates op afstand krijgen. Die firmware komt er eerst één keer via USB op.",
+            "ota_now_no_release": "Er is nog geen goedgekeurde versie voor deze prikklok.",
+            "ota_now_latest": "Deze prikklok draait al de nieuwste goedgekeurde versie (:version).",
+            "ota_now_requested": "Bijwerken naar :version is gevraagd. De prikklok haalt de update bij haar volgende melding.",
+            "ota_now_not_tested": "Versie :version is nog op geen enkel testtoestel gelukt. Werk eerst een testtoestel bij; daarna kan deze prikklok ook."
         },
         "no_releases": "Nog geen versies opgeladen.",
         "release_status": {
@@ -349,8 +356,6 @@
         "window_hint": "Voor een prikklok die 's nachts geen stroom heeft. Leeg laten = het gewone nachtvenster.",
         "window_own": "Eigen tijdvenster: :from–:until",
         "window_default": "Tijdvenster: gewone nacht",
-        "window_edit": "Tijdvenster wijzigen",
-        "window_saved": "Tijdvenster van :serial bewaard.",
         "settings_title": "Instellingen",
         "batch_size": "Prikklokken per groep (nu :size)",
         "batch_size_saved": "Groepsgrootte bewaard.",
@@ -368,6 +373,29 @@
         "reminder_pending": "Er staat een nieuw flashbestand klaar: :release.",
         "reminder_stopped": "De uitrol van :release is automatisch gestopt.",
         "reminder_button": "Naar Toestellen",
-        "version_word": "versie"
+        "version_word": "versie",
+        "rollout_device": "Eén prikklok: :serial. Geen groepsuitrol.",
+        "count": {
+            "latest": ":count op de nieuwste versie",
+            "waiting": ":count wachten",
+            "returned": ":count teruggekeerd",
+            "test": ":count testtoestellen"
+        },
+        "show_all": "Alle prikklokken tonen",
+        "search": "Zoeken",
+        "search_placeholder": "Serienummer, MAC of organisatie",
+        "hide_list": "Lijst sluiten",
+        "now_button": "Nu bijwerken naar :version",
+        "now_confirm": "Prikklok :serial nu bijwerken naar versie :version? Ze haalt de update bij haar volgende melding, binnen enkele minuten.",
+        "now_requested": ":serial krijgt versie :version bij haar volgende melding, binnen enkele minuten.",
+        "now_hint": "De prikklok haalt de update bij haar volgende melding, ook overdag. Niet terwijl iemand inklokt. Lukt het niet, dan keert ze vanzelf terug naar de vorige versie.",
+        "now_blocked": {
+            "stopped": "Alle updates zijn gestopt. Zet ze eerst weer aan om een prikklok bij te werken.",
+            "not_capable": "Deze prikklok kan nog geen updates op afstand krijgen. Die firmware komt er eerst één keer via USB op.",
+            "no_release": "Er is nog geen goedgekeurde versie voor deze prikklok.",
+            "latest": "Deze prikklok draait al de nieuwste goedgekeurde versie (:version).",
+            "requested": "Bijwerken naar :version is gevraagd. De prikklok haalt de update bij haar volgende melding.",
+            "not_tested": "Versie :version is nog op geen enkel testtoestel gelukt. Werk eerst een testtoestel bij; daarna kan deze prikklok ook."
+        }
     }
 }

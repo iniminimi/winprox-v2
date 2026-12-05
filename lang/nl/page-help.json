@@ -2979,9 +2979,24 @@
                     "text": "Een nieuwe versie komt vanzelf binnen. <strong>1.</strong> Na een groene toesteltest typt de technieker één opdracht die de versie ondertekent en oplaadt. <strong>2.</strong> Je krijgt een melding bovenaan en een e-mail: <em>Er staat een nieuw flashbestand klaar</em>. <strong>3.</strong> Bij <strong>Updates op afstand</strong> lees je wat er veranderd is. Klik <strong>Goedkeuren of afwijzen</strong>, kies <strong>Vannacht</strong> (standaard), <strong>Op een tijdstip</strong> of <strong>Onmiddellijk</strong> en klik <strong>Goedkeuren</strong>. Afwijzen kan met een reden. <strong>4.</strong> Eerst krijgen de prikklokken met het vinkje <em>Testtoestel</em> de update. Zijn ze allemaal gezond terug, dan volgen de klanten in kleine groepjes: één groep per nacht, of om de paar minuten bij Onmiddellijk. Een prikklok haalt de update alleen op als niemand inklokt. Werkt de nieuwe versie niet, dan keert de prikklok vanzelf terug naar de vorige versie, stopt WinProx de uitrol en krijg je een e-mail. Met <strong>Alle updates stoppen</strong> krijgt geen enkele prikklok nog een update. Met <strong>Terug naar vorige versie</strong> zet je één prikklok terug."
                 },
                 {
-                    "label": "Testtoestel, tijdvenster en uploadsleutel",
+                    "label": "Testtoestel en tijdvenster",
                     "nested": true,
-                    "text": "Vink bij een prikklok <strong>Testtoestel</strong> aan als ze een nieuwe versie eerst mag krijgen. Zonder testtoestel kan je niet goedkeuren. Heeft een prikklok 's nachts geen stroom, geef haar dan met <strong>Tijdvenster wijzigen</strong> een eigen uur. Staat er <em>Wacht al 3 nachten op de update</em>, dan heeft die prikklok de update nog niet opgehaald: kijk of ze stroom en wifi heeft. Onder <strong>Instellingen</strong> kies je hoeveel prikklokken per groep. Daar maak je ook de <strong>uploadsleutel</strong> voor de technieker. Je ziet ze maar één keer."
+                    "text": "Een <strong>testtoestel</strong> is een prikklok van WinProx zelf, niet van een klant. Ze krijgt een nieuwe versie altijd eerst. Je zet dat bij het toestel: klik op <strong>Bewerken</strong> en vink <strong>Testtoestel</strong> aan. Zonder testtoestel kan je geen versie goedkeuren. Heeft een prikklok 's nachts geen stroom, geef haar daar ook een eigen uur bij <strong>Van</strong> en <strong>Tot</strong>."
+                },
+                {
+                    "label": "Eén prikklok meteen bijwerken",
+                    "nested": true,
+                    "text": "Klik bij de prikklok op <strong>Nu bijwerken naar …</strong> (in de lijst of bij <strong>Bewerken</strong>) en bevestig. De prikklok haalt de update bij haar volgende melding, binnen enkele minuten, ook overdag. Niet terwijl iemand inklokt. Lukt het niet, dan keert ze vanzelf terug. Je krijgt de nieuwste goedgekeurde versie. Voor een prikklok van een klant moet die versie eerst op een testtoestel gelukt zijn. Zie je geen knop, dan staat eronder waarom."
+                },
+                {
+                    "label": "Alle prikklokken meteen bijwerken",
+                    "nested": true,
+                    "text": "Klik bij de nieuwe versie op <strong>Goedkeuren of afwijzen</strong>, kies <strong>Onmiddellijk</strong> en klik <strong>Goedkeuren</strong>. Eerst krijgen de testtoestellen de update. Zijn ze gezond terug, dan volgen na ongeveer 10 minuten alle prikklokken in groepjes, om de paar minuten een groep."
+                },
+                {
+                    "label": "Tellers en lijst",
+                    "nested": true,
+                    "text": "Onder de versies staan tellers: hoeveel prikklokken op de nieuwste versie staan, wachten, teruggekeerd zijn en testtoestel zijn. Klik op een teller om die prikklokken te zien. Met <strong>Alle prikklokken tonen</strong> zie je ze allemaal, 25 per pagina, met een zoekvak. Staat er <em>Wacht al 3 nachten op de update</em>, kijk dan of de prikklok stroom en wifi heeft. Onderaan, onder <strong>Instellingen</strong>, kies je hoeveel prikklokken per groep en maak je de <strong>uploadsleutel</strong> voor de technieker. Je ziet ze maar één keer."
                 },
                 {
                     "label": "Camerafoto’s per organisatie",

@@ -183,6 +183,15 @@
                                     </button>
                                 @endif
                             @endcan
+                            @php $now = $updateNow[$device->id] ?? null; @endphp
+                            @if ($now !== null && $now['reason'] === null && $now['release'])
+                                @can('otaUpdateNow', $device)
+                                    <button type="button" class="btn btn--primary btn--sm" wire:click="updateFirmwareNow({{ $device->id }})"
+                                        wire:confirm="{{ __('ops.ota.now_confirm', ['serial' => $device->serial_number, 'version' => $now['release']->version]) }}">
+                                        {{ __('ops.ota.now_button', ['version' => $now['release']->version]) }}
+                                    </button>
+                                @endcan
+                            @endif
                             @can('testCamera', $device)
                                 <button type="button" class="btn btn--surface btn--sm" wire:click="openCameraTest({{ $device->id }})">
                                     {{ __('ops.devices.camera_test') }}
@@ -347,6 +356,41 @@
                         </select>
                         @error('editTenantId') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
+                    @if ($editIsClock)
+                        {{-- Updates op afstand: testtoestel, eigen tijdvenster en één klik "Nu bijwerken". --}}
+                        @php $editNow = $updateNow[$editDeviceId] ?? null; @endphp
+                        <div class="wp-stack-tight">
+                            <p class="wp-label">{{ __('ops.ota.title') }}</p>
+                            <label class="wp-check">
+                                <input type="checkbox" wire:model="editIsTestDevice">
+                                <span>{{ __('ops.ota.test_device_label') }}</span>
+                            </label>
+                            <div class="wp-cluster wp-cluster--wrap">
+                                <div>
+                                    <label class="wp-label" for="ops-edit-win-from">{{ __('ops.ota.window_from') }}</label>
+                                    <input id="ops-edit-win-from" type="time" class="wp-input wp-input--auto" wire:model="editWindowFrom">
+                                    @error('editWindowFrom') <p class="wp-error">{{ $message }}</p> @enderror
+                                </div>
+                                <div>
+                                    <label class="wp-label" for="ops-edit-win-until">{{ __('ops.ota.window_until') }}</label>
+                                    <input id="ops-edit-win-until" type="time" class="wp-input wp-input--auto" wire:model="editWindowUntil">
+                                    @error('editWindowUntil') <p class="wp-error">{{ $message }}</p> @enderror
+                                </div>
+                            </div>
+                            <p class="wp-muted wp-text-sm">{{ __('ops.ota.window_hint') }}</p>
+                            @if ($editNow !== null && $editNow['reason'] === null && $editNow['release'])
+                                <div>
+                                    <button type="button" class="btn btn--primary btn--sm" wire:click="updateFirmwareNow({{ $editDeviceId }})"
+                                        wire:confirm="{{ __('ops.ota.now_confirm', ['serial' => $editSerial,'version' => $editNow['release']->version]) }}">
+                                        {{ __('ops.ota.now_button', ['version' => $editNow['release']->version]) }}
+                                    </button>
+                                </div>
+                                <p class="wp-muted wp-text-sm">{{ __('ops.ota.now_hint') }}</p>
+                            @elseif ($editNow !== null)
+                                <p class="wp-muted wp-text-sm">{{ __('ops.ota.now_blocked.'.$editNow['reason'], ['version' => $editNow['release']?->version ?? '—']) }}</p>
+                            @endif
+                        </div>
+                    @endif
                     <div>
                         <label class="wp-label" for="ops-edit-purchase">{{ __('ops.fields.purchase_ref') }}</label>
                         <input id="ops-edit-purchase" type="text" class="wp-input" wire:model="editPurchaseRef" autocomplete="off">

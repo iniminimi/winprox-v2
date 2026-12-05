@@ -6,6 +6,7 @@ namespace App\Livewire\Platform;
 
 use App\Actions\Ota\ApproveFirmwareReleaseAction;
 use App\Actions\Ota\CreateFirmwareUploadKeyAction;
+use App\Actions\Ota\ListOtaDevicesAction;
 use App\Actions\Ota\ListOtaOverviewAction;
 use App\Actions\Ota\RejectFirmwareReleaseAction;
 use App\Actions\Ota\RequestDeviceOtaRollbackAction;
@@ -14,29 +15,33 @@ use App\Actions\Ota\SetFirmwareBatchSizeAction;
 use App\Actions\Ota\SetFirmwareUpdatesStoppedAction;
 use App\Actions\Ota\StopFirmwareRolloutAction;
 use App\Actions\Ota\StoreFirmwareReleaseAction;
-use App\Actions\Ota\UpdateDeviceOtaSettingsAction;
+use App\Actions\Ota\UpdateDeviceFirmwareNowAction;
 use App\Data\Ota\ApproveFirmwareReleaseData;
-use App\Data\Ota\DeviceOtaSettingsData;
 use App\Data\Ota\StoreFirmwareReleaseData;
 use App\Enums\FirmwareRolloutMode;
+use App\Enums\OtaDeviceFilter;
 use App\Http\Requests\Ota\ApproveFirmwareReleaseRequest;
 use App\Http\Requests\Ota\RejectFirmwareReleaseRequest;
 use App\Http\Requests\Ota\SetFirmwareBatchSizeRequest;
 use App\Http\Requests\Ota\StoreFirmwareReleaseRequest;
-use App\Http\Requests\Ota\UpdateDeviceOtaSettingsRequest;
+use App\Http\Requests\Ota\UpdateDeviceFirmwareNowRequest;
 use App\Models\FirmwareRelease;
 use App\Models\FirmwareRollout;
 use App\Models\HardwareDevice;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-use Illuminate\Support\Arr;
 use InvalidArgumentException;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 
 /**
  * Platform > Toestellen: updates op afstand (OTA) voor prikklokken.
+ * Bovenaan noodrem en versies (wacht op goedkeuring / goedkeuren), daaronder tellers;
+ * een klik op een teller toont de gefilterde lijst (zoeken, 25 per pagina). Onderaan
+ * dichtgeklapt: groepsgrootte, uploadsleutel en met de hand opladen.
+ * Testtoestel en eigen tijdvenster staan bij Bewerken van een toestel (Devices).
  * Nieuwe versies komen via sign_release.py --upload (of dit formulier) binnen als
  * "wacht op goedkeuring"; alleen de superuser keurt goed (met tijdstip) of wijst af.
  * Dun: valideren (Form Requests) → één Action → tonen. Alleen superuser (policies).
@@ -45,6 +50,10 @@ class FirmwareUpdates extends Component
 {
     use AuthorizesRequests;
     use WithFileUploads;
+    use WithPagination;
+
+    /** Eigen paginanaam: de pagina Toestellen pagineert zelf ook. */
+    public const PAGE = 'ota';
 
     public ?TemporaryUploadedFile $firmware = null;
 
@@ -63,12 +72,10 @@ class FirmwareUpdates extends Component
 
     public ?int $batch_size = null;
 
-    /** Prikklok waarvan het tijdvenster bewerkt wordt. */
-    public ?int $windowDeviceId = null;
+    /** Lijst van prikklokken: leeg = dicht; anders een OtaDeviceFilter (teller of alle). */
+    public string $deviceFilter = '';
 
-    public ?string $window_from = null;
-
-    public ?string $window_until = null;
+    public string $deviceSearch = '';
 
     /** Nieuwe uploadsleutel: alleen één keer zichtbaar. */
     public ?string $newUploadKey = null;
@@ -212,48 +219,42 @@ class FirmwareUpdates extends Component
         $this->say(__('ops.ota.upload_key_revoked'), 'error');
     }
 
-    public function toggleTestDevice(int $deviceId, UpdateDeviceOtaSettingsAction $update): void
+    public function showDevices(string $filter): void
     {
+        $this->authorize('viewAny', FirmwareRelease::class);
+        $this->deviceFilter = (OtaDeviceFilter::tryFrom($filter) ?? OtaDeviceFilter::All)->value;
+        $this->resetPage(self::PAGE);
+    }
+
+    public function hideDevices(): void
+    {
+        $this->reset(['deviceFilter', 'deviceSearch']);
+        $this->resetPage(self::PAGE);
+    }
+
+    public function updatedDeviceSearch(): void
+    {
+        $this->resetPage(self::PAGE);
+    }
+
+    public function updateNow(int $deviceId, UpdateDeviceFirmwareNowAction $updateNow): void
+    {
+        validator(['device_id' => $deviceId], UpdateDeviceFirmwareNowRequest::ruleSet())->validate();
         $device = HardwareDevice::query()->findOrFail($deviceId);
-        $this->authorize('otaSettings', $device);
+        $this->authorize('otaUpdateNow', $device);
 
-        $update->handle($device, new DeviceOtaSettingsData(
-            isTestDevice: ! $device->is_test_device,
-            windowFrom: $device->ota_window_from,
-            windowUntil: $device->ota_window_until,
-        ), (int) auth()->id());
-    }
+        try {
+            $rollout = $updateNow->handle($device, (int) auth()->id());
+        } catch (InvalidArgumentException $e) {
+            $this->say(__('ops.ota.errors.'.$e->getMessage()), 'error');
 
-    public function editWindow(int $deviceId): void
-    {
-        $device = HardwareDevice::query()->findOrFail($deviceId);
-        $this->authorize('otaSettings', $device);
-        $this->resetErrorBag();
-        $this->windowDeviceId = $deviceId;
-        $this->window_from = $device->ota_window_from;
-        $this->window_until = $device->ota_window_until;
-    }
+            return;
+        }
 
-    public function saveWindow(UpdateDeviceOtaSettingsAction $update): void
-    {
-        $device = HardwareDevice::query()->findOrFail((int) $this->windowDeviceId);
-        $this->authorize('otaSettings', $device);
-        // Het vinkje testtoestel staat apart (toggleTestDevice); hier alleen het venster.
-        $validated = $this->validate(Arr::except(UpdateDeviceOtaSettingsRequest::ruleSet(), ['is_test_device']));
-
-        $update->handle($device, DeviceOtaSettingsData::fromValidated([
-            ...$validated,
-            'is_test_device' => $device->is_test_device,
-        ]), (int) auth()->id());
-
-        $this->reset(['windowDeviceId', 'window_from', 'window_until']);
-        $this->say(__('ops.ota.window_saved', ['serial' => $device->serial_number]));
-    }
-
-    public function cancelWindow(): void
-    {
-        $this->reset(['windowDeviceId', 'window_from', 'window_until']);
-        $this->resetErrorBag();
+        $this->say(__('ops.ota.now_requested', [
+            'serial' => $device->serial_number,
+            'version' => $rollout->release?->version,
+        ]));
     }
 
     public function rollback(int $deviceId, RequestDeviceOtaRollbackAction $rollback): void
@@ -272,9 +273,17 @@ class FirmwareUpdates extends Component
         $this->say(__('ops.ota.rollback_requested', ['serial' => $device->serial_number]));
     }
 
-    public function render(ListOtaOverviewAction $overview): View
+    public function render(ListOtaOverviewAction $overview, ListOtaDevicesAction $list): View
     {
-        return view('livewire.platform.firmware-updates', $overview->handle());
+        $filter = OtaDeviceFilter::tryFrom($this->deviceFilter);
+
+        return view('livewire.platform.firmware-updates', [
+            ...$overview->handle(),
+            'filter' => $filter,
+            ...($filter !== null
+                ? $list->handle($filter, $this->deviceSearch, self::PAGE)
+                : ['devices' => null, 'nights' => [], 'updateNow' => []]),
+        ]);
     }
 
     private function say(string $message, string $type = 'success'): void

@@ -263,7 +263,8 @@
         "rollout_start": {
             "tonight": "Esta noche, desde el :date",
             "scheduled": "A una hora concreta: :date",
-            "immediate": "Inmediatamente, desde el :date"
+            "immediate": "Inmediatamente, desde el :date",
+            "device": "Actualizar ahora, solicitado el :date"
         },
         "rollout_stop": "Detener despliegue",
         "rollout_stopped": "Despliegue detenido.",
@@ -306,8 +307,14 @@
             "ota_changes_missing": "La firma no indica qué ha cambiado. Firme de nuevo con la última versión de sign_release.py.",
             "ota_changes_invalid": "El texto «Qué ha cambiado» no está firmado válidamente.",
             "ota_not_pending": "Esta versión ya se ha aprobado o rechazado.",
-            "ota_no_test_device": "No hay ningún dispositivo de prueba para esta variante. Marque primero Dispositivo de prueba en un reloj de fichaje.",
-            "ota_time_past": "Esta hora ya ha pasado."
+            "ota_no_test_device": "No hay ningún dispositivo de prueba para esta variante. Marca primero Dispositivo de prueba en un reloj (Dispositivos › Editar).",
+            "ota_time_past": "Esta hora ya ha pasado.",
+            "ota_now_stopped": "Todas las actualizaciones están detenidas. Vuelve a activarlas primero para actualizar un reloj.",
+            "ota_now_not_capable": "Este reloj todavía no puede recibir actualizaciones a distancia. Ese firmware se instala primero una vez por USB.",
+            "ota_now_no_release": "Todavía no hay ninguna versión aprobada para este reloj.",
+            "ota_now_latest": "Este reloj ya funciona con la última versión aprobada (:version).",
+            "ota_now_requested": "Se ha solicitado la actualización a :version. El reloj la descarga en su próxima conexión.",
+            "ota_now_not_tested": "La versión :version aún no ha funcionado en ningún dispositivo de prueba. Actualiza primero un dispositivo de prueba; después este reloj podrá seguir."
         },
         "no_releases": "Todavía no hay versiones subidas.",
         "release_status": {
@@ -349,8 +356,6 @@
         "window_hint": "Para un reloj de fichaje sin corriente por la noche. Dejar vacío = la ventana nocturna normal.",
         "window_own": "Ventana propia: :from–:until",
         "window_default": "Ventana: noche normal",
-        "window_edit": "Cambiar ventana",
-        "window_saved": "Ventana de :serial guardada.",
         "settings_title": "Ajustes",
         "batch_size": "Relojes de fichaje por grupo (ahora :size)",
         "batch_size_saved": "Tamaño de grupo guardado.",
@@ -368,6 +373,29 @@
         "reminder_pending": "Hay un nuevo archivo de flasheo listo: :release.",
         "reminder_stopped": "El despliegue de :release se ha detenido automáticamente.",
         "reminder_button": "Ir a Dispositivos",
-        "version_word": "versión"
+        "version_word": "versión",
+        "rollout_device": "Un reloj de fichaje: :serial. No es un despliegue por grupos.",
+        "count": {
+            "latest": ":count en la última versión",
+            "waiting": ":count en espera",
+            "returned": ":count revertidos",
+            "test": ":count dispositivos de prueba"
+        },
+        "show_all": "Mostrar todos los relojes de fichaje",
+        "search": "Buscar",
+        "search_placeholder": "Número de serie, MAC u organización",
+        "hide_list": "Cerrar lista",
+        "now_button": "Actualizar ahora a :version",
+        "now_confirm": "¿Actualizar ahora el reloj :serial a la versión :version? Recibe la actualización en su próxima conexión, en pocos minutos.",
+        "now_requested": ":serial recibe la versión :version en su próxima conexión, en pocos minutos.",
+        "now_hint": "El reloj descarga la actualización en su próxima conexión, también de día. No mientras alguien ficha. Si falla, vuelve solo a la versión anterior.",
+        "now_blocked": {
+            "stopped": "Todas las actualizaciones están detenidas. Vuelve a activarlas primero para actualizar un reloj.",
+            "not_capable": "Este reloj todavía no puede recibir actualizaciones a distancia. Ese firmware se instala primero una vez por USB.",
+            "no_release": "Todavía no hay ninguna versión aprobada para este reloj.",
+            "latest": "Este reloj ya funciona con la última versión aprobada (:version).",
+            "requested": "Se ha solicitado la actualización a :version. El reloj la descarga en su próxima conexión.",
+            "not_tested": "La versión :version aún no ha funcionado en ningún dispositivo de prueba. Actualiza primero un dispositivo de prueba; después este reloj podrá seguir."
+        }
     }
 }

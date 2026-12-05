@@ -263,7 +263,8 @@
         "rollout_start": {
             "tonight": "Tonight, from :date",
             "scheduled": "At a set time: :date",
-            "immediate": "Immediately, from :date"
+            "immediate": "Immediately, from :date",
+            "device": "Update now, requested on :date"
         },
         "rollout_stop": "Stop rollout",
         "rollout_stopped": "Rollout stopped.",
@@ -306,8 +307,14 @@
             "ota_changes_missing": "The signature does not say what has changed. Sign again with the latest sign_release.py.",
             "ota_changes_invalid": "The text \"What has changed\" is not validly signed.",
             "ota_not_pending": "This version has already been approved or rejected.",
-            "ota_no_test_device": "There is no test device for this variant. First tick Test device on a time clock.",
-            "ota_time_past": "This time has already passed."
+            "ota_no_test_device": "There is no test device for this variant. First tick Test device on a time clock (Devices › Edit).",
+            "ota_time_past": "This time has already passed.",
+            "ota_now_stopped": "All updates are stopped. Turn them back on first to update a time clock.",
+            "ota_now_not_capable": "This time clock cannot receive remote updates yet. That firmware goes on once via USB first.",
+            "ota_now_no_release": "There is no approved version for this time clock yet.",
+            "ota_now_latest": "This time clock already runs the latest approved version (:version).",
+            "ota_now_requested": "An update to :version has been requested. The time clock fetches it at its next check-in.",
+            "ota_now_not_tested": "Version :version has not succeeded on any test device yet. Update a test device first; then this time clock can follow."
         },
         "no_releases": "No versions uploaded yet.",
         "release_status": {
@@ -349,8 +356,6 @@
         "window_hint": "For a time clock that has no power at night. Leave empty = the normal night window.",
         "window_own": "Own time window: :from–:until",
         "window_default": "Time window: normal night",
-        "window_edit": "Change time window",
-        "window_saved": "Time window of :serial saved.",
         "settings_title": "Settings",
         "batch_size": "Time clocks per group (now :size)",
         "batch_size_saved": "Group size saved.",
@@ -368,6 +373,29 @@
         "reminder_pending": "A new flash file is ready: :release.",
         "reminder_stopped": "The rollout of :release was stopped automatically.",
         "reminder_button": "Go to Devices",
-        "version_word": "version"
+        "version_word": "version",
+        "rollout_device": "One time clock: :serial. Not a group rollout.",
+        "count": {
+            "latest": ":count on the latest version",
+            "waiting": ":count waiting",
+            "returned": ":count rolled back",
+            "test": ":count test devices"
+        },
+        "show_all": "Show all time clocks",
+        "search": "Search",
+        "search_placeholder": "Serial number, MAC or organisation",
+        "hide_list": "Close list",
+        "now_button": "Update now to :version",
+        "now_confirm": "Update time clock :serial to version :version now? It fetches the update at its next check-in, within a few minutes.",
+        "now_requested": ":serial gets version :version at its next check-in, within a few minutes.",
+        "now_hint": "The time clock fetches the update at its next check-in, also during the day. Not while someone is clocking in. If it fails, it goes back to the previous version by itself.",
+        "now_blocked": {
+            "stopped": "All updates are stopped. Turn them back on first to update a time clock.",
+            "not_capable": "This time clock cannot receive remote updates yet. That firmware goes on once via USB first.",
+            "no_release": "There is no approved version for this time clock yet.",
+            "latest": "This time clock already runs the latest approved version (:version).",
+            "requested": "An update to :version has been requested. The time clock fetches it at its next check-in.",
+            "not_tested": "Version :version has not succeeded on any test device yet. Update a test device first; then this time clock can follow."
+        }
     }
 }

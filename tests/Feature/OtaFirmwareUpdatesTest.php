@@ -6,18 +6,22 @@ use App\Actions\Ops\RecordHardwareDevicePingAction;
 use App\Actions\Ota\AdvanceFirmwareRolloutsAction;
 use App\Actions\Ota\ApproveFirmwareReleaseAction;
 use App\Actions\Ota\CreateFirmwareUploadKeyAction;
+use App\Actions\Ota\ListOtaDevicesAction;
 use App\Actions\Ota\ListOtaOverviewAction;
 use App\Actions\Ota\RecordDeviceOtaReportAction;
 use App\Actions\Ota\RevokeFirmwareUploadKeysAction;
 use App\Actions\Ota\StopFirmwareRolloutAction;
 use App\Actions\Ota\StoreFirmwareReleaseAction;
+use App\Actions\Ota\UpdateDeviceFirmwareNowAction;
 use App\Data\Ota\ApproveFirmwareReleaseData;
 use App\Data\Ota\StoreFirmwareReleaseData;
 use App\Enums\FirmwareReleaseStatus;
 use App\Enums\FirmwareRolloutMode;
 use App\Enums\FirmwareRolloutStatus;
 use App\Enums\HardwareDeviceType;
+use App\Enums\OtaDeviceFilter;
 use App\Enums\OtaDeviceState;
+use App\Livewire\Platform\Devices;
 use App\Livewire\Platform\FirmwareUpdates;
 use App\Mail\FirmwareNoticeMail;
 use App\Models\AuditLog;
@@ -289,12 +293,16 @@ it('toont de knop terug naar de vorige versie alleen als er een vorige versie is
     [$device] = otaClock();
     $superuser = User::factory()->superuser()->create();
 
+    // De lijst staat dicht tot je op een teller of "Alle prikklokken tonen" klikt.
     Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertDontSee($device->serial_number)
+        ->call('showDevices', 'all')
         ->assertSee($device->serial_number)
         ->assertDontSeeHtml('wire:click="rollback('.$device->id.')"');
 
     $device->forceFill(['ota_previous_version' => 'prev111'])->save();
     Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->call('showDevices', 'all')
         ->assertSeeHtml('wire:click="rollback('.$device->id.')"');
 });
 
@@ -472,7 +480,7 @@ it('telt in het overzicht bijgewerkt, wacht, probleem en offline per uitrol', fu
 
     expect($overview['stopped'])->toBeFalse()
         ->and($overview['releases']->pluck('version')->all())->toBe(['abc1234'])
-        ->and($overview['devices'])->toHaveCount(5)
+        ->and($overview['counts'])->toBe(['latest' => 0, 'waiting' => 3, 'returned' => 1, 'test' => 0])
         ->and($overview['rollouts'])->toHaveCount(1)
         ->and($overview['rollouts'][0]['updated'])->toBe(1)
         ->and($overview['rollouts'][0]['waiting'])->toBe(1)
@@ -721,36 +729,186 @@ it('wijst een versie af met een reden', function () {
         ->and(AuditLog::where('action', 'firmware.release_rejected')->exists())->toBeTrue();
 });
 
-it('testtoestel, eigen tijdvenster en wacht al N nachten per prikklok', function () {
+it('testtoestel en eigen tijdvenster staan bij Bewerken op Toestellen; wacht al N nachten per prikklok', function () {
     $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
     [$device, $token] = otaClock();
     $superuser = User::factory()->superuser()->create();
 
-    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
-        ->call('toggleTestDevice', $device->id)
-        ->call('editWindow', $device->id)
-        ->set('window_from', '12:00')
-        ->set('window_until', '12:00')
-        ->call('saveWindow')
-        ->assertHasErrors(['window_until'])
-        ->set('window_until', '13:30')
-        ->call('saveWindow')
+    Livewire::actingAs($superuser)->test(Devices::class)
+        ->call('openEdit', $device->id)
+        ->assertSee(__('ops.ota.test_device_label'))
+        ->set('editIsTestDevice', true)
+        ->set('editWindowFrom', '12:00')
+        ->set('editWindowUntil', '12:00')
+        ->call('saveEdit')
+        ->assertHasErrors(['editWindowUntil'])
+        ->set('editWindowUntil', '13:30')
+        ->call('saveEdit')
         ->assertHasNoErrors();
 
     $device->refresh();
     expect($device->is_test_device)->toBeTrue()
         ->and($device->ota_window_from)->toBe('12:00')
-        ->and(AuditLog::where('action', 'hardware_device.ota_settings_updated')->count())->toBe(2);
+        ->and(AuditLog::where('action', 'hardware_device.ota_settings_updated')->count())->toBe(1);
     $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()
         ->assertJsonPath('ota_window.from', '12:00')
         ->assertJsonPath('ota_window.until', '13:30');
+
+    // Niets gewijzigd aan testtoestel of venster: geen extra audit.
+    Livewire::actingAs($superuser)->test(Devices::class)->call('openEdit', $device->id)->call('saveEdit')->assertHasNoErrors();
+    expect(AuditLog::where('action', 'hardware_device.ota_settings_updated')->count())->toBe(1);
 
     // Klaargezet op 5 december; na drie middagvensters: wacht al 3 nachten.
     otaRollout(otaRelease('abc1234'), $device);
     $device->forceFill(['ota_offered_at' => now()])->save();
     $this->travelTo(CarbonImmutable::parse('2026-12-08 14:00', 'Europe/Brussels'));
+    $list = app(ListOtaDevicesAction::class)->handle(OtaDeviceFilter::Waiting);
+    expect($list['nights'][$device->id])->toBe(3)
+        ->and($list['devices']->total())->toBe(1);
+});
+
+it('telt prikklokken per teller, zoekt en pagineert 25 per pagina in de database', function () {
+    $release = otaRelease('abc1234');
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    foreach (range(1, 27) as $i) {
+        otaCustomerClock(sprintf('AA00000001%02d', $i));
+    }
+    otaCustomerClock('BB0000000001', true)->forceFill(['firmware_version' => 'abc1234'])->save();
+    otaCustomerClock('BB0000000002')->forceFill(['ota_state' => OtaDeviceState::RolledBack->value])->save();
+
+    $superuser = User::factory()->superuser()->create();
     $overview = app(ListOtaOverviewAction::class)->handle();
-    expect($overview['nights'][$device->id])->toBe(3);
+    expect($overview['counts'])->toBe(['latest' => 1, 'waiting' => 0, 'returned' => 1, 'test' => 1]);
+
+    $all = app(ListOtaDevicesAction::class)->handle(OtaDeviceFilter::All);
+    expect($all['devices']->total())->toBe(29)
+        ->and($all['devices']->count())->toBe(25);
+    expect(app(ListOtaDevicesAction::class)->handle(OtaDeviceFilter::All, 'BB0000000002')['devices']->total())->toBe(1);
+
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertSee(trans_choice('ops.ota.count.latest', 1, ['count' => 1]))
+        ->call('showDevices', 'test')
+        ->assertSee('CLK-BB0000000001')
+        ->assertDontSee('CLK-AA0000000101')
+        ->call('showDevices', 'all')
+        ->set('deviceSearch', 'BB0000000002')
+        ->assertSee('CLK-BB0000000002')
+        ->assertDontSee('CLK-BB0000000001')
+        ->call('hideDevices')
+        ->assertDontSee('CLK-BB0000000002');
+});
+
+/* ---------- Eén prikklok meteen bijwerken ("Nu bijwerken") ---------- */
+
+it('nu bijwerken: knop alleen met een goedgekeurde versie die op een testtoestel lukte', function () {
+    [$device, $token] = otaClock();
+    $superuser = User::factory()->superuser()->create();
+    $page = fn () => Livewire::actingAs($superuser)->test(FirmwareUpdates::class)->call('showDevices', 'all');
+
+    // Geen goedgekeurde versie: geen knop, wel uitleg.
+    $page()->assertDontSeeHtml('wire:click="updateNow('.$device->id.')"')
+        ->assertSee(__('ops.ota.now_blocked.no_release'));
+
+    // Goedgekeurd, maar nog op geen testtoestel gelukt: geen knop voor een klanttoestel.
+    $release = otaRelease('abc1234');
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    $page()->assertDontSeeHtml('wire:click="updateNow('.$device->id.')"')
+        ->assertSee(__('ops.ota.now_blocked.not_tested', ['version' => 'abc1234']));
+    expect(fn () => app(UpdateDeviceFirmwareNowAction::class)->handle($device, $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_now_not_tested');
+
+    // Een testtoestel mag wel meteen: dat is net de test.
+    $test = otaCustomerClock('AA00000000T1', true);
+    $page()->assertSeeHtml('wire:click="updateNow('.$test->id.')"');
+
+    // Testtoestel meldt "ok": nu ook de klant.
+    $test->forceFill(['firmware_version' => 'abc1234', 'ota_last_result' => 'ok:abc1234'])->save();
+    $page()->assertSeeHtml('wire:click="updateNow('.$device->id.')"')
+        ->assertSee(__('ops.ota.now_button', ['version' => 'abc1234']));
+
+    // Noodrem aan: geen knop.
+    PlatformOtaSetting::query()->create(['updates_stopped' => true, 'batch_size' => 5]);
+    $page()->assertDontSeeHtml('wire:click="updateNow('.$device->id.')"')
+        ->assertSee(__('ops.ota.now_blocked.stopped'));
+    expect(fn () => app(UpdateDeviceFirmwareNowAction::class)->handle($device, $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_now_stopped');
+});
+
+it('nu bijwerken: de prikklok krijgt de update bij haar volgende melding, ook overdag, zonder groepsuitrol', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
+    [$device, $token] = otaClock();
+    $release = otaRelease('abc1234');
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    otaCustomerClock('AA00000000T1', true)->forceFill(['ota_last_result' => 'ok:abc1234'])->save();
+    $other = otaCustomerClock('AA0000000001');
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->call('showDevices', 'all')
+        ->call('updateNow', $device->id)
+        ->assertSee(__('ops.ota.now_requested', ['serial' => $device->serial_number, 'version' => 'abc1234']));
+
+    $device->refresh();
+    $rollout = $device->otaRollout;
+    expect($rollout->mode)->toBe(FirmwareRolloutMode::Device)
+        ->and($rollout->isActive())->toBeTrue()
+        ->and($device->ota_state)->toBe(OtaDeviceState::Waiting)
+        ->and($other->fresh()->ota_rollout_id)->toBeNull()
+        ->and(AuditLog::where('action', 'firmware.device_update_now')->where('model_id', $device->id)->exists())->toBeTrue();
+
+    // Overdag, meteen: hele dag als venster.
+    $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()
+        ->assertJsonPath('update.version', 'abc1234')
+        ->assertJsonPath('ota_window.from', '00:00')
+        ->assertJsonPath('ota_window.until', '23:59');
+
+    // Geen groepsuitrol: de scheduler doet niets met deze uitrol, een tweede klik kan niet.
+    expect(app(AdvanceFirmwareRolloutsAction::class)->handle())->toBe(0);
+    expect(fn () => app(UpdateDeviceFirmwareNowAction::class)->handle($device->fresh(), $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_now_requested');
+
+    // Bijgewerkt: terug het gewone venster, geen update meer, en het overzicht toont de uitrol.
+    $this->getJson('/api/v1/time/clock-displays/ping', [...otaPingHeaders($token, 'abc1234'), 'X-WinProx-Ota-Result' => 'ok:abc1234'])
+        ->assertOk()->assertJsonMissingPath('update')->assertJsonPath('ota_window.from', '02:00');
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertSee(__('ops.ota.rollout_device', ['serial' => $device->serial_number]));
+    expect(fn () => app(UpdateDeviceFirmwareNowAction::class)->handle($device->fresh(), $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_now_latest');
+});
+
+it('nu bijwerken kan ook bij Bewerken op Toestellen, alleen voor de superuser', function () {
+    [$device] = otaClock();
+    $release = otaRelease('abc1234');
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    otaCustomerClock('AA00000000T1', true)->forceFill(['ota_last_result' => 'ok:abc1234'])->save();
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)->test(Devices::class)
+        ->call('openEdit', $device->id)
+        ->assertSee(__('ops.ota.now_button', ['version' => 'abc1234']))
+        ->call('updateFirmwareNow', $device->id)
+        ->assertSee(__('ops.ota.now_requested', ['serial' => $device->serial_number, 'version' => 'abc1234']));
+    expect($device->fresh()->otaRollout?->mode)->toBe(FirmwareRolloutMode::Device);
+
+    $admin = User::factory()->admin()->create(['tenant_id' => displayTenant()->id]);
+    Livewire::actingAs($admin)->test(FirmwareUpdates::class)->assertForbidden();
+    expect($admin->can('otaUpdateNow', $device))->toBeFalse()
+        ->and($superuser->can('otaUpdateNow', $device))->toBeTrue();
+});
+
+it('een testtoestel dat met nu bijwerken dezelfde versie kreeg, telt mee voor fase 1', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
+    $release = otaRelease('abc1234');
+    $test = otaCustomerClock('AA00000000T1', true);
+    $rollout = app(ApproveFirmwareReleaseAction::class)
+        ->handle($release, new ApproveFirmwareReleaseData(FirmwareRolloutMode::Tonight), User::factory()->superuser()->create()->id);
+    app(UpdateDeviceFirmwareNowAction::class)->handle($test->fresh(), User::factory()->superuser()->create()->id);
+    expect($test->fresh()->ota_rollout_id)->not->toBe($rollout->id);
+
+    $this->travelTo(CarbonImmutable::parse('2026-12-06 02:30', 'Europe/Brussels'));
+    $test->forceFill(['firmware_version' => 'abc1234', 'ota_state' => OtaDeviceState::Updated->value, 'last_ping_at' => now()])->save();
+    app(AdvanceFirmwareRolloutsAction::class)->handle();
+    expect($rollout->fresh()->phase)->toBe(2);
 });
 
 it('mailt alle superusers als een uitrol automatisch stopt en toont de melding na het inloggen', function () {

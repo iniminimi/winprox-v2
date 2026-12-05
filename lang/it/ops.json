@@ -263,7 +263,8 @@
         "rollout_start": {
             "tonight": "Stanotte, dal :date",
             "scheduled": "A un'ora precisa: :date",
-            "immediate": "Subito, dal :date"
+            "immediate": "Subito, dal :date",
+            "device": "Aggiorna ora, richiesto il :date"
         },
         "rollout_stop": "Ferma distribuzione",
         "rollout_stopped": "Distribuzione fermata.",
@@ -306,8 +307,14 @@
             "ota_changes_missing": "La firma non indica cosa è cambiato. Firma di nuovo con l'ultima versione di sign_release.py.",
             "ota_changes_invalid": "Il testo «Cosa è cambiato» non è firmato validamente.",
             "ota_not_pending": "Questa versione è già stata approvata o rifiutata.",
-            "ota_no_test_device": "Non c'è nessun dispositivo di prova per questa variante. Spunta prima Dispositivo di prova su un marcatempo.",
-            "ota_time_past": "Quest'ora è già passata."
+            "ota_no_test_device": "Non c’è un dispositivo di prova per questa variante. Spunta prima Dispositivo di prova su un terminale (Dispositivi › Modifica).",
+            "ota_time_past": "Quest'ora è già passata.",
+            "ota_now_stopped": "Tutti gli aggiornamenti sono fermi. Riattivali prima per aggiornare un terminale.",
+            "ota_now_not_capable": "Questo terminale non può ancora ricevere aggiornamenti a distanza. Quel firmware va installato prima una volta via USB.",
+            "ota_now_no_release": "Non c’è ancora una versione approvata per questo terminale.",
+            "ota_now_latest": "Questo terminale usa già l’ultima versione approvata (:version).",
+            "ota_now_requested": "L’aggiornamento a :version è stato richiesto. Il terminale lo scarica al prossimo contatto.",
+            "ota_now_not_tested": "La versione :version non è ancora riuscita su nessun dispositivo di prova. Aggiorna prima un dispositivo di prova; poi questo terminale potrà seguire."
         },
         "no_releases": "Nessuna versione caricata finora.",
         "release_status": {
@@ -349,8 +356,6 @@
         "window_hint": "Per un marcatempo senza corrente di notte. Lasciare vuoto = la normale finestra notturna.",
         "window_own": "Finestra propria: :from–:until",
         "window_default": "Finestra: notte normale",
-        "window_edit": "Modifica finestra",
-        "window_saved": "Finestra di :serial salvata.",
         "settings_title": "Impostazioni",
         "batch_size": "Marcatempo per gruppo (ora :size)",
         "batch_size_saved": "Dimensione del gruppo salvata.",
@@ -368,6 +373,29 @@
         "reminder_pending": "È pronto un nuovo file di flash: :release.",
         "reminder_stopped": "La distribuzione di :release è stata fermata automaticamente.",
         "reminder_button": "Vai a Dispositivi",
-        "version_word": "versione"
+        "version_word": "versione",
+        "rollout_device": "Un terminale presenze: :serial. Non è una distribuzione a gruppi.",
+        "count": {
+            "latest": ":count sull’ultima versione",
+            "waiting": ":count in attesa",
+            "returned": ":count tornati indietro",
+            "test": ":count dispositivi di prova"
+        },
+        "show_all": "Mostra tutti i terminali presenze",
+        "search": "Cerca",
+        "search_placeholder": "Numero di serie, MAC o organizzazione",
+        "hide_list": "Chiudi elenco",
+        "now_button": "Aggiorna ora a :version",
+        "now_confirm": "Aggiornare ora il terminale :serial alla versione :version? Riceve l’aggiornamento al prossimo contatto, entro pochi minuti.",
+        "now_requested": ":serial riceve la versione :version al prossimo contatto, entro pochi minuti.",
+        "now_hint": "Il terminale scarica l’aggiornamento al prossimo contatto, anche di giorno. Non mentre qualcuno timbra. Se non riesce, torna da solo alla versione precedente.",
+        "now_blocked": {
+            "stopped": "Tutti gli aggiornamenti sono fermi. Riattivali prima per aggiornare un terminale.",
+            "not_capable": "Questo terminale non può ancora ricevere aggiornamenti a distanza. Quel firmware va installato prima una volta via USB.",
+            "no_release": "Non c’è ancora una versione approvata per questo terminale.",
+            "latest": "Questo terminale usa già l’ultima versione approvata (:version).",
+            "requested": "L’aggiornamento a :version è stato richiesto. Il terminale lo scarica al prossimo contatto.",
+            "not_tested": "La versione :version non è ancora riuscita su nessun dispositivo di prova. Aggiorna prima un dispositivo di prova; poi questo terminale potrà seguire."
+        }
     }
 }
