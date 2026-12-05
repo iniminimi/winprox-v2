@@ -73,5 +73,10 @@
         "unit_invalid": "Dit lokaal hoort niet bij deze organisatie.",
         "code_invalid": "Deze code is ongeldig of verlopen.",
         "not_pending": "Deze aanvraag is niet meer open."
+    },
+    "ota": {
+        "busy": "De prikklok wordt bijgewerkt. Even geduld, over ongeveer 1 minuut kan je weer inklokken. Niet uitschakelen.",
+        "done": "De prikklok is bijgewerkt.",
+        "failed": "Bijwerken lukte niet. De prikklok werkt gewoon verder met de vorige versie. U hoeft niets te doen."
     }
 }

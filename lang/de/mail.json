@@ -195,9 +195,9 @@
                 "unit_bulk_batches": "Unit-Sammelimporte: :count",
                 "unit_check_lists": "Unit-Checklisten: :count",
                 "unit_checks": "Unit-Checks: :count",
-                "unit_album_photos": "Albumfotos: :count",
-                "unit_album_recipients": "Albumempfänger: :count",
-                "unit_album_sends": "Albumsendungen: :count",
+                "unit_album_photos": "Fotoalbum-Fotos: :count",
+                "unit_album_recipients": "Fotoalbum-Empfänger: :count",
+                "unit_album_sends": "Fotoalbum-Versendungen: :count",
                 "unit_gps_reports": "Unit-GPS-Meldungen: :count",
                 "unit_measure_fields": "Messfelder: :count",
                 "unit_measurements": "Unit-Messungen: :count",
@@ -220,9 +220,6 @@
                 "sense_readings": "Messwerte der Messpunkte: :count",
                 "user_passkey_credentials": "Passkeys der Benutzer: :count",
                 "team_documents": "Dokumente für Ausführende: :count",
-                "unit_album_photos": "Fotoalbum-Fotos: :count",
-                "unit_album_recipients": "Fotoalbum-Empfänger: :count",
-                "unit_album_sends": "Fotoalbum-Versendungen: :count",
                 "cameras": "Kameras: :count",
                 "camera_claims": "Kamera-Kopplungen: :count",
                 "camera_enrollment_tickets": "Kamera-Anmeldetickets: :count",
@@ -287,5 +284,18 @@
         "message": "Fehlermeldung",
         "repeated": "Derselbe Fehler trat seit der letzten Mail noch :count-mal auf.",
         "log_hint": "Der vollständige Stacktrace steht in storage/logs; suchen Sie nach der Referenz. Löschen Sie diese Mail, sobald der Fehler behoben ist (sie kann personenbezogene Daten enthalten)."
+    },
+    "firmware": {
+        "release_subject": "WinProx — neue Flash-Datei für die Stempeluhr wartet auf Freigabe",
+        "stopped_subject": "WinProx — Verteilung einer Stempeluhr-Version automatisch gestoppt",
+        "release_intro": "Eine neue Flash-Datei steht bereit: :release. Sie wartet auf Freigabe.",
+        "field_changes": "Was hat sich geändert",
+        "field_evidence": "Gerätetest",
+        "release_next": "Öffnen Sie Geräte › Updates aus der Ferne, um die Version freizugeben (heute Nacht, zu einem Zeitpunkt oder sofort) oder abzulehnen.",
+        "stopped_intro": "Die Verteilung von :release wurde automatisch gestoppt. Keine Stempeluhr erhält diese Version mehr.",
+        "field_reason": "Grund",
+        "stopped_next": "Eine Stempeluhr mit einem Problem kehrt von selbst zur vorherigen Version zurück. Details finden Sie unter Geräte.",
+        "open_devices": "Zu Geräte",
+        "link_fallback": "Wenn die Schaltfläche nicht funktioniert, kopieren Sie diesen Link:"
     }
 }

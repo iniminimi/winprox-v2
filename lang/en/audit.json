@@ -181,7 +181,16 @@
         "firmware.rollout_auto_stopped": "Firmware rollout stopped automatically",
         "firmware.updates_stopped": "All firmware updates stopped",
         "firmware.updates_resumed": "Firmware updates allowed again",
-        "hardware_device.ota_rollback_requested": "Time clock rollback to previous version requested"
+        "hardware_device.ota_rollback_requested": "Time clock rollback to previous version requested",
+        "firmware.release_approved": "Time clock version approved",
+        "firmware.release_rejected": "Time clock version rejected",
+        "firmware.rollout_test_phase_done": "Test devices updated, customers follow",
+        "firmware.rollout_batch_released": "Group of time clocks received the update",
+        "firmware.rollout_all_offered": "All time clocks received the update",
+        "firmware.upload_key_created": "Upload key for time clock versions created",
+        "firmware.upload_key_revoked": "Upload key for time clock versions revoked",
+        "firmware.batch_size_changed": "Group size for updates changed",
+        "hardware_device.ota_settings_updated": "Test device or time window of a time clock changed"
     },
     "context_ref_field": ":field #:id",
     "page": {

@@ -6,6 +6,7 @@
         :subtitle="__('platform.subtitle')"
     />
 
+    <x-wp-firmware-approval-reminder />
     <x-wp-translation-sync-reminder />
 
     @if ($activeTenant)

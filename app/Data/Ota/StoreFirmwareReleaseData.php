@@ -6,7 +6,7 @@ namespace App\Data\Ota;
 
 use App\Enums\FirmwareVariant;
 
-/** Upload van een ondertekend pakket: firmware.bin + handtekening.json (scripts/sign_release.py), met getekend bewijs. */
+/** Upload van een ondertekend pakket: firmware.bin + handtekening.json (scripts/sign_release.py), met getekend bewijs en getekende veranderingstekst. */
 readonly class StoreFirmwareReleaseData
 {
     public function __construct(
@@ -17,6 +17,8 @@ readonly class StoreFirmwareReleaseData
         public string $signature,
         public string $testEvidence,
         public string $evidenceSignature,
+        public string $changes = '',
+        public string $changesSignature = '',
     ) {}
 
     /**
@@ -32,6 +34,8 @@ readonly class StoreFirmwareReleaseData
             signature: (string) ($manifest['sig'] ?? ''),
             testEvidence: trim((string) ($manifest['bewijs'] ?? '')),
             evidenceSignature: (string) ($manifest['bewijs_sig'] ?? ''),
+            changes: (string) ($manifest['veranderingen'] ?? ''),
+            changesSignature: (string) ($manifest['veranderingen_sig'] ?? ''),
         );
     }
 }

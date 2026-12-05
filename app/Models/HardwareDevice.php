@@ -56,6 +56,10 @@ class HardwareDevice extends Model
         'ota_last_result_at',
         'ota_rollback_requested_at',
         'ota_rollback_from',
+        'is_test_device',
+        'ota_window_from',
+        'ota_window_until',
+        'ota_offered_at',
     ];
 
     protected $hidden = [
@@ -85,6 +89,8 @@ class HardwareDevice extends Model
             'ota_state' => OtaDeviceState::class,
             'ota_last_result_at' => 'datetime',
             'ota_rollback_requested_at' => 'datetime',
+            'is_test_device' => 'boolean',
+            'ota_offered_at' => 'datetime',
         ];
     }
 

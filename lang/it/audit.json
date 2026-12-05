@@ -181,7 +181,16 @@
         "firmware.rollout_auto_stopped": "Distribuzione firmware fermata automaticamente",
         "firmware.updates_stopped": "Tutti gli aggiornamenti firmware fermati",
         "firmware.updates_resumed": "Aggiornamenti firmware di nuovo consentiti",
-        "hardware_device.ota_rollback_requested": "Richiesto il ritorno del marcatempo alla versione precedente"
+        "hardware_device.ota_rollback_requested": "Richiesto il ritorno del marcatempo alla versione precedente",
+        "firmware.release_approved": "Versione del marcatempo approvata",
+        "firmware.release_rejected": "Versione del marcatempo rifiutata",
+        "firmware.rollout_test_phase_done": "Dispositivi di prova aggiornati, seguono i clienti",
+        "firmware.rollout_batch_released": "Un gruppo di marcatempo ha ricevuto l'aggiornamento",
+        "firmware.rollout_all_offered": "Tutti i marcatempo hanno ricevuto l'aggiornamento",
+        "firmware.upload_key_created": "Chiave di caricamento delle versioni del marcatempo creata",
+        "firmware.upload_key_revoked": "Chiave di caricamento delle versioni del marcatempo revocata",
+        "firmware.batch_size_changed": "Dimensione del gruppo per gli aggiornamenti modificata",
+        "hardware_device.ota_settings_updated": "Dispositivo di prova o finestra di un marcatempo modificati"
     },
     "context_ref_field": ":field #:id",
     "page": {

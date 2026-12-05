@@ -73,5 +73,10 @@
         "unit_invalid": "Questo locale non appartiene a questa organizzazione.",
         "code_invalid": "Questo codice non è valido o è scaduto.",
         "not_pending": "Questa richiesta non è più aperta."
+    },
+    "ota": {
+        "busy": "Il marcatempo è in aggiornamento. Attendi, potrai timbrare di nuovo tra circa 1 minuto. Non spegnere.",
+        "done": "Il marcatempo è stato aggiornato.",
+        "failed": "L'aggiornamento non è riuscito. Il marcatempo continua semplicemente a funzionare con la versione precedente. Non devi fare nulla."
     }
 }

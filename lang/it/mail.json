@@ -220,9 +220,6 @@
                 "sense_readings": "Letture dei punti di misura: :count",
                 "user_passkey_credentials": "Passkey degli utenti: :count",
                 "team_documents": "Documenti per gli esecutori: :count",
-                "unit_album_photos": "Foto dell'album: :count",
-                "unit_album_recipients": "Destinatari dell'album: :count",
-                "unit_album_sends": "Invii dell'album: :count",
                 "cameras": "Telecamere: :count",
                 "camera_claims": "Abbinamenti telecamera: :count",
                 "camera_enrollment_tickets": "Ticket di registrazione telecamera: :count",
@@ -287,5 +284,18 @@
         "message": "Messaggio di errore",
         "repeated": "Lo stesso errore si è verificato altre :count volte dalla mail precedente.",
         "log_hint": "La traccia completa è in storage/logs; cerchi il riferimento. Elimini questa mail quando l'errore è risolto (può contenere dati personali)."
+    },
+    "firmware": {
+        "release_subject": "WinProx — nuovo file di flash per il marcatempo in attesa di approvazione",
+        "stopped_subject": "WinProx — distribuzione di una versione del marcatempo fermata automaticamente",
+        "release_intro": "È pronto un nuovo file di flash: :release. Attende l'approvazione.",
+        "field_changes": "Cosa è cambiato",
+        "field_evidence": "Test del dispositivo",
+        "release_next": "Apri Dispositivi › Aggiornamenti a distanza per approvare la versione (stanotte, a un'ora precisa o subito) o rifiutarla.",
+        "stopped_intro": "La distribuzione di :release è stata fermata automaticamente. Nessun marcatempo riceverà più questa versione.",
+        "field_reason": "Motivo",
+        "stopped_next": "Un marcatempo con un problema torna da solo alla versione precedente. Vedi i dettagli in Dispositivi.",
+        "open_devices": "Vai a Dispositivi",
+        "link_fallback": "Se il pulsante non funziona, copia questo link:"
     }
 }

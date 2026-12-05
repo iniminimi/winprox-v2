@@ -73,5 +73,10 @@
         "unit_invalid": "This room does not belong to this organisation.",
         "code_invalid": "This code is invalid or expired.",
         "not_pending": "This request is no longer open."
+    },
+    "ota": {
+        "busy": "The time clock is being updated. Please wait, you can clock in again in about 1 minute. Do not switch off.",
+        "done": "The time clock has been updated.",
+        "failed": "The update did not succeed. The time clock simply keeps working with the previous version. You do not need to do anything."
     }
 }

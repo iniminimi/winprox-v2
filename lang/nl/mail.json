@@ -195,9 +195,9 @@
                 "unit_bulk_batches": "Bulkimports units: :count",
                 "unit_check_lists": "Checklists units: :count",
                 "unit_checks": "Unit checks: :count",
-                "unit_album_photos": "Albumfoto's: :count",
-                "unit_album_recipients": "Albumontvangers: :count",
-                "unit_album_sends": "Albumverzendingen: :count",
+                "unit_album_photos": "Foto's fotoalbum: :count",
+                "unit_album_recipients": "Ontvangers fotoalbum: :count",
+                "unit_album_sends": "Verzendingen fotoalbum: :count",
                 "unit_gps_reports": "GPS-meldingen units: :count",
                 "unit_measure_fields": "Meetvelden: :count",
                 "unit_measurements": "Unitmetingen: :count",
@@ -220,9 +220,6 @@
                 "sense_readings": "Metingen van meetpunten: :count",
                 "user_passkey_credentials": "Passkeys van gebruikers: :count",
                 "team_documents": "Documenten voor uitvoerders: :count",
-                "unit_album_photos": "Foto's fotoalbum: :count",
-                "unit_album_recipients": "Ontvangers fotoalbum: :count",
-                "unit_album_sends": "Verzendingen fotoalbum: :count",
                 "cameras": "Camera's: :count",
                 "camera_claims": "Camerakoppelingen: :count",
                 "camera_enrollment_tickets": "Camera-inschrijftickets: :count",
@@ -287,5 +284,18 @@
         "message": "Foutmelding",
         "repeated": "Dezelfde fout kwam sinds de vorige mail nog :count keer voor.",
         "log_hint": "De volledige stack trace staat in storage/logs; zoek op de referentie. Verwijder deze mail zodra de fout is opgelost (ze kan persoonsgegevens bevatten)."
+    },
+    "firmware": {
+        "release_subject": "WinProx — nieuw flashbestand voor de prikklok wacht op goedkeuring",
+        "stopped_subject": "WinProx — uitrol van een prikklokversie automatisch gestopt",
+        "release_intro": "Er staat een nieuw flashbestand klaar: :release. Het wacht op goedkeuring.",
+        "field_changes": "Wat is er veranderd",
+        "field_evidence": "Toesteltest",
+        "release_next": "Open Toestellen › Updates op afstand om de versie goed te keuren (vannacht, op een tijdstip of onmiddellijk) of af te wijzen.",
+        "stopped_intro": "De uitrol van :release is automatisch gestopt. Geen enkele prikklok krijgt deze versie nog.",
+        "field_reason": "Reden",
+        "stopped_next": "Een prikklok met een probleem keert vanzelf terug naar de vorige versie. Bekijk de details op Toestellen.",
+        "open_devices": "Naar Toestellen",
+        "link_fallback": "Als de knop niet werkt, kopieer dan deze link:"
     }
 }

@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace App\Actions\Ota;
 
+use App\Enums\FirmwareReleaseStatus;
 use App\Models\HardwareDevice;
 use App\Models\PlatformOtaSetting;
+use App\Support\Ota\OtaSchedule;
 use Illuminate\Support\Facades\URL;
 
 /**
  * OTA-velden voor het ping-antwoord van één prikklok.
- * - ota_window: altijd (config ota.window).
- * - update: alleen bij een actieve uitrol, noodrem uit, juiste variant en een andere versie.
+ * - ota_window: altijd. Nachtvenster (config ota.window), het eigen venster van de prikklok,
+ *   het gekozen uur bij "Op een tijdstip", of de hele dag bij "Onmiddellijk" (OtaSchedule).
+ * - update: alleen bij een actieve uitrol die al gestart is (goedgekeurd tijdstip voorbij),
+ *   noodrem uit, juiste variant en een andere versie.
  *   De url is tijdelijk en ondertekend voor dit ene toestel; de download vraagt ook de sleutel.
+ * - ota_texts: meldingen op het scherm (bezig / gelukt / niet gelukt) in de taal van de prikklok.
  * - ota_command rollback: alleen na een klik van de superuser, voor de versie die nu draait.
  */
 final class BuildOtaPingPayloadAction
@@ -20,17 +25,17 @@ final class BuildOtaPingPayloadAction
     /**
      * @return array<string, mixed>
      */
-    public function handle(?HardwareDevice $device): array
+    public function handle(?HardwareDevice $device, ?string $locale = null): array
     {
+        $rollout = $device?->ota_rollout_id !== null ? $device->otaRollout()->with('release')->first() : null;
         $payload = [
-            'ota_window' => [
-                'from' => (string) config('ota.window.from'),
-                'until' => (string) config('ota.window.until'),
-            ],
+            'ota_window' => OtaSchedule::windowFor($device, $rollout),
         ];
         if ($device === null || ! $device->otaCapable()) {
             return $payload;
         }
+        // Teksten voor het scherm tijdens en na een update, in de taal van de prikklok.
+        $payload['ota_texts'] = self::texts($locale);
 
         if ($device->ota_rollback_requested_at !== null
             && $device->ota_rollback_from !== null
@@ -40,9 +45,9 @@ final class BuildOtaPingPayloadAction
             return $payload;
         }
 
-        $rollout = $device->ota_rollout_id !== null ? $device->otaRollout()->with('release')->first() : null;
         $release = $rollout?->release;
-        if ($rollout === null || $release === null || ! $rollout->isActive()) {
+        if ($rollout === null || $release === null || ! $rollout->isActive() || ! $rollout->started()
+            || $release->status !== FirmwareReleaseStatus::Approved) {
             return $payload;
         }
         if ($release->variant->value !== $device->ota_variant || $release->version === $device->firmware_version) {
@@ -66,5 +71,19 @@ final class BuildOtaPingPayloadAction
         ];
 
         return $payload;
+    }
+
+    /**
+     * @return array{busy: string, done: string, failed: string}
+     */
+    public static function texts(?string $locale): array
+    {
+        $locale = in_array($locale, config('locales.supported', []), true) ? (string) $locale : (string) config('locales.default', 'nl');
+
+        return [
+            'busy' => (string) trans('screen.ota.busy', [], $locale),
+            'done' => (string) trans('screen.ota.done', [], $locale),
+            'failed' => (string) trans('screen.ota.failed', [], $locale),
+        ];
     }
 }

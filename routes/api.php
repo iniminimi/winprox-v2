@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\CameraClaimController;
 use App\Http\Controllers\Api\V1\CameraPhotoController;
 use App\Http\Controllers\Api\V1\ClockDisplayController;
 use App\Http\Controllers\Api\V1\EsgMeasurementController;
+use App\Http\Controllers\Api\V1\FirmwareReleaseController;
 use App\Http\Controllers\Api\V1\HookController;
 use App\Http\Controllers\Api\V1\IotEventController;
 use App\Http\Controllers\Api\V1\IssueController;
@@ -284,6 +285,12 @@ Route::prefix('v1')->group(function () {
         Route::get('translations/status', [TranslationController::class, 'status'])
             ->name('api.v1.translations.status');
     });
+
+    // Prikklokversies opladen (scripts/sign_release.py --upload): alleen de uploadsleutel
+    // (ability firmware:upload van een superuser), geen tenant-scope. Wacht daarna op goedkeuring.
+    Route::post('platform/firmware-releases', [FirmwareReleaseController::class, 'store'])
+        ->middleware(['auth:sanctum', 'throttle:10,1,firmware-upload'])
+        ->name('api.v1.platform.firmware-releases.store');
 
     // Platform promo-campagnes (superuser, geen tenant-scope / api.access)
     Route::middleware(['auth:sanctum'])->group(function () {

@@ -181,7 +181,16 @@
         "firmware.rollout_auto_stopped": "Firmware-Rollout automatisch gestoppt",
         "firmware.updates_stopped": "Alle Firmware-Updates gestoppt",
         "firmware.updates_resumed": "Firmware-Updates wieder zugelassen",
-        "hardware_device.ota_rollback_requested": "Zurücksetzen der Stempeluhr auf die vorherige Version angefordert"
+        "hardware_device.ota_rollback_requested": "Zurücksetzen der Stempeluhr auf die vorherige Version angefordert",
+        "firmware.release_approved": "Stempeluhr-Version freigegeben",
+        "firmware.release_rejected": "Stempeluhr-Version abgelehnt",
+        "firmware.rollout_test_phase_done": "Testgeräte aktualisiert, Kunden folgen",
+        "firmware.rollout_batch_released": "Gruppe von Stempeluhren hat das Update erhalten",
+        "firmware.rollout_all_offered": "Alle Stempeluhren haben das Update erhalten",
+        "firmware.upload_key_created": "Upload-Schlüssel für Stempeluhr-Versionen erstellt",
+        "firmware.upload_key_revoked": "Upload-Schlüssel für Stempeluhr-Versionen widerrufen",
+        "firmware.batch_size_changed": "Gruppengröße für Updates geändert",
+        "hardware_device.ota_settings_updated": "Testgerät oder Zeitfenster einer Stempeluhr geändert"
     },
     "context_ref_field": ":field #:id",
     "page": {

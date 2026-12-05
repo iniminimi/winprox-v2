@@ -2,14 +2,15 @@
 
 namespace App\Providers;
 
+use App\Actions\Ota\CreateFirmwareUploadKeyAction;
 use App\Contracts\TranslationSyncRemoteClient;
 use App\Contracts\WebhookEvent;
 use App\Contracts\WebPushClient;
 use App\Listeners\AppendEmailUnsubscribeFooterToMessage;
-use App\Listeners\RecordBackofficeLogin;
 use App\Listeners\BlockUnsubscribedEmailRecipients;
 use App\Listeners\DispatchWebhooksForDomainEvent;
 use App\Listeners\RecordAuditLogForDomainEvent;
+use App\Listeners\RecordBackofficeLogin;
 use App\Models\ContactMessage;
 use App\Models\Tenant;
 use App\Models\User;
@@ -29,6 +30,8 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\PersonalAccessToken;
+use Laravel\Sanctum\Sanctum;
 use SocialiteProviders\Azure\AzureExtendSocialite;
 use SocialiteProviders\Manager\SocialiteWasCalled;
 
@@ -62,6 +65,13 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(ContactMessage::class, ContactMessagePolicy::class);
         Gate::policy(Tenant::class, TenantPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
+
+        // De uploadsleutel voor prikklokversies (alleen firmware:upload) werkt nergens anders in de API.
+        Sanctum::authenticateAccessTokensUsing(
+            fn (PersonalAccessToken $token, bool $isValid): bool => $isValid
+                && ($token->abilities !== [CreateFirmwareUploadKeyAction::ABILITY]
+                    || request()->routeIs('api.v1.platform.firmware-releases.store'))
+        );
 
         Event::listen(WebhookEvent::class, DispatchWebhooksForDomainEvent::class);
         Event::listen(WebhookEvent::class, RecordAuditLogForDomainEvent::class);

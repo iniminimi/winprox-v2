@@ -73,5 +73,10 @@
         "unit_invalid": "Dieser Raum gehört nicht zu dieser Organisation.",
         "code_invalid": "Dieser Code ist ungültig oder abgelaufen.",
         "not_pending": "Diese Anfrage ist nicht mehr offen."
+    },
+    "ota": {
+        "busy": "Die Stempeluhr wird aktualisiert. Bitte warten, in etwa 1 Minute können Sie wieder stempeln. Nicht ausschalten.",
+        "done": "Die Stempeluhr wurde aktualisiert.",
+        "failed": "Die Aktualisierung hat nicht geklappt. Die Stempeluhr arbeitet einfach mit der vorherigen Version weiter. Sie müssen nichts tun."
     }
 }

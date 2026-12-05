@@ -3,15 +3,23 @@
 declare(strict_types=1);
 
 use App\Actions\Ops\RecordHardwareDevicePingAction;
+use App\Actions\Ota\AdvanceFirmwareRolloutsAction;
+use App\Actions\Ota\ApproveFirmwareReleaseAction;
+use App\Actions\Ota\CreateFirmwareUploadKeyAction;
 use App\Actions\Ota\ListOtaOverviewAction;
 use App\Actions\Ota\RecordDeviceOtaReportAction;
+use App\Actions\Ota\RevokeFirmwareUploadKeysAction;
 use App\Actions\Ota\StopFirmwareRolloutAction;
 use App\Actions\Ota\StoreFirmwareReleaseAction;
+use App\Data\Ota\ApproveFirmwareReleaseData;
 use App\Data\Ota\StoreFirmwareReleaseData;
+use App\Enums\FirmwareReleaseStatus;
+use App\Enums\FirmwareRolloutMode;
 use App\Enums\FirmwareRolloutStatus;
 use App\Enums\HardwareDeviceType;
 use App\Enums\OtaDeviceState;
 use App\Livewire\Platform\FirmwareUpdates;
+use App\Mail\FirmwareNoticeMail;
 use App\Models\AuditLog;
 use App\Models\FirmwareRelease;
 use App\Models\FirmwareRollout;
@@ -20,9 +28,13 @@ use App\Models\PlatformOtaSetting;
 use App\Models\User;
 use App\Support\Ops\FlashLayout;
 use App\Support\Ota\FirmwareImage;
+use App\Support\Ota\OtaSchedule;
 use App\Support\Tenancy;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\PersonalAccessToken;
 use Livewire\Livewire;
 
 /** Nep-firmware met esp_app_desc op 0x20 (zelfde indeling als een echte ESP32-build). */
@@ -77,7 +89,7 @@ function otaSign(string $bytes, OpenSSLAsymmetricKey $key): string
 }
 
 /** Inhoud van handtekening.json zoals scripts/sign_release.py die schrijft (met getekend bewijs). */
-function otaManifest(string $bytes, OpenSSLAsymmetricKey $key, string $variant = 'd1s', string $version = 'abc1234', string $evidence = 'toesteltest GROEN 13/13'): array
+function otaManifest(string $bytes, OpenSSLAsymmetricKey $key, string $variant = 'd1s', string $version = 'abc1234', string $evidence = 'toesteltest GROEN 13/13', string $changes = 'De prikklok start sneller op.'): array
 {
     $sha256 = hash('sha256', $bytes);
 
@@ -89,6 +101,8 @@ function otaManifest(string $bytes, OpenSSLAsymmetricKey $key, string $variant =
         'sig' => otaSign($bytes, $key),
         'bewijs' => $evidence,
         'bewijs_sig' => otaSign(FirmwareImage::evidenceMessage($variant, $version, $sha256, $evidence), $key),
+        'veranderingen' => $changes,
+        'veranderingen_sig' => otaSign(FirmwareImage::changesMessage($variant, $version, $sha256, $changes), $key),
     ];
 }
 
@@ -126,6 +140,7 @@ function otaClock(string $mac = 'AABBCCDDEE10'): array
 
 function otaRollout(FirmwareRelease $release, HardwareDevice $device): FirmwareRollout
 {
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
     $rollout = FirmwareRollout::query()->create(['firmware_release_id' => $release->id, 'status' => 'active']);
     $device->forceFill(['ota_rollout_id' => $rollout->id, 'ota_state' => OtaDeviceState::Waiting->value])->save();
 
@@ -134,6 +149,7 @@ function otaRollout(FirmwareRelease $release, HardwareDevice $device): FirmwareR
 
 beforeEach(function () {
     Storage::fake('local');
+    Mail::fake();
     RecordDeviceOtaReportAction::forgetColumnCheck();
     RecordHardwareDevicePingAction::forgetColumnCheck();
 });
@@ -310,10 +326,11 @@ it('uitrol, noodrem en opladen alleen voor de superuser', function () {
     $release = otaRelease('abc1234');
     [$device] = otaClock();
     $superuser = User::factory()->superuser()->create();
+    $device->forceFill(['is_test_device' => true])->save();
     Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
-        ->set('release_id', $release->id)
-        ->set('device_ids', [$device->id])
-        ->call('startRollout')
+        ->call('openReview', $release->id)
+        ->set('mode', 'immediate')
+        ->call('approve')
         ->assertHasNoErrors()
         ->call('setStopped', true)
         // Niet `upload`: dat botst met Livewire's eigen $wire.upload() voor bestanden.
@@ -323,11 +340,11 @@ it('uitrol, noodrem en opladen alleen voor de superuser', function () {
 
     expect($device->fresh()->ota_rollout_id)->not->toBeNull()
         ->and(PlatformOtaSetting::updatesStopped())->toBeTrue()
-        ->and(AuditLog::where('action', 'firmware.rollout_started')->exists())->toBeTrue()
+        ->and(AuditLog::where('action', 'firmware.release_approved')->exists())->toBeTrue()
         ->and(AuditLog::where('action', 'firmware.updates_stopped')->exists())->toBeTrue();
 });
 
-it('aanvaardt een echte uploadmap van sign_release.py via het oplaadformulier', function () {
+it('weigert een oude uploadmap van sign_release.py zonder veranderingstekst', function () {
     $dir = 'C:/werkmap/winprox-clock/flash/d1s/upload/d1s-ba3ab8e';
     if (! is_file($dir.'/handtekening.json') || ! is_file($dir.'/firmware.bin')) {
         $this->markTestSkipped('Uploadmap van winprox-clock ontbreekt op deze machine.');
@@ -337,10 +354,10 @@ it('aanvaardt een echte uploadmap van sign_release.py via het oplaadformulier', 
         ->set('firmware', UploadedFile::fake()->createWithContent('firmware.bin', (string) file_get_contents($dir.'/firmware.bin')))
         ->set('manifest', UploadedFile::fake()->createWithContent('handtekening.json', (string) file_get_contents($dir.'/handtekening.json')))
         ->call('storeRelease')
-        ->assertHasNoErrors()
-        ->assertSee('GROEN 12/12');
+        ->assertHasErrors(['firmware'])
+        ->assertSee(__('ops.ota.errors.ota_changes_missing'));
 
-    expect(FirmwareRelease::where('variant', 'd1s')->where('version', 'ba3ab8e')->value('test_evidence'))->toContain('GROEN 12/12');
+    expect(FirmwareRelease::where('variant', 'd1s')->where('version', 'ba3ab8e')->exists())->toBeFalse();
 });
 
 it('neemt het bewijs uit handtekening.json en toont het bij de versie', function () {
@@ -461,4 +478,319 @@ it('telt in het overzicht bijgewerkt, wacht, probleem en offline per uitrol', fu
         ->and($overview['rollouts'][0]['waiting'])->toBe(1)
         ->and($overview['rollouts'][0]['problems'])->toBe(1)
         ->and($overview['rollouts'][0]['offline'])->toBe(2);
+});
+
+/* ---------- Goedkeuring door de superuser (sign_release.py --upload → wacht → goedkeuren) ---------- */
+
+/** Prikklok zonder sleutel (alleen voor de fasen, geen ping nodig). */
+function otaCustomerClock(string $mac, bool $test = false): HardwareDevice
+{
+    return HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay->value,
+        'serial_number' => 'CLK-'.$mac,
+        'mac' => $mac,
+        'firmware_version' => 'old1234',
+        'ota_variant' => 'd1s',
+        'ota_slot' => 'ota_0',
+        'is_test_device' => $test,
+    ]);
+}
+
+function otaPingHeaders(string $token, string $version = 'old1234'): array
+{
+    return ['X-WinProx-Clock-Key' => $token, 'X-WinProx-Mac' => 'AABBCCDDEE10', 'X-WinProx-Firmware' => $version, 'X-WinProx-Variant' => 'd1s', 'X-WinProx-Ota-Slot' => 'ota_0'];
+}
+
+it('bewaart een opgeladen versie als wacht op goedkeuring, met getekende veranderingstekst en mail aan de superusers', function () {
+    $key = otaKey();
+    $superuser = User::factory()->superuser()->create();
+    User::factory()->superuser()->create();
+    $bytes = otaImage('winprox-d1s', 'abc1234');
+
+    $release = app(StoreFirmwareReleaseAction::class)->handle(otaData($bytes, $key), $bytes, $superuser->id);
+
+    expect($release->status)->toBe(FirmwareReleaseStatus::Pending)
+        ->and($release->description)->toBe('De prikklok start sneller op.');
+    Mail::assertSent(FirmwareNoticeMail::class, 2);
+
+    // Tekst achteraf gewijzigd: ongeldig. Geen tekst: duidelijke melding.
+    $bytes2 = otaImage('winprox-d1s', 'def5678');
+    $changed = [...otaManifest($bytes2, $key, 'd1s', 'def5678'), 'veranderingen' => 'Iets anders.'];
+    expect(fn () => app(StoreFirmwareReleaseAction::class)->handle(StoreFirmwareReleaseData::fromManifest($changed), $bytes2, $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_changes_invalid');
+    $none = otaManifest($bytes2, $key, 'd1s', 'def5678');
+    unset($none['veranderingen'], $none['veranderingen_sig']);
+    expect(fn () => app(StoreFirmwareReleaseAction::class)->handle(StoreFirmwareReleaseData::fromManifest($none), $bytes2, $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_changes_missing');
+
+    // Een versie die wacht, krijgt geen enkele prikklok.
+    [$device, $token] = otaClock();
+    $device->forceFill(['ota_rollout_id' => FirmwareRollout::query()->create(['firmware_release_id' => $release->id, 'status' => 'active'])->id])->save();
+    $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()->assertJsonMissingPath('update');
+});
+
+it('laadt op via de API met alleen de uploadsleutel; die sleutel werkt nergens anders', function () {
+    $key = otaKey();
+    $superuser = User::factory()->superuser()->create();
+    $bytes = otaImage('winprox-d1s', 'abc1234');
+    $files = fn () => [
+        'firmware' => UploadedFile::fake()->createWithContent('firmware.bin', $bytes),
+        'manifest' => UploadedFile::fake()->createWithContent('handtekening.json', (string) json_encode(otaManifest($bytes, $key))),
+    ];
+
+    $plain = app(CreateFirmwareUploadKeyAction::class)->handle($superuser);
+    $this->withHeader('Authorization', 'Bearer '.$plain)
+        ->post('/api/v1/platform/firmware-releases', $files(), ['Accept' => 'application/json'])
+        ->assertCreated()
+        ->assertJsonPath('data.version', 'abc1234')
+        ->assertJsonPath('data.status', 'pending');
+    $this->app['auth']->forgetGuards();
+
+    // Dezelfde versie opnieuw: duidelijke code.
+    $this->withHeader('Authorization', 'Bearer '.$plain)
+        ->post('/api/v1/platform/firmware-releases', $files(), ['Accept' => 'application/json'])
+        ->assertStatus(422)->assertJsonPath('error', 'ota_release_exists');
+    $this->app['auth']->forgetGuards();
+
+    // De uploadsleutel opent geen andere API.
+    $this->withHeader('Authorization', 'Bearer '.$plain)->getJson('/api/v1/promo-campaigns')->assertUnauthorized();
+    $this->app['auth']->forgetGuards();
+
+    // Een gewone sleutel ('*') mag niet opladen.
+    $full = $superuser->createToken('alles')->plainTextToken;
+    $this->withHeader('Authorization', 'Bearer '.$full)
+        ->post('/api/v1/platform/firmware-releases', $files(), ['Accept' => 'application/json'])->assertForbidden();
+    $this->app['auth']->forgetGuards();
+
+    // Ingetrokken: niets meer.
+    app(RevokeFirmwareUploadKeysAction::class)->handle($superuser->id);
+    $this->withHeader('Authorization', 'Bearer '.$plain)
+        ->post('/api/v1/platform/firmware-releases', $files(), ['Accept' => 'application/json'])->assertUnauthorized();
+
+    expect(AuditLog::where('action', 'firmware.upload_key_created')->exists())->toBeTrue()
+        ->and(AuditLog::where('action', 'firmware.upload_key_revoked')->exists())->toBeTrue();
+});
+
+it('goedkeuren vraagt een testtoestel en start vannacht: eerst alleen de testtoestellen', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
+    $release = otaRelease('abc1234');
+    $superuser = User::factory()->superuser()->create();
+    $approve = app(ApproveFirmwareReleaseAction::class);
+    $tonight = new ApproveFirmwareReleaseData(FirmwareRolloutMode::Tonight);
+
+    expect(fn () => $approve->handle($release, $tonight, $superuser->id))->toThrow(InvalidArgumentException::class, 'ota_no_test_device');
+
+    [$test, $token] = otaClock();
+    $test->forceFill(['is_test_device' => true])->save();
+    $customer = otaCustomerClock('AA0000000001');
+
+    $rollout = $approve->handle($release, $tonight, $superuser->id);
+    expect($release->fresh()->status)->toBe(FirmwareReleaseStatus::Approved)
+        ->and($rollout->phase)->toBe(1)
+        ->and($rollout->starts_at->timezone('Europe/Brussels')->format('Y-m-d H:i'))->toBe('2026-12-06 02:00')
+        ->and($test->fresh()->ota_rollout_id)->toBe($rollout->id)
+        ->and($customer->fresh()->ota_rollout_id)->toBeNull()
+        ->and(AuditLog::where('action', 'firmware.release_approved')->exists())->toBeTrue();
+
+    // Vóór de start: geen update. Na de start: wel, met het nachtvenster.
+    $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()->assertJsonMissingPath('update');
+    $this->travelTo(CarbonImmutable::parse('2026-12-06 02:05', 'Europe/Brussels'));
+    $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()
+        ->assertJsonPath('update.version', 'abc1234')
+        ->assertJsonPath('ota_window.from', '02:00');
+
+    // Nogmaals goedkeuren kan niet.
+    expect(fn () => $approve->handle($release->fresh(), $tonight, $superuser->id))->toThrow(InvalidArgumentException::class, 'ota_not_pending');
+});
+
+it('rekent een gekozen tijdstip in Belgische tijd (zomer en winter) en weigert een tijdstip in het verleden', function () {
+    expect(OtaSchedule::at('2027-07-01', '14:00')->utc()->format('Y-m-d H:i'))->toBe('2027-07-01 12:00')
+        ->and(OtaSchedule::at('2026-12-10', '14:00')->utc()->format('Y-m-d H:i'))->toBe('2026-12-10 13:00')
+        ->and(OtaSchedule::nextStart(CarbonImmutable::parse('2027-03-27 03:00', 'Europe/Brussels'), '02:00')->utc()->format('Y-m-d H:i'))
+        ->toBe('2027-03-28 01:00');
+
+    $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
+    $release = otaRelease('abc1234');
+    [$test, $token] = otaClock();
+    $test->forceFill(['is_test_device' => true])->save();
+    $approve = app(ApproveFirmwareReleaseAction::class);
+    $superuser = User::factory()->superuser()->create();
+
+    expect(fn () => $approve->handle($release, new ApproveFirmwareReleaseData(FirmwareRolloutMode::Scheduled, '2026-12-05', '09:00'), $superuser->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_time_past');
+
+    $rollout = $approve->handle($release, new ApproveFirmwareReleaseData(FirmwareRolloutMode::Scheduled, '2026-12-07', '14:30'), $superuser->id);
+    expect($rollout->starts_at->utc()->format('Y-m-d H:i'))->toBe('2026-12-07 13:30')
+        ->and($rollout->window_from)->toBe('14:30')
+        ->and($rollout->window_until)->toBe('17:30');
+
+    $this->travelTo(CarbonImmutable::parse('2026-12-07 14:31', 'Europe/Brussels'));
+    $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()
+        ->assertJsonPath('update.version', 'abc1234')
+        ->assertJsonPath('ota_window.from', '14:30')
+        ->assertJsonPath('ota_window.until', '17:30');
+});
+
+it('geeft de klanten pas na gezonde testtoestellen een update, in groepjes per nacht', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
+    PlatformOtaSetting::query()->create(['updates_stopped' => false, 'batch_size' => 2]);
+    $release = otaRelease('abc1234');
+    $test = otaCustomerClock('AA00000000T1', true);
+    $customers = collect(['AA0000000001', 'AA0000000002', 'AA0000000003'])->map(fn ($m) => otaCustomerClock($m));
+    $rollout = app(ApproveFirmwareReleaseAction::class)
+        ->handle($release, new ApproveFirmwareReleaseData(FirmwareRolloutMode::Tonight), User::factory()->superuser()->create()->id);
+    $advance = app(AdvanceFirmwareRolloutsAction::class);
+
+    // Testtoestel nog niet bijgewerkt: geen klanten.
+    $this->travelTo(CarbonImmutable::parse('2026-12-06 02:30', 'Europe/Brussels'));
+    $advance->handle();
+    expect($rollout->fresh()->phase)->toBe(1);
+
+    // Testtoestel gezond terug: fase 2, eerste groep de volgende nacht.
+    $test->forceFill(['firmware_version' => 'abc1234', 'ota_state' => OtaDeviceState::Updated->value, 'last_ping_at' => now()])->save();
+    $advance->handle();
+    $rollout->refresh();
+    expect($rollout->phase)->toBe(2)
+        ->and($rollout->next_batch_at->timezone('Europe/Brussels')->format('Y-m-d H:i'))->toBe('2026-12-07 02:00')
+        ->and(HardwareDevice::where('ota_rollout_id', $rollout->id)->count())->toBe(1);
+
+    // Noodrem aan: geen groep.
+    $this->travelTo(CarbonImmutable::parse('2026-12-07 02:01', 'Europe/Brussels'));
+    PlatformOtaSetting::query()->update(['updates_stopped' => true]);
+    $advance->handle();
+    expect(HardwareDevice::where('ota_rollout_id', $rollout->id)->count())->toBe(1);
+
+    PlatformOtaSetting::query()->update(['updates_stopped' => false]);
+    $advance->handle();
+    $rollout->refresh();
+    expect(HardwareDevice::where('ota_rollout_id', $rollout->id)->where('is_test_device', false)->count())->toBe(2)
+        ->and($rollout->batches_released)->toBe(1)
+        ->and($rollout->next_batch_at->timezone('Europe/Brussels')->format('Y-m-d H:i'))->toBe('2026-12-08 02:00');
+
+    // Dezelfde nacht geen tweede groep; de volgende nacht de rest.
+    $advance->handle();
+    expect(HardwareDevice::where('ota_rollout_id', $rollout->id)->count())->toBe(3);
+    $this->travelTo(CarbonImmutable::parse('2026-12-08 02:00', 'Europe/Brussels'));
+    $advance->handle();
+    expect(HardwareDevice::where('ota_rollout_id', $rollout->id)->count())->toBe(4)
+        ->and(AuditLog::where('action', 'firmware.rollout_batch_released')->count())->toBe(2)
+        ->and($customers->first()->fresh()->ota_offered_at)->not->toBeNull();
+});
+
+it('onmiddellijk: hele dag als venster, ~10 minuten na de testtoestellen de eerste groep', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
+    $release = otaRelease('abc1234');
+    [$test, $token] = otaClock();
+    $test->forceFill(['is_test_device' => true])->save();
+    otaCustomerClock('AA0000000001');
+    $rollout = app(ApproveFirmwareReleaseAction::class)
+        ->handle($release, new ApproveFirmwareReleaseData(FirmwareRolloutMode::Immediate), User::factory()->superuser()->create()->id);
+
+    $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()
+        ->assertJsonPath('update.version', 'abc1234')
+        ->assertJsonPath('ota_window.from', '00:00')
+        ->assertJsonPath('ota_window.until', '23:59')
+        ->assertJsonPath('ota_texts.done', 'De prikklok is bijgewerkt.');
+
+    $this->travel(2)->minutes();
+    $this->getJson('/api/v1/time/clock-displays/ping', [...otaPingHeaders($token, 'abc1234'), 'X-WinProx-Ota-Result' => 'ok:abc1234'])->assertOk();
+    app(AdvanceFirmwareRolloutsAction::class)->handle();
+    $rollout->refresh();
+    expect($rollout->phase)->toBe(2)
+        ->and((int) round($rollout->test_phase_done_at->diffInMinutes($rollout->next_batch_at)))->toBe(10);
+});
+
+it('wijst een versie af met een reden', function () {
+    $release = otaRelease('abc1234');
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertSee(__('ops.ota.release_status.pending'))
+        ->assertSee('De prikklok start sneller op.')
+        ->call('openReview', $release->id)
+        ->call('reject')
+        ->assertHasErrors(['reason'])
+        ->set('reason', 'Nog een fout gevonden.')
+        ->call('reject')
+        ->assertHasNoErrors();
+
+    $release->refresh();
+    expect($release->status)->toBe(FirmwareReleaseStatus::Rejected)
+        ->and($release->rejected_reason)->toBe('Nog een fout gevonden.')
+        ->and($release->reviewed_by)->toBe($superuser->id)
+        ->and(AuditLog::where('action', 'firmware.release_rejected')->exists())->toBeTrue();
+});
+
+it('testtoestel, eigen tijdvenster en wacht al N nachten per prikklok', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-05 15:00', 'Europe/Brussels'));
+    [$device, $token] = otaClock();
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->call('toggleTestDevice', $device->id)
+        ->call('editWindow', $device->id)
+        ->set('window_from', '12:00')
+        ->set('window_until', '12:00')
+        ->call('saveWindow')
+        ->assertHasErrors(['window_until'])
+        ->set('window_until', '13:30')
+        ->call('saveWindow')
+        ->assertHasNoErrors();
+
+    $device->refresh();
+    expect($device->is_test_device)->toBeTrue()
+        ->and($device->ota_window_from)->toBe('12:00')
+        ->and(AuditLog::where('action', 'hardware_device.ota_settings_updated')->count())->toBe(2);
+    $this->getJson('/api/v1/time/clock-displays/ping', otaPingHeaders($token))->assertOk()
+        ->assertJsonPath('ota_window.from', '12:00')
+        ->assertJsonPath('ota_window.until', '13:30');
+
+    // Klaargezet op 5 december; na drie middagvensters: wacht al 3 nachten.
+    otaRollout(otaRelease('abc1234'), $device);
+    $device->forceFill(['ota_offered_at' => now()])->save();
+    $this->travelTo(CarbonImmutable::parse('2026-12-08 14:00', 'Europe/Brussels'));
+    $overview = app(ListOtaOverviewAction::class)->handle();
+    expect($overview['nights'][$device->id])->toBe(3);
+});
+
+it('mailt alle superusers als een uitrol automatisch stopt en toont de melding na het inloggen', function () {
+    $release = otaRelease('abc1234');
+    [$device, $token] = otaClock();
+    otaRollout($release, $device);
+    $superuser = User::factory()->superuser()->create();
+    Mail::fake();
+
+    $this->getJson('/api/v1/time/clock-displays/ping', [...otaPingHeaders($token), 'X-WinProx-Ota-Result' => 'rolled_back:abc1234:boot'])->assertOk();
+    Mail::assertSent(FirmwareNoticeMail::class, fn ($mail) => $mail->kind === 'stopped');
+
+    $pending = otaRelease('def5678');
+    $this->actingAs($superuser)->get(route('platform.tenants'))
+        ->assertOk()
+        ->assertSee(__('ops.ota.reminder_pending', ['release' => 'D1S '.__('ops.ota.version_word').' def5678']))
+        ->assertSee(__('ops.ota.reminder_stopped', ['release' => 'D1S '.__('ops.ota.version_word').' abc1234']));
+    expect($pending->isPending())->toBeTrue();
+});
+
+it('superuser stelt de groepsgrootte in en maakt een uploadsleutel die één keer zichtbaar is', function () {
+    $superuser = User::factory()->superuser()->create();
+
+    $component = Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->set('batch_size', 0)
+        ->call('saveBatchSize')
+        ->assertHasErrors(['batch_size'])
+        ->set('batch_size', 8)
+        ->call('saveBatchSize')
+        ->assertHasNoErrors()
+        ->call('createUploadKey');
+
+    expect(PlatformOtaSetting::batchSize())->toBe(8)
+        ->and($component->get('newUploadKey'))->toContain('|')
+        ->and(PersonalAccessToken::where('name', 'firmware-upload')->value('abilities'))->toBe(['firmware:upload']);
+
+    $component->call('revokeUploadKeys');
+    expect(PersonalAccessToken::where('name', 'firmware-upload')->exists())->toBeFalse()
+        ->and($component->get('newUploadKey'))->toBeNull();
+
+    $admin = User::factory()->admin()->create(['tenant_id' => displayTenant()->id]);
+    Livewire::actingAs($admin)->test(FirmwareUpdates::class)->assertForbidden();
 });

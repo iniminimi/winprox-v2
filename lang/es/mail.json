@@ -220,9 +220,6 @@
                 "sense_readings": "Lecturas de puntos de medición: :count",
                 "user_passkey_credentials": "Passkeys de usuarios: :count",
                 "team_documents": "Documentos para ejecutores: :count",
-                "unit_album_photos": "Fotos del álbum: :count",
-                "unit_album_recipients": "Destinatarios del álbum: :count",
-                "unit_album_sends": "Envíos del álbum: :count",
                 "cameras": "Cámaras: :count",
                 "camera_claims": "Vinculaciones de cámara: :count",
                 "camera_enrollment_tickets": "Tickets de registro de cámara: :count",
@@ -287,5 +284,18 @@
         "message": "Mensaje de error",
         "repeated": "El mismo error se ha producido :count vez/veces más desde el correo anterior.",
         "log_hint": "La traza completa está en storage/logs; busque la referencia. Elimine este correo cuando el error esté resuelto (puede contener datos personales)."
+    },
+    "firmware": {
+        "release_subject": "WinProx — nuevo archivo de flasheo para el reloj de fichaje pendiente de aprobación",
+        "stopped_subject": "WinProx — despliegue de una versión del reloj de fichaje detenido automáticamente",
+        "release_intro": "Hay un nuevo archivo de flasheo listo: :release. Espera aprobación.",
+        "field_changes": "Qué ha cambiado",
+        "field_evidence": "Prueba del dispositivo",
+        "release_next": "Abra Dispositivos › Actualizaciones remotas para aprobar la versión (esta noche, a una hora concreta o inmediatamente) o rechazarla.",
+        "stopped_intro": "El despliegue de :release se ha detenido automáticamente. Ningún reloj de fichaje recibirá ya esta versión.",
+        "field_reason": "Motivo",
+        "stopped_next": "Un reloj de fichaje con un problema vuelve solo a la versión anterior. Consulte los detalles en Dispositivos.",
+        "open_devices": "Ir a Dispositivos",
+        "link_fallback": "Si el botón no funciona, copie este enlace:"
     }
 }

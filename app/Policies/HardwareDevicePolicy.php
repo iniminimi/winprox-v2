@@ -58,6 +58,12 @@ class HardwareDevicePolicy
         return $user->is_superuser && $device->type === HardwareDeviceType::ClockDisplay;
     }
 
+    /** Testtoestel en eigen tijdvenster voor updates op afstand: alleen een prikklok. */
+    public function otaSettings(User $user, HardwareDevice $device): bool
+    {
+        return $user->is_superuser && $device->type === HardwareDeviceType::ClockDisplay;
+    }
+
     /** Box-camera aan een scherm koppelen (of de camera van een scherm vervangen): alleen de technieker. */
     public function assignCamera(User $user, HardwareDevice $device): bool
     {

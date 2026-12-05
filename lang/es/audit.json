@@ -181,7 +181,16 @@
         "firmware.rollout_auto_stopped": "Despliegue de firmware detenido automáticamente",
         "firmware.updates_stopped": "Todas las actualizaciones de firmware detenidas",
         "firmware.updates_resumed": "Actualizaciones de firmware permitidas de nuevo",
-        "hardware_device.ota_rollback_requested": "Solicitada la vuelta del reloj a la versión anterior"
+        "hardware_device.ota_rollback_requested": "Solicitada la vuelta del reloj a la versión anterior",
+        "firmware.release_approved": "Versión del reloj de fichaje aprobada",
+        "firmware.release_rejected": "Versión del reloj de fichaje rechazada",
+        "firmware.rollout_test_phase_done": "Dispositivos de prueba actualizados, siguen los clientes",
+        "firmware.rollout_batch_released": "Un grupo de relojes de fichaje recibió la actualización",
+        "firmware.rollout_all_offered": "Todos los relojes de fichaje recibieron la actualización",
+        "firmware.upload_key_created": "Clave de subida de versiones del reloj creada",
+        "firmware.upload_key_revoked": "Clave de subida de versiones del reloj revocada",
+        "firmware.batch_size_changed": "Tamaño de grupo de las actualizaciones cambiado",
+        "hardware_device.ota_settings_updated": "Dispositivo de prueba o ventana de un reloj de fichaje cambiado"
     },
     "context_ref_field": ":field #:id",
     "page": {

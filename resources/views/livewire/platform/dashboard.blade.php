@@ -6,6 +6,7 @@
         :subtitle="__('platform.dashboard.subtitle')"
     />
 
+    <x-wp-firmware-approval-reminder />
     <x-wp-translation-sync-reminder />
 
     @can('downloadPromoQr', auth()->user())

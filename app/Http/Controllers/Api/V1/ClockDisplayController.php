@@ -158,7 +158,7 @@ class ClockDisplayController extends Controller
             $body['camera_share'] = $screen->unit !== null
                 && app(BoxCameraShareAction::class)->handle($screen->unit);
 
-            return response()->json([...$body, ...$this->otaPayload($device)]);
+            return response()->json([...$body, ...$this->otaPayload($device, $body['sense']['locale'] ?? null)]);
         }
 
         $clockPoint = $this->linkedPoint($request);
@@ -169,14 +169,16 @@ class ClockDisplayController extends Controller
         $clockPoint = $ping->handle($clockPoint);
         $device = $this->recordDevicePing($request);
 
+        $config = $this->displayConfig($clockPoint);
+
         return response()->json([
             'state' => $clockPoint->is_active ? 'active' : 'inactive',
             'clock_point_name' => $clockPoint->name,
             'location_name' => $clockPoint->location?->localizedName(),
             'bluetooth' => $this->bluetoothArmed($request),
             'camera_share' => app(BoxCameraShareAction::class)->handle($clockPoint),
-            ...$this->displayConfig($clockPoint),
-            ...$this->otaPayload($device),
+            ...$config,
+            ...$this->otaPayload($device, $config['sense']['locale'] ?? null),
         ]);
     }
 
@@ -202,14 +204,14 @@ class ClockDisplayController extends Controller
     }
 
     /**
-     * OTA-velden in het ping-antwoord. Mag de ping nooit laten falen.
+     * OTA-velden in het ping-antwoord (teksten in de taal van Sense, anders standaard). Mag de ping nooit laten falen.
      *
      * @return array<string, mixed>
      */
-    private function otaPayload(?HardwareDevice $device): array
+    private function otaPayload(?HardwareDevice $device, ?string $locale = null): array
     {
         try {
-            return app(BuildOtaPingPayloadAction::class)->handle($device);
+            return app(BuildOtaPingPayloadAction::class)->handle($device, $locale);
         } catch (\Throwable $e) {
             Log::warning('OTA-velden niet toegevoegd; ping gaat door.', ['error' => $e->getMessage()]);
 

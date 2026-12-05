@@ -455,7 +455,7 @@
                 },
                 {
                     "label": "External ID",
-                    "text": "Only visible with API access (Corporate, or trial with API). Map the unit to your external facility software (IWMS, CMMS, ERP, …). External systems can then push unit checks via POST /api/v1/units/checks."
+                    "text": "This number links the unit to your other software. WinProx fills it in. You do not see the field on this form."
                 },
                 {
                     "label": "Checklist (unit check)",
@@ -2976,7 +2976,12 @@
                 },
                 {
                     "label": "Updates op afstand",
-                    "text": "Zo laad je een nieuwe versie op. <strong>1.</strong> Na een groene toesteltest staat de versie in <em>laatst-goed</em>. Draai dan <em>scripts\\sign_release.py d1s</em> in de map winprox-clock. <strong>2.</strong> Dat maakt één map: <em>werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-&lt;versie&gt;</em>, met precies twee bestanden. <strong>3.</strong> Kies bij <strong>Updates op afstand</strong> bij <em>Programma</em> het bestand <em>firmware.bin</em> en bij <em>Handtekening</em> het bestand <em>handtekening.json</em>, allebei uit die map. Klik <strong>Opladen</strong>. Het bewijs van de toesteltest zit in de handtekening en staat daarna bij de versie. <strong>4.</strong> Kies een paar prikklokken en klik <strong>Uitrol starten</strong>. Een prikklok haalt de update alleen 's nachts op, als niemand inklokt. Werkt de nieuwe versie niet, dan keert de prikklok vanzelf terug naar de vorige versie en stopt WinProx de uitrol. Met <strong>Alle updates stoppen</strong> krijgt geen enkele prikklok nog een update. Met <strong>Terug naar vorige versie</strong> zet je één prikklok terug."
+                    "text": "Een nieuwe versie komt vanzelf binnen. <strong>1.</strong> Na een groene toesteltest typt de technieker één opdracht die de versie ondertekent en oplaadt. <strong>2.</strong> Je krijgt een melding bovenaan en een e-mail: <em>Er staat een nieuw flashbestand klaar</em>. <strong>3.</strong> Bij <strong>Updates op afstand</strong> lees je wat er veranderd is. Klik <strong>Goedkeuren of afwijzen</strong>, kies <strong>Vannacht</strong> (standaard), <strong>Op een tijdstip</strong> of <strong>Onmiddellijk</strong> en klik <strong>Goedkeuren</strong>. Afwijzen kan met een reden. <strong>4.</strong> Eerst krijgen de prikklokken met het vinkje <em>Testtoestel</em> de update. Zijn ze allemaal gezond terug, dan volgen de klanten in kleine groepjes: één groep per nacht, of om de paar minuten bij Onmiddellijk. Een prikklok haalt de update alleen op als niemand inklokt. Werkt de nieuwe versie niet, dan keert de prikklok vanzelf terug naar de vorige versie, stopt WinProx de uitrol en krijg je een e-mail. Met <strong>Alle updates stoppen</strong> krijgt geen enkele prikklok nog een update. Met <strong>Terug naar vorige versie</strong> zet je één prikklok terug."
+                },
+                {
+                    "label": "Testtoestel, tijdvenster en uploadsleutel",
+                    "nested": true,
+                    "text": "Vink bij een prikklok <strong>Testtoestel</strong> aan als ze een nieuwe versie eerst mag krijgen. Zonder testtoestel kan je niet goedkeuren. Heeft een prikklok 's nachts geen stroom, geef haar dan met <strong>Tijdvenster wijzigen</strong> een eigen uur. Staat er <em>Wacht al 3 nachten op de update</em>, dan heeft die prikklok de update nog niet opgehaald: kijk of ze stroom en wifi heeft. Onder <strong>Instellingen</strong> kies je hoeveel prikklokken per groep. Daar maak je ook de <strong>uploadsleutel</strong> voor de technieker. Je ziet ze maar één keer."
                 },
                 {
                     "label": "Camerafoto’s per organisatie",

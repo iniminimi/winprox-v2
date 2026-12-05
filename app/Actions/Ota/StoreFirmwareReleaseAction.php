@@ -6,6 +6,7 @@ namespace App\Actions\Ota;
 
 use App\Actions\Audit\LogAuditAction;
 use App\Data\Ota\StoreFirmwareReleaseData;
+use App\Enums\FirmwareReleaseStatus;
 use App\Models\FirmwareRelease;
 use App\Support\Ota\FirmwareImage;
 use Illuminate\Support\Facades\Storage;
@@ -19,7 +20,10 @@ use InvalidArgumentException;
  */
 final class StoreFirmwareReleaseAction
 {
-    public function __construct(private LogAuditAction $audit) {}
+    public function __construct(
+        private LogAuditAction $audit,
+        private NotifySuperusersOfFirmwareAction $notify,
+    ) {}
 
     public function handle(StoreFirmwareReleaseData $data, string $firmwareBytes, int $actorUserId): FirmwareRelease
     {
@@ -41,6 +45,14 @@ final class StoreFirmwareReleaseAction
         $evidence = FirmwareImage::evidenceMessage($data->variant->value, $data->version, $data->sha256, $data->testEvidence);
         if (! FirmwareImage::signatureValid($evidence, $data->evidenceSignature, (string) config('ota.public_key'))) {
             throw new InvalidArgumentException('ota_evidence_invalid');
+        }
+        // "Wat is er veranderd": verplicht en mee ondertekend (oude pakketten hebben het niet).
+        if (trim($data->changes) === '' || $data->changesSignature === '') {
+            throw new InvalidArgumentException('ota_changes_missing');
+        }
+        $changes = FirmwareImage::changesMessage($data->variant->value, $data->version, $data->sha256, $data->changes);
+        if (! FirmwareImage::signatureValid($changes, $data->changesSignature, (string) config('ota.public_key'))) {
+            throw new InvalidArgumentException('ota_changes_invalid');
         }
         $desc = FirmwareImage::describe($firmwareBytes);
         if ($desc === null) {
@@ -67,6 +79,8 @@ final class StoreFirmwareReleaseAction
             'signature' => $data->signature,
             'path' => $path,
             'test_evidence' => $data->testEvidence,
+            'description' => trim($data->changes),
+            'status' => FirmwareReleaseStatus::Pending->value,
             'created_by' => $actorUserId,
         ]);
 
@@ -82,8 +96,12 @@ final class StoreFirmwareReleaseAction
                 'version' => $data->version,
                 'size' => $data->size,
                 'sha256' => $data->sha256,
+                'status' => FirmwareReleaseStatus::Pending->value,
             ],
         );
+
+        // Melding + e-mail aan alle superusers: er staat een nieuw flashbestand klaar.
+        $this->notify->releaseWaiting($release);
 
         return $release;
     }

@@ -195,9 +195,9 @@
                 "unit_bulk_batches": "Unit bulk batches: :count",
                 "unit_check_lists": "Unit checklists: :count",
                 "unit_checks": "Unit checks: :count",
-                "unit_album_photos": "Album photos: :count",
-                "unit_album_recipients": "Album recipients: :count",
-                "unit_album_sends": "Album sends: :count",
+                "unit_album_photos": "Photo album photos: :count",
+                "unit_album_recipients": "Photo album recipients: :count",
+                "unit_album_sends": "Photo album sends: :count",
                 "unit_gps_reports": "Unit GPS reports: :count",
                 "unit_measure_fields": "Measure fields: :count",
                 "unit_measurements": "Unit measurements: :count",
@@ -220,9 +220,6 @@
                 "sense_readings": "Sense point readings: :count",
                 "user_passkey_credentials": "User passkeys: :count",
                 "team_documents": "Documents for workers: :count",
-                "unit_album_photos": "Photo album photos: :count",
-                "unit_album_recipients": "Photo album recipients: :count",
-                "unit_album_sends": "Photo album sends: :count",
                 "cameras": "Cameras: :count",
                 "camera_claims": "Camera pairings: :count",
                 "camera_enrollment_tickets": "Camera enrollment tickets: :count",
@@ -287,5 +284,18 @@
         "message": "Error message",
         "repeated": "The same error occurred :count more time(s) since the previous mail.",
         "log_hint": "The full stack trace is in storage/logs; search for the reference. Delete this mail once the error is fixed (it may contain personal data)."
+    },
+    "firmware": {
+        "release_subject": "WinProx — new time clock flash file waiting for approval",
+        "stopped_subject": "WinProx — rollout of a time clock version stopped automatically",
+        "release_intro": "A new flash file is ready: :release. It is waiting for approval.",
+        "field_changes": "What has changed",
+        "field_evidence": "Device test",
+        "release_next": "Open Devices › Remote updates to approve the version (tonight, at a set time or immediately) or reject it.",
+        "stopped_intro": "The rollout of :release was stopped automatically. No time clock will receive this version any more.",
+        "field_reason": "Reason",
+        "stopped_next": "A time clock with a problem returns to the previous version by itself. See the details on Devices.",
+        "open_devices": "Go to Devices",
+        "link_fallback": "If the button does not work, copy this link:"
     }
 }

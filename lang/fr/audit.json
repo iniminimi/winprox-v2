@@ -181,7 +181,16 @@
         "firmware.rollout_auto_stopped": "Déploiement du firmware arrêté automatiquement",
         "firmware.updates_stopped": "Toutes les mises à jour du firmware arrêtées",
         "firmware.updates_resumed": "Mises à jour du firmware à nouveau autorisées",
-        "hardware_device.ota_rollback_requested": "Retour de la pointeuse à la version précédente demandé"
+        "hardware_device.ota_rollback_requested": "Retour de la pointeuse à la version précédente demandé",
+        "firmware.release_approved": "Version de pointeuse approuvée",
+        "firmware.release_rejected": "Version de pointeuse refusée",
+        "firmware.rollout_test_phase_done": "Appareils de test mis à jour, les clients suivent",
+        "firmware.rollout_batch_released": "Un groupe de pointeuses a reçu la mise à jour",
+        "firmware.rollout_all_offered": "Toutes les pointeuses ont reçu la mise à jour",
+        "firmware.upload_key_created": "Clé de chargement des versions de pointeuse créée",
+        "firmware.upload_key_revoked": "Clé de chargement des versions de pointeuse révoquée",
+        "firmware.batch_size_changed": "Taille de groupe des mises à jour modifiée",
+        "hardware_device.ota_settings_updated": "Appareil de test ou fenêtre d'une pointeuse modifié"
     },
     "context_ref_field": ":field #:id",
     "page": {

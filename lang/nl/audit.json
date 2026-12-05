@@ -181,7 +181,16 @@
         "firmware.rollout_auto_stopped": "Firmware-uitrol automatisch gestopt",
         "firmware.updates_stopped": "Alle firmware-updates gestopt",
         "firmware.updates_resumed": "Firmware-updates weer toegelaten",
-        "hardware_device.ota_rollback_requested": "Prikklok terug naar vorige versie gevraagd"
+        "hardware_device.ota_rollback_requested": "Prikklok terug naar vorige versie gevraagd",
+        "firmware.release_approved": "Prikklokversie goedgekeurd",
+        "firmware.release_rejected": "Prikklokversie afgewezen",
+        "firmware.rollout_test_phase_done": "Testtoestellen bijgewerkt, klanten volgen",
+        "firmware.rollout_batch_released": "Groep prikklokken kreeg de update",
+        "firmware.rollout_all_offered": "Alle prikklokken kregen de update",
+        "firmware.upload_key_created": "Uploadsleutel voor prikklokversies gemaakt",
+        "firmware.upload_key_revoked": "Uploadsleutel voor prikklokversies ingetrokken",
+        "firmware.batch_size_changed": "Groepsgrootte voor updates gewijzigd",
+        "hardware_device.ota_settings_updated": "Testtoestel of tijdvenster van een prikklok gewijzigd"
     },
     "context_ref_field": ":field #:id",
     "page": {

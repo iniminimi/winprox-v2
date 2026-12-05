@@ -10,11 +10,15 @@ use App\Models\FirmwareRollout;
 
 /**
  * Stopt een uitrol: toestellen krijgen deze versie niet meer aangeboden.
- * Met een gebruiker = handmatig; zonder gebruiker = automatisch (slecht resultaat).
+ * Met een gebruiker = handmatig; zonder gebruiker = automatisch (slecht resultaat),
+ * dan ook een e-mail aan alle superusers.
  */
 final class StopFirmwareRolloutAction
 {
-    public function __construct(private LogAuditAction $audit) {}
+    public function __construct(
+        private LogAuditAction $audit,
+        private NotifySuperusersOfFirmwareAction $notify,
+    ) {}
 
     public function handle(FirmwareRollout $rollout, ?int $actorUserId, string $reason): FirmwareRollout
     {
@@ -41,6 +45,11 @@ final class StopFirmwareRolloutAction
                 'reason' => $reason,
             ],
         );
+
+        // Automatisch gestopt: alle superusers krijgen een e-mail (en de melding in de app).
+        if ($actorUserId === null) {
+            $this->notify->rolloutAutoStopped($rollout);
+        }
 
         return $rollout;
     }

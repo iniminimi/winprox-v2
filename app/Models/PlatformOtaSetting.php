@@ -11,6 +11,7 @@ class PlatformOtaSetting extends Model
 {
     protected $fillable = [
         'updates_stopped',
+        'batch_size',
         'changed_by',
     ];
 
@@ -18,7 +19,16 @@ class PlatformOtaSetting extends Model
     {
         return [
             'updates_stopped' => 'boolean',
+            'batch_size' => 'integer',
         ];
+    }
+
+    /** Groepsgrootte voor fase 2 (klanten); standaard 5. */
+    public static function batchSize(): int
+    {
+        $size = (int) static::query()->orderBy('id')->value('batch_size');
+
+        return $size > 0 ? $size : 5;
     }
 
     public static function updatesStopped(): bool

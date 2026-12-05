@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\FirmwareReleaseStatus;
 use App\Enums\FirmwareVariant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,12 +16,17 @@ class FirmwareRelease extends Model
     protected $fillable = [
         'variant',
         'version',
+        'status',
         'size',
         'sha256',
         'signature',
         'path',
         'test_evidence',
+        'description',
         'created_by',
+        'reviewed_by',
+        'reviewed_at',
+        'rejected_reason',
     ];
 
     protected $hidden = [
@@ -32,12 +38,24 @@ class FirmwareRelease extends Model
         return [
             'variant' => FirmwareVariant::class,
             'size' => 'integer',
+            'status' => FirmwareReleaseStatus::class,
+            'reviewed_at' => 'datetime',
         ];
     }
 
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function reviewer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === FirmwareReleaseStatus::Pending;
     }
 
     public function rollouts(): HasMany

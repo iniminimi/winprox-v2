@@ -73,5 +73,10 @@
         "unit_invalid": "Esta sala no pertenece a esta organización.",
         "code_invalid": "Este código no es válido o ha caducado.",
         "not_pending": "Esta solicitud ya no está abierta."
+    },
+    "ota": {
+        "busy": "El reloj de fichaje se está actualizando. Espere, podrá volver a fichar en aproximadamente 1 minuto. No lo apague.",
+        "done": "El reloj de fichaje se ha actualizado.",
+        "failed": "La actualización no ha salido bien. El reloj de fichaje sigue funcionando con la versión anterior. No tiene que hacer nada."
     }
 }
