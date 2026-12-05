@@ -12,6 +12,7 @@
                 wire:confirm="{{ __('ops.ota.stop_confirm') }}">{{ __('ops.ota.stop_all') }}</button>
         @endif
     </div>
+    <p class="wp-text-sm">{{ __('ops.ota.steps') }}</p>
     <p class="wp-muted wp-text-sm">{{ __('ops.ota.hint', ['from' => config('ota.window.from'), 'until' => config('ota.window.until')]) }}</p>
 
     @if ($message)
@@ -216,25 +217,28 @@
         </div>
     </div>
 
-    {{-- 5. Met de hand opladen (reserve): dezelfde twee bestanden als sign_release.py --upload --}}
-    <form wire:submit="storeRelease" class="wp-stack">
-        <p class="wp-label">{{ __('ops.ota.upload_title') }}</p>
-        <p class="wp-muted wp-text-sm">{{ __('ops.ota.upload_hint') }}</p>
-        <div class="wp-cluster wp-cluster--wrap">
-            <div class="wp-grow">
-                <label class="wp-label" for="ota-firmware">{{ __('ops.ota.firmware_file') }}</label>
-                <input id="ota-firmware" type="file" class="wp-input" accept=".bin" wire:model="firmware">
-                @error('firmware') <p class="wp-error">{{ $message }}</p> @enderror
+    {{-- 5. Met de hand opladen (reserve), standaard dicht; een fout op het formulier opent het blok. --}}
+    @php($uploadErrors = $errors->hasAny(['firmware', 'manifest']))
+    <details class="wp-stack" x-data="{ open: @js($uploadErrors) }" x-bind:open="open" x-on:toggle="open = $el.open" @if ($uploadErrors) open @endif>
+        <summary class="btn btn--ghost btn--sm">{{ __('ops.ota.upload_title') }}</summary>
+        <form wire:submit="storeRelease" class="wp-stack">
+            <p class="wp-muted wp-text-sm">{{ __('ops.ota.upload_hint') }}</p>
+            <div class="wp-cluster wp-cluster--wrap">
+                <div class="wp-grow">
+                    <label class="wp-label" for="ota-firmware">{{ __('ops.ota.firmware_file') }}</label>
+                    <input id="ota-firmware" type="file" class="wp-input" accept=".bin" wire:model="firmware">
+                    @error('firmware') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
+                <div class="wp-grow">
+                    <label class="wp-label" for="ota-manifest">{{ __('ops.ota.manifest_file') }}</label>
+                    <input id="ota-manifest" type="file" class="wp-input" accept=".json" wire:model="manifest">
+                    @error('manifest') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
             </div>
-            <div class="wp-grow">
-                <label class="wp-label" for="ota-manifest">{{ __('ops.ota.manifest_file') }}</label>
-                <input id="ota-manifest" type="file" class="wp-input" accept=".json" wire:model="manifest">
-                @error('manifest') <p class="wp-error">{{ $message }}</p> @enderror
+            <div>
+                <button type="submit" class="btn btn--primary btn--sm" wire:loading.attr="disabled" wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.upload') }}</button>
             </div>
-        </div>
-        <div>
-            <button type="submit" class="btn btn--primary btn--sm" wire:loading.attr="disabled" wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.upload') }}</button>
-        </div>
-        <p class="wp-muted wp-text-sm" wire:loading wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.uploading') }}</p>
-    </form>
+            <p class="wp-muted wp-text-sm" wire:loading wire:target="firmware,manifest,storeRelease">{{ __('ops.ota.uploading') }}</p>
+        </form>
+    </details>
 </div>

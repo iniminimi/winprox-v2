@@ -241,6 +241,7 @@
     },
     "ota": {
         "title": "Actualizaciones a distancia",
+        "steps": "¿Nueva versión? En el portátil, escriba sign_release.py d1s --upload. Después aparece abajo con «esperando aprobación». Haga clic en Aprobar y elija cuándo.",
         "hint": "Las nuevas versiones llegan solas y esperan la aprobación del superusuario. Un reloj de fichaje solo descarga una actualización cuando nadie está fichando, por defecto de noche (:from–:until). Si falla, vuelve solo a la versión anterior.",
         "stop_all": "Detener todas las actualizaciones",
         "resume_all": "Permitir de nuevo las actualizaciones",
@@ -249,7 +250,7 @@
         "resume_confirm": "Los despliegues en curso continuarán. ¿Continuar?",
         "all_stopped": "Se han detenido todas las actualizaciones.",
         "all_resumed": "Las actualizaciones vuelven a estar permitidas.",
-        "upload_title": "Subir a mano (reserva)",
+        "upload_title": "Subir a mano (solo si el script no funciona)",
         "upload_hint": "Normalmente sign_release.py --upload sube la versión por sí mismo. A mano: elija ambos archivos de la misma carpeta: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<versión>",
         "firmware_file": "Programa (firmware.bin)",
         "manifest_file": "Firma (handtekening.json)",

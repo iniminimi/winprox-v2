@@ -241,6 +241,7 @@
     },
     "ota": {
         "title": "Remote updates",
+        "steps": "New version? On the laptop, type sign_release.py d1s --upload. It then appears below as 'waiting for approval'. Click Approve and choose when.",
         "hint": "New versions arrive by themselves and wait for approval by the superuser. A time clock only downloads an update when nobody is clocking in, at night by default (:from–:until). If it fails, it returns to the previous version by itself.",
         "stop_all": "Stop all updates",
         "resume_all": "Allow updates again",
@@ -249,7 +250,7 @@
         "resume_confirm": "Rollouts that are still running will continue. Continue?",
         "all_stopped": "All updates have been stopped.",
         "all_resumed": "Updates are allowed again.",
-        "upload_title": "Upload by hand (backup)",
+        "upload_title": "Upload by hand (only if the script does not work)",
         "upload_hint": "Usually sign_release.py --upload uploads the version itself. By hand: choose both files from the same folder: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<version>",
         "firmware_file": "Program (firmware.bin)",
         "manifest_file": "Signature (handtekening.json)",

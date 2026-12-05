@@ -794,3 +794,17 @@ it('superuser stelt de groepsgrootte in en maakt een uploadsleutel die één kee
     $admin = User::factory()->admin()->create(['tenant_id' => displayTenant()->id]);
     Livewire::actingAs($admin)->test(FirmwareUpdates::class)->assertForbidden();
 });
+
+it('toont de stappenzin en houdt het met-de-hand-opladen dicht tot er een fout is', function () {
+    $superuser = User::factory()->superuser()->create();
+
+    $page = Livewire::actingAs($superuser)->test(FirmwareUpdates::class)
+        ->assertSee(__('ops.ota.steps'))
+        ->assertSee(__('ops.ota.upload_title'))
+        ->assertSeeHtml('<details class="wp-stack" x-data="{ open: false }"')
+        ->assertDontSeeHtml('x-data="{ open: true }"');
+
+    $page->call('storeRelease')
+        ->assertHasErrors(['firmware', 'manifest'])
+        ->assertSeeHtml('<details class="wp-stack" x-data="{ open: true }"');
+});

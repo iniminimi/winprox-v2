@@ -241,6 +241,7 @@
     },
     "ota": {
         "title": "Updates op afstand",
+        "steps": "Nieuwe versie? Typ op de laptop sign_release.py d1s --upload. Daarna verschijnt ze hieronder met 'wacht op goedkeuring'. Klik op Goedkeuren en kies wanneer.",
         "hint": "Nieuwe versies komen vanzelf binnen en wachten op goedkeuring van de superuser. Een prikklok haalt een update alleen op als niemand inklokt, standaard 's nachts (:from–:until). Lukt het niet, dan keert ze vanzelf terug naar de vorige versie.",
         "stop_all": "Alle updates stoppen",
         "resume_all": "Updates weer toelaten",
@@ -249,7 +250,7 @@
         "resume_confirm": "Uitrollen die nog lopen, gaan weer verder. Doorgaan?",
         "all_stopped": "Alle updates zijn gestopt.",
         "all_resumed": "Updates zijn weer toegelaten.",
-        "upload_title": "Met de hand opladen (reserve)",
+        "upload_title": "Met de hand opladen (alleen als het script niet werkt)",
         "upload_hint": "Gewoonlijk laadt sign_release.py --upload de versie zelf op. Met de hand: kies beide bestanden uit dezelfde map: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<versie>",
         "firmware_file": "Programma (firmware.bin)",
         "manifest_file": "Handtekening (handtekening.json)",

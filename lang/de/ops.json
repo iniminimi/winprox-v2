@@ -241,6 +241,7 @@
     },
     "ota": {
         "title": "Updates aus der Ferne",
+        "steps": "Neue Version? Tippen Sie auf dem Laptop sign_release.py d1s --upload. Danach erscheint sie unten mit „wartet auf Freigabe“. Klicken Sie auf Freigeben und wählen Sie, wann.",
         "hint": "Neue Versionen kommen von selbst an und warten auf die Freigabe durch den Superuser. Eine Stempeluhr lädt ein Update nur, wenn niemand stempelt, standardmäßig nachts (:from–:until). Klappt es nicht, kehrt sie von selbst zur vorherigen Version zurück.",
         "stop_all": "Alle Updates stoppen",
         "resume_all": "Updates wieder zulassen",
@@ -249,7 +250,7 @@
         "resume_confirm": "Laufende Rollouts gehen weiter. Fortfahren?",
         "all_stopped": "Alle Updates sind gestoppt.",
         "all_resumed": "Updates sind wieder zugelassen.",
-        "upload_title": "Von Hand hochladen (Reserve)",
+        "upload_title": "Von Hand hochladen (nur wenn das Skript nicht funktioniert)",
         "upload_hint": "Normalerweise lädt sign_release.py --upload die Version selbst hoch. Von Hand: Wählen Sie beide Dateien aus demselben Ordner: werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<version>",
         "firmware_file": "Programm (firmware.bin)",
         "manifest_file": "Signatur (handtekening.json)",

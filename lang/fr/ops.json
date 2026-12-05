@@ -241,6 +241,7 @@
     },
     "ota": {
         "title": "Mises à jour à distance",
+        "steps": "Nouvelle version ? Sur le portable, tapez sign_release.py d1s --upload. Elle apparaît ensuite ci-dessous avec « en attente d'approbation ». Cliquez sur Approuver et choisissez quand.",
         "hint": "Les nouvelles versions arrivent d'elles-mêmes et attendent l'approbation du superutilisateur. Une pointeuse ne télécharge une mise à jour que lorsque personne ne pointe, la nuit par défaut (:from–:until). En cas d'échec, elle revient d'elle-même à la version précédente.",
         "stop_all": "Arrêter toutes les mises à jour",
         "resume_all": "Autoriser à nouveau les mises à jour",
@@ -249,7 +250,7 @@
         "resume_confirm": "Les déploiements en cours reprendront. Continuer ?",
         "all_stopped": "Toutes les mises à jour sont arrêtées.",
         "all_resumed": "Les mises à jour sont à nouveau autorisées.",
-        "upload_title": "Charger à la main (secours)",
+        "upload_title": "Charger à la main (seulement si le script ne fonctionne pas)",
         "upload_hint": "D'habitude, sign_release.py --upload charge la version lui-même. À la main : choisissez les deux fichiers dans le même dossier : werkmap\\winprox-clock\\flash\\d1s\\upload\\d1s-<version>",
         "firmware_file": "Programme (firmware.bin)",
         "manifest_file": "Signature (handtekening.json)",
