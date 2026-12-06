@@ -66,9 +66,16 @@ class TranslateExportItemsAction
                     $translatedPatterns = [];
                     foreach ($sourcePatterns as $pattern) {
                         $sourcePattern = trim((string) $pattern);
+                        if ($sourcePattern === '') {
+                            continue;
+                        }
+
                         $translatedPattern = trim($this->translator->translate($sourcePattern, $locale, $sourceLocale));
+                        // Een woord dat in de andere taal gelijk blijft (kalender) mag de hele hulptekst niet laten vallen.
                         if ($this->isRejectedKbTranslation($translatedPattern, $sourcePattern, $locale, $sourceLocale)) {
-                            continue 2;
+                            $translatedPatterns[] = $sourcePattern;
+
+                            continue;
                         }
                         $translatedPatterns[] = $translatedPattern;
                     }

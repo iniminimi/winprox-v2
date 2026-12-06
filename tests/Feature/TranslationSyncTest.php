@@ -38,6 +38,35 @@ beforeEach(function () {
     app()->instance(TranslationProviderInterface::class, new FakeTranslationProvider);
 });
 
+it('houdt een hulptekst als een trefwoord niet vertaald raakt', function () {
+    app()->instance(TranslationProviderInterface::class, new class implements TranslationProviderInterface
+    {
+        public function translate(string $text, string $targetLanguage, ?string $sourceLanguage = null): string
+        {
+            return $text === 'kalender' ? '' : '['.$targetLanguage.'] '.$text;
+        }
+    });
+
+    $items = app(TranslateExportItemsAction::class)->handle([
+        [
+            'help_chat_kb_entry_id' => 4,
+            'locale' => 'de',
+            'source_locale' => 'nl',
+            'source_answer' => 'De verwarming is kapot.',
+            'source_patterns' => ['kalender'],
+        ],
+    ]);
+
+    expect($items)->toBe([
+        [
+            'locale' => 'de',
+            'help_chat_kb_entry_id' => 4,
+            'answer' => '[de] De verwarming is kapot.',
+            'patterns' => ['kalender'],
+        ],
+    ]);
+});
+
 it('vertaalt export-items via de provider', function () {
     $items = app(TranslateExportItemsAction::class)->handle([
         [

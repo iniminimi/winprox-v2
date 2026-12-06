@@ -33,14 +33,20 @@ class OllamaProvider implements TranslationProviderInterface
             ."Do not copy the {$sourceLabel} wording unless a proper noun or code must stay unchanged.\n"
             .'<text>'.$text.'</text>';
 
+        $timeout = max(30, (int) config('ollama.timeout', 180));
+        $numPredict = min(512, max(48, (int) ceil(mb_strlen($text) / 3)));
+
         try {
-            $response = Http::timeout((int) config('ollama.timeout', 60))
+            $response = Http::timeout($timeout)
                 ->post(config('ollama.url').'/api/generate', [
                     'model' => config('ollama.model', 'llama3.1'),
                     'prompt' => $prompt,
                     'stream' => false,
+                    'keep_alive' => '30m',
                     'options' => [
                         'temperature' => 0,
+                        'num_ctx' => max(512, (int) config('ollama.num_ctx', 4096)),
+                        'num_predict' => $numPredict,
                     ],
                 ]);
 
