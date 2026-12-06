@@ -20,7 +20,8 @@ final class DeleteBoxCameraPhotosAction
 
     public function handle(Camera $camera, int $tenantId, ?int $actorUserId): int
     {
-        if ((int) $camera->tenant_id !== $tenantId || ! $camera->isBox()) {
+        // Ook een losgekoppelde camera: de beheerder wist haar bewaarde foto's.
+        if ((int) $camera->tenant_id !== $tenantId || (! $camera->isBox() && ! $camera->photos()->exists())) {
             throw new InvalidArgumentException('camera_not_linked');
         }
 

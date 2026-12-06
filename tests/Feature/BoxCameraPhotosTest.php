@@ -345,9 +345,14 @@ it('laat de beheerder de bewaarde foto\'s zien nadat de camera losgekoppeld is',
     Tenancy::forget();
     expect($this->actingAs($admin)->get(route('cameras.photos.show', $photo))->getContent())->toBe("\xFF\xD8z\xFF\xD9");
 
-    // Zonder foto's verdwijnt het blok weer.
-    CameraPhoto::query()->withoutGlobalScopes()->delete();
+    // De beheerder wist ze; daarna verdwijnt het blok.
     Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        ->call('askDelete')
+        ->call('deletePhotos')
+        ->assertHasNoErrors();
+    expect(CameraPhoto::query()->withoutGlobalScopes()->count())->toBe(0)
+        ->and(Storage::disk('local')->exists($photo->path))->toBeFalse();
     Livewire::actingAs($admin)
         ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
         ->assertDontSeeLivewire(BoxPhotos::class);
