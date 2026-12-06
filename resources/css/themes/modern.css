@@ -350,6 +350,23 @@
     color: var(--wp-text-body);
 }
 
+/* Kalenderdagen: dekkend op de foto, met een duidelijke rand. */
+[data-theme='modern'] .wp-calendar-cell {
+    background-color: #ffffff;
+}
+
+[data-theme='modern'] .wp-calendar-cell--muted {
+    background-color: color-mix(in srgb, var(--wp-text) 5%, #ffffff);
+}
+
+[data-theme='modern'] .wp-calendar-cell--today {
+    background-color: var(--wp-accent-soft-panel);
+}
+
+[data-theme='modern'] .wp-calendar-head-cell {
+    background-color: var(--wp-accent-soft-panel);
+}
+
 /* Zoekresultaten: volledig dekkend (geen glass door tekst eronder). */
 [data-theme='modern'] .wp-search-results {
     background-color: #ffffff;
