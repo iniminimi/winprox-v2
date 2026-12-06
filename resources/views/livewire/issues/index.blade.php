@@ -13,7 +13,7 @@
         <div class="wp-page-head">
             <div class="wp-grow wp-stack-tight">
                 <x-wp-page-head-title
-                    :icon="$inspectionRoundOnly ? null : 'issues'"
+                    :icon="$inspectionRoundOnly ? null : 'issues-list'"
                     :assistant-video="$inspectionRoundOnly ? asset('video/assistant_task.mp4') : null"
                     :assistant-video-loop="$inspectionRoundOnly"
                     :title="$inspectionRoundOnly ? __('issues.list.inspection_rounds') : __('issues.list.title')"

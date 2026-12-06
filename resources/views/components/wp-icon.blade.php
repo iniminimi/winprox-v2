@@ -20,6 +20,9 @@
         'absence' => 'images/icons/absence.png',
         'category' => 'images/icons/category.png',
         'backoffice' => 'images/icons/backoffice.png',
+        'checklists' => 'images/icons/checklists.png',
+        'issues-list' => 'images/icons/issues.png',
+        'tasks-list' => 'images/icons/tasks.png',
     ];
     $iconImage = $iconImages[$name] ?? null;
     $paths = [

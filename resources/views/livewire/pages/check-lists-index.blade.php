@@ -2,7 +2,7 @@
     <div class="wp-page-head">
         <div class="wp-grow wp-stack-tight">
             <x-wp-page-head-title
-                icon="tasks"
+                icon="checklists"
                 :title="__('unit_checks.lists.title')"
                 help-page="checklists"
                 :subtitle="__('unit_checks.lists.lead')"

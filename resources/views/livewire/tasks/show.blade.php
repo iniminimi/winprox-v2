@@ -19,7 +19,7 @@
 
 <div class="wp-stack" data-manual-capture="tasks-show">
     <x-wp-entity-detail-head
-        icon="tasks"
+        icon="tasks-list"
         :title="__('tasks.show.overview_title')"
         help-page="tasks.show"
         ref-type="task"

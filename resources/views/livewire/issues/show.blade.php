@@ -9,7 +9,7 @@
 @endphp
 <div class="wp-stack" data-manual-capture="issues-show">
     <x-wp-entity-detail-head
-        icon="issues"
+        icon="issues-list"
         :title="__('issues.show.overview_title')"
         help-page="issues.show"
         ref-type="issue"
