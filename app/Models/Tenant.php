@@ -468,11 +468,6 @@ class Tenant extends Model
         return (bool) $this->translations_enabled;
     }
 
-    public function allowsBackofficePhoneLogin(): bool
-    {
-        return (bool) $this->backoffice_phone_login_enabled;
-    }
-
     /** Aanmelden in het beheer met Windows Hello / Touch ID op het toestel zelf. */
     public function allowsBackofficePasskeys(): bool
     {

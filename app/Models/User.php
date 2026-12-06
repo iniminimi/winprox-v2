@@ -48,8 +48,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'is_active',
         'role',
         'sees_all_locations',
-        'phone_reregistration_open',
-        'phone_revoked_label',
     ];
 
     public function tenant(): BelongsTo
@@ -178,7 +176,6 @@ class User extends Authenticatable implements MustVerifyEmail
             'notify_on_new_issue_email' => 'boolean',
             'role' => 'string',
             'sees_all_locations' => 'boolean',
-            'phone_reregistration_open' => 'boolean',
             'ui_theme' => 'string',
             'dashboard_intent_order' => 'array',
             'dashboard_hidden_tiles' => 'array',
@@ -186,11 +183,6 @@ class User extends Authenticatable implements MustVerifyEmail
             'dashboard_hidden_checkmate_tiles' => 'array',
             'whats_new_dismissed_on' => 'date',
         ];
-    }
-
-    public function passkeyCredential(): HasOne
-    {
-        return $this->hasOne(UserPasskeyCredential::class);
     }
 
     public function passkeyCredentials(): HasMany

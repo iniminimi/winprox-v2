@@ -72,13 +72,6 @@ class UserPolicy
         return $user->is_superuser || $user->tenant_id !== null;
     }
 
-    public function releasePhone(User $actor, User $target): bool
-    {
-        return $this->isTenantAdmin($actor)
-            && (int) $actor->tenant_id === (int) $target->tenant_id
-            && ! $target->is_superuser;
-    }
-
     /** Passkey van een collega intrekken: beheerder van dezelfde organisatie, niet op een superuser. */
     public function revokePasskey(User $actor, User $target): bool
     {

@@ -39,25 +39,6 @@ final class UserPasskeyCeremony
     public const CHALLENGE_TTL_SECONDS = 300;
 
     /**
-     * @param  list<string>  $origins
-     * @return array<string, mixed>
-     */
-    public static function assertionOptions(User $user, string $rpId): array
-    {
-        $options = PublicKeyCredentialRequestOptions::create(
-            challenge: random_bytes(32),
-            rpId: $rpId,
-            allowCredentials: $user->passkeyCredential instanceof UserPasskeyCredential
-                ? [self::descriptorFor($user->passkeyCredential)]
-                : [],
-            userVerification: PublicKeyCredentialRequestOptions::USER_VERIFICATION_REQUIREMENT_REQUIRED,
-            timeout: self::TIMEOUT_MS,
-        );
-
-        return json_decode(self::serializer()->serialize($options, 'json'), true);
-    }
-
-    /**
      * @return array<string, mixed>
      */
     public static function discoverableAssertionOptions(string $rpId): array
@@ -67,69 +48,6 @@ final class UserPasskeyCeremony
             rpId: $rpId,
             allowCredentials: [],
             userVerification: PublicKeyCredentialRequestOptions::USER_VERIFICATION_REQUIREMENT_REQUIRED,
-            timeout: self::TIMEOUT_MS,
-        );
-
-        return json_decode(self::serializer()->serialize($options, 'json'), true);
-    }
-
-    /**
-     * @param  list<string>  $origins
-     * @return array{0: UserPasskeyCredential, 1: CredentialRecord}
-     */
-    public static function verifyAssertion(
-        User $user,
-        string $credentialJson,
-        string $optionsJson,
-        string $rpId,
-        array $origins,
-    ): array {
-        $options = self::serializer()->deserialize($optionsJson, PublicKeyCredentialRequestOptions::class, 'json');
-        $credential = self::parse($credentialJson);
-
-        if (! $credential->response instanceof AuthenticatorAssertionResponse) {
-            throw new InvalidArgumentException('invalid_response');
-        }
-
-        $stored = $user->passkeyCredential;
-        if ($stored === null || $stored->credential_id !== Base64UrlSafe::encodeUnpadded($credential->rawId)) {
-            throw new InvalidArgumentException('unknown_credential');
-        }
-
-        $record = self::recordFrom($stored);
-        $updated = AuthenticatorAssertionResponseValidator::create(self::requestManager($origins))
-            ->check($record, $credential->response, $options, $rpId, $stored->user_handle);
-
-        return [$stored, $updated];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function registrationOptions(User $user, string $rpId): array
-    {
-        $exclude = $user->passkeyCredential instanceof UserPasskeyCredential
-            ? [self::descriptorFor($user->passkeyCredential)]
-            : [];
-
-        $options = PublicKeyCredentialCreationOptions::create(
-            rp: PublicKeyCredentialRpEntity::create('WinProx', $rpId),
-            user: PublicKeyCredentialUserEntity::create(
-                $user->name,
-                self::userHandle($user),
-                $user->name,
-            ),
-            challenge: random_bytes(32),
-            pubKeyCredParams: [
-                PublicKeyCredentialParameters::createPk(-7),
-                PublicKeyCredentialParameters::createPk(-257),
-            ],
-            authenticatorSelection: new AuthenticatorSelectionCriteria(
-                authenticatorAttachment: AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_PLATFORM,
-                userVerification: AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
-            ),
-            attestation: PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_NONE,
-            excludeCredentials: $exclude,
             timeout: self::TIMEOUT_MS,
         );
 
