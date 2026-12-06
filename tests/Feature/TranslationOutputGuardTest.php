@@ -76,6 +76,20 @@ it('zet onbruikbare completed unitvertalingen terug op pending', function () {
         ->and($row->fresh()->name)->toBeNull();
 });
 
+it('plakt gestroomde Ollama-stukken aan elkaar', function () {
+    Http::fake([
+        '*/api/generate' => Http::response(
+            "{\"response\":\"The \"}\n{\"response\":\"heater is broken.\"}\n",
+            200,
+        ),
+    ]);
+
+    config(['ollama.enabled' => true, 'ollama.url' => 'http://ollama.test']);
+
+    expect(app(OllamaProvider::class)->translate('De kachel is kapot.', 'en', 'nl'))
+        ->toBe('The heater is broken.');
+});
+
 it('weigert meta-output van OllamaProvider en geeft lege string terug', function () {
     Http::fake([
         '*/api/generate' => Http::response([
