@@ -275,8 +275,18 @@ function passkeyHttpLogin($test, FakePasskeyAuthenticator $device, int $userId, 
     ]);
 }
 
-it('toont de passkey-knop en het webauthn-voorstel op het loginscherm, zonder QR', function () {
+it('toont geen passkey-knop en geen webauthn-voorstel op een toestel zonder passkey', function () {
     $this->get(route('login'))
+        ->assertOk()
+        ->assertDontSee(__('auth.passkey.submit'))
+        ->assertDontSee('username webauthn', false)
+        ->assertDontSee('wpPasskeyLogin', false)
+        ->assertDontSee('wp-auth-login-qr', false);
+});
+
+it('toont de passkey-knop en het webauthn-voorstel op een toestel met een passkey, zonder QR', function () {
+    $this->withCookie(PasskeyDeviceCookies::KNOWN, json_encode([7]))
+        ->get(route('login'))
         ->assertOk()
         ->assertSee(__('auth.passkey.submit'))
         ->assertSee('autocomplete="username webauthn"', false)
@@ -390,6 +400,24 @@ it('voegt na aanmelden met wachtwoord dit toestel toe via de passkey-routes', fu
         ->assertCookie(PasskeyDeviceCookies::KNOWN);
 
     expect($user->passkeyCredentials()->pluck('credential_id')->all())->toBe([$device->credentialIdB64()]);
+});
+
+it('onthoudt dit toestel weer als Windows meldt dat er al een passkey is', function () {
+    $user = passkeyTenantUser(['password' => Hash::make('wachtwoord-123-lang')]);
+    Livewire::test(Login::class)
+        ->set('email', $user->email)
+        ->set('password', 'wachtwoord-123-lang')
+        ->call('login');
+
+    $this->postJson(route('passkeys.known'))
+        ->assertStatus(422)
+        ->assertCookieMissing(PasskeyDeviceCookies::KNOWN);
+
+    (new FakePasskeyAuthenticator)->storeFor($user);
+    $this->postJson(route('passkeys.known'))
+        ->assertOk()
+        ->assertJson(['ok' => true])
+        ->assertCookie(PasskeyDeviceCookies::KNOWN, json_encode([$user->id]));
 });
 
 it('laat een passkey-sessie geen passkey toevoegen', function () {

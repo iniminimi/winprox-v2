@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Actions\Auth\IssuePasskeyRegistrationOptionsAction;
+use App\Actions\Auth\ListUserPasskeysAction;
 use App\Actions\Auth\RegisterUserPasskeyAction;
 use App\Data\Auth\RegisterUserPasskeyData;
 use App\Enums\PasskeyRegistrationFailure;
@@ -63,6 +64,23 @@ class PasskeyRegistrationController
             ));
         } catch (PasskeyRegistrationFailedException $e) {
             return $this->failed($e->reason);
+        }
+
+        PasskeyDeviceCookies::queueAdd($request, PasskeyDeviceCookies::KNOWN, (int) $user->id);
+
+        return response()->json(['ok' => true, 'message' => __('auth.passkey.registered')]);
+    }
+
+    /**
+     * Windows meldt dat dit toestel al een passkey van deze gebruiker heeft (de
+     * toestelcookie ging verloren). Dan onthoudt dit toestel dat weer, zodat de
+     * knop op het loginscherm terugkomt.
+     */
+    public function known(Request $request, ListUserPasskeysAction $list): JsonResponse
+    {
+        $user = $this->user($request);
+        if ($list->handle((int) $user->id, (int) $user->tenant_id)->isEmpty()) {
+            return response()->json(['ok' => false, 'message' => __('auth.passkey.errors.register_failed')], 422);
         }
 
         PasskeyDeviceCookies::queueAdd($request, PasskeyDeviceCookies::KNOWN, (int) $user->id);

@@ -23,6 +23,12 @@ final class PasskeyDeviceCookies
         return in_array($userId, self::ids($request, $cookie), true);
     }
 
+    /** Heeft iemand op dit toestel al een passkey gemaakt of mee aangemeld? */
+    public static function any(Request $request, string $cookie): bool
+    {
+        return self::ids($request, $cookie) !== [];
+    }
+
     public static function queueAdd(Request $request, string $cookie, int $userId): void
     {
         $ids = self::ids($request, $cookie);

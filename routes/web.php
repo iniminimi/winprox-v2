@@ -470,6 +470,9 @@ Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
     Route::post('/passkeys', [PasskeyRegistrationController::class, 'store'])
         ->middleware('throttle:30,1')
         ->name('passkeys.store');
+    Route::post('/passkeys/known', [PasskeyRegistrationController::class, 'known'])
+        ->middleware('throttle:30,1')
+        ->name('passkeys.known');
 
     Route::get('/email/verify', VerifyEmailNotice::class)->name('verification.notice');
     Route::get('/email/verify/{id}/{hash}', VerifyEmailController::class)

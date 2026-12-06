@@ -58,7 +58,7 @@
             wire:model="email"
             placeholder="{{ __('auth.email') }}"
             aria-label="{{ __('auth.email') }}"
-            autocomplete="username webauthn"
+            autocomplete="{{ $passkeyOnDevice ? 'username webauthn' : 'username' }}"
             autofocus
         >
         @error('email')
@@ -101,28 +101,30 @@
         </button>
     </form>
 
-    <div
-        class="wp-auth-secondary wp-stack-tight"
-        wire:ignore
-        x-data="wpPasskeyLogin({
-            urls: {
-                options: @js(route('login.passkey.options')),
-                login: @js(route('login.passkey')),
-            },
-            i18n: @js([
-                'failed' => __('auth.passkey.errors.failed'),
-                'cancelled' => __('auth.passkey.errors.cancelled'),
-                'unsupported' => __('auth.passkey.errors.unsupported'),
-            ]),
-        })"
-    >
-        <button type="button" class="btn btn--ghost btn--block wp-passkey-btn" @click="useButton()" :disabled="busy">
-            <x-wp-icon name="fingerprint" />
-            <span>{{ __('auth.passkey.submit') }}</span>
-        </button>
-        <p class="wp-hint">{{ __('auth.passkey.hint') }}</p>
-        <p class="wp-error" role="alert" x-show="error" x-text="error" x-cloak></p>
-    </div>
+    @if ($passkeyOnDevice)
+        <div
+            class="wp-auth-secondary wp-stack-tight"
+            wire:ignore
+            x-data="wpPasskeyLogin({
+                urls: {
+                    options: @js(route('login.passkey.options')),
+                    login: @js(route('login.passkey')),
+                },
+                i18n: @js([
+                    'failed' => __('auth.passkey.errors.failed'),
+                    'cancelled' => __('auth.passkey.errors.cancelled'),
+                    'unsupported' => __('auth.passkey.errors.unsupported'),
+                ]),
+            })"
+        >
+            <button type="button" class="btn btn--ghost btn--block wp-passkey-btn" @click="useButton()" :disabled="busy">
+                <x-wp-icon name="fingerprint" />
+                <span>{{ __('auth.passkey.submit') }}</span>
+            </button>
+            <p class="wp-hint">{{ __('auth.passkey.hint') }}</p>
+            <p class="wp-error" role="alert" x-show="error" x-text="error" x-cloak></p>
+        </div>
+    @endif
 
     @if ($entraEnabled)
         <div class="wp-auth-secondary">

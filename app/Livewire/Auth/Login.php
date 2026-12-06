@@ -8,6 +8,7 @@ use App\Enums\BackofficeLoginThrottleStep;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Support\Auth\BackofficeLoginMarker;
 use App\Support\Auth\EntraSso;
+use App\Support\Auth\PasskeyDeviceCookies;
 use App\Support\Http\PhoneUserAgent;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -62,6 +63,8 @@ class Login extends Component
     {
         return view('livewire.auth.login', [
             'entraEnabled' => EntraSso::enabled(),
+            // Zonder passkey op dit toestel toont Windows bij de knop alleen telefoon of USB-sleutel.
+            'passkeyOnDevice' => PasskeyDeviceCookies::any(request(), PasskeyDeviceCookies::KNOWN),
         ])->layoutData(['hideAuthLogo' => true, 'title' => __('auth.title').' — WinProx']);
     }
 }

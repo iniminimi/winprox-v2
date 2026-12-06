@@ -14,6 +14,7 @@
                         urls: {
                             options: @js(route('passkeys.options')),
                             register: @js(route('passkeys.store')),
+                            known: @js(route('passkeys.known')),
                         },
                         i18n: @js([
                             'failed' => __('auth.passkey.errors.register_failed'),

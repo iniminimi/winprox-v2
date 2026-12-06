@@ -173,7 +173,14 @@ function registerComponents() {
                 window.Livewire?.dispatch('wp-passkey-registered');
             } catch (e) {
                 if (e?.name === 'InvalidStateError') {
-                    this.error = this.i18n.exists ?? this.i18n.failed ?? '';
+                    // Dit toestel heeft al een passkey van deze persoon: onthoud dat weer.
+                    const known = this.urls.known ? await postJson(this.urls.known) : null;
+                    if (known?.ok && known.data?.ok) {
+                        this.done = true;
+                        window.Livewire?.dispatch('wp-passkey-registered');
+                    } else {
+                        this.error = this.i18n.exists ?? this.i18n.failed ?? '';
+                    }
                 } else {
                     this.error = e?.name === 'NotAllowedError' ? (this.i18n.cancelled ?? '') : (this.i18n.failed ?? '');
                 }

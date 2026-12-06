@@ -54,6 +54,8 @@ export function preparePublicKey(options) {
         }
         publicKey.authenticatorSelection = selection;
     }
+    // Geef de passkey van dit toestel voorrang (Windows Hello, Touch ID) boven telefoon of USB-sleutel.
+    publicKey.hints = ['client-device'];
     publicKey.challenge = b64ToBuf(publicKey.challenge);
     if (publicKey.user?.id) {
         publicKey.user = { ...publicKey.user, id: b64ToBuf(publicKey.user.id) };
