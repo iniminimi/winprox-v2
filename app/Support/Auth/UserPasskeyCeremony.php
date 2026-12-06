@@ -28,12 +28,15 @@ use Webauthn\PublicKeyCredentialUserEntity;
 use Webauthn\TrustPath\EmptyTrustPath;
 
 /**
- * WebAuthn voor de beheerlogin. De challenge leeft op het ticket, niet in de
- * browsersessie: computer en telefoon delen die niet.
+ * WebAuthn voor de beheerlogin: Windows Hello, Touch ID of Face ID op het toestel zelf.
+ * De challenge bewaart de ingang (sessie); deze klasse rekent alleen.
  */
 final class UserPasskeyCeremony
 {
     private const TIMEOUT_MS = 120000;
+
+    /** Zo lang blijft een challenge geldig. Ruimer dan de browser-timeout. */
+    public const CHALLENGE_TTL_SECONDS = 300;
 
     /**
      * @param  list<string>  $origins
@@ -158,6 +161,86 @@ final class UserPasskeyCeremony
         }
 
         return $record;
+    }
+
+    /**
+     * Registratie op dit toestel: vindbare sleutel (residentKey required), Windows Hello /
+     * Touch ID verplicht, en alle bestaande sleutels van de gebruiker uitgesloten.
+     *
+     * @param  iterable<UserPasskeyCredential>  $existing
+     * @return array<string, mixed>
+     */
+    public static function deviceRegistrationOptions(User $user, iterable $existing, string $rpId): array
+    {
+        $exclude = [];
+        foreach ($existing as $credential) {
+            $exclude[] = self::descriptorFor($credential);
+        }
+
+        $options = PublicKeyCredentialCreationOptions::create(
+            rp: PublicKeyCredentialRpEntity::create('WinProx', $rpId),
+            user: PublicKeyCredentialUserEntity::create(
+                (string) $user->email,
+                self::userHandle($user),
+                $user->name,
+            ),
+            challenge: random_bytes(32),
+            pubKeyCredParams: [
+                PublicKeyCredentialParameters::createPk(-7),
+                PublicKeyCredentialParameters::createPk(-257),
+            ],
+            authenticatorSelection: AuthenticatorSelectionCriteria::create(
+                authenticatorAttachment: AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_PLATFORM,
+                userVerification: AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
+                residentKey: AuthenticatorSelectionCriteria::RESIDENT_KEY_REQUIREMENT_REQUIRED,
+            ),
+            attestation: PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_NONE,
+            excludeCredentials: $exclude,
+            timeout: self::TIMEOUT_MS,
+        );
+
+        return json_decode(self::serializer()->serialize($options, 'json'), true);
+    }
+
+    /**
+     * Ruwe sleutel-ID (base64url) uit het antwoord van de browser, of null.
+     */
+    public static function credentialIdFrom(string $credentialJson): ?string
+    {
+        try {
+            $credential = self::parse($credentialJson);
+        } catch (InvalidArgumentException) {
+            return null;
+        }
+
+        return Base64UrlSafe::encodeUnpadded($credential->rawId);
+    }
+
+    /**
+     * Controleert een aanmelding met een opgeslagen sleutel (vindbaar, zonder allowCredentials).
+     *
+     * @param  list<string>  $origins
+     */
+    public static function verifyStoredAssertion(
+        UserPasskeyCredential $stored,
+        string $credentialJson,
+        string $optionsJson,
+        string $rpId,
+        array $origins,
+    ): CredentialRecord {
+        $options = self::serializer()->deserialize($optionsJson, PublicKeyCredentialRequestOptions::class, 'json');
+        $credential = self::parse($credentialJson);
+
+        if (! $credential->response instanceof AuthenticatorAssertionResponse) {
+            throw new InvalidArgumentException('invalid_response');
+        }
+
+        if ($stored->credential_id !== Base64UrlSafe::encodeUnpadded($credential->rawId)) {
+            throw new InvalidArgumentException('unknown_credential');
+        }
+
+        return AuthenticatorAssertionResponseValidator::create(self::requestManager($origins))
+            ->check(self::recordFrom($stored), $credential->response, $options, $rpId, $stored->user_handle);
     }
 
     public static function userHandle(User $user): string
