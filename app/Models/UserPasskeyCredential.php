@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * WebAuthn-passkey van een beheerder of medewerker. Eén gsm per gebruiker.
+ * WebAuthn-passkey van een beheerder of medewerker. Eén per toestel.
  */
 class UserPasskeyCredential extends Model
 {
