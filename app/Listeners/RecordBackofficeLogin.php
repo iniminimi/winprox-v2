@@ -8,6 +8,8 @@ use Illuminate\Auth\Events\Login;
 
 /**
  * Zet het begin van de twaalf uur en noteert de aanmelding.
+ * Geregistreerd via event discovery (app/Listeners); niet nog eens met Event::listen,
+ * anders staat elke aanmelding twee keer in het auditlog.
  */
 class RecordBackofficeLogin
 {

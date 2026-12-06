@@ -51,13 +51,6 @@
     @endif
 
     <form wire:submit="login" class="wp-auth-form wp-stack" x-data="{ show: false }">
-        @if ($phoneLoginSvg)
-            <div class="wp-auth-login-qr" wire:poll.3s="pollPhoneLogin">
-                <div>{!! $phoneLoginSvg !!}</div>
-                <p class="wp-muted">{{ __('auth.phone.qr_hint') }}</p>
-            </div>
-        @endif
-
         <input
             type="email"
             id="email"
@@ -65,7 +58,7 @@
             wire:model="email"
             placeholder="{{ __('auth.email') }}"
             aria-label="{{ __('auth.email') }}"
-            autocomplete="email"
+            autocomplete="username webauthn"
             autofocus
         >
         @error('email')
@@ -107,6 +100,29 @@
             <span wire:loading wire:target="login">{{ __('auth.loading') }}</span>
         </button>
     </form>
+
+    <div
+        class="wp-auth-secondary wp-stack-tight"
+        wire:ignore
+        x-data="wpPasskeyLogin({
+            urls: {
+                options: @js(route('login.passkey.options')),
+                login: @js(route('login.passkey')),
+            },
+            i18n: @js([
+                'failed' => __('auth.passkey.errors.failed'),
+                'cancelled' => __('auth.passkey.errors.cancelled'),
+                'unsupported' => __('auth.passkey.errors.unsupported'),
+            ]),
+        })"
+    >
+        <button type="button" class="btn btn--ghost btn--block wp-passkey-btn" @click="useButton()" :disabled="busy">
+            <x-wp-icon name="fingerprint" />
+            <span>{{ __('auth.passkey.submit') }}</span>
+        </button>
+        <p class="wp-hint">{{ __('auth.passkey.hint') }}</p>
+        <p class="wp-error" role="alert" x-show="error" x-text="error" x-cloak></p>
+    </div>
 
     @if ($entraEnabled)
         <div class="wp-auth-secondary">

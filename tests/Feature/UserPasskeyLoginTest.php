@@ -257,3 +257,88 @@ it('begrenst onbekende sleutels apart per IP-adres op twintig pogingen', functio
     expect(RateLimiter::attempts('backoffice-login:ip:'.hash('sha256', '10.0.0.1')))->toBe(0)
         ->and(emailAttempts($user->email))->toBe(0);
 });
+
+function passkeyHttpLogin($test, FakePasskeyAuthenticator $device, int $userId, ?string $origin = null)
+{
+    $options = $test->postJson(route('login.passkey.options'))->assertOk()->json();
+
+    return $test->postJson(route('login.passkey'), [
+        'credential' => $device->assert($options, 'wp-user-'.$userId, $origin),
+    ]);
+}
+
+it('toont de passkey-knop en het webauthn-voorstel op het loginscherm, zonder QR', function () {
+    $this->get(route('login'))
+        ->assertOk()
+        ->assertSee(__('auth.passkey.submit'))
+        ->assertSee('autocomplete="username webauthn"', false)
+        ->assertSee('wire:ignore', false)
+        ->assertDontSee('wp-auth-login-qr', false);
+});
+
+it('meldt aan via de passkey-route met markering en beide auditregels', function () {
+    $user = passkeyTenantUser();
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+
+    passkeyHttpLogin($this, $device, $user->id)
+        ->assertOk()
+        ->assertJson(['ok' => true, 'redirect' => route('dashboard')]);
+
+    $this->assertAuthenticatedAs($user);
+    expect(session('auth_method'))->toBe('passkey')
+        ->and(session('auth_logged_in_at'))->not->toBeNull()
+        ->and(AuditLog::query()->where('model_id', $user->id)->where('action', 'auth.login')->count())->toBe(1)
+        ->and(AuditLog::query()->where('model_id', $user->id)->where('action', 'auth.passkey_login')->count())->toBe(1);
+});
+
+it('geeft een inactieve gebruiker dezelfde melding als een fout wachtwoord', function () {
+    $user = passkeyTenantUser(['is_active' => false]);
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+
+    passkeyHttpLogin($this, $device, $user->id)
+        ->assertStatus(422)
+        ->assertJsonPath('message', __('auth.errors.failed'));
+    $this->assertGuest();
+});
+
+it('zegt alleen bij een onbekende sleutel dat de passkey niet meer bestaat', function () {
+    $user = passkeyTenantUser();
+    $known = new FakePasskeyAuthenticator;
+    $known->storeFor($user);
+
+    passkeyHttpLogin($this, new FakePasskeyAuthenticator, $user->id)
+        ->assertStatus(422)
+        ->assertJsonPath('error', 'unknown_credential')
+        ->assertJsonPath('message', __('auth.passkey.errors.unknown'));
+
+    passkeyHttpLogin($this, $known, $user->id, 'https://evil.example')
+        ->assertStatus(422)
+        ->assertJsonPath('message', __('auth.errors.failed'));
+    $this->assertGuest();
+});
+
+it('weigert na verificatie een organisatie waar de schakelaar uit staat', function () {
+    $user = passkeyTenantUser(enabled: false);
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+
+    passkeyHttpLogin($this, $device, $user->id)
+        ->assertStatus(422)
+        ->assertJsonPath('error', 'disabled')
+        ->assertJsonPath('message', __('auth.passkey.errors.disabled'));
+    $this->assertGuest();
+});
+
+it('laat een challenge maar één keer gebruiken', function () {
+    $user = passkeyTenantUser();
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+    $options = $this->postJson(route('login.passkey.options'))->json();
+    $credential = $device->assert($options, 'wp-user-'.$user->id);
+
+    $this->postJson(route('login.passkey'), ['credential' => $credential])->assertOk();
+    auth()->logout();
+    $this->postJson(route('login.passkey'), ['credential' => $credential])->assertStatus(422);
+});

@@ -161,10 +161,6 @@ it('meldt de computer aan via de telefoon zonder de telefoon een sessie te geven
 
     $started = app(StartBackofficeLoginChallengeAction::class)->handle('desk', 'Mozilla/5.0 (Windows NT 10.0) Chrome/120.0', null);
 
-    Livewire::test(Login::class)
-        ->assertSeeHtml('wp-auth-login-qr')
-        ->assertSeeHtml('width="96"');
-
     Livewire::test(PhoneLogin::class, ['token' => $started['token']])
         ->assertSee(__('auth.email'))
         ->assertSee(__('auth.password'))

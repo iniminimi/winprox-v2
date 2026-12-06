@@ -2,6 +2,7 @@
 
 use App\Enums\PromoLanding;
 use App\Http\Controllers\Auth\ConfirmUserEmailController;
+use App\Http\Controllers\Auth\PasskeyLoginController;
 use App\Http\Controllers\Auth\PhonePasskeyController;
 use App\Http\Controllers\Auth\MicrosoftAuthController;
 use App\Http\Controllers\Auth\VerifyEmailController;
@@ -448,6 +449,12 @@ Route::middleware('backoffice.desktop')->group(function () {
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', Login::class)->middleware('backoffice.desktop')->name('login');
+    Route::post('/login/passkey/options', [PasskeyLoginController::class, 'options'])
+        ->middleware(['backoffice.desktop', 'throttle:60,1'])
+        ->name('login.passkey.options');
+    Route::post('/login/passkey', [PasskeyLoginController::class, 'login'])
+        ->middleware(['backoffice.desktop', 'throttle:60,1'])
+        ->name('login.passkey');
     Route::get('/register', Register::class)->middleware(['promo.follow', 'backoffice.desktop'])->name('register');
     Route::get('/forgot-password', ForgotPassword::class)->name('password.request');
     Route::get('/reset-password/{token}', ResetPassword::class)->name('password.reset');
