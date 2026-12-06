@@ -317,5 +317,17 @@
         "alert_end": "Hasta",
         "save": "Guardar",
         "time_invalid": "Use una hora como 22:00."
+    },
+    "passkeys": {
+        "title": "Mis llaves de acceso",
+        "hint": "Inicie sesión con Windows Hello, Touch ID o Face ID: una llave de acceso por dispositivo. WinProx no guarda huellas ni caras.",
+        "empty": "Aún no tiene ninguna llave de acceso.",
+        "added": "Añadida el :date",
+        "last_used": "último uso el :date",
+        "never_used": "aún sin usar",
+        "remove": "Eliminar",
+        "remove_confirm": "¿Eliminar esta llave de acceso? En ese dispositivo volverá a iniciar sesión con su contraseña o Microsoft.",
+        "add": "Añadir este dispositivo",
+        "disabled": "Su organización no ha activado el inicio de sesión con Windows Hello o Touch ID."
     }
 }

@@ -286,5 +286,13 @@
         "phone_registered": ":name a lié un téléphone (:device) à :time.",
         "phone_registered_revoked": ":name a lié un téléphone (:device) à :time. :revoked a été retiré.",
         "session_burst": ":name a eu :count nouvelles connexions rapprochées, la dernière à :time."
+    },
+    "passkey_offer": {
+        "title": "Se connecter désormais avec Windows Hello ou Touch ID sur cet appareil ?",
+        "body": "Vous vous connectez alors avec le visage, l'empreinte ou le code PIN de cet appareil, sans mot de passe.",
+        "shared": "Sur un compte Windows partagé, toute personne qui déverrouille ce compte peut alors aussi se connecter.",
+        "yes": "Oui",
+        "later": "Plus tard",
+        "never": "Pas sur cet appareil"
     }
 }

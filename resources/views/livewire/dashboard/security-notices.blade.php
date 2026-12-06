@@ -1,3 +1,5 @@
+<livewire:auth.passkey-offer />
+
 @if ($showPhoneLoginPrompt)
     <section class="wp-card wp-card-pad wp-stack-tight">
         <h2 class="wp-section-title">{{ __('dashboard.security.prompt_title') }}</h2>

@@ -53,9 +53,11 @@
             "punch_clock_team": "Prikklok-team",
             "punch_clock_team_none": "Geen prikklok-profiel",
             "punch_clock_team_hint": "Koppel een uitvoerdersprofiel zodat deze collega kan inklokken via de QR.",
-            "release_phone": "Gsm vrijgeven",
-            "release_phone_confirm": "De gekoppelde gsm vervalt. Daarna kan deze persoon een nieuwe gsm registreren.",
-            "phone_label": "Gekoppelde gsm: :device"
+            "passkeys_title": "Passkeys (Windows Hello, Touch ID)",
+            "passkey_last_used": "laatst gebruikt op :date",
+            "passkey_never_used": "nog niet gebruikt",
+            "passkey_revoke": "Intrekken",
+            "passkey_revoke_confirm": "Deze passkey intrekken? Op dat toestel meldt deze persoon dan weer aan met wachtwoord of Microsoft."
         }
     },
     "teams": {

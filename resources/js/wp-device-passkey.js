@@ -170,7 +170,7 @@ function registerComponents() {
                     return;
                 }
                 this.done = true;
-                this.$dispatch('wp-passkey-registered');
+                window.Livewire?.dispatch('wp-passkey-registered');
             } catch (e) {
                 if (e?.name === 'InvalidStateError') {
                     this.error = this.i18n.exists ?? this.i18n.failed ?? '';

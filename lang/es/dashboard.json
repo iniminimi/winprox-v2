@@ -286,5 +286,13 @@
         "phone_registered": ":name vinculó un teléfono (:device) a las :time.",
         "phone_registered_revoked": ":name vinculó un teléfono (:device) a las :time. Se retiró :revoked.",
         "session_burst": ":name tuvo :count accesos nuevos seguidos, el último a las :time."
+    },
+    "passkey_offer": {
+        "title": "¿Iniciar sesión a partir de ahora con Windows Hello o Touch ID en este dispositivo?",
+        "body": "Iniciará sesión con la cara, la huella o el PIN de este dispositivo, sin contraseña.",
+        "shared": "En una cuenta de Windows compartida, cualquiera que desbloquee esa cuenta también podrá iniciar sesión.",
+        "yes": "Sí",
+        "later": "Más tarde",
+        "never": "No en este dispositivo"
     }
 }

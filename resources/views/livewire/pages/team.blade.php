@@ -385,9 +385,25 @@
                         </label>
                     @else
                         <p class="wp-hint">{{ __('team.colleagues.modal.edit_password_hint') }}</p>
-                        @if ($colleaguePhoneLabel)
-                            <p class="wp-hint">{{ __('team.colleagues.modal.phone_label', ['device' => $colleaguePhoneLabel]) }}</p>
-                            <button type="button" class="btn btn--ghost btn--sm" wire:click="releaseColleaguePhone" wire:confirm="{{ __('team.colleagues.modal.release_phone_confirm') }}">{{ __('team.colleagues.modal.release_phone') }}</button>
+                        @if ($colleaguePasskeys !== [])
+                            <div class="wp-stack-tight">
+                                <span class="wp-label">{{ __('team.colleagues.modal.passkeys_title') }}</span>
+                                @foreach ($colleaguePasskeys as $passkey)
+                                    <div class="wp-row wp-row--wrap" wire:key="colleague-passkey-{{ $passkey['id'] }}">
+                                        <span class="wp-grow wp-hint">
+                                            {{ $passkey['label'] }}
+                                            ·
+                                            {{ $passkey['last_used'] ? __('team.colleagues.modal.passkey_last_used', ['date' => $passkey['last_used']]) : __('team.colleagues.modal.passkey_never_used') }}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            class="btn btn--ghost btn--sm"
+                                            wire:click="revokeColleaguePasskey({{ $passkey['id'] }})"
+                                            wire:confirm="{{ __('team.colleagues.modal.passkey_revoke_confirm') }}"
+                                        >{{ __('team.colleagues.modal.passkey_revoke') }}</button>
+                                    </div>
+                                @endforeach
+                            </div>
                         @endif
                     @endif
 

@@ -11,6 +11,7 @@ use App\Exceptions\Auth\PasskeyLoginFailedException;
 use App\Http\Requests\Auth\PasskeyLoginRequest;
 use App\Support\Auth\BackofficeLoginMarker;
 use App\Support\Auth\PasskeyChallengeStore;
+use App\Support\Auth\PasskeyDeviceCookies;
 use App\Support\Auth\UserPasskeyCeremony;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -56,6 +57,7 @@ class PasskeyLoginController
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
         BackofficeLoginMarker::mark($request->session(), BackofficeLoginMethod::Passkey, now()->timestamp);
+        PasskeyDeviceCookies::queueAdd($request, PasskeyDeviceCookies::KNOWN, (int) $user->id);
 
         return response()->json(['ok' => true, 'redirect' => route('dashboard')]);
     }

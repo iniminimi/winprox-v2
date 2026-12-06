@@ -472,6 +472,12 @@
         @endif
     @endif
 
+    @can('managePasskeys', auth()->user())
+        <x-wp-settings-section :title="__('settings.passkeys.title')" titleId="settings-passkeys">
+            <livewire:auth.my-passkeys />
+        </x-wp-settings-section>
+    @endcan
+
     <x-wp-settings-section :title="__('settings.style.title')">
         <p class="wp-muted">{{ __('settings.style.hint') }}</p>
         <div class="wp-style-options" role="radiogroup" aria-label="{{ __('settings.style.title') }}">

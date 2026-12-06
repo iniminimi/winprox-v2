@@ -317,5 +317,17 @@
         "alert_end": "Alle",
         "save": "Salva",
         "time_invalid": "Usa un orario come 22:00."
+    },
+    "passkeys": {
+        "title": "Le mie passkey",
+        "hint": "Accedi con Windows Hello, Touch ID o Face ID: una passkey per dispositivo. WinProx non salva impronte né volti.",
+        "empty": "Non hai ancora una passkey.",
+        "added": "Aggiunta il :date",
+        "last_used": "ultimo uso il :date",
+        "never_used": "non ancora usata",
+        "remove": "Rimuovi",
+        "remove_confirm": "Rimuovere questa passkey? Su quel dispositivo accederai di nuovo con la password o Microsoft.",
+        "add": "Aggiungi questo dispositivo",
+        "disabled": "La tua organizzazione non ha attivato l'accesso con Windows Hello o Touch ID."
     }
 }

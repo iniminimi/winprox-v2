@@ -286,5 +286,13 @@
         "phone_registered": ":name hat um :time ein Telefon verbunden (:device).",
         "phone_registered_revoked": ":name hat um :time ein Telefon verbunden (:device). Dabei entfiel :revoked.",
         "session_burst": ":name hatte :count neue Anmeldungen kurz nacheinander, zuletzt um :time."
+    },
+    "passkey_offer": {
+        "title": "Künftig mit Windows Hello oder Touch ID auf diesem Gerät anmelden?",
+        "body": "Sie melden sich dann mit Gesicht, Fingerabdruck oder PIN dieses Geräts an, ohne Passwort.",
+        "shared": "Bei einem gemeinsam genutzten Windows-Konto kann sich dann jeder anmelden, der dieses Konto entsperrt.",
+        "yes": "Ja",
+        "later": "Später",
+        "never": "Nicht auf diesem Gerät"
     }
 }

@@ -53,9 +53,11 @@
             "punch_clock_team": "Équipe pointeuse",
             "punch_clock_team_none": "Pas de profil pointeuse",
             "punch_clock_team_hint": "Liez un profil exécutant pour que ce collègue puisse pointer via QR.",
-            "release_phone": "Libérer le gsm",
-            "release_phone_confirm": "Le gsm lié ne fonctionne plus. Cette personne peut ensuite enregistrer un nouveau gsm.",
-            "phone_label": "Gsm lié : :device"
+            "passkeys_title": "Clés d'accès (Windows Hello, Touch ID)",
+            "passkey_last_used": "dernière utilisation le :date",
+            "passkey_never_used": "pas encore utilisée",
+            "passkey_revoke": "Révoquer",
+            "passkey_revoke_confirm": "Révoquer cette clé d'accès ? Sur cet appareil, cette personne se connectera à nouveau avec un mot de passe ou Microsoft."
         }
     },
     "teams": {

@@ -286,5 +286,13 @@
         "phone_registered": ":name linked a phone (:device) at :time.",
         "phone_registered_revoked": ":name linked a phone (:device) at :time. :revoked was removed.",
         "session_burst": ":name had :count new sign-ins close together, the last at :time."
+    },
+    "passkey_offer": {
+        "title": "Sign in with Windows Hello or Touch ID on this device from now on?",
+        "body": "You then sign in with your face, fingerprint or PIN of this device, without a password.",
+        "shared": "On a shared Windows account, anyone who unlocks that account can then sign in too.",
+        "yes": "Yes",
+        "later": "Later",
+        "never": "Not on this device"
     }
 }

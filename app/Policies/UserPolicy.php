@@ -79,6 +79,22 @@ class UserPolicy
             && ! $target->is_superuser;
     }
 
+    /** Passkey van een collega intrekken: beheerder van dezelfde organisatie, niet op een superuser. */
+    public function revokePasskey(User $actor, User $target): bool
+    {
+        return $this->isTenantAdmin($actor)
+            && (int) $actor->tenant_id === (int) $target->tenant_id
+            && ! $target->is_superuser;
+    }
+
+    /** Eigen passkeys (Mijn passkeys): alleen de gebruiker zelf, binnen een organisatie. */
+    public function managePasskeys(User $actor, User $target): bool
+    {
+        return (int) $actor->id === (int) $target->id
+            && $actor->tenant_id !== null
+            && $actor->is_active;
+    }
+
     public function setPassword(User $actor, User $target): bool
     {
         return $actor->is_superuser;

@@ -53,9 +53,11 @@
             "punch_clock_team": "Team timbratura",
             "punch_clock_team_none": "Nessun profilo timbratura",
             "punch_clock_team_hint": "Collega un profilo esecutore così il collega può timbrare via QR.",
-            "release_phone": "Libera il telefono",
-            "release_phone_confirm": "Il telefono collegato non vale più. Poi questa persona può registrarne uno nuovo.",
-            "phone_label": "Telefono collegato: :device"
+            "passkeys_title": "Passkey (Windows Hello, Touch ID)",
+            "passkey_last_used": "ultimo uso il :date",
+            "passkey_never_used": "non ancora usata",
+            "passkey_revoke": "Revoca",
+            "passkey_revoke_confirm": "Revocare questa passkey? Su quel dispositivo questa persona accederà di nuovo con password o Microsoft."
         }
     },
     "teams": {

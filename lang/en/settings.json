@@ -317,5 +317,17 @@
         "alert_end": "Until",
         "save": "Save",
         "time_invalid": "Use a time such as 22:00."
+    },
+    "passkeys": {
+        "title": "My passkeys",
+        "hint": "Sign in with Windows Hello, Touch ID or Face ID: one passkey per device. WinProx does not store fingerprints or faces.",
+        "empty": "You do not have a passkey yet.",
+        "added": "Added on :date",
+        "last_used": "last used on :date",
+        "never_used": "not used yet",
+        "remove": "Remove",
+        "remove_confirm": "Remove this passkey? On that device you will sign in with your password or Microsoft again.",
+        "add": "Add this device",
+        "disabled": "Your organisation has not turned on sign-in with Windows Hello or Touch ID."
     }
 }

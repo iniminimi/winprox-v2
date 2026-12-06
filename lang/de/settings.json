@@ -317,5 +317,17 @@
         "alert_end": "Bis",
         "save": "Speichern",
         "time_invalid": "Verwenden Sie eine Uhrzeit wie 22:00."
+    },
+    "passkeys": {
+        "title": "Meine Passkeys",
+        "hint": "Melden Sie sich mit Windows Hello, Touch ID oder Face ID an: ein Passkey pro Gerät. WinProx speichert keinen Fingerabdruck und kein Gesicht.",
+        "empty": "Sie haben noch keinen Passkey.",
+        "added": "Hinzugefügt am :date",
+        "last_used": "zuletzt verwendet am :date",
+        "never_used": "noch nicht verwendet",
+        "remove": "Entfernen",
+        "remove_confirm": "Diesen Passkey entfernen? Auf diesem Gerät melden Sie sich dann wieder mit Ihrem Passwort oder Microsoft an.",
+        "add": "Dieses Gerät hinzufügen",
+        "disabled": "Ihre Organisation hat die Anmeldung mit Windows Hello oder Touch ID nicht aktiviert."
     }
 }

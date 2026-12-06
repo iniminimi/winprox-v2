@@ -317,5 +317,17 @@
         "alert_end": "À",
         "save": "Enregistrer",
         "time_invalid": "Utilisez une heure comme 22:00."
+    },
+    "passkeys": {
+        "title": "Mes clés d'accès",
+        "hint": "Connectez-vous avec Windows Hello, Touch ID ou Face ID : une clé d'accès par appareil. WinProx n'enregistre ni empreinte ni visage.",
+        "empty": "Vous n'avez pas encore de clé d'accès.",
+        "added": "Ajoutée le :date",
+        "last_used": "dernière utilisation le :date",
+        "never_used": "pas encore utilisée",
+        "remove": "Supprimer",
+        "remove_confirm": "Supprimer cette clé d'accès ? Sur cet appareil, vous vous connecterez à nouveau avec votre mot de passe ou Microsoft.",
+        "add": "Ajouter cet appareil",
+        "disabled": "Votre organisation n'a pas activé la connexion avec Windows Hello ou Touch ID."
     }
 }

@@ -53,9 +53,11 @@
             "punch_clock_team": "Equipo de fichaje",
             "punch_clock_team_none": "Sin perfil de fichaje",
             "punch_clock_team_hint": "Vincule un perfil de ejecutor para que este colega pueda fichar vía QR.",
-            "release_phone": "Liberar el teléfono",
-            "release_phone_confirm": "El teléfono vinculado deja de valer. Después esta persona puede registrar uno nuevo.",
-            "phone_label": "Teléfono vinculado: :device"
+            "passkeys_title": "Llaves de acceso (Windows Hello, Touch ID)",
+            "passkey_last_used": "último uso el :date",
+            "passkey_never_used": "aún sin usar",
+            "passkey_revoke": "Revocar",
+            "passkey_revoke_confirm": "¿Revocar esta llave de acceso? En ese dispositivo esta persona volverá a iniciar sesión con contraseña o Microsoft."
         }
     },
     "teams": {

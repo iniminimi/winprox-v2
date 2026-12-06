@@ -3,7 +3,7 @@
 namespace App\Support\Auth;
 
 /**
- * Korte toestelnaam uit de User-Agent, voor de QR-bevestiging en het auditlog.
+ * Korte toestelnaam uit de User-Agent, voor de lijst met passkeys en het auditlog.
  */
 final class ComputerLabel
 {
@@ -11,10 +11,10 @@ final class ComputerLabel
     {
         $agent = trim((string) $userAgent);
         if ($agent === '') {
-            return __('auth.phone.unknown_device');
+            return __('auth.passkey.unknown_device');
         }
 
-        $device = __('auth.phone.device_computer');
+        $device = __('auth.passkey.device_computer');
         if (str_contains($agent, 'iPhone')) {
             $device = 'iPhone';
         } elseif (str_contains($agent, 'iPad')) {
@@ -27,7 +27,7 @@ final class ComputerLabel
             $device = 'Mac';
         }
 
-        $browser = __('auth.phone.device_browser');
+        $browser = __('auth.passkey.device_browser');
         if (str_contains($agent, 'Edg/')) {
             $browser = 'Edge';
         } elseif (str_contains($agent, 'Chrome/')) {
@@ -38,6 +38,6 @@ final class ComputerLabel
             $browser = 'Safari';
         }
 
-        return __('auth.phone.device_label', ['browser' => $browser, 'device' => $device]);
+        return __('auth.passkey.device_label', ['browser' => $browser, 'device' => $device]);
     }
 }

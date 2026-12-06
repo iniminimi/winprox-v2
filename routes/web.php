@@ -3,6 +3,7 @@
 use App\Enums\PromoLanding;
 use App\Http\Controllers\Auth\ConfirmUserEmailController;
 use App\Http\Controllers\Auth\PasskeyLoginController;
+use App\Http\Controllers\Auth\PasskeyRegistrationController;
 use App\Http\Controllers\Auth\PhonePasskeyController;
 use App\Http\Controllers\Auth\MicrosoftAuthController;
 use App\Http\Controllers\Auth\VerifyEmailController;
@@ -474,6 +475,12 @@ Route::match(['POST', 'OPTIONS'], '/platform/usb-flash/progress', [\App\Http\Con
 
 Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
     Route::get('/ui-theme/{theme}', UiThemeController::class)->name('ui-theme.switch');
+    Route::post('/passkeys/options', [PasskeyRegistrationController::class, 'options'])
+        ->middleware('throttle:30,1')
+        ->name('passkeys.options');
+    Route::post('/passkeys', [PasskeyRegistrationController::class, 'store'])
+        ->middleware('throttle:30,1')
+        ->name('passkeys.store');
 
     Route::get('/email/verify', VerifyEmailNotice::class)->name('verification.notice');
     Route::get('/email/verify/{id}/{hash}', VerifyEmailController::class)

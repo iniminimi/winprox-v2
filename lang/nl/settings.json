@@ -317,5 +317,17 @@
         "alert_end": "Tot",
         "save": "Bewaren",
         "time_invalid": "Gebruik een uur zoals 22:00."
+    },
+    "passkeys": {
+        "title": "Mijn passkeys",
+        "hint": "Meld aan met Windows Hello, Touch ID of Face ID: één passkey per toestel. WinProx bewaart geen vingerafdruk of gezicht.",
+        "empty": "Je hebt nog geen passkey.",
+        "added": "Toegevoegd op :date",
+        "last_used": "laatst gebruikt op :date",
+        "never_used": "nog niet gebruikt",
+        "remove": "Verwijderen",
+        "remove_confirm": "Deze passkey verwijderen? Op dat toestel meld je dan weer aan met je wachtwoord of Microsoft.",
+        "add": "Dit toestel toevoegen",
+        "disabled": "Je organisatie heeft aanmelden met Windows Hello of Touch ID niet aangezet."
     }
 }

@@ -2,7 +2,8 @@
 
 namespace App\Livewire\Pages;
 
-use App\Actions\Auth\ReleaseUserPhoneAction;
+use App\Actions\Auth\ListUserPasskeysAction;
+use App\Actions\Auth\RevokeUserPasskeyAction;
 use App\Actions\Communication\ImportInternalTeamTranslationsAction;
 use App\Actions\Portal\RevokeWorkerPasskeysAction;
 use App\Actions\Team\ClearWorkerWeekdayMinutesAction;
@@ -99,7 +100,8 @@ class Team extends Component
 
     public bool $colleagueNotifyOnNewIssueEmail = true;
 
-    public ?string $colleaguePhoneLabel = null;
+    /** @var list<array{id: int, label: string, last_used: ?string}> */
+    public array $colleaguePasskeys = [];
 
     /** @var list<int> */
     public array $colleagueLocationIds = [];
@@ -372,7 +374,7 @@ class Team extends Component
         $this->colleaguePasswordConfirmation = '';
         $this->colleagueSendAccountEmail = false;
         $this->colleagueNotifyOnNewIssueEmail = (bool) $user->notify_on_new_issue_email;
-        $this->colleaguePhoneLabel = $user->passkeyCredential?->device_label;
+        $this->colleaguePasskeys = $this->colleaguePasskeyRows($user);
         $this->colleagueLocationIds = $user->role === User::ROLE_EMPLOYEE
             ? $user->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->all()
             : [];
@@ -383,16 +385,43 @@ class Team extends Component
         $this->showColleagueModal = true;
     }
 
-    public function releaseColleaguePhone(ReleaseUserPhoneAction $release): void
-    {
+    public function revokeColleaguePasskey(
+        int $credentialId,
+        ListUserPasskeysAction $list,
+        RevokeUserPasskeyAction $revoke,
+    ): void {
         if ($this->editingColleagueId === null) {
             return;
         }
 
         $user = User::where('tenant_id', Tenancy::id())->findOrFail($this->editingColleagueId);
-        $this->authorize('releasePhone', $user);
-        $release->handle($user, (int) Tenancy::id(), (int) auth()->id());
-        $this->colleaguePhoneLabel = null;
+        $this->authorize('revokePasskey', $user);
+        $credential = $list->handle((int) $user->id, (int) Tenancy::id())->firstWhere('id', $credentialId);
+        if ($credential !== null) {
+            $revoke->handle($credential, (int) Tenancy::id(), (int) auth()->id());
+        }
+
+        $this->colleaguePasskeys = $this->colleaguePasskeyRows($user);
+    }
+
+    /**
+     * @return list<array{id: int, label: string, last_used: ?string}>
+     */
+    private function colleaguePasskeyRows(User $user): array
+    {
+        if (! auth()->user()?->can('revokePasskey', $user)) {
+            return [];
+        }
+
+        return app(ListUserPasskeysAction::class)
+            ->handle((int) $user->id, (int) $user->tenant_id)
+            ->map(fn ($credential): array => [
+                'id' => (int) $credential->id,
+                'label' => (string) $credential->device_label,
+                'last_used' => $credential->last_used_at?->timezone('Europe/Brussels')->format('d-m-Y H:i'),
+            ])
+            ->values()
+            ->all();
     }
 
     public function saveColleague(CreateColleagueAction $createColleague, UpdateColleagueAction $updateColleague): void
@@ -570,7 +599,7 @@ class Team extends Component
             'colleagueAllLocations',
             'colleaguePunchClockTeamId',
             'editingColleagueId',
-            'colleaguePhoneLabel',
+            'colleaguePasskeys',
         ]);
         $this->colleagueLocale = (string) (auth()->user()?->locale ?: config('locales.default', 'nl'));
         $this->colleagueRole = User::ROLE_EMPLOYEE;

@@ -53,9 +53,11 @@
             "punch_clock_team": "Stempeluhr-Team",
             "punch_clock_team_none": "Kein Stempelprofil",
             "punch_clock_team_hint": "Verknüpfen Sie ein Mitarbeiterprofil, damit dieser Kollege per QR stempeln kann.",
-            "release_phone": "Telefon freigeben",
-            "release_phone_confirm": "Das verbundene Telefon verfällt. Danach kann diese Person ein neues Telefon registrieren.",
-            "phone_label": "Verbundenes Telefon: :device"
+            "passkeys_title": "Passkeys (Windows Hello, Touch ID)",
+            "passkey_last_used": "zuletzt verwendet am :date",
+            "passkey_never_used": "noch nicht verwendet",
+            "passkey_revoke": "Widerrufen",
+            "passkey_revoke_confirm": "Diesen Passkey widerrufen? Auf diesem Gerät meldet sich diese Person dann wieder mit Passwort oder Microsoft an."
         }
     },
     "teams": {

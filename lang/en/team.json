@@ -53,9 +53,11 @@
             "punch_clock_team": "Punch clock team",
             "punch_clock_team_none": "No punch clock profile",
             "punch_clock_team_hint": "Link a worker profile so this colleague can clock in via QR.",
-            "release_phone": "Release phone",
-            "release_phone_confirm": "The linked phone stops working. This person can then register a new phone.",
-            "phone_label": "Linked phone: :device"
+            "passkeys_title": "Passkeys (Windows Hello, Touch ID)",
+            "passkey_last_used": "last used on :date",
+            "passkey_never_used": "not used yet",
+            "passkey_revoke": "Revoke",
+            "passkey_revoke_confirm": "Revoke this passkey? On that device this person will sign in with a password or Microsoft again."
         }
     },
     "teams": {

@@ -13,6 +13,9 @@ use App\Enums\PasskeyLoginFailure;
 use App\Exceptions\Auth\PasskeyLoginFailedException;
 use App\Exceptions\Auth\PasskeyRegistrationFailedException;
 use App\Livewire\Auth\Login;
+use App\Livewire\Auth\MyPasskeys;
+use App\Livewire\Auth\PasskeyOffer;
+use App\Livewire\Pages\Team;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Livewire;
@@ -20,6 +23,8 @@ use App\Models\AuditLog;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\UserPasskeyCredential;
+use App\Support\Auth\PasskeyDeviceCookies;
+use App\Support\Tenancy;
 use Tests\Support\FakePasskeyAuthenticator;
 
 it('bewaart meerdere passkeys per gebruiker, één per toestel', function () {
@@ -341,4 +346,145 @@ it('laat een challenge maar één keer gebruiken', function () {
     $this->postJson(route('login.passkey'), ['credential' => $credential])->assertOk();
     auth()->logout();
     $this->postJson(route('login.passkey'), ['credential' => $credential])->assertStatus(422);
+});
+
+it('voegt na aanmelden met wachtwoord dit toestel toe via de passkey-routes', function () {
+    $user = passkeyTenantUser(['password' => Hash::make('wachtwoord-123-lang')]);
+    Livewire::test(Login::class)
+        ->set('email', $user->email)
+        ->set('password', 'wachtwoord-123-lang')
+        ->call('login');
+    $device = new FakePasskeyAuthenticator;
+
+    $options = $this->postJson(route('passkeys.options'))->assertOk()->json();
+    $this->postJson(route('passkeys.store'), ['credential' => $device->register($options)])
+        ->assertOk()
+        ->assertJson(['ok' => true])
+        ->assertCookie(PasskeyDeviceCookies::KNOWN);
+
+    expect($user->passkeyCredentials()->pluck('credential_id')->all())->toBe([$device->credentialIdB64()]);
+});
+
+it('laat een passkey-sessie geen passkey toevoegen', function () {
+    $user = passkeyTenantUser();
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+    passkeyHttpLogin($this, $device, $user->id)->assertOk();
+
+    $this->postJson(route('passkeys.options'))
+        ->assertStatus(422)
+        ->assertJsonPath('error', 'reauth_required')
+        ->assertJsonPath('message', __('auth.passkey.errors.reauth'));
+});
+
+it('vraagt bij een onthoud-cookie zonder markering om opnieuw aan te melden', function () {
+    $user = passkeyTenantUser();
+
+    $this->actingAs($user)
+        ->postJson(route('passkeys.options'))
+        ->assertStatus(422)
+        ->assertJsonPath('message', __('auth.passkey.errors.reauth'));
+});
+
+it('toont de vraag na aanmelden met wachtwoord, met Later voor deze aanmelding en Niet op dit toestel', function () {
+    $user = passkeyTenantUser();
+    session()->put('auth_method', 'password');
+    session()->put('auth_method_at', now()->timestamp);
+
+    Livewire::actingAs($user)->test(PasskeyOffer::class)
+        ->assertSee(__('dashboard.passkey_offer.title'))
+        ->assertSee(__('dashboard.passkey_offer.shared'))
+        ->call('later')
+        ->assertDontSee(__('dashboard.passkey_offer.title'));
+
+    Livewire::actingAs($user)->test(PasskeyOffer::class)
+        ->assertDontSee(__('dashboard.passkey_offer.title'));
+
+    session()->put('auth_method_at', now()->timestamp + 1);
+    Livewire::actingAs($user)->test(PasskeyOffer::class)
+        ->assertSee(__('dashboard.passkey_offer.title'))
+        ->call('decline')
+        ->assertDontSee(__('dashboard.passkey_offer.title'));
+
+    Livewire::withCookies([PasskeyDeviceCookies::DECLINED => json_encode([$user->id])])
+        ->actingAs($user)->test(PasskeyOffer::class)
+        ->assertDontSee(__('dashboard.passkey_offer.title'));
+    Livewire::withCookies([PasskeyDeviceCookies::KNOWN => json_encode([$user->id])])
+        ->actingAs($user)->test(PasskeyOffer::class)
+        ->assertDontSee(__('dashboard.passkey_offer.title'));
+});
+
+it('stelt de vraag niet na een passkey, zonder markering, na tien minuten of met de schakelaar uit', function () {
+    $user = passkeyTenantUser();
+    $off = passkeyTenantUser(enabled: false);
+
+    session()->put('auth_method', 'passkey');
+    session()->put('auth_method_at', now()->timestamp);
+    Livewire::actingAs($user)->test(PasskeyOffer::class)->assertDontSee(__('dashboard.passkey_offer.title'));
+
+    session()->forget(['auth_method', 'auth_method_at']);
+    Livewire::actingAs($user)->test(PasskeyOffer::class)->assertDontSee(__('dashboard.passkey_offer.title'));
+
+    session()->put('auth_method', 'microsoft');
+    session()->put('auth_method_at', now()->subMinutes(11)->timestamp);
+    Livewire::actingAs($user)->test(PasskeyOffer::class)->assertDontSee(__('dashboard.passkey_offer.title'));
+
+    session()->put('auth_method_at', now()->timestamp);
+    Livewire::actingAs($user)->test(PasskeyOffer::class)->assertSee(__('dashboard.passkey_offer.title'));
+    Livewire::actingAs($off)->test(PasskeyOffer::class)->assertDontSee(__('dashboard.passkey_offer.title'));
+});
+
+it('toont en verwijdert eigen passkeys in Mijn passkeys, niet die van een ander', function () {
+    $user = passkeyTenantUser();
+    $colleague = User::factory()->create(['tenant_id' => $user->tenant_id]);
+    $mine = (new FakePasskeyAuthenticator)->storeFor($user, 'Edge op Windows');
+    $theirs = (new FakePasskeyAuthenticator)->storeFor($colleague, 'Safari op Mac');
+
+    Livewire::actingAs($user)->test(MyPasskeys::class)
+        ->assertSee('Edge op Windows')
+        ->assertDontSee('Safari op Mac')
+        ->assertSee(__('settings.passkeys.add'))
+        ->call('revoke', $theirs->id)
+        ->call('revoke', $mine->id)
+        ->assertSee(__('settings.passkeys.empty'));
+
+    expect(UserPasskeyCredential::query()->whereKey($mine->id)->exists())->toBeFalse()
+        ->and(UserPasskeyCredential::query()->whereKey($theirs->id)->exists())->toBeTrue()
+        ->and(AuditLog::query()->where('action', 'auth.passkey_revoked')->count())->toBe(1);
+});
+
+it('laat een beheerder de passkey van een collega intrekken, een medewerker niet, en niet op een superuser', function () {
+    $tenant = Tenant::factory()->create(['backoffice_phone_login_enabled' => true]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
+    $other = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
+    $superuser = User::factory()->superuser()->create(['tenant_id' => $tenant->id]);
+    $key = (new FakePasskeyAuthenticator)->storeFor($employee, 'Edge op Windows');
+
+    expect($admin->can('revokePasskey', $employee))->toBeTrue()
+        ->and($other->can('revokePasskey', $employee))->toBeFalse()
+        ->and($employee->can('revokePasskey', $employee))->toBeFalse()
+        ->and($admin->can('revokePasskey', $superuser))->toBeFalse()
+        ->and($employee->can('managePasskeys', $employee))->toBeTrue()
+        ->and($admin->can('managePasskeys', $employee))->toBeFalse();
+
+    Livewire::actingAs($other)->test(Team::class)
+        ->set('editingColleagueId', $employee->id)
+        ->call('revokeColleaguePasskey', $key->id)
+        ->assertForbidden();
+    expect(UserPasskeyCredential::query()->whereKey($key->id)->exists())->toBeTrue();
+
+    Livewire::actingAs($admin)->test(Team::class)
+        ->call('openEditColleague', $employee->id)
+        ->assertSee('Edge op Windows')
+        ->call('revokeColleaguePasskey', $key->id)
+        ->assertSet('colleaguePasskeys', []);
+
+    expect(UserPasskeyCredential::query()->whereKey($key->id)->exists())->toBeFalse();
+    $log = AuditLog::query()->where('action', 'auth.passkey_revoked')->first();
+    expect($log?->user_id)->toBe($admin->id)
+        ->and($log?->payload['device_label'] ?? null)->toBe('Edge op Windows');
+
+    Tenancy::forget();
 });

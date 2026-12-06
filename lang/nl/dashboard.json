@@ -286,5 +286,13 @@
         "phone_registered": ":name koppelde om :time een telefoon (:device).",
         "phone_registered_revoked": ":name koppelde om :time een telefoon (:device). Daarbij verviel :revoked.",
         "session_burst": ":name had :count nieuwe aanmeldingen kort na elkaar, laatst om :time."
+    },
+    "passkey_offer": {
+        "title": "Voortaan aanmelden met Windows Hello of Touch ID op dit toestel?",
+        "body": "Je meldt dan aan met je gezicht, vingerafdruk of pincode van dit toestel, zonder wachtwoord.",
+        "shared": "Op een gedeeld Windows-account kan iedereen die dat account ontgrendelt dan ook aanmelden.",
+        "yes": "Ja",
+        "later": "Later",
+        "never": "Niet op dit toestel"
     }
 }
