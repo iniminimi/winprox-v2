@@ -72,6 +72,20 @@ export function webauthnSupported() {
         && typeof navigator.credentials.get === 'function';
 }
 
+/**
+ * Het beheer heeft geen csrf-meta (Livewire draagt zijn eigen token); dan
+ * gaat het versleutelde XSRF-TOKEN-cookie mee, dat Laravel ook aanvaardt.
+ */
+function csrfHeaders() {
+    const meta = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    if (meta) {
+        return { 'X-CSRF-TOKEN': meta };
+    }
+    const cookie = document.cookie.split('; ').find((c) => c.startsWith('XSRF-TOKEN='));
+
+    return cookie ? { 'X-XSRF-TOKEN': decodeURIComponent(cookie.slice('XSRF-TOKEN='.length)) } : {};
+}
+
 export async function postJson(url, body = {}) {
     const res = await fetch(url, {
         method: 'POST',
@@ -79,7 +93,7 @@ export async function postJson(url, body = {}) {
         headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '',
+            ...csrfHeaders(),
             'X-Requested-With': 'XMLHttpRequest',
         },
         body: JSON.stringify(body),
