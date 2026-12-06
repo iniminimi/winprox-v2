@@ -47,6 +47,10 @@
                     <a href="{{ route('screens.pair', $unit) }}" class="btn btn--primary btn--sm">{{ __('camera.box_page.to_screen') }}</a>
                 </div>
             </x-wp-settings-section>
+            {{-- Losgekoppeld: de bewaarde foto's blijven zichtbaar. --}}
+            @if (! $cameraAtClock && $camera->showsBoxPhotos())
+                <livewire:cameras.box-photos :camera-id="$camera->id" :key="'box-photos-'.$camera->id" />
+            @endif
         @endif
     @else
         {{-- Nog op de oude manier gekoppeld (code over USB): alleen loskoppelen;

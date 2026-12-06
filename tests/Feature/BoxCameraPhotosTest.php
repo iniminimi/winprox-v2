@@ -319,3 +319,37 @@ it('toont bij Toestellen per organisatie hoeveel ruimte de camerafoto\'s innemen
         ->assertSee(__('ops.devices.photo_usage_title'))
         ->assertSee(\App\Models\Tenant::query()->find($point->tenant_id)->name);
 });
+
+it('laat de beheerder de bewaarde foto\'s zien nadat de camera losgekoppeld is', function () {
+    [$point, $cameraKey, $photoKey] = enrolledBoxCamera();
+    $admin = User::factory()->admin()->create(['tenant_id' => $point->tenant_id]);
+    $camera = Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->sole();
+    $this->post(route('api.v1.cameras.box-photos.store'), [
+        'name' => 'p0001.wpx',
+        'photo' => UploadedFile::fake()->createWithContent('p0001.wpx', boxCameraSeal("\xFF\xD8z\xFF\xD9", $photoKey)),
+    ], ['X-WinProx-Camera-Key' => $cameraKey])->assertCreated();
+    $photo = CameraPhoto::query()->withoutGlobalScopes()->sole();
+
+    app(\App\Actions\Cameras\UnlinkCameraAction::class)->handle($camera, (int) $camera->tenant_id, null);
+    $camera->refresh();
+    expect($camera->isLinked())->toBeFalse()->and($camera->isBox())->toBeFalse();
+
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertSeeLivewire(BoxPhotos::class);
+    Livewire::actingAs($admin)->test(BoxPhotos::class, ['cameraId' => $camera->id])
+        ->call('showPhotos')
+        ->assertHasNoErrors()
+        ->assertSee('wire:key="box-photo-'.$photo->id.'"', false);
+    Tenancy::forget();
+    expect($this->actingAs($admin)->get(route('cameras.photos.show', $photo))->getContent())->toBe("\xFF\xD8z\xFF\xD9");
+
+    // Zonder foto's verdwijnt het blok weer.
+    CameraPhoto::query()->withoutGlobalScopes()->delete();
+    Tenancy::actAs($point->tenant_id);
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\ClockDisplayPair::class, ['clockPoint' => $point->fresh()])
+        ->assertDontSeeLivewire(BoxPhotos::class);
+    Tenancy::forget();
+});

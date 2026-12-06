@@ -101,6 +101,16 @@ class Camera extends Model
     }
 
     /**
+     * Fotoblok tonen: een gekoppelde camera in de doos, of een losgekoppelde camera
+     * die nog bewaarde foto's heeft. Loskoppelen wist de sleutel, niet de foto's;
+     * de beheerder moet ze blijven zien tot de bewaartermijn ze opruimt.
+     */
+    public function showsBoxPhotos(): bool
+    {
+        return ($this->isBox() && $this->isLinked()) || $this->photos()->exists();
+    }
+
+    /**
      * @return array{plain: string, hash: string, prefix: string}
      */
     public static function issueToken(): array

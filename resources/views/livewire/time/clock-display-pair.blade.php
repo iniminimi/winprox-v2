@@ -348,8 +348,9 @@
     </x-wp-settings-section>
 
     {{-- Camera in de doos: eigen blok, naast koppelcode --}}
-    {{-- Foto's opvragen alleen voor de beheerder; medewerkers zien dit blok niet. --}}
-    @if ($point?->boxCamera?->isLinked() && $point->boxCamera->isBox())
+    {{-- Foto's opvragen alleen voor de beheerder; medewerkers zien dit blok niet.
+         Ook na loskoppelen, zolang er nog bewaarde foto's zijn. --}}
+    @if ($point?->boxCamera?->showsBoxPhotos())
         @can('requestPhotos', $point->boxCamera)
             <livewire:cameras.box-photos :camera-id="$point->boxCamera->id" :key="'box-photos-'.$point->boxCamera->id" />
         @endcan

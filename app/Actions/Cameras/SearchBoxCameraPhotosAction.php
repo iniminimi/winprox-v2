@@ -25,7 +25,8 @@ final class SearchBoxCameraPhotosAction
         ?CarbonInterface $from,
         ?CarbonInterface $until,
     ): void {
-        if ((int) $camera->tenant_id !== $tenantId || ! $camera->isBox()) {
+        // Ook een losgekoppelde camera: haar bewaarde foto's blijven op te zoeken.
+        if ((int) $camera->tenant_id !== $tenantId || (! $camera->isBox() && ! $camera->photos()->exists())) {
             throw new InvalidArgumentException('camera_not_linked');
         }
         if ($from !== null && $until !== null && $until->lte($from)) {
