@@ -2367,6 +2367,27 @@ button.wp-issue-row:disabled {
     transform: translateY(0);
 }
 
+/* Ballon blijft open zolang Windows om vinger, gezicht of pincode vraagt. */
+.wp-tooltip--open .wp-tooltip__bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.wp-tooltip--open .wp-tooltip__bubble--wrap {
+    transform: translateY(0);
+}
+
+/* Knop over de volle breedte (loginscherm). */
+.wp-tooltip--full {
+    display: flex;
+    width: 100%;
+}
+
+.wp-tooltip--full > .btn {
+    width: 100%;
+}
+
 /* Ballon onder de trigger — bv. bovenaan in een modal (overflow clipt anders). */
 .wp-tooltip--below .wp-tooltip__bubble {
     top: calc(100% + 0.45rem);

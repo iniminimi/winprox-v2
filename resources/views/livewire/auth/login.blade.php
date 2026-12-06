@@ -117,11 +117,12 @@
                 ]),
             })"
         >
-            <button type="button" class="btn btn--ghost btn--block wp-passkey-btn" @click="useButton()" :disabled="busy">
-                <x-wp-icon name="fingerprint" />
-                <span>{{ __('auth.passkey.submit') }}</span>
-            </button>
-            <p class="wp-hint">{{ __('auth.passkey.hint') }}</p>
+            <x-wp-tooltip :text="__('auth.passkey.balloon_login')" wrap class="wp-tooltip--full" x-bind:class="{ 'wp-tooltip--open': busy }">
+                <button type="button" class="btn btn--ghost btn--block wp-passkey-btn" @click="useButton()" :disabled="busy">
+                    <x-wp-icon name="fingerprint" />
+                    <span>{{ __('auth.passkey.submit') }}</span>
+                </button>
+            </x-wp-tooltip>
             <p class="wp-error" role="alert" x-show="error" x-text="error" x-cloak></p>
         </div>
     @endif

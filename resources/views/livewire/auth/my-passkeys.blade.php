@@ -49,10 +49,12 @@
             })"
         >
             <div class="wp-cluster">
-                <button type="button" class="btn btn--primary btn--sm wp-passkey-btn" @click="register()" :disabled="busy">
-                    <x-wp-icon name="fingerprint" />
-                    <span>{{ __('settings.passkeys.add') }}</span>
-                </button>
+                <x-wp-tooltip :text="__('auth.passkey.balloon_register')" wrap x-bind:class="{ 'wp-tooltip--open': busy }">
+                    <button type="button" class="btn btn--primary btn--sm wp-passkey-btn" @click="register()" :disabled="busy">
+                        <x-wp-icon name="fingerprint" />
+                        <span>{{ __('settings.passkeys.add') }}</span>
+                    </button>
+                </x-wp-tooltip>
             </div>
             <p class="wp-hint">{{ __('dashboard.passkey_offer.shared') }}</p>
             <p class="wp-text-body" role="status" x-show="done" x-cloak>{{ __('auth.passkey.registered') }}</p>

@@ -291,6 +291,8 @@ it('toont de passkey-knop en het webauthn-voorstel op een toestel met een passke
         ->assertSee(__('auth.passkey.submit'))
         ->assertSee('autocomplete="username webauthn"', false)
         ->assertSee('wire:ignore', false)
+        ->assertSee(__('auth.passkey.balloon_login'))
+        ->assertSee('wp-tooltip--open', false)
         ->assertDontSee('wp-auth-login-qr', false);
 });
 
@@ -449,6 +451,7 @@ it('toont de vraag na aanmelden met wachtwoord, met Later voor deze aanmelding e
     Livewire::actingAs($user)->test(PasskeyOffer::class)
         ->assertSee(__('dashboard.passkey_offer.title'))
         ->assertSee(__('dashboard.passkey_offer.shared'))
+        ->assertSee(__('auth.passkey.balloon_register'))
         ->call('later')
         ->assertDontSee(__('dashboard.passkey_offer.title'));
 
