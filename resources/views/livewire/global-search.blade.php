@@ -31,7 +31,7 @@
                 type="button"
                 class="wp-search-clear"
                 wire:click="close"
-                x-show="query.length > 0"
+                x-show="($wire.query ?? '').length > 0"
                 x-cloak
                 aria-label="{{ __('common.button.clear') }}"
             >
