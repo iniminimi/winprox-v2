@@ -4,14 +4,17 @@ use App\Actions\Auth\IssuePasskeyLoginOptionsAction;
 use App\Actions\Auth\IssuePasskeyRegistrationOptionsAction;
 use App\Actions\Auth\LoginWithPasskeyAction;
 use App\Actions\Auth\RegisterUserPasskeyAction;
+use App\Actions\Auth\ThrottleUnknownPasskeyAction;
 use App\Data\Auth\BackofficeLoginMarkData;
 use App\Data\Auth\PasskeyLoginData;
 use App\Data\Auth\RegisterUserPasskeyData;
 use App\Enums\BackofficeLoginMethod;
+use App\Enums\PasskeyLoginFailure;
 use App\Exceptions\Auth\PasskeyLoginFailedException;
 use App\Exceptions\Auth\PasskeyRegistrationFailedException;
 use App\Livewire\Auth\Login;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Livewire;
 use App\Models\AuditLog;
 use App\Models\Tenant;
@@ -185,4 +188,72 @@ it('markeert een aanmelding met wachtwoord in de sessie', function () {
 
     expect(session('auth_method'))->toBe('password')
         ->and(session('auth_method_at'))->toBeInt();
+});
+
+function emailAttempts(string $email): int
+{
+    return RateLimiter::attempts('backoffice-login:email:'.hash('sha256', strtolower($email)));
+}
+
+it('telt elke afwijzing van een bekende sleutel op het e-mailadres en wist die tellers na succes', function () {
+    $user = passkeyTenantUser();
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+    $action = app(LoginWithPasskeyAction::class);
+    $issue = app(IssuePasskeyLoginOptionsAction::class);
+
+    $options = $issue->handle('localhost');
+    expect(fn () => $action->handle(passkeyLoginData($device->assert($options, 'wp-user-'.$user->id), $options, now()->subMinutes(10)->timestamp)))
+        ->toThrow(PasskeyLoginFailedException::class);
+    $options = $issue->handle('localhost');
+    expect(fn () => $action->handle(passkeyLoginData($device->assert($options, 'wp-user-'.$user->id, 'https://evil.example', 'evil.example'), $options)))
+        ->toThrow(PasskeyLoginFailedException::class);
+    $other = $issue->handle('localhost');
+    expect(fn () => $action->handle(passkeyLoginData($device->assert($other, 'wp-user-'.$user->id), $issue->handle('localhost'))))
+        ->toThrow(PasskeyLoginFailedException::class);
+
+    expect(emailAttempts($user->email))->toBe(3);
+
+    $options = $issue->handle('localhost');
+    $action->handle(passkeyLoginData($device->assert($options, 'wp-user-'.$user->id), $options));
+
+    expect(emailAttempts($user->email))->toBe(0);
+});
+
+it('telt een inactieve gebruiker ook op het e-mailadres', function () {
+    $user = passkeyTenantUser(['is_active' => false]);
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+    $options = app(IssuePasskeyLoginOptionsAction::class)->handle('localhost');
+
+    expect(fn () => app(LoginWithPasskeyAction::class)->handle(passkeyLoginData($device->assert($options, 'wp-user-'.$user->id), $options)))
+        ->toThrow(PasskeyLoginFailedException::class, 'failed');
+    expect(emailAttempts($user->email))->toBe(1);
+});
+
+it('begrenst onbekende sleutels apart per IP-adres op twintig pogingen', function () {
+    $user = passkeyTenantUser();
+    $known = new FakePasskeyAuthenticator;
+    $known->storeFor($user);
+    $action = app(LoginWithPasskeyAction::class);
+    $options = app(IssuePasskeyLoginOptionsAction::class)->handle('localhost');
+
+    for ($i = 0; $i < ThrottleUnknownPasskeyAction::IP_MAX_ATTEMPTS; $i++) {
+        try {
+            $action->handle(passkeyLoginData((new FakePasskeyAuthenticator)->assert($options, 'wp-user-0'), $options));
+        } catch (PasskeyLoginFailedException $e) {
+            expect($e->reason)->toBe(PasskeyLoginFailure::UnknownCredential);
+        }
+    }
+
+    try {
+        $action->handle(passkeyLoginData($known->assert($options, 'wp-user-'.$user->id), $options));
+        $this->fail('Verwacht: te veel pogingen.');
+    } catch (PasskeyLoginFailedException $e) {
+        expect($e->reason)->toBe(PasskeyLoginFailure::Throttled)
+            ->and($e->retryAfterSeconds)->toBeGreaterThan(0);
+    }
+
+    expect(RateLimiter::attempts('backoffice-login:ip:'.hash('sha256', '10.0.0.1')))->toBe(0)
+        ->and(emailAttempts($user->email))->toBe(0);
 });
