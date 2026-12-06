@@ -73,10 +73,10 @@ class ImportHelpChatKbEntryTranslationsAction
                     $patterns,
                 ));
 
-                foreach ($sourcePatterns as $index => $sourcePattern) {
-                    $translatedPattern = $normalizedPatterns[$index] ?? '';
-                    if ($this->isRejectedKbTranslation($translatedPattern, $sourcePattern, $locale, $sourceLocale)) {
-                        continue 2;
+                foreach ($sourcePatterns as $patternIndex => $sourcePattern) {
+                    $translatedPattern = $normalizedPatterns[$patternIndex] ?? '';
+                    if ($this->isRejectedKbTranslation($translatedPattern, (string) $sourcePattern, $locale, $sourceLocale)) {
+                        $normalizedPatterns[$patternIndex] = trim((string) $sourcePattern);
                     }
                 }
             }

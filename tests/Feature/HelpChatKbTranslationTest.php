@@ -47,6 +47,36 @@ it('importeert geen brontaal-echo als kennisbankvertaling', function (): void {
         ->and($row?->answer)->toBeNull();
 });
 
+it('houdt een kennisbankvertaling als een trefwoord gelijk blijft', function (): void {
+    $entry = app(SaveHelpChatKbEntryAction::class)->handle(
+        null,
+        'nl',
+        'qzxw_kb_cognate_test',
+        ['kalender'],
+        'De verwarming is kapot.',
+        true,
+    );
+
+    $imported = app(ImportHelpChatKbEntryTranslationsAction::class)->handle([
+        [
+            'help_chat_kb_entry_id' => $entry->id,
+            'locale' => 'de',
+            'answer' => 'Die Heizung ist kaputt.',
+            'patterns' => ['kalender'],
+        ],
+    ]);
+
+    $row = HelpChatKnowledgeBaseEntryTranslation::query()
+        ->where('help_chat_knowledge_base_entry_id', $entry->id)
+        ->where('locale', 'de')
+        ->first();
+
+    expect($imported)->toBe(1)
+        ->and($row?->status)->toBe(HelpChatKnowledgeBaseEntryTranslationStatus::Completed)
+        ->and($row?->answer)->toBe('Die Heizung ist kaputt.')
+        ->and($row?->patterns)->toBe(['kalender']);
+});
+
 it('zet foute voltooide kennisbankvertalingen terug op pending bij backfill', function (): void {
     $entry = app(SaveHelpChatKbEntryAction::class)->handle(
         null,

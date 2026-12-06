@@ -16,9 +16,12 @@ class RunTranslationSyncJob implements ShouldQueue
 
     public int $timeout;
 
+    public int $tries = 1;
+
     public function __construct(public int $actorUserId)
     {
         $this->timeout = (int) config('translation_sync.timeout_seconds', 7200);
+        $this->onConnection('database-long');
     }
 
     public function handle(RunTranslationSyncPipelineAction $run): void

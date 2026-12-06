@@ -35,6 +35,6 @@ Schedule::command('marketing:pause-promo-emails --reason=schedule')
 Schedule::command('translation:backfill-slots')->dailyAt('01:55');
 Schedule::command('translation:export')->dailyAt('02:00');
 Schedule::command('translation:import')->hourly();
-Schedule::command('queue:work database --max-time=55 --sleep=1 --tries=3')
+Schedule::command('queue:work database,database-long --max-time=55 --sleep=1 --tries=3')
     ->everyMinute()
     ->withoutOverlapping(3);
