@@ -16,7 +16,10 @@ use ParagonIE\ConstantTime\Base64UrlSafe;
  */
 class RegisterUserPasskeyAction
 {
-    public function __construct(private AuditRecorder $audit) {}
+    public function __construct(
+        private AuditRecorder $audit,
+        private EnsureRecentPasswordLoginAction $ensureRecent,
+    ) {}
 
     public function handle(User $user, RegisterUserPasskeyData $data): UserPasskeyCredential
     {
@@ -34,6 +37,9 @@ class RegisterUserPasskeyAction
         ) {
             throw new PasskeyRegistrationFailedException(PasskeyRegistrationFailure::Expired);
         }
+
+        // De opties kwamen er alleen binnen de tien minuten; de registratie volgt die opties.
+        $this->ensureRecent->handle($data->mark, $data->optionsIssuedAt);
 
         try {
             $record = UserPasskeyCeremony::verifyRegistration(

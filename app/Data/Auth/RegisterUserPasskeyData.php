@@ -19,6 +19,7 @@ final readonly class RegisterUserPasskeyData
         public string $rpId,
         public array $origins,
         public string $deviceLabel,
+        public BackofficeLoginMarkData $mark,
         public CarbonInterface $now,
     ) {}
 }

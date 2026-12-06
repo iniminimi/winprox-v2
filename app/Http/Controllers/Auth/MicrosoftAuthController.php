@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Actions\Auth\CompleteEntraLoginAction;
+use App\Enums\BackofficeLoginMethod;
 use App\Exceptions\Auth\EntraLoginFailedException;
 use App\Http\Controllers\Controller;
+use App\Support\Auth\BackofficeLoginMarker;
 use App\Support\Auth\EntraSso;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -45,6 +47,7 @@ class MicrosoftAuthController extends Controller
 
         Auth::login($user);
         session()->regenerate();
+        BackofficeLoginMarker::mark(session()->driver(), BackofficeLoginMethod::Microsoft, now()->timestamp);
 
         return redirect()->route('dashboard');
     }

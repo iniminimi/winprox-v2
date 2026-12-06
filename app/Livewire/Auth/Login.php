@@ -5,8 +5,10 @@ namespace App\Livewire\Auth;
 use App\Actions\Auth\ConsumeBackofficeLoginChallengeAction;
 use App\Actions\Auth\StartBackofficeLoginChallengeAction;
 use App\Actions\Auth\ThrottleBackofficeLoginAction;
+use App\Enums\BackofficeLoginMethod;
 use App\Enums\BackofficeLoginThrottleStep;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Support\Auth\BackofficeLoginMarker;
 use App\Support\Auth\EntraSso;
 use App\Support\Http\PhoneUserAgent;
 use App\Support\Qr\QrSvg;
@@ -87,6 +89,7 @@ class Login extends Component
 
         $throttle->handle($this->email, $ip, BackofficeLoginThrottleStep::Success);
         session()->regenerate();
+        BackofficeLoginMarker::mark(session()->driver(), BackofficeLoginMethod::Password, now()->timestamp);
 
         return $this->redirectRoute('dashboard', navigate: false);
     }

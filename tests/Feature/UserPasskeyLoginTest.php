@@ -4,9 +4,15 @@ use App\Actions\Auth\IssuePasskeyLoginOptionsAction;
 use App\Actions\Auth\IssuePasskeyRegistrationOptionsAction;
 use App\Actions\Auth\LoginWithPasskeyAction;
 use App\Actions\Auth\RegisterUserPasskeyAction;
+use App\Data\Auth\BackofficeLoginMarkData;
 use App\Data\Auth\PasskeyLoginData;
 use App\Data\Auth\RegisterUserPasskeyData;
+use App\Enums\BackofficeLoginMethod;
 use App\Exceptions\Auth\PasskeyLoginFailedException;
+use App\Exceptions\Auth\PasskeyRegistrationFailedException;
+use App\Livewire\Auth\Login;
+use Illuminate\Support\Facades\Hash;
+use Livewire\Livewire;
 use App\Models\AuditLog;
 use App\Models\Tenant;
 use App\Models\User;
@@ -42,6 +48,11 @@ function passkeyTenantUser(array $userAttributes = [], bool $enabled = true): Us
     ], $userAttributes));
 }
 
+function passwordMark(int $minutesAgo = 1, BackofficeLoginMethod $method = BackofficeLoginMethod::Password): BackofficeLoginMarkData
+{
+    return new BackofficeLoginMarkData($method, now()->subMinutes($minutesAgo)->timestamp);
+}
+
 function passkeyLoginData(string $credentialJson, array $options, ?int $issuedAt = null): PasskeyLoginData
 {
     return new PasskeyLoginData(
@@ -60,7 +71,7 @@ it('maakt registratieopties met een vindbare sleutel en sluit alle sleutels van 
     $first = (new FakePasskeyAuthenticator)->storeFor($user, 'Edge op Windows');
     $second = (new FakePasskeyAuthenticator)->storeFor($user, 'Safari op iPad');
 
-    $options = app(IssuePasskeyRegistrationOptionsAction::class)->handle($user, 'localhost');
+    $options = app(IssuePasskeyRegistrationOptionsAction::class)->handle($user, 'localhost', passwordMark(), now()->timestamp);
 
     expect($options['authenticatorSelection']['residentKey'])->toBe('required')
         ->and($options['authenticatorSelection']['userVerification'])->toBe('required')
@@ -71,7 +82,7 @@ it('maakt registratieopties met een vindbare sleutel en sluit alle sleutels van 
 
 it('bewaart een nieuwe passkey en schrijft auth.passkey_registered', function () {
     $user = passkeyTenantUser();
-    $options = app(IssuePasskeyRegistrationOptionsAction::class)->handle($user, 'localhost');
+    $options = app(IssuePasskeyRegistrationOptionsAction::class)->handle($user, 'localhost', passwordMark(), now()->timestamp);
     $device = new FakePasskeyAuthenticator;
 
     $credential = app(RegisterUserPasskeyAction::class)->handle($user, new RegisterUserPasskeyData(
@@ -81,6 +92,7 @@ it('bewaart een nieuwe passkey en schrijft auth.passkey_registered', function ()
         rpId: 'localhost',
         origins: ['http://localhost'],
         deviceLabel: 'Edge op Windows',
+        mark: passwordMark(),
         now: now(),
     ));
 
@@ -145,4 +157,32 @@ it('weigert een onbekende sleutel en een organisatie met de schakelaar uit', fun
     expect(fn () => $action->handle(passkeyLoginData(
         $device->assert($options, 'wp-user-'.$user->id), $options,
     )))->toThrow(PasskeyLoginFailedException::class, 'disabled');
+});
+
+it('laat een passkey alleen toevoegen binnen tien minuten na wachtwoord of Microsoft', function () {
+    $user = passkeyTenantUser();
+    $issue = app(IssuePasskeyRegistrationOptionsAction::class);
+
+    expect($issue->handle($user, 'localhost', passwordMark(9), now()->timestamp))->toHaveKey('challenge')
+        ->and($issue->handle($user, 'localhost', passwordMark(2, BackofficeLoginMethod::Microsoft), now()->timestamp))->toHaveKey('challenge');
+
+    expect(fn () => $issue->handle($user, 'localhost', passwordMark(11), now()->timestamp))
+        ->toThrow(PasskeyRegistrationFailedException::class, 'reauth_required');
+    expect(fn () => $issue->handle($user, 'localhost', passwordMark(1, BackofficeLoginMethod::Passkey), now()->timestamp))
+        ->toThrow(PasskeyRegistrationFailedException::class, 'reauth_required');
+    expect(fn () => $issue->handle($user, 'localhost', BackofficeLoginMarkData::none(), now()->timestamp))
+        ->toThrow(PasskeyRegistrationFailedException::class, 'reauth_required');
+});
+
+it('markeert een aanmelding met wachtwoord in de sessie', function () {
+    $user = passkeyTenantUser(['password' => Hash::make('wachtwoord-123-lang')]);
+
+    Livewire::test(Login::class)
+        ->set('email', $user->email)
+        ->set('password', 'wachtwoord-123-lang')
+        ->call('login')
+        ->assertRedirect(route('dashboard'));
+
+    expect(session('auth_method'))->toBe('password')
+        ->and(session('auth_method_at'))->toBeInt();
 });
