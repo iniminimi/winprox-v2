@@ -246,7 +246,7 @@
     },
     "ota": {
         "title": "Updates op afstand",
-        "steps": "Nieuwe versie? Typ op de laptop sign_release.py d1s --upload. Daarna verschijnt ze hieronder met 'wacht op goedkeuring'. Klik op Goedkeuren en kies wanneer.",
+        "steps": "Nieuwe versie? Open PowerShell op de laptop en typ: cd C:\\werkmap\\winprox-clock en daarna python scripts\\sign_release.py d1s --upload. Daarna verschijnt ze hieronder met 'wacht op goedkeuring'. Klik op Goedkeuren en kies wanneer.",
         "hint": "Nieuwe versies komen vanzelf binnen en wachten op goedkeuring van de superuser. Een prikklok haalt een update alleen op als niemand inklokt, standaard 's nachts (:from–:until). Lukt het niet, dan keert ze vanzelf terug naar de vorige versie.",
         "stop_all": "Alle updates stoppen",
         "resume_all": "Updates weer toelaten",

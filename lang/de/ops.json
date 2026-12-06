@@ -246,7 +246,7 @@
     },
     "ota": {
         "title": "Updates aus der Ferne",
-        "steps": "Neue Version? Tippen Sie auf dem Laptop sign_release.py d1s --upload. Danach erscheint sie unten mit „wartet auf Freigabe“. Klicken Sie auf Freigeben und wählen Sie, wann.",
+        "steps": "Neue Version? Öffnen Sie PowerShell auf dem Laptop und tippen Sie: cd C:\\werkmap\\winprox-clock und danach python scripts\\sign_release.py d1s --upload. Danach erscheint sie unten mit „wartet auf Freigabe“. Klicken Sie auf Freigeben und wählen Sie, wann.",
         "hint": "Neue Versionen kommen von selbst an und warten auf die Freigabe durch den Superuser. Eine Stempeluhr lädt ein Update nur, wenn niemand stempelt, standardmäßig nachts (:from–:until). Klappt es nicht, kehrt sie von selbst zur vorherigen Version zurück.",
         "stop_all": "Alle Updates stoppen",
         "resume_all": "Updates wieder zulassen",
