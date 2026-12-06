@@ -345,7 +345,7 @@ it('zet een vertaal-run in de wachtrij voor superuser', function () {
     app(StartTranslationSyncAction::class)->handle((int) $user->id);
 
     Queue::assertPushed(RunTranslationSyncJob::class, function (RunTranslationSyncJob $job): bool {
-        return $job->connection === 'database-long' && $job->tries === 1;
+        return $job->connection === 'database-long' && $job->queue === 'translations' && $job->tries === 1;
     });
 });
 

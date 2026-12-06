@@ -49,7 +49,7 @@ return [
             'driver' => 'database',
             'connection' => env('DB_QUEUE_CONNECTION'),
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
-            'queue' => env('DB_QUEUE', 'default'),
+            'queue' => 'translations',
             'retry_after' => (int) env('DB_QUEUE_LONG_RETRY_AFTER', 7500),
             'after_commit' => false,
         ],

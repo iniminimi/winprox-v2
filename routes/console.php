@@ -38,6 +38,6 @@ Schedule::command('translation:import')->hourly();
 Schedule::command('queue:work database --max-time=55 --sleep=1 --tries=3')
     ->everyMinute()
     ->withoutOverlapping(3);
-Schedule::command('queue:work database-long --max-time=55 --sleep=1 --tries=1')
+Schedule::command('queue:work database-long --queue=translations --max-time=55 --sleep=1 --tries=1')
     ->everyMinute()
     ->withoutOverlapping(130);
