@@ -859,9 +859,9 @@
                     "text": "Seul un administrateur peut l’activer. Le réglage s’applique tout de suite et est désactivé par défaut.<br><br>• Désactivé : les noms et les textes restent dans la langue où vous les écrivez. Rien n’est mis en file pour traduction.<br>• Activé : WinProx traduit les noms et les textes dans les autres langues. Les textes existants sont aussi mis en file."
                 },
                 {
-                    "label": "Connexion avec le téléphone",
+                    "label": "Connexion avec Windows Hello ou Touch ID",
                     "nested": true,
-                    "text": "Seul un administrateur peut l’activer ou le désactiver. Le réglage s’applique tout de suite et est désactivé par défaut.<br><br>• Désactivé : chacun se connecte avec e-mail et mot de passe.<br>• Activé : l’écran de connexion montre aussi un code. Sur le téléphone, l'ordinateur s'ouvre avec l'empreinte ou le visage. L'e-mail et le mot de passe ne servent que la première fois."
+                    "text": "Seul un administrateur peut l’activer ou le désactiver. Le réglage s’applique tout de suite et est désactivé par défaut.<br><br>• Désactivé : chacun se connecte avec e-mail et mot de passe ou avec Microsoft.<br>• Activé : après la connexion, WinProx propose de créer une clé d'accès sur cet appareil. Ensuite, vous vous connectez sur cet ordinateur avec le visage, l’empreinte ou le code PIN. Sur un compte Windows partagé, choisissez Pas sur cet appareil. Vos clés d'accès se trouvent sous Mes clés d'accès."
                 },
                 {
                     "label": "Données de l’organisation",

@@ -370,7 +370,7 @@
                     "Medewerker: de dagelijkse opvolging, zonder de facturatie.",
                     "Uitvoerder: het werk via Clock Point en de QR-codes, zonder gewone beheerlogin.",
                     "Teamleader: uitvoerders beheren, hun icoon vrijgeven, en via Clock Point foto’s nemen.",
-                    "Beheerders en medewerkers melden zich aan met e-mail en een lang wachtwoord dat niet in bekende lekken staat, of via Microsoft. Een beheerder zet aanmelden met de telefoon aan of uit bij de organisatie. Het e-mailadres moet bij een bestaand WinProx-account horen.",
+                    "Beheerders en medewerkers melden zich aan met e-mail en een lang wachtwoord dat niet in bekende lekken staat, of via Microsoft. Zet een beheerder aanmelden met Windows Hello of Touch ID aan, dan meldt men op een eigen computer ook aan met een passkey. Het e-mailadres moet bij een bestaand WinProx-account horen.",
                     "Uitvoerders gebruiken Clock Point met hun naam en icoon. Andere software koppelt met API-sleutels, niet met de gewone login.",
                     "Onder Instellingen → Je organisatie bepaalt een beheerder wat medewerkers extra mogen: locaties beheren, de aanwezigheid van andere locaties zien, Sense-metingen zien, schermen koppelen en instellen, en camerabeelden bekijken. Altijd alleen voor hun eigen locaties."
                 ]
@@ -480,8 +480,8 @@
             {
                 "title": "Aanmelden",
                 "items": [
-                    "Beheer: e-mail en een lang wachtwoord dat niet in bekende lekken staat. Wachtwoorden worden gehasht bewaard. Herhaalde mislukte pogingen worden tijdelijk geblokkeerd. Een beheerder zet aanmelden met de telefoon aan of uit bij de organisatie: de computer toont een QR, de telefoon opent de computer met vingerafdruk of gezicht. E-mail en wachtwoord op de gsm zijn alleen de eerste keer. Die biometrie verlaat de telefoon niet. Alleen een beheerder geeft een telefoon vrij.",
-                    "Op een smartphone opent het beheer niet. Heeft de organisatie aanmelden met de telefoon aan, dan bevestigt de telefoon alleen de computer. Het beheer zelf blijft op een computer of tablet.",
+                    "Beheer: e-mail en een lang wachtwoord dat niet in bekende lekken staat. Wachtwoorden worden gehasht bewaard. Herhaalde mislukte pogingen worden tijdelijk geblokkeerd. Een beheerder zet aanmelden met Windows Hello of Touch ID aan of uit bij de organisatie. Een passkey hoort bij één toestel. Gezicht, vingerafdruk of pincode verlaten dat toestel niet. Ieder ziet en verwijdert de eigen passkeys onder Instellingen; een beheerder kan de passkey van een collega intrekken.",
+                    "Op een smartphone opent het beheer niet. Het beheer blijft op een computer of tablet.",
                     "Zelfregistratie werkt pas na de link in de bevestigingsmail. Niet-bevestigde aanmeldingen worden na 7 dagen verwijderd.",
                     "**Inloggen met Microsoft** (desktop): alleen een bestaand account waarvan het e-mailadres overeenkomt. Geen automatische nieuwe accounts. E-mail en wachtwoord blijven werken.",
                     "Andere software gebruikt een intrekbaar toegangstoken met gekozen rechten, niet de gewone login.",

@@ -855,9 +855,9 @@
                     "text": "Nur ein Administrator kann das einschalten. Die Einstellung gilt sofort und ist standardmäßig aus.<br><br>• Aus: Namen und Texte bleiben in der Sprache, in der Sie sie schreiben. Es wird nichts zur Übersetzung bereitgestellt.<br>• An: WinProx übersetzt Namen und Texte in die anderen Sprachen. Bestehende Texte kommen dann auch in die Warteschlange."
                 },
                 {
-                    "label": "Anmeldung mit dem Telefon",
+                    "label": "Anmeldung mit Windows Hello oder Touch ID",
                     "nested": true,
-                    "text": "Nur ein Administrator kann das ein- oder ausschalten. Die Einstellung gilt sofort und ist standardmäßig aus.<br><br>• Aus: alle melden sich mit E-Mail und Passwort an.<br>• An: der Anmeldebildschirm zeigt auch einen Code. Auf dem Telefon öffnet sich der Computer mit Fingerabdruck oder Gesicht. E-Mail und Passwort nur beim ersten Mal."
+                    "text": "Nur ein Administrator kann das ein- oder ausschalten. Die Einstellung gilt sofort und ist standardmäßig aus.<br><br>• Aus: alle melden sich mit E-Mail und Passwort oder mit Microsoft an.<br>• Ein: nach der Anmeldung bietet WinProx an, auf diesem Gerät einen Passkey zu erstellen. Danach melden Sie sich an diesem Computer mit Gesicht, Fingerabdruck oder PIN an. Bei einem gemeinsam genutzten Windows-Konto wählen Sie Nicht auf diesem Gerät. Ihre Passkeys finden Sie unter Meine Passkeys."
                 },
                 {
                     "label": "Organisationsdaten",

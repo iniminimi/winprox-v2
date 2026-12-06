@@ -855,9 +855,9 @@
                     "text": "Solo un administrador puede activarlo. El ajuste se aplica al momento y está desactivado por defecto.<br><br>• Desactivado: los nombres y los textos permanecen en el idioma en que los escribe. No se prepara ninguna traducción.<br>• Activado: WinProx traduce nombres y textos a los otros idiomas. Los textos existentes también entran en la cola."
                 },
                 {
-                    "label": "Acceso con el teléfono",
+                    "label": "Iniciar sesión con Windows Hello o Touch ID",
                     "nested": true,
-                    "text": "Solo un administrador puede activarlo o desactivarlo. El ajuste se aplica al momento y está desactivado por defecto.<br><br>• Desactivado: todos entran con correo y contraseña.<br>• Activado: la pantalla de acceso muestra también un código. En el teléfono el ordenador se abre con huella o rostro. Correo y contraseña solo la primera vez."
+                    "text": "Solo un administrador puede activarlo o desactivarlo. El ajuste se aplica al momento y está desactivado por defecto.<br><br>• Desactivado: todos entran con correo y contraseña o con Microsoft.<br>• Activado: después de entrar, WinProx propone crear una llave de acceso en este dispositivo. A partir de entonces entra en ese ordenador con la cara, la huella o el PIN. En una cuenta de Windows compartida, elija No en este dispositivo. Sus llaves de acceso están en Mis llaves de acceso."
                 },
                 {
                     "label": "Datos de la organización",

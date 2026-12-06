@@ -370,7 +370,7 @@
                     "Collaboratore: il seguito quotidiano, senza la fatturazione.",
                     "Esecutore: il lavoro tramite Clock Point e i QR, senza un accesso di gestione ordinario.",
                     "Caposquadra: gestire gli esecutori, liberare la loro icona e fare foto tramite Clock Point.",
-                    "Amministratori e collaboratori accedono con e-mail e una password lunga che non compare in fughe note, o con Microsoft. Un amministratore attiva o disattiva l’accesso con il telefono nelle impostazioni dell’organizzazione. L’indirizzo e-mail deve appartenere a un account WinProx esistente.",
+                    "Amministratori e collaboratori accedono con e-mail e una password lunga che non compare in fughe note, oppure con Microsoft. Se un amministratore attiva l’accesso con Windows Hello o Touch ID, si può accedere anche con una passkey sul proprio computer. L’indirizzo e-mail deve appartenere a un account WinProx esistente.",
                     "Gli esecutori usano Clock Point con nome e icona. Altro software si collega con chiavi API, non con l’accesso ordinario.",
                     "In Impostazioni → La sua organizzazione un amministratore decide cos’altro possono fare i collaboratori: gestire le sedi, vedere le presenze di altre sedi, vedere le misure di Sense, associare e configurare gli schermi e vedere le immagini delle telecamere. Sempre solo per le proprie sedi."
                 ]
@@ -480,8 +480,8 @@
             {
                 "title": "Accesso",
                 "items": [
-                    "Gestione: e-mail e una password lunga che non compare in fughe note. Le password sono salvate con hash. I tentativi falliti ripetuti vengono bloccati temporaneamente. Un amministratore attiva o disattiva l’accesso con il telefono nelle impostazioni dell’organizzazione: il computer mostra un QR, il telefono apre il computer con impronta o volto. E-mail e password sul telefono solo la prima volta. Quei dati biometrici non lasciano il telefono. Solo un amministratore libera un telefono.",
-                    "Su uno smartphone la gestione non si apre. Se l’organizzazione ha attivato l’accesso con il telefono, il telefono conferma solo il computer. La gestione resta su un computer o un tablet.",
+                    "Gestione: e-mail e una password lunga che non compare in fughe note. Le password sono salvate con hash. I tentativi falliti ripetuti vengono bloccati temporaneamente. Un amministratore attiva o disattiva l’accesso con Windows Hello o Touch ID nelle impostazioni dell’organizzazione. Una passkey appartiene a un solo dispositivo. Volto, impronta o PIN non lasciano quel dispositivo. Ognuno vede e rimuove le proprie passkey in Impostazioni; un amministratore può revocare la passkey di un collega.",
+                    "Su uno smartphone la gestione non si apre. Resta su un computer o un tablet.",
                     "L’auto-registrazione vale solo dopo il link nell’e-mail di conferma. Le registrazioni non confermate sono eliminate dopo 7 giorni.",
                     "**Accedi con Microsoft** (desktop): solo un account esistente il cui indirizzo e-mail coincide. Nessun account nuovo automatico. E-mail e password restano possibili.",
                     "Altri software usano un token di accesso revocabile con permessi scelti, non l’accesso ordinario.",

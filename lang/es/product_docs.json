@@ -370,7 +370,7 @@
                     "Empleado: el seguimiento diario, sin la facturación.",
                     "Ejecutor: el trabajo vía Clock Point y los QR, sin un acceso de administración ordinario.",
                     "Jefe de equipo: gestionar ejecutores, liberar su icono y hacer fotos vía Clock Point.",
-                    "Administradores y empleados entran con correo y una contraseña larga que no aparece en filtraciones conocidas, o con Microsoft. Un administrador activa o desactiva el acceso con el teléfono en los ajustes de la organización. El correo debe corresponder a una cuenta WinProx existente.",
+                    "Administradores y empleados entran con correo y una contraseña larga que no aparece en filtraciones conocidas, o con Microsoft. Si un administrador activa el inicio de sesión con Windows Hello o Touch ID, también se puede entrar con una llave de acceso en el propio ordenador. El correo debe pertenecer a una cuenta WinProx existente.",
                     "Los ejecutores usan Clock Point con su nombre e icono. Otro software se conecta con claves API, no con el acceso ordinario.",
                     "En Ajustes → Su organización, un administrador decide qué más pueden hacer los empleados: gestionar ubicaciones, ver la presencia en otras ubicaciones, ver las mediciones de Sense, vincular y configurar pantallas y ver las imágenes de las cámaras. Siempre solo para sus propias ubicaciones."
                 ]
@@ -480,8 +480,8 @@
             {
                 "title": "Acceso",
                 "items": [
-                    "Gestión: correo y una contraseña larga que no aparece en filtraciones conocidas. Las contraseñas se guardan con hash. Los intentos fallidos repetidos se bloquean temporalmente. Un administrador activa o desactiva el acceso con el teléfono en los ajustes de la organización: el ordenador muestra un QR y el teléfono abre el ordenador con huella o rostro. Correo y contraseña en el teléfono solo la primera vez. Esos datos biométricos no salen del teléfono. Solo un administrador libera un teléfono.",
-                    "En un smartphone la gestión no se abre. Si la organización ha activado el acceso con el teléfono, el teléfono solo confirma el ordenador. La gestión sigue en un ordenador o una tablet.",
+                    "Gestión: correo y una contraseña larga que no aparece en filtraciones conocidas. Las contraseñas se guardan con hash. Los intentos fallidos repetidos se bloquean temporalmente. Un administrador activa o desactiva el inicio de sesión con Windows Hello o Touch ID en los ajustes de la organización. Una llave de acceso pertenece a un solo dispositivo. La cara, la huella o el PIN no salen de ese dispositivo. Cada uno ve y elimina sus propias llaves de acceso en Ajustes; un administrador puede revocar la llave de acceso de un compañero.",
+                    "En un smartphone la gestión no se abre. Sigue en un ordenador o una tableta.",
                     "El alta propia solo vale tras el enlace del correo de confirmación. Las altas no confirmadas se eliminan a los 7 días.",
                     "**Iniciar sesión con Microsoft** (escritorio): solo una cuenta existente cuyo correo coincida. Sin cuentas nuevas automáticas. El correo y la contraseña siguen funcionando.",
                     "Otro software usa un token de acceso revocable con permisos elegidos, no el acceso ordinario.",

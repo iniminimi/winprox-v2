@@ -370,7 +370,7 @@
                     "Staff member: day-to-day follow-up, without billing.",
                     "Worker: the work via Clock Point and the QR codes, without an ordinary back-office login.",
                     "Team leader: manage workers, release their icon, and take photos via Clock Point.",
-                    "Administrators and staff sign in with email and a long password that does not appear in known leaks, or with Microsoft. An administrator turns sign-in with a phone on or off in the organisation settings. The email address must belong to an existing WinProx account.",
+                    "Administrators and staff sign in with email and a long password that does not appear in known leaks, or with Microsoft. If an administrator turns on sign-in with Windows Hello or Touch ID, people can also sign in with a passkey on their own computer. The email address must belong to an existing WinProx account.",
                     "Workers use Clock Point with their name and icon. Other software connects with API keys, not with the ordinary login.",
                     "Under Settings → Your organisation, an administrator decides what employees may also do: manage locations, see attendance at other locations, see Sense readings, pair and configure screens, and view camera images. Always only for their own locations."
                 ]
@@ -480,8 +480,8 @@
             {
                 "title": "Sign-in",
                 "items": [
-                    "Back office: email and a long password that does not appear in known leaks. Passwords are stored hashed. Repeated failed attempts are temporarily blocked. An administrator turns sign-in with a phone on or off in the organisation settings: the computer shows a QR, and the phone opens the computer with a fingerprint or face. Email and password on the phone are only the first time. That biometric data never leaves the phone. Only an administrator can release a phone.",
-                    "The back office does not open on a smartphone. If the organisation has turned on phone sign-in, the phone only confirms the computer. The back office itself stays on a computer or tablet.",
+                    "Back office: email and a long password that does not appear in known leaks. Passwords are stored hashed. Repeated failed attempts are temporarily blocked. An administrator turns sign-in with Windows Hello or Touch ID on or off in the organisation settings. A passkey belongs to one device. Face, fingerprint or PIN never leave that device. Everyone sees and removes their own passkeys under Settings; an administrator can revoke a colleague's passkey.",
+                    "The back office does not open on a smartphone. It stays on a computer or tablet.",
                     "Self-registration works only after the link in the confirmation email. Unconfirmed sign-ups are deleted after 7 days.",
                     "**Sign in with Microsoft** (desktop): only an existing account whose email matches. No automatic new accounts. Email and password still work.",
                     "Other software uses a revocable access token with chosen permissions, not the ordinary login.",

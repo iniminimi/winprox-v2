@@ -855,9 +855,9 @@
                     "text": "Alleen een beheerder kan dit aanzetten. De instelling wordt meteen toegepast en staat standaard uit.<br><br>• Uit: namen en teksten blijven in de taal waarin u ze schrijft. Er wordt niets klaargezet voor vertaling.<br>• Aan: WinProx vertaalt namen en teksten naar de andere talen. Bestaande teksten komen dan ook in de wachtrij."
                 },
                 {
-                    "label": "Aanmelden met de telefoon",
+                    "label": "Aanmelden met Windows Hello of Touch ID",
                     "nested": true,
-                    "text": "Alleen een beheerder kan dit aan- of uitzetten. De instelling wordt meteen toegepast en staat standaard uit.<br><br>• Uit: iedereen meldt aan met e-mail en wachtwoord.<br>• Aan: op het loginscherm staat ook een code. Op de telefoon opent de computer met vingerafdruk of gezicht. E-mail en wachtwoord op de gsm zijn alleen de eerste keer."
+                    "text": "Alleen een beheerder kan dit aan- of uitzetten. De instelling wordt meteen toegepast en staat standaard uit.<br><br>• Uit: iedereen meldt aan met e-mail en wachtwoord of met Microsoft.<br>• Aan: na het aanmelden stelt WinProx voor om een passkey op dit toestel te maken. Daarna meldt u op die computer aan met gezicht, vingerafdruk of pincode. Op een gedeelde Windows-account kiest u Niet op dit toestel. Uw passkeys staan onder Mijn passkeys."
                 },
                 {
                     "label": "Organisatiegegevens",
