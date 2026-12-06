@@ -93,7 +93,9 @@ it('logt een bestaande medewerker in via Microsoft-mail', function () {
     $this->get(route('auth.microsoft.callback'))
         ->assertRedirect(route('dashboard'));
 
-    expect(Auth::id())->toBe($user->id);
+    expect(Auth::id())->toBe($user->id)
+        ->and(session('auth_method'))->toBe('microsoft')
+        ->and(session('auth_method_at'))->not->toBeNull();
 });
 
 it('weigert onbekende Microsoft-accounts zonder een user aan te maken', function () {

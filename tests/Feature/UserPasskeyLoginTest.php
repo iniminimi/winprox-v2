@@ -2,6 +2,7 @@
 
 use App\Actions\Auth\IssuePasskeyLoginOptionsAction;
 use App\Actions\Auth\IssuePasskeyRegistrationOptionsAction;
+use App\Actions\Auth\ListSecurityAlertsAction;
 use App\Actions\Auth\LoginWithPasskeyAction;
 use App\Actions\Auth\RegisterUserPasskeyAction;
 use App\Actions\Auth\ThrottleUnknownPasskeyAction;
@@ -17,15 +18,16 @@ use App\Livewire\Auth\MyPasskeys;
 use App\Livewire\Auth\PasskeyOffer;
 use App\Livewire\Dashboard;
 use App\Livewire\Pages\Team;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\RateLimiter;
-use Livewire\Livewire;
 use App\Models\AuditLog;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\UserPasskeyCredential;
 use App\Support\Auth\PasskeyDeviceCookies;
 use App\Support\Tenancy;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Livewire\Livewire;
 use Tests\Support\FakePasskeyAuthenticator;
 
 it('bewaart meerdere passkeys per gebruiker, één per toestel', function () {
@@ -298,6 +300,30 @@ it('meldt aan via de passkey-route met markering en beide auditregels', function
         ->and(AuditLog::query()->where('model_id', $user->id)->where('action', 'auth.passkey_login')->count())->toBe(1);
 });
 
+it('onthoudt de passkey-aanmelding alleen met het onthoud-vinkje', function () {
+    $user = passkeyTenantUser();
+    $device = new FakePasskeyAuthenticator;
+    $device->storeFor($user);
+
+    $options = $this->postJson(route('login.passkey.options'))->assertOk()->json();
+    $response = $this->postJson(route('login.passkey'), [
+        'credential' => $device->assert($options, 'wp-user-'.$user->id),
+        'remember' => true,
+    ])->assertOk();
+
+    $recaller = Auth::guard()->getRecallerName();
+    expect(collect($response->headers->getCookies())->contains(fn ($c) => $c->getName() === $recaller))->toBeTrue();
+
+    Auth::logout();
+    $this->flushSession();
+    $other = passkeyTenantUser();
+    $second = new FakePasskeyAuthenticator;
+    $second->storeFor($other);
+
+    $response = passkeyHttpLogin($this, $second, $other->id)->assertOk();
+    expect(collect($response->headers->getCookies())->contains(fn ($c) => $c->getName() === $recaller))->toBeFalse();
+});
+
 it('geeft een inactieve gebruiker dezelfde melding als een fout wachtwoord', function () {
     $user = passkeyTenantUser(['is_active' => false]);
     $device = new FakePasskeyAuthenticator;
@@ -526,7 +552,7 @@ it('toont een nieuwe passkey op de aanmeldkaart van de beheerder', function () {
     ]);
     seedTenantPastOnboarding($tenant);
 
-    $alerts = app(\App\Actions\Auth\ListSecurityAlertsAction::class)->handle((int) $tenant->id);
+    $alerts = app(ListSecurityAlertsAction::class)->handle((int) $tenant->id);
     expect($alerts)->toHaveCount(1)->and($alerts[0]['device'])->toBe('Edge op Windows');
 
     Livewire::actingAs($admin)->test(Dashboard::class)
