@@ -15,10 +15,10 @@ use InvalidArgumentException;
 
 /**
  * Technieker (superuser) in Platform > Toestellen: deze camera hoort bij dat scherm.
- * De camera die er nu hangt, wordt losgekoppeld (zelfde Action als "Camera vervangen")
- * en de nieuwe wordt op MAC klaargezet. De volgende ping van het scherm vraagt dan
- * om een camera; alleen de camera met die MAC kan zich met het ticket inschrijven.
- * Bluetooth van het scherm gaat een minuut aan, zodat het meteen zoekt.
+ * Hangt ze al aan een ander scherm, dan wordt ze daar eerst losgekoppeld (sleutel weg).
+ * De camera die op het gekozen scherm hangt, wordt ook losgekoppeld, en de nieuwe
+ * wordt op MAC klaargezet. De volgende ping vraagt dan om een camera; alleen die MAC
+ * kan zich inschrijven. Bluetooth van het scherm gaat een minuut aan.
  */
 final class AssignBoxCameraToScreenAction
 {
@@ -53,16 +53,18 @@ final class AssignBoxCameraToScreenAction
         $column = $found['column'];
 
         $replaced = DB::transaction(function () use ($place, $column, $mac, $actorUserId) {
-            // Elders gekoppeld: daar eerst loskoppelen, anders weigert de inschrijving.
+            // Elders gekoppeld: die plek losmaken, anders weigert de inschrijving
+            // omdat de sleutel nog aan het vorige scherm hangt.
             $elsewhere = Camera::query()
                 ->withoutGlobalScopes()
-                ->where('device_hint', $mac)
+                ->whereIn('device_hint', HardwareMac::hintVariants($mac))
                 ->whereNotNull('paired_at')
                 ->whereNotNull('token_hash')
                 ->where(fn ($q) => $q->whereNull($column)->orWhere($column, '!=', $place->id))
-                ->exists();
-            if ($elsewhere) {
-                throw new InvalidArgumentException('assign_camera_elsewhere');
+                ->lockForUpdate()
+                ->get();
+            foreach ($elsewhere as $other) {
+                $this->unlink->handle($other, (int) $other->tenant_id, $actorUserId);
             }
 
             $existing = Camera::query()

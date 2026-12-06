@@ -22,6 +22,7 @@ use App\Actions\Ops\RequestCameraTestAction;
 use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Ops\ResolveHardwareDevicePlacementsAction;
 use App\Actions\Ops\ResolveScreenCameraPlacesAction;
+use App\Actions\Ops\UnlinkHardwareCameraAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
 use App\Actions\Ops\UpdateHardwareDeviceAction;
 use App\Actions\Ota\ResolveFirmwareNowAction;
@@ -169,6 +170,8 @@ class Devices extends Component
     public string $assignCameraId = '';
 
     public string $assignScreenId = '';
+
+    public ?int $unlinkDeviceId = null;
 
     public function mount(): void
     {
@@ -480,10 +483,48 @@ class Devices extends Component
         }
 
         $this->closeAssign();
+        $this->unlinkDeviceId = null;
         $this->flashMessage = __('ops.devices.assign_done', [
             'camera' => ListBoxCameraAssignOptionsAction::cameraName($camera->serial_number, $camera->mac),
             'place' => $result['label'],
         ]);
+        $this->flashType = 'success';
+    }
+
+    public function openUnlinkCamera(int $deviceId): void
+    {
+        $device = HardwareDevice::query()->findOrFail($deviceId);
+        $this->authorize('assignCamera', $device);
+        $this->unlinkDeviceId = $device->id;
+    }
+
+    public function closeUnlinkCamera(): void
+    {
+        $this->unlinkDeviceId = null;
+    }
+
+    public function unlinkCamera(UnlinkHardwareCameraAction $unlink): void
+    {
+        if ($this->unlinkDeviceId === null) {
+            return;
+        }
+
+        $device = HardwareDevice::query()->findOrFail($this->unlinkDeviceId);
+        $this->authorize('assignCamera', $device);
+
+        try {
+            $unlink->handle($device, (int) auth()->id());
+        } catch (InvalidArgumentException $e) {
+            $this->unlinkDeviceId = null;
+            $code = $e->getMessage();
+            $this->flashMessage = __(str_starts_with($code, 'unlink_camera_') ? 'ops.devices.'.$code : 'ops.devices.unlink_camera_none');
+            $this->flashType = 'error';
+
+            return;
+        }
+
+        $this->unlinkDeviceId = null;
+        $this->flashMessage = __('ops.devices.unlink_camera_done');
         $this->flashType = 'success';
     }
 
@@ -694,6 +735,7 @@ class Devices extends Component
         ResolveScreenCameraPlacesAction $screenPlaces,
         ListBoxCameraAssignOptionsAction $assignOptions,
         ResolveFirmwareNowAction $resolveNow,
+        UnlinkHardwareCameraAction $unlinkCameras,
     ) {
         $statusEnum = $this->status !== '' ? HardwareDeviceStatus::tryFrom($this->status) : null;
         $typeEnum = $this->type !== '' ? HardwareDeviceType::tryFrom($this->type) : null;
@@ -773,6 +815,7 @@ class Devices extends Component
             'updateNow' => $updateNow,
             'editSerial' => (string) ($editDevice?->serial_number ?? ''),
             'screenCameras' => $screenPlaces->handle($devices->getCollection()),
+            'unlinkableCameras' => $unlinkCameras->deviceIds($devices->getCollection()),
             'assign' => $assign,
             'placements' => $placements->handle($devices->getCollection()),
             'editCameraPull' => (string) ($editDevice?->card_pull ?? ''),

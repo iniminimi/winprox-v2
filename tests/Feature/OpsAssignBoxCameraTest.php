@@ -181,3 +181,127 @@ it('dezelfde camera opnieuw aan haar scherm koppelen laat ze opnieuw inschrijven
     expect($row)->not->toBeNull()
         ->and($row->isLinked())->toBeFalse();
 });
+
+it('ontkoppelt een camera van een prikklok zodat dezelfde camera aan een andere kan', function () {
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $pointA = displayPoint($tenant);
+    $tokenA = linkDisplay($pointA);
+    Tenancy::forget();
+    ClockPoint::query()->withoutGlobalScopes()->whereKey($pointA->id)
+        ->update(['display_device_hint' => '68:ee:8f:51:90:94']);
+
+    $key = cameraKeypair();
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $key['public'],
+    ], ['X-WinProx-Clock-Key' => $tokenA])->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $key['public'],
+        'signature' => cameraSign($key, 'winprox-enroll:'.$ticket),
+        'mac' => 'E0:72:A1:FB:4A:E4',
+    ])->assertOk();
+
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-MOVE',
+        'mac' => 'E072A1FB4AE4',
+    ]);
+    $pointB = displayPoint($tenant);
+    Tenancy::actAs($tenant->id);
+    $tokenB = linkDisplay($pointB);
+    Tenancy::forget();
+    ClockPoint::query()->withoutGlobalScopes()->whereKey($pointB->id)
+        ->update(['display_device_hint' => '68:ee:8f:51:90:95']);
+
+    $superuser = User::factory()->superuser()->create();
+    $admin = User::factory()->admin()->create();
+
+    Livewire::actingAs($admin)
+        ->test(Devices::class)
+        ->assertForbidden();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->assertSee(__('ops.devices.unlink_camera'))
+        ->call('openUnlinkCamera', $camera->id)
+        ->assertSee(__('ops.devices.unlink_camera_body'))
+        ->call('unlinkCamera')
+        ->assertSet('unlinkDeviceId', null);
+
+    $rowA = Camera::query()->withoutGlobalScopes()->where('clock_point_id', $pointA->id)->sole();
+    expect($rowA->isLinked())->toBeFalse()
+        ->and($rowA->key_fingerprint)->toBeNull()
+        ->and($rowA->clock_point_id)->toBe($pointA->id);
+
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $key['public'],
+    ], ['X-WinProx-Clock-Key' => $tokenB])->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $key['public'],
+        'signature' => cameraSign($key, 'winprox-enroll:'.$ticket),
+        'mac' => 'E0:72:A1:FB:4A:E4',
+    ])->assertOk();
+
+    expect(Camera::query()->withoutGlobalScopes()->where('clock_point_id', $pointB->id)->sole()->isLinked())->toBeTrue();
+});
+
+it('neemt bij koppelen aan een ander scherm de camera van het vorige scherm mee', function () {
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $pointA = displayPoint($tenant);
+    $tokenA = linkDisplay($pointA);
+    Tenancy::forget();
+    ClockPoint::query()->withoutGlobalScopes()->whereKey($pointA->id)
+        ->update(['display_device_hint' => '68:ee:8f:51:90:94']);
+
+    $key = cameraKeypair();
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $key['public'],
+    ], ['X-WinProx-Clock-Key' => $tokenA])->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $key['public'],
+        'signature' => cameraSign($key, 'winprox-enroll:'.$ticket),
+        'mac' => 'E0:72:A1:FB:4A:E4',
+    ])->assertOk();
+
+    HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay->value,
+        'serial_number' => 'SCR-A',
+        'mac' => '68EE8F519094',
+    ]);
+    $camera = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::Camera->value,
+        'serial_number' => 'CAM-MOVE',
+        'mac' => 'E072A1FB4AE4',
+    ]);
+    $pointB = displayPoint($tenant);
+    Tenancy::actAs($tenant->id);
+    $tokenB = linkDisplay($pointB);
+    Tenancy::forget();
+    ClockPoint::query()->withoutGlobalScopes()->whereKey($pointB->id)
+        ->update(['display_device_hint' => '68:ee:8f:51:90:95']);
+    $screenB = HardwareDevice::factory()->create([
+        'type' => HardwareDeviceType::ClockDisplay->value,
+        'serial_number' => 'SCR-B',
+        'mac' => '68EE8F519095',
+    ]);
+
+    $superuser = User::factory()->superuser()->create();
+    app(AssignBoxCameraToScreenAction::class)->handle($camera, $screenB, $superuser->id);
+
+    expect(Camera::query()->withoutGlobalScopes()->where('clock_point_id', $pointA->id)->sole()->key_fingerprint)->toBeNull();
+    expect(Camera::query()->withoutGlobalScopes()->where('clock_point_id', $pointB->id)->sole()->expected_mac)->toBe('E072A1FB4AE4');
+
+    $ticket = $this->postJson(route('api.v1.time.clock-displays.camera-ticket'), [
+        'public_key' => $key['public'],
+    ], ['X-WinProx-Clock-Key' => $tokenB])->assertOk()->json('ticket');
+    $this->postJson(route('api.v1.cameras.enroll'), [
+        'ticket' => $ticket,
+        'public_key' => $key['public'],
+        'signature' => cameraSign($key, 'winprox-enroll:'.$ticket),
+        'mac' => 'E0:72:A1:FB:4A:E4',
+    ])->assertOk();
+});

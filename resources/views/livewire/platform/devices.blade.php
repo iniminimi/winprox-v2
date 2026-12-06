@@ -182,6 +182,11 @@
                                         {{ __('ops.devices.assign_replace_camera') }}
                                     </button>
                                 @endif
+                                @if (! empty($unlinkableCameras[$device->id]))
+                                    <button type="button" class="btn btn--surface btn--sm" wire:click="openUnlinkCamera({{ $device->id }})">
+                                        {{ __('ops.devices.unlink_camera') }}
+                                    </button>
+                                @endif
                             @endcan
                             @php $now = $updateNow[$device->id] ?? null; @endphp
                             @if ($now !== null && $now['reason'] === null && $now['release'])
@@ -471,6 +476,24 @@
                     <button type="submit" class="btn btn--primary">{{ __('ops.devices.assign_confirm') }}</button>
                 </div>
             </form>
+        </x-wp-modal>
+    @endif
+
+    @if ($unlinkDeviceId !== null)
+        <x-wp-modal closeMethod="closeUnlinkCamera" aria-labelledby="ops-unlink-camera-title">
+            <div class="wp-card wp-modal-card wp-modal-card--form">
+                <div class="wp-modal-head wp-modal-head--bordered">
+                    <h2 id="ops-unlink-camera-title" class="wp-section-title">{{ __('ops.devices.unlink_camera_title') }}</h2>
+                    <x-wp-modal-close wire:click="closeUnlinkCamera" />
+                </div>
+                <div class="wp-modal-body">
+                    <p class="wp-muted">{{ __('ops.devices.unlink_camera_body') }}</p>
+                </div>
+                <div class="wp-modal-foot">
+                    <button type="button" class="btn btn--ghost" wire:click="closeUnlinkCamera">{{ __('common.button.cancel') }}</button>
+                    <button type="button" class="btn btn--primary" wire:click="unlinkCamera">{{ __('ops.devices.unlink_camera_confirm') }}</button>
+                </div>
+            </div>
         </x-wp-modal>
     @endif
 
