@@ -309,14 +309,14 @@
     },
     "security": {
         "title": "Acceso",
-        "phone_login": "Entrar con el teléfono",
-        "phone_login_hint": "La pantalla de acceso muestra entonces también un código. En el teléfono el ordenador se abre con huella o rostro. Correo y contraseña solo la primera vez.",
         "alert_hours": "Aviso si alguien entra en una franja horaria",
         "alert_hours_hint": "Por ejemplo de 22:00 a 06:00. El acceso no se bloquea. Solo los administradores ven el aviso en la pantalla de inicio.",
         "alert_start": "Desde",
         "alert_end": "Hasta",
         "save": "Guardar",
-        "time_invalid": "Use una hora como 22:00."
+        "time_invalid": "Use una hora como 22:00.",
+        "passkey_login": "Iniciar sesión con Windows Hello o Touch ID",
+        "passkey_login_hint": "Administradores y empleados podrán iniciar sesión en su propio dispositivo con la cara, la huella o el PIN, sin contraseña. La contraseña y el inicio de sesión con Microsoft siguen funcionando."
     },
     "passkeys": {
         "title": "Mis llaves de acceso",

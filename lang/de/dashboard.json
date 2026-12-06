@@ -274,8 +274,8 @@
         "empty": "Kein Ausführender mit verknüpftem Handy, PIN oder Passkey."
     },
     "security": {
-        "prompt_title": "Mit dem Telefon anmelden",
-        "prompt_body": "Sollen Administratoren und Mitarbeitende sich auch anmelden können, indem sie einen Code auf dem Anmeldebildschirm scannen und auf dem Telefon mit Fingerabdruck oder Gesicht bestätigen? E-Mail und Passwort bleiben möglich.",
+        "prompt_title": "Anmeldung mit Windows Hello oder Touch ID",
+        "prompt_body": "Sollen Administratoren und Mitarbeitende sich auf diesem Gerät auch mit Windows Hello, Touch ID oder Face ID anmelden können, ohne Passwort? Jede Person entscheidet selbst, ob sie es auf ihrem Gerät nutzt. Passwort und Anmeldung mit Microsoft bleiben möglich.",
         "prompt_yes": "Ja, einschalten",
         "prompt_no": "Nein, nicht jetzt",
         "alerts_heading": "Achtung bei Anmeldungen auf WinProx :tenant",

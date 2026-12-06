@@ -309,14 +309,14 @@
     },
     "security": {
         "title": "Accesso",
-        "phone_login": "Accesso con il telefono",
-        "phone_login_hint": "La schermata di accesso mostra allora anche un codice. Sul telefono il computer si apre con impronta o volto. E-mail e password solo la prima volta.",
         "alert_hours": "Avviso se qualcuno entra in una fascia oraria",
         "alert_hours_hint": "Per esempio dalle 22:00 alle 06:00. L'accesso non viene bloccato. Solo gli amministratori vedono l'avviso nella schermata iniziale.",
         "alert_start": "Dalle",
         "alert_end": "Alle",
         "save": "Salva",
-        "time_invalid": "Usa un orario come 22:00."
+        "time_invalid": "Usa un orario come 22:00.",
+        "passkey_login": "Accesso con Windows Hello o Touch ID",
+        "passkey_login_hint": "Amministratori e collaboratori potranno accedere sul proprio dispositivo con volto, impronta o PIN, senza password. Password e accesso con Microsoft restano possibili."
     },
     "passkeys": {
         "title": "Le mie passkey",

@@ -15,6 +15,7 @@ use App\Exceptions\Auth\PasskeyRegistrationFailedException;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\MyPasskeys;
 use App\Livewire\Auth\PasskeyOffer;
+use App\Livewire\Dashboard;
 use App\Livewire\Pages\Team;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
@@ -487,4 +488,26 @@ it('laat een beheerder de passkey van een collega intrekken, een medewerker niet
         ->and($log?->payload['device_label'] ?? null)->toBe('Edge op Windows');
 
     Tenancy::forget();
+});
+
+it('maakt bij de migratie alleen een nee leeg, laat een ja staan, en een nieuw nee blijft', function () {
+    $no = Tenant::factory()->create(['backoffice_phone_login_enabled' => false, 'backoffice_phone_login_decided_at' => now()->subWeek()]);
+    $yes = Tenant::factory()->create(['backoffice_phone_login_enabled' => true, 'backoffice_phone_login_decided_at' => now()->subWeek()]);
+
+    (require database_path('migrations/2026_12_06_110000_reask_backoffice_passkey_login.php'))->up();
+
+    expect($no->fresh()->backoffice_phone_login_decided_at)->toBeNull()
+        ->and($yes->fresh()->backoffice_phone_login_decided_at)->not->toBeNull()
+        ->and($yes->fresh()->backoffice_phone_login_enabled)->toBeTrue();
+
+    $admin = User::factory()->admin()->create(['tenant_id' => $no->id]);
+    seedTenantPastOnboarding($no);
+    Livewire::actingAs($admin)->test(Dashboard::class)
+        ->assertSee(__('dashboard.security.prompt_title'))
+        ->call('decidePhoneLogin', false);
+
+    expect($no->fresh()->backoffice_phone_login_decided_at)->not->toBeNull()
+        ->and($no->fresh()->backoffice_phone_login_enabled)->toBeFalse();
+    Livewire::actingAs($admin)->test(Dashboard::class)
+        ->assertDontSee(__('dashboard.security.prompt_title'));
 });

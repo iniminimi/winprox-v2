@@ -274,8 +274,8 @@
         "empty": "Aucun exécutant avec un GSM, un code PIN ou une clé d'accès liés."
     },
     "security": {
-        "prompt_title": "Connexion avec le téléphone",
-        "prompt_body": "Voulez-vous que les gestionnaires et les collaborateurs puissent aussi se connecter en scannant un code sur l'écran de connexion et en confirmant avec l'empreinte ou le visage sur le téléphone ? L'e-mail et le mot de passe restent possibles.",
+        "prompt_title": "Connexion avec Windows Hello ou Touch ID",
+        "prompt_body": "Voulez-vous que les gestionnaires et les collaborateurs puissent aussi se connecter sur cet appareil avec Windows Hello, Touch ID ou Face ID, sans mot de passe ? Chacun choisit de l'utiliser ou non sur son appareil. Le mot de passe et la connexion Microsoft restent possibles.",
         "prompt_yes": "Oui, activer",
         "prompt_no": "Non, pas maintenant",
         "alerts_heading": "Attention aux connexions sur WinProx :tenant",

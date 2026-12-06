@@ -6,7 +6,8 @@ use App\Models\Tenant;
 use App\Support\Audit\AuditRecorder;
 
 /**
- * De organisatie kiest of aanmelden met de telefoon aanstaat. Nee blijft onthouden.
+ * De organisatie kiest of aanmelden met Windows Hello / Touch ID (passkey) aanstaat.
+ * Nee blijft onthouden.
  */
 class DecideTenantPhoneLoginAction
 {

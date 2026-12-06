@@ -274,8 +274,8 @@
         "empty": "Ningún ejecutor con móvil, PIN o clave de acceso vinculados."
     },
     "security": {
-        "prompt_title": "Entrar con el teléfono",
-        "prompt_body": "¿Quiere que administradores y empleados también puedan entrar escaneando un código en la pantalla de acceso y confirmando con huella o rostro en el teléfono? El correo y la contraseña siguen funcionando.",
+        "prompt_title": "Iniciar sesión con Windows Hello o Touch ID",
+        "prompt_body": "¿Quiere que administradores y empleados también puedan iniciar sesión en este dispositivo con Windows Hello, Touch ID o Face ID, sin contraseña? Cada persona decide si lo usa en su dispositivo. La contraseña y el inicio de sesión con Microsoft siguen funcionando.",
         "prompt_yes": "Sí, activar",
         "prompt_no": "No, ahora no",
         "alerts_heading": "Atención en los accesos de WinProx :tenant",

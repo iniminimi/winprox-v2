@@ -309,7 +309,7 @@ it('zet aanmelden met de telefoon aan en uit bij de organisatie', function () {
 
     Livewire::actingAs($admin)
         ->test(Settings::class)
-        ->assertSee(__('settings.security.phone_login'))
+        ->assertSee(__('settings.security.passkey_login'))
         ->set('backofficePhoneLogin', true);
 
     expect($tenant->fresh()->backoffice_phone_login_enabled)->toBeTrue()

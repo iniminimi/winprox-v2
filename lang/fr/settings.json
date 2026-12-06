@@ -309,14 +309,14 @@
     },
     "security": {
         "title": "Connexion",
-        "phone_login": "Connexion avec le téléphone",
-        "phone_login_hint": "L'écran de connexion montre alors aussi un code. Sur le téléphone, l'ordinateur s'ouvre avec l'empreinte ou le visage. L'e-mail et le mot de passe ne servent que la première fois.",
         "alert_hours": "Signaler une connexion dans une plage horaire",
         "alert_hours_hint": "Par exemple de 22:00 à 06:00. La connexion n'est pas bloquée. Seuls les gestionnaires voient le signal sur l'écran d'accueil.",
         "alert_start": "De",
         "alert_end": "À",
         "save": "Enregistrer",
-        "time_invalid": "Utilisez une heure comme 22:00."
+        "time_invalid": "Utilisez une heure comme 22:00.",
+        "passkey_login": "Connexion avec Windows Hello ou Touch ID",
+        "passkey_login_hint": "Les gestionnaires et les collaborateurs peuvent alors se connecter sur leur propre appareil avec le visage, l'empreinte ou le code PIN, sans mot de passe. Le mot de passe et la connexion Microsoft restent possibles."
     },
     "passkeys": {
         "title": "Mes clés d'accès",
