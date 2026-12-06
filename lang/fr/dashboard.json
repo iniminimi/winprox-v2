@@ -283,9 +283,8 @@
         "alerts_title": "Connexion",
         "outside_hours": ":name s'est connecté à :time, en dehors des heures choisies.",
         "throttled": "Trop de tentatives échouées pour :name à :time.",
-        "phone_registered": ":name a lié un téléphone (:device) à :time.",
-        "phone_registered_revoked": ":name a lié un téléphone (:device) à :time. :revoked a été retiré.",
-        "session_burst": ":name a eu :count nouvelles connexions rapprochées, la dernière à :time."
+        "session_burst": ":name a eu :count nouvelles connexions rapprochées, la dernière à :time.",
+        "passkey_registered": ":name a ajouté une nouvelle clé d'accès à :time (:device)."
     },
     "passkey_offer": {
         "title": "Se connecter désormais avec Windows Hello ou Touch ID sur cet appareil ?",

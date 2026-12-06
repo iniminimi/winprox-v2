@@ -511,3 +511,25 @@ it('maakt bij de migratie alleen een nee leeg, laat een ja staan, en een nieuw n
     Livewire::actingAs($admin)->test(Dashboard::class)
         ->assertDontSee(__('dashboard.security.prompt_title'));
 });
+
+it('toont een nieuwe passkey op de aanmeldkaart van de beheerder', function () {
+    $tenant = Tenant::factory()->create(['backoffice_phone_login_enabled' => true, 'backoffice_phone_login_decided_at' => now()]);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $user = User::factory()->employee()->create(['tenant_id' => $tenant->id, 'name' => 'Lien Nieuw']);
+    AuditLog::query()->create([
+        'tenant_id' => $tenant->id,
+        'user_id' => $user->id,
+        'action' => 'auth.passkey_registered',
+        'model_type' => User::class,
+        'model_id' => $user->id,
+        'payload' => ['user_name' => 'Lien Nieuw', 'device_label' => 'Edge op Windows'],
+    ]);
+    seedTenantPastOnboarding($tenant);
+
+    $alerts = app(\App\Actions\Auth\ListSecurityAlertsAction::class)->handle((int) $tenant->id);
+    expect($alerts)->toHaveCount(1)->and($alerts[0]['device'])->toBe('Edge op Windows');
+
+    Livewire::actingAs($admin)->test(Dashboard::class)
+        ->assertSee('Lien Nieuw')
+        ->assertSee('Edge op Windows');
+});

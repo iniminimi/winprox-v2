@@ -283,9 +283,8 @@
         "alerts_title": "Accesso",
         "outside_hours": ":name è entrato alle :time, fuori dall'orario impostato.",
         "throttled": "Troppi tentativi falliti per :name alle :time.",
-        "phone_registered": ":name ha collegato un telefono (:device) alle :time.",
-        "phone_registered_revoked": ":name ha collegato un telefono (:device) alle :time. È stato ritirato :revoked.",
-        "session_burst": ":name ha avuto :count nuovi accessi ravvicinati, l'ultimo alle :time."
+        "session_burst": ":name ha avuto :count nuovi accessi ravvicinati, l'ultimo alle :time.",
+        "passkey_registered": ":name ha aggiunto una nuova passkey alle :time (:device)."
     },
     "passkey_offer": {
         "title": "D'ora in poi accedere con Windows Hello o Touch ID su questo dispositivo?",

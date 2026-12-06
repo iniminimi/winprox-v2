@@ -283,9 +283,8 @@
         "alerts_title": "Aanmelden",
         "outside_hours": ":name meldde zich aan om :time, buiten de ingestelde uren.",
         "throttled": "Te veel mislukte pogingen voor :name om :time.",
-        "phone_registered": ":name koppelde om :time een telefoon (:device).",
-        "phone_registered_revoked": ":name koppelde om :time een telefoon (:device). Daarbij verviel :revoked.",
-        "session_burst": ":name had :count nieuwe aanmeldingen kort na elkaar, laatst om :time."
+        "session_burst": ":name had :count nieuwe aanmeldingen kort na elkaar, laatst om :time.",
+        "passkey_registered": ":name voegde om :time een nieuwe passkey toe (:device)."
     },
     "passkey_offer": {
         "title": "Voortaan aanmelden met Windows Hello of Touch ID op dit toestel?",

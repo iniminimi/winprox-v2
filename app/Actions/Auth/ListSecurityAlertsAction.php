@@ -5,9 +5,10 @@ namespace App\Actions\Auth;
 use App\Models\AuditLog;
 
 /**
- * Recente aanmeldalarmen voor de kaart op het beginscherm.
+ * Recente aanmeldalarmen voor de kaart op het beginscherm. Een nieuwe passkey telt mee;
+ * oude auth.phone_registered-regels (telefoon-QR) tellen nog mee tot ze verouderen.
  *
- * @return list<array{action: string, at: \Carbon\CarbonInterface, user_name: string, device: string, revoked: string, count: int}>
+ * @return list<array{action: string, at: \Carbon\CarbonInterface, user_name: string, device: string, count: int}>
  */
 class ListSecurityAlertsAction
 {
@@ -18,6 +19,7 @@ class ListSecurityAlertsAction
             ->whereIn('action', [
                 'auth.login_outside_hours',
                 'auth.login_throttled',
+                'auth.passkey_registered',
                 'auth.phone_registered',
                 'auth.session_burst',
             ])
@@ -33,7 +35,6 @@ class ListSecurityAlertsAction
                     'at' => $log->created_at ?? now(),
                     'user_name' => (string) ($payload['user_name'] ?? ''),
                     'device' => (string) ($payload['device_label'] ?? ''),
-                    'revoked' => (string) ($payload['revoked_device_label'] ?? ''),
                     'count' => (int) ($payload['count'] ?? 0),
                 ];
             })

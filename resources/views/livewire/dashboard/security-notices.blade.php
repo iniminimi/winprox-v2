@@ -25,12 +25,8 @@
                         {{ __('dashboard.security.outside_hours', ['name' => $alert['user_name'], 'time' => $alert['at']->timezone('Europe/Brussels')->format('d-m-Y H:i')]) }}
                     @elseif ($alert['action'] === 'auth.login_throttled')
                         {{ __('dashboard.security.throttled', ['name' => $alert['user_name'], 'time' => $alert['at']->timezone('Europe/Brussels')->format('d-m-Y H:i')]) }}
-                    @elseif ($alert['action'] === 'auth.phone_registered')
-                        @if ($alert['revoked'] !== '')
-                            {{ __('dashboard.security.phone_registered_revoked', ['name' => $alert['user_name'], 'device' => $alert['device'], 'revoked' => $alert['revoked'], 'time' => $alert['at']->timezone('Europe/Brussels')->format('d-m-Y H:i')]) }}
-                        @else
-                            {{ __('dashboard.security.phone_registered', ['name' => $alert['user_name'], 'device' => $alert['device'], 'time' => $alert['at']->timezone('Europe/Brussels')->format('d-m-Y H:i')]) }}
-                        @endif
+                    @elseif (in_array($alert['action'], ['auth.passkey_registered', 'auth.phone_registered'], true))
+                        {{ __('dashboard.security.passkey_registered', ['name' => $alert['user_name'], 'device' => $alert['device'], 'time' => $alert['at']->timezone('Europe/Brussels')->format('d-m-Y H:i')]) }}
                     @elseif ($alert['action'] === 'auth.session_burst')
                         {{ __('dashboard.security.session_burst', ['name' => $alert['user_name'], 'count' => $alert['count'], 'time' => $alert['at']->timezone('Europe/Brussels')->format('d-m-Y H:i')]) }}
                     @endif

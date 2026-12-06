@@ -283,9 +283,8 @@
         "alerts_title": "Sign-in",
         "outside_hours": ":name signed in at :time, outside the hours you set.",
         "throttled": "Too many failed attempts for :name at :time.",
-        "phone_registered": ":name linked a phone (:device) at :time.",
-        "phone_registered_revoked": ":name linked a phone (:device) at :time. :revoked was removed.",
-        "session_burst": ":name had :count new sign-ins close together, the last at :time."
+        "session_burst": ":name had :count new sign-ins close together, the last at :time.",
+        "passkey_registered": ":name added a new passkey at :time (:device)."
     },
     "passkey_offer": {
         "title": "Sign in with Windows Hello or Touch ID on this device from now on?",
