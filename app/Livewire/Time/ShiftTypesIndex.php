@@ -51,6 +51,8 @@ class ShiftTypesIndex extends Component
 
     public string $typeGlideOutEnd = '';
 
+    public bool $typeGlide = false;
+
     public string $typeColor = 'none';
     public string $typeKind = 'work';
 
@@ -103,6 +105,7 @@ class ShiftTypesIndex extends Component
         $this->typeGlideBreakEnd = ShiftType::formatTime($type->glide_break_end);
         $this->typeGlideOutStart = ShiftType::formatTime($type->glide_out_start);
         $this->typeGlideOutEnd = ShiftType::formatTime($type->glide_out_end);
+        $this->typeGlide = $type->hasGlide();
         $this->typeColor = $type->color->value;
         $this->typeKind = $type->kind->value;
         $this->typeReplacementPool = (bool) $type->is_replacement_pool;
@@ -132,6 +135,26 @@ class ShiftTypesIndex extends Component
         $this->showOrgConfirm = false;
     }
 
+    public function updatedTypeGlide(bool $on): void
+    {
+        if (! $on) {
+            $this->clearGlideFields();
+
+            return;
+        }
+
+        if (! $this->glideFieldsBlank()) {
+            return;
+        }
+
+        $this->typeGlideInStart = '07:30';
+        $this->typeGlideInEnd = '09:00';
+        $this->typeGlideBreakStart = '11:30';
+        $this->typeGlideBreakEnd = '14:00';
+        $this->typeGlideOutStart = '16:00';
+        $this->typeGlideOutEnd = '18:00';
+    }
+
     public function confirmSave(SaveShiftTypeAction $save): void
     {
         $validated = $this->validatedType();
@@ -143,6 +166,7 @@ class ShiftTypesIndex extends Component
 
         $color = ShiftTypeColor::from($validated['typeColor']);
         $kind = ShiftTypeKind::from($validated['typeKind']);
+        $glide = $kind->isWork() && $this->typeGlide;
 
         try {
             if ($this->editingTypeId) {
@@ -160,12 +184,12 @@ class ShiftTypesIndex extends Component
                         isActive: $type->is_active,
                         kind: $kind,
                         isReplacementPool: $kind->allowsReplacementPool() ? $this->typeReplacementPool : false,
-                        glideInStart: $kind->isWork() ? $validated['typeGlideInStart'] : null,
-                        glideInEnd: $kind->isWork() ? $validated['typeGlideInEnd'] : null,
-                        glideBreakStart: $kind->isWork() ? $validated['typeGlideBreakStart'] : null,
-                        glideBreakEnd: $kind->isWork() ? $validated['typeGlideBreakEnd'] : null,
-                        glideOutStart: $kind->isWork() ? $validated['typeGlideOutStart'] : null,
-                        glideOutEnd: $kind->isWork() ? $validated['typeGlideOutEnd'] : null,
+                        glideInStart: $glide ? $validated['typeGlideInStart'] : null,
+                        glideInEnd: $glide ? $validated['typeGlideInEnd'] : null,
+                        glideBreakStart: $glide ? $validated['typeGlideBreakStart'] : null,
+                        glideBreakEnd: $glide ? $validated['typeGlideBreakEnd'] : null,
+                        glideOutStart: $glide ? $validated['typeGlideOutStart'] : null,
+                        glideOutEnd: $glide ? $validated['typeGlideOutEnd'] : null,
                     ),
                     auth()->id(),
                     $type->id,
@@ -184,12 +208,12 @@ class ShiftTypesIndex extends Component
                         isActive: true,
                         kind: $kind,
                         isReplacementPool: $kind->allowsReplacementPool() ? $this->typeReplacementPool : false,
-                        glideInStart: $kind->isWork() ? $validated['typeGlideInStart'] : null,
-                        glideInEnd: $kind->isWork() ? $validated['typeGlideInEnd'] : null,
-                        glideBreakStart: $kind->isWork() ? $validated['typeGlideBreakStart'] : null,
-                        glideBreakEnd: $kind->isWork() ? $validated['typeGlideBreakEnd'] : null,
-                        glideOutStart: $kind->isWork() ? $validated['typeGlideOutStart'] : null,
-                        glideOutEnd: $kind->isWork() ? $validated['typeGlideOutEnd'] : null,
+                        glideInStart: $glide ? $validated['typeGlideInStart'] : null,
+                        glideInEnd: $glide ? $validated['typeGlideInEnd'] : null,
+                        glideBreakStart: $glide ? $validated['typeGlideBreakStart'] : null,
+                        glideBreakEnd: $glide ? $validated['typeGlideBreakEnd'] : null,
+                        glideOutStart: $glide ? $validated['typeGlideOutStart'] : null,
+                        glideOutEnd: $glide ? $validated['typeGlideOutEnd'] : null,
                     ),
                     auth()->id(),
                 );
@@ -226,12 +250,14 @@ class ShiftTypesIndex extends Component
             $fieldRules['typeStart'] = $rules['start_time'];
             $fieldRules['typeEnd'] = $rules['end_time'];
             $fieldRules['typeBreak'] = $rules['break_minutes'];
-            $fieldRules['typeGlideInStart'] = $rules['glide_in_start'];
-            $fieldRules['typeGlideInEnd'] = $rules['glide_in_end'];
-            $fieldRules['typeGlideBreakStart'] = $rules['glide_break_start'];
-            $fieldRules['typeGlideBreakEnd'] = $rules['glide_break_end'];
-            $fieldRules['typeGlideOutStart'] = $rules['glide_out_start'];
-            $fieldRules['typeGlideOutEnd'] = $rules['glide_out_end'];
+            if ($this->typeGlide) {
+                $fieldRules['typeGlideInStart'] = $rules['glide_in_start'];
+                $fieldRules['typeGlideInEnd'] = $rules['glide_in_end'];
+                $fieldRules['typeGlideBreakStart'] = $rules['glide_break_start'];
+                $fieldRules['typeGlideBreakEnd'] = $rules['glide_break_end'];
+                $fieldRules['typeGlideOutStart'] = $rules['glide_out_start'];
+                $fieldRules['typeGlideOutEnd'] = $rules['glide_out_end'];
+            }
         }
 
         try {
@@ -282,15 +308,39 @@ class ShiftTypesIndex extends Component
         $this->typeStart = '07:00';
         $this->typeEnd = '15:00';
         $this->typeBreak = 0;
+        $this->clearGlideFields();
+        $this->typeGlide = false;
+        $this->typeColor = ShiftTypeColor::default()->value;
+        $this->typeKind = ShiftTypeKind::Work->value;
+        $this->typeReplacementPool = false;
+        $this->resetErrorBag();
+    }
+
+    private function glideFieldsBlank(): bool
+    {
+        foreach ([
+            $this->typeGlideInStart,
+            $this->typeGlideInEnd,
+            $this->typeGlideBreakStart,
+            $this->typeGlideBreakEnd,
+            $this->typeGlideOutStart,
+            $this->typeGlideOutEnd,
+        ] as $value) {
+            if (trim($value) !== '') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function clearGlideFields(): void
+    {
         $this->typeGlideInStart = '';
         $this->typeGlideInEnd = '';
         $this->typeGlideBreakStart = '';
         $this->typeGlideBreakEnd = '';
         $this->typeGlideOutStart = '';
         $this->typeGlideOutEnd = '';
-        $this->typeColor = ShiftTypeColor::default()->value;
-        $this->typeKind = ShiftTypeKind::Work->value;
-        $this->typeReplacementPool = false;
-        $this->resetErrorBag();
     }
 }

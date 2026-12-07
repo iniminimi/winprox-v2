@@ -1274,6 +1274,7 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   Codelegende (werk / afwezigheid / groepen) via knop **Legende** (modal naast Publiceren).
   Ongeldige cellen: rode rand.
   Een werktype kan drie glijvensters hebben (inklokken, pauze, uitklokken), alle zes tijden of geen.
+  Op het formulier zet u Glijdende uren aan; de zes tijden staan dan op 07:30–09:00, 11:30–14:00 en 16:00–18:00.
   Leeg = vaste uren, met de marge van 15 minuten. Gevuld: een prik is in orde op elke minuut
   binnen het venster, erbuiten een afwijking, zonder die marge erbovenop. Begin, einde en
   pauze blijven de geplande minuten. De geklokte minuten en het overurensaldo blijven de

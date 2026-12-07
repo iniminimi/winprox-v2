@@ -123,7 +123,7 @@
                 "items": [
                     "Choisissez d’abord une équipe ou un site. Sans ce choix, le planning ne se charge pas.",
                     "Vue semaine ou mois. Plusieurs services le même jour, en code ou en bloc libre, par exemple 07:00–15:00. Une note par service est possible, ainsi qu’un groupe ou une unité sur le service.",
-                    "Un type de travail peut avoir des plages glissantes pour l’entrée, la pause et la sortie. Début, fin et pause restent la durée planifiée. Un pointage hors plage est un écart et reste enregistré ainsi. Ce jour a un seul bloc de travail ; un autre jour peut avoir des heures fixes.",
+                    "Un type de travail peut avoir des plages glissantes pour l’entrée, la pause et la sortie. Activez Heures glissantes : les plages sont déjà remplies. Début, fin et pause restent la durée planifiée. Un pointage hors plage est un écart et reste enregistré ainsi. Ce jour a un seul bloc de travail ; un autre jour peut avoir des heures fixes.",
                     "Vous copiez une semaine vers 26 semaines d’affilée au maximum. WinProx saute les jours qui ont déjà des services ou des absences. Les notes ne suivent pas.",
                     "WinProx demande d’abord d’enregistrer les changements non sauvés si vous quittez la page ou changez de semaine ou de mois.",
                     "Chercher un remplaçant : WinProx propose les exécutants qui ont ce jour-là un type de service du vivier de remplacement. Le bloc d’origine devient une absence et le remplaçant reçoit le même créneau.",

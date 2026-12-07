@@ -123,7 +123,7 @@
                 "items": [
                     "Scegliete prima un team o una sede. Senza quella scelta i turni non si caricano.",
                     "Vista settimana o mese. Più turni nello stesso giorno, come codice o come blocco libero, per esempio 07:00–15:00. Si può aggiungere una nota per turno, e anche un gruppo o un’unità sul turno.",
-                    "Un tipo di lavoro può avere fasce flessibili per entrata, pausa e uscita. Inizio, fine e pausa restano la durata pianificata. Una timbratura fuori fascia è uno scostamento e resta registrata così. Quel giorno ha un solo blocco di lavoro; un altro giorno può avere orari fissi.",
+                    "Un tipo di lavoro può avere fasce flessibili per entrata, pausa e uscita. Attivate Orario flessibile: le fasce sono già compilate. Inizio, fine e pausa restano la durata pianificata. Una timbratura fuori fascia è uno scostamento e resta registrata così. Quel giorno ha un solo blocco di lavoro; un altro giorno può avere orari fissi.",
                     "Si copia una settimana su al massimo 26 settimane di fila. WinProx salta i giorni che hanno già turni o assenze. Le note non vengono copiate.",
                     "WinProx chiede di salvare prima le modifiche non salvate se uscite dalla pagina o cambiate settimana o mese.",
                     "Cercare un sostituto: WinProx propone esecutori che quel giorno hanno un tipo di turno del pool di sostituzione. Il blocco originale diventa un’assenza e il sostituto riceve la stessa fascia.",

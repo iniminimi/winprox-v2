@@ -15,13 +15,16 @@ use App\Enums\PortalRosterClockAlert;
 use App\Enums\RosterAttendanceStatus;
 use App\Enums\ShiftTypeColor;
 use App\Exceptions\RosterValidationException;
+use App\Livewire\Time\ShiftTypesIndex;
 use App\Models\ClockPoint;
 use App\Models\PlannedShift;
+use App\Models\ShiftType;
 use App\Models\WorkBreak;
 use App\Models\WorkShift;
 use App\Support\Tenancy;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Livewire\Livewire;
 
 afterEach(function () {
     Carbon::setTestNow();
@@ -253,4 +256,46 @@ it('markeert op het portaal pas te laat als het inklokvenster voorbij is', funct
 
     $after = $alerts->handle($worker, (int) $tenant->id, [$date], Carbon::parse('2026-09-15 09:00:00'));
     expect($after[$date][0])->toBe(PortalRosterClockAlert::Absent);
+});
+
+it('vult de glijvensters zodra Glijdende uren aanstaat', function () {
+    [$tenant, $admin] = scheduleTenant();
+
+    Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openCreate')
+        ->assertDontSee('id="type-glide-in-start"', false)
+        ->set('typeGlide', true)
+        ->assertSet('typeGlideInStart', '07:30')
+        ->assertSet('typeGlideInEnd', '09:00')
+        ->assertSet('typeGlideBreakStart', '11:30')
+        ->assertSet('typeGlideBreakEnd', '14:00')
+        ->assertSet('typeGlideOutStart', '16:00')
+        ->assertSet('typeGlideOutEnd', '18:00')
+        ->assertSee('wp-input--time', false)
+        ->set('typeCode', 'G')
+        ->set('typeLabel', 'Glijdag')
+        ->set('typeStart', '08:00')
+        ->set('typeEnd', '16:30')
+        ->set('typeBreak', 30)
+        ->call('save')
+        ->call('confirmSave')
+        ->assertHasNoErrors();
+
+    $type = ShiftType::query()->where('tenant_id', $tenant->id)->where('code', 'G')->first();
+    expect($type->glide_in_start)->toBe('07:30')
+        ->and($type->glide_out_end)->toBe('18:00');
+
+    Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openEdit', $type->id)
+        ->assertSet('typeGlide', true)
+        ->assertSet('typeGlideInStart', '07:30')
+        ->set('typeGlide', false)
+        ->assertSet('typeGlideInStart', '')
+        ->call('save')
+        ->call('confirmSave')
+        ->assertHasNoErrors();
+
+    expect($type->fresh()->glide_in_start)->toBeNull();
 });

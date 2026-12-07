@@ -2376,7 +2376,7 @@
                 },
                 {
                     "label": "Plages glissantes",
-                    "text": "Pour un type de travail vous pouvez remplir trois plages : entrée, pause et sortie. Chaque plage est un de–à.<br><br>L’heure de début, l’heure de fin et les minutes de pause restent la durée planifiée de ce jour. Les plages disent seulement quand un pointage est en ordre.<br><br>Un pointage dans la plage est en ordre. Un pointage avant ou après est un écart. WinProx ne modifie pas ce pointage. Le temps pointé et le solde d’heures supplémentaires continuent d’utiliser les pointages réels.<br><br>Laissez les plages vides pour des heures fixes. Un jour avec plages a un seul bloc de travail. Un autre jour peut être un type fixe."
+                    "text": "Activez <strong>Heures glissantes</strong> pour un type de travail. Trois plages apparaissent alors : entrée, pause et sortie. Elles sont déjà remplies (07:30–09:00, 11:30–14:00 et 16:00–18:00). Adaptez-les si vous voulez.<br><br>L’heure de début, l’heure de fin et les minutes de pause restent la durée planifiée de ce jour. Le début et la fin doivent tomber dans les plages d’entrée et de sortie. Les plages disent seulement quand un pointage est en ordre.<br><br>Un pointage dans la plage est en ordre. Un pointage avant ou après est un écart. WinProx ne modifie pas ce pointage. Le temps pointé et le solde d’heures supplémentaires continuent d’utiliser les pointages réels.<br><br>Désactivez les heures glissantes pour des heures fixes. Un jour avec plages a un seul bloc de travail. Un autre jour peut être un type fixe."
                 },
                 {
                     "label": "Catégorie : travail",

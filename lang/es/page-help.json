@@ -2376,7 +2376,7 @@
                 },
                 {
                     "label": "Franjas flexibles",
-                    "text": "En un tipo de trabajo puede rellenar tres franjas: entrada, pausa y salida. Cada franja es un desde–hasta.<br><br>La hora de inicio, la de fin y los minutos de pausa siguen siendo la duración planificada de ese día. Las franjas solo dicen cuándo un fichaje está en orden.<br><br>Un fichaje dentro de la franja está en orden. Un fichaje antes o después es una desviación. WinProx no ajusta ese fichaje. El tiempo fichado y el saldo de horas extra siguen usando los fichajes reales.<br><br>Deje las franjas vacías para horas fijas. En un día con franjas planifica un solo bloque de trabajo. Otro día puede ser un tipo fijo."
+                    "text": "Active <strong>Horario flexible</strong> en un tipo de trabajo. Aparecen tres franjas: entrada, pausa y salida. Ya están rellenas (07:30–09:00, 11:30–14:00 y 16:00–18:00). Cámbielas si quiere.<br><br>La hora de inicio, la de fin y los minutos de pausa siguen siendo la duración planificada de ese día. El inicio y el fin deben caer en las franjas de entrada y de salida. Las franjas solo dicen cuándo un fichaje está en orden.<br><br>Un fichaje dentro de la franja está en orden. Un fichaje antes o después es una desviación. WinProx no ajusta ese fichaje. El tiempo fichado y el saldo de horas extra siguen usando los fichajes reales.<br><br>Desactive el horario flexible para horas fijas. En un día con franjas planifica un solo bloque de trabajo. Otro día puede ser un tipo fijo."
                 },
                 {
                     "label": "Tipo: vacaciones, compensatorio o baja",

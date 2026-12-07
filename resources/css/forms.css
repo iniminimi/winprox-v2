@@ -154,6 +154,18 @@
     flex: 0 0 auto;
 }
 
+/* Uurvak (uu:mm): niet breder dan het uur zelf. */
+.wp-input--time {
+    box-sizing: border-box;
+    width: 5.25rem;
+    max-width: 5.25rem;
+    min-width: 0;
+    flex: 0 0 auto;
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+    text-align: center;
+}
+
 .wp-input::placeholder,
 .wp-textarea::placeholder {
     color: var(--wp-text-muted);

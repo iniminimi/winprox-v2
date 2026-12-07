@@ -123,7 +123,7 @@
                 "items": [
                     "Wählen Sie zuerst ein Team oder einen Standort. Ohne diese Wahl lädt der Dienstplan nicht.",
                     "Wochen- oder Monatsansicht. Mehrere Schichten an einem Tag, als Code oder als freier Block, zum Beispiel 07:00–15:00. Eine Notiz pro Schicht ist möglich, und auch eine Gruppe oder Unit an der Schicht.",
-                    "Ein Arbeitstyp kann Gleitfenster für Kommen, Pause und Gehen haben. Beginn, Ende und Pause bleiben die geplante Dauer. Ein Stempel außerhalb des Fensters ist eine Abweichung und bleibt so erfasst. An so einem Tag steht ein Arbeitsblock; ein anderer Tag kann feste Zeiten haben.",
+                    "Ein Arbeitstyp kann Gleitfenster für Kommen, Pause und Gehen haben. Schalten Sie Gleitzeit ein; die Fenster sind dann schon ausgefüllt. Beginn, Ende und Pause bleiben die geplante Dauer. Ein Stempel außerhalb des Fensters ist eine Abweichung und bleibt so erfasst. An so einem Tag steht ein Arbeitsblock; ein anderer Tag kann feste Zeiten haben.",
                     "Sie kopieren eine Woche auf höchstens 26 aufeinanderfolgende Wochen. WinProx überspringt Tage, die schon Schichten oder Abwesenheiten haben. Notizen gehen nicht mit.",
                     "WinProx bittet zuerst, nicht gespeicherte Änderungen zu sichern, wenn Sie die Seite verlassen oder Woche oder Monat wechseln.",
                     "Ersatz suchen: WinProx schlägt Ausführende vor, die an dem Tag einen Schichttyp aus dem Vertretungspool haben. Der ursprüngliche Block wird eine Abwesenheit und die Vertretung bekommt dasselbe Zeitfenster.",

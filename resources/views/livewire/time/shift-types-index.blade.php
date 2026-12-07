@@ -82,55 +82,61 @@
                     @error('typeKind') <p class="wp-error">{{ $message }}</p> @enderror
                 </div>
                 @if ($typeKind === \App\Enums\ShiftTypeKind::Work->value)
-                <div class="wp-measure-field-range">
+                <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-start">{{ __('time.schedule.types.start') }}</label>
-                        <input id="type-start" class="wp-input" wire:model="typeStart" placeholder="07:00">
+                        <input id="type-start" class="wp-input wp-input--time" wire:model="typeStart" placeholder="07:00">
                         @error('typeStart') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
                     <div class="wp-field">
                         <label class="wp-label" for="type-end">{{ __('time.schedule.types.end') }}</label>
-                        <input id="type-end" class="wp-input" wire:model="typeEnd" placeholder="15:00">
+                        <input id="type-end" class="wp-input wp-input--time" wire:model="typeEnd" placeholder="15:00">
                         @error('typeEnd') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
                 </div>
                 <div class="wp-field">
                     <label class="wp-label" for="type-break">{{ __('time.schedule.types.break') }}</label>
-                    <input id="type-break" type="number" min="0" max="720" class="wp-input" wire:model="typeBreak">
+                    <input id="type-break" type="number" min="0" max="720" class="wp-input wp-input--time" wire:model="typeBreak">
                     @error('typeBreak') <p class="wp-error">{{ $message }}</p> @enderror
                 </div>
+                <label class="wp-check wp-check--boxed">
+                    <input type="checkbox" wire:model.live="typeGlide">
+                    <span>{{ __('time.schedule.types.glide_toggle') }}</span>
+                </label>
+                @if ($typeGlide)
                 <p class="wp-hint">{{ __('time.schedule.types.glide_hint') }}</p>
-                <div class="wp-measure-field-range">
+                <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-in-start">{{ __('time.schedule.types.glide_in') }}</label>
-                        <input id="type-glide-in-start" class="wp-input" wire:model="typeGlideInStart" placeholder="07:30">
+                        <input id="type-glide-in-start" class="wp-input wp-input--time" wire:model="typeGlideInStart" placeholder="07:30">
                     </div>
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-in-end">{{ __('time.schedule.types.glide_until') }}</label>
-                        <input id="type-glide-in-end" class="wp-input" wire:model="typeGlideInEnd" placeholder="09:00">
+                        <input id="type-glide-in-end" class="wp-input wp-input--time" wire:model="typeGlideInEnd" placeholder="09:00">
                     </div>
                 </div>
-                <div class="wp-measure-field-range">
+                <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-break-start">{{ __('time.schedule.types.glide_break') }}</label>
-                        <input id="type-glide-break-start" class="wp-input" wire:model="typeGlideBreakStart" placeholder="11:30">
+                        <input id="type-glide-break-start" class="wp-input wp-input--time" wire:model="typeGlideBreakStart" placeholder="11:30">
                     </div>
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-break-end">{{ __('time.schedule.types.glide_until') }}</label>
-                        <input id="type-glide-break-end" class="wp-input" wire:model="typeGlideBreakEnd" placeholder="14:00">
+                        <input id="type-glide-break-end" class="wp-input wp-input--time" wire:model="typeGlideBreakEnd" placeholder="14:00">
                     </div>
                 </div>
-                <div class="wp-measure-field-range">
+                <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-out-start">{{ __('time.schedule.types.glide_out') }}</label>
-                        <input id="type-glide-out-start" class="wp-input" wire:model="typeGlideOutStart" placeholder="16:00">
+                        <input id="type-glide-out-start" class="wp-input wp-input--time" wire:model="typeGlideOutStart" placeholder="16:00">
                     </div>
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-out-end">{{ __('time.schedule.types.glide_until') }}</label>
-                        <input id="type-glide-out-end" class="wp-input" wire:model="typeGlideOutEnd" placeholder="18:00">
+                        <input id="type-glide-out-end" class="wp-input wp-input--time" wire:model="typeGlideOutEnd" placeholder="18:00">
                     </div>
                 </div>
                 @error('typeGlideInStart') <p class="wp-error">{{ $message }}</p> @enderror
+                @endif
                 @endif
                 @if (\App\Enums\ShiftTypeKind::tryFrom($typeKind)?->allowsReplacementPool())
                     <label class="wp-check wp-check--boxed">
