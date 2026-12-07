@@ -10,7 +10,10 @@ namespace App\Support\Ops;
  * Staat er een flash.json naast firmware.bin, dan gelden die adressen, bv.
  * {"bootloader": "0x0", "partitions": "0x8000", "boot_app0": "0x10000", "firmware": "0x20000"}
  * (OTA-tabel). Zonder flash.json: de oude indeling (bootloader 0x0, partities
- * 0x8000, firmware 0x10000). Nooit iets op 0xE000: daar staat de laatste
+ * 0x8000, firmware 0x10000). Staan bootloader.bin en partitions.bin naast
+ * firmware.bin, dan gaan die mee, niet de algemene paden uit config: de D1
+ * kreeg zo de OTA-tabel van de D1S met zijn programma op 0x10000 en bleef in
+ * de bootloader herstarten (7 december 2026). Nooit iets op 0xE000: daar staat de laatste
  * NVS-pagina met de wifi. Zelfde regels als scripts/toesteltest.py in winprox-clock.
  */
 final class FlashLayout
@@ -36,6 +39,15 @@ final class FlashLayout
         if ($firmware !== '' && is_file($manifest)) {
             return self::fromManifest($manifest);
         }
+
+        $dir = $firmware !== '' ? dirname($firmware) : '';
+        foreach (['bootloader' => &$bootloader, 'partitions' => &$partitions] as $name => &$path) {
+            $own = $dir.DIRECTORY_SEPARATOR.$name.'.bin';
+            if ($dir !== '' && is_file($own)) {
+                $path = $own;
+            }
+        }
+        unset($path);
 
         $images = [
             ['offset' => '0x0000', 'path' => $bootloader],

@@ -183,6 +183,30 @@ it('leest de flash-adressen uit flash.json, anders de oude indeling, nooit 0xE00
     expect(FlashLayout::images($boot, $part, $fw))->toBeNull();
 });
 
+it('neemt zonder flash.json de bootloader en partitietabel uit de map van de firmware', function () {
+    $root = sys_get_temp_dir().DIRECTORY_SEPARATOR.'wpx-flash-'.uniqid();
+    $d1s = $root.DIRECTORY_SEPARATOR.'d1s';
+    $d1 = $root.DIRECTORY_SEPARATOR.'d1';
+    mkdir($d1s, 0777, true);
+    mkdir($d1);
+    foreach (['bootloader', 'partitions', 'firmware'] as $name) {
+        file_put_contents($d1s.DIRECTORY_SEPARATOR.$name.'.bin', 'x');
+    }
+    file_put_contents($d1.DIRECTORY_SEPARATOR.'firmware.bin', 'x');
+    $boot = $d1s.DIRECTORY_SEPARATOR.'bootloader.bin';
+    $part = $d1s.DIRECTORY_SEPARATOR.'partitions.bin';
+
+    $images = FlashLayout::images($boot, $part, $d1.DIRECTORY_SEPARATOR.'firmware.bin');
+    expect(dirname($images[1]['path']))->toBe($d1s);
+
+    file_put_contents($d1.DIRECTORY_SEPARATOR.'partitions.bin', 'x');
+    file_put_contents($d1.DIRECTORY_SEPARATOR.'bootloader.bin', 'x');
+    $images = FlashLayout::images($boot, $part, $d1.DIRECTORY_SEPARATOR.'firmware.bin');
+    expect(array_column($images, 'offset'))->toBe(['0x0000', '0x8000', '0x10000'])
+        ->and(dirname($images[0]['path']))->toBe($d1)
+        ->and(dirname($images[1]['path']))->toBe($d1);
+});
+
 it('bewaart alleen een correct ondertekende release van de juiste variant', function () {
     $key = otaKey();
     $actor = User::factory()->superuser()->create();
