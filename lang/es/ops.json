@@ -246,7 +246,7 @@
     },
     "ota": {
         "title": "Actualizaciones a distancia",
-        "steps": "¿Nueva versión? Abra PowerShell en el portátil y escriba: cd C:\\werkmap\\winprox-clock y después python scripts\\sign_release.py d1s --upload. Después aparece abajo con «esperando aprobación». Haga clic en Aprobar y elija cuándo.",
+        "steps": "Usted firma y sube en PowerShell: cd C:\\werkmap\\winprox-clock y python scripts\\sign_release.py d1s --upload. Después la versión aparece abajo con «esperando aprobación» y usted la aprueba.",
         "hint": "Las nuevas versiones llegan solas y esperan la aprobación del superusuario. Un reloj de fichaje solo descarga una actualización cuando nadie está fichando, por defecto de noche (:from–:until). Si falla, vuelve solo a la versión anterior.",
         "stop_all": "Detener todas las actualizaciones",
         "resume_all": "Permitir de nuevo las actualizaciones",

@@ -246,7 +246,7 @@
     },
     "ota": {
         "title": "Aggiornamenti a distanza",
-        "steps": "Nuova versione? Apra PowerShell sul portatile e digiti: cd C:\\werkmap\\winprox-clock e poi python scripts\\sign_release.py d1s --upload. Poi compare qui sotto con «in attesa di approvazione». Clicchi su Approva e scelga quando.",
+        "steps": "Lei firma e carica in PowerShell: cd C:\\werkmap\\winprox-clock e python scripts\\sign_release.py d1s --upload. Poi la versione compare qui sotto con «in attesa di approvazione» e Lei la approva.",
         "hint": "Le nuove versioni arrivano da sole e attendono l'approvazione del superutente. Un marcatempo scarica un aggiornamento solo quando nessuno timbra, di notte per impostazione predefinita (:from–:until). Se non riesce, torna da solo alla versione precedente.",
         "stop_all": "Ferma tutti gli aggiornamenti",
         "resume_all": "Consenti di nuovo gli aggiornamenti",

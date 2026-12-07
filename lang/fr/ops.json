@@ -246,7 +246,7 @@
     },
     "ota": {
         "title": "Mises à jour à distance",
-        "steps": "Nouvelle version ? Ouvrez PowerShell sur le portable et tapez : cd C:\\werkmap\\winprox-clock puis python scripts\\sign_release.py d1s --upload. Elle apparaît ensuite ci-dessous avec « en attente d'approbation ». Cliquez sur Approuver et choisissez quand.",
+        "steps": "Vous signez et téléversez dans PowerShell : cd C:\\werkmap\\winprox-clock et python scripts\\sign_release.py d1s --upload. La version apparaît ensuite ci-dessous avec « en attente d'approbation » et vous l'approuvez.",
         "hint": "Les nouvelles versions arrivent d'elles-mêmes et attendent l'approbation du superutilisateur. Une pointeuse ne télécharge une mise à jour que lorsque personne ne pointe, la nuit par défaut (:from–:until). En cas d'échec, elle revient d'elle-même à la version précédente.",
         "stop_all": "Arrêter toutes les mises à jour",
         "resume_all": "Autoriser à nouveau les mises à jour",

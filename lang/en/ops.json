@@ -246,7 +246,7 @@
     },
     "ota": {
         "title": "Remote updates",
-        "steps": "New version? Open PowerShell on the laptop and type: cd C:\\werkmap\\winprox-clock and then python scripts\\sign_release.py d1s --upload. It then appears below as 'waiting for approval'. Click Approve and choose when.",
+        "steps": "You sign and upload in PowerShell: cd C:\\werkmap\\winprox-clock and python scripts\\sign_release.py d1s --upload. The version then appears below as 'waiting for approval' and you approve it.",
         "hint": "New versions arrive by themselves and wait for approval by the superuser. A time clock only downloads an update when nobody is clocking in, at night by default (:from–:until). If it fails, it returns to the previous version by itself.",
         "stop_all": "Stop all updates",
         "resume_all": "Allow updates again",
