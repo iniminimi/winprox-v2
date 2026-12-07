@@ -740,7 +740,10 @@ Nieuwe prikklokversies komen vanzelf klaar te staan. **Alleen de superuser keurt
 Zie ook `AGENTS.md` en `docs/ota.md` in winprox-clock.
 
 **De agent mag:**
-1. bouwen (zonder `src/secrets.h`), back-up in `flash/<toestel>/<datum>-<commit>/`, committen en pushen;
+1. bouwen (zonder `src/secrets.h`), back-up in `flash/<toestel>/<datum>-<commit>/`, committen en pushen.
+   Back-up van wat nu op het toestel staat = de flashmap van die versie in `flash/`: vóór een flash
+   alleen nakijken dat die bestaat en gepusht is. Het toestel niet via USB uitlezen, behalve als er
+   iets onbekends op staat, en dan eerst de gebruiker vragen;
 2. de toesteltest draaien op het testtoestel (`scripts\toesteltest.py --flash …`);
 3. `laatst-goed` bijwerken, **alleen** bij **GROEN n/n** (resultaat in de commitboodschap);
 4. daarna de gebruiker vragen **één** opdracht te typen:
