@@ -6,6 +6,7 @@ namespace App\Actions\Ota;
 
 use App\Enums\FirmwareRolloutMode;
 use App\Enums\HardwareDeviceEventType;
+use App\Enums\OtaDeviceState;
 use App\Models\FirmwareRelease;
 use App\Models\HardwareDevice;
 use App\Models\HardwareDeviceEvent;
@@ -20,7 +21,12 @@ use App\Models\PlatformOtaSetting;
  * - no_release: er is nog geen goedgekeurde versie voor deze variant;
  * - latest: ze draait die versie al;
  * - requested: bijwerken naar die versie is al gevraagd en loopt;
- * - not_tested: geen testtoestel en die versie meldde nog op geen enkel testtoestel "ok".
+ * - not_tested: geen testtoestel en die versie draait nog op geen enkel gezond testtoestel
+ *   (een "ok" na een update op afstand, of het testtoestel draait ze en pingt, bv. na een
+ *   USB-flash met de toesteltest).
+ * state: de toestand die de pagina toont, tegenover de nieuwste versie. Draait de prikklok
+ * die al, dan "bijgewerkt" (ook na een USB-flash, waar geen "ok" van komt). Een oud
+ * "bijgewerkt" van een vorige versie valt weg: dan zegt de reden wat er nog moet gebeuren.
  * Vaste aantallen queries, ook voor een hele pagina prikklokken (geen N+1).
  */
 final class ResolveFirmwareNowAction
@@ -29,7 +35,7 @@ final class ResolveFirmwareNowAction
 
     /**
      * @param  iterable<HardwareDevice>  $devices  met otaRollout geladen voor de reden "requested"
-     * @return array<int, array{release: ?FirmwareRelease, reason: ?string}>
+     * @return array<int, array{release: ?FirmwareRelease, reason: ?string, state: ?OtaDeviceState}>
      */
     public function handle(iterable $devices): array
     {
@@ -54,10 +60,20 @@ final class ResolveFirmwareNowAction
                     $reason = 'not_tested';
                 }
             }
-            $result[$device->id] = ['release' => $release, 'reason' => $reason];
+            $result[$device->id] = ['release' => $release, 'reason' => $reason, 'state' => $this->state($device, $reason)];
         }
 
         return $result;
+    }
+
+    private function state(HardwareDevice $device, ?string $reason): ?OtaDeviceState
+    {
+        $state = $device->ota_state;
+        if ($reason === 'latest' && $state !== OtaDeviceState::RollbackRequested) {
+            return OtaDeviceState::Updated;
+        }
+
+        return $state === OtaDeviceState::Updated ? null : $state;
     }
 
     private function requested(HardwareDevice $device, FirmwareRelease $release): bool
@@ -80,7 +96,7 @@ final class ResolveFirmwareNowAction
         $tests = HardwareDevice::query()
             ->where('is_test_device', true)
             ->whereNotNull('ota_variant')
-            ->get(['id', 'ota_variant', 'ota_last_result']);
+            ->get(['id', 'ota_variant', 'ota_last_result', 'firmware_version', 'ota_state', 'last_ping_at']);
         if ($tests->isEmpty()) {
             return [];
         }
@@ -94,6 +110,14 @@ final class ResolveFirmwareNowAction
             ->concat($tests->map(fn (HardwareDevice $d): array => [(int) $d->id, (string) $d->ota_last_result]));
 
         $tested = [];
+        // Een testtoestel dat de versie draait en pingt, telt ook (USB-flash met de
+        // toesteltest geeft geen "ok"). Zelfde regel als de testfase van een uitrol.
+        foreach ($tests as $test) {
+            if ($test->firmware_version !== null && $test->last_ping_at !== null
+                && ! in_array($test->ota_state, [OtaDeviceState::Failed, OtaDeviceState::RolledBack], true)) {
+                $tested[$test->ota_variant.':'.$test->firmware_version] = true;
+            }
+        }
         foreach ($results as [$deviceId, $raw]) {
             $parsed = RecordDeviceOtaReportAction::parse($raw);
             if ($parsed !== null && $parsed['kind'] === 'ok') {

@@ -161,7 +161,7 @@
                                 @if ($device->tenant) · {{ $device->tenant->name }} @endif
                                 @if ($device->is_test_device) <span class="wp-pill wp-pill--progress">{{ __('ops.ota.test_device') }}</span> @endif</p>
                             <p class="wp-muted wp-text-sm">{{ __('ops.ota.device_versions', ['active' => $device->firmware_version ?? '—', 'previous' => $device->ota_previous_version ?? '—']) }}
-                                @if ($device->ota_state) · {{ __('ops.ota.state.'.$device->ota_state->value) }} @endif
+                                @if ($now['state'] ?? null) · {{ __('ops.ota.state.'.$now['state']->value) }} @endif
                                 · {{ $device->ota_window_from ? __('ops.ota.window_own', ['from' => $device->ota_window_from, 'until' => $device->ota_window_until]) : __('ops.ota.window_default') }}
                             </p>
                             @if (($nights[$device->id] ?? 0) > 0)

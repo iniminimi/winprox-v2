@@ -12,6 +12,7 @@ use App\Actions\Ota\RecordDeviceOtaReportAction;
 use App\Actions\Ota\RevokeFirmwareUploadKeysAction;
 use App\Actions\Ota\StopFirmwareRolloutAction;
 use App\Actions\Ota\StoreFirmwareReleaseAction;
+use App\Actions\Ota\ResolveFirmwareNowAction;
 use App\Actions\Ota\UpdateDeviceFirmwareNowAction;
 use App\Data\Ota\ApproveFirmwareReleaseData;
 use App\Data\Ota\StoreFirmwareReleaseData;
@@ -856,6 +857,32 @@ it('nu bijwerken: knop alleen met een goedgekeurde versie die op een testtoestel
         ->assertSee(__('ops.ota.now_blocked.stopped'));
     expect(fn () => app(UpdateDeviceFirmwareNowAction::class)->handle($device, $superuser->id))
         ->toThrow(InvalidArgumentException::class, 'ota_now_stopped');
+});
+
+it('nu bijwerken: een testtoestel dat de versie via USB draait en pingt, telt als getest; de toestand volgt de nieuwste versie', function () {
+    [$device, $token] = otaClock();
+    $release = otaRelease('abc1234');
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    $superuser = User::factory()->superuser()->create();
+    $page = fn () => Livewire::actingAs($superuser)->test(FirmwareUpdates::class)->call('showDevices', 'all');
+
+    // Testtoestel met de USB-build: geen "ok", nog een oud "wacht op update". Zonder ping telt het niet.
+    $test = otaCustomerClock('AA00000000T1', true);
+    $test->forceFill(['firmware_version' => 'abc1234', 'ota_state' => OtaDeviceState::Waiting->value,
+        'ota_last_result' => 'ok:old1234', 'last_ping_at' => null])->save();
+    $page()->assertSee(__('ops.ota.now_blocked.not_tested', ['version' => 'abc1234']));
+
+    // Het pingt: getest. De klant krijgt de knop.
+    $test->forceFill(['last_ping_at' => now()])->save();
+    $device->forceFill(['ota_state' => OtaDeviceState::Updated->value, 'ota_last_result' => 'ok:old1234'])->save();
+    $now = app(ResolveFirmwareNowAction::class)->handle([$test->fresh(), $device->fresh()]);
+    expect($now[$device->id]['reason'])->toBeNull()
+        // Draait de nieuwste versie: "bijgewerkt", ook al stond er nog "wacht op update".
+        ->and($now[$test->id]['reason'])->toBe('latest')
+        ->and($now[$test->id]['state'])->toBe(OtaDeviceState::Updated)
+        // Oud "bijgewerkt" van een vorige versie valt weg.
+        ->and($now[$device->id]['state'])->toBeNull();
+    $page()->assertSeeHtml('wire:click="updateNow('.$device->id.')"');
 });
 
 it('nu bijwerken: de prikklok krijgt de update bij haar volgende melding, ook overdag, zonder groepsuitrol', function () {
