@@ -299,3 +299,27 @@ it('vult de glijvensters zodra Glijdende uren aanstaat', function () {
 
     expect($type->fresh()->glide_in_start)->toBeNull();
 });
+
+it('weigert glijvensters op het formulier als start of einde er niet in valt', function () {
+    [, $admin] = scheduleTenant();
+
+    Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openCreate')
+        ->set('typeGlide', true)
+        ->set('typeCode', 'G')
+        ->set('typeLabel', 'Glijdag')
+        ->set('typeStart', '07:00')
+        ->set('typeEnd', '15:00')
+        ->call('save')
+        ->assertSet('showOrgConfirm', false)
+        ->assertHasErrors(['typeStart'])
+        ->set('typeStart', '08:00')
+        ->call('save')
+        ->assertSet('showOrgConfirm', false)
+        ->assertHasErrors(['typeEnd'])
+        ->set('typeEnd', '16:30')
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertSet('showOrgConfirm', true);
+});

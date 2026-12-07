@@ -930,11 +930,11 @@
             "correction_missing_block": "Missing block data.",
             "correction_invalid_date": "Invalid date.",
             "glide_incomplete": "Fill in all three glide windows, or leave all three empty.",
-            "glide_in_before_out": "The clock-in window ends before the clock-out window.",
-            "glide_break_between": "The break window sits between the clock-in window and the clock-out window.",
+            "glide_in_before_out": "The clock-in window must end before the clock-out window.",
+            "glide_break_between": "The break window must sit between the clock-in window and the clock-out window.",
             "glide_break_short": "The break minutes do not fit in the break window.",
-            "glide_start_outside": "The start time falls inside the clock-in window.",
-            "glide_end_outside": "The end time falls inside the clock-out window.",
+            "glide_start_outside": "The start time must fall between :from and :until.",
+            "glide_end_outside": "The end time must fall between :from and :until.",
             "glide_one_block": "A day with glide windows has one work block."
         },
         "types": {

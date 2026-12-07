@@ -930,11 +930,11 @@
             "correction_missing_block": "Fehlende Blockdaten.",
             "correction_invalid_date": "Ungültiges Datum.",
             "glide_incomplete": "Füllen Sie alle drei Gleitfenster aus, oder lassen Sie alle drei leer.",
-            "glide_in_before_out": "Das Kommen-Fenster endet vor dem Gehen-Fenster.",
-            "glide_break_between": "Das Pausenfenster liegt zwischen dem Kommen-Fenster und dem Gehen-Fenster.",
+            "glide_in_before_out": "Das Kommen-Fenster muss vor dem Gehen-Fenster enden.",
+            "glide_break_between": "Das Pausenfenster muss zwischen dem Kommen-Fenster und dem Gehen-Fenster liegen.",
             "glide_break_short": "Die Pausenminuten passen nicht in das Pausenfenster.",
-            "glide_start_outside": "Die Startzeit liegt im Kommen-Fenster.",
-            "glide_end_outside": "Die Endzeit liegt im Gehen-Fenster.",
+            "glide_start_outside": "Die Startzeit muss zwischen :from und :until liegen.",
+            "glide_end_outside": "Die Endzeit muss zwischen :from und :until liegen.",
             "glide_one_block": "Ein Tag mit Gleitfenstern hat einen Arbeitsblock."
         },
         "types": {

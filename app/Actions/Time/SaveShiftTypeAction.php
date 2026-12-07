@@ -4,7 +4,6 @@ namespace App\Actions\Time;
 
 use App\Data\Time\SaveShiftTypeData;
 use App\Enums\RosterCellKind;
-use App\Enums\ShiftTypeKind;
 use App\Events\Time\ShiftTypeSaved;
 use App\Exceptions\RosterValidationException;
 use App\Models\ShiftType;
@@ -16,6 +15,31 @@ class SaveShiftTypeAction
     public function __construct(private ParseRosterCellAction $parseCell) {}
 
     public function handle(Tenant $tenant, SaveShiftTypeData $data, ?int $actorUserId, ?int $shiftTypeId = null): ShiftType
+    {
+        $payload = $this->payload($tenant, $data, $shiftTypeId);
+
+        if ($shiftTypeId !== null) {
+            $shiftType = ShiftType::query()->whereKey($shiftTypeId)->firstOrFail();
+            $shiftType->update($payload);
+        } else {
+            $shiftType = ShiftType::create($payload);
+        }
+
+        $fresh = $shiftType->fresh();
+        event(new ShiftTypeSaved($fresh, $actorUserId));
+
+        return $fresh;
+    }
+
+    public function assertSavable(Tenant $tenant, SaveShiftTypeData $data, ?int $shiftTypeId = null): void
+    {
+        $this->payload($tenant, $data, $shiftTypeId);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function payload(Tenant $tenant, SaveShiftTypeData $data, ?int $shiftTypeId): array
     {
         TimeModuleAccess::assertEnabledForTenantId((int) $tenant->id);
 
@@ -37,7 +61,7 @@ class SaveShiftTypeAction
             throw new RosterValidationException('time.schedule.errors.code_taken');
         }
 
-        $payload = [
+        return [
             'tenant_id' => $tenant->id,
             'code' => $code,
             'label' => trim($data->label),
@@ -50,18 +74,6 @@ class SaveShiftTypeAction
             'is_active' => $data->isActive,
             'is_replacement_pool' => $data->kind->allowsReplacementPool() ? $data->isReplacementPool : false,
         ];
-
-        if ($shiftTypeId !== null) {
-            $shiftType = ShiftType::query()->whereKey($shiftTypeId)->firstOrFail();
-            $shiftType->update($payload);
-        } else {
-            $shiftType = ShiftType::create($payload);
-        }
-
-        $fresh = $shiftType->fresh();
-        event(new ShiftTypeSaved($fresh, $actorUserId));
-
-        return $fresh;
     }
 
     /**

@@ -930,11 +930,11 @@
             "correction_missing_block": "Dati del blocco mancanti.",
             "correction_invalid_date": "Data non valida.",
             "glide_incomplete": "Compili le tre fasce, oppure le lasci tutte e tre vuote.",
-            "glide_in_before_out": "La fascia di entrata finisce prima della fascia di uscita.",
-            "glide_break_between": "La fascia di pausa sta tra la fascia di entrata e quella di uscita.",
+            "glide_in_before_out": "La fascia di entrata deve finire prima della fascia di uscita.",
+            "glide_break_between": "La fascia di pausa deve stare tra la fascia di entrata e quella di uscita.",
             "glide_break_short": "I minuti di pausa non stanno nella fascia di pausa.",
-            "glide_start_outside": "L'ora di inizio cade nella fascia di entrata.",
-            "glide_end_outside": "L'ora di fine cade nella fascia di uscita.",
+            "glide_start_outside": "L'ora di inizio deve cadere tra :from e :until.",
+            "glide_end_outside": "L'ora di fine deve cadere tra :from e :until.",
             "glide_one_block": "Un giorno con fasce flessibili ha un solo blocco di lavoro."
         },
         "types": {

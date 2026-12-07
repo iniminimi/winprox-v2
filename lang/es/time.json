@@ -930,11 +930,11 @@
             "correction_missing_block": "Faltan datos del bloque.",
             "correction_invalid_date": "Fecha no válida.",
             "glide_incomplete": "Rellene las tres franjas, o déjelas las tres vacías.",
-            "glide_in_before_out": "La franja de entrada termina antes de la franja de salida.",
-            "glide_break_between": "La franja de pausa queda entre la franja de entrada y la de salida.",
+            "glide_in_before_out": "La franja de entrada debe terminar antes de la franja de salida.",
+            "glide_break_between": "La franja de pausa debe quedar entre la franja de entrada y la de salida.",
             "glide_break_short": "Los minutos de pausa no caben en la franja de pausa.",
-            "glide_start_outside": "La hora de inicio cae en la franja de entrada.",
-            "glide_end_outside": "La hora de fin cae en la franja de salida.",
+            "glide_start_outside": "La hora de inicio debe quedar entre :from y :until.",
+            "glide_end_outside": "La hora de fin debe quedar entre :from y :until.",
             "glide_one_block": "Un día con franjas flexibles tiene un solo bloque de trabajo."
         },
         "types": {

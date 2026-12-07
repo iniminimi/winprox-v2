@@ -119,10 +119,24 @@ class ShiftTypesIndex extends Component
         $this->resetForm();
     }
 
-    public function save(): void
+    public function save(SaveShiftTypeAction $save): void
     {
-        if ($this->validatedType() === null) {
+        $validated = $this->validatedType();
+        if ($validated === null) {
             $this->showOrgConfirm = false;
+
+            return;
+        }
+
+        try {
+            $save->assertSavable(
+                Tenant::query()->findOrFail(Tenancy::id()),
+                $this->typeData($validated),
+                $this->editingTypeId,
+            );
+        } catch (RosterValidationException|InvalidArgumentException $e) {
+            $this->showOrgConfirm = false;
+            $this->addTypeError($e);
 
             return;
         }
@@ -164,33 +178,13 @@ class ShiftTypesIndex extends Component
             return;
         }
 
-        $color = ShiftTypeColor::from($validated['typeColor']);
-        $kind = ShiftTypeKind::from($validated['typeKind']);
-        $glide = $kind->isWork() && $this->typeGlide;
-
         try {
             if ($this->editingTypeId) {
                 $type = ShiftType::query()->findOrFail($this->editingTypeId);
                 $this->authorize('update', $type);
                 $save->handle(
                     Tenant::query()->findOrFail(Tenancy::id()),
-                    new SaveShiftTypeData(
-                        code: $validated['typeCode'],
-                        label: $validated['typeLabel'],
-                        startTime: $kind->isWork() ? $validated['typeStart'] : null,
-                        endTime: $kind->isWork() ? $validated['typeEnd'] : null,
-                        breakMinutes: $kind->isWork() ? (int) $validated['typeBreak'] : 0,
-                        color: $color,
-                        isActive: $type->is_active,
-                        kind: $kind,
-                        isReplacementPool: $kind->allowsReplacementPool() ? $this->typeReplacementPool : false,
-                        glideInStart: $glide ? $validated['typeGlideInStart'] : null,
-                        glideInEnd: $glide ? $validated['typeGlideInEnd'] : null,
-                        glideBreakStart: $glide ? $validated['typeGlideBreakStart'] : null,
-                        glideBreakEnd: $glide ? $validated['typeGlideBreakEnd'] : null,
-                        glideOutStart: $glide ? $validated['typeGlideOutStart'] : null,
-                        glideOutEnd: $glide ? $validated['typeGlideOutEnd'] : null,
-                    ),
+                    $this->typeData($validated),
                     auth()->id(),
                     $type->id,
                 );
@@ -198,34 +192,13 @@ class ShiftTypesIndex extends Component
                 $this->authorize('create', ShiftType::class);
                 $save->handle(
                     Tenant::query()->findOrFail(Tenancy::id()),
-                    new SaveShiftTypeData(
-                        code: $validated['typeCode'],
-                        label: $validated['typeLabel'],
-                        startTime: $kind->isWork() ? $validated['typeStart'] : null,
-                        endTime: $kind->isWork() ? $validated['typeEnd'] : null,
-                        breakMinutes: $kind->isWork() ? (int) $validated['typeBreak'] : 0,
-                        color: $color,
-                        isActive: true,
-                        kind: $kind,
-                        isReplacementPool: $kind->allowsReplacementPool() ? $this->typeReplacementPool : false,
-                        glideInStart: $glide ? $validated['typeGlideInStart'] : null,
-                        glideInEnd: $glide ? $validated['typeGlideInEnd'] : null,
-                        glideBreakStart: $glide ? $validated['typeGlideBreakStart'] : null,
-                        glideBreakEnd: $glide ? $validated['typeGlideBreakEnd'] : null,
-                        glideOutStart: $glide ? $validated['typeGlideOutStart'] : null,
-                        glideOutEnd: $glide ? $validated['typeGlideOutEnd'] : null,
-                    ),
+                    $this->typeData($validated),
                     auth()->id(),
                 );
             }
         } catch (RosterValidationException|InvalidArgumentException $e) {
             $this->showOrgConfirm = false;
-            $message = __($e->getMessage());
-            if (str_starts_with($e->getMessage(), 'time.schedule.errors.glide_')) {
-                $this->addError('typeGlideInStart', $message);
-            } else {
-                $this->addError('typeCode', $message);
-            }
+            $this->addTypeError($e);
 
             return;
         }
@@ -314,6 +287,60 @@ class ShiftTypesIndex extends Component
         $this->typeKind = ShiftTypeKind::Work->value;
         $this->typeReplacementPool = false;
         $this->resetErrorBag();
+    }
+
+    /**
+     * @param  array<string, mixed>  $validated
+     */
+    private function typeData(array $validated): SaveShiftTypeData
+    {
+        $kind = ShiftTypeKind::from($validated['typeKind']);
+        $glide = $kind->isWork() && $this->typeGlide;
+        $isActive = true;
+        if ($this->editingTypeId) {
+            $isActive = (bool) ShiftType::query()->whereKey($this->editingTypeId)->value('is_active');
+        }
+
+        return new SaveShiftTypeData(
+            code: $validated['typeCode'],
+            label: $validated['typeLabel'],
+            startTime: $kind->isWork() ? $validated['typeStart'] : null,
+            endTime: $kind->isWork() ? $validated['typeEnd'] : null,
+            breakMinutes: $kind->isWork() ? (int) $validated['typeBreak'] : 0,
+            color: ShiftTypeColor::from($validated['typeColor']),
+            isActive: $isActive,
+            kind: $kind,
+            isReplacementPool: $kind->allowsReplacementPool() ? $this->typeReplacementPool : false,
+            glideInStart: $glide ? $validated['typeGlideInStart'] : null,
+            glideInEnd: $glide ? $validated['typeGlideInEnd'] : null,
+            glideBreakStart: $glide ? $validated['typeGlideBreakStart'] : null,
+            glideBreakEnd: $glide ? $validated['typeGlideBreakEnd'] : null,
+            glideOutStart: $glide ? $validated['typeGlideOutStart'] : null,
+            glideOutEnd: $glide ? $validated['typeGlideOutEnd'] : null,
+        );
+    }
+
+    private function addTypeError(RosterValidationException|InvalidArgumentException $e): void
+    {
+        $key = $e->getMessage();
+        $field = match ($key) {
+            'time.schedule.errors.glide_start_outside' => 'typeStart',
+            'time.schedule.errors.glide_end_outside' => 'typeEnd',
+            'time.schedule.errors.glide_break_short' => 'typeBreak',
+            default => str_starts_with($key, 'time.schedule.errors.glide_') ? 'typeGlideInStart' : 'typeCode',
+        };
+        $message = match ($key) {
+            'time.schedule.errors.glide_start_outside' => __($key, [
+                'from' => $this->typeGlideInStart,
+                'until' => $this->typeGlideInEnd,
+            ]),
+            'time.schedule.errors.glide_end_outside' => __($key, [
+                'from' => $this->typeGlideOutStart,
+                'until' => $this->typeGlideOutEnd,
+            ]),
+            default => __($key),
+        };
+        $this->addError($field, $message);
     }
 
     private function glideFieldsBlank(): bool

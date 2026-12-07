@@ -930,11 +930,11 @@
             "correction_missing_block": "Données de bloc manquantes.",
             "correction_invalid_date": "Date invalide.",
             "glide_incomplete": "Remplissez les trois plages, ou laissez les trois vides.",
-            "glide_in_before_out": "La plage d'entrée se termine avant la plage de sortie.",
-            "glide_break_between": "La plage de pause se situe entre la plage d'entrée et la plage de sortie.",
+            "glide_in_before_out": "La plage d'entrée doit se terminer avant la plage de sortie.",
+            "glide_break_between": "La plage de pause doit se situer entre la plage d'entrée et la plage de sortie.",
             "glide_break_short": "Les minutes de pause ne tiennent pas dans la plage de pause.",
-            "glide_start_outside": "L'heure de début tombe dans la plage d'entrée.",
-            "glide_end_outside": "L'heure de fin tombe dans la plage de sortie.",
+            "glide_start_outside": "L'heure de début doit se situer entre :from et :until.",
+            "glide_end_outside": "L'heure de fin doit se situer entre :from et :until.",
             "glide_one_block": "Un jour avec plages glissantes a un seul bloc de travail."
         },
         "types": {

@@ -930,11 +930,11 @@
             "correction_missing_block": "Ontbrekende blokgegevens.",
             "correction_invalid_date": "Ongeldige datum.",
             "glide_incomplete": "Vul de drie glijvensters helemaal in, of laat ze alle drie leeg.",
-            "glide_in_before_out": "Het inklokvenster eindigt vóór het uitklokvenster.",
-            "glide_break_between": "Het pauzevenster ligt tussen het inklokvenster en het uitklokvenster.",
+            "glide_in_before_out": "Het inklokvenster moet eindigen vóór het uitklokvenster.",
+            "glide_break_between": "Het pauzevenster moet tussen het inklokvenster en het uitklokvenster liggen.",
             "glide_break_short": "De pauzeminuten passen niet in het pauzevenster.",
-            "glide_start_outside": "Het startuur valt in het inklokvenster.",
-            "glide_end_outside": "Het einduur valt in het uitklokvenster.",
+            "glide_start_outside": "Het startuur moet tussen :from en :until liggen.",
+            "glide_end_outside": "Het einduur moet tussen :from en :until liggen.",
             "glide_one_block": "Op een dag met glijvensters staat één werkblok."
         },
         "types": {
