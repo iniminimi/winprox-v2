@@ -314,6 +314,7 @@ it('weigert glijvensters op het formulier als start of einde er niet in valt', f
         ->call('save')
         ->assertSet('showOrgConfirm', false)
         ->assertHasErrors(['typeStart'])
+        ->assertSee(__('time.schedule.errors.glide_start_outside', ['from' => '07:30', 'until' => '09:00']), false)
         ->set('typeStart', '08:00')
         ->call('save')
         ->assertSet('showOrgConfirm', false)

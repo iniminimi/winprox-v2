@@ -163,6 +163,9 @@
                         @endforeach
                     </div>
                 </div>
+                @if ($errors->any())
+                    <div class="wp-flash wp-flash--warning" role="alert" x-init="$el.scrollIntoView({ block: 'center' })">{{ $errors->first() }}</div>
+                @endif
                 <div class="wp-cluster">
                     <button type="button" class="btn btn--surface" wire:click="closeModal">{{ __('common.button.cancel') }}</button>
                     <button type="submit" class="btn btn--primary">{{ __('common.button.save') }}</button>
