@@ -288,6 +288,12 @@ class RestoreRosterPointAction
             'start_time' => $row['start_time'] ?? null,
             'end_time' => $row['end_time'] ?? null,
             'break_minutes' => (int) ($row['break_minutes'] ?? 0),
+            'glide_in_start' => $row['glide_in_start'] ?? null,
+            'glide_in_end' => $row['glide_in_end'] ?? null,
+            'glide_break_start' => $row['glide_break_start'] ?? null,
+            'glide_break_end' => $row['glide_break_end'] ?? null,
+            'glide_out_start' => $row['glide_out_start'] ?? null,
+            'glide_out_end' => $row['glide_out_end'] ?? null,
             'description' => $row['description'] ?? null,
             'status' => (string) $row['status'],
         ];

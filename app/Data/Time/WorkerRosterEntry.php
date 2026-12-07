@@ -16,5 +16,6 @@ final class WorkerRosterEntry
         public bool $isToday = false,
         public ?PortalRosterClockAlert $clockAlert = null,
         public ?string $description = null,
+        public string $glide = '',
     ) {}
 }

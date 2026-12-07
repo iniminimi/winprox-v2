@@ -98,8 +98,8 @@ class RemindForgottenClockOutsAction
             return false;
         }
 
-        $latestEnd = $this->latestEnd($plans, $clockIn);
-        if (! $latestEnd instanceof Carbon || $now->lt($latestEnd->copy()->addMinutes($tolerance))) {
+        $latestEnd = $this->latestEnd($plans, $clockIn, $tolerance);
+        if (! $latestEnd instanceof Carbon || $now->lt($latestEnd)) {
             return false;
         }
 
@@ -139,7 +139,7 @@ class RemindForgottenClockOutsAction
     /**
      * @param  Collection<int, PlannedShift>  $plans
      */
-    private function latestEnd(Collection $plans, Carbon $clockIn): ?Carbon
+    private function latestEnd(Collection $plans, Carbon $clockIn, int $tolerance): ?Carbon
     {
         $latest = null;
         $clockDay = $clockIn->toDateString();
@@ -150,7 +150,9 @@ class RemindForgottenClockOutsAction
             }
 
             $startMinutes = ShiftType::timeToMinutes((string) $plan->start_time);
-            $endMinutes = ShiftType::timeToMinutes((string) $plan->end_time);
+            $endMinutes = $plan->hasGlide()
+                ? ShiftType::timeToMinutes((string) $plan->glide_out_end)
+                : ShiftType::timeToMinutes((string) $plan->end_time);
             $start = Carbon::parse($plan->work_date)->startOfDay()->addMinutes($startMinutes);
             $end = Carbon::parse($plan->work_date)->startOfDay()->addMinutes($endMinutes);
             if ($endMinutes <= $startMinutes) {
@@ -167,8 +169,9 @@ class RemindForgottenClockOutsAction
                 continue;
             }
 
-            if ($latest === null || $end->greaterThan($latest)) {
-                $latest = $end;
+            $deadline = $end->copy()->addMinutes($plan->hasGlide() ? 0 : $tolerance);
+            if ($latest === null || $deadline->greaterThan($latest)) {
+                $latest = $deadline;
             }
         }
 

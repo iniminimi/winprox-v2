@@ -928,7 +928,14 @@
             "correction_empty": "Keine Korrekturoperationen angegeben.",
             "correction_unknown_op": "Unbekannte Korrekturoperation.",
             "correction_missing_block": "Fehlende Blockdaten.",
-            "correction_invalid_date": "Ungültiges Datum."
+            "correction_invalid_date": "Ungültiges Datum.",
+            "glide_incomplete": "Füllen Sie alle drei Gleitfenster aus, oder lassen Sie alle drei leer.",
+            "glide_in_before_out": "Das Kommen-Fenster endet vor dem Gehen-Fenster.",
+            "glide_break_between": "Das Pausenfenster liegt zwischen dem Kommen-Fenster und dem Gehen-Fenster.",
+            "glide_break_short": "Die Pausenminuten passen nicht in das Pausenfenster.",
+            "glide_start_outside": "Die Startzeit liegt im Kommen-Fenster.",
+            "glide_end_outside": "Die Endzeit liegt im Gehen-Fenster.",
+            "glide_one_block": "Ein Tag mit Gleitfenstern hat einen Arbeitsblock."
         },
         "types": {
             "add": "Schichttyp hinzufügen",
@@ -938,6 +945,12 @@
             "start": "Start",
             "end": "Ende",
             "break": "Pause (Minuten)",
+            "glide_hint": "Leer = feste Zeiten. Füllen Sie die drei Fenster aus, um mit diesem Code gleitend zu stempeln. Die Dauer oben bleibt der geplante Tag.",
+            "glide_in": "Kommen von",
+            "glide_break": "Pause von",
+            "glide_out": "Gehen von",
+            "glide_until": "bis",
+            "glide_line": "Kommen :in · Pause :break · Gehen :out",
             "color": "Farbe",
             "deactivate": "Deaktivieren",
             "activate": "Aktivieren",

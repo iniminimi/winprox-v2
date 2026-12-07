@@ -182,6 +182,8 @@ class ParseRosterCellAction
             );
         }
 
+        $glide = $type->glideSnapshot();
+
         return new RosterCellData(
             kind: RosterCellKind::ShiftType,
             raw: $original,
@@ -191,6 +193,12 @@ class ParseRosterCellAction
             endTime: ShiftType::formatTime($type->end_time),
             breakMinutes: (int) $type->break_minutes,
             shiftTypeKind: ShiftTypeKind::Work,
+            glideInStart: $glide['glide_in_start'],
+            glideInEnd: $glide['glide_in_end'],
+            glideBreakStart: $glide['glide_break_start'],
+            glideBreakEnd: $glide['glide_break_end'],
+            glideOutStart: $glide['glide_out_start'],
+            glideOutEnd: $glide['glide_out_end'],
         );
     }
 
@@ -290,6 +298,12 @@ class ParseRosterCellAction
             endTime: $parsed->endTime,
             breakMinutes: $parsed->breakMinutes,
             shiftTypeKind: $parsed->shiftTypeKind,
+            glideInStart: $parsed->glideInStart,
+            glideInEnd: $parsed->glideInEnd,
+            glideBreakStart: $parsed->glideBreakStart,
+            glideBreakEnd: $parsed->glideBreakEnd,
+            glideOutStart: $parsed->glideOutStart,
+            glideOutEnd: $parsed->glideOutEnd,
             unitId: (int) $unit->id,
             unitCode: $code,
             unitName: (string) $unit->name,

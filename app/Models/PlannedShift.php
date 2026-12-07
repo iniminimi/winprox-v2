@@ -27,6 +27,12 @@ class PlannedShift extends Model
         'end_time',
         'day_portion',
         'break_minutes',
+        'glide_in_start',
+        'glide_in_end',
+        'glide_break_start',
+        'glide_break_end',
+        'glide_out_start',
+        'glide_out_end',
         'description',
         'status',
     ];
@@ -85,6 +91,53 @@ class PlannedShift extends Model
     public function endMinutes(): int
     {
         return ShiftType::timeToMinutes($this->end_time);
+    }
+
+    public function hasGlide(): bool
+    {
+        if (! $this->kind->isWork()) {
+            return false;
+        }
+
+        foreach (ShiftType::GLIDE_FIELDS as $field) {
+            if ($this->{$field} === null || $this->{$field} === '') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * @return array<string, ?string>
+     */
+    public function glideAttributes(): array
+    {
+        $attributes = [];
+        foreach (ShiftType::GLIDE_FIELDS as $field) {
+            $value = $this->{$field};
+            $attributes[$field] = is_string($value) && $value !== ''
+                ? ShiftType::formatTime($value)
+                : null;
+        }
+
+        return $attributes;
+    }
+
+    public function glideLabel(): string
+    {
+        if (! $this->hasGlide()) {
+            return '';
+        }
+
+        return ShiftType::glideLabelFrom(
+            $this->glide_in_start,
+            $this->glide_in_end,
+            $this->glide_break_start,
+            $this->glide_break_end,
+            $this->glide_out_start,
+            $this->glide_out_end,
+        );
     }
 
     public function displayValue(): string

@@ -928,7 +928,14 @@
             "correction_empty": "Nessuna operazione di correzione specificata.",
             "correction_unknown_op": "Operazione di correzione sconosciuta.",
             "correction_missing_block": "Dati del blocco mancanti.",
-            "correction_invalid_date": "Data non valida."
+            "correction_invalid_date": "Data non valida.",
+            "glide_incomplete": "Compili le tre fasce, oppure le lasci tutte e tre vuote.",
+            "glide_in_before_out": "La fascia di entrata finisce prima della fascia di uscita.",
+            "glide_break_between": "La fascia di pausa sta tra la fascia di entrata e quella di uscita.",
+            "glide_break_short": "I minuti di pausa non stanno nella fascia di pausa.",
+            "glide_start_outside": "L'ora di inizio cade nella fascia di entrata.",
+            "glide_end_outside": "L'ora di fine cade nella fascia di uscita.",
+            "glide_one_block": "Un giorno con fasce flessibili ha un solo blocco di lavoro."
         },
         "types": {
             "add": "Aggiungi tipo",
@@ -938,6 +945,12 @@
             "start": "Inizio",
             "end": "Fine",
             "break": "Pausa (minuti)",
+            "glide_hint": "Vuoto = orari fissi. Compili le tre fasce per timbrare in orario flessibile con questo codice. La durata sopra resta la giornata pianificata.",
+            "glide_in": "Entrata dalle",
+            "glide_break": "Pausa dalle",
+            "glide_out": "Uscita dalle",
+            "glide_until": "alle",
+            "glide_line": "Entrata :in · Pausa :break · Uscita :out",
             "color": "Colore",
             "deactivate": "Disattiva",
             "activate": "Attiva",

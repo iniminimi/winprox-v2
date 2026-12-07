@@ -68,6 +68,7 @@ class ListPublishedWorkerRosterAction
                 description: $shift->description !== null && trim($shift->description) !== ''
                     ? trim($shift->description)
                     : null,
+                glide: $shift->glideLabel(),
             );
             $previousDate = $date;
         }

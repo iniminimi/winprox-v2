@@ -928,7 +928,14 @@
             "correction_empty": "Aucune opération de correction fournie.",
             "correction_unknown_op": "Opération de correction inconnue.",
             "correction_missing_block": "Données de bloc manquantes.",
-            "correction_invalid_date": "Date invalide."
+            "correction_invalid_date": "Date invalide.",
+            "glide_incomplete": "Remplissez les trois plages, ou laissez les trois vides.",
+            "glide_in_before_out": "La plage d'entrée se termine avant la plage de sortie.",
+            "glide_break_between": "La plage de pause se situe entre la plage d'entrée et la plage de sortie.",
+            "glide_break_short": "Les minutes de pause ne tiennent pas dans la plage de pause.",
+            "glide_start_outside": "L'heure de début tombe dans la plage d'entrée.",
+            "glide_end_outside": "L'heure de fin tombe dans la plage de sortie.",
+            "glide_one_block": "Un jour avec plages glissantes a un seul bloc de travail."
         },
         "types": {
             "add": "Ajouter un type",
@@ -938,6 +945,12 @@
             "start": "Début",
             "end": "Fin",
             "break": "Pause (minutes)",
+            "glide_hint": "Vide = heures fixes. Remplissez les trois plages pour pointer en horaire glissant avec ce code. La durée ci-dessus reste la journée planifiée.",
+            "glide_in": "Entrée de",
+            "glide_break": "Pause de",
+            "glide_out": "Sortie de",
+            "glide_until": "à",
+            "glide_line": "Entrée :in · Pause :break · Sortie :out",
             "color": "Couleur",
             "deactivate": "Désactiver",
             "activate": "Activer",

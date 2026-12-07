@@ -17,5 +17,11 @@ final class SaveShiftTypeData
         public bool $isActive = true,
         public ShiftTypeKind $kind = ShiftTypeKind::Work,
         public bool $isReplacementPool = false,
+        public ?string $glideInStart = null,
+        public ?string $glideInEnd = null,
+        public ?string $glideBreakStart = null,
+        public ?string $glideBreakEnd = null,
+        public ?string $glideOutStart = null,
+        public ?string $glideOutEnd = null,
     ) {}
 }

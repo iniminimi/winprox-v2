@@ -146,6 +146,12 @@ class RecordRosterRestorePointAction
             'start_time' => $this->time($shift->start_time),
             'end_time' => $this->time($shift->end_time),
             'break_minutes' => (int) $shift->break_minutes,
+            'glide_in_start' => $this->time($shift->glide_in_start),
+            'glide_in_end' => $this->time($shift->glide_in_end),
+            'glide_break_start' => $this->time($shift->glide_break_start),
+            'glide_break_end' => $this->time($shift->glide_break_end),
+            'glide_out_start' => $this->time($shift->glide_out_start),
+            'glide_out_end' => $this->time($shift->glide_out_end),
             'description' => $shift->description,
             'status' => $shift->status->value,
         ];

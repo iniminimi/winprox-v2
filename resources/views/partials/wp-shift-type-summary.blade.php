@@ -5,6 +5,9 @@
         {{ __('time.schedule.types.kinds.'.$type->kind->value) }}
         @if ($type->kind->isWork())
             · {{ $type->start_time }}–{{ $type->end_time }} · {{ __('time.schedule.types.break') }} {{ $type->break_minutes }}
+            @if ($type->hasGlide())
+                · {{ $type->glideLabel() }}
+            @endif
         @endif
         @if ($type->is_replacement_pool)
             · {{ __('time.shift_types.pool') }}

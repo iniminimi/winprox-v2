@@ -3,6 +3,7 @@
 namespace App\Actions\Time;
 
 use App\Enums\PlannedShiftStatus;
+use App\Enums\ShiftTypeKind;
 use App\Events\Time\ScheduleSaved;
 use App\Exceptions\RosterValidationException;
 use App\Models\PlannedShift;
@@ -25,6 +26,7 @@ class ReplacePlannedShiftAction
     public function __construct(
         private SuggestReplacementAction $suggest,
         private AssertPlannedShiftNoOverlapAction $assertNoOverlap,
+        private AssertSingleGlideWorkBlockAction $assertGlide,
         private NotifyWorkersRosterChangedAction $notifyChanged,
     ) {}
 
@@ -120,6 +122,20 @@ class ReplacePlannedShiftAction
                 ];
             }
             $this->assertNoOverlap->handle($intervals);
+            $this->assertGlide->handle([
+                ...$existing
+                    ->reject(fn (PlannedShift $shift) => $shift->isReplacementPool() || ! $shift->kind->isWork())
+                    ->map(fn (PlannedShift $shift) => [
+                        'kind' => $shift->kind->value,
+                        'glide' => $shift->hasGlide(),
+                    ])
+                    ->values()
+                    ->all(),
+                ...$blocks->map(fn (PlannedShift $block) => [
+                    'kind' => ShiftTypeKind::Work->value,
+                    'glide' => $block->hasGlide(),
+                ])->values()->all(),
+            ]);
 
             $windows = $blocks->map(fn (PlannedShift $source) => [
                 ShiftType::timeToMinutes((string) $source->start_time),
@@ -143,6 +159,7 @@ class ReplacePlannedShiftAction
                     'break_minutes' => $block->break_minutes,
                     'description' => $block->description,
                     'status' => $block->status,
+                    ...$block->glideAttributes(),
                 ]);
 
                 $block->kind = $absenceType->kind;
@@ -150,6 +167,9 @@ class ReplacePlannedShiftAction
                 $block->unit_id = null;
                 $block->unit_code = null;
                 $block->unit_name = null;
+                foreach (ShiftType::GLIDE_FIELDS as $field) {
+                    $block->{$field} = null;
+                }
                 $block->save();
             }
 

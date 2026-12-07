@@ -190,6 +190,7 @@ class CopyRosterWeeksAction
                         'start_time' => $shift->start_time,
                         'end_time' => $shift->end_time,
                         'break_minutes' => $shift->break_minutes,
+                        ...$shift->glideAttributes(),
                         'unit_id' => $shift->unit_id,
                         'unit_code' => $shift->unit_code,
                         'unit_name' => $shift->unit_name,

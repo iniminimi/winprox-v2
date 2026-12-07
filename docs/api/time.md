@@ -72,6 +72,6 @@ The server first locks a match when a block matches exactly one shift and that s
 
 `POST /time/schedule/publish` — marks the visible week (or month if `period=month`) as published.
 
-Shift types: `GET/POST /time/shift-types`, `PATCH /time/shift-types/{id}`, `POST /time/shift-types/{id}/active`. The body may include `is_replacement_pool`. Omitting it on update keeps the stored value. A sick type is never in the pool.
+Shift types: `GET/POST /time/shift-types`, `PATCH /time/shift-types/{id}`, `POST /time/shift-types/{id}/active`. The body may include `is_replacement_pool`. Omitting it on update keeps the stored value. A sick type is never in the pool. A work type may also send six glide times (`glide_in_start`, `glide_in_end`, `glide_break_start`, `glide_break_end`, `glide_out_start`, `glide_out_end`), all set or all empty. Omitting them on update keeps the stored windows. The windows do not change planned minutes or clock punches. Webhook `time.shift_type.saved` includes the same fields.
 
 Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`.

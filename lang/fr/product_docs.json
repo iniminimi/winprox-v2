@@ -123,6 +123,7 @@
                 "items": [
                     "Choisissez d’abord une équipe ou un site. Sans ce choix, le planning ne se charge pas.",
                     "Vue semaine ou mois. Plusieurs services le même jour, en code ou en bloc libre, par exemple 07:00–15:00. Une note par service est possible, ainsi qu’un groupe ou une unité sur le service.",
+                    "Un type de travail peut avoir des plages glissantes pour l’entrée, la pause et la sortie. Début, fin et pause restent la durée planifiée. Un pointage hors plage est un écart et reste enregistré ainsi. Ce jour a un seul bloc de travail ; un autre jour peut avoir des heures fixes.",
                     "Vous copiez une semaine vers 26 semaines d’affilée au maximum. WinProx saute les jours qui ont déjà des services ou des absences. Les notes ne suivent pas.",
                     "WinProx demande d’abord d’enregistrer les changements non sauvés si vous quittez la page ou changez de semaine ou de mois.",
                     "Chercher un remplaçant : WinProx propose les exécutants qui ont ce jour-là un type de service du vivier de remplacement. Le bloc d’origine devient une absence et le remplaçant reçoit le même créneau.",
@@ -700,7 +701,7 @@
                         ],
                         [
                             "Time",
-                            "Pointage entrée/sortie, shifts (le pointage API ne lie pas de téléphone) ; libérer l’appareil lié; pointage manuel (POST /api/v1/time/manual-clock-in, source admin, ne lie pas de téléphone) ; appliquer la pause minimale (POST /api/v1/time/work-shifts/{id}/apply-required-break) ; les équipes exposent required_break_minutes; visites GPS POST /api/v1/time/work-visits/start (unit_id ou location_id) et .../end (time:write) ; webhooks time.visit.started / time.visit.ended. La planification (GET/PUT /api/v1/time/schedule et shift-types) répond 403 si le planning est désactivé ; le pointage reste"
+                            "Pointage entrée/sortie, shifts (le pointage API ne lie pas de téléphone) ; libérer l’appareil lié; pointage manuel (POST /api/v1/time/manual-clock-in, source admin, ne lie pas de téléphone) ; appliquer la pause minimale (POST /api/v1/time/work-shifts/{id}/apply-required-break) ; les équipes exposent required_break_minutes; visites GPS POST /api/v1/time/work-visits/start (unit_id ou location_id) et .../end (time:write) ; webhooks time.visit.started / time.visit.ended. La planification (GET/PUT /api/v1/time/schedule et shift-types) répond 403 si le planning est désactivé ; le pointage reste. Un type de travail peut envoyer des plages glissantes ; elles ne modifient pas le pointage"
                         ],
                         [
                             "ESG",

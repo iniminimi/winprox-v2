@@ -171,6 +171,12 @@ class TimeScheduleController extends Controller
             'start_time' => $type->start_time,
             'end_time' => $type->end_time,
             'break_minutes' => $type->break_minutes,
+            'glide_in_start' => $type->glide_in_start,
+            'glide_in_end' => $type->glide_in_end,
+            'glide_break_start' => $type->glide_break_start,
+            'glide_break_end' => $type->glide_break_end,
+            'glide_out_start' => $type->glide_out_start,
+            'glide_out_end' => $type->glide_out_end,
             'color' => $type->color->value,
             'is_active' => $type->is_active,
             'is_replacement_pool' => $type->is_replacement_pool,
@@ -205,9 +211,17 @@ class TimeScheduleController extends Controller
     private function persistType(SaveShiftTypeRequest $request, SaveShiftTypeAction $save, ?int $shiftTypeId): ShiftType
     {
         $validated = $request->validated();
-        $existingPool = $shiftTypeId !== null
-            ? (bool) ShiftType::query()->whereKey($shiftTypeId)->value('is_replacement_pool')
-            : false;
+        $existing = $shiftTypeId !== null
+            ? ShiftType::query()->whereKey($shiftTypeId)->first()
+            : null;
+        $glide = [];
+        foreach (ShiftType::GLIDE_FIELDS as $field) {
+            if (array_key_exists($field, $validated)) {
+                $glide[$field] = $validated[$field];
+            } else {
+                $glide[$field] = $existing?->{$field};
+            }
+        }
 
         try {
             return $save->handle(
@@ -223,7 +237,13 @@ class TimeScheduleController extends Controller
                     ShiftTypeKind::from($validated['kind']),
                     array_key_exists('is_replacement_pool', $validated)
                         ? $request->boolean('is_replacement_pool')
-                        : $existingPool,
+                        : (bool) ($existing?->is_replacement_pool),
+                    $glide['glide_in_start'] ?? null,
+                    $glide['glide_in_end'] ?? null,
+                    $glide['glide_break_start'] ?? null,
+                    $glide['glide_break_end'] ?? null,
+                    $glide['glide_out_start'] ?? null,
+                    $glide['glide_out_end'] ?? null,
                 ),
                 $request->user()?->id,
                 $shiftTypeId,

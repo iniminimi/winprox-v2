@@ -26,6 +26,7 @@ class SavePlannedShiftsAction
         private ResolveRosterPeriodAction $resolvePeriod,
         private ParseRosterCellAction $parseCell,
         private AssertPlannedShiftNoOverlapAction $assertNoOverlap,
+        private AssertSingleGlideWorkBlockAction $assertGlide,
         private ListShiftTypesAction $listShiftTypes,
         private RecordRosterRestorePointAction $recordRestorePoint,
     ) {}
@@ -140,6 +141,20 @@ class SavePlannedShiftsAction
                 foreach ($kept as $row) {
                     $preservedIds[] = (int) $row->id;
                 }
+
+                try {
+                    $this->assertGlide->handle($this->glideBlocks($kept, $new));
+                } catch (RosterValidationException $e) {
+                    $invalid[] = [
+                        'worker_id' => $workerId,
+                        'date' => $date,
+                        'raw' => (string) $cell['raw'],
+                        'error' => $e->getMessage(),
+                    ];
+
+                    continue;
+                }
+
                 if ($new === [] && count($kept) === $rows->count()) {
                     continue;
                 }
@@ -207,6 +222,7 @@ class SavePlannedShiftsAction
                         'end_time' => $parsed->endTime,
                         'break_minutes' => $parsed->breakMinutes,
                         'status' => $status,
+                        ...$parsed->glideAttributes(),
                     ]);
                     $created[] = $shift;
                     $intervals[] = $this->interval($shift);
@@ -436,6 +452,30 @@ class SavePlannedShiftsAction
         return null;
     }
 
+    /**
+     * @param  list<PlannedShift>  $kept
+     * @param  list<RosterCellData>  $new
+     * @return list<array{kind: string, glide: bool}>
+     */
+    private function glideBlocks(array $kept, array $new): array
+    {
+        $blocks = [];
+        foreach ($kept as $row) {
+            $blocks[] = [
+                'kind' => $row->kind->value,
+                'glide' => $row->hasGlide(),
+            ];
+        }
+        foreach ($new as $parsed) {
+            $blocks[] = [
+                'kind' => ($parsed->shiftTypeKind ?? ShiftTypeKind::Work)->value,
+                'glide' => $parsed->hasGlide(),
+            ];
+        }
+
+        return $blocks;
+    }
+
     private function rowSignature(PlannedShift $row): string
     {
         return implode('|', [
@@ -445,6 +485,12 @@ class SavePlannedShiftsAction
             (string) $row->start_time,
             (string) $row->end_time,
             (int) $row->break_minutes,
+            (string) $row->glide_in_start,
+            (string) $row->glide_in_end,
+            (string) $row->glide_break_start,
+            (string) $row->glide_break_end,
+            (string) $row->glide_out_start,
+            (string) $row->glide_out_end,
             (string) $row->description,
             $row->status->value,
         ]);

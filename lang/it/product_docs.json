@@ -123,6 +123,7 @@
                 "items": [
                     "Scegliete prima un team o una sede. Senza quella scelta i turni non si caricano.",
                     "Vista settimana o mese. Più turni nello stesso giorno, come codice o come blocco libero, per esempio 07:00–15:00. Si può aggiungere una nota per turno, e anche un gruppo o un’unità sul turno.",
+                    "Un tipo di lavoro può avere fasce flessibili per entrata, pausa e uscita. Inizio, fine e pausa restano la durata pianificata. Una timbratura fuori fascia è uno scostamento e resta registrata così. Quel giorno ha un solo blocco di lavoro; un altro giorno può avere orari fissi.",
                     "Si copia una settimana su al massimo 26 settimane di fila. WinProx salta i giorni che hanno già turni o assenze. Le note non vengono copiate.",
                     "WinProx chiede di salvare prima le modifiche non salvate se uscite dalla pagina o cambiate settimana o mese.",
                     "Cercare un sostituto: WinProx propone esecutori che quel giorno hanno un tipo di turno del pool di sostituzione. Il blocco originale diventa un’assenza e il sostituto riceve la stessa fascia.",
@@ -700,7 +701,7 @@
                         ],
                         [
                             "Time",
-                            "Timbratura ingresso/uscita, turni (la timbratura API non associa un telefono); svincolare dispositivo; timbratura manuale (POST /api/v1/time/manual-clock-in, origine admin, non collega un telefono); applica pausa minima (POST /api/v1/time/work-shifts/{id}/apply-required-break); i team espongono required_break_minutes; visite GPS POST /api/v1/time/work-visits/start (unit_id o location_id) e .../end (time:write); webhook time.visit.started / time.visit.ended. La pianificazione (GET/PUT /api/v1/time/schedule e shift-types) risponde 403 se i turni sono spenti; la timbratura resta"
+                            "Timbratura ingresso/uscita, turni (la timbratura API non associa un telefono); svincolare dispositivo; timbratura manuale (POST /api/v1/time/manual-clock-in, origine admin, non collega un telefono); applica pausa minima (POST /api/v1/time/work-shifts/{id}/apply-required-break); i team espongono required_break_minutes; visite GPS POST /api/v1/time/work-visits/start (unit_id o location_id) e .../end (time:write); webhook time.visit.started / time.visit.ended. La pianificazione (GET/PUT /api/v1/time/schedule e shift-types) risponde 403 se i turni sono spenti; la timbratura resta. Un tipo di lavoro può inviare fasce flessibili; non cambiano la timbratura"
                         ],
                         [
                             "ESG",

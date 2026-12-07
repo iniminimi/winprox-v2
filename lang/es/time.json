@@ -928,7 +928,14 @@
             "correction_empty": "No se indicaron operaciones de corrección.",
             "correction_unknown_op": "Operación de corrección desconocida.",
             "correction_missing_block": "Faltan datos del bloque.",
-            "correction_invalid_date": "Fecha no válida."
+            "correction_invalid_date": "Fecha no válida.",
+            "glide_incomplete": "Rellene las tres franjas, o déjelas las tres vacías.",
+            "glide_in_before_out": "La franja de entrada termina antes de la franja de salida.",
+            "glide_break_between": "La franja de pausa queda entre la franja de entrada y la de salida.",
+            "glide_break_short": "Los minutos de pausa no caben en la franja de pausa.",
+            "glide_start_outside": "La hora de inicio cae en la franja de entrada.",
+            "glide_end_outside": "La hora de fin cae en la franja de salida.",
+            "glide_one_block": "Un día con franjas flexibles tiene un solo bloque de trabajo."
         },
         "types": {
             "add": "Añadir tipo",
@@ -938,6 +945,12 @@
             "start": "Inicio",
             "end": "Fin",
             "break": "Pausa (minutos)",
+            "glide_hint": "Vacío = horas fijas. Rellene las tres franjas para fichar con horario flexible en este código. La duración de arriba sigue siendo el día planificado.",
+            "glide_in": "Entrada desde",
+            "glide_break": "Pausa desde",
+            "glide_out": "Salida desde",
+            "glide_until": "hasta",
+            "glide_line": "Entrada :in · Pausa :break · Salida :out",
             "color": "Color",
             "deactivate": "Desactivar",
             "activate": "Activar",

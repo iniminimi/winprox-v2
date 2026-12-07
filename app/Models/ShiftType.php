@@ -13,6 +13,16 @@ class ShiftType extends Model
 {
     use BelongsToTenant, HasFactory;
 
+    /** @var list<string> */
+    public const GLIDE_FIELDS = [
+        'glide_in_start',
+        'glide_in_end',
+        'glide_break_start',
+        'glide_break_end',
+        'glide_out_start',
+        'glide_out_end',
+    ];
+
     protected $fillable = [
         'tenant_id',
         'code',
@@ -24,6 +34,12 @@ class ShiftType extends Model
         'color',
         'is_active',
         'is_replacement_pool',
+        'glide_in_start',
+        'glide_in_end',
+        'glide_break_start',
+        'glide_break_end',
+        'glide_out_start',
+        'glide_out_end',
     ];
 
     protected $casts = [
@@ -70,5 +86,72 @@ class ShiftType extends Model
         }
 
         return substr($time, 0, 5);
+    }
+
+    /**
+     * @return array<string, null>
+     */
+    public static function emptyGlide(): array
+    {
+        return array_fill_keys(self::GLIDE_FIELDS, null);
+    }
+
+    public function hasGlide(): bool
+    {
+        foreach (self::GLIDE_FIELDS as $field) {
+            if ($this->{$field} === null || $this->{$field} === '') {
+                return false;
+            }
+        }
+
+        return $this->kind->isWork();
+    }
+
+    /**
+     * @return array<string, ?string>
+     */
+    public function glideSnapshot(): array
+    {
+        if (! $this->hasGlide()) {
+            return self::emptyGlide();
+        }
+
+        $snapshot = [];
+        foreach (self::GLIDE_FIELDS as $field) {
+            $snapshot[$field] = self::formatTime($this->{$field});
+        }
+
+        return $snapshot;
+    }
+
+    public function glideLabel(): string
+    {
+        if (! $this->hasGlide()) {
+            return '';
+        }
+
+        return self::glideLabelFrom(
+            $this->glide_in_start,
+            $this->glide_in_end,
+            $this->glide_break_start,
+            $this->glide_break_end,
+            $this->glide_out_start,
+            $this->glide_out_end,
+        );
+    }
+
+    public static function glideLabelFrom(
+        ?string $inStart,
+        ?string $inEnd,
+        ?string $breakStart,
+        ?string $breakEnd,
+        ?string $outStart,
+        ?string $outEnd,
+    ): string {
+        return __('time.schedule.types.glide_line', [
+            'in' => self::formatTime($inStart).'–'.self::formatTime($inEnd),
+            'break' => self::formatTime($breakStart).'–'.self::formatTime($breakEnd),
+            'out' => self::formatTime($outStart).'–'.self::formatTime($outEnd),
+        ]);
     }
 }

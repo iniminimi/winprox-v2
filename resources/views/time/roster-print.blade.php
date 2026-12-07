@@ -51,7 +51,7 @@
                         <span class="wp-roster-print__legend-item">
                             <span class="wp-roster-color-preview {{ $type->color->hasFill() ? 'wp-roster-cell--'.$type->color->value : '' }}" aria-hidden="true"></span>
                             <strong>{{ $type->code }}</strong>
-                            <span class="wp-muted">{{ $type->start_time }}–{{ $type->end_time }}</span>
+                            <span class="wp-muted">{{ $type->start_time }}–{{ $type->end_time }}@if ($type->hasGlide()) · {{ $type->glideLabel() }}@endif</span>
                         </span>
                     @endforeach
                     @foreach ($absenceLegend as $type)

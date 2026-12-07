@@ -2371,6 +2371,10 @@
                     "text": "Fate clic su <strong>Aggiungi</strong> per creare un nuovo tipo o su <strong>Modifica</strong> per adattarne uno esistente.<br><br>Inserite almeno <strong>codice</strong>, <strong>nome</strong> e <strong>categoria</strong>. Poi scegliete un <strong>colore</strong> e salvate.<br><br>Importante: le modifiche a un tipo esistente non si applicano automaticamente ai servizi già presenti nel turno. Cambiate orari, nome o colore? I servizi esistenti restano invariati. Solo i servizi nuovi o reinseriti usano le impostazioni aggiornate.<br><br>Volete adattare anche i servizi esistenti? Modificateli manualmente nel turno.<br><br>Prima di salvare, WinProx chiede una conferma. Un tipo di turno riguarda l'intera organizzazione, tutti i reparti."
                 },
                 {
+                    "label": "Fasce flessibili",
+                    "text": "In un tipo di lavoro potete compilare tre fasce: entrata, pausa e uscita. Ogni fascia è un dalle–alle.<br><br>L’ora di inizio, quella di fine e i minuti di pausa restano la durata pianificata di quel giorno. Le fasce dicono solo quando una timbratura è in regola.<br><br>Una timbratura dentro la fascia è in regola. Una timbratura prima o dopo è uno scostamento. WinProx non modifica quella timbratura. Il tempo timbrato e il saldo degli straordinari continuano a usare le timbrature reali.<br><br>Lasciate le fasce vuote per orari fissi. In un giorno con fasce pianificate un solo blocco di lavoro. Un altro giorno può essere un tipo fisso."
+                },
+                {
                     "label": "Categoria: lavoro",
                     "text": "Scegliete <strong>Lavoro</strong> per un normale servizio di lavoro.<br><br>Inserite l’ora di inizio, di fine e facoltativamente la pausa (in minuti).<br><br>Quando poi digitate il codice (ad esempio V2) nel turno, WinProx compila automaticamente gli orari corrispondenti.<br><br>Potete anche inserire direttamente orari liberi, senza un tipo di turno. Ad esempio 07:00-15:00. È utile per una deroga una tantum dal turno abituale."
                 },

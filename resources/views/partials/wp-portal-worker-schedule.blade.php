@@ -44,6 +44,9 @@
                             @if ($entry->description !== null)
                                 <span class="wp-muted wp-portal-schedule__note">{{ $entry->description }}</span>
                             @endif
+                            @if ($entry->glide !== '')
+                                <span class="wp-muted wp-portal-schedule__note">{{ $entry->glide }}</span>
+                            @endif
                         </td>
                         <td class="wp-portal-schedule__hours">{{ $entry->hours !== '' ? $entry->hours : '—' }} @include('partials.wp-portal-clock-alert', ['alert' => $entry->clockAlert])</td>
                     </tr>

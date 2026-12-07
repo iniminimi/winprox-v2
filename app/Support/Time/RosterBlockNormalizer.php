@@ -21,7 +21,7 @@ final class RosterBlockNormalizer
      * @param  array{id?: int|null, shift_type_id?: int|null, start_time?: ?string, end_time?: ?string, break_minutes?: int|null, unit_id?: int|null, description?: ?string}  $block
      * @param  Collection<int, ShiftType>  $types
      * @param  Collection<int, Unit>  $units
-     * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string}
+     * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string, glide_in_start: ?string, glide_in_end: ?string, glide_break_start: ?string, glide_break_end: ?string, glide_out_start: ?string, glide_out_end: ?string}
      */
     public static function normalize(array $block, Collection $types, Collection $units, int $index): array
     {
@@ -34,6 +34,7 @@ final class RosterBlockNormalizer
             'start_time' => null,
             'end_time' => null,
             'break_minutes' => (int) ($block['break_minutes'] ?? 0),
+            ...ShiftType::emptyGlide(),
             'description' => trim((string) ($block['description'] ?? '')) !== ''
                 ? mb_substr(trim((string) $block['description']), 0, TextDescriptionLimits::MAX)
                 : null,
@@ -54,6 +55,7 @@ final class RosterBlockNormalizer
                 $resolved['start_time'] = ShiftType::formatTime($type->start_time);
                 $resolved['end_time'] = ShiftType::formatTime($type->end_time);
                 $resolved['break_minutes'] = (int) $type->break_minutes;
+                $resolved = array_merge($resolved, $type->glideSnapshot());
             }
         } else {
             $start = trim((string) ($block['start_time'] ?? ''));

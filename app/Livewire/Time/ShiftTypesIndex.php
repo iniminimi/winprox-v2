@@ -38,6 +38,19 @@ class ShiftTypesIndex extends Component
     public string $typeStart = '07:00';
     public string $typeEnd = '15:00';
     public int $typeBreak = 0;
+
+    public string $typeGlideInStart = '';
+
+    public string $typeGlideInEnd = '';
+
+    public string $typeGlideBreakStart = '';
+
+    public string $typeGlideBreakEnd = '';
+
+    public string $typeGlideOutStart = '';
+
+    public string $typeGlideOutEnd = '';
+
     public string $typeColor = 'none';
     public string $typeKind = 'work';
 
@@ -84,6 +97,12 @@ class ShiftTypesIndex extends Component
         $this->typeStart = $type->start_time ?? '07:00';
         $this->typeEnd = $type->end_time ?? '15:00';
         $this->typeBreak = (int) $type->break_minutes;
+        $this->typeGlideInStart = ShiftType::formatTime($type->glide_in_start);
+        $this->typeGlideInEnd = ShiftType::formatTime($type->glide_in_end);
+        $this->typeGlideBreakStart = ShiftType::formatTime($type->glide_break_start);
+        $this->typeGlideBreakEnd = ShiftType::formatTime($type->glide_break_end);
+        $this->typeGlideOutStart = ShiftType::formatTime($type->glide_out_start);
+        $this->typeGlideOutEnd = ShiftType::formatTime($type->glide_out_end);
         $this->typeColor = $type->color->value;
         $this->typeKind = $type->kind->value;
         $this->typeReplacementPool = (bool) $type->is_replacement_pool;
@@ -141,6 +160,12 @@ class ShiftTypesIndex extends Component
                         isActive: $type->is_active,
                         kind: $kind,
                         isReplacementPool: $kind->allowsReplacementPool() ? $this->typeReplacementPool : false,
+                        glideInStart: $kind->isWork() ? $validated['typeGlideInStart'] : null,
+                        glideInEnd: $kind->isWork() ? $validated['typeGlideInEnd'] : null,
+                        glideBreakStart: $kind->isWork() ? $validated['typeGlideBreakStart'] : null,
+                        glideBreakEnd: $kind->isWork() ? $validated['typeGlideBreakEnd'] : null,
+                        glideOutStart: $kind->isWork() ? $validated['typeGlideOutStart'] : null,
+                        glideOutEnd: $kind->isWork() ? $validated['typeGlideOutEnd'] : null,
                     ),
                     auth()->id(),
                     $type->id,
@@ -159,13 +184,24 @@ class ShiftTypesIndex extends Component
                         isActive: true,
                         kind: $kind,
                         isReplacementPool: $kind->allowsReplacementPool() ? $this->typeReplacementPool : false,
+                        glideInStart: $kind->isWork() ? $validated['typeGlideInStart'] : null,
+                        glideInEnd: $kind->isWork() ? $validated['typeGlideInEnd'] : null,
+                        glideBreakStart: $kind->isWork() ? $validated['typeGlideBreakStart'] : null,
+                        glideBreakEnd: $kind->isWork() ? $validated['typeGlideBreakEnd'] : null,
+                        glideOutStart: $kind->isWork() ? $validated['typeGlideOutStart'] : null,
+                        glideOutEnd: $kind->isWork() ? $validated['typeGlideOutEnd'] : null,
                     ),
                     auth()->id(),
                 );
             }
         } catch (RosterValidationException|InvalidArgumentException $e) {
             $this->showOrgConfirm = false;
-            $this->addError('typeCode', __($e->getMessage()));
+            $message = __($e->getMessage());
+            if (str_starts_with($e->getMessage(), 'time.schedule.errors.glide_')) {
+                $this->addError('typeGlideInStart', $message);
+            } else {
+                $this->addError('typeCode', $message);
+            }
 
             return;
         }
@@ -190,6 +226,12 @@ class ShiftTypesIndex extends Component
             $fieldRules['typeStart'] = $rules['start_time'];
             $fieldRules['typeEnd'] = $rules['end_time'];
             $fieldRules['typeBreak'] = $rules['break_minutes'];
+            $fieldRules['typeGlideInStart'] = $rules['glide_in_start'];
+            $fieldRules['typeGlideInEnd'] = $rules['glide_in_end'];
+            $fieldRules['typeGlideBreakStart'] = $rules['glide_break_start'];
+            $fieldRules['typeGlideBreakEnd'] = $rules['glide_break_end'];
+            $fieldRules['typeGlideOutStart'] = $rules['glide_out_start'];
+            $fieldRules['typeGlideOutEnd'] = $rules['glide_out_end'];
         }
 
         try {
@@ -200,6 +242,12 @@ class ShiftTypesIndex extends Component
                 'typeStart' => __('time.schedule.types.start'),
                 'typeEnd' => __('time.schedule.types.end'),
                 'typeBreak' => __('time.schedule.types.break'),
+                'typeGlideInStart' => __('time.schedule.types.glide_in'),
+                'typeGlideInEnd' => __('time.schedule.types.glide_until'),
+                'typeGlideBreakStart' => __('time.schedule.types.glide_break'),
+                'typeGlideBreakEnd' => __('time.schedule.types.glide_until'),
+                'typeGlideOutStart' => __('time.schedule.types.glide_out'),
+                'typeGlideOutEnd' => __('time.schedule.types.glide_until'),
                 'typeColor' => __('time.schedule.types.color'),
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -234,6 +282,12 @@ class ShiftTypesIndex extends Component
         $this->typeStart = '07:00';
         $this->typeEnd = '15:00';
         $this->typeBreak = 0;
+        $this->typeGlideInStart = '';
+        $this->typeGlideInEnd = '';
+        $this->typeGlideBreakStart = '';
+        $this->typeGlideBreakEnd = '';
+        $this->typeGlideOutStart = '';
+        $this->typeGlideOutEnd = '';
         $this->typeColor = ShiftTypeColor::default()->value;
         $this->typeKind = ShiftTypeKind::Work->value;
         $this->typeReplacementPool = false;

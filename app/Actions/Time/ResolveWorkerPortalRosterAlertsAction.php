@@ -206,6 +206,15 @@ class ResolveWorkerPortalRosterAlertsAction
             return null;
         }
 
+        if ($endPlan->hasGlide()) {
+            $outEnd = Carbon::parse($date)->startOfDay()
+                ->addMinutes(ShiftType::timeToMinutes((string) $endPlan->glide_out_end));
+
+            return $lastOut->greaterThan($outEnd)
+                ? PortalRosterClockAlert::LateOut
+                : null;
+        }
+
         $endMinutes = ShiftType::timeToMinutes($endPlan->end_time);
         $plannedEnd = Carbon::parse($date)->startOfDay()->addMinutes($endMinutes);
         if ($endPlan->start_time !== null && $endMinutes <= ShiftType::timeToMinutes($endPlan->start_time)) {
@@ -224,6 +233,26 @@ class ResolveWorkerPortalRosterAlertsAction
         Carbon $now,
         int $tolerance,
     ): ?PortalRosterClockAlert {
+        if ($planned->hasGlide()) {
+            $inStart = Carbon::parse($date)->startOfDay()
+                ->addMinutes(ShiftType::timeToMinutes((string) $planned->glide_in_start));
+            $inEnd = Carbon::parse($date)->startOfDay()
+                ->addMinutes(ShiftType::timeToMinutes((string) $planned->glide_in_end));
+
+            if ($firstIn === null) {
+                return $now->greaterThanOrEqualTo($inEnd)
+                    ? PortalRosterClockAlert::Absent
+                    : null;
+            }
+            if ($firstIn->lessThan($inStart)) {
+                return PortalRosterClockAlert::Early;
+            }
+
+            return $firstIn->greaterThan($inEnd)
+                ? PortalRosterClockAlert::Late
+                : null;
+        }
+
         if ($planned->start_time === null) {
             if ($firstIn === null && $date < $now->toDateString()) {
                 return PortalRosterClockAlert::Absent;

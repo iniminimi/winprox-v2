@@ -5,6 +5,7 @@ namespace App\Actions\Time;
 use App\Enums\RosterAttendanceStatus;
 use App\Models\PlannedShift;
 use App\Models\ShiftType;
+use App\Models\WorkBreak;
 use App\Models\WorkShift;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -49,6 +50,7 @@ class CompareRosterAttendanceAction
             ->where('clock_in_at', '<=', $to)
             ->orderBy('clock_in_at')
             ->orderBy('id')
+            ->with('breaks')
             ->get()
             ->groupBy(fn (WorkShift $shift) => $shift->worker_id.':'.$shift->clock_in_at->toDateString());
 
@@ -115,15 +117,12 @@ class CompareRosterAttendanceAction
         }
 
         $blockWindows = $workBlocks
-            ->map(fn (PlannedShift $shift) => [
-                ShiftType::timeToMinutes((string) $shift->start_time),
-                ShiftType::timeToMinutes((string) $shift->end_time),
-            ])
+            ->map(fn (PlannedShift $shift) => $this->attendanceSpan($shift))
             ->all();
 
         $blocks = [];
         foreach ($workBlocks as $block) {
-            $blocks[(int) $block->id] = $this->blockStatus($block, $sessions, $blockWindows, $date, $now, $tolerance);
+            $blocks[(int) $block->id] = $this->blockStatus($block, $sessions, $dayPunches, $blockWindows, $date, $now, $tolerance);
         }
 
         $unplanned = 0;
@@ -154,11 +153,13 @@ class CompareRosterAttendanceAction
     }
 
     /**
-     * @param  Collection<int, array{0: int, 1: int}>  $sessions
+     * @param  Collection<int, array{0: int, 1: int, 2: bool}>  $sessions
+     * @param  Collection<int, WorkShift>  $dayPunches
      */
     private function blockStatus(
         PlannedShift $block,
         Collection $sessions,
+        Collection $dayPunches,
         array $blockWindows,
         string $date,
         Carbon $now,
@@ -170,9 +171,10 @@ class CompareRosterAttendanceAction
 
         $start = ShiftType::timeToMinutes($block->start_time);
         $end = ShiftType::timeToMinutes($block->end_time);
+        [$spanStart, $spanEnd] = $this->attendanceSpan($block);
 
         $covering = $sessions->filter(
-            fn (array $session) => $session[0] < $end && $start < $session[1],
+            fn (array $session) => $session[0] < $spanEnd && $spanStart < $session[1],
         )->values();
 
         if ($covering->isEmpty()) {
@@ -191,6 +193,10 @@ class CompareRosterAttendanceAction
             fn (array $session) => $session[0] <= $start
                 && $this->touchesOtherBlock($session, $blockWindows, [$start, $end]),
         );
+        if ($block->hasGlide()) {
+            return $this->glideBlockStatus($block, $dayPunches, (int) $firstIn, (int) $lastOut, $hasOpen, $date, $now);
+        }
+
         if (! $bridgesIn && ! $this->withinAttendanceWindow($firstIn, $start, $tolerance)) {
             return RosterAttendanceStatus::Deviation->value;
         }
@@ -309,6 +315,115 @@ class CompareRosterAttendanceAction
         return max(0, $sessionEnd - $session[0] - $covered);
     }
 
+    /**
+     * @param  Collection<int, WorkShift>  $dayPunches
+     */
+    private function glideBlockStatus(
+        PlannedShift $block,
+        Collection $dayPunches,
+        int $firstIn,
+        int $lastOut,
+        bool $hasOpen,
+        string $date,
+        Carbon $now,
+    ): string {
+        $inStart = ShiftType::timeToMinutes((string) $block->glide_in_start);
+        $inEnd = ShiftType::timeToMinutes((string) $block->glide_in_end);
+        $outStart = ShiftType::timeToMinutes((string) $block->glide_out_start);
+        $outEnd = ShiftType::timeToMinutes((string) $block->glide_out_end);
+
+        if ($firstIn < $inStart || $firstIn > $inEnd) {
+            return RosterAttendanceStatus::Deviation->value;
+        }
+
+        if ($hasOpen) {
+            if ($this->clockInstantPassed($date, $now, $outEnd)) {
+                return RosterAttendanceStatus::Deviation->value;
+            }
+        } elseif ($lastOut < $outStart || $lastOut > $outEnd) {
+            return RosterAttendanceStatus::Deviation->value;
+        }
+
+        if ($this->glideBreakSticksOut($block, $dayPunches, $date, $now)) {
+            return RosterAttendanceStatus::Deviation->value;
+        }
+
+        return RosterAttendanceStatus::Ok->value;
+    }
+
+    /**
+     * @param  Collection<int, WorkShift>  $dayPunches
+     */
+    private function glideBreakSticksOut(PlannedShift $block, Collection $dayPunches, string $date, Carbon $now): bool
+    {
+        $windowStart = ShiftType::timeToMinutes((string) $block->glide_break_start);
+        $windowEnd = ShiftType::timeToMinutes((string) $block->glide_break_end);
+        $day = Carbon::parse($date)->startOfDay();
+        [$spanStart, $spanEnd] = $this->attendanceSpan($block);
+
+        foreach ($dayPunches as $punch) {
+            $session = $this->sessionInterval($punch);
+            if (! ($session[0] < $spanEnd && $spanStart < $session[1])) {
+                continue;
+            }
+
+            foreach ($punch->breaks as $break) {
+                if (! $break instanceof WorkBreak || $break->started_at === null) {
+                    continue;
+                }
+                $start = $this->minuteOnDay($break->started_at, $day);
+                $end = $this->minuteOnDay($break->ended_at ?? $now, $day);
+                if ($start < $windowStart || $end > $windowEnd) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @return array{0: int, 1: int}
+     */
+    private function attendanceSpan(PlannedShift $shift): array
+    {
+        if ($shift->hasGlide()) {
+            return [
+                ShiftType::timeToMinutes((string) $shift->glide_in_start),
+                ShiftType::timeToMinutes((string) $shift->glide_out_end),
+            ];
+        }
+
+        return [
+            ShiftType::timeToMinutes((string) $shift->start_time),
+            ShiftType::timeToMinutes((string) $shift->end_time),
+        ];
+    }
+
+    private function minuteOnDay(Carbon $at, Carbon $day): int
+    {
+        if ($at->lt($day)) {
+            return 0;
+        }
+        if ($at->toDateString() !== $day->toDateString()) {
+            return 24 * 60;
+        }
+
+        return ($at->hour * 60) + $at->minute;
+    }
+
+    private function clockInstantPassed(string $date, Carbon $now, int $minutes): bool
+    {
+        if ($date < $now->toDateString()) {
+            return true;
+        }
+        if ($date > $now->toDateString()) {
+            return false;
+        }
+
+        return $now->greaterThanOrEqualTo(Carbon::parse($date)->startOfDay()->addMinutes($minutes));
+    }
+
     private function toleranceMinutes(): int
     {
         return max(0, (int) config('time.roster_attendance_tolerance_minutes', 15));
@@ -350,8 +465,11 @@ class CompareRosterAttendanceAction
             return $now->greaterThanOrEqualTo(Carbon::parse($date)->endOfDay()->addMinutes($tolerance));
         }
 
-        $windowEnd = Carbon::parse($date)->startOfDay()
-            ->addMinutes(ShiftType::timeToMinutes($planned->end_time) + $tolerance);
+        $endMinutes = $planned->hasGlide()
+            ? ShiftType::timeToMinutes((string) $planned->glide_out_end)
+            : ShiftType::timeToMinutes($planned->end_time);
+        $grace = $planned->hasGlide() ? 0 : $tolerance;
+        $windowEnd = Carbon::parse($date)->startOfDay()->addMinutes($endMinutes + $grace);
 
         return $now->greaterThanOrEqualTo($windowEnd);
     }
@@ -366,11 +484,12 @@ class CompareRosterAttendanceAction
             return false;
         }
 
-        if ($planned->end_time === null) {
+        $endTime = $planned->hasGlide() ? $planned->glide_out_end : $planned->end_time;
+        if ($endTime === null) {
             return $now->greaterThanOrEqualTo(Carbon::parse($date)->endOfDay());
         }
 
-        $endMinutes = ShiftType::timeToMinutes($planned->end_time);
+        $endMinutes = ShiftType::timeToMinutes((string) $endTime);
         $plannedEnd = Carbon::parse($date)->startOfDay()->addMinutes($endMinutes);
 
         return $now->greaterThanOrEqualTo($plannedEnd);

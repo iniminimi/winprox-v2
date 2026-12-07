@@ -31,6 +31,7 @@ class CorrectPlannedShiftAction
     public function __construct(
         private ListShiftTypesAction $listShiftTypes,
         private AssertPlannedShiftNoOverlapAction $assertNoOverlap,
+        private AssertSingleGlideWorkBlockAction $assertGlide,
         private AuditRecorder $audit,
         private NotifyWorkersOfHistoricalRosterCorrectionAction $notifyCorrected,
     ) {}
@@ -152,6 +153,19 @@ class CorrectPlannedShiftAction
                 }
             }
             $this->assertNoOverlap->handle($intervals);
+            foreach ($affectedDays as [$workerId, $date]) {
+                $this->assertGlide->handle(
+                    PlannedShift::query()
+                        ->where('worker_id', $workerId)
+                        ->whereDate('work_date', $date)
+                        ->get()
+                        ->map(fn (PlannedShift $row) => [
+                            'kind' => $row->kind->value,
+                            'glide' => $row->hasGlide(),
+                        ])
+                        ->all(),
+                );
+            }
 
             return $results;
         });
@@ -215,7 +229,7 @@ class CorrectPlannedShiftAction
     /**
      * @param  Collection<int, \App\Models\ShiftType>  $types
      * @param  Collection<int, Unit>  $units
-     * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string}
+     * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string, glide_in_start: ?string, glide_in_end: ?string, glide_break_start: ?string, glide_break_end: ?string, glide_out_start: ?string, glide_out_end: ?string}
      */
     private function normalizeFor(array $block, Collection $types, Collection $units, Worker $worker, int $index): array
     {
@@ -274,6 +288,7 @@ class CorrectPlannedShiftAction
             'start_time' => $shift->start_time,
             'end_time' => $shift->end_time,
             'break_minutes' => (int) $shift->break_minutes,
+            ...$shift->glideAttributes(),
             'description' => $shift->description,
             'status' => $shift->status->value,
         ];

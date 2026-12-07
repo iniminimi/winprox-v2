@@ -22,7 +22,38 @@ final class RosterCellData
         public ?int $locationId = null,
         public ?string $errorKey = null,
         public ?int $ambiguousCount = null,
+        public ?string $glideInStart = null,
+        public ?string $glideInEnd = null,
+        public ?string $glideBreakStart = null,
+        public ?string $glideBreakEnd = null,
+        public ?string $glideOutStart = null,
+        public ?string $glideOutEnd = null,
     ) {}
+
+    public function hasGlide(): bool
+    {
+        return $this->glideInStart !== null
+            && $this->glideInEnd !== null
+            && $this->glideBreakStart !== null
+            && $this->glideBreakEnd !== null
+            && $this->glideOutStart !== null
+            && $this->glideOutEnd !== null;
+    }
+
+    /**
+     * @return array<string, ?string>
+     */
+    public function glideAttributes(): array
+    {
+        return [
+            'glide_in_start' => $this->glideInStart,
+            'glide_in_end' => $this->glideInEnd,
+            'glide_break_start' => $this->glideBreakStart,
+            'glide_break_end' => $this->glideBreakEnd,
+            'glide_out_start' => $this->glideOutStart,
+            'glide_out_end' => $this->glideOutEnd,
+        ];
+    }
 
     public function isEmpty(): bool
     {

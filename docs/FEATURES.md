@@ -1273,6 +1273,19 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   een absence-kind, unit-snapshot leeggemaakt — `absence_has_unit` verbiedt absence + groep).
   Codelegende (werk / afwezigheid / groepen) via knop **Legende** (modal naast Publiceren).
   Ongeldige cellen: rode rand.
+  Een werktype kan drie glijvensters hebben (inklokken, pauze, uitklokken), alle zes tijden of geen.
+  Leeg = vaste uren, met de marge van 15 minuten. Gevuld: een prik is in orde op elke minuut
+  binnen het venster, erbuiten een afwijking, zonder die marge erbovenop. Begin, einde en
+  pauze blijven de geplande minuten. De geklokte minuten en het overurensaldo blijven de
+  echte prikken; een afwijking wordt niet naar het venster of het ingegeven uur geschoven.
+  CIAO krijgt die prikken ongewijzigd. De vensters worden op de geplande dienst gekopieerd
+  op het moment dat de code in het raster komt. Het type later wijzigen laat bestaande
+  dagen staan; de cel leegmaken en de code opnieuw zetten neemt de nieuwe vensters mee.
+  Dag bewerken leest het type opnieuw, net als begin en einde. Op een glijdag staat één
+  werkblok. De overlap met een geklokte dienst gebruikt de hele span van het vroegste
+  inklokvenster tot het laatste uitklokvenster. Een open dienst of een vergeten uitklok
+  telt pas na het einde van het uitklokvenster. De legende, de afdruk en Mijn rooster
+  tonen de vensters naast de ingegeven uren. Het raster toont de code.
 - **Plek (groep/unit):** optioneel in dezelfde cel: `D1/G1` of `07:00-12:00/G1` (spatie mag;
   canonical `/`). In de grid: **groep op de regel onder de dienstcode**, kleiner lettertype.
   Opslaan blijft `D1/G1`. `units.roster_code` uniek per locatie (zetten: Locaties → unit

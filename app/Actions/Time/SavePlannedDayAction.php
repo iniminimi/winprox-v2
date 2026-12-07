@@ -28,6 +28,7 @@ class SavePlannedDayAction
 {
     public function __construct(
         private AssertPlannedShiftNoOverlapAction $assertNoOverlap,
+        private AssertSingleGlideWorkBlockAction $assertGlide,
         private ListShiftTypesAction $listShiftTypes,
         private RecordRosterRestorePointAction $recordRestorePoint,
     ) {}
@@ -69,6 +70,19 @@ class SavePlannedDayAction
         foreach ($data->blocks as $index => $block) {
             $normalized[] = RosterBlockNormalizer::normalize($block, $types, $catalog, $index);
         }
+
+        $this->assertGlide->handle(array_map(
+            fn (array $block) => [
+                'kind' => (string) $block['kind'],
+                'glide' => $block['glide_in_start'] !== null
+                    && $block['glide_in_end'] !== null
+                    && $block['glide_break_start'] !== null
+                    && $block['glide_break_end'] !== null
+                    && $block['glide_out_start'] !== null
+                    && $block['glide_out_end'] !== null,
+            ],
+            $normalized,
+        ));
 
         $this->assertNoOverlap->handle(array_map(
             fn (array $block) => [
@@ -130,6 +144,12 @@ class SavePlannedDayAction
                         'end_time' => $block['end_time'],
                         'break_minutes' => $block['break_minutes'],
                         'description' => $block['description'],
+                        'glide_in_start' => $block['glide_in_start'],
+                        'glide_in_end' => $block['glide_in_end'],
+                        'glide_break_start' => $block['glide_break_start'],
+                        'glide_break_end' => $block['glide_break_end'],
+                        'glide_out_start' => $block['glide_out_start'],
+                        'glide_out_end' => $block['glide_out_end'],
                     ]);
                     if ($row->isDirty()) {
                         $row->status = $status;
@@ -156,6 +176,12 @@ class SavePlannedDayAction
                     'break_minutes' => $block['break_minutes'],
                     'description' => $block['description'],
                     'status' => $status,
+                    'glide_in_start' => $block['glide_in_start'],
+                    'glide_in_end' => $block['glide_in_end'],
+                    'glide_break_start' => $block['glide_break_start'],
+                    'glide_break_end' => $block['glide_break_end'],
+                    'glide_out_start' => $block['glide_out_start'],
+                    'glide_out_end' => $block['glide_out_end'],
                 ]);
                 $created++;
             }

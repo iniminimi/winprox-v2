@@ -123,6 +123,7 @@
                 "items": [
                     "Elija primero un equipo o una sede. Sin esa elección el cuadrante no carga.",
                     "Vista de semana o de mes. Varios turnos en un día, como código o como bloque libre, por ejemplo 07:00–15:00. Se puede poner una nota por turno, y también un grupo o una unidad en el turno.",
+                    "Un tipo de trabajo puede tener franjas flexibles para la entrada, la pausa y la salida. Inicio, fin y pausa siguen siendo la duración planificada. Un fichaje fuera de la franja es una desviación y queda registrado así. Ese día tiene un solo bloque de trabajo; otro día puede tener horas fijas.",
                     "Se copia una semana hacia un máximo de 26 semanas seguidas. WinProx omite los días que ya tienen turnos o ausencias. Las notas no se copian.",
                     "WinProx pide guardar primero los cambios no guardados si sale de la página o cambia de semana o de mes.",
                     "Buscar un sustituto: WinProx propone operarios que ese día tienen un tipo de turno de la bolsa de sustitución. El bloque original pasa a ser una ausencia y el sustituto recibe el mismo tramo.",
@@ -700,7 +701,7 @@
                         ],
                         [
                             "Time",
-                            "Fichar entrada/salida, turnos (el fichaje API no vincula un móvil); liberar dispositivo vinculado; fichaje manual (POST /api/v1/time/manual-clock-in, origen admin, no vincula teléfono); aplicar pausa mínima (POST /api/v1/time/work-shifts/{id}/apply-required-break); los equipos exponen required_break_minutes; visitas GPS POST /api/v1/time/work-visits/start (unit_id o location_id) y .../end (time:write); webhooks time.visit.started / time.visit.ended. La planificación (GET/PUT /api/v1/time/schedule y shift-types) responde 403 si el cuadrante está apagado; el fichaje sigue"
+                            "Fichar entrada/salida, turnos (el fichaje API no vincula un móvil); liberar dispositivo vinculado; fichaje manual (POST /api/v1/time/manual-clock-in, origen admin, no vincula teléfono); aplicar pausa mínima (POST /api/v1/time/work-shifts/{id}/apply-required-break); los equipos exponen required_break_minutes; visitas GPS POST /api/v1/time/work-visits/start (unit_id o location_id) y .../end (time:write); webhooks time.visit.started / time.visit.ended. La planificación (GET/PUT /api/v1/time/schedule y shift-types) responde 403 si el cuadrante está apagado; el fichaje sigue. Un tipo de trabajo puede enviar franjas flexibles; no cambian el fichaje"
                         ],
                         [
                             "ESG",

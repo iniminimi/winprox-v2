@@ -123,6 +123,7 @@
                 "items": [
                     "Choose a team or a location first. Without that choice the roster does not load.",
                     "Week or month view. Several shifts on one day, as a code or as a free block, for example 07:00–15:00. A note per shift is possible, and so is a group or unit on the shift.",
+                    "A work type can have glide windows for clock-in, break and clock-out. Start, end and break stay the planned length. A punch outside the window is a deviation and stays recorded that way. Such a day has one work block; another day can have fixed hours.",
                     "You copy a week to at most 26 weeks in a row. WinProx skips days that already have shifts or absences. Notes are not copied.",
                     "WinProx asks you to save unsaved changes first if you leave the page or switch week or month.",
                     "Find a replacement: WinProx suggests workers who have a replacement-pool shift type that day. The original block becomes an absence and the replacement gets the same time slot.",
@@ -701,7 +702,7 @@
                         ],
                         [
                             "Time",
-                            "Clock in/out, shifts (API clock-in does not bind a phone); release bound device; manual clock-in (POST /api/v1/time/manual-clock-in, admin source, does not bind a phone); apply minimum break (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams expose required_break_minutes; GPS work visits POST /api/v1/time/work-visits/start (unit_id or location_id) and .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule and shift-types) returns 403 when the roster is off; clock-in stays"
+                            "Clock in/out, shifts (API clock-in does not bind a phone); release bound device; manual clock-in (POST /api/v1/time/manual-clock-in, admin source, does not bind a phone); apply minimum break (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams expose required_break_minutes; GPS work visits POST /api/v1/time/work-visits/start (unit_id or location_id) and .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule and shift-types) returns 403 when the roster is off; clock-in stays. A work type can include glide windows; they do not change the punch"
                         ],
                         [
                             "ESG",

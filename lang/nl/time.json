@@ -928,7 +928,14 @@
             "correction_empty": "Geen correctiebewerkingen opgegeven.",
             "correction_unknown_op": "Onbekende correctiebewerking.",
             "correction_missing_block": "Ontbrekende blokgegevens.",
-            "correction_invalid_date": "Ongeldige datum."
+            "correction_invalid_date": "Ongeldige datum.",
+            "glide_incomplete": "Vul de drie glijvensters helemaal in, of laat ze alle drie leeg.",
+            "glide_in_before_out": "Het inklokvenster eindigt vóór het uitklokvenster.",
+            "glide_break_between": "Het pauzevenster ligt tussen het inklokvenster en het uitklokvenster.",
+            "glide_break_short": "De pauzeminuten passen niet in het pauzevenster.",
+            "glide_start_outside": "Het startuur valt in het inklokvenster.",
+            "glide_end_outside": "Het einduur valt in het uitklokvenster.",
+            "glide_one_block": "Op een dag met glijvensters staat één werkblok."
         },
         "types": {
             "add": "Shifttype toevoegen",
@@ -938,6 +945,12 @@
             "start": "Start",
             "end": "Einde",
             "break": "Pauze (minuten)",
+            "glide_hint": "Leeg = vaste uren. Vul de drie vensters in om op die code glijdend te klokken. De duur hierboven blijft de geplande dag.",
+            "glide_in": "Inklokken van",
+            "glide_break": "Pauze van",
+            "glide_out": "Uitklokken van",
+            "glide_until": "tot",
+            "glide_line": "Inklokken :in · Pauze :break · Uitklokken :out",
             "color": "Kleur",
             "deactivate": "Deactiveren",
             "activate": "Activeren",
