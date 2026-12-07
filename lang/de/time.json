@@ -946,7 +946,7 @@
             "end": "Ende",
             "break": "Pause (Minuten)",
             "glide_toggle": "Gleitzeit",
-            "glide_hint": "Die Fenster sind ausgefüllt. Passen Sie sie an, wenn Sie wollen. Beginn und Ende müssen darin liegen. Die Dauer oben bleibt der geplante Tag.",
+            "glide_hint": "Beginn und Ende folgen dem Anfang von Kommen und dem Ende von Gehen. Passen Sie die Fenster an, wenn Sie wollen.",
             "glide_in": "Kommen von",
             "glide_break": "Pause von",
             "glide_out": "Gehen von",

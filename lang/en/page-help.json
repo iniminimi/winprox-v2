@@ -2376,7 +2376,7 @@
                 },
                 {
                     "label": "Glide windows",
-                    "text": "Turn <strong>Gliding hours</strong> on for a work type. Three windows then appear: clock in, break and clock out. They are already filled in (07:30–09:00, 11:30–14:00 and 16:00–18:00). Change them if you want.<br><br>The start time, the end time and the break minutes stay the planned length of that day. Start and end must fall inside the clock-in and clock-out windows. The windows only say when a punch is in order.<br><br>A punch inside the window is in order. A punch before or after it is a deviation. WinProx does not adjust that punch. Clocked time and the overtime balance keep using the actual punches.<br><br>Turn gliding hours off for fixed hours. On a day with windows you plan one work block. Another day can be a fixed type."
+                    "text": "Turn <strong>Gliding hours</strong> on for a work type. Three windows then appear: clock in, break and clock out. They are already filled in (07:30–09:00, 11:30–14:00 and 16:00–18:00). Change them if you want.<br><br>The start time, the end time and the break minutes stay the planned length of that day. Start and end follow the beginning of clock-in and the end of clock-out. The windows only say when a punch is in order.<br><br>A punch inside the window is in order. A punch before or after it is a deviation. WinProx does not adjust that punch. Clocked time and the overtime balance keep using the actual punches.<br><br>Turn gliding hours off for fixed hours. On a day with windows you plan one work block. Another day can be a fixed type."
                 },
                 {
                     "label": "Kind: leave, TOIL or sick",

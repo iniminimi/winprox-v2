@@ -108,7 +108,7 @@
                 <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-in-start">{{ __('time.schedule.types.glide_in') }}</label>
-                        <input id="type-glide-in-start" class="wp-input wp-input--time" wire:model="typeGlideInStart" placeholder="07:30">
+                        <input id="type-glide-in-start" class="wp-input wp-input--time" wire:model.blur="typeGlideInStart" placeholder="07:30">
                     </div>
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-in-end">{{ __('time.schedule.types.glide_until') }}</label>
@@ -132,7 +132,7 @@
                     </div>
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-out-end">{{ __('time.schedule.types.glide_until') }}</label>
-                        <input id="type-glide-out-end" class="wp-input wp-input--time" wire:model="typeGlideOutEnd" placeholder="18:00">
+                        <input id="type-glide-out-end" class="wp-input wp-input--time" wire:model.blur="typeGlideOutEnd" placeholder="18:00">
                     </div>
                 </div>
                 @error('typeGlideInStart') <p class="wp-error">{{ $message }}</p> @enderror

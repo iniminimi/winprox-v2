@@ -123,7 +123,7 @@
                 "items": [
                     "Kies eerst een team of een locatie. Zonder die keuze laadt het rooster niet.",
                     "Week- of maandweergave. Meerdere diensten op één dag, als code of als vrij blok, bijvoorbeeld 07:00–15:00. Een notitie per dienst kan, en ook een groep of unit bij de dienst.",
-                    "Een werktype kan glijvensters hebben voor inklokken, pauze en uitklokken. U zet Glijdende uren aan; de vensters staan dan al ingevuld. Begin, einde en pauze blijven de geplande duur. Een prik buiten het venster is een afwijking en blijft zo geregistreerd. Op zo’n dag staat één werkblok; een andere dag kan vaste uren hebben.",
+                    "Een werktype kan glijvensters hebben voor inklokken, pauze en uitklokken. U zet Glijdende uren aan; de vensters staan dan al ingevuld en start en einde volgen het begin en het einde daarvan. Begin, einde en pauze blijven de geplande duur. Een prik buiten het venster is een afwijking en blijft zo geregistreerd. Op zo’n dag staat één werkblok; een andere dag kan vaste uren hebben.",
                     "U kopieert een week naar maximaal 26 opeenvolgende weken. Dagen die al diensten of afwezigheden hebben, slaat WinProx over. Notities gaan niet mee.",
                     "Niet-opgeslagen wijzigingen vraagt WinProx eerst op te slaan als u de pagina verlaat of van week of maand wisselt.",
                     "Vervanging zoeken: WinProx stelt uitvoerders voor die die dag een shifttype uit de vervangingspool hebben. Het oorspronkelijke blok wordt een afwezigheid en de vervanger krijgt hetzelfde tijdslot.",

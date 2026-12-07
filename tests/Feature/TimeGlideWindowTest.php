@@ -272,6 +272,8 @@ it('vult de glijvensters zodra Glijdende uren aanstaat', function () {
         ->assertSet('typeGlideBreakEnd', '14:00')
         ->assertSet('typeGlideOutStart', '16:00')
         ->assertSet('typeGlideOutEnd', '18:00')
+        ->assertSet('typeStart', '07:30')
+        ->assertSet('typeEnd', '18:00')
         ->assertSee('wp-input--time', false)
         ->set('typeCode', 'G')
         ->set('typeLabel', 'Glijdag')
@@ -300,27 +302,23 @@ it('vult de glijvensters zodra Glijdende uren aanstaat', function () {
     expect($type->fresh()->glide_in_start)->toBeNull();
 });
 
-it('weigert glijvensters op het formulier als start of einde er niet in valt', function () {
+it('zet start en einde op het begin en het einde van de glijuren', function () {
     [, $admin] = scheduleTenant();
 
     Livewire::actingAs($admin)
         ->test(ShiftTypesIndex::class)
         ->call('openCreate')
+        ->assertSet('typeStart', '07:00')
+        ->assertSet('typeEnd', '15:00')
         ->set('typeGlide', true)
-        ->set('typeCode', 'G')
-        ->set('typeLabel', 'Glijdag')
-        ->set('typeStart', '07:00')
-        ->set('typeEnd', '15:00')
-        ->call('save')
-        ->assertSet('showOrgConfirm', false)
-        ->assertHasErrors(['typeStart'])
-        ->assertSee(__('time.schedule.errors.glide_start_outside', ['from' => '07:30', 'until' => '09:00']), false)
-        ->set('typeStart', '08:00')
-        ->call('save')
-        ->assertSet('showOrgConfirm', false)
-        ->assertHasErrors(['typeEnd'])
-        ->set('typeEnd', '16:30')
-        ->call('save')
-        ->assertHasNoErrors()
-        ->assertSet('showOrgConfirm', true);
+        ->assertSet('typeStart', '07:30')
+        ->assertSet('typeEnd', '18:00')
+        ->set('typeGlideInStart', '08:00')
+        ->assertSet('typeStart', '08:00')
+        ->set('typeGlideOutEnd', '17:30')
+        ->assertSet('typeEnd', '17:30')
+        ->set('typeGlide', false)
+        ->assertSet('typeStart', '07:00')
+        ->assertSet('typeEnd', '15:00')
+        ->assertSet('typeGlideInStart', '');
 });

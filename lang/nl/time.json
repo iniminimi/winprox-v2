@@ -946,7 +946,7 @@
             "end": "Einde",
             "break": "Pauze (minuten)",
             "glide_toggle": "Glijdende uren",
-            "glide_hint": "De vensters staan ingevuld. Pas ze aan als u wilt. Start en einde moeten daarin vallen. De duur hierboven blijft de geplande dag.",
+            "glide_hint": "Start en einde volgen het begin van inklokken en het einde van uitklokken. Pas de vensters aan als u wilt.",
             "glide_in": "Inklokken van",
             "glide_break": "Pauze van",
             "glide_out": "Uitklokken van",

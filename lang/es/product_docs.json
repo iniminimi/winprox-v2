@@ -123,7 +123,7 @@
                 "items": [
                     "Elija primero un equipo o una sede. Sin esa elección el cuadrante no carga.",
                     "Vista de semana o de mes. Varios turnos en un día, como código o como bloque libre, por ejemplo 07:00–15:00. Se puede poner una nota por turno, y también un grupo o una unidad en el turno.",
-                    "Un tipo de trabajo puede tener franjas flexibles para la entrada, la pausa y la salida. Active Horario flexible; las franjas ya están rellenas. Inicio, fin y pausa siguen siendo la duración planificada. Un fichaje fuera de la franja es una desviación y queda registrado así. Ese día tiene un solo bloque de trabajo; otro día puede tener horas fijas.",
+                    "Un tipo de trabajo puede tener franjas flexibles para la entrada, la pausa y la salida. Active Horario flexible; las franjas ya están rellenas. El inicio y el fin siguen el comienzo y el final de esas horas. Inicio, fin y pausa siguen siendo la duración planificada. Un fichaje fuera de la franja es una desviación y queda registrado así. Ese día tiene un solo bloque de trabajo; otro día puede tener horas fijas.",
                     "Se copia una semana hacia un máximo de 26 semanas seguidas. WinProx omite los días que ya tienen turnos o ausencias. Las notas no se copian.",
                     "WinProx pide guardar primero los cambios no guardados si sale de la página o cambia de semana o de mes.",
                     "Buscar un sustituto: WinProx propone operarios que ese día tienen un tipo de turno de la bolsa de sustitución. El bloque original pasa a ser una ausencia y el sustituto recibe el mismo tramo.",

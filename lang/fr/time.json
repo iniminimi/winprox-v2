@@ -946,7 +946,7 @@
             "end": "Fin",
             "break": "Pause (minutes)",
             "glide_toggle": "Heures glissantes",
-            "glide_hint": "Les plages sont remplies. Adaptez-les si vous voulez. Le début et la fin doivent y tomber. La durée ci-dessus reste la journée planifiée.",
+            "glide_hint": "Le début et la fin suivent le début de l'entrée et la fin de la sortie. Adaptez les plages si vous voulez.",
             "glide_in": "Entrée de",
             "glide_break": "Pause de",
             "glide_out": "Sortie de",

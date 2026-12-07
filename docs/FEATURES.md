@@ -1275,6 +1275,7 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   Ongeldige cellen: rode rand.
   Een werktype kan drie glijvensters hebben (inklokken, pauze, uitklokken), alle zes tijden of geen.
   Op het formulier zet u Glijdende uren aan; de zes tijden staan dan op 07:30–09:00, 11:30–14:00 en 16:00–18:00.
+  Start en einde worden dan het begin van inklokken en het einde van uitklokken, en lopen mee als u die twee wijzigt.
   Leeg = vaste uren, met de marge van 15 minuten. Gevuld: een prik is in orde op elke minuut
   binnen het venster, erbuiten een afwijking, zonder die marge erbovenop. Begin, einde en
   pauze blijven de geplande minuten. De geklokte minuten en het overurensaldo blijven de

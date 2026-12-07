@@ -946,7 +946,7 @@
             "end": "Fine",
             "break": "Pausa (minuti)",
             "glide_toggle": "Orario flessibile",
-            "glide_hint": "Le fasce sono già compilate. Modificatele se volete. Inizio e fine devono cadere al loro interno. La durata sopra resta la giornata pianificata.",
+            "glide_hint": "Inizio e fine seguono l'inizio dell'entrata e la fine dell'uscita. Modificate le fasce se volete.",
             "glide_in": "Entrata dalle",
             "glide_break": "Pausa dalle",
             "glide_out": "Uscita dalle",

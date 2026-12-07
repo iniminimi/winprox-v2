@@ -946,7 +946,7 @@
             "end": "Fin",
             "break": "Pausa (minutos)",
             "glide_toggle": "Horario flexible",
-            "glide_hint": "Las franjas ya están rellenas. Cámbielas si quiere. El inicio y el fin deben caer dentro. La duración de arriba sigue siendo el día planificado.",
+            "glide_hint": "El inicio y el fin siguen el comienzo de la entrada y el final de la salida. Cambie las franjas si quiere.",
             "glide_in": "Entrada desde",
             "glide_break": "Pausa desde",
             "glide_out": "Salida desde",

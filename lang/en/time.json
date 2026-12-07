@@ -946,7 +946,7 @@
             "end": "End",
             "break": "Break (minutes)",
             "glide_toggle": "Gliding hours",
-            "glide_hint": "The windows are filled in. Change them if you want. Start and end must fall inside them. The duration above stays the planned day.",
+            "glide_hint": "Start and end follow the beginning of clock-in and the end of clock-out. Change the windows if you want.",
             "glide_in": "Clock in from",
             "glide_break": "Break from",
             "glide_out": "Clock out from",

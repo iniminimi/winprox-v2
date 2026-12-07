@@ -2376,7 +2376,7 @@
                 },
                 {
                     "label": "Glijvensters",
-                    "text": "Zet <strong>Glijdende uren</strong> aan bij een werktype. Dan verschijnen drie vensters: inklokken, pauze en uitklokken. Ze staan al ingevuld (07:30–09:00, 11:30–14:00 en 16:00–18:00). Pas ze aan als u wilt.<br><br>Het startuur, het einduur en de pauzeminuten blijven de geplande duur van die dag. Start en einde moeten in het inklok- en uitklokvenster vallen. De vensters zeggen alleen wanneer een prik in orde is.<br><br>Een prik binnen het venster is in orde. Een prik ervoor of erna is een afwijking. WinProx past die prik niet aan. De geklokte tijd en het overurensaldo blijven de werkelijke prikken gebruiken.<br><br>Zet Glijdende uren uit voor vaste uren. Op een dag met vensters plant u één werkblok. Een andere dag kan een vast type zijn."
+                    "text": "Zet <strong>Glijdende uren</strong> aan bij een werktype. Dan verschijnen drie vensters: inklokken, pauze en uitklokken. Ze staan al ingevuld (07:30–09:00, 11:30–14:00 en 16:00–18:00). Pas ze aan als u wilt.<br><br>Het startuur, het einduur en de pauzeminuten blijven de geplande duur van die dag. Start en einde volgen het begin van inklokken en het einde van uitklokken. De vensters zeggen alleen wanneer een prik in orde is.<br><br>Een prik binnen het venster is in orde. Een prik ervoor of erna is een afwijking. WinProx past die prik niet aan. De geklokte tijd en het overurensaldo blijven de werkelijke prikken gebruiken.<br><br>Zet Glijdende uren uit voor vaste uren. Op een dag met vensters plant u één werkblok. Een andere dag kan een vast type zijn."
                 },
                 {
                     "label": "Soort: verlof, recup of ziek",

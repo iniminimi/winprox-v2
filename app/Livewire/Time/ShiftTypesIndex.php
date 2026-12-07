@@ -53,6 +53,10 @@ class ShiftTypesIndex extends Component
 
     public bool $typeGlide = false;
 
+    public ?string $typeStartBeforeGlide = null;
+
+    public ?string $typeEndBeforeGlide = null;
+
     public string $typeColor = 'none';
     public string $typeKind = 'work';
 
@@ -121,6 +125,7 @@ class ShiftTypesIndex extends Component
 
     public function save(SaveShiftTypeAction $save): void
     {
+        $this->followGlideHours();
         $validated = $this->validatedType();
         if ($validated === null) {
             $this->showOrgConfirm = false;
@@ -153,24 +158,46 @@ class ShiftTypesIndex extends Component
     {
         if (! $on) {
             $this->clearGlideFields();
+            if ($this->typeStartBeforeGlide !== null) {
+                $this->typeStart = $this->typeStartBeforeGlide;
+                $this->typeEnd = $this->typeEndBeforeGlide ?? $this->typeEnd;
+                $this->typeStartBeforeGlide = null;
+                $this->typeEndBeforeGlide = null;
+            }
 
             return;
         }
 
-        if (! $this->glideFieldsBlank()) {
-            return;
+        if ($this->glideFieldsBlank()) {
+            $this->typeGlideInStart = '07:30';
+            $this->typeGlideInEnd = '09:00';
+            $this->typeGlideBreakStart = '11:30';
+            $this->typeGlideBreakEnd = '14:00';
+            $this->typeGlideOutStart = '16:00';
+            $this->typeGlideOutEnd = '18:00';
         }
 
-        $this->typeGlideInStart = '07:30';
-        $this->typeGlideInEnd = '09:00';
-        $this->typeGlideBreakStart = '11:30';
-        $this->typeGlideBreakEnd = '14:00';
-        $this->typeGlideOutStart = '16:00';
-        $this->typeGlideOutEnd = '18:00';
+        if ($this->typeStartBeforeGlide === null) {
+            $this->typeStartBeforeGlide = $this->typeStart;
+            $this->typeEndBeforeGlide = $this->typeEnd;
+        }
+
+        $this->followGlideHours();
+    }
+
+    public function updatedTypeGlideInStart(): void
+    {
+        $this->followGlideHours();
+    }
+
+    public function updatedTypeGlideOutEnd(): void
+    {
+        $this->followGlideHours();
     }
 
     public function confirmSave(SaveShiftTypeAction $save): void
     {
+        $this->followGlideHours();
         $validated = $this->validatedType();
         if ($validated === null) {
             $this->showOrgConfirm = false;
@@ -283,6 +310,8 @@ class ShiftTypesIndex extends Component
         $this->typeBreak = 0;
         $this->clearGlideFields();
         $this->typeGlide = false;
+        $this->typeStartBeforeGlide = null;
+        $this->typeEndBeforeGlide = null;
         $this->typeColor = ShiftTypeColor::default()->value;
         $this->typeKind = ShiftTypeKind::Work->value;
         $this->typeReplacementPool = false;
@@ -359,6 +388,37 @@ class ShiftTypesIndex extends Component
         }
 
         return true;
+    }
+
+    private function followGlideHours(): void
+    {
+        if (! $this->typeGlide) {
+            return;
+        }
+
+        $start = $this->clock($this->typeGlideInStart);
+        $end = $this->clock($this->typeGlideOutEnd);
+        if ($start !== null) {
+            $this->typeStart = $start;
+        }
+        if ($end !== null) {
+            $this->typeEnd = $end;
+        }
+    }
+
+    private function clock(string $value): ?string
+    {
+        if (! preg_match('/^(\d{1,2}):(\d{2})$/', trim($value), $matches)) {
+            return null;
+        }
+
+        $hour = (int) $matches[1];
+        $minute = (int) $matches[2];
+        if ($hour > 23 || $minute > 59) {
+            return null;
+        }
+
+        return sprintf('%02d:%02d', $hour, $minute);
     }
 
     private function clearGlideFields(): void
