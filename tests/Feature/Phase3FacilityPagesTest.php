@@ -289,7 +289,7 @@ it('toont de prikklok-landing met klokscherm en welcome-video', function () {
         ->assertSee(__('landings.prikklok.sites.title', [], 'nl'))
         ->assertSee(__('landings.prikklok.start.trial', [], 'nl'))
         ->assertSee('€10', false)
-        ->assertSee('images/landing/LCD.jpg', false)
+        ->assertSee('images/landing/clock_point.jpg', false)
         ->assertSee('id="landing-video"', false)
         ->assertSee('video/welcome.mp4', false)
         ->assertDontSee(__('landings.shared.video_placeholder', [], 'nl'))

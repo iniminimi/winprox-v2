@@ -247,7 +247,7 @@ final class SectorLandingVisuals
                 ],
             ],
             PromoLanding::Prikklok => [
-                'hero' => 'images/landing/LCD.jpg',
+                'hero' => 'images/landing/clock_point.jpg',
                 'steps' => 'images/landing/work_on_location/image02.jpg',
                 'places' => [
                     'src' => 'images/landing/LCD.jpg',
