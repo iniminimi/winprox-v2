@@ -30,6 +30,11 @@
         "winter": "Winter",
         "summer": "Summer"
     },
+    "offset": {
+        "label": "Temperature correction (°C)",
+        "hint": "Does the clock read too warm? Enter e.g. -2. The humidity is adjusted along with it.",
+        "invalid": "Choose a correction between :min and :max °C."
+    },
     "errors": {
         "unavailable": "Sense is not available here.",
         "unit_invalid": "Choose a room.",

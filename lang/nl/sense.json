@@ -30,6 +30,11 @@
         "winter": "Winter",
         "summer": "Zomer"
     },
+    "offset": {
+        "label": "Temperatuurcorrectie (°C)",
+        "hint": "Meet de prikklok te warm? Vul bv. -2 in. De luchtvochtigheid wordt mee aangepast.",
+        "invalid": "Kies een correctie tussen :min en :max °C."
+    },
     "errors": {
         "unavailable": "Sense is hier niet beschikbaar.",
         "unit_invalid": "Kies een lokaal.",

@@ -16,5 +16,6 @@ final class SenseRoomView
         public SenseScaleView $co2,
         public SenseScaleView $voc,
         public string $locale,
+        public float $temperatureOffset = 0.0,
     ) {}
 }

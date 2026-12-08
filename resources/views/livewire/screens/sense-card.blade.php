@@ -37,6 +37,14 @@
                     {{ __('sense.presets.summer') }}
                 </button>
             </div>
+
+            <div class="wp-cluster wp-cluster--wrap wp-sense-tools">
+                <label class="wp-label" for="sense-offset-{{ $room->id }}">{{ __('sense.offset.label') }}</label>
+                <input id="sense-offset-{{ $room->id }}" type="number" step="0.1" min="-5" max="5" inputmode="decimal"
+                    class="wp-input wp-input--auto" value="{{ number_format($room->temperatureOffset, 1, '.', '') }}"
+                    wire:change="saveOffset({{ $room->id }}, $event.target.value)">
+                <span class="wp-muted wp-text-sm">{{ __('sense.offset.hint') }}</span>
+            </div>
         </article>
     @endif
 </div>

@@ -7,6 +7,7 @@ namespace App\Livewire\Screens;
 use App\Actions\Sense\ApplySensePresetAction;
 use App\Actions\Sense\ListSenseRoomsAction;
 use App\Actions\Sense\UpdateSenseBandsAction;
+use App\Actions\Sense\UpdateSenseTemperatureOffsetAction;
 use App\Models\Screen;
 use App\Models\SensePoint;
 use App\Support\Tenancy;
@@ -55,6 +56,18 @@ class SenseCard extends Component
         }
 
         return true;
+    }
+
+    public function saveOffset(int $pointId, mixed $offset, UpdateSenseTemperatureOffsetAction $update): void
+    {
+        $point = $this->point($pointId);
+        $this->bandError = null;
+
+        try {
+            $update->handle($point, $offset, (int) Tenancy::id(), (int) auth()->id());
+        } catch (ValidationException $exception) {
+            $this->bandError = collect($exception->errors())->flatten()->first();
+        }
     }
 
     public function render(ListSenseRoomsAction $rooms)

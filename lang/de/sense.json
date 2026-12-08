@@ -30,6 +30,11 @@
         "winter": "Winter",
         "summer": "Sommer"
     },
+    "offset": {
+        "label": "Temperaturkorrektur (°C)",
+        "hint": "Misst die Stempeluhr zu warm? Geben Sie z. B. -2 ein. Die Luftfeuchtigkeit wird mit angepasst.",
+        "invalid": "Wählen Sie eine Korrektur zwischen :min und :max °C."
+    },
     "errors": {
         "unavailable": "Sense ist hier nicht verfügbar.",
         "unit_invalid": "Wählen Sie einen Raum.",

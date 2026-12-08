@@ -30,6 +30,11 @@
         "winter": "Invierno",
         "summer": "Verano"
     },
+    "offset": {
+        "label": "Corrección de temperatura (°C)",
+        "hint": "¿El reloj marca demasiado calor? Introduzca p. ej. -2. La humedad se ajusta a la vez.",
+        "invalid": "Elija una corrección entre :min y :max °C."
+    },
     "errors": {
         "unavailable": "Sense no está disponible aquí.",
         "unit_invalid": "Elija una sala.",

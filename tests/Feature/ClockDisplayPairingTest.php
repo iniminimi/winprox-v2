@@ -797,7 +797,15 @@ it('bewaart een Sense-meting van het klokscherm wanneer Sense aan staat', functi
         ->assertJsonPath('sense.locale', 'nl')
         ->assertJsonPath('sense.words.cold', 'Te koud')
         ->assertJsonPath('sense.words.optimal', 'Optimaal')
-        ->assertJsonPath('sense.words.pure', 'Zuiver');
+        ->assertJsonPath('sense.words.pure', 'Zuiver')
+        ->assertJsonPath('sense.temperature_offset', -2);
+
+    $screen->refresh();
+    app(\App\Actions\Sense\UpdateSenseTemperatureOffsetAction::class)
+        ->handle($screen->sensePoint, '-1.5', $tenant->id, null);
+    $this->getJson('/api/v1/time/clock-displays/ping', [
+        'X-WinProx-Clock-Key' => $token,
+    ])->assertOk()->assertJsonPath('sense.temperature_offset', -1.5);
 
     $screen->refresh();
     app(UpdateSenseDisplayLocaleAction::class)

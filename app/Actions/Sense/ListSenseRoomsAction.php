@@ -56,6 +56,7 @@ class ListSenseRoomsAction
             locale: in_array($point->display_locale, config('locales.supported'), true)
                 ? (string) $point->display_locale
                 : (string) config('locales.default', 'nl'),
+            temperatureOffset: round((float) $point->temperature_offset, 1),
         );
     }
 

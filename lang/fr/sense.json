@@ -30,6 +30,11 @@
         "winter": "Hiver",
         "summer": "Été"
     },
+    "offset": {
+        "label": "Correction de température (°C)",
+        "hint": "La pointeuse mesure trop chaud ? Saisissez par ex. -2. L'humidité est ajustée en même temps.",
+        "invalid": "Choisissez une correction entre :min et :max °C."
+    },
     "errors": {
         "unavailable": "Sense n'est pas disponible ici.",
         "unit_invalid": "Choisissez un local.",

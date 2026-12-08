@@ -412,3 +412,25 @@ it('bewaart de taal van de woorden op het sensorscherm', function () {
     expect(fn () => $update->handle($point, 'pt', (int) $tenant->id))
         ->toThrow(\Illuminate\Validation\ValidationException::class);
 });
+
+it('bewaart de temperatuurcorrectie onder winter en zomer, met audit en grenzen', function () {
+    $tenant = Tenant::factory()->create();
+    Tenancy::actAs($tenant->id);
+    [$unit] = senseRoom($tenant);
+    $created = app(CreateSensePointAction::class)->handle((int) $unit->id, (int) $tenant->id);
+    $update = app(\App\Actions\Sense\UpdateSenseTemperatureOffsetAction::class);
+
+    expect((float) $created['point']->fresh()->temperature_offset)->toBe(-2.0);
+
+    $point = $update->handle($created['point'], '-1.25', (int) $tenant->id);
+
+    expect((float) $point->temperature_offset)->toBe(-1.3)
+        ->and(\App\Models\AuditLog::query()->where('action', 'sense_point.temperature_offset_updated')
+            ->where('model_id', $point->id)->exists())->toBeTrue();
+
+    foreach (['-5.1', '6', 'abc', ''] as $wrong) {
+        expect(fn () => $update->handle($point, $wrong, (int) $tenant->id))
+            ->toThrow(\Illuminate\Validation\ValidationException::class);
+    }
+    expect((float) $point->fresh()->temperature_offset)->toBe(-1.3);
+});

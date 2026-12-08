@@ -593,6 +593,8 @@ class ClockDisplayController extends Controller
             'humidity_high' => $point->humidity_high,
             'co2_high' => $point->co2_high,
             'voc_high' => $point->voc_high,
+            // Correctie in °C; de prikklok rekent de vochtigheid mee om.
+            'temperature_offset' => round((float) $point->temperature_offset, 1),
         ];
     }
 
@@ -742,6 +744,8 @@ class ClockDisplayController extends Controller
             'humidity_high' => $point->humidity_high,
             'co2_high' => $point->co2_high,
             'voc_high' => $point->voc_high,
+            // Correctie in °C; de prikklok rekent de vochtigheid mee om.
+            'temperature_offset' => round((float) $point->temperature_offset, 1),
         ];
     }
 
