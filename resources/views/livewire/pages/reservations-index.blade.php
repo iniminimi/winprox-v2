@@ -2,7 +2,7 @@
     <div class="wp-page-head">
         <div class="wp-grow wp-stack-tight">
             <x-wp-page-head-title
-                icon="calendar"
+                icon="reservations"
                 :title="__('reservations.title')"
                 help-page="reservations"
                 :subtitle="__('reservations.subtitle')"

@@ -205,7 +205,8 @@ it('laat staff een bevestigde reservering aanmaken en annuleren', function () {
 
     $this->actingAs($admin)
         ->get(route('reservations.index'))
-        ->assertOk();
+        ->assertOk()
+        ->assertSee('images/icons/reservations.png', false);
 
     $this->actingAs($admin)
         ->get(route('calendar.index', ['type' => 'reservations']))
@@ -291,6 +292,7 @@ it('filtert kalender-reserveringen op reserveerbare categorie', function () {
         ])
         ->test(\App\Livewire\Pages\Calendar::class)
         ->assertSee('Vergaderzaal Alpha')
+        ->assertSee('images/icons/calendar.png', false)
         ->assertDontSee('Voertuig Bravo')
         ->assertSee(__('calendar.all_categories'));
 });

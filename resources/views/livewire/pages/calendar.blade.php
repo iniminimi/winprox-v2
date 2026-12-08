@@ -13,7 +13,7 @@
         <div class="wp-page-head">
             <div class="wp-grow wp-stack-tight">
                 <x-wp-page-head-title
-                    icon="calendar"
+                    icon="calendar-page"
                     :title="__('calendar.title')"
                     help-page="calendar"
                     :subtitle="__('calendar.subtitle')"

@@ -23,6 +23,9 @@
         'checklists' => 'images/icons/checklists.png',
         'issues-list' => 'images/icons/issues.png',
         'tasks-list' => 'images/icons/tasks.png',
+        'unit-measure' => 'images/icons/unit_measure.png',
+        'calendar-page' => 'images/icons/calendar.png',
+        'reservations' => 'images/icons/reservations.png',
     ];
     $iconImage = $iconImages[$name] ?? null;
     $paths = [

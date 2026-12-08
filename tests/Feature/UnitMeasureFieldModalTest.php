@@ -33,6 +33,7 @@ it('shows unit measurements page title and expandable measure fields', function 
     Livewire::actingAs($user)
         ->test(MeasurementsIndex::class)
         ->assertSee(__('unit_measurements.list.title'))
+        ->assertSee('images/icons/unit_measure.png', false)
         ->assertSee(__('unit_measurements.fields.section_title'))
         ->assertSee(__('unit_measurements.list.results_title'));
 });

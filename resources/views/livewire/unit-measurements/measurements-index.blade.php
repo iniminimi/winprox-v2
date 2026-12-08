@@ -2,7 +2,7 @@
     <div class="wp-page-head">
         <div class="wp-grow wp-stack-tight">
             <x-wp-page-head-title
-                icon="tasks"
+                icon="unit-measure"
                 :title="__('unit_measurements.list.title')"
                 help-page="unit-measurements.index"
                 :subtitle="__('unit_measurements.list.subtitle')"
