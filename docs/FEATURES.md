@@ -1348,8 +1348,11 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   geplande werkminuten, verlofdagen tellen niet als ruimte), dan naam. Geen kandidaat
   → een reden (vergrendeld, niet beschikbaar, niemand mag hier, niemand vrij, geen
   groep). **Inplannen** (`FillStaffingGapAction`) controleert opnieuw en maakt via
-  `SavePlannedDayAction` een concept-dienst in de vaste groep van de uitvoerder of
-  de eerste roostergroep van de locatie. Nooit automatisch, nooit blokkerend.
+  `SavePlannedDayAction` een concept-dienst. Een groep wordt alleen bijgezet als
+  de dienst anders niet op die locatie telt (geen vaste groep daar en niet enkel
+  aan die locatie gekoppeld); dan de eerste roostergroep van de locatie. Wie in
+  de eigen groep werkt, krijgt dus gewoon de code, zoals bij zelf typen.
+  Nooit automatisch, nooit blokkerend.
   API: `GET /api/v1/time/schedule/fill-candidates` (`time:read`) en
   `POST /api/v1/time/schedule/fill` (`time:write`).
   `ListLocationStaffingShortfallsAction` telt **tenant-breed** unieke

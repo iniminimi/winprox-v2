@@ -122,7 +122,12 @@ class SuggestStaffingFillAction
 
         $candidates = [];
         foreach ($free as $worker) {
-            $unit = $this->placementUnit($worker, $units, (int) $location->id);
+            // Geen groep bijzetten als de dienst zonder groep al op deze
+            // locatie telt (eigen vaste groep of enige locatie): zo ziet de
+            // cel eruit alsof de planner zelf de code typte.
+            $unit = $this->countsWithoutUnit($worker, (int) $location->id)
+                ? null
+                : $this->placementUnit($worker, $units, (int) $location->id);
             if ($unit === null && ! $this->countsWithoutUnit($worker, (int) $location->id)) {
                 continue;
             }
@@ -140,7 +145,7 @@ class SuggestStaffingFillAction
                 'name' => $worker->displayName(),
                 'tier' => $tier,
                 'unit_id' => $unit?->id !== null ? (int) $unit->id : null,
-                'unit_code' => $unit?->roster_code,
+                'unit_code' => $unit?->roster_code ?? $worker->defaultUnit?->roster_code,
                 'remaining_minutes' => $remaining[(int) $worker->id] ?? 0,
             ];
         }

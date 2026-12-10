@@ -176,7 +176,7 @@ it('zegt waarom er niemand is', function () {
 it('vult een tekort aan met een concept-dienst in de groep van de locatie', function () {
     [$tenant, $admin, $team, $location, $unit, $type, $date] = fillSetup();
     $worker = fillWorker($tenant, $team, $location, $unit);
-    $flyer = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id, 'is_active' => true]);
+    $flyer = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id, 'is_active' => true, 'clocks_all_locations' => false]);
     $flyer->locations()->sync([$location->id, Location::factory()->create(['tenant_id' => $tenant->id])->id]);
 
     foreach ([$worker, $flyer] as $person) {
@@ -187,6 +187,11 @@ it('vult een tekort aan met een concept-dienst in de groep van de locatie', func
         );
     }
 
+    // Eigen vaste groep op de locatie: geen groep bijgezet in de cel.
+    $own = PlannedShift::query()->where('worker_id', $worker->id)->sole();
+    expect($own->unit_id)->toBeNull();
+
+    // Werkt op meerdere locaties: de groep is nodig om op deze locatie te tellen.
     $shift = PlannedShift::query()->where('worker_id', $flyer->id)->sole();
     expect($shift->status)->toBe(PlannedShiftStatus::Draft)
         ->and($shift->shift_type_id)->toBe($type->id)
