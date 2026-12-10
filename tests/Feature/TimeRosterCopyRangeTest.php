@@ -331,3 +331,31 @@ it('toont in het venster de bronweken van de cyclus en kopieert met die cyclus',
         ->whereDate('work_date', Carbon::parse($week)->addWeeks(3)->toDateString())
         ->value('start_time'), 0, 5))->toBe('12:00');
 });
+
+it('biedt werkcyclus herhalen ook in de maandweergave, vanaf de eerste volledige week', function () {
+    [$tenant, $admin, $worker] = copyRangeTenant();
+    // De bron is de eerste volledige week van de getoonde maand.
+    $month = now()->addMonth()->startOfMonth();
+    $firstMonday = $month->copy()->startOfWeek(Carbon::MONDAY);
+    if ($firstMonday->lt($month)) {
+        $firstMonday->addWeek();
+    }
+    copyRangeBlock($tenant, $worker, $firstMonday->toDateString(), '06:00', '14:00');
+
+    $target = $firstMonday->copy()->addWeek()->toDateString();
+
+    Livewire::actingAs($admin)
+        ->withQueryParams(['week' => $month->toDateString(), 'view' => 'month', 'team' => $worker->internal_team_id])
+        ->test(RosterIndex::class)
+        ->assertSee(__('time.schedule.copy.button'), false)
+        ->call('openCopyModal')
+        ->assertSet('showCopyModal', true)
+        ->assertSet('copySourceWeek', $firstMonday->toDateString())
+        ->assertSet('copyTargetWeek', $target)
+        ->set('copySourceWeek', $firstMonday->copy()->addDays(2)->toDateString())
+        ->assertSet('copySourceWeek', $firstMonday->toDateString())
+        ->call('copyWeeks')
+        ->assertSet('copyError', '');
+
+    expect(PlannedShift::where('worker_id', $worker->id)->whereDate('work_date', $target)->exists())->toBeTrue();
+});

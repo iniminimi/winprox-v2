@@ -90,7 +90,7 @@
                 "Per-team minimum break on the timesheet (no extra CIAO event)",
                 "Request leave or TOIL on Clock Point; staff decide under Time → Requests",
                 "Roster: codes or free times, several blocks per day, week or month",
-                "Repeat week (1–26 weeks) and find a replacement",
+                "Repeat work cycle (1–26 weeks, cycle up to 12 weeks) and find a replacement",
                 "Holidays, replacement days and fixed days off tinted",
                 "My roster on Clock Point; admin sees planned versus clocked",
                 "Team roster on Clock Point (optional via Settings)",

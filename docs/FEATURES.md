@@ -1305,7 +1305,8 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   roostercode → voornaam → achternaam (alfabetisch binnen elke groep). Cel-plek `D1/G1`
   blijft onafhankelijk (geen auto-invullen van thuisgroep).
   Locatie leegmaken → platte workerlijst, groepfilters reset.
-- **Week herhalen:** modal kopieert de zichtbare week naar **1–26 opeenvolgende weken**
+- **Werkcyclus herhalen** (vroeger *Week herhalen*; week- én maandweergave): modal kopieert een
+  bron naar **1–26 opeenvolgende weken**
   (`CopyRosterWeeksAction`). Alleen **werkshifts** — verlof, ziekte en recup worden niet
   gekopieerd. Per doelweek een eigen transactie (alles-of-niets binnen een week): een
   niet-lege doelweek wordt overgeslagen én gerapporteerd zonder andere weken te blokkeren;
@@ -1316,7 +1317,8 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   (API `POST /time/schedule/copy`) delegeert en behoudt zijn weiger-exceptions; optionele
   `weeks`-parameter geeft hetzelfde range-rapport terug.
   **Cyclus (rotatie):** veld *Cyclus (weken)*, 1–12 (`cycle_weeks`, API idem). De bron is het
-  blok van N weken vanaf de zichtbare week; doelweek *i* neemt bronweek
+  blok van N weken vanaf het veld *Eerste week van de cyclus* (standaard de zichtbare week; in de
+  maandweergave de eerste volledige week van de maand); doelweek *i* neemt bronweek
   `(weken sinds de eerste bronweek) mod N`, zodat de rotatie ook doorloopt als de doelweek
   later begint. Een doelweek binnen de bronweken = `same_week`. Iedereen kopieert zijn eigen
   rij (groep, locatie, vaste vrije dagen blijven). Het venster toont vooraf de afwezigheid in

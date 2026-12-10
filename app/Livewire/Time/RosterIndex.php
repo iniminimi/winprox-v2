@@ -149,6 +149,9 @@ class RosterIndex extends Component
 
     public string $copyTargetWeek = '';
 
+    /** Maandag van de eerste week van de cyclus (bron). */
+    public string $copySourceWeek = '';
+
     public int $copyWeekCount = 1;
 
     /** Aantal bronweken dat als cyclus herhaald wordt (1 = alleen de zichtbare week). */
@@ -810,17 +813,28 @@ class RosterIndex extends Component
 
     public function openCopyModal(ResolveRosterPeriodAction $resolvePeriod): void
     {
-        if ($this->isMonth()) {
-            return;
-        }
-
         $this->authorize('update', PlannedShift::class);
+        [$monday] = $resolvePeriod->handle($this->weekStart, 'week');
+        // Maandweergave: de eerste volledige week van de maand.
+        if ($this->isMonth() && $monday->toDateString() < $this->weekStart) {
+            $monday->addWeek();
+        }
+        $this->copySourceWeek = $monday->toDateString();
         $this->copyCycleWeeks = 1;
         $this->copyWeekCount = 1;
         $this->copyReport = [];
         $this->copyError = '';
         $this->refreshCopyCycle($resolvePeriod);
         $this->showCopyModal = true;
+    }
+
+    public function updatedCopySourceWeek(): void
+    {
+        $this->copyError = '';
+        if (strtotime($this->copySourceWeek) === false) {
+            return;
+        }
+        $this->refreshCopyCycle(app(ResolveRosterPeriodAction::class));
     }
 
     public function updatedCopyCycleWeeks(): void
@@ -836,7 +850,8 @@ class RosterIndex extends Component
      */
     private function refreshCopyCycle(ResolveRosterPeriodAction $resolvePeriod): void
     {
-        [$monday] = $resolvePeriod->handle($this->weekStart, 'week');
+        [$monday] = $resolvePeriod->handle($this->copySourceWeek, 'week');
+        $this->copySourceWeek = $monday->toDateString();
         $this->copyTargetWeek = $monday->copy()->addWeeks($this->copyCycleWeeks)->toDateString();
         $this->copySourceFrom = $monday->toDateString();
         $this->copySourceTo = $monday->copy()->addWeeks($this->copyCycleWeeks)->subDay()->toDateString();
@@ -988,7 +1003,7 @@ class RosterIndex extends Component
         try {
             Validator::make(
                 [
-                    'source_week_start' => $this->weekStart,
+                    'source_week_start' => $this->copySourceWeek,
                     'target_week_start' => $this->copyTargetWeek,
                     'weeks' => $this->copyWeekCount,
                     'cycle_weeks' => $this->copyCycleWeeks,
@@ -1006,7 +1021,7 @@ class RosterIndex extends Component
             $report = $copy->handle(
                 Tenant::query()->findOrFail(Tenancy::id()),
                 new CopyRosterWeeksData(
-                    $this->weekStart,
+                    $this->copySourceWeek,
                     $this->copyTargetWeek,
                     $this->copyWeekCount,
                     $workerIds,

@@ -90,7 +90,7 @@
                 "Pause minimale par équipe sur la feuille d’heures (pas d’événement CIAO extra)",
                 "Demander un congé ou une récup sur Clock Point ; la gestion décide sous Time → Demandes",
                 "Planning : codes ou horaires libres, plusieurs blocs par jour, semaine ou mois",
-                "Répéter la semaine (1–26 semaines) et chercher un remplaçant",
+                "Répéter le cycle de travail (1–26 semaines, cycle jusqu'à 12 semaines) et chercher un remplaçant",
                 "Jours fériés, jours de remplacement et jours de repos fixes en couleur",
                 "Mon planning sur Clock Point ; la gestion voit prévu versus pointé",
                 "Horaire d’équipe sur Clock Point (optionnel via Paramètres)",

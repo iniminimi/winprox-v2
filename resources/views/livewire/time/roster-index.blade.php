@@ -132,9 +132,7 @@
                     @can('update', \App\Models\PlannedShift::class)
                         <div class="wp-toolbar-group wp-toolbar-group--subtle" role="group" aria-label="{{ __('time.schedule.toolbar.edit') }}">
                             <button type="button" class="btn btn--ghost btn--sm" data-wp-roster-day @disabled(! $hasScope)>{{ __('time.schedule.edit_day') }}</button>
-                            @unless ($isMonth)
-                                <button type="button" class="btn btn--ghost btn--sm" data-wp-roster-copy @disabled(! $hasScope)>{{ __('time.schedule.copy.button') }}</button>
-                            @endunless
+                            <button type="button" class="btn btn--ghost btn--sm" data-wp-roster-copy @disabled(! $hasScope)>{{ __('time.schedule.copy.button') }}</button>
                         </div>
                     @endcan
                     @canany(['update', 'publish'], \App\Models\PlannedShift::class)
@@ -785,6 +783,10 @@
 
                 @if ($copyReport === [])
                     <p class="wp-muted">{{ __('time.schedule.copy.hint') }}</p>
+                    <div class="wp-field">
+                        <label class="wp-label" for="roster-copy-source">{{ __('time.schedule.copy.cycle_start') }}</label>
+                        <input id="roster-copy-source" type="date" class="wp-input" wire:model.live.debounce.400ms="copySourceWeek">
+                    </div>
                     <div class="wp-field">
                         <label class="wp-label" for="roster-copy-cycle">{{ __('time.schedule.copy.cycle') }}</label>
                         <input id="roster-copy-cycle" type="number" class="wp-input" wire:model.live.debounce.400ms="copyCycleWeeks" min="1" max="12" inputmode="numeric">
