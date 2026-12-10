@@ -269,7 +269,16 @@
             "next_week": "Następny tydzień",
             "empty": "W tym tygodniu nie ma opublikowanych zmian.",
             "you": "Państwo",
-            "absent": "Nieobecny"
+            "absent": "Nieobecny",
+            "sheet_button": "Arkusz miesiąca",
+            "month_nav": "Miesiąc",
+            "previous_month": "Poprzedni miesiąc",
+            "next_month": "Następny miesiąc",
+            "location": "Lokalizacja",
+            "legend": "Legenda",
+            "zoom_in": "Powiększ",
+            "zoom_out": "Pomniejsz",
+            "sheet_empty": "Brak opublikowanych zmian w tym miesiącu."
         },
         "push": {
             "enable": "Włącz powiadomienia push",

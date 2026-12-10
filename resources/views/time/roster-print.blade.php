@@ -138,17 +138,11 @@
                                     @foreach ($snapshot->dates as $date)
                                         @php
                                             $cell = $snapshot->cells[$worker['id'].':'.$date] ?? null;
-                                            $rawDisplay = is_array($cell) ? trim((string) ($cell['display'] ?? '')) : '';
-                                            if (is_array($cell) && ($cell['multi'] ?? false)) {
-                                                // Multi-blok-dag: " · " in de grid-waarde → regels op print;
-                                                // uren van type-codes staan in de legenda.
-                                                $display = str_replace(' · ', "\n", $rawDisplay);
-                                            } else {
-                                                $slash = strpos($rawDisplay, '/');
-                                                $display = ($slash !== false && ! str_contains($rawDisplay, "\n") && substr_count($rawDisplay, '/') === 1)
-                                                    ? substr($rawDisplay, 0, $slash)."\n".strtoupper(substr($rawDisplay, $slash + 1))
-                                                    : $rawDisplay;
-                                            }
+                                            // Uren van type-codes staan in de legenda.
+                                            $display = \App\Support\Time\RosterPrintCell::display(
+                                                is_array($cell) ? (string) ($cell['display'] ?? '') : '',
+                                                is_array($cell) && ($cell['multi'] ?? false),
+                                            );
                                             $color = is_array($cell) ? (string) ($cell['color'] ?? 'none') : 'none';
                                             $pendingKey = $worker['id'].':'.$date;
                                             $pending = $snapshot->pendingAbsences[$pendingKey] ?? null;

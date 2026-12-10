@@ -667,7 +667,16 @@
             "next_week": "Volgende week",
             "empty": "Geen gepubliceerde diensten deze week.",
             "you": "Jij",
-            "absent": "Afwezig"
+            "absent": "Afwezig",
+            "sheet_button": "Maandblad",
+            "month_nav": "Maand",
+            "previous_month": "Vorige maand",
+            "next_month": "Volgende maand",
+            "location": "Locatie",
+            "legend": "Legende",
+            "zoom_in": "Inzoomen",
+            "zoom_out": "Uitzoomen",
+            "sheet_empty": "Geen gepubliceerde diensten deze maand."
         },
         "push": {
             "enable": "Pushmeldingen aanzetten",

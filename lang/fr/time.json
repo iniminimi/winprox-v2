@@ -667,7 +667,16 @@
             "next_week": "Semaine suivante",
             "empty": "Aucun service publié cette semaine.",
             "you": "Vous",
-            "absent": "Absent(e)"
+            "absent": "Absent(e)",
+            "sheet_button": "Feuille du mois",
+            "month_nav": "Mois",
+            "previous_month": "Mois précédent",
+            "next_month": "Mois suivant",
+            "location": "Site",
+            "legend": "Légende",
+            "zoom_in": "Zoom avant",
+            "zoom_out": "Zoom arrière",
+            "sheet_empty": "Aucun service publié ce mois-ci."
         },
         "push": {
             "enable": "Activer les notifications push",

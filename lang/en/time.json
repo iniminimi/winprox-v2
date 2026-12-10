@@ -667,7 +667,16 @@
             "next_week": "Next week",
             "empty": "No published shifts this week.",
             "you": "You",
-            "absent": "Absent"
+            "absent": "Absent",
+            "sheet_button": "Month sheet",
+            "month_nav": "Month",
+            "previous_month": "Previous month",
+            "next_month": "Next month",
+            "location": "Location",
+            "legend": "Legend",
+            "zoom_in": "Zoom in",
+            "zoom_out": "Zoom out",
+            "sheet_empty": "No published shifts this month."
         },
         "push": {
             "enable": "Turn on push notifications",

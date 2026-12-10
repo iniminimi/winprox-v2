@@ -667,7 +667,16 @@
             "next_week": "Settimana successiva",
             "empty": "Nessun turno pubblicato questa settimana.",
             "you": "Tu",
-            "absent": "Assente"
+            "absent": "Assente",
+            "sheet_button": "Foglio del mese",
+            "month_nav": "Mese",
+            "previous_month": "Mese precedente",
+            "next_month": "Mese successivo",
+            "location": "Sede",
+            "legend": "Legenda",
+            "zoom_in": "Ingrandisci",
+            "zoom_out": "Riduci",
+            "sheet_empty": "Nessun turno pubblicato questo mese."
         },
         "push": {
             "enable": "Attiva le notifiche push",

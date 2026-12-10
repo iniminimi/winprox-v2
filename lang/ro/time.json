@@ -269,7 +269,16 @@
             "next_week": "Săptămâna următoare",
             "empty": "Nu există ture publicate săptămâna aceasta.",
             "you": "Dumneavoastră",
-            "absent": "Absent"
+            "absent": "Absent",
+            "sheet_button": "Foaia lunii",
+            "month_nav": "Lună",
+            "previous_month": "Luna anterioară",
+            "next_month": "Luna următoare",
+            "location": "Locație",
+            "legend": "Legendă",
+            "zoom_in": "Mărește",
+            "zoom_out": "Micșorează",
+            "sheet_empty": "Nicio tură publicată luna aceasta."
         },
         "push": {
             "enable": "Activați notificările push",

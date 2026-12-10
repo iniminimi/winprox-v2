@@ -269,7 +269,16 @@
             "next_week": "Semana seguinte",
             "empty": "Não há turnos publicados esta semana.",
             "you": "O próprio",
-            "absent": "Ausente"
+            "absent": "Ausente",
+            "sheet_button": "Folha do mês",
+            "month_nav": "Mês",
+            "previous_month": "Mês anterior",
+            "next_month": "Mês seguinte",
+            "location": "Local",
+            "legend": "Legenda",
+            "zoom_in": "Ampliar",
+            "zoom_out": "Reduzir",
+            "sheet_empty": "Sem turnos publicados este mês."
         },
         "push": {
             "enable": "Ativar notificações push",
