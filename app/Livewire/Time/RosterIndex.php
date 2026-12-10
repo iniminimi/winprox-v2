@@ -4,6 +4,7 @@ namespace App\Livewire\Time;
 
 use App\Actions\Time\CopyRosterWeeksAction;
 use App\Actions\Time\CorrectPlannedShiftAction;
+use App\Actions\Time\ListRosterCopySourceAbsencesAction;
 use App\Actions\Time\ListLocationStaffingShortfallsAction;
 use App\Actions\Time\ListRosterRestorePointsAction;
 use App\Actions\Time\ListRosterWeekAction;
@@ -149,6 +150,16 @@ class RosterIndex extends Component
     public string $copyTargetWeek = '';
 
     public int $copyWeekCount = 1;
+
+    /** Aantal bronweken dat als cyclus herhaald wordt (1 = alleen de zichtbare week). */
+    public int|string $copyCycleWeeks = 1;
+
+    public string $copySourceFrom = '';
+
+    public string $copySourceTo = '';
+
+    /** @var array{total: int, items: list<array{name: string, date: string, code: string}>} */
+    public array $copySourceAbsences = ['total' => 0, 'items' => []];
 
     /** @var list<array<string, mixed>> */
     public array $copyReport = [];
@@ -804,12 +815,39 @@ class RosterIndex extends Component
         }
 
         $this->authorize('update', PlannedShift::class);
-        [$monday] = $resolvePeriod->handle($this->weekStart, 'week');
-        $this->copyTargetWeek = $monday->copy()->addWeek()->toDateString();
+        $this->copyCycleWeeks = 1;
         $this->copyWeekCount = 1;
         $this->copyReport = [];
         $this->copyError = '';
+        $this->refreshCopyCycle($resolvePeriod);
         $this->showCopyModal = true;
+    }
+
+    public function updatedCopyCycleWeeks(): void
+    {
+        $this->copyCycleWeeks = max(1, min(CopyRosterWeeksAction::MAX_CYCLE_WEEKS, (int) $this->copyCycleWeeks));
+        $this->copyError = '';
+        $this->refreshCopyCycle(app(ResolveRosterPeriodAction::class));
+    }
+
+    /**
+     * Bronweken, standaard doelweek (de week na de cyclus) en de
+     * afwezigheid in de bron die in elke herhaling leeg zal blijven.
+     */
+    private function refreshCopyCycle(ResolveRosterPeriodAction $resolvePeriod): void
+    {
+        [$monday] = $resolvePeriod->handle($this->weekStart, 'week');
+        $this->copyTargetWeek = $monday->copy()->addWeeks($this->copyCycleWeeks)->toDateString();
+        $this->copySourceFrom = $monday->toDateString();
+        $this->copySourceTo = $monday->copy()->addWeeks($this->copyCycleWeeks)->subDay()->toDateString();
+
+        $payload = $this->payload(app(ListRosterWeekAction::class));
+        $this->copySourceAbsences = app(ListRosterCopySourceAbsencesAction::class)->handle(
+            (int) Tenancy::id(),
+            $this->copySourceFrom,
+            $this->copyCycleWeeks,
+            array_map(fn ($worker) => (int) $worker['id'], $payload['workers']),
+        );
     }
 
     public function closeCopyModal(): void
@@ -953,6 +991,7 @@ class RosterIndex extends Component
                     'source_week_start' => $this->weekStart,
                     'target_week_start' => $this->copyTargetWeek,
                     'weeks' => $this->copyWeekCount,
+                    'cycle_weeks' => $this->copyCycleWeeks,
                     'worker_ids' => $workerIds,
                 ],
                 CopyWeekRequest::rulesFor(),
@@ -971,6 +1010,7 @@ class RosterIndex extends Component
                     $this->copyTargetWeek,
                     $this->copyWeekCount,
                     $workerIds,
+                    (int) $this->copyCycleWeeks,
                 ),
                 auth()->id(),
             );

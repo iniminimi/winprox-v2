@@ -1315,6 +1315,14 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   Enkelvoudige `CopyWeekAction`
   (API `POST /time/schedule/copy`) delegeert en behoudt zijn weiger-exceptions; optionele
   `weeks`-parameter geeft hetzelfde range-rapport terug.
+  **Cyclus (rotatie):** veld *Cyclus (weken)*, 1–12 (`cycle_weeks`, API idem). De bron is het
+  blok van N weken vanaf de zichtbare week; doelweek *i* neemt bronweek
+  `(weken sinds de eerste bronweek) mod N`, zodat de rotatie ook doorloopt als de doelweek
+  later begint. Een doelweek binnen de bronweken = `same_week`. Iedereen kopieert zijn eigen
+  rij (groep, locatie, vaste vrije dagen blijven). Het venster toont vooraf de afwezigheid in
+  de bronweken (`ListRosterCopySourceAbsencesAction`, max. 5 + rest): die dagen blijven leeg in
+  elke herhaling. Standaard doelweek = de week na de cyclus. Beslist 10 dec 2026: eerst deze
+  cyclus; een apart basisrooster pas als verlof in de bronweken echt hindert.
 - **Minimum bezetting (indicatie):** per locatie instelbaar via de Time-pagina
   **Minimum bezetting** (`/time/staffing`, Time-balk naast Feestdagen): aantallen
   per diensttype uit de legende, gelijk voor elke dag (`locations.min_staffing` JSON

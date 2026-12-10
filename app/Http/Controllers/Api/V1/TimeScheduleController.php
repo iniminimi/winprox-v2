@@ -95,9 +95,10 @@ class TimeScheduleController extends Controller
         $this->authorize('update', PlannedShift::class);
         $validated = $request->validated();
         $weekCount = (int) ($validated['weeks'] ?? 1);
+        $cycleWeeks = (int) ($validated['cycle_weeks'] ?? 1);
 
         try {
-            if ($weekCount > 1) {
+            if ($weekCount > 1 || $cycleWeeks > 1) {
                 $report = $weeks->handle(
                     Tenant::query()->findOrFail(Tenancy::id()),
                     new CopyRosterWeeksData(
@@ -105,6 +106,7 @@ class TimeScheduleController extends Controller
                         $validated['target_week_start'],
                         $weekCount,
                         array_map('intval', $validated['worker_ids']),
+                        $cycleWeeks,
                     ),
                     $request->user()?->id,
                 );

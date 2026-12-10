@@ -31,6 +31,8 @@ class CopyRosterWeeksAction
 
     public const MAX_WEEKS = 26;
 
+    public const MAX_CYCLE_WEEKS = 12;
+
     public function __construct(
         private ResolveRosterWeekAction $resolveWeek,
         private RecordRosterRestorePointAction $recordRestorePoint,
@@ -38,6 +40,13 @@ class CopyRosterWeeksAction
 
     /**
      * Kopieer de werkshifts van de bronweek naar N opeenvolgende doelweken.
+     *
+     * Met een cyclus van meer dan één week (bv. een rotatie van 6 weken)
+     * is de bron het blok van `cycleWeeks` weken vanaf de bronweek. Elke
+     * doelweek neemt de bronweek die er in de cyclus bij hoort, gerekend
+     * vanaf de eerste bronweek: zo loopt de cyclus ook door als de
+     * doelweek niet meteen na de bron begint. Iedereen kopieert zijn eigen
+     * rij; locatie, groep en vaste vrije dagen blijven die van de bron.
      *
      * Per doelweek een eigen transactie (alles-of-niets binnen een week);
      * een niet-lege doelweek wordt overgeslagen en gerapporteerd zonder de
@@ -62,20 +71,29 @@ class CopyRosterWeeksAction
     {
         TimeModuleAccess::assertEnabledForTenantId((int) $tenant->id);
 
-        [$sourceMonday, , $sourceDates] = $this->resolveWeek->handle($data->sourceWeekStart);
+        [$sourceMonday] = $this->resolveWeek->handle($data->sourceWeekStart);
         [$firstTargetMonday] = $this->resolveWeek->handle($data->targetWeekStart);
         $weekCount = max(1, min(self::MAX_WEEKS, $data->weekCount));
+        $cycleWeeks = max(1, min(self::MAX_CYCLE_WEEKS, $data->cycleWeeks));
 
         $workerIds = array_values(array_unique(array_map('intval', $data->workerIds)));
         $this->assertWorkersBelongToTenant((int) $tenant->id, $workerIds);
 
-        $source = PlannedShift::query()
+        $sourceEnd = $sourceMonday->copy()->addWeeks($cycleWeeks)->subDay();
+        $sourceMondayDate = $sourceMonday->toDateString();
+
+        // Werkshifts van de hele cyclus, per bronweek (0 … cycleWeeks-1).
+        $sourceByWeek = PlannedShift::query()
             ->with('shiftType')
             ->whereIn('worker_id', $workerIds ?: [0])
             ->where('kind', ShiftTypeKind::Work->value)
-            ->whereBetween('work_date', [$sourceDates[0], $sourceDates[6]])
+            ->whereBetween('work_date', [$sourceMondayDate, $sourceEnd->toDateString()])
             ->orderBy('start_time')
-            ->get();
+            ->get()
+            ->groupBy(fn (PlannedShift $shift) => intdiv(
+                $this->daysBetween($sourceMonday, $shift->work_date),
+                7,
+            ));
 
         $workerNames = Worker::query()
             ->whereIn('id', $workerIds ?: [0])
@@ -95,10 +113,26 @@ class CopyRosterWeeksAction
         $createdTotal = 0;
         for ($i = 0; $i < $weekCount; $i++) {
             $targetMonday = $firstTargetMonday->copy()->addWeeks($i);
+            $weeksFromSource = intdiv($this->daysBetween($sourceMonday, $targetMonday), 7);
+
+            if ($weeksFromSource >= 0 && $weeksFromSource < $cycleWeeks) {
+                $weeks[] = [
+                    'week' => $targetMonday->toDateString(),
+                    'status' => self::STATUS_SAME_WEEK,
+                    'created' => 0,
+                    'shifts' => [],
+                    'skipped' => [],
+                    'message' => null,
+                ];
+
+                continue;
+            }
+
+            $phase = (($weeksFromSource % $cycleWeeks) + $cycleWeeks) % $cycleWeeks;
             $week = $this->copyOneWeek(
                 $tenant,
-                $source,
-                $sourceMonday,
+                $sourceByWeek->get($phase, collect()),
+                $sourceMonday->copy()->addWeeks($phase),
                 $targetMonday,
                 $workerIds,
                 $workerNames,
@@ -269,6 +303,15 @@ class CopyRosterWeeksAction
         }
 
         return $map;
+    }
+
+    /**
+     * Kalenderdagen tussen twee datums (DST-veilig, op datum en niet op seconden).
+     */
+    private function daysBetween(Carbon $from, Carbon $to): int
+    {
+        return (int) Carbon::parse($from->toDateString(), 'UTC')
+            ->diffInDays(Carbon::parse($to->toDateString(), 'UTC'), false);
     }
 
     private function shiftLabel(PlannedShift $shift): string

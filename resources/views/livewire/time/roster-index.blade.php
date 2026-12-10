@@ -786,6 +786,34 @@
                 @if ($copyReport === [])
                     <p class="wp-muted">{{ __('time.schedule.copy.hint') }}</p>
                     <div class="wp-field">
+                        <label class="wp-label" for="roster-copy-cycle">{{ __('time.schedule.copy.cycle') }}</label>
+                        <input id="roster-copy-cycle" type="number" class="wp-input" wire:model.live.debounce.400ms="copyCycleWeeks" min="1" max="12" inputmode="numeric">
+                        <p class="wp-muted">
+                            {{ trans_choice('time.schedule.copy.cycle_source', $copyCycleWeeks, [
+                                'from' => \Carbon\Carbon::parse($copySourceFrom)->translatedFormat('j F Y'),
+                                'to' => \Carbon\Carbon::parse($copySourceTo)->translatedFormat('j F Y'),
+                                'count' => $copyCycleWeeks,
+                            ]) }}
+                        </p>
+                    </div>
+                    @if ($copySourceAbsences['total'] > 0)
+                        <div class="wp-flash wp-flash--muted" role="status">
+                            <p>{{ __('time.schedule.copy.source_absence_intro') }}</p>
+                            <ul role="list">
+                                @foreach ($copySourceAbsences['items'] as $absence)
+                                    <li>{{ __('time.schedule.copy.source_absence_item', [
+                                        'name' => $absence['name'],
+                                        'date' => \Carbon\Carbon::parse($absence['date'])->translatedFormat('j F'),
+                                        'code' => $absence['code'],
+                                    ]) }}</li>
+                                @endforeach
+                            </ul>
+                            @if ($copySourceAbsences['total'] > count($copySourceAbsences['items']))
+                                <p>{{ __('time.schedule.copy.source_absence_more', ['count' => $copySourceAbsences['total'] - count($copySourceAbsences['items'])]) }}</p>
+                            @endif
+                        </div>
+                    @endif
+                    <div class="wp-field">
                         <label class="wp-label" for="roster-copy-target">{{ __('time.schedule.copy_target') }}</label>
                         <input id="roster-copy-target" type="date" class="wp-input" wire:model="copyTargetWeek">
                     </div>
