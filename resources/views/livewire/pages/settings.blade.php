@@ -141,6 +141,19 @@
                             </label>
                         </div>
                     @endif
+                    @if ($organisationTenant?->timeRosterEnabled())
+                        <div class="wp-settings-subblock">
+                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_correct_roster_label') }}</h3>
+                            <label class="wp-switch wp-check--boxed">
+                                <input type="checkbox" wire:model.live="employeesMayCorrectRoster">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>
+                                    {{ __('settings.org.employees_correct_roster_label') }}
+                                    <br><span class="wp-hint">{{ __('settings.org.employees_correct_roster_hint') }}</span>
+                                </span>
+                            </label>
+                        </div>
+                    @endif
                     @unless ($organisationTenant?->checkmateMode())
                         <div class="wp-settings-subblock">
                             <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_view_sense_label') }}</h3>
@@ -466,15 +479,6 @@
                 </label>
                 <p class="wp-hint">{{ __('settings.time_clock.roster_hint') }}</p>
                 @error('time_roster_enabled') <p class="wp-error">{{ $message }}</p> @enderror
-                @if ($timeRosterEnabled)
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="timeEmployeeRosterCorrections">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>{{ __('settings.time_clock.employee_roster_corrections') }}</span>
-                    </label>
-                    <p class="wp-hint">{{ __('settings.time_clock.employee_roster_corrections_hint') }}</p>
-                    @error('time_employee_roster_corrections') <p class="wp-error">{{ $message }}</p> @enderror
-                @endif
                 <button type="submit" class="btn btn--primary btn--sm">{{ __('common.button.save') }}</button>
             </form>
         </x-wp-settings-section>

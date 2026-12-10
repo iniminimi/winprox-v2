@@ -62,6 +62,8 @@
         "employees_manage_locations_hint": "Desactivado por defecto. Solo un administrador añade sedes, las modifica o las marca como inactivas. Activado: el personal de backoffice también puede hacerlo.",
         "employees_view_other_presence_label": "El personal puede ver la presencia de otras sedes",
         "employees_view_other_presence_hint": "Desactivado por defecto. Un empleado solo ve quién está presente en los Clock Points de sus sedes. Activado: también ve la presencia de las otras sedes.",
+        "employees_correct_roster_label": "Los empleados pueden corregir el cuadrante en el pasado",
+        "employees_correct_roster_hint": "Desactivado por defecto. Solo un administrador corrige un día pasado en el cuadrante, con un motivo. Activado: los empleados también pueden hacerlo.",
         "employees_view_sense_label": "El personal ve las mediciones de los sensores",
         "employees_view_sense_hint": "Activado por defecto. Un empleado ve las mediciones y alarmas Sense de sus sedes en la pantalla de inicio y en la lista de mediciones. Desactivado: solo el administrador.",
         "employees_manage_screens_label": "El personal gestiona las pantallas",
@@ -294,8 +296,6 @@
         "roster_label": "Usar el cuadrante",
         "roster_saved": "Cuadrante guardado.",
         "roster_hint": "Desactivado oculta el cuadrante, los tipos de turno, los festivos, la ocupación mínima y las solicitudes de ausencia. El acceso por QR, las tareas y el reloj siguen. Los turnos existentes se conservan.",
-        "employee_roster_corrections": "Los empleados pueden corregir el cuadrante en el pasado",
-        "employee_roster_corrections_hint": "Por defecto, solo un administrador puede corregir un día pasado, con un motivo. Activado: los empleados también pueden hacerlo. Desactivado por defecto.",
         "team_roster": "Cuadrante del equipo visible para ejecutores",
         "team_roster_hint": "Los ejecutores ven en su móvil el cuadrante publicado de los compañeros de su(s) ubicación(es)."
     },

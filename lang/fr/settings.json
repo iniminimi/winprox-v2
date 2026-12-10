@@ -62,6 +62,8 @@
         "employees_manage_locations_hint": "Désactivé par défaut. Seul un administrateur ajoute des sites, les modifie ou les rend inactifs. Activé : les collaborateurs du backoffice peuvent le faire aussi.",
         "employees_view_other_presence_label": "Les collaborateurs peuvent voir la présence des autres sites",
         "employees_view_other_presence_hint": "Désactivé par défaut. Un collaborateur ne voit que qui est présent aux Clock Points de ses sites. Activé : il voit aussi la présence des autres sites.",
+        "employees_correct_roster_label": "Les collaborateurs peuvent corriger l’horaire dans le passé",
+        "employees_correct_roster_hint": "Désactivé par défaut. Seul un administrateur corrige un jour passé dans l’horaire, avec une raison. Activé : les collaborateurs le peuvent aussi.",
         "employees_view_sense_label": "Les collaborateurs voient les mesures des capteurs",
         "employees_view_sense_hint": "Activé par défaut. Un collaborateur voit les mesures et alarmes Sense de ses sites sur l'écran d'accueil et dans la liste des mesures. Désactivé : seulement l'administrateur.",
         "employees_manage_screens_label": "Les collaborateurs gèrent les écrans",
@@ -294,8 +296,6 @@
         "roster_label": "Utiliser le planning",
         "roster_saved": "Planning enregistré.",
         "roster_hint": "Désactivé masque le planning, les types de service, les jours fériés, l’effectif minimum et les demandes de congé. La connexion QR, les tâches et la pointeuse restent. Les services existants sont conservés.",
-        "employee_roster_corrections": "Les collaborateurs peuvent corriger l’horaire dans le passé",
-        "employee_roster_corrections_hint": "Par défaut, seul un administrateur peut corriger un jour passé, avec une raison. Activé : les collaborateurs le peuvent aussi. Désactivé par défaut.",
         "team_roster": "Horaire d’équipe visible pour les exécutants",
         "team_roster_hint": "Les exécutants voient sur leur gsm l’horaire publié des collègues de leur(s) lieu(x)."
     },

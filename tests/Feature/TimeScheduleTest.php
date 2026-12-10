@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Notifications\CreateNotificationAction;
+use App\Actions\Settings\UpdateTenantEmployeesMayCorrectRosterAction;
 use App\Actions\Notifications\ListWorkerNotificationsAction;
 use App\Actions\Notifications\MarkWorkerNotificationsReadAction;
 use App\Actions\Time\AssertPlannedShiftNoOverlapAction;
@@ -14,7 +15,6 @@ use App\Actions\Time\SavePlannedDayAction;
 use App\Actions\Time\SavePlannedShiftsAction;
 use App\Actions\Time\SaveShiftTypeAction;
 use App\Actions\Time\SetShiftTypeActiveAction;
-use App\Actions\Time\UpdateTenantTimeClockSecurityAction;
 use App\Data\Time\CopyWeekData;
 use App\Data\Time\PublishWeekData;
 use App\Data\Time\SavePlannedDayData;
@@ -2260,12 +2260,11 @@ it('laat een medewerker het verleden corrigeren als de tenant het vinkje aanzet'
         ->and($employee->can('correct', PlannedShift::class))->toBeFalse()
         ->and($admin->can('correct', PlannedShift::class))->toBeTrue();
 
-    app(UpdateTenantTimeClockSecurityAction::class)->handle(
-        $tenant,
-        (int) $tenant->id,
-        ['time_employee_roster_corrections' => true],
-        (int) $admin->id,
-    );
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Pages\Settings::class)
+        ->assertSee(__('settings.org.employees_correct_roster_label'))
+        ->set('employeesMayCorrectRoster', true)
+        ->assertHasNoErrors();
     expect((bool) $tenant->fresh()->time_employee_roster_corrections)->toBeTrue()
         ->and($employee->fresh()->can('correct', PlannedShift::class))->toBeTrue();
 
@@ -2300,12 +2299,7 @@ it('laat een medewerker het verleden corrigeren als de tenant het vinkje aanzet'
         ->assertSet('dayEditorError', __('time.schedule.errors.locked_day'));
 
     // Vinkje terug uit: medewerker weer geweigerd, beheerder blijft kunnen.
-    app(UpdateTenantTimeClockSecurityAction::class)->handle(
-        $tenant->fresh(),
-        (int) $tenant->id,
-        ['time_employee_roster_corrections' => false],
-        (int) $admin->id,
-    );
+    app(UpdateTenantEmployeesMayCorrectRosterAction::class)->handle($tenant->fresh(), false, (int) $admin->id);
     Livewire::actingAs($employee->fresh())
         ->test(RosterIndex::class)
         ->call('openDayEditor', $worker->id, '2026-10-13')

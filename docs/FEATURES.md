@@ -1398,7 +1398,7 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   vergrendeld en houden die pil niet vast. Correcties in het verleden lopen via
   `RosterCorrected` (`CorrectPlannedShiftAction`, met reden): standaard alleen de
   beheerder; medewerkers ook als de tenant `time_employee_roster_corrections` aanzet
-  (Instellingen → Uurrooster, standaard uit). Gewone saves blijven voor iedereen dicht. Rode driehoek (`alert-triangle`) naast inklok of
+  (Instellingen → Organisatie, standaard uit). Gewone saves blijven voor iedereen dicht. Rode driehoek (`alert-triangle`) naast inklok of
   geplande uren als een **gepubliceerde werkdienst** ontbreekt (niet ingeklokt vanaf de
   geplande start), de inklok **meer dan 15 min te vroeg** is, of de inklok **≥ 15 min te laat** is, of de uitklok **≥ 15 min te laat** is (zelfde marge als beheer). Op **Mijn uren** staat elke reden in tekst naast een driehoek.
 - **Golf 2 — Teamrooster:** Clock Point-tegel naast "Mijn rooster" (alleen Facility,

@@ -62,6 +62,8 @@
         "employees_manage_locations_hint": "Standaard uit. Alleen een beheerder voegt locaties toe, wijzigt ze of zet ze inactief. Aan: medewerkers van de backoffice mogen dat ook.",
         "employees_view_other_presence_label": "Medewerkers mogen de aanwezigheid van andere locaties zien",
         "employees_view_other_presence_hint": "Standaard uit. Een medewerker ziet alleen wie aanwezig is op de Clock Points van haar locaties. Aan: ze ziet ook de aanwezigheid van de andere locaties.",
+        "employees_correct_roster_label": "Medewerkers mogen het uurrooster in het verleden corrigeren",
+        "employees_correct_roster_hint": "Standaard uit. Alleen een beheerder corrigeert een dag in het verleden in het uurrooster, met een reden. Aan: medewerkers mogen dat ook.",
         "employees_view_sense_label": "Medewerkers zien sensormetingen",
         "employees_view_sense_hint": "Standaard aan. Een medewerker ziet de Sense-metingen en alarmen van haar locaties op het beginscherm en in de meetlijst. Uit: alleen de beheerder.",
         "employees_manage_screens_label": "Medewerkers beheren schermen",
@@ -294,8 +296,6 @@
         "roster_label": "Uurrooster gebruiken",
         "roster_saved": "Uurrooster opgeslagen.",
         "roster_hint": "Uit verbergt het uurrooster, shifttypes, feestdagen, minimumbezetting en verlofaanvragen. QR-aanmelding, taken en de prikklok blijven. Bestaande diensten blijven bewaard.",
-        "employee_roster_corrections": "Medewerkers mogen het uurrooster in het verleden corrigeren",
-        "employee_roster_corrections_hint": "Standaard kan alleen een beheerder een dag in het verleden corrigeren, met een reden. Aan: medewerkers kunnen dat ook. Standaard uit.",
         "team_roster": "Teamrooster zichtbaar voor uitvoerders",
         "team_roster_hint": "Uitvoerders zien op hun gsm het gepubliceerde rooster van collega’s op hun locatie(s)."
     },

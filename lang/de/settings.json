@@ -62,6 +62,8 @@
         "employees_manage_locations_hint": "Standardmäßig aus. Nur ein Administrator fügt Standorte hinzu, ändert sie oder setzt sie inaktiv. Ein: Mitarbeitende im Backoffice dürfen das ebenfalls.",
         "employees_view_other_presence_label": "Mitarbeitende dürfen die Anwesenheit anderer Standorte sehen",
         "employees_view_other_presence_hint": "Standardmäßig aus. Ein Mitarbeitender sieht nur, wer an den Clock Points seiner Standorte anwesend ist. Ein: er sieht auch die Anwesenheit der anderen Standorte.",
+        "employees_correct_roster_label": "Mitarbeiter dürfen den Dienstplan in der Vergangenheit korrigieren",
+        "employees_correct_roster_hint": "Standardmäßig aus. Nur ein Administrator korrigiert einen vergangenen Tag im Dienstplan, mit Begründung. An: auch Mitarbeiter dürfen das.",
         "employees_view_sense_label": "Mitarbeitende sehen Sensormesswerte",
         "employees_view_sense_hint": "Standardmäßig an. Ein Mitarbeitender sieht die Sense-Messwerte und Alarme seiner Standorte auf der Startseite und in der Messliste. Aus: nur der Administrator.",
         "employees_manage_screens_label": "Mitarbeitende verwalten Bildschirme",
@@ -294,8 +296,6 @@
         "roster_label": "Dienstplan verwenden",
         "roster_saved": "Dienstplan gespeichert.",
         "roster_hint": "Aus blendet Dienstplan, Diensttypen, Feiertage, Mindestbesetzung und Abwesenheitsanträge aus. QR-Anmeldung, Aufgaben und die Stechuhr bleiben. Bestehende Dienste bleiben gespeichert.",
-        "employee_roster_corrections": "Mitarbeiter dürfen den Dienstplan in der Vergangenheit korrigieren",
-        "employee_roster_corrections_hint": "Standardmäßig kann nur ein Administrator einen vergangenen Tag korrigieren, mit Begründung. An: auch Mitarbeiter können das. Standardmäßig aus.",
         "team_roster": "Team-Dienstplan für Ausführer sichtbar",
         "team_roster_hint": "Ausführer sehen auf ihrem Handy den veröffentlichten Dienstplan der Kollegen an ihrem/ihren Standort(en)."
     },

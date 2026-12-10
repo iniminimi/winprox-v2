@@ -9,6 +9,7 @@ use App\Http\Requests\Auth\UpdateTenantLoginAlertRequest;
 use App\Actions\Settings\UpdateTenantEmployeesMayManageLocationsAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayViewOtherPresenceAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayManageScreensAction;
+use App\Actions\Settings\UpdateTenantEmployeesMayCorrectRosterAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayViewSenseAction;
 use App\Actions\Settings\UpdateTenantCameraPhotosStaffAction;
 use App\Actions\Settings\UpdateTenantPhotoAlbumAction;
@@ -24,6 +25,7 @@ use App\Actions\Team\UpdateTenantWorkMenuAction;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageLocationsRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayViewOtherPresenceRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageScreensRequest;
+use App\Http\Requests\Settings\UpdateTenantEmployeesMayCorrectRosterRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayViewSenseRequest;
 use App\Http\Requests\Team\UpdateTenantCustomersOnLocationRequest;
 use App\Actions\Time\RequestPresenceComplianceAction;
@@ -183,7 +185,7 @@ class Settings extends Component
 
     public bool $timeTeamRoster = true;
 
-    public bool $timeEmployeeRosterCorrections = false;
+    public bool $employeesMayCorrectRoster = false;
 
     public bool $timeRosterEnabled = true;
 
@@ -232,6 +234,7 @@ class Settings extends Component
         $this->employeesMayViewOtherLocationsPresence = $tenant->employeesMayViewOtherLocationsPresence();
         $this->employeesMayViewSense = $tenant->employeesMayViewSense();
         $this->employeesMayManageScreens = $tenant->employeesMayManageScreens();
+        $this->employeesMayCorrectRoster = (bool) $tenant->time_employee_roster_corrections;
 
         if ($this->canUpdateTenantBranding) {
             $this->fillOrganisationFromTenant($tenant);
@@ -441,7 +444,6 @@ class Settings extends Component
                 'time_backoffice_clock' => $this->timeBackofficeClock,
                 'time_team_roster' => $this->timeTeamRoster,
                 'time_roster_enabled' => $this->timeRosterEnabled,
-                'time_employee_roster_corrections' => $this->timeEmployeeRosterCorrections,
                 'time_allow_external_workers' => $this->timeAllowExternalWorkers,
             ],
             UpdateTenantTimeClockSecurityRequest::ruleSet(),
@@ -1156,6 +1158,29 @@ class Settings extends Component
         $this->employeesMayManageScreens = $updated->employeesMayManageScreens();
     }
 
+    public function updatedEmployeesMayCorrectRoster(bool $value, UpdateTenantEmployeesMayCorrectRosterAction $update): void
+    {
+        $tenant = $this->resolveTenant();
+        if (! $tenant instanceof Tenant) {
+            return;
+        }
+
+        $this->authorize('manageOrganisation', $tenant);
+
+        $validated = Validator::make(
+            ['time_employee_roster_corrections' => $value],
+            UpdateTenantEmployeesMayCorrectRosterRequest::ruleSet(),
+        )->validate();
+
+        $updated = $update->handle(
+            $tenant,
+            (bool) $validated['time_employee_roster_corrections'],
+            (int) auth()->id(),
+        );
+
+        $this->employeesMayCorrectRoster = (bool) $updated->time_employee_roster_corrections;
+    }
+
     public function updatedEmployeesMayManageScreens(bool $value, UpdateTenantEmployeesMayManageScreensAction $update): void
     {
         $tenant = $this->resolveTenant();
@@ -1347,7 +1372,6 @@ class Settings extends Component
         $this->timeEvacuationList = (bool) $tenant->time_evacuation_list;
         $this->timeBackofficeClock = (bool) $tenant->time_backoffice_clock;
         $this->timeTeamRoster = (bool) ($tenant->time_team_roster ?? true);
-        $this->timeEmployeeRosterCorrections = (bool) $tenant->time_employee_roster_corrections;
         $this->timeRosterEnabled = (bool) ($tenant->time_roster_enabled ?? true);
         $this->timeAllowExternalWorkers = (bool) $tenant->time_allow_external_workers;
         $this->customersOnLocation = $tenant->customersOnLocation();

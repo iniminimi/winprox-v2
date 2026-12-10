@@ -62,6 +62,8 @@
         "employees_manage_locations_hint": "Disattivato per impostazione predefinita. Solo un amministratore aggiunge sedi, le modifica o le rende inattive. Attivo: anche i dipendenti del backoffice possono farlo.",
         "employees_view_other_presence_label": "I dipendenti possono vedere la presenza delle altre sedi",
         "employees_view_other_presence_hint": "Disattivato per impostazione predefinita. Un dipendente vede solo chi è presente ai Clock Point delle sue sedi. Attivo: vede anche la presenza delle altre sedi.",
+        "employees_correct_roster_label": "I collaboratori possono correggere i turni nel passato",
+        "employees_correct_roster_hint": "Disattivato per impostazione predefinita. Solo un amministratore corregge un giorno passato nei turni, con un motivo. Attivo: anche i collaboratori possono farlo.",
         "employees_view_sense_label": "I dipendenti vedono le misurazioni dei sensori",
         "employees_view_sense_hint": "Attivo per impostazione predefinita. Un dipendente vede le misurazioni e gli allarmi Sense delle sue sedi nella schermata iniziale e nell'elenco delle misurazioni. Disattivato: solo l'amministratore.",
         "employees_manage_screens_label": "I dipendenti gestiscono gli schermi",
@@ -294,8 +296,6 @@
         "roster_label": "Usare i turni",
         "roster_saved": "Turni salvati.",
         "roster_hint": "Disattivato nasconde i turni, i tipi di turno, le festività, l’organico minimo e le richieste di assenza. L’accesso QR, i compiti e il timbratore restano. I turni esistenti restano salvati.",
-        "employee_roster_corrections": "I collaboratori possono correggere i turni nel passato",
-        "employee_roster_corrections_hint": "Per impostazione predefinita solo un amministratore può correggere un giorno passato, con un motivo. Attivo: anche i collaboratori possono farlo. Disattivato per impostazione predefinita.",
         "team_roster": "Turni del team visibili agli esecutori",
         "team_roster_hint": "Gli esecutori vedono sul telefono i turni pubblicati dei colleghi della/e loro sede/i."
     },
