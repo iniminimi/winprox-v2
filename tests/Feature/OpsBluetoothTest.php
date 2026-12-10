@@ -9,9 +9,10 @@ use App\Models\AuditLog;
 use App\Models\HardwareDevice;
 use App\Models\User;
 use App\Support\Tenancy;
+use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
-it('zet bluetooth een minuut aan voor het scherm en de camera', function () {
+it('zet bluetooth een minuut aan voor het scherm, en via de action ook voor de camera', function () {
     $superuser = User::factory()->superuser()->create();
     $clock = HardwareDevice::factory()->create([
         'type' => HardwareDeviceType::ClockDisplay->value,
@@ -27,8 +28,14 @@ it('zet bluetooth een minuut aan voor het scherm en de camera', function () {
     Livewire::actingAs($superuser)
         ->test(Devices::class)
         ->call('armBluetooth', $clock->id)
-        ->call('armBluetooth', $camera->id)
         ->assertSee(__('ops.devices.bluetooth_on'));
+
+    // De knop staat alleen bij een prikklok; de camera gaat aan via "Opnieuw proberen".
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('armBluetooth', $camera->id)
+        ->assertForbidden();
+    app(ArmHardwareBluetoothAction::class)->handle($camera, (int) $superuser->id);
 
     expect(AuditLog::query()->where('action', 'hardware_device.bluetooth_armed')->count())->toBe(2);
     expect(AuditLog::query()->where('action', 'hardware_device.bluetooth_armed')->first()->payload)
@@ -71,5 +78,5 @@ it('zet bluetooth een minuut aan voor het scherm en de camera', function () {
         ->assertForbidden();
 
     expect(fn () => app(ArmHardwareBluetoothAction::class)->handle($sensor, (int) $superuser->id))
-        ->toThrow(Illuminate\Validation\ValidationException::class);
+        ->toThrow(ValidationException::class);
 });

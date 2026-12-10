@@ -172,6 +172,13 @@
                                     {{ __('ops.devices.bluetooth') }}
                                 </button>
                             @endcan
+                            @if (($cameraStatuses[$device->id]['status'] ?? null) === \App\Enums\CameraLinkStatus::Expected)
+                                @can('retryCameraEnroll', $device)
+                                    <button type="button" class="btn btn--surface btn--sm" wire:click="retryCameraEnroll({{ $device->id }})">
+                                        {{ __('ops.devices.retry_enroll') }}
+                                    </button>
+                                @endcan
+                            @endif
                             @can('assignCamera', $device)
                                 @if ($device->type === \App\Enums\HardwareDeviceType::Camera)
                                     <button type="button" class="btn btn--surface btn--sm" wire:click="openAssignCamera({{ $device->id }})">

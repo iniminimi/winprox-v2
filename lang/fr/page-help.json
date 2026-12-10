@@ -2958,7 +2958,7 @@
                 },
                 {
                     "label": "De prikklok koppelt niet",
-                    "text": "Toont de prikklok <em>bad_camera</em> of <em>write_failed</em>, of gebeurt er niets? Klik bij de prikklok op <strong>Bluetooth</strong>. Bluetooth staat dan een minuut aan en de prikklok probeert opnieuw. Lukt het niet, haal dan één keer de stroom van de camera af en zet ze terug aan.",
+                    "text": "Toont de prikklok <em>bad_camera</em> of <em>write_failed</em>, of gebeurt er niets? Klik bij de camera op <strong>Opnieuw proberen</strong>. Bluetooth staat dan een minuut aan op de prikklok en op de camera, en de prikklok probeert opnieuw. Na een wifi-wijziging op de prikklok gebruik je <strong>Bluetooth 1 min aan</strong> bij de prikklok. Lukt het niet, haal dan één keer de stroom van de camera af en zet ze terug aan.",
                     "nested": true
                 },
                 {

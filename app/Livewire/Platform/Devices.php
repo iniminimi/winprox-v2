@@ -19,11 +19,13 @@ use App\Actions\Ops\RecordHardwareDeviceFlashAction;
 use App\Actions\Ops\RegisterHardwareDeviceAction;
 use App\Actions\Ops\RequestCameraCardAction;
 use App\Actions\Ops\RequestCameraTestAction;
+use App\Actions\Ops\ResolveCameraStatusesAction;
 use App\Actions\Ops\ResolveHardwareDeviceByMacAction;
 use App\Actions\Ops\ResolveHardwareDevicePlacementsAction;
 use App\Actions\Ops\ResolveScreenCameraPlacesAction;
-use App\Actions\Ops\UnlinkHardwareCameraAction;
+use App\Actions\Ops\RetryCameraEnrollAction;
 use App\Actions\Ops\SetHardwareDeviceCameraWifiAction;
+use App\Actions\Ops\UnlinkHardwareCameraAction;
 use App\Actions\Ops\UpdateHardwareDeviceAction;
 use App\Actions\Ota\ResolveFirmwareNowAction;
 use App\Actions\Ota\UpdateDeviceFirmwareNowAction;
@@ -433,6 +435,24 @@ class Devices extends Component
         $arm->handle($device, (int) auth()->id());
     }
 
+    public function retryCameraEnroll(int $deviceId, RetryCameraEnrollAction $retry): void
+    {
+        $device = HardwareDevice::query()->findOrFail($deviceId);
+        $this->authorize('retryCameraEnroll', $device);
+
+        try {
+            $screen = $retry->handle($device, (int) auth()->id());
+        } catch (InvalidArgumentException $e) {
+            $this->flashMessage = __('ops.devices.'.$e->getMessage());
+            $this->flashType = 'error';
+
+            return;
+        }
+
+        $this->flashMessage = __('ops.devices.retry_done', ['screen' => $screen->serial_number]);
+        $this->flashType = 'success';
+    }
+
     public function openAssignCamera(int $deviceId): void
     {
         $device = HardwareDevice::query()->findOrFail($deviceId);
@@ -736,6 +756,7 @@ class Devices extends Component
         ListBoxCameraAssignOptionsAction $assignOptions,
         ResolveFirmwareNowAction $resolveNow,
         UnlinkHardwareCameraAction $unlinkCameras,
+        ResolveCameraStatusesAction $cameraStatuses,
     ) {
         $statusEnum = $this->status !== '' ? HardwareDeviceStatus::tryFrom($this->status) : null;
         $typeEnum = $this->type !== '' ? HardwareDeviceType::tryFrom($this->type) : null;
@@ -816,6 +837,7 @@ class Devices extends Component
             'editSerial' => (string) ($editDevice?->serial_number ?? ''),
             'screenCameras' => $screenPlaces->handle($devices->getCollection()),
             'unlinkableCameras' => $unlinkCameras->deviceIds($devices->getCollection()),
+            'cameraStatuses' => $cameraStatuses->handle($devices->getCollection()),
             'assign' => $assign,
             'placements' => $placements->handle($devices->getCollection()),
             'editCameraPull' => (string) ($editDevice?->card_pull ?? ''),

@@ -46,10 +46,16 @@ class HardwareDevicePolicy
         return $user->is_superuser && $device->type === HardwareDeviceType::Camera;
     }
 
+    /** "Bluetooth 1 min aan": alleen bij een prikklok, want het scherm zoekt de camera. */
     public function armBluetooth(User $user, HardwareDevice $device): bool
     {
-        return $user->is_superuser
-            && in_array($device->type, [HardwareDeviceType::ClockDisplay, HardwareDeviceType::Camera], true);
+        return $user->is_superuser && $device->type === HardwareDeviceType::ClockDisplay;
+    }
+
+    /** "Opnieuw proberen" bij een camera die wacht op inschrijving via het scherm. */
+    public function retryCameraEnroll(User $user, HardwareDevice $device): bool
+    {
+        return $user->is_superuser && $device->type === HardwareDeviceType::Camera;
     }
 
     /** Update op afstand terugdraaien ("Terug naar vorige versie"): alleen een prikklok. */

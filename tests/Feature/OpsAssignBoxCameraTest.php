@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\Ops\AssignBoxCameraToScreenAction;
+use App\Actions\Ops\ResolveCameraStatusesAction;
 use App\Enums\CameraLinkStatus;
 use App\Enums\HardwareDeviceType;
 use App\Livewire\Platform\CameraWifiStatus;
@@ -84,7 +85,7 @@ it('koppelt in Toestellen een nieuwe camera aan een scherm en vervangt de oude',
         ->assertJsonPath('camera_share', true)
         ->assertJsonPath('bluetooth', true);
 
-    $status = app(\App\Actions\Ops\ResolveCameraStatusesAction::class)->handle([$camera])[$camera->id];
+    $status = app(ResolveCameraStatusesAction::class)->handle([$camera])[$camera->id];
     expect($status['status'])->toBe(CameraLinkStatus::Expected)
         ->and($status['place'])->toBe($point->name);
 
@@ -177,7 +178,7 @@ it('dezelfde camera opnieuw aan haar scherm koppelen laat ze opnieuw inschrijven
     $result = app(AssignBoxCameraToScreenAction::class)->handle($same, $screen, $superuser->id);
 
     expect($result['replaced_mac'])->toBe('E072A1FB4AE4');
-    $row = \App\Models\Camera::query()->withoutGlobalScopes()->where('expected_mac', 'E072A1FB4AE4')->first();
+    $row = Camera::query()->withoutGlobalScopes()->where('expected_mac', 'E072A1FB4AE4')->first();
     expect($row)->not->toBeNull()
         ->and($row->isLinked())->toBeFalse();
 });
@@ -304,4 +305,43 @@ it('neemt bij koppelen aan een ander scherm de camera van het vorige scherm mee'
         'signature' => cameraSign($key, 'winprox-enroll:'.$ticket),
         'mac' => 'E0:72:A1:FB:4A:E4',
     ])->assertOk();
+});
+
+it('probeert bij een camera die wacht opnieuw: bluetooth op scherm en camera', function () {
+    ['screen' => $screen, 'camera' => $camera] = assignSetup();
+    $superuser = User::factory()->superuser()->create();
+
+    $page = Livewire::actingAs($superuser)->test(Devices::class);
+    $page->assertDontSee(__('ops.devices.retry_enroll'));
+
+    app(AssignBoxCameraToScreenAction::class)->handle($camera, $screen, (int) $superuser->id);
+    $screen->forceFill(['ble_until' => null])->save();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->assertSee(__('ops.devices.retry_enroll'))
+        ->call('retryCameraEnroll', $camera->id)
+        ->assertSee(__('ops.devices.retry_done', ['screen' => 'SCR-ASSIGN']));
+
+    expect($screen->fresh()->ble_until?->isFuture())->toBeTrue()
+        ->and($camera->fresh()->ble_until?->isFuture())->toBeTrue();
+    expect(Camera::query()->withoutGlobalScopes()->where('expected_mac', '68EE8F4F5748')->count())->toBe(1);
+
+    // Bij het scherm is er geen "Opnieuw proberen".
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('retryCameraEnroll', $screen->id)
+        ->assertForbidden();
+});
+
+it('weigert opnieuw proberen bij een camera die niet wacht', function () {
+    ['camera' => $camera] = assignSetup();
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)
+        ->test(Devices::class)
+        ->call('retryCameraEnroll', $camera->id)
+        ->assertSee(__('ops.devices.retry_not_expected'));
+
+    expect($camera->fresh()->ble_until)->toBeNull();
 });
