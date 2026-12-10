@@ -358,6 +358,9 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - Workers ronden een flow af in **zo weinig mogelijk taps** (veld/portaal, mobiel-first).
 - **Modals:** altijd `<x-wp-modal closeMethod="...">` — **Esc** sluit de popup (niet handmatig
   `<div class="wp-modal">` zonder listener). Sluit-methode = dezelfde als Annuleren/X.
+  Op computer is elke popup versleepbaar aan zijn `.wp-modal-head` (`resources/js/wp-modal-drag.js`,
+  binnen het venster, blijft staan bij een Livewire-hertekening). Een nieuwe popup krijgt dat vanzelf
+  zolang hij `.wp-modal` > kaart > `.wp-modal-head` volgt; geen eigen sleepcode per scherm.
 - **Paginering / bladerknoppen:** één stijl via `.wp-pagination__control` en `.wp-pagination__page`
   (views `vendor/livewire/tailwind`, `vendor/pagination/tailwind`, component `x-wp-detail-nav`).
   Geen losse `.btn`-varianten voor vorige/volgende/paginanummers.

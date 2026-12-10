@@ -15,6 +15,7 @@ import './promo-campaign-editor';
 import './welcome-text-reveal';
 import './reservation-default-window';
 import './wp-roster-sheet';
+import './wp-modal-drag';
 import './wp-portal-qr-scanner';
 import './wp-ops-barcode-scanner';
 import './wp-portal-passkey';

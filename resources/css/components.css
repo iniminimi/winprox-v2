@@ -5142,6 +5142,19 @@ svg.wp-release-worker-row__icon,
     gap: 1rem;
 }
 
+/* Popup verslepen aan de titelbalk (resources/js/wp-modal-drag.js), alleen op computer. */
+@media (pointer: fine) and (min-width: 48rem) {
+    .wp-modal .wp-modal-head {
+        cursor: move;
+    }
+
+    .wp-modal-dragging,
+    .wp-modal-dragging * {
+        cursor: move !important;
+        user-select: none;
+    }
+}
+
 /* Sectie in modal-formulier: padding + gap i.p.v. margin (geen collapse met .wp-stack). */
 .wp-modal-section {
     display: flex;
