@@ -12,7 +12,7 @@ class UpdateTenantTimeClockSecurityAction
     public function __construct(private AuditRecorder $audit) {}
 
     /**
-     * @param  array{time_require_worker_pin?: bool, time_worker_passkeys?: bool, time_gps_on_clock?: bool, time_gps_visits?: bool, time_gps_visit_radius_meters?: int|null, time_evacuation_list?: bool, time_backoffice_clock?: bool, time_team_roster?: bool, time_roster_enabled?: bool, time_allow_external_workers?: bool}  $data
+     * @param  array{time_require_worker_pin?: bool, time_worker_passkeys?: bool, time_gps_on_clock?: bool, time_gps_visits?: bool, time_gps_visit_radius_meters?: int|null, time_evacuation_list?: bool, time_backoffice_clock?: bool, time_team_roster?: bool, time_roster_enabled?: bool, time_employee_roster_corrections?: bool, time_allow_external_workers?: bool}  $data
      */
     public function handle(Tenant $tenant, int $tenantId, array $data, ?int $actorUserId): Tenant
     {
@@ -39,6 +39,9 @@ class UpdateTenantTimeClockSecurityAction
             : (array_key_exists('time_roster_enabled', $data)
                 ? (bool) $data['time_roster_enabled']
                 : (bool) ($tenant->time_roster_enabled ?? true));
+        $employeeRosterCorrections = array_key_exists('time_employee_roster_corrections', $data)
+            ? (bool) $data['time_employee_roster_corrections']
+            : (bool) $tenant->time_employee_roster_corrections;
         $allowExternalWorkers = array_key_exists('time_allow_external_workers', $data)
             ? (bool) $data['time_allow_external_workers']
             : (bool) $tenant->time_allow_external_workers;
@@ -61,6 +64,7 @@ class UpdateTenantTimeClockSecurityAction
             'time_backoffice_clock' => $backofficeClock,
             'time_team_roster' => $teamRoster,
             'time_roster_enabled' => $rosterEnabled,
+            'time_employee_roster_corrections' => $employeeRosterCorrections,
             'time_allow_external_workers' => $allowExternalWorkers,
         ]);
 
@@ -82,6 +86,7 @@ class UpdateTenantTimeClockSecurityAction
                 'time_backoffice_clock' => $backofficeClock,
                 'time_team_roster' => $teamRoster,
                 'time_roster_enabled' => $rosterEnabled,
+                'time_employee_roster_corrections' => $employeeRosterCorrections,
                 'time_allow_external_workers' => $allowExternalWorkers,
             ],
         );

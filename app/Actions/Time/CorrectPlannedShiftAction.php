@@ -19,7 +19,8 @@ use InvalidArgumentException;
 /**
  * Geauditeerde correctie op roosterblokken (pad B) — het enige pad dat
  * historische PlannedShift-records mag wijzigen, verwijderen of aanmaken.
- * Autorisatie zit in PlannedShiftPolicy::correct (tenant-admin); deze actie
+ * Autorisatie zit in PlannedShiftPolicy::correct (tenant-admin, of een
+ * medewerker als de tenant dat toestaat); deze actie
  * handhaaft tenant-isolatie, verplichte reden, per-record audit en
  * worker-notificatie ná commit.
  *
@@ -38,9 +39,10 @@ class CorrectPlannedShiftAction
 
     /**
      * @param  list<array{type: string, planned_shift_id?: int|null, worker_id?: int|null, block?: array<string, mixed>}>  $ops
+     * @param  list<int>|null  $actorLocationIds  null = alle locaties (zoals SavePlannedDayAction)
      * @return list<array{type: string, planned_shift_id: int, worker_id: int, work_date: string}>
      */
-    public function handle(Tenant $tenant, array $ops, string $reason, ?int $actorUserId): array
+    public function handle(Tenant $tenant, array $ops, string $reason, ?int $actorUserId, ?array $actorLocationIds = null): array
     {
         TimeModuleAccess::assertEnabledForTenantId((int) $tenant->id);
 
@@ -58,6 +60,7 @@ class CorrectPlannedShiftAction
             ->where('is_active', true)
             ->whereNotNull('roster_code')
             ->where('roster_code', '!=', '')
+            ->when($actorLocationIds !== null, fn ($q) => $q->whereIn('location_id', $actorLocationIds ?: [0]))
             ->get();
         $workers = Worker::query()
             ->with(['team', 'locations'])

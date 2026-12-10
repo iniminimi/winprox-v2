@@ -294,6 +294,8 @@
         "roster_label": "Utiliser le planning",
         "roster_saved": "Planning enregistré.",
         "roster_hint": "Désactivé masque le planning, les types de service, les jours fériés, l’effectif minimum et les demandes de congé. La connexion QR, les tâches et la pointeuse restent. Les services existants sont conservés.",
+        "employee_roster_corrections": "Les collaborateurs peuvent corriger l’horaire dans le passé",
+        "employee_roster_corrections_hint": "Par défaut, seul un administrateur peut corriger un jour passé, avec une raison ; l’exécutant reçoit un message. Activé : les collaborateurs le peuvent aussi. Désactivé par défaut.",
         "team_roster": "Horaire d’équipe visible pour les exécutants",
         "team_roster_hint": "Les exécutants voient sur leur gsm l’horaire publié des collègues de leur(s) lieu(x)."
     },

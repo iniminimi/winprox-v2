@@ -1104,7 +1104,8 @@
             "add_block": "Blok toevoegen",
             "unplanned_sessions": "Ongepland geklokt",
             "description": "Notitie (optioneel)",
-            "locked_hint": "Deze dag ligt in het verleden en is vergrendeld. Wijzigen kan alleen via een geauditeerde correctie."
+            "locked_hint": "Deze dag ligt in het verleden en is vergrendeld. Wijzigen kan alleen via een geauditeerde correctie.",
+            "locked_hint_admin_only": "Deze dag ligt in het verleden en is vergrendeld. Alleen een beheerder kan hem corrigeren."
         },
         "correction": {
             "open": "Corrigeren",

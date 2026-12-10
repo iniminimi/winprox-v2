@@ -1104,7 +1104,8 @@
             "add_block": "Add block",
             "unplanned_sessions": "Clocked outside planning",
             "description": "Note (optional)",
-            "locked_hint": "This day is in the past and is locked. Changes are only possible via an audited correction."
+            "locked_hint": "This day is in the past and is locked. Changes are only possible via an audited correction.",
+            "locked_hint_admin_only": "This day is in the past and is locked. Only an administrator can correct it."
         },
         "correction": {
             "open": "Correct",

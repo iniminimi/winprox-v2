@@ -1104,7 +1104,8 @@
             "add_block": "Aggiungi blocco",
             "unplanned_sessions": "Timbrato fuori pianificazione",
             "description": "Nota (opzionale)",
-            "locked_hint": "Questo giorno è nel passato ed è bloccato. Le modifiche sono possibili solo tramite una correzione tracciata."
+            "locked_hint": "Questo giorno è nel passato ed è bloccato. Le modifiche sono possibili solo tramite una correzione tracciata.",
+            "locked_hint_admin_only": "Questo giorno è nel passato ed è bloccato. Solo un amministratore può correggerlo."
         },
         "correction": {
             "open": "Corregi",

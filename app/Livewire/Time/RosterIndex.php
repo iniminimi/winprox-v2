@@ -605,6 +605,7 @@ class RosterIndex extends Component
                 $ops,
                 $this->correctionReason,
                 auth()->id(),
+                auth()->user()?->accessibleLocationIds(),
             );
         } catch (RosterValidationException|InvalidArgumentException $e) {
             $this->correctionError = __($e->getMessage());

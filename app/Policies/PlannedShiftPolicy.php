@@ -38,13 +38,21 @@ class PlannedShiftPolicy
     }
 
     /**
-     * Historische correctie (pad B): bewust beperkt tot de tenant-admin.
-     * Superusers en employees kunnen niet corrigeren — tenant-isolatie geldt
-     * ook voor platformbeheerders.
+     * Historische correctie (pad B): de tenant-admin altijd; een medewerker
+     * alleen als de tenant `time_employee_roster_corrections` aanzet
+     * (standaard uit). Superusers kunnen niet corrigeren — tenant-isolatie
+     * geldt ook voor platformbeheerders.
      */
     public function correct(User $user, PlannedShift|string|null $plannedShift = null): bool
     {
-        if (! $user->isAdmin() || ! TimeModuleAccess::rosterEnabled($this->resolveTenant($user))) {
+        $tenant = $this->resolveTenant($user);
+        if (! TimeModuleAccess::rosterEnabled($tenant)) {
+            return false;
+        }
+
+        $allowed = $user->isAdmin()
+            || ($user->isEmployee() && (bool) $tenant?->time_employee_roster_corrections);
+        if (! $allowed) {
             return false;
         }
 

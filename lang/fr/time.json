@@ -1104,7 +1104,8 @@
             "add_block": "Ajouter un bloc",
             "unplanned_sessions": "Pointé hors planning",
             "description": "Note (optionnel)",
-            "locked_hint": "Ce jour est dans le passé et est verrouillé. Les modifications ne sont possibles que via une correction auditée."
+            "locked_hint": "Ce jour est dans le passé et est verrouillé. Les modifications ne sont possibles que via une correction auditée.",
+            "locked_hint_admin_only": "Ce jour est dans le passé et est verrouillé. Seul un administrateur peut le corriger."
         },
         "correction": {
             "open": "Corriger",

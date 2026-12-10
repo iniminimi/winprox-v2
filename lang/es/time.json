@@ -1104,7 +1104,8 @@
             "add_block": "Añadir bloque",
             "unplanned_sessions": "Fichado fuera de la planificación",
             "description": "Nota (opcional)",
-            "locked_hint": "Este día está en el pasado y está bloqueado. Los cambios solo son posibles mediante una corrección auditada."
+            "locked_hint": "Este día está en el pasado y está bloqueado. Los cambios solo son posibles mediante una corrección auditada.",
+            "locked_hint_admin_only": "Este día está en el pasado y está bloqueado. Solo un administrador puede corregirlo."
         },
         "correction": {
             "open": "Corregir",

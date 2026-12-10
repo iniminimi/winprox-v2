@@ -14,6 +14,7 @@ use App\Actions\Time\SavePlannedDayAction;
 use App\Actions\Time\SavePlannedShiftsAction;
 use App\Actions\Time\SaveShiftTypeAction;
 use App\Actions\Time\SetShiftTypeActiveAction;
+use App\Actions\Time\UpdateTenantTimeClockSecurityAction;
 use App\Data\Time\CopyWeekData;
 use App\Data\Time\PublishWeekData;
 use App\Data\Time\SavePlannedDayData;
@@ -2245,6 +2246,76 @@ it('weigert niet-admins de correctie-ingang in de UI', function () {
         ->assertSet('dayEditorLocked', true)
         ->call('openCorrection', $shift->id)
         ->assertForbidden();
+});
+
+it('laat een medewerker het verleden corrigeren als de tenant het vinkje aanzet', function () {
+    $this->travelTo(Carbon::parse('2026-10-15 12:00:00'));
+    [$tenant, $admin, $team, $worker] = scheduleTenant();
+    $employee = User::factory()->create([
+        'tenant_id' => $tenant->id,
+        'role' => User::ROLE_EMPLOYEE,
+    ]);
+
+    expect((bool) $tenant->fresh()->time_employee_roster_corrections)->toBeFalse()
+        ->and($employee->can('correct', PlannedShift::class))->toBeFalse()
+        ->and($admin->can('correct', PlannedShift::class))->toBeTrue();
+
+    app(UpdateTenantTimeClockSecurityAction::class)->handle(
+        $tenant,
+        (int) $tenant->id,
+        ['time_employee_roster_corrections' => true],
+        (int) $admin->id,
+    );
+    expect((bool) $tenant->fresh()->time_employee_roster_corrections)->toBeTrue()
+        ->and($employee->fresh()->can('correct', PlannedShift::class))->toBeTrue();
+
+    $shift = PlannedShift::create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'work_date' => '2026-10-13',
+        'start_time' => '09:00',
+        'end_time' => '17:00',
+        'kind' => ShiftTypeKind::Work,
+        'status' => PlannedShiftStatus::Published,
+    ]);
+
+    Livewire::actingAs($employee->fresh())
+        ->test(RosterIndex::class)
+        ->call('openDayEditor', $worker->id, '2026-10-13')
+        ->assertSee(__('time.schedule.day_editor.locked_hint'))
+        ->call('openCorrection', $shift->id)
+        ->set('correctionBlock.start_time', '10:00')
+        ->set('correctionBlock.end_time', '18:00')
+        ->set('correctionReason', 'Kwam later binnen')
+        ->call('saveCorrection')
+        ->assertSet('correctionError', '');
+
+    expect($shift->fresh()->start_time)->toBe('10:00');
+
+    // Gewone schrijfpaden blijven voor iedereen dicht op het verleden.
+    Livewire::actingAs($employee->fresh())
+        ->test(RosterIndex::class)
+        ->call('openDayEditor', $worker->id, '2026-10-13')
+        ->call('saveDayEditor')
+        ->assertSet('dayEditorError', __('time.schedule.errors.locked_day'));
+
+    // Vinkje terug uit: medewerker weer geweigerd, beheerder blijft kunnen.
+    app(UpdateTenantTimeClockSecurityAction::class)->handle(
+        $tenant->fresh(),
+        (int) $tenant->id,
+        ['time_employee_roster_corrections' => false],
+        (int) $admin->id,
+    );
+    Livewire::actingAs($employee->fresh())
+        ->test(RosterIndex::class)
+        ->call('openDayEditor', $worker->id, '2026-10-13')
+        ->assertSee(__('time.schedule.day_editor.locked_hint_admin_only'))
+        ->set('correctionShiftId', $shift->id)
+        ->set('correctionReason', 'Toch nog eens')
+        ->call('deleteCorrection')
+        ->assertForbidden();
+    expect(PlannedShift::query()->whereKey($shift->id)->exists())->toBeTrue()
+        ->and($admin->fresh()->can('correct', PlannedShift::class))->toBeTrue();
 });
 
 it('beoordeelt vergrendeling rond middernacht en DST-overgangen op de app-tijdzone', function () {

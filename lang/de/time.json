@@ -1104,7 +1104,8 @@
             "add_block": "Block hinzufügen",
             "unplanned_sessions": "Ungeplant gestempelt",
             "description": "Notiz (optional)",
-            "locked_hint": "Dieser Tag liegt in der Vergangenheit und ist gesperrt. Änderungen sind nur über eine auditierte Korrektur möglich."
+            "locked_hint": "Dieser Tag liegt in der Vergangenheit und ist gesperrt. Änderungen sind nur über eine auditierte Korrektur möglich.",
+            "locked_hint_admin_only": "Dieser Tag liegt in der Vergangenheit und ist gesperrt. Nur ein Administrator kann ihn korrigieren."
         },
         "correction": {
             "open": "Korrigieren",

@@ -466,6 +466,15 @@
                 </label>
                 <p class="wp-hint">{{ __('settings.time_clock.roster_hint') }}</p>
                 @error('time_roster_enabled') <p class="wp-error">{{ $message }}</p> @enderror
+                @if ($timeRosterEnabled)
+                    <label class="wp-switch">
+                        <input type="checkbox" wire:model="timeEmployeeRosterCorrections">
+                        <span class="wp-switch__track" aria-hidden="true"></span>
+                        <span>{{ __('settings.time_clock.employee_roster_corrections') }}</span>
+                    </label>
+                    <p class="wp-hint">{{ __('settings.time_clock.employee_roster_corrections_hint') }}</p>
+                    @error('time_employee_roster_corrections') <p class="wp-error">{{ $message }}</p> @enderror
+                @endif
                 <button type="submit" class="btn btn--primary btn--sm">{{ __('common.button.save') }}</button>
             </form>
         </x-wp-settings-section>

@@ -183,6 +183,8 @@ class Settings extends Component
 
     public bool $timeTeamRoster = true;
 
+    public bool $timeEmployeeRosterCorrections = false;
+
     public bool $timeRosterEnabled = true;
 
     public bool $timeAllowExternalWorkers = false;
@@ -439,6 +441,7 @@ class Settings extends Component
                 'time_backoffice_clock' => $this->timeBackofficeClock,
                 'time_team_roster' => $this->timeTeamRoster,
                 'time_roster_enabled' => $this->timeRosterEnabled,
+                'time_employee_roster_corrections' => $this->timeEmployeeRosterCorrections,
                 'time_allow_external_workers' => $this->timeAllowExternalWorkers,
             ],
             UpdateTenantTimeClockSecurityRequest::ruleSet(),
@@ -1344,6 +1347,7 @@ class Settings extends Component
         $this->timeEvacuationList = (bool) $tenant->time_evacuation_list;
         $this->timeBackofficeClock = (bool) $tenant->time_backoffice_clock;
         $this->timeTeamRoster = (bool) ($tenant->time_team_roster ?? true);
+        $this->timeEmployeeRosterCorrections = (bool) $tenant->time_employee_roster_corrections;
         $this->timeRosterEnabled = (bool) ($tenant->time_roster_enabled ?? true);
         $this->timeAllowExternalWorkers = (bool) $tenant->time_allow_external_workers;
         $this->customersOnLocation = $tenant->customersOnLocation();

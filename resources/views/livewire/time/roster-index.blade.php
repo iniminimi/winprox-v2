@@ -295,7 +295,11 @@
                 @endif
 
                 @if ($dayEditorLocked)
-                    <p class="wp-muted">{{ __('time.schedule.day_editor.locked_hint') }}</p>
+                    @can('correct', \App\Models\PlannedShift::class)
+                        <p class="wp-muted">{{ __('time.schedule.day_editor.locked_hint') }}</p>
+                    @else
+                        <p class="wp-muted">{{ __('time.schedule.day_editor.locked_hint_admin_only') }}</p>
+                    @endcan
                 @endif
 
                 <div class="wp-stack">

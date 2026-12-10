@@ -294,6 +294,8 @@
         "roster_label": "Usar el cuadrante",
         "roster_saved": "Cuadrante guardado.",
         "roster_hint": "Desactivado oculta el cuadrante, los tipos de turno, los festivos, la ocupación mínima y las solicitudes de ausencia. El acceso por QR, las tareas y el reloj siguen. Los turnos existentes se conservan.",
+        "employee_roster_corrections": "Los empleados pueden corregir el cuadrante en el pasado",
+        "employee_roster_corrections_hint": "Por defecto, solo un administrador puede corregir un día pasado, con un motivo; el ejecutor recibe un mensaje. Activado: los empleados también pueden hacerlo. Desactivado por defecto.",
         "team_roster": "Cuadrante del equipo visible para ejecutores",
         "team_roster_hint": "Los ejecutores ven en su móvil el cuadrante publicado de los compañeros de su(s) ubicación(es)."
     },
