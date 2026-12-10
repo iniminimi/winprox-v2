@@ -236,9 +236,15 @@ credentials liggen op het WinProx-platform). Location (DDT + werkplaats), Worker
 Time → CIAO (submission-status/remarks + opnieuw). Geen nieuwe sidebar-producten buiten
 Time/Instellingen.
 
-**Verboden in deze laag:** Protime-achtige planning/payroll; CAW-webservice (ook niet in golf 2);
+**Verboden in deze laag:** Protime-achtige payroll (loonberekening, tellers voor het sociaal secretariaat, Dimona); CAW-webservice (ook niet in golf 2);
 `tenant.sector`; losse “Schoonmaak”-welkompagina als productvariant (campagne-landings blijven
 marketing, geen tenant-fork).
+
+**Roostervoorstel (Time, beslist 10 dec 2026):** een voorstel dat open gaten tegenover de
+minimumbezetting vult, mag wel. Het blijft een concept dat de beheerder nakijkt en bewaart via
+`SavePlannedShiftsAction`; publiceren blijft `PublishWeekAction`. Geen loonberekening, geen
+overurentellers. Tenantinstellingen sturen alleen wat het voorstel voorstelt: ze blokkeren nooit
+het handmatige rooster (hoogstens een waarschuwing). De tenant is baas.
 
 **Docs bij implementatie:** `docs/FEATURES.md`, `lang/*/product_docs.json` (features + technical +
 API indien events), DPA/subverwerkers indien NISS/RSZ-doorgifte, `PRODUCT_DOCS_LAST_UPDATED`.
