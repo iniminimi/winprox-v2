@@ -31,6 +31,7 @@ use App\Http\Controllers\Ops\OpsHomescreenManifestController;
 use App\Http\Controllers\PhotoAlbum\UnitAlbumPhotoFileController;
 use App\Http\Controllers\Portal\FieldSyncController;
 use App\Http\Controllers\Portal\SaveWorkerPushSubscriptionController;
+use App\Http\Controllers\Portal\TeamRosterSheetPdfController;
 use App\Http\Controllers\Portal\WorkerPasskeyController;
 use App\Http\Controllers\ProductDocumentController;
 use App\Http\Controllers\PromoController;
@@ -285,6 +286,12 @@ Route::get('/team-documents/{teamDocument}/file', TeamDocumentFileController::cl
     ->whereNumber('teamDocument')
     ->middleware('throttle:60,1')
     ->name('team-documents.file');
+Route::get('/team-sheet/{tenant}/{location}/{month}/{locale}', TeamRosterSheetPdfController::class)
+    ->whereNumber(['tenant', 'location'])
+    ->where('month', '[0-9]{4}-[0-9]{2}')
+    ->where('locale', '[a-z]{2}')
+    ->middleware(['signed', 'throttle:30,1'])
+    ->name('portal.team-sheet.pdf');
 
 Route::get('/u/{token}', [EmailUnsubscribeController::class, 'confirm'])
     ->where('token', '[0-9]{8}')

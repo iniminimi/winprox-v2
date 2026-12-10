@@ -43,6 +43,9 @@
                 <button type="button" class="btn btn--surface btn--sm" x-on:click="zoom = Math.max(1, zoom - 1)" x-bind:disabled="zoom === 1" aria-label="{{ __('time.portal.team_schedule.zoom_out') }}">−</button>
                 <button type="button" class="btn btn--surface btn--sm" x-on:click="zoom = Math.min(3, zoom + 1)" x-bind:disabled="zoom === 3" aria-label="{{ __('time.portal.team_schedule.zoom_in') }}">+</button>
                 <button type="button" class="btn btn--surface btn--sm" x-on:click="legend = ! legend" x-bind:aria-pressed="legend">{{ __('time.portal.team_schedule.legend') }}</button>
+                @if ($teamSheetPdfUrl ?? null)
+                    <a class="btn btn--surface btn--sm" href="{{ $teamSheetPdfUrl }}" target="_blank" rel="noopener">{{ __('time.portal.team_schedule.pdf_button') }}</a>
+                @endif
             </div>
         </div>
 

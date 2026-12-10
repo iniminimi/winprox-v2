@@ -107,6 +107,7 @@ use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -884,6 +885,20 @@ class TimePortal extends Component
         }
 
         return $ids;
+    }
+
+    /**
+     * Ondertekende link naar de PDF van het maandblad: de locatie komt uit
+     * de toegelaten locaties van deze uitvoerder.
+     */
+    private function teamSheetPdfUrl(int $locationId, string $monthStart): string
+    {
+        return URL::temporarySignedRoute('portal.team-sheet.pdf', now()->addHours(2), [
+            'tenant' => $this->tenantId,
+            'location' => $locationId,
+            'month' => substr($monthStart, 0, 7),
+            'locale' => in_array($this->locale, (array) config('locales.portal', []), true) ? $this->locale : (string) config('locales.default', 'nl'),
+        ]);
     }
 
     private function teamScheduleEnabled(): bool
@@ -2540,6 +2555,7 @@ class TimePortal extends Component
         $teamSchedule = null;
         $teamScheduleWeekLabel = '';
         $teamSheet = null;
+        $teamSheetPdfUrl = null;
         $teamScheduleEnabled = $hasTimeModule && ! $checkmateMode && $this->teamScheduleEnabled();
         if ($canAct && $this->teamScheduleOpen && $this->teamSheetOpen && $verifiedWorker !== null && $teamScheduleEnabled) {
             $teamSheet = $listTeamSheet->handle(
@@ -2553,6 +2569,9 @@ class TimePortal extends Component
             $this->teamSheetMonth = $teamSheet->monthStart;
             $this->teamSheetLocationId = $teamSheet->locationId;
             $this->teamSheetCanGoNext = $teamSheet->canGoNext;
+            if ($teamSheet->locationId > 0) {
+                $teamSheetPdfUrl = $this->teamSheetPdfUrl($teamSheet->locationId, $teamSheet->monthStart);
+            }
         } elseif ($canAct && $this->teamScheduleOpen && $verifiedWorker !== null && $teamScheduleEnabled) {
             $cursor = $this->teamScheduleWeek !== '' ? $this->teamScheduleWeek : now()->toDateString();
             $teamSchedule = $listTeamSchedule->handle(
@@ -2564,6 +2583,10 @@ class TimePortal extends Component
             );
             $this->teamScheduleWeek = $teamSchedule->weekStart;
             $teamScheduleWeekLabel = $teamSchedule->weekLabel;
+            $teamLocationIds = $this->teamScheduleLocationIds($verifiedWorker);
+            if (count($teamLocationIds) === 1) {
+                $teamSheetPdfUrl = $this->teamSheetPdfUrl($teamLocationIds[0], now()->startOfMonth()->toDateString());
+            }
         }
 
         $todayClockAlert = null;
@@ -2676,6 +2699,7 @@ class TimePortal extends Component
             'scheduleMonthLabel' => $scheduleMonthLabel,
             'teamSchedule' => $teamSchedule,
             'teamSheet' => $teamSheet,
+            'teamSheetPdfUrl' => $teamSheetPdfUrl,
             'teamScheduleWeekLabel' => $teamScheduleWeekLabel,
             'teamScheduleEnabled' => $teamScheduleEnabled,
             'schedulePublishedLabel' => $schedulePublishedLabel,

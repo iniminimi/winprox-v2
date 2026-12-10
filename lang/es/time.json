@@ -676,7 +676,8 @@
             "legend": "Leyenda",
             "zoom_in": "Acercar",
             "zoom_out": "Alejar",
-            "sheet_empty": "No hay turnos publicados este mes."
+            "sheet_empty": "No hay turnos publicados este mes.",
+            "pdf_button": "PDF"
         },
         "push": {
             "enable": "Activar avisos push",

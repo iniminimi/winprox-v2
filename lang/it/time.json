@@ -676,7 +676,8 @@
             "legend": "Legenda",
             "zoom_in": "Ingrandisci",
             "zoom_out": "Riduci",
-            "sheet_empty": "Nessun turno pubblicato questo mese."
+            "sheet_empty": "Nessun turno pubblicato questo mese.",
+            "pdf_button": "PDF"
         },
         "push": {
             "enable": "Attiva le notifiche push",

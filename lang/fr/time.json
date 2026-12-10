@@ -676,7 +676,8 @@
             "legend": "Légende",
             "zoom_in": "Zoom avant",
             "zoom_out": "Zoom arrière",
-            "sheet_empty": "Aucun service publié ce mois-ci."
+            "sheet_empty": "Aucun service publié ce mois-ci.",
+            "pdf_button": "PDF"
         },
         "push": {
             "enable": "Activer les notifications push",

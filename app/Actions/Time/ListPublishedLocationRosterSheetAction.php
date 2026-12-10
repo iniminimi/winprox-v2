@@ -23,6 +23,7 @@ use InvalidArgumentException;
  * locatie. Alleen gepubliceerde diensten; afwezigheden zonder code.
  * Zichtbaar: de lopende maand (ook voorbije dagen) en de volgende twee
  * maanden, zolang daar iets gepubliceerd is.
+ * Zonder kijker (PDF voor iedereen) wordt niemand als "jij" gemarkeerd.
  */
 class ListPublishedLocationRosterSheetAction
 {
@@ -32,7 +33,7 @@ class ListPublishedLocationRosterSheetAction
      * @param  list<int>  $allowedLocationIds  locaties van de kijker
      */
     public function handle(
-        Worker $viewer,
+        ?Worker $viewer,
         int $tenantId,
         array $allowedLocationIds,
         ?int $locationId,
@@ -41,7 +42,7 @@ class ListPublishedLocationRosterSheetAction
     ): TeamRosterSheet {
         TimeModuleAccess::assertEnabledForTenantId($tenantId);
 
-        if ((int) $viewer->tenant_id !== $tenantId) {
+        if ($viewer !== null && (int) $viewer->tenant_id !== $tenantId) {
             throw new InvalidArgumentException('worker_tenant_mismatch');
         }
 
@@ -162,7 +163,7 @@ class ListPublishedLocationRosterSheetAction
      * @param  Collection<int, PlannedShift>  $shifts
      * @return list<array<string, mixed>>
      */
-    private function rows(Collection $shifts, Worker $viewer): array
+    private function rows(Collection $shifts, ?Worker $viewer): array
     {
         $workers = $shifts->map(fn (PlannedShift $s) => $s->worker)->filter()->unique('id')->values();
         $byUnit = $workers->groupBy(fn (Worker $w) => $w->defaultUnit !== null ? (int) $w->default_unit_id : 0);
@@ -192,7 +193,7 @@ class ListPublishedLocationRosterSheetAction
      * @param  Collection<int, Worker>  $workers
      * @return list<array<string, mixed>>
      */
-    private function workerRows(Collection $workers, Worker $viewer): array
+    private function workerRows(Collection $workers, ?Worker $viewer): array
     {
         return $workers
             ->sortBy(fn (Worker $w) => sprintf('%s\0%s', mb_strtolower((string) $w->first_name), mb_strtolower((string) $w->last_name)))
@@ -203,7 +204,7 @@ class ListPublishedLocationRosterSheetAction
                     'type' => 'worker',
                     'worker_id' => (int) $w->id,
                     'name' => $name !== '' ? $name : $w->displayName(),
-                    'is_viewer' => (int) $w->id === (int) $viewer->id,
+                    'is_viewer' => $viewer !== null && (int) $w->id === (int) $viewer->id,
                 ];
             })
             ->values()

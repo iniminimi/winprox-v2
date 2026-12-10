@@ -386,7 +386,7 @@
                         'schedulePublishedLabel' => $schedulePublishedLabel,
                     ])
                 @elseif ($teamScheduleOpen && ($teamSheet ?? null) !== null)
-                    @include('partials.wp-portal-team-sheet', ['teamSheet' => $teamSheet])
+                    @include('partials.wp-portal-team-sheet', ['teamSheet' => $teamSheet, 'teamSheetPdfUrl' => $teamSheetPdfUrl ?? null])
                 @elseif ($teamScheduleOpen && $teamSchedule !== null)
                     <div class="wp-portal-schedule-nav">
                         <x-wp-portal-back wire:click="closeTeamSchedule" />
@@ -394,6 +394,9 @@
                             <button type="button" class="btn btn--surface btn--sm wp-back" wire:click="openTeamSheet">
                                 {{ __('time.portal.team_schedule.sheet_button') }}
                             </button>
+                            @if ($teamSheetPdfUrl ?? null)
+                                <a class="btn btn--surface btn--sm wp-back" href="{{ $teamSheetPdfUrl }}" target="_blank" rel="noopener">{{ __('time.portal.team_schedule.pdf_button') }}</a>
+                            @endif
                             <button type="button" class="btn btn--surface btn--sm wp-back" wire:click="openSchedule">
                                 {{ __('time.portal.schedule.title') }} &rarr;
                             </button>

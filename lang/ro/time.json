@@ -278,7 +278,8 @@
             "legend": "Legendă",
             "zoom_in": "Mărește",
             "zoom_out": "Micșorează",
-            "sheet_empty": "Nicio tură publicată luna aceasta."
+            "sheet_empty": "Nicio tură publicată luna aceasta.",
+            "pdf_button": "PDF"
         },
         "push": {
             "enable": "Activați notificările push",

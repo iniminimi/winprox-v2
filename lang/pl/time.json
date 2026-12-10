@@ -278,7 +278,8 @@
             "legend": "Legenda",
             "zoom_in": "Powiększ",
             "zoom_out": "Pomniejsz",
-            "sheet_empty": "Brak opublikowanych zmian w tym miesiącu."
+            "sheet_empty": "Brak opublikowanych zmian w tym miesiącu.",
+            "pdf_button": "PDF"
         },
         "push": {
             "enable": "Włącz powiadomienia push",

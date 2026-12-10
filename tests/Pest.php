@@ -37,6 +37,9 @@ pest()->extend(TestCase::class)
         Http::fake([
             'api.pwnedpasswords.com/*' => Http::response('', 200),
         ]);
+        // PDF van het teamrooster niet bij elke roostertest renderen;
+        // TeamRosterSheetPdfTest test die rechtstreeks.
+        \Illuminate\Support\Facades\Queue::fake([\App\Jobs\PrerenderTeamRosterSheetPdfsJob::class]);
     })
     ->in('Feature', 'Unit');
 

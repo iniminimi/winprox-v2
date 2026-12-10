@@ -676,7 +676,8 @@
             "legend": "Legend",
             "zoom_in": "Zoom in",
             "zoom_out": "Zoom out",
-            "sheet_empty": "No published shifts this month."
+            "sheet_empty": "No published shifts this month.",
+            "pdf_button": "PDF"
         },
         "push": {
             "enable": "Turn on push notifications",

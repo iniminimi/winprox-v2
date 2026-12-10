@@ -227,3 +227,14 @@ it('valt terug op een eigen locatie bij een vreemde locatie', function () {
         ->and($sheet->dates)->toHaveCount(31)
         ->and($sheet->dates[0])->toBe('2026-10-01');
 });
+
+it('toont een PDF-knop met een ondertekende link', function () {
+    $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
+    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
+    teamSheetShift($tenant, $worker, '2026-10-20');
+
+    teamSheetOpen($clockPoint)
+        ->assertSee(__('time.portal.team_schedule.pdf_button'), false)
+        ->assertSee('/team-sheet/'.$tenant->id.'/'.$location->id.'/2026-10/', false)
+        ->assertSee('signature=', false);
+});

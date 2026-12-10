@@ -278,7 +278,8 @@
             "legend": "Legenda",
             "zoom_in": "Ampliar",
             "zoom_out": "Reduzir",
-            "sheet_empty": "Sem turnos publicados este mês."
+            "sheet_empty": "Sem turnos publicados este mês.",
+            "pdf_button": "PDF"
         },
         "push": {
             "enable": "Ativar notificações push",
