@@ -21,10 +21,24 @@ class ShiftTypePolicy
         return $this->staffWithModule($user);
     }
 
+    /**
+     * Algemene types mag elke medewerker wijzigen (beslist 3 dec 2026).
+     * Een type van bepaalde locaties alleen wie al die locaties ziet.
+     */
     public function update(User $user, ShiftType $shiftType): bool
     {
-        return $this->staffWithModule($user)
-            && SuperuserTenantAccess::canAccessTenant($user, (int) $shiftType->tenant_id);
+        if (! $this->staffWithModule($user)
+            || ! SuperuserTenantAccess::canAccessTenant($user, (int) $shiftType->tenant_id)) {
+            return false;
+        }
+
+        if ($shiftType->all_locations) {
+            return true;
+        }
+
+        $allowed = $user->accessibleLocationIds();
+
+        return $allowed === null || array_diff($shiftType->locationIds(), $allowed) === [];
     }
 
     private function staffWithModule(User $user): bool

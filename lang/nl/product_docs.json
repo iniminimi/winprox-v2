@@ -703,7 +703,7 @@
                         ],
                         [
                             "Time",
-                            "In-/uitklokken, shifts (API-inkloken bindt geen gsm); gekoppeld toestel vrijgeven; manueel inklokken (POST /api/v1/time/manual-clock-in, bron admin, bindt geen gsm); minimumpauze toepassen (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams tonen required_break_minutes; GPS-werkbezoeken POST /api/v1/time/work-visits/start (unit_id of location_id) en .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule en shift-types) antwoordt 403 als het uurrooster uit staat; inklokken blijft. Een werktype kan glijvensters meesturen; die wijzigen de prik niet"
+                            "In-/uitklokken, shifts (API-inkloken bindt geen gsm); gekoppeld toestel vrijgeven; manueel inklokken (POST /api/v1/time/manual-clock-in, bron admin, bindt geen gsm); minimumpauze toepassen (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams tonen required_break_minutes; GPS-werkbezoeken POST /api/v1/time/work-visits/start (unit_id of location_id) en .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule en shift-types) antwoordt 403 als het uurrooster uit staat; inklokken blijft. Een werktype kan glijvensters meesturen; die wijzigen de prik niet. Shift-types hebben all_locations en location_ids (filter ?location_id=); dezelfde code mag per locatie andere uren hebben"
                         ],
                         [
                             "ESG",

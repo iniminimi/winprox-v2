@@ -7,6 +7,7 @@ use App\Enums\RosterCellKind;
 use App\Enums\ShiftTypeKind;
 use App\Models\ShiftType;
 use App\Models\Unit;
+use App\Support\Time\ShiftTypeLocations;
 use Illuminate\Support\Collection;
 
 class ParseRosterCellAction
@@ -18,9 +19,10 @@ class ParseRosterCellAction
      *
      * @param  Collection<int, ShiftType>|list<ShiftType>  $shiftTypes
      * @param  Collection<int, Unit>|list<Unit>  $units
+     * @param  list<int>|null  $locationPriority  zie ShiftTypeLocations::priorityFor
      * @return list<RosterCellData>
      */
-    public function handleAll(string $raw, Collection|array $shiftTypes, Collection|array $units = []): array
+    public function handleAll(string $raw, Collection|array $shiftTypes, Collection|array $units = [], ?array $locationPriority = null): array
     {
         $parts = $this->splitBlocks($raw);
         if ($parts === ['']) {
@@ -28,7 +30,7 @@ class ParseRosterCellAction
         }
 
         return array_map(
-            fn (string $part) => $this->handle($part, $shiftTypes, $units),
+            fn (string $part) => $this->handle($part, $shiftTypes, $units, $locationPriority),
             $parts,
         );
     }
@@ -36,8 +38,9 @@ class ParseRosterCellAction
     /**
      * @param  Collection<int, ShiftType>|list<ShiftType>  $shiftTypes
      * @param  Collection<int, Unit>|list<Unit>  $units
+     * @param  list<int>|null  $locationPriority  zie ShiftTypeLocations::priorityFor
      */
-    public function handle(string $raw, Collection|array $shiftTypes, Collection|array $units = []): RosterCellData
+    public function handle(string $raw, Collection|array $shiftTypes, Collection|array $units = [], ?array $locationPriority = null): RosterCellData
     {
         $trimmed = trim($raw);
         if ($trimmed === '') {
@@ -55,9 +58,11 @@ class ParseRosterCellAction
 
         [$duty, $unitToken] = $split;
         $types = Collection::make($shiftTypes);
+        // Een groep in de cel bepaalt de locatie van de code.
+        $unitLocation = $unitToken !== null ? $this->unitLocation($unitToken, Collection::make($units)) : null;
         $parsed = str_contains($duty, '-')
             ? $this->parseFreeTime($duty, $raw)
-            : $this->parseCode($duty, $types, $raw);
+            : $this->parseCode($duty, $types, $raw, $unitLocation !== null ? [$unitLocation] : $locationPriority);
 
         if ($parsed->kind === RosterCellKind::Invalid || $unitToken === null) {
             return $parsed;
@@ -156,16 +161,19 @@ class ParseRosterCellAction
     /**
      * @param  Collection<int, ShiftType>  $types
      */
-    private function parseCode(string $raw, Collection $types, string $original): RosterCellData
+    private function parseCode(string $raw, Collection $types, string $original, ?array $locationPriority): RosterCellData
     {
         $code = ShiftType::normalizeCode($raw);
-        $type = $types->first(fn (ShiftType $shiftType) => $shiftType->code === $code);
+        $candidates = $types
+            ->filter(fn (ShiftType $shiftType) => $shiftType->code === $code && $shiftType->is_active)
+            ->values();
+        [$type, $errorKey] = ShiftTypeLocations::pick($candidates, $locationPriority);
 
-        if ($type === null || ! $type->is_active) {
+        if (! $type instanceof ShiftType) {
             return new RosterCellData(
                 kind: RosterCellKind::Invalid,
                 raw: $original,
-                errorKey: 'time.schedule.errors.unknown_code',
+                errorKey: $errorKey ?? 'time.schedule.errors.unknown_code',
             );
         }
 
@@ -249,6 +257,19 @@ class ParseRosterCellAction
             breakMinutes: 0,
             shiftTypeKind: ShiftTypeKind::Work,
         );
+    }
+
+    /**
+     * @param  Collection<int, Unit>  $units
+     */
+    private function unitLocation(string $token, Collection $units): ?int
+    {
+        $code = Unit::normalizeRosterCode($token);
+        $matches = $units->filter(
+            fn (Unit $unit) => $unit->is_active && Unit::normalizeRosterCode((string) $unit->roster_code) === $code,
+        );
+
+        return $matches->count() === 1 ? (int) $matches->first()->location_id : null;
     }
 
     /**

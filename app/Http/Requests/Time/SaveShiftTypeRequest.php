@@ -40,6 +40,9 @@ class SaveShiftTypeRequest extends FormRequest
             'color' => ['required', Rule::enum(ShiftTypeColor::class)],
             'is_active' => ['sometimes', 'boolean'],
             'is_replacement_pool' => ['sometimes', 'boolean'],
+            'all_locations' => ['sometimes', 'boolean'],
+            'location_ids' => ['sometimes', 'array', 'max:500'],
+            'location_ids.*' => ['integer', 'min:1'],
         ];
     }
 }

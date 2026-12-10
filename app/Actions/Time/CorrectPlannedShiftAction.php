@@ -5,11 +5,13 @@ namespace App\Actions\Time;
 use App\Enums\PlannedShiftStatus;
 use App\Exceptions\RosterValidationException;
 use App\Models\PlannedShift;
+use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\Worker;
 use App\Support\Audit\AuditRecorder;
 use App\Support\Time\RosterBlockNormalizer;
+use App\Support\Time\ShiftTypeLocations;
 use App\Support\Time\TimeModuleAccess;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -63,7 +65,7 @@ class CorrectPlannedShiftAction
             ->when($actorLocationIds !== null, fn ($q) => $q->whereIn('location_id', $actorLocationIds ?: [0]))
             ->get();
         $workers = Worker::query()
-            ->with(['team', 'locations'])
+            ->with(['team', 'locations', 'defaultUnit'])
             ->where('tenant_id', $tenant->id)
             ->get()
             ->keyBy('id');
@@ -230,7 +232,7 @@ class CorrectPlannedShiftAction
     }
 
     /**
-     * @param  Collection<int, \App\Models\ShiftType>  $types
+     * @param  Collection<int, ShiftType>  $types
      * @param  Collection<int, Unit>  $units
      * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string, glide_in_start: ?string, glide_in_end: ?string, glide_break_start: ?string, glide_break_end: ?string, glide_out_start: ?string, glide_out_end: ?string}
      */
@@ -240,7 +242,7 @@ class CorrectPlannedShiftAction
             fn (Unit $unit) => $worker->canClockAt((int) $unit->location_id),
         );
 
-        return RosterBlockNormalizer::normalize($block, $types, $catalog, $index);
+        return RosterBlockNormalizer::normalize($block, $types, $catalog, $index, ShiftTypeLocations::priorityFor($worker, null, $worker->tenant_id !== null ? $this->checkmate((int) $worker->tenant_id) : false));
     }
 
     /**
@@ -326,5 +328,13 @@ class CorrectPlannedShiftAction
                 'after' => $after,
             ],
         );
+    }
+
+    /** @var array<int, bool> */
+    private array $checkmateByTenant = [];
+
+    private function checkmate(int $tenantId): bool
+    {
+        return $this->checkmateByTenant[$tenantId] ??= (bool) Tenant::query()->find($tenantId)?->checkmateMode();
     }
 }

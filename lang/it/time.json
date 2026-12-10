@@ -950,7 +950,13 @@
             "glide_break_short": "I minuti di pausa non stanno nella fascia di pausa.",
             "glide_start_outside": "L'ora di inizio deve cadere tra :from e :until.",
             "glide_end_outside": "L'ora di fine deve cadere tra :from e :until.",
-            "glide_one_block": "Un giorno con fasce flessibili ha un solo blocco di lavoro."
+            "glide_one_block": "Un giorno con fasce flessibili ha un solo blocco di lavoro.",
+            "ambiguous_code": "Questo codice esiste in più sedi di questo operatore. Aggiungi un gruppo o scegli un filtro sede.",
+            "code_not_at_location": "Questo codice non vale in questa sede.",
+            "code_taken_location": "Questo codice esiste già in una di queste sedi.",
+            "code_share_existing": "Un turno con lo stesso codice e gli stessi orari esiste già in un'altra sede. Aggiungi la tua sede a quel turno.",
+            "type_locations_required": "Scegli almeno una sede.",
+            "type_location_outside_scope": "Puoi scegliere solo le tue sedi."
         },
         "types": {
             "add": "Aggiungi tipo",
@@ -993,7 +999,14 @@
                 "other": "Altro"
             },
             "replacement_pool": "Disponibile per la sostituzione",
-            "replacement_pool_hint": "I lavoratori con questo tipo quel giorno compaiono nell’elenco sostituti. Malattia e Altro non contano mai."
+            "replacement_pool_hint": "I lavoratori con questo tipo quel giorno compaiono nell’elenco sostituti. Malattia e Altro non contano mai.",
+            "locations": "Sedi",
+            "all_locations": "Tutte le sedi",
+            "locations_hint": "Lo stesso codice può avere orari diversi in un'altra sede. Con gli stessi orari, un solo turno è condiviso tra le sedi.",
+            "shared": "Il turno :code esisteva già con gli stessi orari e ora vale anche nella tua sede.",
+            "share_confirm_body": "Il turno :code esiste già con gli stessi orari in un'altra sede. Confermando aggiungi la tua sede a quel turno.",
+            "locations_confirm_title": "Sedi",
+            "locations_confirm_body": "Questo tipo di turno vale solo in: :locations."
         },
         "empty_workers": "Nessun esecutore in questo periodo. Aggiungili in Persone → Team.",
         "pick_filter": "Scegli un team o una sede per caricare il turnario.",
@@ -1206,7 +1219,11 @@
         },
         "include_unplanned": "Proporre anche esecutori senza pianificazione",
         "include_unplanned_hint": "Quando cerchi un sostituto nel turno, WinProx mostra qui possibili candidati. Se ne scegli uno, il blocco orario originale diventa «assenza» e il sostituto riceve le stesse ore. Non selezionato: solo chi quel giorno ha un turno con «Disponibile per la sostituzione». Selezionato: anche chi quel giorno non ha nulla di pianificato.",
-        "pool": "Pool di sostituzione"
+        "pool": "Pool di sostituzione",
+        "location_filter": "Sede",
+        "location_filter_all": "Tutte le sedi",
+        "locations_all": "Tutte le sedi",
+        "locations_none": "Nessuna sede rimasta"
     },
     "holidays": {
         "title": "Festività",

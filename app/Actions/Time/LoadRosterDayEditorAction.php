@@ -7,9 +7,9 @@ use App\Models\ShiftType;
 use App\Models\Unit;
 use App\Models\Worker;
 use App\Models\WorkShift;
+use App\Support\Time\ShiftTypeLocations;
 use App\Support\Time\TimeModuleAccess;
 use Carbon\Carbon;
-use Illuminate\Support\Collection;
 use InvalidArgumentException;
 
 /**
@@ -29,7 +29,7 @@ class LoadRosterDayEditorAction
         TimeModuleAccess::assertEnabledForTenantId($tenantId);
 
         $worker = Worker::query()
-            ->with(['team', 'locations'])
+            ->with(['team', 'locations', 'defaultUnit', 'tenant'])
             ->where('tenant_id', $tenantId)
             ->where('id', $workerId)
             ->first();
@@ -98,8 +98,14 @@ class LoadRosterDayEditorAction
             ->values()
             ->all();
 
+        // Alleen types van de locaties van de uitvoerder (plus wat al op
+        // deze dag staat, zodat een bestaand blok zijn type houdt).
+        $priority = ShiftTypeLocations::priorityFor($worker);
+        $usedTypeIds = collect($blocks)->pluck('shift_type_id')->filter()->map(fn ($id) => (int) $id)->all();
         $types = collect($this->listShiftTypes->handle($tenantId, false))
             ->filter(fn (ShiftType $type) => $type->is_active)
+            ->filter(fn (ShiftType $type) => ShiftTypeLocations::allows($type, $priority)
+                || in_array((int) $type->id, $usedTypeIds, true))
             ->map(fn (ShiftType $type) => [
                 'id' => (int) $type->id,
                 'code' => $type->code,

@@ -950,7 +950,13 @@
             "glide_break_short": "Los minutos de pausa no caben en la franja de pausa.",
             "glide_start_outside": "La hora de inicio debe quedar entre :from y :until.",
             "glide_end_outside": "La hora de fin debe quedar entre :from y :until.",
-            "glide_one_block": "Un día con franjas flexibles tiene un solo bloque de trabajo."
+            "glide_one_block": "Un día con franjas flexibles tiene un solo bloque de trabajo.",
+            "ambiguous_code": "Este código existe en varias ubicaciones de este operario. Añade un grupo o elige un filtro de ubicación.",
+            "code_not_at_location": "Este código no se aplica en esta ubicación.",
+            "code_taken_location": "Este código ya existe en una de estas ubicaciones.",
+            "code_share_existing": "Ya existe un turno con el mismo código y horario en otra ubicación. Añade tu ubicación a ese turno.",
+            "type_locations_required": "Elige al menos una ubicación.",
+            "type_location_outside_scope": "Solo puedes elegir tus propias ubicaciones."
         },
         "types": {
             "add": "Añadir tipo",
@@ -993,7 +999,14 @@
                 "other": "Otro"
             },
             "replacement_pool": "Disponible para sustitución",
-            "replacement_pool_hint": "Los trabajadores con este tipo ese día aparecen en la lista de sustitución. Enfermedad y Otro nunca cuentan."
+            "replacement_pool_hint": "Los trabajadores con este tipo ese día aparecen en la lista de sustitución. Enfermedad y Otro nunca cuentan.",
+            "locations": "Ubicaciones",
+            "all_locations": "Todas las ubicaciones",
+            "locations_hint": "El mismo código puede tener otro horario en otra ubicación. Con el mismo horario, un solo turno se comparte entre ubicaciones.",
+            "shared": "El turno :code ya existía con el mismo horario y ahora también se aplica en tu ubicación.",
+            "share_confirm_body": "El turno :code ya existe con el mismo horario en otra ubicación. Al confirmar, tu ubicación se añade a ese turno.",
+            "locations_confirm_title": "Ubicaciones",
+            "locations_confirm_body": "Este tipo de turno solo se aplica en: :locations."
         },
         "empty_workers": "No hay operarios en este periodo. Añádalos en Personas → Equipos.",
         "pick_filter": "Elige un equipo o una ubicación para cargar el horario.",
@@ -1206,7 +1219,11 @@
         },
         "include_unplanned": "Proponer también operarios sin planificación",
         "include_unplanned_hint": "Cuando buscas un sustituto en el horario, WinProx muestra aquí posibles candidatos. Si eliges uno, el bloque horario original pasa a «ausencia» y el sustituto recibe las mismas horas. Desmarcado: solo quien ese día tiene un turno con «Disponible para sustitución». Marcado: también quien ese día no tiene nada planificado.",
-        "pool": "Bolsa de sustitución"
+        "pool": "Bolsa de sustitución",
+        "location_filter": "Ubicación",
+        "location_filter_all": "Todas las ubicaciones",
+        "locations_all": "Todas las ubicaciones",
+        "locations_none": "Ya sin ubicación"
     },
     "holidays": {
         "title": "Festivos",

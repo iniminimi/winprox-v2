@@ -292,6 +292,14 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
   één uitvoerder van haar locaties, teams die overal inklokken en lege teams.
 - **Organisatiebrede instellingen** (shifttypes, feestdagen): elke medewerker mag ze wijzigen,
   bewust (beslist 3 dec 2026). Het scherm waarschuwt dat het voor de hele organisatie geldt.
+- **Shifttypes per locatie** (beslist 10 dec 2026): een werktype geldt voor alle locaties of
+  voor gekozen locaties (`shift_types.all_locations` + `location_shift_type`). Afwezigheid
+  geldt altijd overal. Dezelfde code mag op een andere locatie andere uren hebben, nooit twee
+  keer op één locatie. Zelfde code en uren = één gedeeld type, geen kopie. Een beperkte
+  medewerker maakt types alleen voor de eigen locaties en wijzigt alleen types waarvan ze
+  alle locaties ziet; algemene types blijven voor iedereen. In het rooster beslist de groep
+  in de cel, dan het locatiefilter, dan de standaardgroep van de uitvoerder
+  (`ShiftTypeLocations`).
 - **Locatierechten:** `manage`/`update` = de locatie zelf wijzigen (beheerder);
   `operate` = werk binnen de locatie (bezetting, unit-import), elke medewerker die ze ziet.
 - **Uitvoerder op een unit-QR:** alleen als uitvoerder werken op units van locaties waar

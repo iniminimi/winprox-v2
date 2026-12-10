@@ -26,6 +26,18 @@
         </div>
     @endcan
 
+    @if ($showLocations)
+        <div class="wp-card wp-card-pad wp-cluster">
+            <label class="wp-label" for="shift-type-location-filter">{{ __('time.shift_types.location_filter') }}</label>
+            <select id="shift-type-location-filter" class="wp-select" wire:model.live="locationFilter">
+                <option value="">{{ __('time.shift_types.location_filter_all') }}</option>
+                @foreach ($locations as $location)
+                    <option value="{{ $location->id }}">{{ $location->name }}</option>
+                @endforeach
+            </select>
+        </div>
+    @endif
+
     @if (session('time_flash'))
         <div class="wp-flash wp-flash--success">{{ session('time_flash') }}</div>
     @endif
@@ -37,6 +49,17 @@
                     <div class="wp-grow wp-cluster wp-cluster--tight">
                         @include('partials.wp-shift-type-summary', ['type' => $type])
                     </div>
+                    @if ($showLocations && $type->kind->isWork())
+                        <p class="wp-muted">
+                            @if ($type->all_locations)
+                                {{ __('time.shift_types.locations_all') }}
+                            @elseif ($type->locationIds() === [])
+                                {{ __('time.shift_types.locations_none') }}
+                            @else
+                                {{ collect($type->locationIds())->map(fn ($id) => $locationNames[$id] ?? '')->filter()->sort()->implode(', ') }}
+                            @endif
+                        </p>
+                    @endif
                     <div class="wp-cluster wp-cluster--wrap">
                         <span class="wp-pill {{ $type->is_active ? 'wp-pill--done' : 'wp-pill--closed' }}">
                             {{ $type->is_active ? __('time.shift_types.status.active') : __('time.shift_types.status.inactive') }}
@@ -82,6 +105,29 @@
                     @error('typeKind') <p class="wp-error">{{ $message }}</p> @enderror
                 </div>
                 @if ($typeKind === \App\Enums\ShiftTypeKind::Work->value)
+                @if ($showLocations)
+                <div class="wp-field">
+                    <span class="wp-label">{{ __('time.schedule.types.locations') }}</span>
+                    @if ($canChooseAllLocations)
+                        <label class="wp-check">
+                            <input type="checkbox" wire:model.live="typeAllLocations">
+                            {{ __('time.schedule.types.all_locations') }}
+                        </label>
+                    @endif
+                    @if (! $typeAllLocations)
+                        @foreach ($locations as $location)
+                            <label class="wp-check" wire:key="type-location-{{ $location->id }}">
+                                <input type="checkbox" value="{{ $location->id }}" wire:model="typeLocationIds">
+                                {{ $location->name }}
+                            </label>
+                        @endforeach
+                    @elseif (! $canChooseAllLocations)
+                        <p class="wp-hint">{{ __('time.schedule.types.all_locations') }}</p>
+                    @endif
+                    <p class="wp-hint">{{ __('time.schedule.types.locations_hint') }}</p>
+                    @error('typeLocationIds') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
+                @endif
                 <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-start">{{ __('time.schedule.types.start') }}</label>
@@ -178,11 +224,19 @@
         <x-wp-modal closeMethod="dismissOrgConfirm">
             <div class="wp-card wp-card-pad wp-stack wp-modal-card" role="alertdialog" aria-labelledby="shift-type-org-confirm-title">
                 <div class="wp-modal-head">
-                    <h2 id="shift-type-org-confirm-title" class="wp-section-title">{{ __('time.schedule.types.org_confirm_title') }}</h2>
+                    <h2 id="shift-type-org-confirm-title" class="wp-section-title">
+                        {{ $showLocations && $typeKind === \App\Enums\ShiftTypeKind::Work->value && ! $typeAllLocations ? __('time.schedule.types.locations_confirm_title') : __('time.schedule.types.org_confirm_title') }}
+                    </h2>
                     <x-wp-modal-close wire:click="dismissOrgConfirm" />
                 </div>
                 <div class="wp-modal-body">
-                    <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.org_confirm_body') }}</div>
+                    @if ($shareWithCode !== null)
+                        <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.share_confirm_body', ['code' => $shareWithCode]) }}</div>
+                    @elseif ($showLocations && $typeKind === \App\Enums\ShiftTypeKind::Work->value && ! $typeAllLocations)
+                        <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.locations_confirm_body', ['locations' => collect($typeLocationIds)->map(fn ($id) => $locationNames[(int) $id] ?? '')->filter()->sort()->implode(', ')]) }}</div>
+                    @else
+                        <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.org_confirm_body') }}</div>
+                    @endif
                 </div>
                 <div class="wp-modal-foot wp-row wp-row--gap-sm">
                     <button type="button" class="btn btn--ghost" wire:click="dismissOrgConfirm">{{ __('common.button.cancel') }}</button>

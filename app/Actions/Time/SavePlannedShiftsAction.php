@@ -16,6 +16,7 @@ use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\Worker;
 use App\Support\Time\RosterHistoryLock;
+use App\Support\Time\ShiftTypeLocations;
 use App\Support\Time\TimeModuleAccess;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -52,7 +53,7 @@ class SavePlannedShiftsAction
         $types = collect($this->listShiftTypes->handle((int) $tenant->id, false));
         $units = $this->rosterUnits((int) $tenant->id, $data->locationId, $actorLocationIds);
         $workers = Worker::query()
-            ->with(['team', 'locations'])
+            ->with(['team', 'locations', 'defaultUnit'])
             ->where('tenant_id', $tenant->id)
             ->whereIn('id', $workerIds ?: [0])
             ->get()
@@ -64,6 +65,8 @@ class SavePlannedShiftsAction
         // rij zelf overeenkomt (ook een inactief type) mag de cel niet
         // ongeldig maken, en een fout daarna mag niets vastleggen.
         $parsedByIndex = [];
+        $checkmate = $tenant->checkmateMode();
+        $priorities = [];
         foreach ($data->cells as $index => $cell) {
             if (! empty($cell['keep'])) {
                 continue;
@@ -72,7 +75,20 @@ class SavePlannedShiftsAction
             $catalog = $units->filter(
                 fn (Unit $unit) => $worker instanceof Worker && $worker->canClockAt((int) $unit->location_id),
             );
-            $parsedByIndex[$index] = $this->parseCell->handleAll((string) $cell['raw'], $types, $catalog);
+            $workerKey = (int) $cell['worker_id'];
+            if (! array_key_exists($workerKey, $priorities)) {
+                $priorities[$workerKey] = ShiftTypeLocations::priorityFor(
+                    $worker instanceof Worker ? $worker : null,
+                    $data->locationId,
+                    $checkmate,
+                );
+            }
+            $parsedByIndex[$index] = $this->parseCell->handleAll(
+                (string) $cell['raw'],
+                $types,
+                $catalog,
+                $priorities[$workerKey],
+            );
         }
 
         return DB::transaction(function () use ($tenant, $data, $workerIds, $weekStart, $weekEnd, $actorUserId, $dates, $dateSet, $parsedByIndex) {

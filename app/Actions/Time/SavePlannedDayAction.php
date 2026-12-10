@@ -13,6 +13,7 @@ use App\Models\Unit;
 use App\Models\Worker;
 use App\Support\Time\RosterBlockNormalizer;
 use App\Support\Time\RosterHistoryLock;
+use App\Support\Time\ShiftTypeLocations;
 use App\Support\Time\TimeModuleAccess;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -45,7 +46,7 @@ class SavePlannedDayAction
         RosterHistoryLock::assertWritableDate($date);
 
         $worker = Worker::query()
-            ->with(['team', 'locations'])
+            ->with(['team', 'locations', 'defaultUnit'])
             ->where('tenant_id', $tenant->id)
             ->where('id', $data->workerId)
             ->first();
@@ -67,8 +68,9 @@ class SavePlannedDayAction
         );
 
         $normalized = [];
+        $priority = ShiftTypeLocations::priorityFor($worker, null, $tenant->checkmateMode());
         foreach ($data->blocks as $index => $block) {
-            $normalized[] = RosterBlockNormalizer::normalize($block, $types, $catalog, $index);
+            $normalized[] = RosterBlockNormalizer::normalize($block, $types, $catalog, $index, $priority);
         }
 
         $this->assertGlide->handle(array_map(

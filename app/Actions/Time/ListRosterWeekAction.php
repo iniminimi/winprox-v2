@@ -25,6 +25,7 @@ use App\Models\User;
 use App\Models\Worker;
 use App\Models\WorkerWeekdayMinute;
 use App\Support\Time\BelgianHolidayStandardScheme;
+use App\Support\Time\ShiftTypeLocations;
 use App\Support\Time\TimeModuleAccess;
 use App\Support\Time\WorkDurationFormatter;
 use Carbon\Carbon;
@@ -182,6 +183,8 @@ class ListRosterWeekAction
             'break_minutes' => $type->break_minutes,
             'color' => $type->color->value,
             'active' => $type->is_active,
+            'all_locations' => (bool) $type->all_locations,
+            'location_ids' => $type->locationIds(),
         ], $types);
 
         $attendance = $scoped ? $this->compareAttendance->handle(
@@ -264,7 +267,8 @@ class ListRosterWeekAction
             ->groupBy('worker_id')
             ->map(fn ($rows) => $rows->pluck('weekday')->map(fn ($w) => (int) $w)->sort()->values()->all());
 
-        $workerPayload = $workers->map(function (Worker $worker) use ($weekHours, $monthFacts, $monthNorms, $contractVisible, $period, $offWeekdaysByWorker) {
+        $checkmate = (bool) Tenant::query()->find($tenantId)?->checkmateMode();
+        $workerPayload = $workers->map(function (Worker $worker) use ($weekHours, $monthFacts, $monthNorms, $contractVisible, $period, $offWeekdaysByWorker, $locationId, $checkmate) {
             $payload = [
                 'id' => $worker->id,
                 'name' => $worker->displayName(),
@@ -277,6 +281,7 @@ class ListRosterWeekAction
                     : $worker->locations->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),
                 'clocks_all_locations' => $worker->clocksAllLocations(),
                 'default_unit_id' => $worker->default_unit_id !== null ? (int) $worker->default_unit_id : null,
+                'type_location_priority' => ShiftTypeLocations::priorityFor($worker, $locationId, $checkmate),
                 'group_code' => $worker->defaultUnit?->roster_code,
                 'group_name' => $worker->defaultUnit?->name,
                 'off_weekdays' => $offWeekdaysByWorker[$worker->id] ?? [],

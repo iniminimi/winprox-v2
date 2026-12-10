@@ -21,9 +21,10 @@ final class RosterBlockNormalizer
      * @param  array{id?: int|null, shift_type_id?: int|null, start_time?: ?string, end_time?: ?string, break_minutes?: int|null, unit_id?: int|null, description?: ?string}  $block
      * @param  Collection<int, ShiftType>  $types
      * @param  Collection<int, Unit>  $units
+     * @param  list<int>|null  $locationPriority  locaties van de uitvoerder (ShiftTypeLocations::priorityFor); null = niet controleren
      * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string, glide_in_start: ?string, glide_in_end: ?string, glide_break_start: ?string, glide_break_end: ?string, glide_out_start: ?string, glide_out_end: ?string}
      */
-    public static function normalize(array $block, Collection $types, Collection $units, int $index): array
+    public static function normalize(array $block, Collection $types, Collection $units, int $index, ?array $locationPriority = null): array
     {
         $typeId = $block['shift_type_id'] ?? null;
         $typeId = $typeId !== null && $typeId !== '' ? (int) $typeId : null;
@@ -107,6 +108,20 @@ final class RosterBlockNormalizer
             $resolved['unit_code'] = Unit::normalizeRosterCode((string) $unit->roster_code);
             $resolved['unit_name'] = (string) $unit->name;
             $resolved['location_id'] = (int) $unit->location_id;
+        }
+
+        // Een shifttype van een andere locatie past niet bij deze groep of
+        // bij de locaties van de uitvoerder.
+        if ($typeId !== null && isset($type) && $type instanceof ShiftType && ! $type->all_locations) {
+            $allowed = $resolved['location_id'] !== null
+                ? $type->appliesAt($resolved['location_id'])
+                : ShiftTypeLocations::allows($type, $locationPriority);
+            if (! $allowed) {
+                throw new RosterValidationException(
+                    'time.schedule.errors.code_not_at_location',
+                    cells: [['index' => $index, 'error' => 'time.schedule.errors.code_not_at_location']],
+                );
+            }
         }
 
         return $resolved;

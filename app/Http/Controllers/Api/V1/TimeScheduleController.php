@@ -219,10 +219,11 @@ class TimeScheduleController extends Controller
         return $this->success(['count' => $count]);
     }
 
-    public function types(ListShiftTypesAction $list): JsonResponse
+    public function types(Request $request, ListShiftTypesAction $list): JsonResponse
     {
         $this->authorize('viewAny', ShiftType::class);
-        $types = $list->handle((int) Tenancy::id(), false);
+        $locationId = $request->integer('location_id') ?: null;
+        $types = $list->handle((int) Tenancy::id(), false, $locationId !== null ? [$locationId] : null);
 
         return $this->success(array_map(fn (ShiftType $type) => [
             'id' => $type->id,
@@ -241,6 +242,8 @@ class TimeScheduleController extends Controller
             'color' => $type->color->value,
             'is_active' => $type->is_active,
             'is_replacement_pool' => $type->is_replacement_pool,
+            'all_locations' => (bool) $type->all_locations,
+            'location_ids' => $type->locationIds(),
         ], $types));
     }
 
@@ -305,9 +308,14 @@ class TimeScheduleController extends Controller
                     $glide['glide_break_end'] ?? null,
                     $glide['glide_out_start'] ?? null,
                     $glide['glide_out_end'] ?? null,
+                    array_key_exists('all_locations', $validated) ? $request->boolean('all_locations') : null,
+                    array_key_exists('location_ids', $validated)
+                        ? array_map('intval', (array) $validated['location_ids'])
+                        : null,
                 ),
                 $request->user()?->id,
                 $shiftTypeId,
+                $request->user()?->accessibleLocationIds(),
             );
         } catch (RosterValidationException|InvalidArgumentException $e) {
             abort(response()->json(['message' => __($e->getMessage())], 422));

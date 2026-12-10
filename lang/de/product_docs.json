@@ -701,7 +701,7 @@
                         ],
                         [
                             "Time",
-                            "Ein-/Ausstempeln, Schichten (API-Einstempeln bindet kein Handy); gebundenes Gerät freigeben; manuelles Einstempeln (POST /api/v1/time/manual-clock-in, Quelle admin, bindet kein Handy); Mindestpause anwenden (POST /api/v1/time/work-shifts/{id}/apply-required-break); Teams liefern required_break_minutes; GPS-Arbeitsbesuche POST /api/v1/time/work-visits/start (unit_id oder location_id) und .../end (time:write); Webhooks time.visit.started / time.visit.ended. Planung (GET/PUT /api/v1/time/schedule und shift-types) antwortet 403, wenn der Dienstplan aus ist; Stempeln bleibt. Ein Arbeitstyp kann Gleitfenster mitsenden; sie ändern den Stempel nicht"
+                            "Ein-/Ausstempeln, Schichten (API-Einstempeln bindet kein Handy); gebundenes Gerät freigeben; manuelles Einstempeln (POST /api/v1/time/manual-clock-in, Quelle admin, bindet kein Handy); Mindestpause anwenden (POST /api/v1/time/work-shifts/{id}/apply-required-break); Teams liefern required_break_minutes; GPS-Arbeitsbesuche POST /api/v1/time/work-visits/start (unit_id oder location_id) und .../end (time:write); Webhooks time.visit.started / time.visit.ended. Planung (GET/PUT /api/v1/time/schedule und shift-types) antwortet 403, wenn der Dienstplan aus ist; Stempeln bleibt. Ein Arbeitstyp kann Gleitfenster mitsenden; sie ändern den Stempel nicht. Shift-types haben all_locations und location_ids (Filter ?location_id=); derselbe Code darf pro Standort andere Zeiten haben"
                         ],
                         [
                             "ESG",

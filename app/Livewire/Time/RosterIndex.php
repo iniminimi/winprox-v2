@@ -5,8 +5,8 @@ namespace App\Livewire\Time;
 use App\Actions\Time\CopyRosterWeeksAction;
 use App\Actions\Time\CorrectPlannedShiftAction;
 use App\Actions\Time\FillStaffingGapAction;
-use App\Actions\Time\ListRosterCopySourceAbsencesAction;
 use App\Actions\Time\ListLocationStaffingShortfallsAction;
+use App\Actions\Time\ListRosterCopySourceAbsencesAction;
 use App\Actions\Time\ListRosterRestorePointsAction;
 use App\Actions\Time\ListRosterWeekAction;
 use App\Actions\Time\ListShiftTypesAction;
@@ -1263,7 +1263,11 @@ class RosterIndex extends Component
         $snapshot = $this->snapshot($listWeek);
 
         return view('livewire.time.roster-index', [
-            'legendTypes' => $listTypes->handle((int) Tenancy::id(), true),
+            'legendTypes' => $listTypes->handle(
+                (int) Tenancy::id(),
+                true,
+                $this->locationFilter !== null ? [$this->locationFilter] : auth()->user()?->accessibleLocationIds(),
+            ),
             'teams' => $snapshot->teams,
             'locations' => $snapshot->locations,
             'groupUnits' => $this->locationFilter !== null ? $snapshot->units : [],

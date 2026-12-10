@@ -129,9 +129,22 @@ class StaffingIndex extends Component
             return;
         }
 
+        // Shifttypes van een andere locatie gaan niet mee naar het doel.
+        $targetTypeIds = ShiftType::query()
+            ->where('tenant_id', (int) $target->tenant_id)
+            ->availableAtAny([(int) $target->id])
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+        $rows = array_filter(
+            $this->normalizedRows((int) $source->id),
+            fn (int $typeId): bool => in_array($typeId, $targetTypeIds, true),
+            ARRAY_FILTER_USE_KEY,
+        );
+
         $updateLocation->handle(
             $target,
-            ['min_staffing' => $this->normalizedRows((int) $source->id)],
+            ['min_staffing' => $rows],
             (int) auth()->id(),
         );
         $this->staffingRows[$target->id] = $this->hydrateRows($target->fresh());
@@ -249,6 +262,7 @@ class StaffingIndex extends Component
             ->where('tenant_id', (int) $location->tenant_id)
             ->where('is_active', true)
             ->where('kind', ShiftTypeKind::Work->value)
+            ->availableAtAny([(int) $location->id])
             ->pluck('id')
             ->map(fn ($id) => (int) $id)
             ->merge(array_map('intval', array_keys((array) ($location->min_staffing ?? []))))
@@ -266,6 +280,7 @@ class StaffingIndex extends Component
             ->where('tenant_id', (int) Tenancy::id())
             ->where('is_active', true)
             ->where('kind', ShiftTypeKind::Work->value)
+            ->when($this->selectedLocationId !== null, fn ($q) => $q->availableAtAny([(int) $this->selectedLocationId]))
             ->orderBy('code')
             ->get(['id', 'code', 'label'])
             ->map(fn (ShiftType $type): array => [

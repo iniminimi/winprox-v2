@@ -950,7 +950,13 @@
             "glide_break_short": "The break minutes do not fit in the break window.",
             "glide_start_outside": "The start time must fall between :from and :until.",
             "glide_end_outside": "The end time must fall between :from and :until.",
-            "glide_one_block": "A day with glide windows has one work block."
+            "glide_one_block": "A day with glide windows has one work block.",
+            "ambiguous_code": "This code exists at several of this worker's locations. Add a group or choose a location filter.",
+            "code_not_at_location": "This code does not apply at this location.",
+            "code_taken_location": "This code already exists at one of these locations.",
+            "code_share_existing": "A shift with the same code and hours already exists at another location. Add your location to that shift.",
+            "type_locations_required": "Choose at least one location.",
+            "type_location_outside_scope": "You can only choose your own locations."
         },
         "types": {
             "add": "Add shift type",
@@ -993,7 +999,14 @@
                 "other": "Other"
             },
             "replacement_pool": "Available for replacement",
-            "replacement_pool_hint": "Workers with this shift type that day appear in the replacement list. Sick and Other never count."
+            "replacement_pool_hint": "Workers with this shift type that day appear in the replacement list. Sick and Other never count.",
+            "locations": "Locations",
+            "all_locations": "All locations",
+            "locations_hint": "The same code may have different hours at another location. With the same hours, one shift is shared across locations.",
+            "shared": "Shift :code already existed with the same hours and now also applies at your location.",
+            "share_confirm_body": "Shift :code already exists with the same hours at another location. Confirming adds your location to that shift.",
+            "locations_confirm_title": "Locations",
+            "locations_confirm_body": "This shift type only applies at: :locations."
         },
         "empty_workers": "No workers in this period. Add workers under People → Teams.",
         "pick_filter": "Choose a team or location to load the roster.",
@@ -1206,7 +1219,11 @@
         },
         "include_unplanned": "Also suggest workers with no plan",
         "include_unplanned_hint": "When you look for a replacement on the roster, WinProx shows possible candidates here. Pick one and the original time block becomes “absence”; the replacement gets the same hours. Unchecked: only people with a shift that day marked “Available for replacement”. Checked: also people with nothing planned that day.",
-        "pool": "Replacement pool"
+        "pool": "Replacement pool",
+        "location_filter": "Location",
+        "location_filter_all": "All locations",
+        "locations_all": "All locations",
+        "locations_none": "No location left"
     },
     "holidays": {
         "title": "Public holidays",

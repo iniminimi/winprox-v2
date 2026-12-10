@@ -5,8 +5,10 @@ namespace App\Models;
 use App\Enums\ShiftTypeColor;
 use App\Enums\ShiftTypeKind;
 use App\Models\Concerns\BelongsToTenant;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ShiftType extends Model
@@ -34,6 +36,7 @@ class ShiftType extends Model
         'color',
         'is_active',
         'is_replacement_pool',
+        'all_locations',
         'glide_in_start',
         'glide_in_end',
         'glide_break_start',
@@ -46,6 +49,7 @@ class ShiftType extends Model
         'break_minutes' => 'integer',
         'is_active' => 'boolean',
         'is_replacement_pool' => 'boolean',
+        'all_locations' => 'boolean',
         'color' => ShiftTypeColor::class,
         'kind' => ShiftTypeKind::class,
     ];
@@ -53,6 +57,63 @@ class ShiftType extends Model
     public function plannedShifts(): HasMany
     {
         return $this->hasMany(PlannedShift::class);
+    }
+
+    public function locations(): BelongsToMany
+    {
+        return $this->belongsToMany(Location::class, 'location_shift_type')->withTimestamps();
+    }
+
+    /**
+     * Types die op minstens één van deze locaties gelden. null = geen filter.
+     *
+     * @param  list<int>|null  $locationIds
+     */
+    public function scopeAvailableAtAny(Builder $query, ?array $locationIds): Builder
+    {
+        if ($locationIds === null) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $inner) use ($locationIds) {
+            $inner->where('shift_types.all_locations', true)
+                ->orWhereHas('locations', fn (Builder $locations) => $locations->whereIn('locations.id', $locationIds ?: [0]));
+        });
+    }
+
+    /**
+     * @return list<int>
+     */
+    public function locationIds(): array
+    {
+        if ($this->all_locations) {
+            return [];
+        }
+
+        return $this->relationLoaded('locations')
+            ? $this->locations->pluck('id')->map(fn ($id) => (int) $id)->values()->all()
+            : $this->locations()->pluck('locations.id')->map(fn ($id) => (int) $id)->values()->all();
+    }
+
+    public function appliesAt(?int $locationId): bool
+    {
+        if ($this->all_locations || $locationId === null) {
+            return true;
+        }
+
+        return in_array($locationId, $this->locationIds(), true);
+    }
+
+    /**
+     * @param  list<int>  $locationIds
+     */
+    public function appliesAtAny(array $locationIds): bool
+    {
+        if ($this->all_locations) {
+            return true;
+        }
+
+        return array_intersect($this->locationIds(), $locationIds) !== [];
     }
 
     public function startMinutes(): int

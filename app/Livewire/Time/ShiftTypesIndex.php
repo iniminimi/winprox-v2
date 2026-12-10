@@ -12,11 +12,14 @@ use App\Enums\ShiftTypeKind;
 use App\Exceptions\RosterValidationException;
 use App\Http\Requests\Time\SaveShiftTypeRequest;
 use App\Livewire\Concerns\ProvidesTimeNavAlarmCount;
+use App\Models\Location;
 use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Support\Tenancy;
 use App\Support\Time\TimeModuleAccess;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -32,11 +35,17 @@ class ShiftTypesIndex extends Component
     public bool $showModal = false;
 
     public bool $showOrgConfirm = false;
+
     public ?int $editingTypeId = null;
+
     public string $typeCode = '';
+
     public string $typeLabel = '';
+
     public string $typeStart = '07:00';
+
     public string $typeEnd = '15:00';
+
     public int $typeBreak = 0;
 
     public string $typeGlideInStart = '';
@@ -58,9 +67,20 @@ class ShiftTypesIndex extends Component
     public ?string $typeEndBeforeGlide = null;
 
     public string $typeColor = 'none';
+
     public string $typeKind = 'work';
 
     public bool $typeReplacementPool = false;
+
+    public bool $typeAllLocations = true;
+
+    /** @var list<int|string> */
+    public array $typeLocationIds = [];
+
+    /** Bestaand type met dezelfde code en uren: bewaren deelt dat type. */
+    public ?string $shareWithCode = null;
+
+    public ?string $locationFilter = '';
 
     public bool $includeUnplanned = false;
 
@@ -90,6 +110,7 @@ class ShiftTypesIndex extends Component
     {
         $this->authorize('create', ShiftType::class);
         $this->resetForm();
+        $this->applyDefaultLocations();
         $this->showModal = true;
     }
 
@@ -113,6 +134,8 @@ class ShiftTypesIndex extends Component
         $this->typeColor = $type->color->value;
         $this->typeKind = $type->kind->value;
         $this->typeReplacementPool = (bool) $type->is_replacement_pool;
+        $this->typeAllLocations = (bool) $type->all_locations;
+        $this->typeLocationIds = $type->locationIds();
         $this->showModal = true;
     }
 
@@ -134,10 +157,11 @@ class ShiftTypesIndex extends Component
         }
 
         try {
-            $save->assertSavable(
+            $shareWith = $save->assertSavable(
                 Tenant::query()->findOrFail(Tenancy::id()),
                 $this->typeData($validated),
                 $this->editingTypeId,
+                $this->actorLocationIds(),
             );
         } catch (RosterValidationException|InvalidArgumentException $e) {
             $this->showOrgConfirm = false;
@@ -145,6 +169,8 @@ class ShiftTypesIndex extends Component
 
             return;
         }
+
+        $this->shareWithCode = $shareWith?->code;
 
         $this->showOrgConfirm = true;
     }
@@ -214,14 +240,18 @@ class ShiftTypesIndex extends Component
                     $this->typeData($validated),
                     auth()->id(),
                     $type->id,
+                    $this->actorLocationIds(),
                 );
             } else {
                 $this->authorize('create', ShiftType::class);
-                $save->handle(
+                $saved = $save->handle(
                     Tenant::query()->findOrFail(Tenancy::id()),
                     $this->typeData($validated),
                     auth()->id(),
+                    null,
+                    $this->actorLocationIds(),
                 );
+                $shared = ! $saved->wasRecentlyCreated;
             }
         } catch (RosterValidationException|InvalidArgumentException $e) {
             $this->showOrgConfirm = false;
@@ -231,7 +261,9 @@ class ShiftTypesIndex extends Component
         }
 
         $this->closeModal();
-        session()->flash('time_flash', __('time.schedule.types.saved'));
+        session()->flash('time_flash', ($shared ?? false)
+            ? __('time.schedule.types.shared', ['code' => $saved->code])
+            : __('time.schedule.types.saved'));
     }
 
     /**
@@ -276,7 +308,7 @@ class ShiftTypesIndex extends Component
                 'typeGlideOutEnd' => __('time.schedule.types.glide_until'),
                 'typeColor' => __('time.schedule.types.color'),
             ]);
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             $this->showOrgConfirm = false;
 
             throw $e;
@@ -292,8 +324,16 @@ class ShiftTypesIndex extends Component
 
     public function render(ListShiftTypesAction $listTypes)
     {
+        $locations = $this->locationOptions();
+        $filter = $this->locationFilter !== null && $this->locationFilter !== '' ? (int) $this->locationFilter : null;
+        $scope = $filter !== null ? [$filter] : $this->actorLocationIds();
+
         return view('livewire.time.shift-types-index', [
-            'shiftTypes' => $listTypes->handle((int) Tenancy::id(), false),
+            'shiftTypes' => $listTypes->handle((int) Tenancy::id(), false, $scope),
+            'locations' => $locations,
+            'locationNames' => $this->allLocationNames(),
+            'showLocations' => $this->tenantHasSeveralLocations(),
+            'canChooseAllLocations' => $this->actorLocationIds() === null,
             'colors' => ShiftTypeColor::cases(),
             'kinds' => ShiftTypeKind::cases(),
             'alarmCount' => $this->timeNavAlarmCount(),
@@ -315,6 +355,9 @@ class ShiftTypesIndex extends Component
         $this->typeColor = ShiftTypeColor::default()->value;
         $this->typeKind = ShiftTypeKind::Work->value;
         $this->typeReplacementPool = false;
+        $this->typeAllLocations = true;
+        $this->typeLocationIds = [];
+        $this->shareWithCode = null;
         $this->resetErrorBag();
     }
 
@@ -346,13 +389,83 @@ class ShiftTypesIndex extends Component
             glideBreakEnd: $glide ? $validated['typeGlideBreakEnd'] : null,
             glideOutStart: $glide ? $validated['typeGlideOutStart'] : null,
             glideOutEnd: $glide ? $validated['typeGlideOutEnd'] : null,
+            allLocations: $this->tenantHasSeveralLocations() ? $this->typeAllLocations : true,
+            locationIds: $this->tenantHasSeveralLocations() && ! $this->typeAllLocations
+                ? array_values(array_map('intval', $this->typeLocationIds))
+                : [],
         );
+    }
+
+    /**
+     * Nieuw type: standaard alleen de locaties van de medewerker. Wie alle
+     * locaties ziet, kiest zelf (of Alle locaties). Met één locatie geldt
+     * het type gewoon overal.
+     */
+    private function applyDefaultLocations(): void
+    {
+        if (! $this->tenantHasSeveralLocations()) {
+            $this->typeAllLocations = true;
+            $this->typeLocationIds = [];
+
+            return;
+        }
+
+        $own = $this->actorLocationIds();
+        $this->typeAllLocations = false;
+        $this->typeLocationIds = $own ?? [];
+    }
+
+    /**
+     * @return list<int>|null
+     */
+    private function actorLocationIds(): ?array
+    {
+        return auth()->user()?->accessibleLocationIds();
+    }
+
+    private function tenantHasSeveralLocations(): bool
+    {
+        // Checkmate: niet op de whitelist, dus geen locatiekeuze.
+        $tenant = Tenant::query()->find(Tenancy::id());
+        if ($tenant === null || $tenant->checkmateMode()) {
+            return false;
+        }
+
+        return Location::query()->where('tenant_id', $tenant->id)->count() > 1;
+    }
+
+    /**
+     * @return Collection<int, Location>
+     */
+    private function locationOptions()
+    {
+        $own = $this->actorLocationIds();
+
+        return Location::query()
+            ->where('tenant_id', Tenancy::id())
+            ->when($own !== null, fn ($q) => $q->whereIn('id', $own ?: [0]))
+            ->orderBy('name')
+            ->get(['id', 'name']);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function allLocationNames(): array
+    {
+        return Location::query()
+            ->where('tenant_id', Tenancy::id())
+            ->pluck('name', 'id')
+            ->mapWithKeys(fn ($name, $id) => [(int) $id => (string) $name])
+            ->all();
     }
 
     private function addTypeError(RosterValidationException|InvalidArgumentException $e): void
     {
         $key = $e->getMessage();
         $field = match ($key) {
+            'time.schedule.errors.type_locations_required',
+            'time.schedule.errors.type_location_outside_scope' => 'typeLocationIds',
             'time.schedule.errors.glide_start_outside' => 'typeStart',
             'time.schedule.errors.glide_end_outside' => 'typeEnd',
             'time.schedule.errors.glide_break_short' => 'typeBreak',

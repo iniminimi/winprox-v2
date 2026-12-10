@@ -950,7 +950,13 @@
             "glide_break_short": "De pauzeminuten passen niet in het pauzevenster.",
             "glide_start_outside": "Het startuur moet tussen :from en :until liggen.",
             "glide_end_outside": "Het einduur moet tussen :from en :until liggen.",
-            "glide_one_block": "Op een dag met glijvensters staat één werkblok."
+            "glide_one_block": "Op een dag met glijvensters staat één werkblok.",
+            "ambiguous_code": "Deze code bestaat op meerdere locaties van deze uitvoerder. Zet er een groep bij of kies een locatiefilter.",
+            "code_not_at_location": "Deze code geldt niet op deze locatie.",
+            "code_taken_location": "Deze code bestaat al op een van deze locaties.",
+            "code_share_existing": "Een shift met dezelfde code en uren bestaat al op een andere locatie. Voeg je locatie toe aan die shift.",
+            "type_locations_required": "Kies minstens één locatie.",
+            "type_location_outside_scope": "Je kunt alleen je eigen locaties kiezen."
         },
         "types": {
             "add": "Shifttype toevoegen",
@@ -993,7 +999,14 @@
                 "other": "Andere"
             },
             "replacement_pool": "Beschikbaar voor vervanging",
-            "replacement_pool_hint": "Uitvoerders met dit shifttype op die dag verschijnen in de vervangerslijst. Ziekte en Andere tellen nooit mee."
+            "replacement_pool_hint": "Uitvoerders met dit shifttype op die dag verschijnen in de vervangerslijst. Ziekte en Andere tellen nooit mee.",
+            "locations": "Locaties",
+            "all_locations": "Alle locaties",
+            "locations_hint": "Dezelfde code mag op een andere locatie andere uren hebben. Met dezelfde uren deel je één shift over meerdere locaties.",
+            "shared": "Shift :code bestond al met dezelfde uren en geldt nu ook op je locatie.",
+            "share_confirm_body": "Shift :code bestaat al met dezelfde uren op een andere locatie. Bevestigen voegt je locatie toe aan die shift.",
+            "locations_confirm_title": "Locaties",
+            "locations_confirm_body": "Dit shifttype geldt alleen op: :locations."
         },
         "empty_workers": "Geen uitvoerders in deze periode. Voeg uitvoerders toe onder Personen → Teams.",
         "pick_filter": "Kies een team of locatie om het rooster te laden.",
@@ -1206,7 +1219,11 @@
         },
         "include_unplanned": "Ook uitvoerders zonder planning voorstellen",
         "include_unplanned_hint": "Als je op het uurrooster een vervanger zoekt, toont WinProx hier mogelijke kandidaten. Kies je er één, dan wordt het oorspronkelijke uurblok “afwezigheid” en krijgt de vervanger dezelfde uren. Uitgevinkt: alleen wie die dag een dienst heeft met “Beschikbaar voor vervanging”. Aangevinkt: ook wie die dag nog niets gepland heeft.",
-        "pool": "Vervangingspool"
+        "pool": "Vervangingspool",
+        "location_filter": "Locatie",
+        "location_filter_all": "Alle locaties",
+        "locations_all": "Alle locaties",
+        "locations_none": "Geen locatie meer"
     },
     "holidays": {
         "title": "Feestdagen",

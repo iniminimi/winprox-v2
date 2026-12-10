@@ -1128,7 +1128,7 @@ een samenvatting (`0700-1000 · 1800-2000`, bij gedeeltelijke afwezigheid bv.
 `0700-1000 · ZIEK`) — scheiding met ` · ` zodat kopiëren/plakken één cel blijft en de
 grid-save de blokken opnieuw aanmaakt; er overheen typen (één blok) vervangt de hele dag
 (met bevestiging); onaangeroerde multi-cellen gaan met `keep: true` mee zodat blok-ids
-behouden blijven. Het uurrooster en zijn afdruk tonen het roostericoon bij de titel. Toevoegen of bewerken van een shifttype vraagt eerst een bevestiging: het type geldt voor de hele organisatie.
+behouden blijven. Het uurrooster en zijn afdruk tonen het roostericoon bij de titel. Toevoegen of bewerken van een shifttype vraagt eerst een bevestiging: voor alle locaties geldt het voor de hele organisatie, anders toont de bevestiging de gekozen locaties.
 **Blokbehoud bij grid- en API-save** (`SavePlannedShiftsAction`): de server zet eerst elk token
 vast dat precies één rij raakt en waarvan die rij alleen dat token raakt, ook als de tekstvolgorde
 kruist. Rijen staan in rooster-volgorde (starttijd, daarna id). Wat overblijft volgt de grootste
@@ -1266,6 +1266,21 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
 - **Publiceren:** periode-scoped; bewerken daarna blijft `published`. Geen RSZ/CIAO.
   Na publiceren: `PublishWeekAction` → `NotifyWorkersRosterPublishedAction` →
   `CreateNotificationAction` (`roster_published`, `reference_id` = periode-start `Y-m-d`).
+- **Shifttypes per locatie:** met meer dan één locatie (niet bij Checkmate) kiest een werktype
+  **Alle locaties** of een of meer locaties (`all_locations`, koppeltabel `location_shift_type`).
+  Afwezigheid geldt altijd overal. Nieuw type: standaard de locaties van een beperkte
+  medewerker; wie alle locaties ziet, kiest zelf. Dezelfde code mag per locatie andere uren
+  hebben, nooit twee keer op één locatie of naast een algemeen type (`code_taken`,
+  `code_taken_location`). Een nieuw type met dezelfde code en uren als een bestaand type van een
+  andere locatie voegt de locatie toe aan dat type (gedeeld, geen kopie). Rooster
+  (`ParseRosterCellAction` + `wp-roster-sheet.js`): de code wordt gekozen via de groep in de
+  cel, dan het locatiefilter, dan de standaardgroep en de andere locaties van de uitvoerder;
+  wie overal inklokt, valt daarna terug op elke locatie zolang de code niet dubbelzinnig is
+  (`ShiftTypeLocations`, fouten `ambiguous_code`, `code_not_at_location`). Dag bewerken, de
+  legende en de minimumbezetting tonen alleen de types van de betrokken locatie(s); bezetting
+  kopiëren laat types van een andere locatie weg. Policy: een type van gekozen locaties wijzigt
+  alleen wie al die locaties ziet. API: `all_locations` en `location_ids` bij lezen en
+  bewaren, filter `?location_id=`; webhook `time.shift_type.saved` stuurt ze mee.
 - **Shifttypes:** eigen scherm onder Time (eenmalig instellen). `kind`: work / leave / recup /
   sick / **other**. `other` = tenantlabels (bv. KV, OV): tellen **niet** mee voor het
   verlofsaldo; ziekte en other zitten niet in de vervangingspool.

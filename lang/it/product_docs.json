@@ -701,7 +701,7 @@
                         ],
                         [
                             "Time",
-                            "Timbratura ingresso/uscita, turni (la timbratura API non associa un telefono); svincolare dispositivo; timbratura manuale (POST /api/v1/time/manual-clock-in, origine admin, non collega un telefono); applica pausa minima (POST /api/v1/time/work-shifts/{id}/apply-required-break); i team espongono required_break_minutes; visite GPS POST /api/v1/time/work-visits/start (unit_id o location_id) e .../end (time:write); webhook time.visit.started / time.visit.ended. La pianificazione (GET/PUT /api/v1/time/schedule e shift-types) risponde 403 se i turni sono spenti; la timbratura resta. Un tipo di lavoro può inviare fasce flessibili; non cambiano la timbratura"
+                            "Timbratura ingresso/uscita, turni (la timbratura API non associa un telefono); svincolare dispositivo; timbratura manuale (POST /api/v1/time/manual-clock-in, origine admin, non collega un telefono); applica pausa minima (POST /api/v1/time/work-shifts/{id}/apply-required-break); i team espongono required_break_minutes; visite GPS POST /api/v1/time/work-visits/start (unit_id o location_id) e .../end (time:write); webhook time.visit.started / time.visit.ended. La pianificazione (GET/PUT /api/v1/time/schedule e shift-types) risponde 403 se i turni sono spenti; la timbratura resta. Un tipo di lavoro può inviare fasce flessibili; non cambiano la timbratura. Gli shift-types hanno all_locations e location_ids (filtro ?location_id=); lo stesso codice può avere orari diversi per sede"
                         ],
                         [
                             "ESG",

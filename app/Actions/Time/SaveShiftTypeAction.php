@@ -6,40 +6,69 @@ use App\Data\Time\SaveShiftTypeData;
 use App\Enums\RosterCellKind;
 use App\Events\Time\ShiftTypeSaved;
 use App\Exceptions\RosterValidationException;
+use App\Models\Location;
 use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Support\Time\TimeModuleAccess;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class SaveShiftTypeAction
 {
     public function __construct(private ParseRosterCellAction $parseCell) {}
 
-    public function handle(Tenant $tenant, SaveShiftTypeData $data, ?int $actorUserId, ?int $shiftTypeId = null): ShiftType
-    {
-        $payload = $this->payload($tenant, $data, $shiftTypeId);
+    /**
+     * @param  list<int>|null  $actorLocationIds  locaties van een beperkte medewerker; null = alle locaties
+     */
+    public function handle(
+        Tenant $tenant,
+        SaveShiftTypeData $data,
+        ?int $actorUserId,
+        ?int $shiftTypeId = null,
+        ?array $actorLocationIds = null,
+    ): ShiftType {
+        [$payload, $locationIds, $shareWith] = $this->payload($tenant, $data, $shiftTypeId, $actorLocationIds);
 
-        if ($shiftTypeId !== null) {
-            $shiftType = ShiftType::query()->whereKey($shiftTypeId)->firstOrFail();
-            $shiftType->update($payload);
-        } else {
-            $shiftType = ShiftType::create($payload);
-        }
+        $shiftType = DB::transaction(function () use ($payload, $locationIds, $shareWith, $shiftTypeId) {
+            if ($shareWith instanceof ShiftType) {
+                // Zelfde code en uren op een andere locatie: één shifttype
+                // delen in plaats van een kopie met dezelfde code.
+                $shareWith->locations()->syncWithoutDetaching($locationIds);
 
-        $fresh = $shiftType->fresh();
+                return $shareWith;
+            }
+
+            if ($shiftTypeId !== null) {
+                $shiftType = ShiftType::query()->whereKey($shiftTypeId)->firstOrFail();
+                $shiftType->update($payload);
+            } else {
+                $shiftType = ShiftType::create($payload);
+            }
+            $shiftType->locations()->sync($payload['all_locations'] ? [] : $locationIds);
+
+            return $shiftType;
+        });
+
+        $fresh = $shiftType->fresh(['locations']);
         event(new ShiftTypeSaved($fresh, $actorUserId));
 
         return $fresh;
     }
 
-    public function assertSavable(Tenant $tenant, SaveShiftTypeData $data, ?int $shiftTypeId = null): void
+    /**
+     * @param  list<int>|null  $actorLocationIds
+     * @return ?ShiftType het bestaande type waarmee deze nieuwe shift gedeeld wordt
+     */
+    public function assertSavable(Tenant $tenant, SaveShiftTypeData $data, ?int $shiftTypeId = null, ?array $actorLocationIds = null): ?ShiftType
     {
-        $this->payload($tenant, $data, $shiftTypeId);
+        return $this->payload($tenant, $data, $shiftTypeId, $actorLocationIds)[2];
     }
 
     /**
-     * @return array<string, mixed>
+     * @param  list<int>|null  $actorLocationIds
+     * @return array{0: array<string, mixed>, 1: list<int>, 2: ?ShiftType}
      */
-    private function payload(Tenant $tenant, SaveShiftTypeData $data, ?int $shiftTypeId): array
+    private function payload(Tenant $tenant, SaveShiftTypeData $data, ?int $shiftTypeId, ?array $actorLocationIds): array
     {
         TimeModuleAccess::assertEnabledForTenantId((int) $tenant->id);
 
@@ -51,17 +80,27 @@ class SaveShiftTypeAction
         [$startTime, $endTime, $breakMinutes] = $this->normalizedWindow($data);
         $glide = $this->normalizedGlide($data, $startTime, $endTime, $breakMinutes);
 
-        $duplicate = ShiftType::query()
-            ->where('tenant_id', $tenant->id)
-            ->where('code', $code)
-            ->when($shiftTypeId !== null, fn ($q) => $q->whereKeyNot($shiftTypeId))
-            ->exists();
+        $existing = $shiftTypeId !== null
+            ? ShiftType::query()->with('locations:locations.id')->where('tenant_id', $tenant->id)->whereKey($shiftTypeId)->firstOrFail()
+            : null;
+        [$allLocations, $locationIds] = $this->resolveLocations($tenant, $data, $existing, $actorLocationIds);
 
-        if ($duplicate) {
-            throw new RosterValidationException('time.schedule.errors.code_taken');
-        }
+        $shareWith = $this->conflictOrShare(
+            (int) $tenant->id,
+            $code,
+            $shiftTypeId,
+            $allLocations,
+            $locationIds,
+            [
+                'kind' => $data->kind->value,
+                'start_time' => $startTime,
+                'end_time' => $endTime,
+                'break_minutes' => $breakMinutes,
+                ...$glide,
+            ],
+        );
 
-        return [
+        return [[
             'tenant_id' => $tenant->id,
             'code' => $code,
             'label' => trim($data->label),
@@ -73,7 +112,150 @@ class SaveShiftTypeAction
             ...$glide,
             'is_active' => $data->isActive,
             'is_replacement_pool' => $data->kind->allowsReplacementPool() ? $data->isReplacementPool : false,
-        ];
+            'all_locations' => $allLocations,
+        ], $locationIds, $shareWith];
+    }
+
+    /**
+     * Afwezigheid geldt altijd overal. Een beperkte medewerker kiest alleen
+     * de eigen locaties en maakt geen type voor alle locaties.
+     *
+     * @param  list<int>|null  $actorLocationIds
+     * @return array{0: bool, 1: list<int>}
+     */
+    private function resolveLocations(Tenant $tenant, SaveShiftTypeData $data, ?ShiftType $existing, ?array $actorLocationIds): array
+    {
+        if ($data->kind->isAbsence()) {
+            return [true, []];
+        }
+
+        $all = $data->allLocations;
+        $ids = $data->locationIds;
+
+        if ($all === null && $ids === null) {
+            if ($existing instanceof ShiftType) {
+                $all = (bool) $existing->all_locations;
+                $ids = $existing->locationIds();
+            } else {
+                $all = $actorLocationIds === null;
+                $ids = $actorLocationIds ?? [];
+            }
+        }
+
+        $existingGlobal = $existing instanceof ShiftType && $existing->all_locations;
+
+        if ($all === true) {
+            if ($actorLocationIds !== null && ! $existingGlobal) {
+                throw new RosterValidationException('time.schedule.errors.type_location_outside_scope');
+            }
+
+            return [true, []];
+        }
+
+        if ($actorLocationIds !== null && $existingGlobal) {
+            // Een beperkte medewerker mag een algemeen type niet inperken.
+            throw new RosterValidationException('time.schedule.errors.type_location_outside_scope');
+        }
+
+        $ids = array_values(array_unique(array_map('intval', $ids ?? [])));
+        if ($ids === []) {
+            throw new RosterValidationException('time.schedule.errors.type_locations_required');
+        }
+
+        $known = Location::query()
+            ->where('tenant_id', $tenant->id)
+            ->whereIn('id', $ids)
+            ->count();
+        if ($known !== count($ids)) {
+            throw new RosterValidationException('time.schedule.errors.type_locations_required');
+        }
+
+        if ($actorLocationIds !== null && array_diff($ids, $actorLocationIds) !== []) {
+            throw new RosterValidationException('time.schedule.errors.type_location_outside_scope');
+        }
+
+        sort($ids);
+
+        return [false, $ids];
+    }
+
+    /**
+     * Dezelfde code mag op een andere locatie andere uren hebben, maar nooit
+     * twee keer op dezelfde locatie. Een nieuwe shift met dezelfde code en
+     * dezelfde uren als een bestaande deelt die (één type, meer locaties).
+     *
+     * @param  list<int>  $locationIds
+     * @param  array<string, mixed>  $definition
+     */
+    private function conflictOrShare(int $tenantId, string $code, ?int $shiftTypeId, bool $allLocations, array $locationIds, array $definition): ?ShiftType
+    {
+        $others = ShiftType::query()
+            ->with('locations:locations.id')
+            ->where('tenant_id', $tenantId)
+            ->where('code', $code)
+            ->when($shiftTypeId !== null, fn ($q) => $q->whereKeyNot($shiftTypeId))
+            ->get();
+
+        if ($others->isEmpty()) {
+            return null;
+        }
+
+        $same = $allLocations
+            ? null
+            : $others->first(fn (ShiftType $other) => ! $other->all_locations && $this->sameDefinition($other, $definition));
+
+        if ($same instanceof ShiftType) {
+            if ($shiftTypeId !== null) {
+                // Wijzigen tot een kopie van een bestaande shift: die delen.
+                throw new RosterValidationException('time.schedule.errors.code_share_existing');
+            }
+
+            $this->assertNoOverlap(
+                $others->reject(fn (ShiftType $other) => $other->is($same)),
+                false,
+                array_values(array_unique([...$same->locationIds(), ...$locationIds])),
+            );
+
+            return $same;
+        }
+
+        $this->assertNoOverlap($others, $allLocations, $locationIds);
+
+        return null;
+    }
+
+    /**
+     * @param  Collection<int, ShiftType>  $others
+     * @param  list<int>  $locationIds
+     */
+    private function assertNoOverlap(Collection $others, bool $allLocations, array $locationIds): void
+    {
+        foreach ($others as $other) {
+            if ($allLocations || $other->all_locations) {
+                throw new RosterValidationException('time.schedule.errors.code_taken');
+            }
+            if (array_intersect($other->locationIds(), $locationIds) !== []) {
+                throw new RosterValidationException('time.schedule.errors.code_taken_location');
+            }
+        }
+    }
+
+    /**
+     * @param  array<string, mixed>  $definition
+     */
+    private function sameDefinition(ShiftType $type, array $definition): bool
+    {
+        if ($type->kind->value !== $definition['kind']) {
+            return false;
+        }
+
+        foreach (['start_time', 'end_time', ...ShiftType::GLIDE_FIELDS] as $field) {
+            if (ShiftType::formatTime($type->{$field}) !== ShiftType::formatTime($definition[$field])) {
+                return false;
+            }
+        }
+
+        return (int) $type->break_minutes === (int) $definition['break_minutes'];
     }
 
     /**

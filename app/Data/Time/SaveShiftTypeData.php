@@ -23,5 +23,10 @@ final class SaveShiftTypeData
         public ?string $glideBreakEnd = null,
         public ?string $glideOutStart = null,
         public ?string $glideOutEnd = null,
+        // null = bestaande keuze houden (wijzigen) of standaard (nieuw):
+        // de locaties van een beperkte medewerker, anders alle locaties.
+        public ?bool $allLocations = null,
+        /** @var list<int>|null */
+        public ?array $locationIds = null,
     ) {}
 }

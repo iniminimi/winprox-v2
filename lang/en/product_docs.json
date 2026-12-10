@@ -702,7 +702,7 @@
                         ],
                         [
                             "Time",
-                            "Clock in/out, shifts (API clock-in does not bind a phone); release bound device; manual clock-in (POST /api/v1/time/manual-clock-in, admin source, does not bind a phone); apply minimum break (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams expose required_break_minutes; GPS work visits POST /api/v1/time/work-visits/start (unit_id or location_id) and .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule and shift-types) returns 403 when the roster is off; clock-in stays. A work type can include glide windows; they do not change the punch"
+                            "Clock in/out, shifts (API clock-in does not bind a phone); release bound device; manual clock-in (POST /api/v1/time/manual-clock-in, admin source, does not bind a phone); apply minimum break (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams expose required_break_minutes; GPS work visits POST /api/v1/time/work-visits/start (unit_id or location_id) and .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule and shift-types) returns 403 when the roster is off; clock-in stays. A work type can include glide windows; they do not change the punch. Shift types carry all_locations and location_ids (filter ?location_id=); the same code may have other hours per location"
                         ],
                         [
                             "ESG",

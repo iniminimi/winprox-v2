@@ -950,7 +950,13 @@
             "glide_break_short": "Die Pausenminuten passen nicht in das Pausenfenster.",
             "glide_start_outside": "Die Startzeit muss zwischen :from und :until liegen.",
             "glide_end_outside": "Die Endzeit muss zwischen :from und :until liegen.",
-            "glide_one_block": "Ein Tag mit Gleitfenstern hat einen Arbeitsblock."
+            "glide_one_block": "Ein Tag mit Gleitfenstern hat einen Arbeitsblock.",
+            "ambiguous_code": "Dieser Code existiert an mehreren Standorten dieses Mitarbeiters. Ergänzen Sie eine Gruppe oder wählen Sie einen Standortfilter.",
+            "code_not_at_location": "Dieser Code gilt an diesem Standort nicht.",
+            "code_taken_location": "Dieser Code existiert bereits an einem dieser Standorte.",
+            "code_share_existing": "Eine Schicht mit demselben Code und denselben Zeiten existiert bereits an einem anderen Standort. Fügen Sie Ihren Standort dieser Schicht hinzu.",
+            "type_locations_required": "Wählen Sie mindestens einen Standort.",
+            "type_location_outside_scope": "Sie können nur Ihre eigenen Standorte wählen."
         },
         "types": {
             "add": "Schichttyp hinzufügen",
@@ -993,7 +999,14 @@
                 "other": "Sonstige"
             },
             "replacement_pool": "Für Vertretung verfügbar",
-            "replacement_pool_hint": "Mitarbeitende mit diesem Schichttyp an dem Tag erscheinen in der Ersatzliste. Krank und Sonstige zählen nie."
+            "replacement_pool_hint": "Mitarbeitende mit diesem Schichttyp an dem Tag erscheinen in der Ersatzliste. Krank und Sonstige zählen nie.",
+            "locations": "Standorte",
+            "all_locations": "Alle Standorte",
+            "locations_hint": "Derselbe Code darf an einem anderen Standort andere Zeiten haben. Bei gleichen Zeiten teilen sich die Standorte eine Schicht.",
+            "shared": "Schicht :code gab es bereits mit denselben Zeiten und gilt jetzt auch an Ihrem Standort.",
+            "share_confirm_body": "Schicht :code existiert bereits mit denselben Zeiten an einem anderen Standort. Bestätigen fügt Ihren Standort dieser Schicht hinzu.",
+            "locations_confirm_title": "Standorte",
+            "locations_confirm_body": "Dieser Schichttyp gilt nur an: :locations."
         },
         "empty_workers": "Keine Ausführenden in diesem Zeitraum. Legen Sie sie unter Personen → Teams an.",
         "pick_filter": "Wählen Sie ein Team oder einen Standort, um den Dienstplan zu laden.",
@@ -1206,7 +1219,11 @@
         },
         "include_unplanned": "Auch Ausführende ohne Planung vorschlagen",
         "include_unplanned_hint": "Wenn Sie im Dienstplan eine Vertretung suchen, zeigt WinProx hier mögliche Kandidaten. Wählen Sie eine Person, wird der ursprüngliche Zeitblock zu „Abwesenheit“ und die Vertretung erhält dieselben Stunden. Nicht angehakt: nur wer an dem Tag einen Dienst mit „Für Vertretung verfügbar“ hat. Angehakt: auch wer an dem Tag noch nichts geplant hat.",
-        "pool": "Vertretungspool"
+        "pool": "Vertretungspool",
+        "location_filter": "Standort",
+        "location_filter_all": "Alle Standorte",
+        "locations_all": "Alle Standorte",
+        "locations_none": "Kein Standort mehr"
     },
     "holidays": {
         "title": "Feiertage",

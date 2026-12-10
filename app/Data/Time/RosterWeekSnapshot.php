@@ -87,6 +87,8 @@ final class RosterWeekSnapshot
             'replaced_absence_origin_heading' => __('time.schedule.replaced_absence_origin_heading'),
             'error_messages' => [
                 'time.schedule.errors.unknown_code' => __('time.schedule.errors.unknown_code'),
+                'time.schedule.errors.ambiguous_code' => __('time.schedule.errors.ambiguous_code'),
+                'time.schedule.errors.code_not_at_location' => __('time.schedule.errors.code_not_at_location'),
                 'time.schedule.errors.unknown_unit' => __('time.schedule.errors.unknown_unit'),
                 'time.schedule.errors.ambiguous_unit' => __('time.schedule.errors.ambiguous_unit'),
                 'time.schedule.errors.ambiguous_blocks' => __('time.schedule.errors.ambiguous_blocks'),

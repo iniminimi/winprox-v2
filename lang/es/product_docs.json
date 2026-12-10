@@ -701,7 +701,7 @@
                         ],
                         [
                             "Time",
-                            "Fichar entrada/salida, turnos (el fichaje API no vincula un móvil); liberar dispositivo vinculado; fichaje manual (POST /api/v1/time/manual-clock-in, origen admin, no vincula teléfono); aplicar pausa mínima (POST /api/v1/time/work-shifts/{id}/apply-required-break); los equipos exponen required_break_minutes; visitas GPS POST /api/v1/time/work-visits/start (unit_id o location_id) y .../end (time:write); webhooks time.visit.started / time.visit.ended. La planificación (GET/PUT /api/v1/time/schedule y shift-types) responde 403 si el cuadrante está apagado; el fichaje sigue. Un tipo de trabajo puede enviar franjas flexibles; no cambian el fichaje"
+                            "Fichar entrada/salida, turnos (el fichaje API no vincula un móvil); liberar dispositivo vinculado; fichaje manual (POST /api/v1/time/manual-clock-in, origen admin, no vincula teléfono); aplicar pausa mínima (POST /api/v1/time/work-shifts/{id}/apply-required-break); los equipos exponen required_break_minutes; visitas GPS POST /api/v1/time/work-visits/start (unit_id o location_id) y .../end (time:write); webhooks time.visit.started / time.visit.ended. La planificación (GET/PUT /api/v1/time/schedule y shift-types) responde 403 si el cuadrante está apagado; el fichaje sigue. Un tipo de trabajo puede enviar franjas flexibles; no cambian el fichaje. Los shift-types llevan all_locations y location_ids (filtro ?location_id=); el mismo código puede tener otro horario por ubicación"
                         ],
                         [
                             "ESG",

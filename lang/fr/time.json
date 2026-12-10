@@ -950,7 +950,13 @@
             "glide_break_short": "Les minutes de pause ne tiennent pas dans la plage de pause.",
             "glide_start_outside": "L'heure de début doit se situer entre :from et :until.",
             "glide_end_outside": "L'heure de fin doit se situer entre :from et :until.",
-            "glide_one_block": "Un jour avec plages glissantes a un seul bloc de travail."
+            "glide_one_block": "Un jour avec plages glissantes a un seul bloc de travail.",
+            "ambiguous_code": "Ce code existe sur plusieurs sites de cet exécutant. Ajoutez un groupe ou choisissez un filtre de site.",
+            "code_not_at_location": "Ce code ne s'applique pas à ce site.",
+            "code_taken_location": "Ce code existe déjà sur l'un de ces sites.",
+            "code_share_existing": "Un service avec le même code et les mêmes heures existe déjà sur un autre site. Ajoutez votre site à ce service.",
+            "type_locations_required": "Choisissez au moins un site.",
+            "type_location_outside_scope": "Vous ne pouvez choisir que vos propres sites."
         },
         "types": {
             "add": "Ajouter un type",
@@ -993,7 +999,14 @@
                 "other": "Autre"
             },
             "replacement_pool": "Disponible pour remplacement",
-            "replacement_pool_hint": "Les collaborateurs avec ce type ce jour-là apparaissent dans la liste de remplacement. Maladie et Autre ne comptent jamais."
+            "replacement_pool_hint": "Les collaborateurs avec ce type ce jour-là apparaissent dans la liste de remplacement. Maladie et Autre ne comptent jamais.",
+            "locations": "Sites",
+            "all_locations": "Tous les sites",
+            "locations_hint": "Le même code peut avoir d'autres heures sur un autre site. Avec les mêmes heures, un seul service est partagé entre les sites.",
+            "shared": "Le service :code existait déjà avec les mêmes heures et s'applique maintenant aussi à votre site.",
+            "share_confirm_body": "Le service :code existe déjà avec les mêmes heures sur un autre site. Confirmer ajoute votre site à ce service.",
+            "locations_confirm_title": "Sites",
+            "locations_confirm_body": "Ce type de service s'applique uniquement à : :locations."
         },
         "empty_workers": "Aucun exécutant pour cette période. Ajoutez-les sous Personnes → Équipes.",
         "pick_filter": "Choisissez une équipe ou un site pour charger le planning.",
@@ -1206,7 +1219,11 @@
         },
         "include_unplanned": "Proposer aussi les exécutants sans planning",
         "include_unplanned_hint": "Quand vous cherchez un remplaçant sur le planning, WinProx affiche ici d’éventuels candidats. Si vous en choisissez un, le créneau d’origine devient « absence » et le remplaçant reçoit les mêmes heures. Décoché : seulement qui a ce jour un service avec « Disponible pour remplacement ». Coché : aussi qui n’a rien de planifié ce jour-là.",
-        "pool": "Vivier de remplacement"
+        "pool": "Vivier de remplacement",
+        "location_filter": "Site",
+        "location_filter_all": "Tous les sites",
+        "locations_all": "Tous les sites",
+        "locations_none": "Plus aucun site"
     },
     "holidays": {
         "title": "Jours fériés",

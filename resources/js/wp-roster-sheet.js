@@ -156,7 +156,48 @@ function canonicalizeCellValue(raw) {
     return `${split[0]}/${split[1].toUpperCase()}`;
 }
 
-function parseDuty(duty, types) {
+function typeAppliesAt(type, locationId) {
+    if (type.all_locations !== false || locationId === null || locationId === undefined) {
+        return true;
+    }
+
+    return (type.location_ids ?? []).includes(locationId);
+}
+
+// ShiftTypeLocations::ANYWHERE: daarna telt elke locatie (overal inklokken).
+const TYPE_LOCATION_ANYWHERE = 0;
+
+function pickTypeAnywhere(candidates) {
+    if (candidates.length === 1) {
+        return { type: candidates[0] };
+    }
+    const global = candidates.find((item) => item.all_locations !== false);
+
+    return global ? { type: global } : { error: 'time.schedule.errors.ambiguous_code' };
+}
+
+// Zelfde keuze als ShiftTypeLocations::pick: groep, filter, standaardgroep.
+function pickType(candidates, priority) {
+    if (candidates.length === 0) {
+        return { error: 'time.schedule.errors.unknown_code' };
+    }
+    if (!Array.isArray(priority)) {
+        return pickTypeAnywhere(candidates);
+    }
+    for (const locationId of priority) {
+        if (locationId === TYPE_LOCATION_ANYWHERE) {
+            return pickTypeAnywhere(candidates);
+        }
+        const match = candidates.find((item) => typeAppliesAt(item, locationId));
+        if (match) {
+            return { type: match };
+        }
+    }
+
+    return { error: 'time.schedule.errors.code_not_at_location' };
+}
+
+function parseDuty(duty, types, priority = null) {
     if (duty.includes('-')) {
         const match = duty.match(/^(\d{1,2}):?(\d{2})\s*-\s*(\d{1,2}):?(\d{2})$/);
         if (!match) {
@@ -177,9 +218,10 @@ function parseDuty(duty, types) {
     }
 
     const code = duty.trim().toUpperCase();
-    const type = types.find((item) => item.active && item.code === code);
+    const picked = pickType(types.filter((item) => item.active && item.code === code), priority);
+    const type = picked.type;
     if (!type) {
-        return { kind: 'invalid', error: 'time.schedule.errors.unknown_code' };
+        return { kind: 'invalid', error: picked.error };
     }
 
     return {
@@ -203,7 +245,16 @@ function catalogForWorker(worker, units) {
     return all.filter((unit) => ids.includes(unit.location_id));
 }
 
-function parseRosterCellSingle(raw, types, units) {
+function unitLocation(unitToken, units) {
+    const code = String(unitToken || '').trim().toUpperCase();
+    const matches = (Array.isArray(units) ? units : []).filter(
+        (unit) => String(unit.code || '').toUpperCase() === code,
+    );
+
+    return matches.length === 1 ? matches[0].location_id : null;
+}
+
+function parseRosterCellSingle(raw, types, units, priority = null) {
     const trimmed = cellText(raw).trim();
     if (trimmed === '') {
         return { kind: 'empty' };
@@ -215,7 +266,8 @@ function parseRosterCellSingle(raw, types, units) {
     }
 
     const [duty, unitToken] = split;
-    const parsed = parseDuty(duty, types);
+    const groupLocation = unitToken ? unitLocation(unitToken, units) : null;
+    const parsed = parseDuty(duty, types, groupLocation !== null ? [groupLocation] : priority);
     if (parsed.kind === 'invalid' || !unitToken) {
         return parsed;
     }
@@ -242,13 +294,13 @@ function parseRosterCellSingle(raw, types, units) {
     return { ...parsed, unit: code };
 }
 
-function parseRosterCell(raw, types, units) {
+function parseRosterCell(raw, types, units, priority = null) {
     const blocks = splitRosterBlocks(raw);
     if (blocks.length === 0) {
         return { kind: 'empty' };
     }
     if (blocks.length > 1) {
-        const parsed = blocks.map((block) => parseRosterCellSingle(block, types, units));
+        const parsed = blocks.map((block) => parseRosterCellSingle(block, types, units, priority));
         const invalid = parsed.find((item) => item.kind === 'invalid');
         if (invalid) {
             return invalid;
@@ -257,7 +309,7 @@ function parseRosterCell(raw, types, units) {
         return { kind: 'multi', blocks: parsed };
     }
 
-    return parseRosterCellSingle(blocks[0], types, units);
+    return parseRosterCellSingle(blocks[0], types, units, priority);
 }
 
 function cellErrorTitle(parsed, payload) {
@@ -812,7 +864,7 @@ function applyCellClasses(worksheet, payload) {
             const hoursUrl = marked ? hoursUrlFor(payload, worker?.id, date, attendance) : '';
             const parsed = isMultiSummary
                 ? { kind: 'multi' }
-                : parseRosterCell(value, types, (catalog ??= catalogFor(worker)));
+                : parseRosterCell(value, types, (catalog ??= catalogFor(worker)), worker?.type_location_priority ?? null);
             if (parsed.kind === 'multi') {
                 cell.classList.add('wp-roster-cell--multi');
             }
@@ -1021,7 +1073,7 @@ function hasInvalidCells(worksheet, payload) {
             catalogs.set(key, catalogForWorker(worker, payload.units));
         }
 
-        return parseRosterCell(cell.raw, payload.types ?? [], catalogs.get(key)).kind === 'invalid';
+        return parseRosterCell(cell.raw, payload.types ?? [], catalogs.get(key), worker?.type_location_priority ?? null).kind === 'invalid';
     });
 }
 

@@ -37,6 +37,8 @@ class ShiftTypeSaved implements WebhookEvent
             'color' => $this->shiftType->color->value,
             'is_active' => $this->shiftType->is_active,
             'is_replacement_pool' => $this->shiftType->is_replacement_pool,
+            'all_locations' => (bool) $this->shiftType->all_locations,
+            'location_ids' => $this->shiftType->locationIds(),
             'actor_user_id' => $this->actorUserId,
         ];
     }

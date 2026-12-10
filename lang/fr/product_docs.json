@@ -701,7 +701,7 @@
                         ],
                         [
                             "Time",
-                            "Pointage entrée/sortie, shifts (le pointage API ne lie pas de téléphone) ; libérer l’appareil lié; pointage manuel (POST /api/v1/time/manual-clock-in, source admin, ne lie pas de téléphone) ; appliquer la pause minimale (POST /api/v1/time/work-shifts/{id}/apply-required-break) ; les équipes exposent required_break_minutes; visites GPS POST /api/v1/time/work-visits/start (unit_id ou location_id) et .../end (time:write) ; webhooks time.visit.started / time.visit.ended. La planification (GET/PUT /api/v1/time/schedule et shift-types) répond 403 si le planning est désactivé ; le pointage reste. Un type de travail peut envoyer des plages glissantes ; elles ne modifient pas le pointage"
+                            "Pointage entrée/sortie, shifts (le pointage API ne lie pas de téléphone) ; libérer l’appareil lié; pointage manuel (POST /api/v1/time/manual-clock-in, source admin, ne lie pas de téléphone) ; appliquer la pause minimale (POST /api/v1/time/work-shifts/{id}/apply-required-break) ; les équipes exposent required_break_minutes; visites GPS POST /api/v1/time/work-visits/start (unit_id ou location_id) et .../end (time:write) ; webhooks time.visit.started / time.visit.ended. La planification (GET/PUT /api/v1/time/schedule et shift-types) répond 403 si le planning est désactivé ; le pointage reste. Un type de travail peut envoyer des plages glissantes ; elles ne modifient pas le pointage. Les shift-types ont all_locations et location_ids (filtre ?location_id=) ; le même code peut avoir d'autres heures par site"
                         ],
                         [
                             "ESG",
