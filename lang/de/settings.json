@@ -295,7 +295,7 @@
         "roster_saved": "Dienstplan gespeichert.",
         "roster_hint": "Aus blendet Dienstplan, Diensttypen, Feiertage, Mindestbesetzung und Abwesenheitsanträge aus. QR-Anmeldung, Aufgaben und die Stechuhr bleiben. Bestehende Dienste bleiben gespeichert.",
         "employee_roster_corrections": "Mitarbeiter dürfen den Dienstplan in der Vergangenheit korrigieren",
-        "employee_roster_corrections_hint": "Standardmäßig kann nur ein Administrator einen vergangenen Tag korrigieren, mit Begründung; der Ausführer erhält eine Nachricht. An: auch Mitarbeiter können das. Standardmäßig aus.",
+        "employee_roster_corrections_hint": "Standardmäßig kann nur ein Administrator einen vergangenen Tag korrigieren, mit Begründung. An: auch Mitarbeiter können das. Standardmäßig aus.",
         "team_roster": "Team-Dienstplan für Ausführer sichtbar",
         "team_roster_hint": "Ausführer sehen auf ihrem Handy den veröffentlichten Dienstplan der Kollegen an ihrem/ihren Standort(en)."
     },

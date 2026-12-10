@@ -295,7 +295,7 @@
         "roster_saved": "Uurrooster opgeslagen.",
         "roster_hint": "Uit verbergt het uurrooster, shifttypes, feestdagen, minimumbezetting en verlofaanvragen. QR-aanmelding, taken en de prikklok blijven. Bestaande diensten blijven bewaard.",
         "employee_roster_corrections": "Medewerkers mogen het uurrooster in het verleden corrigeren",
-        "employee_roster_corrections_hint": "Standaard kan alleen een beheerder een dag in het verleden corrigeren, met een reden; de uitvoerder krijgt een bericht. Aan: medewerkers kunnen dat ook. Standaard uit.",
+        "employee_roster_corrections_hint": "Standaard kan alleen een beheerder een dag in het verleden corrigeren, met een reden. Aan: medewerkers kunnen dat ook. Standaard uit.",
         "team_roster": "Teamrooster zichtbaar voor uitvoerders",
         "team_roster_hint": "Uitvoerders zien op hun gsm het gepubliceerde rooster van collega’s op hun locatie(s)."
     },

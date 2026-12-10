@@ -295,7 +295,7 @@
         "roster_saved": "Turni salvati.",
         "roster_hint": "Disattivato nasconde i turni, i tipi di turno, le festività, l’organico minimo e le richieste di assenza. L’accesso QR, i compiti e il timbratore restano. I turni esistenti restano salvati.",
         "employee_roster_corrections": "I collaboratori possono correggere i turni nel passato",
-        "employee_roster_corrections_hint": "Per impostazione predefinita solo un amministratore può correggere un giorno passato, con un motivo; l’esecutore riceve un messaggio. Attivo: anche i collaboratori possono farlo. Disattivato per impostazione predefinita.",
+        "employee_roster_corrections_hint": "Per impostazione predefinita solo un amministratore può correggere un giorno passato, con un motivo. Attivo: anche i collaboratori possono farlo. Disattivato per impostazione predefinita.",
         "team_roster": "Turni del team visibili agli esecutori",
         "team_roster_hint": "Gli esecutori vedono sul telefono i turni pubblicati dei colleghi della/e loro sede/i."
     },

@@ -295,7 +295,7 @@
         "roster_saved": "Roster saved.",
         "roster_hint": "Off hides the roster, shift types, holidays, minimum staffing and leave requests. QR sign-in, tasks and the clock stay. Existing shifts are kept.",
         "employee_roster_corrections": "Employees may correct the roster in the past",
-        "employee_roster_corrections_hint": "By default only an administrator can correct a past day, with a reason; the worker gets a message. On: employees can do this too. Off by default.",
+        "employee_roster_corrections_hint": "By default only an administrator can correct a past day, with a reason. On: employees can do this too. Off by default.",
         "team_roster": "Team roster visible to workers",
         "team_roster_hint": "Workers see the published roster of colleagues at their location(s) on their phone."
     },
