@@ -413,24 +413,29 @@ it('bewaart de taal van de woorden op het sensorscherm', function () {
         ->toThrow(\Illuminate\Validation\ValidationException::class);
 });
 
-it('bewaart de temperatuurcorrectie onder winter en zomer, met audit en grenzen', function () {
+it('bewaart de correctie van temperatuur en vocht onder winter en zomer, met audit en grenzen', function () {
     $tenant = Tenant::factory()->create();
     Tenancy::actAs($tenant->id);
     [$unit] = senseRoom($tenant);
     $created = app(CreateSensePointAction::class)->handle((int) $unit->id, (int) $tenant->id);
-    $update = app(\App\Actions\Sense\UpdateSenseTemperatureOffsetAction::class);
+    $update = app(\App\Actions\Sense\UpdateSenseCorrectionAction::class);
 
-    expect((float) $created['point']->fresh()->temperature_offset)->toBe(-2.0);
+    $fresh = $created['point']->fresh();
+    expect((float) $fresh->temperature_offset)->toBe(-1.0)
+        ->and((float) $fresh->humidity_offset)->toBe(4.0);
 
-    $point = $update->handle($created['point'], '-1.25', (int) $tenant->id);
+    $point = $update->handle($created['point'], 'temperature', '-1.25', (int) $tenant->id);
+    $point = $update->handle($point, 'humidity', '6', (int) $tenant->id);
 
     expect((float) $point->temperature_offset)->toBe(-1.3)
-        ->and(\App\Models\AuditLog::query()->where('action', 'sense_point.temperature_offset_updated')
-            ->where('model_id', $point->id)->exists())->toBeTrue();
+        ->and((float) $point->humidity_offset)->toBe(6.0)
+        ->and(\App\Models\AuditLog::query()->where('action', 'sense_point.correction_updated')
+            ->where('model_id', $point->id)->count())->toBe(2);
 
-    foreach (['-5.1', '6', 'abc', ''] as $wrong) {
-        expect(fn () => $update->handle($point, $wrong, (int) $tenant->id))
+    foreach ([['temperature', '-5.1'], ['temperature', '6'], ['humidity', '10.5'], ['humidity', 'abc'], ['co2', '1'], ['temperature', '']] as [$metric, $wrong]) {
+        expect(fn () => $update->handle($point, $metric, $wrong, (int) $tenant->id))
             ->toThrow(\Illuminate\Validation\ValidationException::class);
     }
-    expect((float) $point->fresh()->temperature_offset)->toBe(-1.3);
+    expect((float) $point->fresh()->temperature_offset)->toBe(-1.3)
+        ->and((float) $point->fresh()->humidity_offset)->toBe(6.0);
 });

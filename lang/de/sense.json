@@ -32,8 +32,10 @@
     },
     "offset": {
         "label": "Temperaturkorrektur (°C)",
-        "hint": "Misst die Stempeluhr zu warm? Geben Sie z. B. -2 ein. Die Luftfeuchtigkeit wird mit angepasst.",
-        "invalid": "Wählen Sie eine Korrektur zwischen :min und :max °C."
+        "humidity_label": "Feuchtekorrektur (%)",
+        "hint": "Vergleichen Sie mit einem guten Thermometer und Hygrometer. Standard -1 °C und +4 %.",
+        "invalid_temperature": "Wählen Sie eine Temperaturkorrektur zwischen :min und :max °C.",
+        "invalid_humidity": "Wählen Sie eine Feuchtekorrektur zwischen :min und :max %."
     },
     "errors": {
         "unavailable": "Sense ist hier nicht verfügbar.",

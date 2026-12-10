@@ -32,8 +32,10 @@
     },
     "offset": {
         "label": "Temperature correction (°C)",
-        "hint": "Does the clock read too warm? Enter e.g. -2. The humidity is adjusted along with it.",
-        "invalid": "Choose a correction between :min and :max °C."
+        "humidity_label": "Humidity correction (%)",
+        "hint": "Compare with a good thermometer and hygrometer. Default -1 °C and +4 %.",
+        "invalid_temperature": "Choose a temperature correction between :min and :max °C.",
+        "invalid_humidity": "Choose a humidity correction between :min and :max %."
     },
     "errors": {
         "unavailable": "Sense is not available here.",

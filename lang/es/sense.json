@@ -32,8 +32,10 @@
     },
     "offset": {
         "label": "Corrección de temperatura (°C)",
-        "hint": "¿El reloj marca demasiado calor? Introduzca p. ej. -2. La humedad se ajusta a la vez.",
-        "invalid": "Elija una corrección entre :min y :max °C."
+        "humidity_label": "Corrección de humedad (%)",
+        "hint": "Compare con un buen termómetro e higrómetro. Por defecto -1 °C y +4 %.",
+        "invalid_temperature": "Elija una corrección de temperatura entre :min y :max °C.",
+        "invalid_humidity": "Elija una corrección de humedad entre :min y :max %."
     },
     "errors": {
         "unavailable": "Sense no está disponible aquí.",

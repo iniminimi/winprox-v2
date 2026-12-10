@@ -32,8 +32,10 @@
     },
     "offset": {
         "label": "Temperatuurcorrectie (°C)",
-        "hint": "Meet de prikklok te warm? Vul bv. -2 in. De luchtvochtigheid wordt mee aangepast.",
-        "invalid": "Kies een correctie tussen :min en :max °C."
+        "humidity_label": "Vochtcorrectie (%)",
+        "hint": "Vergelijk met een goede thermometer en vochtmeter. Standaard -1 °C en +4 %.",
+        "invalid_temperature": "Kies een temperatuurcorrectie tussen :min en :max °C.",
+        "invalid_humidity": "Kies een vochtcorrectie tussen :min en :max %."
     },
     "errors": {
         "unavailable": "Sense is hier niet beschikbaar.",

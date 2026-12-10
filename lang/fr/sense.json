@@ -32,8 +32,10 @@
     },
     "offset": {
         "label": "Correction de température (°C)",
-        "hint": "La pointeuse mesure trop chaud ? Saisissez par ex. -2. L'humidité est ajustée en même temps.",
-        "invalid": "Choisissez une correction entre :min et :max °C."
+        "humidity_label": "Correction d'humidité (%)",
+        "hint": "Comparez avec un bon thermomètre et hygromètre. Par défaut -1 °C et +4 %.",
+        "invalid_temperature": "Choisissez une correction de température entre :min et :max °C.",
+        "invalid_humidity": "Choisissez une correction d'humidité entre :min et :max %."
     },
     "errors": {
         "unavailable": "Sense n'est pas disponible ici.",

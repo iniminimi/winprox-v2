@@ -57,6 +57,7 @@ class ListSenseRoomsAction
                 ? (string) $point->display_locale
                 : (string) config('locales.default', 'nl'),
             temperatureOffset: round((float) $point->temperature_offset, 1),
+            humidityOffset: round((float) $point->humidity_offset, 1),
         );
     }
 

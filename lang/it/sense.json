@@ -32,8 +32,10 @@
     },
     "offset": {
         "label": "Correzione temperatura (°C)",
-        "hint": "L'orologio misura troppo caldo? Inserisca ad es. -2. L'umidità viene adeguata di conseguenza.",
-        "invalid": "Scelga una correzione tra :min e :max °C."
+        "humidity_label": "Correzione umidità (%)",
+        "hint": "Confronti con un buon termometro e igrometro. Predefinito -1 °C e +4 %.",
+        "invalid_temperature": "Scelga una correzione della temperatura tra :min e :max °C.",
+        "invalid_humidity": "Scelga una correzione dell'umidità tra :min e :max %."
     },
     "errors": {
         "unavailable": "Sense non è disponibile qui.",
