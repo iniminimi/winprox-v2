@@ -1752,7 +1752,11 @@
             "actions": [
                 {
                     "label": "Totaal en per maand",
-                    "text": "Overuren toont per uitvoerder het saldo van dit kalenderjaar tot vandaag. Het totaal staat naast de naam, daarna de maanden. Vorige maanden van dit jaar tellen mee. Op 1 januari begint het saldo opnieuw. Het getal is gewerkte tijd van gesloten diensten min het gepubliceerde rooster, min recup die al op het rooster staat of als aanvraag openstaat. Een hele recupdag volgt het weekpatroon of de gewone verdeling van het contract. Geen loon. Een medewerker met gekozen locaties ziet hier alleen uitvoerders van die locaties."
+                    "text": "Overuren toont per uitvoerder het saldo tot vandaag. Het totaal staat naast de naam, daarna het beginsaldo en de maanden van dit jaar. <strong>Begin</strong> is het saldo bij de start van dit jaar, of het ijkpunt als dat dit jaar valt. Het saldo loopt door over de jaarwissel. Het getal is gewerkte tijd van gesloten diensten min het gepubliceerde rooster, min recup die al op het rooster staat of als aanvraag openstaat. Een hele recupdag volgt het weekpatroon of de gewone verdeling van het contract. Geen loon. Een medewerker met gekozen locaties ziet hier alleen uitvoerders van die locaties."
+                },
+                {
+                    "label": "Start, uitbetaling en correctie",
+                    "text": "Klik in de kolom <strong>Ijkpunt</strong> op de knop van een uitvoerder. Kies een reden, een datum en het saldo in uren (bv. 12:30, -3:15 of 7,5).<br>• <strong>Start uurregistratie</strong>: de dag vanaf wanneer WinProx telt, met het saldo dat de uitvoerder van papier meebrengt. Wat ervoor ligt telt niet. Ook de norm in het uurrooster telt pas vanaf die dag, zodat wie de laatste week van de maand begint geen tekort krijgt.<br>• <strong>Uitbetaling</strong>: zet het saldo op het getal dat overblijft, meestal 0. Uitbetaald eind januari? Kies 1 februari.<br>• <strong>Correctie</strong>: een ander saldo vanaf die dag.<br><br>De historiek toont elk ijkpunt met wat er berekend was en wie het zette. Een ijkpunt wissen kan; het saldo telt dan verder vanaf het vorige."
                 },
                 {
                     "label": "Team en clock point",

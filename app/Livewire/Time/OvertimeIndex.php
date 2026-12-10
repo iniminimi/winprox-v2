@@ -2,18 +2,29 @@
 
 namespace App\Livewire\Time;
 
+use App\Actions\Time\DeleteWorkerBalanceCheckpointAction;
+use App\Actions\Time\ListWorkerBalanceCheckpointsAction;
+use App\Actions\Time\SaveWorkerBalanceCheckpointAction;
 use App\Actions\Time\WorkerRecupBalanceAction;
+use App\Data\Time\SaveBalanceCheckpointData;
+use App\Enums\BalanceCheckpointReason;
+use App\Http\Requests\Time\SaveBalanceCheckpointRequest;
 use App\Livewire\Concerns\ProvidesTimeNavAlarmCount;
 use App\Models\ClockPoint;
 use App\Models\InternalTeam;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Models\Worker;
+use App\Models\WorkerBalanceCheckpoint;
 use App\Models\WorkShift;
 use App\Support\Tenancy;
 use App\Support\Time\TimeModuleAccess;
+use App\Support\Time\WorkDurationFormatter;
+use App\Support\Validation\TextDescriptionLimits;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
@@ -32,6 +43,17 @@ class OvertimeIndex extends Component
     #[Url(as: 'clock_point')]
     public ?int $clockPointFilter = null;
 
+    /** Uitvoerder waarvan het ijkpuntenvenster open staat. */
+    public ?int $balanceWorkerId = null;
+
+    public string $balanceDate = '';
+
+    public string $balanceReason = '';
+
+    public string $balanceAmount = '';
+
+    public string $balanceDescription = '';
+
     public function boot(): void
     {
         abort_unless(TimeModuleAccess::rosterEnabledForTenantId((int) Tenancy::id()), 403);
@@ -45,6 +67,86 @@ class OvertimeIndex extends Component
 
     public function applyFilters(): void
     {
+    }
+
+    public function openBalance(int $workerId, ListWorkerBalanceCheckpointsAction $list): void
+    {
+        $worker = $this->balanceWorker($workerId);
+        $this->resetErrorBag();
+        $this->balanceWorkerId = (int) $worker->id;
+        $this->balanceDate = now()->toDateString();
+        $this->balanceReason = $list->handle($this->tenant(), $worker)->isEmpty()
+            ? BalanceCheckpointReason::Start->value
+            : BalanceCheckpointReason::Payout->value;
+        $this->balanceAmount = '';
+        $this->balanceDescription = '';
+    }
+
+    public function closeBalance(): void
+    {
+        $this->balanceWorkerId = null;
+        $this->resetErrorBag();
+    }
+
+    public function saveBalance(SaveWorkerBalanceCheckpointAction $save): void
+    {
+        if ($this->balanceWorkerId === null) {
+            return;
+        }
+        $worker = $this->balanceWorker($this->balanceWorkerId);
+        $this->resetErrorBag();
+
+        $minutes = WorkDurationFormatter::parseSigned($this->balanceAmount);
+        if ($minutes === null) {
+            $this->addError('balanceAmount', __('time.balance.errors.amount'));
+
+            return;
+        }
+
+        $input = [
+            'date' => $this->balanceDate,
+            'reason' => $this->balanceReason,
+            'balance_minutes' => $minutes,
+            'description' => $this->balanceDescription,
+        ];
+
+        try {
+            Validator::make($input, SaveBalanceCheckpointRequest::rulesFor())->validate();
+            $save->handle(
+                $this->tenant(),
+                new SaveBalanceCheckpointData(
+                    (int) $worker->id,
+                    $input['date'],
+                    BalanceCheckpointReason::from($input['reason']),
+                    $minutes,
+                    $input['description'],
+                ),
+                auth()->id(),
+            );
+        } catch (ValidationException $e) {
+            foreach ($e->errors() as $field => $messages) {
+                $this->addError($this->balanceField($field), (string) ($messages[0] ?? ''));
+            }
+
+            return;
+        }
+
+        $this->balanceAmount = '';
+        $this->balanceDescription = '';
+        $this->balanceReason = BalanceCheckpointReason::Payout->value;
+    }
+
+    public function deleteBalance(int $checkpointId, DeleteWorkerBalanceCheckpointAction $delete): void
+    {
+        if ($this->balanceWorkerId === null) {
+            return;
+        }
+        $worker = $this->balanceWorker($this->balanceWorkerId);
+        $checkpoint = WorkerBalanceCheckpoint::query()
+            ->where('worker_id', $worker->id)
+            ->findOrFail($checkpointId);
+
+        $delete->handle($this->tenant(), $checkpoint, auth()->id());
     }
 
     public function render(WorkerRecupBalanceAction $overtime)
@@ -63,22 +165,37 @@ class OvertimeIndex extends Component
             : collect();
 
         $byWorker = $tenant instanceof Tenant
-            ? $overtime->monthly($tenant, $workers->pluck('id')->map(fn ($id) => (int) $id)->all())
+            ? $overtime->overview($tenant, $workers->pluck('id')->map(fn ($id) => (int) $id)->all())
             : [];
 
         $rows = [];
+        $balanceWorker = null;
         foreach ($workers as $worker) {
-            $months = $byWorker[(int) $worker->id] ?? array_fill(1, 12, 0);
-            $total = array_sum($months);
-            if (! $worker->is_active && $total === 0) {
+            $row = $byWorker[(int) $worker->id] ?? null;
+            $months = $row['months'] ?? array_fill(1, 12, 0);
+            $total = $row['total'] ?? 0;
+            if ((int) $worker->id === $this->balanceWorkerId) {
+                $balanceWorker = $worker;
+            }
+            if (! $worker->is_active && $total === 0 && ($row['checkpoint'] ?? null) === null) {
                 continue;
             }
             $rows[] = [
+                'id' => (int) $worker->id,
                 'name' => $worker->displayName(),
                 'months' => $months,
+                'carry' => $row['carry'] ?? 0,
                 'total' => $total,
+                'checkpoint' => $row['checkpoint'] ?? null,
             ];
         }
+
+        $canManage = $viewer instanceof User
+            && $workers->isNotEmpty()
+            && $viewer->can('manageBalance', $workers->first());
+        $checkpoints = $balanceWorker instanceof Worker && $tenant instanceof Tenant
+            ? app(ListWorkerBalanceCheckpointsAction::class)->handle($tenant, $balanceWorker)
+            : collect();
 
         $currentMonth = (int) now()->month;
         $visibleMonths = range(1, $currentMonth);
@@ -102,6 +219,11 @@ class OvertimeIndex extends Component
         return view('livewire.time.overtime-index', [
             'rows' => $rows,
             'year' => $year,
+            'canManage' => $canManage,
+            'balanceWorker' => $balanceWorker,
+            'checkpoints' => $checkpoints,
+            'reasons' => BalanceCheckpointReason::cases(),
+            'descriptionMax' => TextDescriptionLimits::MAX,
             'monthLabels' => $monthLabels,
             'teams' => $tenant instanceof Tenant
                 ? InternalTeam::query()->with('translations')->orderBy('sort_order')->orderBy('name')->get()
@@ -115,6 +237,32 @@ class OvertimeIndex extends Component
                 : collect(),
             'alarmCount' => $this->timeNavAlarmCount(),
         ]);
+    }
+
+    private function tenant(): Tenant
+    {
+        return Tenant::query()->findOrFail((int) Tenancy::id());
+    }
+
+    private function balanceWorker(int $workerId): Worker
+    {
+        $viewer = auth()->user();
+        $worker = Worker::query()
+            ->when($viewer instanceof User, fn ($query) => $query->visibleTo($viewer))
+            ->findOrFail($workerId);
+        $this->authorize('manageBalance', $worker);
+
+        return $worker;
+    }
+
+    private function balanceField(string $field): string
+    {
+        return match ($field) {
+            'date' => 'balanceDate',
+            'reason' => 'balanceReason',
+            'description' => 'balanceDescription',
+            default => 'balanceAmount',
+        };
     }
 
     /**

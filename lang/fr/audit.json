@@ -167,6 +167,8 @@
         "time.schedule.copied": "Semaine d’horaire copiée",
         "time.schedule.published": "Horaire publié",
         "time.shift_type.saved": "Type de service enregistré",
+        "time.balance_checkpoint.saved": "Point de référence des heures sup. enregistré",
+        "time.balance_checkpoint.deleted": "Point de référence des heures sup. supprimé",
         "time.visit.started": "Visite de travail démarrée",
         "time.visit.ended": "Visite de travail terminée",
         "time.absence.requested": "Demande de congé ou de récup envoyée",

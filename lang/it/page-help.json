@@ -1752,7 +1752,11 @@
             "actions": [
                 {
                     "label": "Totale e per mese",
-                    "text": "Straordinari mostra per persona il saldo di quest’anno civile fino a oggi. Il totale sta accanto al nome, poi i mesi. I mesi precedenti di quest’anno contano. Il 1° gennaio il saldo ricomincia. La cifra è il tempo lavorato dei servizi chiusi meno il turno pubblicato, meno il recupero già in turno o in una richiesta aperta. Un giorno intero di recupero segue lo schema settimanale o la ripartizione ordinaria del contratto. Non è paga. Un dipendente con sedi scelte vede qui solo gli esecutori di quelle sedi."
+                    "text": "Straordinari mostra il saldo di ogni operatore fino a oggi. Il totale è accanto al nome, poi il saldo iniziale e i mesi di quest’anno. <strong>Inizio</strong> è il saldo all’inizio di quest’anno, o il punto di riferimento se cade quest’anno. Il saldo prosegue oltre il cambio d’anno. Il valore è il tempo lavorato nei turni chiusi meno il turno pubblicato, meno il recupero già in turno o in una richiesta aperta. Un giorno intero di recupero segue lo schema settimanale o la ripartizione abituale del contratto. Non è una busta paga. Un collaboratore con sedi scelte vede qui solo gli operatori di quelle sedi."
+                },
+                {
+                    "label": "Inizio, pagamento e correzione",
+                    "text": "Nella colonna <strong>Punto di riferimento</strong>, clicca il pulsante di un operatore. Scegli un motivo, una data e il saldo in ore (ad es. 12:30, -3:15 o 7,5).<br>• <strong>Inizio registrazione ore</strong>: il giorno da cui WinProx conta, con il saldo che l’operatore porta su carta. Ciò che precede non conta. Anche la norma nel turno conta solo da quel giorno, così chi inizia nell’ultima settimana del mese non ha un ammanco.<br>• <strong>Pagamento</strong>: porta il saldo a quanto resta, di solito 0. Pagato a fine gennaio? Scegli il 1° febbraio.<br>• <strong>Correzione</strong>: un altro saldo da quel giorno.<br><br>La cronologia mostra ogni punto con quanto era stato calcolato e chi lo ha impostato. Puoi eliminare un punto; il saldo riprende dal precedente."
                 },
                 {
                     "label": "Team e clock point",

@@ -207,6 +207,7 @@
                 "work_shift_task_logs": "Journaux de tâches des services: :count",
                 "work_visits": "Visites de travail: :count",
                 "worker_devices": "Appareils des exécutants: :count",
+                "worker_balance_checkpoints": "Points de référence heures sup.: :count",
                 "worker_leave_entitlements": "Droits aux congés: :count",
                 "worker_passkey_credentials": "Passkeys des exécutants: :count",
                 "worker_weekday_minutes": "Heures hebdomadaires par exécutant: :count",

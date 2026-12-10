@@ -21,10 +21,40 @@
         "absence_requests": "Requests"
     },
     "overtime": {
-        "subtitle": "Balance for :year up to today. Earlier months of this year are included. Not pay.",
+        "subtitle": "Balance up to today. The balance carries over the new year. A checkpoint (start, payout or correction) sets it to a new figure. Not payroll.",
         "empty": "No workers.",
         "worker": "Worker",
-        "total": "Total"
+        "total": "Total",
+        "carry": "Opening",
+        "carry_help": "Balance at the start of :year, or this year's checkpoint."
+    },
+    "balance": {
+        "column": "Checkpoint",
+        "set": "Set checkpoint",
+        "since": "Since :date",
+        "title": "Overtime balance of :name",
+        "help": "From the checkpoint date this balance applies and WinProx keeps counting. Anything before it no longer counts.",
+        "reason": "Reason",
+        "reasons": {
+            "start": "Start of time registration",
+            "payout": "Payout",
+            "correction": "Correction"
+        },
+        "date": "From",
+        "date_help": "The balance applies at the start of this day. Paid out at the end of January? Choose 1 February.",
+        "amount": "Balance",
+        "amount_help": "In hours, e.g. 12:30, -3:15 or 7.5. Usually 0 after a payout.",
+        "description": "Note",
+        "history": "History",
+        "history_empty": "No checkpoints yet. The balance counts everything.",
+        "was": "calculated was :amount",
+        "delete_confirm": "Delete this checkpoint? The balance then counts on from the previous checkpoint.",
+        "errors": {
+            "amount": "Enter the balance in hours, e.g. 12:30 or -3.5.",
+            "start_exists": "This worker already has a start of time registration. Delete it first or choose the same date.",
+            "start_after_checkpoint": "There is already a checkpoint before this date. The start must be the first checkpoint.",
+            "before_start": "Choose a date after the start of time registration."
+        }
     },
     "presence": {
         "title": "Presence",

@@ -1752,7 +1752,11 @@
             "actions": [
                 {
                     "label": "Total and by month",
-                    "text": "Overtime shows each worker’s balance for this calendar year up to today. The total sits next to the name, then the months. Earlier months of this year are included. On 1 January the balance starts again. The figure is time worked on closed shifts minus the published roster, minus time off already on the roster or in an open request. A full day of time off follows the week pattern or the ordinary split of the contract. Not pay. A staff member with selected locations only sees workers from those locations here."
+                    "text": "Overtime shows each worker’s balance up to today. The total is next to the name, then the opening balance and the months of this year. <strong>Opening</strong> is the balance at the start of this year, or the checkpoint if it falls this year. The balance carries over the new year. The figure is time worked on closed shifts minus the published roster, minus time off already on the roster or in an open request. A full time-off day follows the week pattern or the usual split of the contract. Not payroll. An employee with chosen locations only sees workers of those locations here."
+                },
+                {
+                    "label": "Start, payout and correction",
+                    "text": "In the <strong>Checkpoint</strong> column, click a worker’s button. Choose a reason, a date and the balance in hours (e.g. 12:30, -3:15 or 7.5).<br>• <strong>Start of time registration</strong>: the day WinProx starts counting, with the balance the worker brings from paper. Anything before it does not count. The norm in the roster also only counts from that day, so someone starting in the last week of the month gets no shortfall.<br>• <strong>Payout</strong>: sets the balance to what remains, usually 0. Paid out at the end of January? Choose 1 February.<br>• <strong>Correction</strong>: a different balance from that day.<br><br>The history shows each checkpoint with what had been calculated and who set it. You can delete a checkpoint; the balance then counts on from the previous one."
                 },
                 {
                     "label": "Team and clock point",

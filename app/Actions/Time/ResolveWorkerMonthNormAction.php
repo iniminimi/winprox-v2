@@ -24,6 +24,8 @@ use Carbon\Carbon;
  */
 class ResolveWorkerMonthNormAction
 {
+    public function __construct(private ResolveWorkerRegistrationStartsAction $starts) {}
+
     /**
      * @param  list<int>  $workerIds
      * @return array<int, WorkerMonthNorm>
@@ -88,10 +90,13 @@ class ResolveWorkerMonthNormAction
             $monthEnd,
         );
 
+        $starts = $this->starts->handle($tenantId, array_map('intval', $contracts->keys()->all()));
+
         $result = [];
         foreach ($contracts as $workerId => $contractMinutes) {
             $workerId = (int) $workerId;
             $result[$workerId] = $this->resolveWorker(
+                $starts[$workerId] ?? null,
                 $contractMinutes === null ? Worker::DEFAULT_WEEKLY_CONTRACT_MINUTES : (int) $contractMinutes,
                 $patterns[$workerId] ?? [],
                 $dates,
@@ -116,6 +121,7 @@ class ResolveWorkerMonthNormAction
      * @param  array<int, array<string, true>>  $codesByYear
      */
     private function resolveWorker(
+        ?string $registrationStart,
         int $contractMinutes,
         array $pattern,
         array $dates,
@@ -201,6 +207,16 @@ class ResolveWorkerMonthNormAction
         foreach ($instructions as $date => $minutes) {
             if (array_key_exists($date, $map)) {
                 $map[$date] = $minutes;
+            }
+        }
+
+        // Vóór de start uurregistratie (bv. wie de laatste week van de maand
+        // begint) telt geen norm.
+        if ($registrationStart !== null) {
+            foreach (array_keys($map) as $date) {
+                if ($date < $registrationStart) {
+                    $map[$date] = 0;
+                }
             }
         }
 

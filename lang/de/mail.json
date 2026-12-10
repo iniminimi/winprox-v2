@@ -207,6 +207,7 @@
                 "work_shift_task_logs": "Aufgabenprotokolle der Schichten: :count",
                 "work_visits": "Arbeitsbesuche: :count",
                 "worker_devices": "Geräte der Ausführenden: :count",
+                "worker_balance_checkpoints": "Überstunden-Stichtage: :count",
                 "worker_leave_entitlements": "Urlaubsansprüche: :count",
                 "worker_passkey_credentials": "Passkeys der Ausführenden: :count",
                 "worker_weekday_minutes": "Wochenstunden pro Ausführendem: :count",

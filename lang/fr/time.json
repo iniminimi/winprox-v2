@@ -21,10 +21,40 @@
         "absence_requests": "Demandes"
     },
     "overtime": {
-        "subtitle": "Solde :year jusqu’à aujourd’hui. Les mois précédents de cette année comptent. Pas de salaire.",
+        "subtitle": "Solde jusqu'à aujourd'hui. Le solde continue après le changement d'année. Un point de référence (début, paiement ou correction) le fixe à un nouveau chiffre. Pas de paie.",
         "empty": "Aucun exécutant.",
         "worker": "Exécutant",
-        "total": "Total"
+        "total": "Total",
+        "carry": "Début",
+        "carry_help": "Solde au début de :year, ou le point de référence de cette année."
+    },
+    "balance": {
+        "column": "Point de référence",
+        "set": "Fixer un point",
+        "since": "Depuis le :date",
+        "title": "Solde d'heures supplémentaires de :name",
+        "help": "À partir de la date du point de référence, ce solde s'applique et WinProx continue à compter. Ce qui précède ne compte plus.",
+        "reason": "Motif",
+        "reasons": {
+            "start": "Début de l'enregistrement des heures",
+            "payout": "Paiement",
+            "correction": "Correction"
+        },
+        "date": "À partir du",
+        "date_help": "Le solde s'applique au début de ce jour. Payé fin janvier ? Choisissez le 1er février.",
+        "amount": "Solde",
+        "amount_help": "En heures, p. ex. 12:30, -3:15 ou 7,5. Généralement 0 après un paiement.",
+        "description": "Remarque",
+        "history": "Historique",
+        "history_empty": "Pas encore de points de référence. Le solde compte tout.",
+        "was": "le calcul donnait :amount",
+        "delete_confirm": "Supprimer ce point de référence ? Le solde compte alors à partir du point précédent.",
+        "errors": {
+            "amount": "Indiquez le solde en heures, p. ex. 12:30 ou -3,5.",
+            "start_exists": "Cet exécutant a déjà un début d'enregistrement. Supprimez-le d'abord ou choisissez la même date.",
+            "start_after_checkpoint": "Il existe déjà un point de référence avant cette date. Le début doit être le premier point.",
+            "before_start": "Choisissez une date après le début de l'enregistrement des heures."
+        }
     },
     "presence": {
         "title": "Présence",

@@ -21,10 +21,40 @@
         "absence_requests": "Solicitudes"
     },
     "overtime": {
-        "subtitle": "Saldo de :year hasta hoy. Los meses anteriores de este año cuentan. No es nómina.",
+        "subtitle": "Saldo hasta hoy. El saldo continúa tras el cambio de año. Un punto de control (inicio, pago o corrección) lo fija en una nueva cifra. No es nómina.",
         "empty": "No hay operarios.",
         "worker": "Operario",
-        "total": "Total"
+        "total": "Total",
+        "carry": "Inicio",
+        "carry_help": "Saldo al comienzo de :year, o el punto de control de este año."
+    },
+    "balance": {
+        "column": "Punto de control",
+        "set": "Fijar punto",
+        "since": "Desde :date",
+        "title": "Saldo de horas extra de :name",
+        "help": "Desde la fecha del punto de control rige este saldo y WinProx sigue contando. Lo anterior ya no cuenta.",
+        "reason": "Motivo",
+        "reasons": {
+            "start": "Inicio del registro horario",
+            "payout": "Pago",
+            "correction": "Corrección"
+        },
+        "date": "Desde",
+        "date_help": "El saldo rige al comienzo de este día. ¿Pagado a finales de enero? Elija el 1 de febrero.",
+        "amount": "Saldo",
+        "amount_help": "En horas, p. ej. 12:30, -3:15 o 7,5. Normalmente 0 tras un pago.",
+        "description": "Nota",
+        "history": "Historial",
+        "history_empty": "Aún no hay puntos de control. El saldo cuenta todo.",
+        "was": "el cálculo daba :amount",
+        "delete_confirm": "¿Eliminar este punto de control? El saldo seguirá contando desde el punto anterior.",
+        "errors": {
+            "amount": "Indique el saldo en horas, p. ej. 12:30 o -3,5.",
+            "start_exists": "Este trabajador ya tiene un inicio del registro horario. Elimínelo primero o elija la misma fecha.",
+            "start_after_checkpoint": "Ya hay un punto de control antes de esta fecha. El inicio debe ser el primer punto.",
+            "before_start": "Elija una fecha posterior al inicio del registro horario."
+        }
     },
     "presence": {
         "title": "Presencia",

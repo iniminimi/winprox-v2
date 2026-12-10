@@ -1752,7 +1752,11 @@
             "actions": [
                 {
                     "label": "Summe und pro Monat",
-                    "text": "Überstunden zeigt je Person das Saldo dieses Kalenderjahres bis heute. Die Summe steht neben dem Namen, danach die Monate. Frühere Monate dieses Jahres zählen mit. Am 1. Januar beginnt das Saldo neu. Die Zahl ist gearbeitete Zeit geschlossener Dienste minus veröffentlichter Dienstplan, minus Ausgleich der schon im Plan steht oder als Antrag offen ist. Ein ganzer Ausgleichstag folgt dem Wochenmuster oder der gewöhnlichen Verteilung des Vertrags. Kein Lohn. Ein Mitarbeitender mit ausgewählten Standorten sieht hier nur Ausführende dieser Standorte."
+                    "text": "Überstunden zeigt pro Person das Saldo bis heute. Die Summe steht neben dem Namen, danach das Anfangssaldo und die Monate dieses Jahres. <strong>Anfang</strong> ist das Saldo zu Beginn dieses Jahres oder der Stichtag, wenn er in dieses Jahr fällt. Das Saldo läuft über den Jahreswechsel weiter. Die Zahl ist die gearbeitete Zeit geschlossener Schichten minus veröffentlichter Dienstplan, minus Ausgleich, der schon im Plan steht oder als Antrag offen ist. Ein ganzer Ausgleichstag folgt dem Wochenmuster oder der üblichen Verteilung des Vertrags. Keine Lohnabrechnung. Ein Mitarbeiter mit gewählten Standorten sieht hier nur Personen dieser Standorte."
+                },
+                {
+                    "label": "Start, Auszahlung und Korrektur",
+                    "text": "Klicken Sie in der Spalte <strong>Stichtag</strong> auf die Schaltfläche einer Person. Wählen Sie einen Grund, ein Datum und das Saldo in Stunden (z. B. 12:30, -3:15 oder 7,5).<br>• <strong>Start der Zeiterfassung</strong>: der Tag, ab dem WinProx zählt, mit dem Saldo, das die Person vom Papier mitbringt. Was davor liegt, zählt nicht. Auch die Norm im Dienstplan zählt erst ab diesem Tag, sodass wer in der letzten Woche des Monats beginnt, kein Defizit bekommt.<br>• <strong>Auszahlung</strong>: setzt das Saldo auf den Rest, meist 0. Ende Januar ausgezahlt? Wählen Sie den 1. Februar.<br>• <strong>Korrektur</strong>: ein anderes Saldo ab diesem Tag.<br><br>Der Verlauf zeigt jeden Stichtag mit dem berechneten Wert und wer ihn gesetzt hat. Ein Stichtag kann gelöscht werden; das Saldo zählt dann ab dem vorherigen weiter."
                 },
                 {
                     "label": "Team und Clock Point",

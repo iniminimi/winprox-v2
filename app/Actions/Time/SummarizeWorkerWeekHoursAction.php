@@ -7,6 +7,7 @@ use App\Enums\ShiftTypeKind;
 use App\Models\PlannedShift;
 use App\Models\ShiftType;
 use App\Models\Worker;
+use App\Models\WorkerWeekdayMinute;
 use App\Models\WorkShift;
 use App\Support\Time\TimeModuleAccess;
 use Carbon\Carbon;
@@ -17,6 +18,8 @@ use Carbon\Carbon;
  */
 class SummarizeWorkerWeekHoursAction
 {
+    public function __construct(private ResolveWorkerRegistrationStartsAction $starts) {}
+
     /**
      * @param  list<int>  $workerIds
      * @return array<int, WorkerWeekHours>
@@ -55,6 +58,37 @@ class SummarizeWorkerWeekHoursAction
 
         if ($buckets === []) {
             return [];
+        }
+
+        // Start uurregistratie in of na deze week: alleen de dagen vanaf de start
+        // tellen in de weeknorm (weekregeling, anders de standaardverdeling).
+        $starts = array_filter(
+            $this->starts->handle($tenantId, array_keys($buckets)),
+            fn (string $start) => $start > $mondayDate,
+        );
+        if ($starts !== []) {
+            $patterns = [];
+            $patternRows = WorkerWeekdayMinute::query()
+                ->where('tenant_id', $tenantId)
+                ->whereIn('worker_id', array_keys($starts))
+                ->get(['worker_id', 'weekday', 'minutes']);
+            foreach ($patternRows as $row) {
+                $patterns[(int) $row->worker_id][(int) $row->weekday] = (int) $row->minutes;
+            }
+            foreach ($starts as $workerId => $start) {
+                if ($start > $sunday) {
+                    $buckets[$workerId]['contract'] = 0;
+
+                    continue;
+                }
+                $pattern = $patterns[$workerId] ?? Worker::defaultWeekPattern($buckets[$workerId]['contract']);
+                $firstWeekday = (int) Carbon::parse($start, $timezone)->dayOfWeekIso;
+                $minutes = 0;
+                for ($weekday = $firstWeekday; $weekday <= 7; $weekday++) {
+                    $minutes += (int) ($pattern[$weekday] ?? 0);
+                }
+                $buckets[$workerId]['contract'] = $minutes;
+            }
         }
 
         $ownedIds = array_keys($buckets);

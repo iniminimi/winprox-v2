@@ -21,10 +21,40 @@
         "absence_requests": "Richieste"
     },
     "overtime": {
-        "subtitle": "Saldo :year fino a oggi. I mesi precedenti di quest’anno contano. Non è paga.",
+        "subtitle": "Saldo fino a oggi. Il saldo prosegue oltre il cambio d'anno. Un punto di riferimento (inizio, pagamento o correzione) lo porta a un nuovo valore. Non è una busta paga.",
         "empty": "Nessun operatore.",
         "worker": "Operatore",
-        "total": "Totale"
+        "total": "Totale",
+        "carry": "Inizio",
+        "carry_help": "Saldo all'inizio del :year, o il punto di riferimento di quest'anno."
+    },
+    "balance": {
+        "column": "Punto di riferimento",
+        "set": "Imposta punto",
+        "since": "Dal :date",
+        "title": "Saldo straordinari di :name",
+        "help": "Dalla data del punto di riferimento vale questo saldo e WinProx continua a contare. Ciò che precede non conta più.",
+        "reason": "Motivo",
+        "reasons": {
+            "start": "Inizio registrazione ore",
+            "payout": "Pagamento",
+            "correction": "Correzione"
+        },
+        "date": "Dal",
+        "date_help": "Il saldo vale all'inizio di questo giorno. Pagato a fine gennaio? Scegli il 1° febbraio.",
+        "amount": "Saldo",
+        "amount_help": "In ore, ad es. 12:30, -3:15 o 7,5. Di solito 0 dopo un pagamento.",
+        "description": "Nota",
+        "history": "Cronologia",
+        "history_empty": "Nessun punto di riferimento. Il saldo conta tutto.",
+        "was": "il calcolo dava :amount",
+        "delete_confirm": "Eliminare questo punto di riferimento? Il saldo riprende dal punto precedente.",
+        "errors": {
+            "amount": "Inserisci il saldo in ore, ad es. 12:30 o -3,5.",
+            "start_exists": "Questo operatore ha già un inizio registrazione. Eliminalo prima o scegli la stessa data.",
+            "start_after_checkpoint": "Esiste già un punto di riferimento prima di questa data. L'inizio deve essere il primo punto.",
+            "before_start": "Scegli una data successiva all'inizio della registrazione ore."
+        }
     },
     "presence": {
         "title": "Presenza",

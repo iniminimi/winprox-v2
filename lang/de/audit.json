@@ -167,6 +167,8 @@
         "time.schedule.copied": "Dienstplanwoche kopiert",
         "time.schedule.published": "Dienstplan veröffentlicht",
         "time.shift_type.saved": "Schichttyp gespeichert",
+        "time.balance_checkpoint.saved": "Überstunden-Stichtag gespeichert",
+        "time.balance_checkpoint.deleted": "Überstunden-Stichtag gelöscht",
         "time.visit.started": "Arbeitsbesuch gestartet",
         "time.visit.ended": "Arbeitsbesuch beendet",
         "time.absence.requested": "Urlaubs- oder Ausgleichsantrag gestellt",

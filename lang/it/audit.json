@@ -167,6 +167,8 @@
         "time.schedule.copied": "Settimana turni copiata",
         "time.schedule.published": "Turni pubblicati",
         "time.shift_type.saved": "Tipo di turno salvato",
+        "time.balance_checkpoint.saved": "Punto di riferimento straordinari salvato",
+        "time.balance_checkpoint.deleted": "Punto di riferimento straordinari eliminato",
         "time.visit.started": "Visita di lavoro avviata",
         "time.visit.ended": "Visita di lavoro terminata",
         "time.absence.requested": "Richiesta di ferie o recupero inviata",

@@ -23,6 +23,7 @@ use App\Http\Controllers\Api\V1\UnitCheckController;
 use App\Http\Controllers\Api\V1\UnitController;
 use App\Http\Controllers\Api\V1\UnitGpsReportController;
 use App\Http\Controllers\Api\V1\UnitMeasurementController;
+use App\Http\Controllers\Api\V1\WorkerBalanceCheckpointController;
 use App\Http\Controllers\Api\V1\WorkerController;
 use App\Http\Controllers\Api\V1\WorkShiftController;
 use App\Http\Middleware\CheckTokenAbilities;
@@ -172,6 +173,10 @@ Route::prefix('v1')->group(function () {
         Route::get('time/schedule/fill-candidates', [TimeScheduleController::class, 'fillCandidates'])
             ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
             ->name('api.v1.time.schedule.fill-candidates');
+        Route::get('time/workers/{worker}/balance-checkpoints', [WorkerBalanceCheckpointController::class, 'index'])
+            ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
+            ->whereNumber('worker')
+            ->name('api.v1.time.workers.balance-checkpoints.index');
         Route::get('time/shift-types', [TimeScheduleController::class, 'types'])
             ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
             ->name('api.v1.time.shift-types.index');
@@ -252,6 +257,14 @@ Route::prefix('v1')->group(function () {
             Route::post('time/schedule/copy', [TimeScheduleController::class, 'copy'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->name('api.v1.time.schedule.copy');
+            Route::post('time/workers/{worker}/balance-checkpoints', [WorkerBalanceCheckpointController::class, 'store'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->whereNumber('worker')
+                ->name('api.v1.time.workers.balance-checkpoints.store');
+            Route::delete('time/balance-checkpoints/{checkpoint}', [WorkerBalanceCheckpointController::class, 'destroy'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->whereNumber('checkpoint')
+                ->name('api.v1.time.balance-checkpoints.destroy');
             Route::post('time/schedule/fill', [TimeScheduleController::class, 'fill'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->name('api.v1.time.schedule.fill');

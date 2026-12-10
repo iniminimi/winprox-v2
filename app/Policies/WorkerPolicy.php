@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\User;
 use App\Models\Worker;
 use App\Support\Platform\SuperuserTenantAccess;
+use App\Support\Time\TimeModuleAccess;
 
 class WorkerPolicy
 {
@@ -23,6 +24,16 @@ class WorkerPolicy
     {
         return $this->view($user, $worker)
             && ($user->isAdmin() || $user->isEmployee());
+    }
+
+    /**
+     * Ijkpunten van het overurensaldo (start uurregistratie, uitbetaling,
+     * correctie): beheerder of medewerker die de uitvoerder ziet, met uurrooster.
+     */
+    public function manageBalance(User $user, Worker $worker): bool
+    {
+        return TimeModuleAccess::rosterEnabledForTenantId((int) $worker->tenant_id)
+            && $this->update($user, $worker);
     }
 
     /**

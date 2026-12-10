@@ -21,10 +21,40 @@
         "absence_requests": "Anträge"
     },
     "overtime": {
-        "subtitle": "Saldo :year bis heute. Frühere Monate dieses Jahres zählen mit. Kein Lohn.",
+        "subtitle": "Saldo bis heute. Das Saldo läuft über den Jahreswechsel weiter. Ein Stichtag (Start, Auszahlung oder Korrektur) setzt es auf einen neuen Wert. Keine Lohnabrechnung.",
         "empty": "Keine Ausführenden.",
         "worker": "Ausführende",
-        "total": "Summe"
+        "total": "Summe",
+        "carry": "Anfang",
+        "carry_help": "Saldo zu Beginn von :year oder der Stichtag dieses Jahres."
+    },
+    "balance": {
+        "column": "Stichtag",
+        "set": "Stichtag setzen",
+        "since": "Seit :date",
+        "title": "Überstundensaldo von :name",
+        "help": "Ab dem Datum des Stichtags gilt dieses Saldo und WinProx zählt weiter. Was davor liegt, zählt nicht mehr.",
+        "reason": "Grund",
+        "reasons": {
+            "start": "Start der Zeiterfassung",
+            "payout": "Auszahlung",
+            "correction": "Korrektur"
+        },
+        "date": "Ab",
+        "date_help": "Das Saldo gilt zu Beginn dieses Tages. Ende Januar ausgezahlt? Wählen Sie den 1. Februar.",
+        "amount": "Saldo",
+        "amount_help": "In Stunden, z. B. 12:30, -3:15 oder 7,5. Nach einer Auszahlung meist 0.",
+        "description": "Bemerkung",
+        "history": "Verlauf",
+        "history_empty": "Noch keine Stichtage. Das Saldo zählt alles.",
+        "was": "berechnet waren :amount",
+        "delete_confirm": "Diesen Stichtag löschen? Das Saldo zählt dann ab dem vorherigen Stichtag weiter.",
+        "errors": {
+            "amount": "Geben Sie das Saldo in Stunden ein, z. B. 12:30 oder -3,5.",
+            "start_exists": "Diese Person hat bereits einen Start der Zeiterfassung. Löschen Sie ihn zuerst oder wählen Sie dasselbe Datum.",
+            "start_after_checkpoint": "Vor diesem Datum gibt es bereits einen Stichtag. Der Start muss der erste Stichtag sein.",
+            "before_start": "Wählen Sie ein Datum nach dem Start der Zeiterfassung."
+        }
     },
     "presence": {
         "title": "Anwesenheit",

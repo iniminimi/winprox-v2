@@ -207,6 +207,7 @@
                 "work_shift_task_logs": "Taaklogs bij diensten: :count",
                 "work_visits": "Werkbezoeken: :count",
                 "worker_devices": "Toestellen van uitvoerders: :count",
+                "worker_balance_checkpoints": "Ijkpunten overuren: :count",
                 "worker_leave_entitlements": "Verlofrechten: :count",
                 "worker_passkey_credentials": "Passkeys van uitvoerders: :count",
                 "worker_weekday_minutes": "Weekuren per uitvoerder: :count",

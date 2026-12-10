@@ -207,6 +207,7 @@
                 "work_shift_task_logs": "Registri attività dei turni: :count",
                 "work_visits": "Visite di lavoro: :count",
                 "worker_devices": "Dispositivi degli esecutori: :count",
+                "worker_balance_checkpoints": "Punti di riferimento straordinari: :count",
                 "worker_leave_entitlements": "Diritti alle ferie: :count",
                 "worker_passkey_credentials": "Passkey degli esecutori: :count",
                 "worker_weekday_minutes": "Ore settimanali per esecutore: :count",

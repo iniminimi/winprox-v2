@@ -74,4 +74,9 @@ The server first locks a match when a block matches exactly one shift and that s
 
 Shift types: `GET/POST /time/shift-types`, `PATCH /time/shift-types/{id}`, `POST /time/shift-types/{id}/active`. The body may include `is_replacement_pool`. Omitting it on update keeps the stored value. A sick type is never in the pool. A work type may also send six glide times (`glide_in_start`, `glide_in_end`, `glide_break_start`, `glide_break_end`, `glide_out_start`, `glide_out_end`), all set or all empty. Omitting them on update keeps the stored windows. The windows do not change planned minutes or clock punches. Webhook `time.shift_type.saved` includes the same fields.
 
-Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`.
+Overtime checkpoints (start of time registration with an opening balance, payout, correction):
+`GET /time/workers/{id}/balance-checkpoints` returns `balance_minutes` (balance today) and `checkpoints` (newest first).
+`POST /time/workers/{id}/balance-checkpoints` with `date` (Y-m-d), `reason` (`start`, `payout`, `correction`), `balance_minutes` (may be negative) and optional `description`. The balance applies from the start of that day and counting continues from there; earlier days no longer count. One checkpoint per day (posting again updates it), one `start` per worker, and no other checkpoint on or before the start (422). A payout or correction returns `calculated_minutes`, the balance just before it.
+`DELETE /time/balance-checkpoints/{id}`. Admin or employee who can see the worker; roster module required.
+
+Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`, `time.balance_checkpoint.saved`, `time.balance_checkpoint.deleted`.

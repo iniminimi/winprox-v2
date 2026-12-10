@@ -74,6 +74,7 @@ final class CollectTenantPurgeCountsAction
         'work_breaks',
         'work_shift_task_logs',
         'work_visits',
+        'worker_balance_checkpoints',
         'worker_devices',
         'worker_leave_entitlements',
         'worker_passkey_credentials',

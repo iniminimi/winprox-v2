@@ -167,6 +167,8 @@
         "time.schedule.copied": "Semana de horario copiada",
         "time.schedule.published": "Horario publicado",
         "time.shift_type.saved": "Tipo de turno guardado",
+        "time.balance_checkpoint.saved": "Punto de control de horas extra guardado",
+        "time.balance_checkpoint.deleted": "Punto de control de horas extra eliminado",
         "time.visit.started": "Visita de trabajo iniciada",
         "time.visit.ended": "Visita de trabajo finalizada",
         "time.absence.requested": "Solicitud de permiso o compensación enviada",

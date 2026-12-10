@@ -207,6 +207,7 @@
                 "work_shift_task_logs": "Shift task logs: :count",
                 "work_visits": "Work visits: :count",
                 "worker_devices": "Worker devices: :count",
+                "worker_balance_checkpoints": "Overtime checkpoints: :count",
                 "worker_leave_entitlements": "Leave entitlements: :count",
                 "worker_passkey_credentials": "Worker passkeys: :count",
                 "worker_weekday_minutes": "Weekly hours per worker: :count",

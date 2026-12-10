@@ -167,6 +167,8 @@
         "time.schedule.copied": "Uurrooster-week gekopieerd",
         "time.schedule.published": "Uurrooster gepubliceerd",
         "time.shift_type.saved": "Shifttype opgeslagen",
+        "time.balance_checkpoint.saved": "Ijkpunt overuren opgeslagen",
+        "time.balance_checkpoint.deleted": "Ijkpunt overuren gewist",
         "time.visit.started": "Werkbezoek gestart",
         "time.visit.ended": "Werkbezoek beëindigd",
         "time.absence.requested": "Verlof- of recupaanvraag ingediend",

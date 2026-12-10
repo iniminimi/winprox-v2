@@ -37,6 +37,8 @@ class WebhookEndpoint extends Model
         'time.schedule.copied',
         'time.schedule.published',
         'time.shift_type.saved',
+        'time.balance_checkpoint.saved',
+        'time.balance_checkpoint.deleted',
         'time.absence.requested',
         'time.absence.cancelled',
         'time.absence.approved',
