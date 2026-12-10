@@ -37,7 +37,8 @@ it('toont de versiegeschiedenis nieuwste dag eerst en haalt de kaart weg', funct
         ->test(WhatsNew::class)
         ->assertSee(__('whats_new.title'), false)
         ->assertSee('video/assistant_new.mp4', false)
-        ->assertSee('Op het uurrooster staat het roostericoon bij de titel.', false)
+        ->assertSee('Op de computer kun je elk venster verslepen aan zijn titelbalk', false)
+        ->assertDontSee('Op het uurrooster staat het roostericoon bij de titel.', false)
         ->assertDontSee('Je kunt het beheer op de computer als eigen venster zetten', false);
 
     $user->refresh();
