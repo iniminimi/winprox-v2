@@ -139,6 +139,8 @@ final class ListLocationStaffingShortfallsAction
                     if ($actual < $required) {
                         $shortfalls[] = [
                             'date' => $date,
+                            'location_id' => (int) $locationId,
+                            'shift_type_id' => (int) $typeId,
                             'location' => (string) $names[$locationId]->name,
                             'code' => (string) $activeTypes[$typeId]->code,
                             'label' => (string) ($activeTypes[$typeId]->label ?? ''),
@@ -172,6 +174,8 @@ final class ListLocationStaffingShortfallsAction
         $byDate = [];
         foreach ($shortfalls as $item) {
             $byDate[$item['date']][] = [
+                'location_id' => $item['location_id'],
+                'shift_type_id' => $item['shift_type_id'],
                 'location' => $item['location'],
                 'code' => $item['code'],
                 'label' => $item['label'],

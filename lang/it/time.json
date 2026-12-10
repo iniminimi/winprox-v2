@@ -1162,7 +1162,29 @@
             "other": "Altra assenza richiesta (in attesa)",
             "sick": "Malattia richiesta (in attesa di approvazione)"
         },
-        "replaced_absence_origin_heading": "Era pianificato :"
+        "replaced_absence_origin_heading": "Era pianificato :",
+        "fill": {
+            "title": "Carenza il :date",
+            "hint": "Scegli una carenza e clicca su un nome. Il turno viene aggiunto come bozza; pubblica come sempre.",
+            "gap_line": ":code: :actual su :required",
+            "fill": "Completa",
+            "candidates": "Chi può venire?",
+            "choose": "Pianifica",
+            "remaining": "ancora :hours h questa settimana",
+            "over": ":hours h in più questa settimana",
+            "none_left": "Non ci sono più carenze in questo giorno.",
+            "tip_click": "Clicca per completare.",
+            "reasons": {
+                "locked": "Questo giorno è nel passato.",
+                "unavailable": "Questa sede o turno non è più disponibile.",
+                "nobody_allowed": "Nessuno di questo turno può lavorare in questa sede.",
+                "nobody_free": "Nessuno di questo turno è libero in questo giorno.",
+                "no_group": "Questa sede non ha un gruppo di turno in cui il turno conterebbe."
+            },
+            "errors": {
+                "not_available": "Questa persona non è più libera. L'elenco è stato aggiornato."
+            }
+        }
     },
     "shift_types": {
         "title": "Tipi di turno",

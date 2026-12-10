@@ -769,6 +769,88 @@
         </x-wp-modal>
     @endif
 
+    @if ($showStaffingModal)
+        <x-wp-modal closeMethod="closeStaffingModal" aria-labelledby="roster-staffing-title">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+                <div class="wp-modal-head">
+                    <h2 id="roster-staffing-title" class="wp-section-title">
+                        {{ __('time.schedule.fill.title', ['date' => \Carbon\Carbon::parse($staffingDate)->translatedFormat('l j F')]) }}
+                    </h2>
+                    <x-wp-modal-close wire:click="closeStaffingModal" />
+                </div>
+
+                @if ($staffingError !== '')
+                    <p class="wp-flash wp-flash--danger">{{ $staffingError }}</p>
+                @endif
+
+                @if ($staffingGaps === [])
+                    <p class="wp-flash wp-flash--success">{{ __('time.schedule.fill.none_left') }}</p>
+                @else
+                    <p class="wp-muted">{{ __('time.schedule.fill.hint') }}</p>
+                    <ul class="wp-stack" role="list" data-wp-staffing-gaps>
+                        @foreach ($staffingGaps as $gap)
+                            @php $active = $staffingLocationId === $gap['location_id'] && $staffingTypeId === $gap['shift_type_id']; @endphp
+                            <li class="wp-cluster" wire:key="staffing-gap-{{ $gap['location_id'] }}-{{ $gap['shift_type_id'] }}">
+                                <span>
+                                    <strong>{{ $gap['location'] }}</strong> ·
+                                    {{ __('time.schedule.fill.gap_line', [
+                                        'code' => $gap['code'],
+                                        'actual' => $gap['actual'],
+                                        'required' => $gap['required'],
+                                    ]) }}
+                                </span>
+                                <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $active, 'btn--ghost' => ! $active])
+                                    wire:click="selectStaffingGap({{ $gap['location_id'] }}, {{ $gap['shift_type_id'] }})">
+                                    {{ __('time.schedule.fill.fill') }}
+                                </button>
+                            </li>
+                        @endforeach
+                    </ul>
+
+                    @if ($staffingLocationId !== null)
+                        <h3 class="wp-label">{{ __('time.schedule.fill.candidates') }}</h3>
+                        @if ($staffingCandidates === [])
+                            <p class="wp-muted">{{ $staffingReason }}</p>
+                        @else
+                            <ul class="wp-stack" role="list" data-wp-staffing-candidates>
+                                @foreach ($staffingCandidates as $candidate)
+                                    @php
+                                        $minutes = (int) $candidate['remaining_minutes'];
+                                        $hours = sprintf('%d:%02d', intdiv(abs($minutes), 60), abs($minutes) % 60);
+                                    @endphp
+                                    <li class="wp-cluster" wire:key="staffing-candidate-{{ $candidate['worker_id'] }}">
+                                        <span>
+                                            <strong>{{ $candidate['name'] }}</strong>
+                                            @if ($candidate['unit_code'])
+                                                <span class="wp-pill">{{ $candidate['unit_code'] }}</span>
+                                            @endif
+                                            <span class="wp-muted">
+                                                {{ $minutes >= 0
+                                                    ? __('time.schedule.fill.remaining', ['hours' => $hours])
+                                                    : __('time.schedule.fill.over', ['hours' => $hours]) }}
+                                            </span>
+                                        </span>
+                                        <button type="button" class="btn btn--ghost btn--sm"
+                                            wire:click="fillStaffingGap({{ $candidate['worker_id'] }})"
+                                            wire:loading.attr="disabled">
+                                            {{ __('time.schedule.fill.choose') }}
+                                        </button>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    @endif
+                @endif
+
+                <div class="wp-modal-foot">
+                    <button type="button" class="btn btn--primary" wire:click="closeStaffingModal">
+                        {{ __('common.button.close') }}
+                    </button>
+                </div>
+            </div>
+        </x-wp-modal>
+    @endif
+
     @if ($showCopyModal)
         <x-wp-modal closeMethod="closeCopyModal" aria-labelledby="roster-copy-title">
             <div class="wp-card wp-card-pad wp-stack wp-modal-card">

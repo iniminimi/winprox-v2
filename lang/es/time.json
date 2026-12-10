@@ -1162,7 +1162,29 @@
             "other": "Otra ausencia solicitada (pendiente)",
             "sick": "Baja solicitada (pendiente de aprobación)"
         },
-        "replaced_absence_origin_heading": "Estaba planificado :"
+        "replaced_absence_origin_heading": "Estaba planificado :",
+        "fill": {
+            "title": "Falta personal el :date",
+            "hint": "Elija una falta y haga clic en un nombre. El turno se añade al cuadrante como borrador; publique como siempre.",
+            "gap_line": ":code: :actual de :required",
+            "fill": "Completar",
+            "candidates": "¿Quién puede venir?",
+            "choose": "Planificar",
+            "remaining": "quedan :hours h esta semana",
+            "over": ":hours h de más esta semana",
+            "none_left": "Ya no falta personal este día.",
+            "tip_click": "Haga clic para completar.",
+            "reasons": {
+                "locked": "Este día ya ha pasado.",
+                "unavailable": "Esta ubicación o turno ya no está disponible.",
+                "nobody_allowed": "Nadie de este cuadrante puede trabajar en esta ubicación.",
+                "nobody_free": "Nadie de este cuadrante está libre este día.",
+                "no_group": "Esta ubicación no tiene un grupo de cuadrante en el que el turno contaría."
+            },
+            "errors": {
+                "not_available": "Esta persona ya no está libre. La lista se ha actualizado."
+            }
+        }
     },
     "shift_types": {
         "title": "Tipos de turno",

@@ -1162,7 +1162,29 @@
             "other": "Andere aangevraagd (wacht op goedkeuring)",
             "sick": "Ziekte aangevraagd (wacht op goedkeuring)"
         },
-        "replaced_absence_origin_heading": "Was gepland :"
+        "replaced_absence_origin_heading": "Was gepland :",
+        "fill": {
+            "title": "Tekort op :date",
+            "hint": "Kies een tekort en klik een naam aan. De dienst komt als concept in het rooster; publiceren doe je zoals altijd.",
+            "gap_line": ":code: :actual van :required",
+            "fill": "Aanvullen",
+            "candidates": "Wie kan er komen?",
+            "choose": "Inplannen",
+            "remaining": "nog :hours u deze week",
+            "over": ":hours u te veel deze week",
+            "none_left": "Er is geen tekort meer op deze dag.",
+            "tip_click": "Klik om aan te vullen.",
+            "reasons": {
+                "locked": "Deze dag ligt in het verleden.",
+                "unavailable": "Deze locatie of dienst is niet meer beschikbaar.",
+                "nobody_allowed": "Niemand in dit rooster mag op deze locatie werken.",
+                "nobody_free": "Niemand in dit rooster is vrij op deze dag.",
+                "no_group": "Deze locatie heeft geen roostergroep waarin de dienst zou meetellen."
+            },
+            "errors": {
+                "not_available": "Deze uitvoerder is niet meer vrij. De lijst is bijgewerkt."
+            }
+        }
     },
     "shift_types": {
         "title": "Shifttypes",

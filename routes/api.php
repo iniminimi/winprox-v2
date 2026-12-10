@@ -169,6 +169,9 @@ Route::prefix('v1')->group(function () {
         Route::get('time/schedule', [TimeScheduleController::class, 'show'])
             ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
             ->name('api.v1.time.schedule.show');
+        Route::get('time/schedule/fill-candidates', [TimeScheduleController::class, 'fillCandidates'])
+            ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
+            ->name('api.v1.time.schedule.fill-candidates');
         Route::get('time/shift-types', [TimeScheduleController::class, 'types'])
             ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
             ->name('api.v1.time.shift-types.index');
@@ -249,6 +252,9 @@ Route::prefix('v1')->group(function () {
             Route::post('time/schedule/copy', [TimeScheduleController::class, 'copy'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->name('api.v1.time.schedule.copy');
+            Route::post('time/schedule/fill', [TimeScheduleController::class, 'fill'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->name('api.v1.time.schedule.fill');
             Route::post('time/schedule/publish', [TimeScheduleController::class, 'publish'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->name('api.v1.time.schedule.publish');

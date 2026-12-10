@@ -8528,6 +8528,11 @@ a.wp-worker-hours-link:focus-visible {
     font-weight: 600;
 }
 
+/* Rode datum aanklikbaar: opent Aanvullen (RosterIndex::openStaffingDay). */
+.wp-roster-sheet .jss_worksheet > thead > tr > td.wp-roster-col--staffing-shortfall[data-wp-staffing-date] {
+    cursor: pointer;
+}
+
 /* Globale ballon (wp-tip.js): vervangt native title-tooltips app-breed én
    draagt de rooster-minimumbezetting-ballon via data-wp-staffing-tip. */
 .wp-tip {

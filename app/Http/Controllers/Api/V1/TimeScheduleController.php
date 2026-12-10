@@ -4,14 +4,17 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Time\CopyRosterWeeksAction;
 use App\Actions\Time\CopyWeekAction;
+use App\Actions\Time\FillStaffingGapAction;
 use App\Actions\Time\ListRosterWeekAction;
 use App\Actions\Time\ListShiftTypesAction;
 use App\Actions\Time\PublishWeekAction;
 use App\Actions\Time\SavePlannedShiftsAction;
 use App\Actions\Time\SaveShiftTypeAction;
 use App\Actions\Time\SetShiftTypeActiveAction;
+use App\Actions\Time\SuggestStaffingFillAction;
 use App\Data\Time\CopyRosterWeeksData;
 use App\Data\Time\CopyWeekData;
+use App\Data\Time\FillStaffingGapData;
 use App\Data\Time\PublishWeekData;
 use App\Data\Time\SavePlannedShiftsData;
 use App\Data\Time\SaveShiftTypeData;
@@ -19,6 +22,7 @@ use App\Enums\ShiftTypeColor;
 use App\Enums\ShiftTypeKind;
 use App\Exceptions\RosterValidationException;
 use App\Http\Requests\Time\CopyWeekRequest;
+use App\Http\Requests\Time\FillStaffingGapRequest;
 use App\Http\Requests\Time\PublishWeekRequest;
 use App\Http\Requests\Time\SavePlannedShiftsRequest;
 use App\Http\Requests\Time\SaveShiftTypeRequest;
@@ -28,6 +32,7 @@ use App\Models\Tenant;
 use App\Support\Tenancy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
 
 class TimeScheduleController extends Controller
@@ -136,6 +141,60 @@ class TimeScheduleController extends Controller
         }
 
         return $this->success(['count' => count($shifts)]);
+    }
+
+    /**
+     * Kandidaten om één tekort (datum × locatie × diensttype) aan te vullen.
+     */
+    public function fillCandidates(Request $request, SuggestStaffingFillAction $suggest): JsonResponse
+    {
+        $this->authorize('viewAny', PlannedShift::class);
+        $validated = Validator::make($request->query(), FillStaffingGapRequest::rulesFor())->validate();
+
+        $result = $suggest->handle(
+            Tenant::query()->findOrFail(Tenancy::id()),
+            $validated['date'],
+            (int) $validated['location_id'],
+            (int) $validated['shift_type_id'],
+            array_map('intval', $validated['worker_ids']),
+            $request->user()?->accessibleLocationIds(),
+        );
+
+        return $this->success([
+            'reason' => $result['reason']?->value,
+            'candidates' => $result['candidates'],
+        ]);
+    }
+
+    /**
+     * Vult één tekort aan met een gekozen uitvoerder (concept-dienst).
+     */
+    public function fill(FillStaffingGapRequest $request, FillStaffingGapAction $fill): JsonResponse
+    {
+        $this->authorize('update', PlannedShift::class);
+        $validated = $request->validated();
+        if (! isset($validated['worker_id'])) {
+            return response()->json(['message' => __('validation.required', ['attribute' => 'worker_id'])], 422);
+        }
+
+        try {
+            $shift = $fill->handle(
+                Tenant::query()->findOrFail(Tenancy::id()),
+                new FillStaffingGapData(
+                    $validated['date'],
+                    (int) $validated['location_id'],
+                    (int) $validated['shift_type_id'],
+                    (int) $validated['worker_id'],
+                    array_map('intval', $validated['worker_ids']),
+                ),
+                $request->user()?->id,
+                $request->user()?->accessibleLocationIds(),
+            );
+        } catch (RosterValidationException|InvalidArgumentException $e) {
+            return response()->json(['message' => __($e->getMessage())], 422);
+        }
+
+        return $this->success(['id' => (int) $shift->id]);
     }
 
     public function publish(PublishWeekRequest $request, PublishWeekAction $publish): JsonResponse

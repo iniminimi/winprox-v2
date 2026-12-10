@@ -457,9 +457,14 @@ function applyStaffingMarkers(worksheet, payload) {
             header.dataset.wpStaffingTip = JSON.stringify({
                 title: payload.staffing_shortfalls_title || '',
                 groups,
+                hint: payload.staffing_fill_hint || '',
             });
+            if (payload.staffing_fill_hint) {
+                header.dataset.wpStaffingDate = date;
+            }
         } else {
             delete header.dataset.wpStaffingTip;
+            delete header.dataset.wpStaffingDate;
         }
     });
 }
@@ -1729,6 +1734,17 @@ export function bind(root, wire) {
             }
             showError('');
             await wire.openDayEditor(rowDef.worker_id, date);
+            return;
+        }
+
+        const staffingHeader = event.target.closest('[data-wp-staffing-date]');
+        if (staffingHeader && typeof wire.openStaffingDay === 'function') {
+            if (dirty) {
+                showError(payload?.unsaved_message || '');
+                return;
+            }
+            showError('');
+            await wire.openStaffingDay(staffingHeader.dataset.wpStaffingDate);
             return;
         }
 

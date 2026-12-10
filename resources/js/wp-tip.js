@@ -68,6 +68,12 @@
             });
             nodes.push(loc, ul);
         });
+        if (data.hint) {
+            const hint = document.createElement('div');
+            hint.className = 'wp-tip__foot';
+            hint.textContent = data.hint;
+            nodes.push(hint);
+        }
         // Extra title op hetzelfde element (bv. feestdag-naam op de header)
         // wordt als muted voettekst toegevoegd.
         const extra = stashTitle(el);

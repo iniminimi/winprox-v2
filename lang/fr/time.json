@@ -1162,7 +1162,29 @@
             "other": "Autre absence demandée (en attente)",
             "sick": "Maladie demandée (en attente d’approbation)"
         },
-        "replaced_absence_origin_heading": "Était planifié :"
+        "replaced_absence_origin_heading": "Était planifié :",
+        "fill": {
+            "title": "Manque le :date",
+            "hint": "Choisissez un manque et cliquez sur un nom. Le service est ajouté au planning comme brouillon ; publiez comme d'habitude.",
+            "gap_line": ":code : :actual sur :required",
+            "fill": "Compléter",
+            "candidates": "Qui peut venir ?",
+            "choose": "Planifier",
+            "remaining": "encore :hours h cette semaine",
+            "over": ":hours h de trop cette semaine",
+            "none_left": "Il n'y a plus de manque ce jour-là.",
+            "tip_click": "Cliquez pour compléter.",
+            "reasons": {
+                "locked": "Ce jour est dans le passé.",
+                "unavailable": "Ce site ou ce service n'est plus disponible.",
+                "nobody_allowed": "Personne dans ce planning ne peut travailler sur ce site.",
+                "nobody_free": "Personne dans ce planning n'est libre ce jour-là.",
+                "no_group": "Ce site n'a pas de groupe de planning où le service serait compté."
+            },
+            "errors": {
+                "not_available": "Cet intervenant n'est plus libre. La liste a été mise à jour."
+            }
+        }
     },
     "shift_types": {
         "title": "Types de service",

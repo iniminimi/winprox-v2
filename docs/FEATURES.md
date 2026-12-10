@@ -1338,6 +1338,20 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   alleen met minstens één gekozen diensttype en een positief minimumaantal; lege
   invoerrijen tellen niet mee. Een lege bron kan ook server-side niet worden gekopieerd.
   De paginahulp beschrijft deze werkwijze.
+  **Aanvullen per rode dag:** wie het rooster mag bijwerken, klikt op een rode
+  dagheader (week en maand) en krijgt een popup met per locatie × diensttype het
+  tekort (`V2: 1 van 2`) en een knop **Aanvullen**. `SuggestStaffingFillAction` geeft
+  kandidaten uit de geladen teamscope: actief, `canClockAt(locatie)`, die dag nog
+  helemaal leeg, geen goedgekeurde of lopende afwezigheidsaanvraag en geen weekdag
+  met 0 minuten. Volgorde: vaste groep op de locatie, dan gekoppeld aan de locatie,
+  dan de rest; daarbinnen meeste resterende weekminuten (weekpatroon of contract min
+  geplande werkminuten, verlofdagen tellen niet als ruimte), dan naam. Geen kandidaat
+  → een reden (vergrendeld, niet beschikbaar, niemand mag hier, niemand vrij, geen
+  groep). **Inplannen** (`FillStaffingGapAction`) controleert opnieuw en maakt via
+  `SavePlannedDayAction` een concept-dienst in de vaste groep van de uitvoerder of
+  de eerste roostergroep van de locatie. Nooit automatisch, nooit blokkerend.
+  API: `GET /api/v1/time/schedule/fill-candidates` (`time:read`) en
+  `POST /api/v1/time/schedule/fill` (`time:write`).
   `ListLocationStaffingShortfallsAction` telt **tenant-breed** unieke
   uitvoerders (split-shifts = 1) per datum × locatie × actief werk-type
   (draft + published; afwezigheid nooit), enkel voor **zichtbare dagen ≥

@@ -1162,7 +1162,29 @@
             "other": "Sonstige Abwesenheit beantragt (wartet auf Freigabe)",
             "sick": "Krankheit beantragt (warten auf Genehmigung)"
         },
-        "replaced_absence_origin_heading": "War geplant :"
+        "replaced_absence_origin_heading": "War geplant :",
+        "fill": {
+            "title": "Unterbesetzung am :date",
+            "hint": "Wählen Sie eine Unterbesetzung und klicken Sie auf einen Namen. Der Dienst kommt als Entwurf in den Dienstplan; veröffentlichen wie gewohnt.",
+            "gap_line": ":code: :actual von :required",
+            "fill": "Auffüllen",
+            "candidates": "Wer kann kommen?",
+            "choose": "Einplanen",
+            "remaining": "noch :hours Std. diese Woche",
+            "over": ":hours Std. zu viel diese Woche",
+            "none_left": "An diesem Tag gibt es keine Unterbesetzung mehr.",
+            "tip_click": "Klicken zum Auffüllen.",
+            "reasons": {
+                "locked": "Dieser Tag liegt in der Vergangenheit.",
+                "unavailable": "Dieser Standort oder Dienst ist nicht mehr verfügbar.",
+                "nobody_allowed": "Niemand in diesem Dienstplan darf an diesem Standort arbeiten.",
+                "nobody_free": "Niemand in diesem Dienstplan ist an diesem Tag frei.",
+                "no_group": "Dieser Standort hat keine Dienstplangruppe, in der der Dienst zählen würde."
+            },
+            "errors": {
+                "not_available": "Diese Person ist nicht mehr frei. Die Liste wurde aktualisiert."
+            }
+        }
     },
     "shift_types": {
         "title": "Schichttypen",

@@ -4,6 +4,7 @@ namespace App\Livewire\Time;
 
 use App\Actions\Time\CopyRosterWeeksAction;
 use App\Actions\Time\CorrectPlannedShiftAction;
+use App\Actions\Time\FillStaffingGapAction;
 use App\Actions\Time\ListRosterCopySourceAbsencesAction;
 use App\Actions\Time\ListLocationStaffingShortfallsAction;
 use App\Actions\Time\ListRosterRestorePointsAction;
@@ -17,7 +18,9 @@ use App\Actions\Time\RestoreRosterPointAction;
 use App\Actions\Time\SavePlannedDayAction;
 use App\Actions\Time\SavePlannedShiftsAction;
 use App\Actions\Time\SuggestReplacementAction;
+use App\Actions\Time\SuggestStaffingFillAction;
 use App\Data\Time\CopyRosterWeeksData;
+use App\Data\Time\FillStaffingGapData;
 use App\Data\Time\PublishWeekData;
 use App\Data\Time\RosterRestoreAssessment;
 use App\Data\Time\RosterWeekSnapshot;
@@ -27,6 +30,7 @@ use App\Enums\PlannedShiftStatus;
 use App\Exceptions\RosterRestoreConflictException;
 use App\Exceptions\RosterValidationException;
 use App\Http\Requests\Time\CopyWeekRequest;
+use App\Http\Requests\Time\FillStaffingGapRequest;
 use App\Http\Requests\Time\PublishWeekRequest;
 use App\Http\Requests\Time\RestoreRosterPointRequest;
 use App\Http\Requests\Time\SavePlannedDayRequest;
@@ -168,6 +172,24 @@ class RosterIndex extends Component
     public array $copyReport = [];
 
     public string $copyError = '';
+
+    public bool $showStaffingModal = false;
+
+    public string $staffingDate = '';
+
+    /** @var list<array{location_id: int, shift_type_id: int, location: string, code: string, label: string, actual: int, required: int}> */
+    public array $staffingGaps = [];
+
+    public ?int $staffingLocationId = null;
+
+    public ?int $staffingTypeId = null;
+
+    /** @var list<array{worker_id: int, name: string, tier: int, unit_id: ?int, unit_code: ?string, remaining_minutes: int}> */
+    public array $staffingCandidates = [];
+
+    public string $staffingReason = '';
+
+    public string $staffingError = '';
 
     public bool $showRestoreModal = false;
 
@@ -737,6 +759,9 @@ class RosterIndex extends Component
             $this->locationFilter,
         );
         $array['staffing_shortfalls_title'] = __('time.schedule.staffing.title');
+        $array['staffing_fill_hint'] = auth()->user()?->can('update', PlannedShift::class)
+            ? __('time.schedule.fill.tip_click')
+            : '';
         $array['staffing_shortfalls'] = collect($shortfalls['by_date'] ?? [])
             ->map(fn (array $items) => collect($items)
                 ->groupBy('location')
@@ -863,6 +888,134 @@ class RosterIndex extends Component
             $this->copyCycleWeeks,
             array_map(fn ($worker) => (int) $worker['id'], $payload['workers']),
         );
+    }
+
+    /**
+     * Klik op een rode datum: de tekorten van die dag, elk met Aanvullen.
+     */
+    public function openStaffingDay(string $date): void
+    {
+        $this->authorize('update', PlannedShift::class);
+        if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            return;
+        }
+
+        $this->staffingDate = $date;
+        $this->staffingLocationId = null;
+        $this->staffingTypeId = null;
+        $this->staffingCandidates = [];
+        $this->staffingReason = '';
+        $this->staffingError = '';
+        $this->loadStaffingGaps();
+        $this->showStaffingModal = true;
+    }
+
+    public function selectStaffingGap(int $locationId, int $shiftTypeId): void
+    {
+        $this->authorize('update', PlannedShift::class);
+        $this->staffingLocationId = $locationId;
+        $this->staffingTypeId = $shiftTypeId;
+        $this->staffingError = '';
+        $this->loadStaffingCandidates();
+    }
+
+    public function fillStaffingGap(int $workerId, FillStaffingGapAction $fill): void
+    {
+        $this->authorize('update', PlannedShift::class);
+        if ($this->staffingLocationId === null || $this->staffingTypeId === null) {
+            return;
+        }
+
+        $input = [
+            'date' => $this->staffingDate,
+            'location_id' => $this->staffingLocationId,
+            'shift_type_id' => $this->staffingTypeId,
+            'worker_id' => $workerId,
+            'worker_ids' => $this->staffingScopeWorkerIds(),
+        ];
+
+        try {
+            Validator::make($input, FillStaffingGapRequest::rulesFor())->validate();
+            $fill->handle(
+                Tenant::query()->findOrFail(Tenancy::id()),
+                new FillStaffingGapData(
+                    $input['date'],
+                    $input['location_id'],
+                    $input['shift_type_id'],
+                    $workerId,
+                    $input['worker_ids'],
+                ),
+                auth()->id(),
+                auth()->user()?->accessibleLocationIds(),
+            );
+        } catch (ValidationException $e) {
+            $this->staffingError = (string) collect($e->errors())->flatten()->first();
+
+            return;
+        } catch (RosterValidationException|InvalidArgumentException $e) {
+            $this->staffingError = __($e->getMessage());
+            $this->loadStaffingCandidates();
+
+            return;
+        }
+
+        $this->staffingError = '';
+        $this->loadStaffingGaps();
+        $stillOpen = collect($this->staffingGaps)->contains(
+            fn (array $gap) => $gap['location_id'] === $this->staffingLocationId && $gap['shift_type_id'] === $this->staffingTypeId,
+        );
+        if ($stillOpen) {
+            $this->loadStaffingCandidates();
+        } else {
+            $this->staffingLocationId = null;
+            $this->staffingTypeId = null;
+            $this->staffingCandidates = [];
+            $this->staffingReason = '';
+        }
+        $this->dispatch('roster-week-changed');
+    }
+
+    public function closeStaffingModal(): void
+    {
+        $this->showStaffingModal = false;
+        $this->staffingGaps = [];
+        $this->staffingCandidates = [];
+        $this->staffingError = '';
+    }
+
+    private function loadStaffingGaps(): void
+    {
+        $result = app(ListLocationStaffingShortfallsAction::class)->handle(
+            (int) Tenancy::id(),
+            [$this->staffingDate],
+            auth()->user()?->accessibleLocationIds(),
+            $this->locationFilter,
+        );
+        $this->staffingGaps = array_values($result['by_date'][$this->staffingDate] ?? []);
+    }
+
+    private function loadStaffingCandidates(): void
+    {
+        $result = app(SuggestStaffingFillAction::class)->handle(
+            Tenant::query()->findOrFail(Tenancy::id()),
+            $this->staffingDate,
+            (int) $this->staffingLocationId,
+            (int) $this->staffingTypeId,
+            $this->staffingScopeWorkerIds(),
+            auth()->user()?->accessibleLocationIds(),
+        );
+        $this->staffingCandidates = $result['candidates'];
+        $this->staffingReason = $result['reason'] !== null ? __($result['reason']->translationKey()) : '';
+    }
+
+    /**
+     * @return list<int>
+     */
+    private function staffingScopeWorkerIds(): array
+    {
+        $payload = $this->payload(app(ListRosterWeekAction::class));
+
+        return array_map(fn ($worker) => (int) $worker['id'], $payload['workers']);
     }
 
     public function closeCopyModal(): void

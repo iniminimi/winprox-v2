@@ -1162,7 +1162,29 @@
             "other": "Other absence requested (awaiting approval)",
             "sick": "Sick leave requested (awaiting approval)"
         },
-        "replaced_absence_origin_heading": "Was planned :"
+        "replaced_absence_origin_heading": "Was planned :",
+        "fill": {
+            "title": "Shortfall on :date",
+            "hint": "Pick a shortfall and click a name. The shift is added to the roster as a draft; publish as usual.",
+            "gap_line": ":code: :actual of :required",
+            "fill": "Fill",
+            "candidates": "Who can come?",
+            "choose": "Schedule",
+            "remaining": ":hours h left this week",
+            "over": ":hours h over this week",
+            "none_left": "There is no shortfall left on this day.",
+            "tip_click": "Click to fill.",
+            "reasons": {
+                "locked": "This day is in the past.",
+                "unavailable": "This location or shift is no longer available.",
+                "nobody_allowed": "Nobody in this roster may work at this location.",
+                "nobody_free": "Nobody in this roster is free on this day.",
+                "no_group": "This location has no roster group in which the shift would count."
+            },
+            "errors": {
+                "not_available": "This worker is no longer free. The list has been updated."
+            }
+        }
     },
     "shift_types": {
         "title": "Shift types",
