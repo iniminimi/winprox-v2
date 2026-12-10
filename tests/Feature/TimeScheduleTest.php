@@ -2318,3 +2318,22 @@ it('verbergt en toont de statistiek-kolommen via de toggle', function () {
         ->set('showStats', true)
         ->assertViewHas('gridPayload', fn (array $payload) => count($payload['hours_columns'] ?? []) > 0);
 });
+
+it('toont in Dag bewerken meteen de uren van de gekozen code', function () {
+    $this->travelTo(Carbon::parse('2026-10-15 12:00:00'));
+    [$tenant, $admin, , $worker] = scheduleTenant();
+    $type = ShiftType::factory()->create([
+        'tenant_id' => $tenant->id,
+        'code' => 'NM1',
+        'start_time' => '11:30',
+        'end_time' => '18:00',
+        'break_minutes' => 30,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(RosterIndex::class)
+        ->call('openDayEditor', $worker->id, '2026-10-20')
+        ->set('dayEditorBlocks.0.shift_type_id', (string) $type->id)
+        ->assertSet('dayEditorBlocks.0.start_time', '11:30')
+        ->assertSet('dayEditorBlocks.0.end_time', '18:00');
+});

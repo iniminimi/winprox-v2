@@ -293,6 +293,31 @@ class RosterIndex extends Component
         $this->dayEditorError = '';
     }
 
+    /**
+     * Kiest de planner een code, dan tonen begin- en einduur meteen de uren
+     * van die code (opslaan gebruikt altijd de uren van de code).
+     */
+    public function updatedDayEditorBlocks(mixed $value, ?string $key = null): void
+    {
+        if ($key === null || ! str_ends_with($key, '.shift_type_id')) {
+            return;
+        }
+
+        $index = (int) strtok($key, '.');
+        if (! isset($this->dayEditorBlocks[$index])) {
+            return;
+        }
+
+        $type = collect($this->dayEditorContext['types'] ?? [])
+            ->firstWhere('id', (int) $value);
+        if ($type === null) {
+            return;
+        }
+
+        $this->dayEditorBlocks[$index]['start_time'] = $type['start'] ?? '';
+        $this->dayEditorBlocks[$index]['end_time'] = $type['end'] ?? '';
+    }
+
     public function addDayEditorBlock(): void
     {
         $this->dayEditorBlocks[] = $this->emptyDayEditorBlock();
