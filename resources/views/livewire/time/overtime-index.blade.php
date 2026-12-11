@@ -30,10 +30,12 @@
             </div>
             <div class="wp-filter-form__actions">
                 <button type="button" class="btn btn--primary btn--sm" wire:click="applyFilters">{{ __('time.filters.apply') }}</button>
-                <livewire:time.overtime-batch />
             </div>
         </div>
     </div>
+
+    {{-- Buiten de filterbalk: de filterstijlen mogen de velden van de popup niet raken. --}}
+    <livewire:time.overtime-batch />
 
     @if ($rows === [])
         <div class="wp-card wp-card-pad">
