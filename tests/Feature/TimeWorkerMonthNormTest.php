@@ -519,6 +519,8 @@ it('telt maandfeiten over de hele kalendermaand, ook als de norm ontbreekt', fun
         ->and($norm->status)->toBe(MonthNormStatus::Incomplete)
         ->and($norm->minutes)->toBe(monthNormExpected('2026-02-01', monthNormFiveDayPattern()));
 
+    // Vaste klok: een dag in het verleden is vergrendeld.
+    $this->travelTo(Carbon::parse('2026-12-10 10:00:00', 'Europe/Brussels'));
     $day = Carbon::parse('2026-12-10')->toDateString();
     app(SavePlannedDayAction::class)->handle(
         $tenant,
