@@ -273,6 +273,32 @@ it('toont QR-vernieuwen als dropdown in plaats van een tweede lijst', function (
     expect(substr_count($html, e(__('time.clock_points.qr.renew'))))->toBe(1);
 });
 
+it('toont naast de pil Scherm of het gekoppelde scherm online of offline is', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $online = ClockPoint::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Ingang A', 'sort_order' => 1]);
+    $offline = ClockPoint::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Ingang B', 'sort_order' => 2]);
+    $online->forceFill([
+        'display_id' => str_repeat('a', 24),
+        'display_secret' => 'secret-online',
+        'display_last_seen_at' => now()->subMinute(),
+    ])->save();
+    $offline->forceFill([
+        'display_id' => str_repeat('b', 24),
+        'display_secret' => 'secret-offline',
+        'display_last_seen_at' => now()->subMinutes(10),
+    ])->save();
+
+    expect($online->refresh()->isDisplayOnline())->toBeTrue()
+        ->and($offline->refresh()->isDisplayOnline())->toBeFalse();
+
+    $html = Livewire::actingAs($admin)
+        ->test(ClockPointsIndex::class)
+        ->html();
+
+    expect(substr_count($html, e(__('time.clock_displays.status.online'))))->toBe(1)
+        ->and(substr_count($html, e(__('time.clock_displays.status.offline'))))->toBe(1);
+});
+
 it('toont afwezige werknemers in uitgeklapt team met status alle', function () {
     [$tenant, $admin] = timeTenantWithAdmin();
     $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Techniek']);

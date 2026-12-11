@@ -372,6 +372,10 @@
     "clock_displays": {
         "button": "Écran",
         "pill": "Écran",
+        "status": {
+            "online": "En ligne",
+            "offline": "Hors ligne"
+        },
         "title": "Réglages de l’écran — :name",
         "nav_label": "Navigation des écrans",
         "subtitle": "Heures, son, écran de veille et le QR de ce point de badgeage. Le QR change toutes les 30 secondes.",

@@ -372,6 +372,10 @@
     "clock_displays": {
         "button": "Display",
         "pill": "Display",
+        "status": {
+            "online": "Online",
+            "offline": "Offline"
+        },
         "title": "Screen settings — :name",
         "nav_label": "Screen navigation",
         "subtitle": "Hours, sound, screensaver and the QR for this clock point. The QR changes every 30 seconds.",

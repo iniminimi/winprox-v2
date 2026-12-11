@@ -372,6 +372,10 @@
     "clock_displays": {
         "button": "Schermo",
         "pill": "Schermo",
+        "status": {
+            "online": "Online",
+            "offline": "Offline"
+        },
         "title": "Impostazioni dello schermo — :name",
         "nav_label": "Navigazione schermi",
         "subtitle": "Orari, suono, salvaschermo e il QR di questo punto. Il QR cambia ogni 30 secondi.",

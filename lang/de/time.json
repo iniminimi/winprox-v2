@@ -372,6 +372,10 @@
     "clock_displays": {
         "button": "Display",
         "pill": "Display",
+        "status": {
+            "online": "Online",
+            "offline": "Offline"
+        },
         "title": "Display-Einstellungen — :name",
         "nav_label": "Bildschirmnavigation",
         "subtitle": "Zeiten, Ton, Bildschirmschoner und der QR dieses Stempelpunkts. Der QR wechselt alle 30 Sekunden.",

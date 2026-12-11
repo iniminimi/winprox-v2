@@ -58,6 +58,9 @@ return [
     /** Max. nieuwe pending claims per Clock Point per uur (defence-in-depth). */
     'display_claims_per_hour' => (int) env('TIME_DISPLAY_CLAIMS_PER_HOUR', 5),
 
+    /** Beheer toont een gekoppeld scherm als online zolang de laatste ping jonger is dan dit (minuten). */
+    'display_online_minutes' => max(1, (int) env('TIME_DISPLAY_ONLINE_MINUTES', 3)),
+
     /** Scherm toont "synchronisatie nodig"-waarschuwing na zoveel uur offline. */
     'display_offline_warn_hours' => (int) env('TIME_DISPLAY_OFFLINE_WARN_HOURS', 24),
 

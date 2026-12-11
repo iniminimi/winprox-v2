@@ -372,6 +372,10 @@
     "clock_displays": {
         "button": "Scherm",
         "pill": "Scherm",
+        "status": {
+            "online": "Online",
+            "offline": "Offline"
+        },
         "title": "Scherminstellingen — :name",
         "nav_label": "Schermnavigatie",
         "subtitle": "Uren, geluid, screensaver en de QR van dit Clock Point. De QR wisselt elke 30 seconden.",

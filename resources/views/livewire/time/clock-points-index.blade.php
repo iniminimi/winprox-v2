@@ -107,6 +107,9 @@
                             @endif
                             @if (! ($checkmateMode ?? false) && $clockPoint->hasLinkedDisplay())
                                 <span class="wp-pill wp-pill--done" title="{{ __('time.clock_displays.linked.active') }}">{{ __('time.clock_displays.pill') }}</span>
+                                <span class="wp-pill {{ $clockPoint->isDisplayOnline() ? 'wp-pill--done' : 'wp-pill--closed' }}" title="{{ __('time.clock_displays.linked.last_seen') }}: {{ $clockPoint->display_last_seen_at?->diffForHumans() ?? __('time.clock_displays.linked.last_seen_never') }}">
+                                    {{ $clockPoint->isDisplayOnline() ? __('time.clock_displays.status.online') : __('time.clock_displays.status.offline') }}
+                                </span>
                             @endif
                         </div>
                         @if ($clockPoint->location)

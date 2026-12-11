@@ -372,6 +372,10 @@
     "clock_displays": {
         "button": "Pantalla",
         "pill": "Pantalla",
+        "status": {
+            "online": "En línea",
+            "offline": "Sin conexión"
+        },
         "title": "Ajustes de la pantalla — :name",
         "nav_label": "Navegación de pantallas",
         "subtitle": "Horas, sonido, salvapantallas y el QR de este punto de fichaje. El QR cambia cada 30 segundos.",

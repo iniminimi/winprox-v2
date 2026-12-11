@@ -141,6 +141,19 @@ class ClockPoint extends Model
         return $this->display_id !== null && $this->display_secret !== null;
     }
 
+    /**
+     * Een gekoppeld scherm pingt ongeveer elke minuut; zonder ping binnen
+     * `time.display_online_minutes` geldt het als offline.
+     */
+    public function isDisplayOnline(): bool
+    {
+        return $this->hasLinkedDisplay()
+            && $this->display_last_seen_at !== null
+            && $this->display_last_seen_at->greaterThanOrEqualTo(
+                now()->subMinutes((int) config('time.display_online_minutes')),
+            );
+    }
+
     public function matchesDisplayToken(?string $plain): bool
     {
         if (! is_string($plain) || $plain === '' || $this->display_token_hash === null) {
