@@ -942,7 +942,8 @@
                 "end_time": "fin",
                 "break_minutes": "pause",
                 "description": "note",
-                "status": "statut"
+                "status": "statut",
+                "payroll_code_id": "code de paie"
             },
             "block": {
                 "locked_day": ":date est verrouillé.",
@@ -1354,7 +1355,9 @@
             "other_single_day": "Ce type ne peut être demandé que pour un seul jour.",
             "photos_max": "4 photos au maximum.",
             "photos_image": "Uniquement des photos.",
-            "photos_size": "Une photo est trop grande."
+            "photos_size": "Une photo est trop grande.",
+            "payroll_code_required": "Choisissez un code de paie pour cette absence.",
+            "payroll_code_invalid": "Ce code de paie ne correspond pas à ce type d’absence ou n’est pas actif."
         },
         "photos_kept": "Les photos d'une demande restent 6 mois avec la demande. Ensuite elles restent un mois en bas de la page Abonnement.",
         "photos_expiring_note": "Ces photos quittent la demande dans un mois. Ensuite elles restent un mois en bas de la page Abonnement.",
@@ -1496,7 +1499,20 @@
             "code_taken": "Ce code existe déjà.",
             "code_in_use": "Ce code est déjà utilisé et ne peut plus changer. Créez un nouveau code et désactivez celui-ci.",
             "kind_in_use": "Le type ne peut plus changer : le code est utilisé ou sert de code par défaut d'un type de service.",
-            "default_kind_mismatch": "Choisissez un code de paie actif du même type que le type de service."
+            "default_kind_mismatch": "Choisissez un code de paie actif du même type que le type de service.",
+            "code_kind_mismatch": "Choisissez un code de paie actif du même genre que le type."
+        },
+        "picker_label": "Code de paie",
+        "decide_no_codes": "Il n’y a pas encore de codes de paie actifs du genre :kind. Créez-les sous",
+        "decide_required_hint": "Un code de paie est obligatoire pour approuver.",
+        "missing": {
+            "title": "Code de paie manquant",
+            "intro": "{1} Ce jour d’absence modifié n’a pas de code de paie. Choisissez-le maintenant ou complétez-le plus tard.|[2,*] :count jours d’absence modifiés n’ont pas de code de paie. Choisissez-les maintenant ou complétez-les plus tard.",
+            "all": "Un code pour tous",
+            "later": "Compléter plus tard",
+            "saved": "Codes de paie enregistrés.",
+            "no_codes": "Certains genres n’ont pas encore de codes de paie actifs. Créez-les sous",
+            "cell_title": "Code manquant"
         }
     }
 }

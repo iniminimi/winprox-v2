@@ -2,6 +2,8 @@
 
 namespace App\Actions\Time;
 
+use App\Enums\ShiftTypeKind;
+use App\Models\PayrollCode;
 use App\Models\PlannedShift;
 use App\Models\ShiftType;
 use App\Models\Unit;
@@ -18,7 +20,10 @@ use InvalidArgumentException;
  */
 class LoadRosterDayEditorAction
 {
-    public function __construct(private ListShiftTypesAction $listShiftTypes) {}
+    public function __construct(
+        private ListShiftTypesAction $listShiftTypes,
+        private ListPayrollCodesAction $listPayrollCodes,
+    ) {}
 
     /**
      * @param  list<int>|null  $actorLocationIds
@@ -57,6 +62,7 @@ class LoadRosterDayEditorAction
                 'break_minutes' => (int) $shift->break_minutes,
                 'unit_id' => $shift->unit_id !== null ? (int) $shift->unit_id : null,
                 'description' => $shift->description,
+                'payroll_code_id' => $shift->payroll_code_id !== null ? (int) $shift->payroll_code_id : null,
                 'display' => $shift->displayValue(),
             ])
             ->values()
@@ -113,6 +119,7 @@ class LoadRosterDayEditorAction
                 'kind' => $type->kind->value,
                 'start' => ShiftType::formatTime($type->start_time),
                 'end' => ShiftType::formatTime($type->end_time),
+                'default_payroll_code_id' => $type->default_payroll_code_id !== null ? (int) $type->default_payroll_code_id : null,
             ])
             ->values()
             ->all();
@@ -134,6 +141,24 @@ class LoadRosterDayEditorAction
             ->values()
             ->all();
 
+        // Looncodes: actieve codes plus wat al op deze dag staat. Enkel
+        // afwezigheidssoorten; werkcodes hebben (nog) geen UI.
+        $usedCodeIds = collect($blocks)->pluck('payroll_code_id')->filter()->map(fn ($id) => (int) $id)->all();
+        $payrollCodes = collect($this->listPayrollCodes->handle($tenantId, null, true, $usedCodeIds))
+            ->filter(fn (PayrollCode $code) => $code->kind !== ShiftTypeKind::Work)
+            ->map(fn (PayrollCode $code) => [
+                'id' => (int) $code->id,
+                'code' => $code->code,
+                'label' => $code->label,
+                'kind' => $code->kind->value,
+                'active' => (bool) $code->is_active,
+            ])
+            ->values()
+            ->all();
+
+        $tenant = $worker->tenant;
+        $requiredFrom = $tenant?->payrollCodesRequiredFrom();
+
         return [
             'worker' => [
                 'id' => (int) $worker->id,
@@ -144,6 +169,8 @@ class LoadRosterDayEditorAction
             'unplanned_sessions' => $unplannedSessions,
             'types' => $types,
             'units' => $units,
+            'payroll_codes' => $payrollCodes,
+            'payroll_codes_required' => $requiredFrom !== null && $date >= $requiredFrom,
         ];
     }
 }

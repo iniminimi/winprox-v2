@@ -11,13 +11,13 @@ use App\Http\Controllers\Api\V1\HookController;
 use App\Http\Controllers\Api\V1\IotEventController;
 use App\Http\Controllers\Api\V1\IssueController;
 use App\Http\Controllers\Api\V1\LocationController;
+use App\Http\Controllers\Api\V1\PayrollCodeController;
 use App\Http\Controllers\Api\V1\PromoCampaignController;
 use App\Http\Controllers\Api\V1\ReservationController;
 use App\Http\Controllers\Api\V1\ScreenClaimController;
 use App\Http\Controllers\Api\V1\SenseReadingController;
 use App\Http\Controllers\Api\V1\TaskController;
 use App\Http\Controllers\Api\V1\TeamController;
-use App\Http\Controllers\Api\V1\PayrollCodeController;
 use App\Http\Controllers\Api\V1\TimeScheduleController;
 use App\Http\Controllers\Api\V1\TranslationController;
 use App\Http\Controllers\Api\V1\UnitCheckController;
@@ -279,6 +279,9 @@ Route::prefix('v1')->group(function () {
             Route::post('time/schedule/fill', [TimeScheduleController::class, 'fill'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->name('api.v1.time.schedule.fill');
+            Route::post('time/schedule/payroll-codes', [PayrollCodeController::class, 'assignDays'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->name('api.v1.time.schedule.payroll-codes');
             Route::post('time/schedule/publish', [TimeScheduleController::class, 'publish'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->name('api.v1.time.schedule.publish');

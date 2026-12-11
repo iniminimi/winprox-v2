@@ -6,6 +6,7 @@ use App\Actions\Time\CountPendingAbsenceRequestsAction;
 use App\Actions\Time\DecideAbsenceRequestAction;
 use App\Actions\Time\ListAbsenceRequestConflictsAction;
 use App\Actions\Time\ListAbsenceRequestsAction;
+use App\Actions\Time\ListPayrollCodesAction;
 use App\Actions\Time\WorkerLeaveBalanceAction;
 use App\Data\Time\DecideAbsenceRequestData;
 use App\Enums\AbsenceRequestStatus;
@@ -15,6 +16,7 @@ use App\Models\AbsenceRequest;
 use App\Models\ClockPoint;
 use App\Models\InternalTeam;
 use App\Models\Tenant;
+use App\Models\User;
 use App\Models\Worker;
 use App\Support\Tenancy;
 use App\Support\Time\TimeModuleAccess;
@@ -62,6 +64,9 @@ class AbsenceRequestsIndex extends Component
     public ?int $decidingId = null;
 
     public string $decisionReason = '';
+
+    /** Gekozen looncode (leeg = geen); voorgevuld met de standaardcode van het type. */
+    public string $decisionPayrollCodeId = '';
 
     public function boot(): void
     {
@@ -111,14 +116,20 @@ class AbsenceRequestsIndex extends Component
         $this->authorize('decide', $request);
         $this->decidingId = $request->id;
         $this->decisionReason = '';
-        $this->resetErrorBag(['decisionReason']);
+        $this->decisionPayrollCodeId = '';
+        $default = $request->payroll_code_id ?? $request->shiftType?->default_payroll_code_id;
+        if ($default !== null) {
+            $this->decisionPayrollCodeId = (string) $default;
+        }
+        $this->resetErrorBag(['decisionReason', 'decisionPayrollCodeId']);
     }
 
     public function closeDecide(): void
     {
         $this->decidingId = null;
         $this->decisionReason = '';
-        $this->resetErrorBag(['decisionReason']);
+        $this->decisionPayrollCodeId = '';
+        $this->resetErrorBag(['decisionReason', 'decisionPayrollCodeId']);
     }
 
     public function approve(DecideAbsenceRequestAction $decide): void
@@ -148,11 +159,16 @@ class AbsenceRequestsIndex extends Component
             $decide->handle(
                 $tenant,
                 $request,
-                new DecideAbsenceRequestData($approve, $this->decisionReason),
+                new DecideAbsenceRequestData(
+                    $approve,
+                    $this->decisionReason,
+                    $this->decisionPayrollCodeId !== '' ? (int) $this->decisionPayrollCodeId : null,
+                ),
                 auth()->user(),
             );
         } catch (InvalidArgumentException $e) {
-            $this->addError('decisionReason', __('time.absence.errors.'.$e->getMessage()));
+            $field = str_starts_with($e->getMessage(), 'payroll_code_') ? 'decisionPayrollCodeId' : 'decisionReason';
+            $this->addError($field, __('time.absence.errors.'.$e->getMessage()));
 
             return;
         }
@@ -182,10 +198,11 @@ class AbsenceRequestsIndex extends Component
         ListAbsenceRequestConflictsAction $listConflicts,
         CountPendingAbsenceRequestsAction $countPending,
         WorkerLeaveBalanceAction $leaveBalance,
+        ListPayrollCodesAction $listPayrollCodes,
     ) {
         $tenantId = (int) Tenancy::id();
         $viewer = auth()->user();
-        $allowed = $viewer instanceof \App\Models\User ? $viewer->accessibleLocationIds() : null;
+        $allowed = $viewer instanceof User ? $viewer->accessibleLocationIds() : null;
         if ($allowed !== null && $this->clockPointFilter !== null) {
             $pointLocation = ClockPoint::query()->whereKey($this->clockPointFilter)->value('location_id');
             if ($pointLocation === null || ! in_array((int) $pointLocation, $allowed, true)) {
@@ -205,7 +222,7 @@ class AbsenceRequestsIndex extends Component
             $this->normalizedFilterDate($this->to),
             $this->clockPointFilter,
             $this->photosFilter === 'with',
-            auth()->user() instanceof \App\Models\User ? auth()->user() : null,
+            auth()->user() instanceof User ? auth()->user() : null,
         );
         $deciding = $this->decidingId !== null
             ? AbsenceRequest::query()->with(['worker', 'shiftType', 'photos'])->find($this->decidingId)
@@ -217,7 +234,26 @@ class AbsenceRequestsIndex extends Component
             ? $leaveBalance->forRequest(Tenant::query()->findOrFail($tenantId), $deciding)
             : [];
 
+        $tenant = Tenant::query()->findOrFail($tenantId);
+        $decisionCodes = [];
+        $decisionCodeRequired = false;
+        $decisionDefaultCodeId = null;
+        if ($deciding instanceof AbsenceRequest) {
+            $decisionCodes = $listPayrollCodes->handle(
+                $tenantId,
+                $deciding->kind,
+                true,
+                $deciding->payroll_code_id !== null ? [(int) $deciding->payroll_code_id] : [],
+            );
+            $requiredFrom = $tenant->payrollCodesRequiredFrom();
+            $decisionCodeRequired = $requiredFrom !== null && $deciding->date_to->toDateString() >= $requiredFrom;
+            $decisionDefaultCodeId = $deciding->shiftType?->default_payroll_code_id;
+        }
+
         return view('livewire.time.absence-requests-index', [
+            'decisionCodes' => $decisionCodes,
+            'decisionCodeRequired' => $decisionCodeRequired,
+            'decisionDefaultCodeId' => $decisionDefaultCodeId !== null ? (int) $decisionDefaultCodeId : null,
             'requests' => $requests,
             'deciding' => $deciding,
             'conflicts' => $conflicts,
@@ -228,7 +264,7 @@ class AbsenceRequestsIndex extends Component
             'teams' => InternalTeam::query()->with('translations')->orderBy('sort_order')->orderBy('name')->get(),
             'workers' => Worker::query()
                 ->where('is_active', true)
-                ->when(auth()->user() instanceof \App\Models\User, fn ($query) => $query->visibleTo(auth()->user()))
+                ->when(auth()->user() instanceof User, fn ($query) => $query->visibleTo(auth()->user()))
                 ->orderBy('last_name')
                 ->orderBy('first_name')
                 ->get(),

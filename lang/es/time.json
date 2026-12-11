@@ -942,7 +942,8 @@
                 "end_time": "fin",
                 "break_minutes": "pausa",
                 "description": "nota",
-                "status": "estado"
+                "status": "estado",
+                "payroll_code_id": "código de nómina"
             },
             "block": {
                 "locked_day": ":date está bloqueado.",
@@ -1354,7 +1355,9 @@
             "other_single_day": "Este tipo solo se puede solicitar para un día.",
             "photos_max": "Como máximo 4 fotos.",
             "photos_image": "Solo fotos.",
-            "photos_size": "Una foto es demasiado grande."
+            "photos_size": "Una foto es demasiado grande.",
+            "payroll_code_required": "Elija un código de nómina para esta ausencia.",
+            "payroll_code_invalid": "Este código de nómina no corresponde a este tipo de ausencia o no está activo."
         },
         "photos_kept": "Las fotos de una solicitud siguen 6 meses con la solicitud. Después quedan un mes al final de Suscripción.",
         "photos_expiring_note": "Estas fotos salen de la solicitud en un mes. Después quedan un mes al final de Suscripción.",
@@ -1496,7 +1499,20 @@
             "code_taken": "Este código ya existe.",
             "code_in_use": "Este código ya se usa y no puede cambiar. Cree un código nuevo y desactive este.",
             "kind_in_use": "El tipo ya no puede cambiar: el código se usa o es el código predeterminado de un tipo de turno.",
-            "default_kind_mismatch": "Elija un código de nómina activo del mismo tipo que el tipo de turno."
+            "default_kind_mismatch": "Elija un código de nómina activo del mismo tipo que el tipo de turno.",
+            "code_kind_mismatch": "Elija un código de nómina activo del mismo tipo que el turno."
+        },
+        "picker_label": "Código de nómina",
+        "decide_no_codes": "Todavía no hay códigos de nómina activos del tipo :kind. Créelos en",
+        "decide_required_hint": "Se requiere un código de nómina para aprobar.",
+        "missing": {
+            "title": "Falta el código de nómina",
+            "intro": "{1} A este día de ausencia modificado le falta un código de nómina. Elíjalo ahora o complételo más tarde.|[2,*] A :count días de ausencia modificados les falta un código de nómina. Elíjalos ahora o complételos más tarde.",
+            "all": "Un código para todos",
+            "later": "Completar más tarde",
+            "saved": "Códigos de nómina guardados.",
+            "no_codes": "Algunos tipos aún no tienen códigos de nómina activos. Créelos en",
+            "cell_title": "Falta el código"
         }
     }
 }

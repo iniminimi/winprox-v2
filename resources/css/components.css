@@ -409,6 +409,14 @@ a.wp-pill:hover {
     max-width: 14rem;
 }
 
+/* Looncode ontbreekt: zelfde amber tokens in keuzelijst, roostercel en alarm. */
+.wp-select--warning,
+.wp-payroll-code-missing {
+    background-color: var(--wp-warning-soft);
+    border-color: var(--wp-warning);
+    color: var(--wp-warning-text);
+}
+
 .wp-issue-description-row {
     align-items: center;
     flex-wrap: nowrap;

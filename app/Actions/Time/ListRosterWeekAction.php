@@ -130,6 +130,12 @@ class ListRosterWeekAction
                 ->get()
             : collect();
 
+        // Afwezigheid zonder looncode op of na de startdatum van de plicht:
+        // de planner ziet een amber cel (uitvoerders zien dit rooster niet).
+        $codesRequiredFrom = $shifts->isNotEmpty()
+            ? Tenant::query()->find($tenantId)?->payrollCodesRequiredFrom()
+            : null;
+
         $cellShifts = [];
         foreach ($shifts as $shift) {
             $key = $shift->worker_id.':'.$shift->work_date->toDateString();
@@ -148,6 +154,11 @@ class ListRosterWeekAction
                 'end' => $shift->end_time !== null ? ShiftType::formatTime($shift->end_time) : null,
                 'break_minutes' => (int) $shift->break_minutes,
                 'description' => $shift->description,
+                'payroll_code_id' => $shift->payroll_code_id !== null ? (int) $shift->payroll_code_id : null,
+                'missing_code' => $codesRequiredFrom !== null
+                    && $shift->kind !== ShiftTypeKind::Work
+                    && $shift->payroll_code_id === null
+                    && $shift->work_date->toDateString() >= $codesRequiredFrom,
             ];
         }
 
@@ -162,6 +173,7 @@ class ListRosterWeekAction
                 'has_note' => collect($blocks)->contains(
                     fn (array $block) => trim((string) ($block['description'] ?? '')) !== '',
                 ),
+                'missing_code' => collect($blocks)->contains(fn (array $block) => $block['missing_code']),
                 'shifts' => $blocks,
                 'display' => count($blocks) > 1
                     ? implode(' · ', array_map(

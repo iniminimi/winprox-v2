@@ -942,7 +942,8 @@
                 "end_time": "end",
                 "break_minutes": "break",
                 "description": "note",
-                "status": "status"
+                "status": "status",
+                "payroll_code_id": "payroll code"
             },
             "block": {
                 "locked_day": ":date is locked.",
@@ -1354,7 +1355,9 @@
             "other_single_day": "This type can only be requested for a single day.",
             "photos_max": "At most 4 photos.",
             "photos_image": "Photos only.",
-            "photos_size": "A photo is too large."
+            "photos_size": "A photo is too large.",
+            "payroll_code_required": "Choose a payroll code for this absence.",
+            "payroll_code_invalid": "This payroll code does not match this kind of absence or is not active."
         },
         "photos_kept": "Photos with a request stay with the request for 6 months. After that they stay for one month at the bottom of Subscription.",
         "photos_expiring_note": "These photos leave the request within a month. After that they stay for one month at the bottom of Subscription.",
@@ -1496,7 +1499,20 @@
             "code_taken": "This code already exists.",
             "code_in_use": "This code is already in use and can no longer change. Create a new code and deactivate this one.",
             "kind_in_use": "The kind can no longer change: the code is in use or is the default code of a shift type.",
-            "default_kind_mismatch": "Choose an active payroll code of the same kind as the shift type."
+            "default_kind_mismatch": "Choose an active payroll code of the same kind as the shift type.",
+            "code_kind_mismatch": "Choose an active payroll code of the same kind as the type."
+        },
+        "picker_label": "Payroll code",
+        "decide_no_codes": "There are no active payroll codes of the kind :kind yet. Create them under",
+        "decide_required_hint": "A payroll code is required to approve.",
+        "missing": {
+            "title": "Payroll code missing",
+            "intro": "{1} This changed absence day has no payroll code. Choose it now or fill it in later.|[2,*] :count changed absence days have no payroll code. Choose them now or fill them in later.",
+            "all": "One code for all",
+            "later": "Fill in later",
+            "saved": "Payroll codes saved.",
+            "no_codes": "Some kinds have no active payroll codes yet. Create them under",
+            "cell_title": "Code missing"
         }
     }
 }

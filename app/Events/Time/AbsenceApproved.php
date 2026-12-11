@@ -23,6 +23,8 @@ class AbsenceApproved implements WebhookEvent
         public string $reason,
         public ?int $actorUserId,
         public array $replacedShifts,
+        public ?int $payrollCodeId = null,
+        public ?string $payrollCode = null,
     ) {}
 
     public function webhookEventName(): string
@@ -40,6 +42,8 @@ class AbsenceApproved implements WebhookEvent
             'date_to' => $this->dateTo,
             'reason' => $this->reason,
             'replaced_shifts' => $this->replacedShifts,
+            'payroll_code_id' => $this->payrollCodeId,
+            'payroll_code' => $this->payrollCode,
             'actor_user_id' => $this->actorUserId,
         ];
     }

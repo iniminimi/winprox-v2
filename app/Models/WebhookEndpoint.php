@@ -36,6 +36,7 @@ class WebhookEndpoint extends Model
         'time.schedule.saved',
         'time.schedule.copied',
         'time.schedule.published',
+        'time.schedule.payroll_codes_set',
         'time.shift_type.saved',
         'time.balance_checkpoint.saved',
         'time.balance_checkpoint.deleted',

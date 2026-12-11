@@ -194,7 +194,8 @@
         "firmware.batch_size_changed": "Group size for updates changed",
         "hardware_device.ota_settings_updated": "Test device or time window of a time clock changed",
         "firmware.device_update_now": "Time clock updated right away (Update now)",
-        "time.payroll_code.saved": "Payroll code saved"
+        "time.payroll_code.saved": "Payroll code saved",
+        "time.schedule.payroll_codes_set": "Payroll codes set on roster days"
     },
     "context_ref_field": ":field #:id",
     "page": {

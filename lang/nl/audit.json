@@ -194,7 +194,8 @@
         "firmware.batch_size_changed": "Groepsgrootte voor updates gewijzigd",
         "hardware_device.ota_settings_updated": "Testtoestel of tijdvenster van een prikklok gewijzigd",
         "firmware.device_update_now": "Prikklok meteen bijgewerkt (Nu bijwerken)",
-        "time.payroll_code.saved": "Looncode opgeslagen"
+        "time.payroll_code.saved": "Looncode opgeslagen",
+        "time.schedule.payroll_codes_set": "Looncodes op roosterdagen gezet"
     },
     "context_ref_field": ":field #:id",
     "page": {

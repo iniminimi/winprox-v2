@@ -4,6 +4,7 @@ namespace App\Actions\Time;
 
 use App\Enums\PlannedShiftStatus;
 use App\Exceptions\RosterValidationException;
+use App\Models\PayrollCode;
 use App\Models\PlannedShift;
 use App\Models\ShiftType;
 use App\Models\Tenant;
@@ -69,10 +70,11 @@ class CorrectPlannedShiftAction
             ->where('tenant_id', $tenant->id)
             ->get()
             ->keyBy('id');
+        $payrollCodes = PayrollCode::query()->where('tenant_id', $tenant->id)->get()->keyBy('id');
 
         $notifyRecords = [];
 
-        $results = DB::transaction(function () use ($tenant, $ops, $reason, $actorUserId, $types, $units, $workers, &$notifyRecords) {
+        $results = DB::transaction(function () use ($tenant, $ops, $reason, $actorUserId, $types, $units, $workers, $payrollCodes, &$notifyRecords) {
             $results = [];
             $affectedDays = [];
 
@@ -99,11 +101,16 @@ class CorrectPlannedShiftAction
                     $shift = $this->lockedShift($tenant, $op);
                     $block = $this->requireBlock($op, $index);
                     $worker = $this->requireWorker($workers, (int) $shift->worker_id);
-                    $normalized = $this->normalizeFor($block, $types, $units, $worker, $index);
+                    $normalized = $this->normalizeFor($block, $types, $units, $worker, $index, $payrollCodes, $shift->payroll_code_id !== null ? [(int) $shift->payroll_code_id] : []);
                     $newDate = $this->resolveWorkDate($block, $shift->work_date->toDateString(), $index);
 
                     $before = $this->snapshot($shift);
+                    $default = $normalized['default_payroll_code_id'] ?? null;
+                    unset($normalized['default_payroll_code_id']);
                     $shift->fill($normalized);
+                    if (! array_key_exists('payroll_code_id', $normalized) && $shift->isDirty('shift_type_id')) {
+                        $shift->payroll_code_id = $default;
+                    }
                     $shift->work_date = $newDate;
                     $shift->save();
 
@@ -119,8 +126,12 @@ class CorrectPlannedShiftAction
                 if ($type === 'create') {
                     $block = $this->requireBlock($op, $index);
                     $worker = $this->requireWorker($workers, (int) ($op['worker_id'] ?? 0));
-                    $normalized = $this->normalizeFor($block, $types, $units, $worker, $index);
+                    $normalized = $this->normalizeFor($block, $types, $units, $worker, $index, $payrollCodes);
                     $date = $this->resolveWorkDate($block, null, $index);
+                    if (! array_key_exists('payroll_code_id', $normalized)) {
+                        $normalized['payroll_code_id'] = $normalized['default_payroll_code_id'] ?? null;
+                    }
+                    unset($normalized['default_payroll_code_id']);
 
                     $status = $this->weekPublished($tenant, (int) $worker->id, $date)
                         ? PlannedShiftStatus::Published
@@ -234,15 +245,25 @@ class CorrectPlannedShiftAction
     /**
      * @param  Collection<int, ShiftType>  $types
      * @param  Collection<int, Unit>  $units
-     * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string, glide_in_start: ?string, glide_in_end: ?string, glide_break_start: ?string, glide_break_end: ?string, glide_out_start: ?string, glide_out_end: ?string}
+     * @param  Collection<int, PayrollCode>  $payrollCodes
+     * @param  list<int>  $keepPayrollCodeIds
+     * @return array<string, mixed>
      */
-    private function normalizeFor(array $block, Collection $types, Collection $units, Worker $worker, int $index): array
+    private function normalizeFor(array $block, Collection $types, Collection $units, Worker $worker, int $index, Collection $payrollCodes, array $keepPayrollCodeIds = []): array
     {
         $catalog = $units->filter(
             fn (Unit $unit) => $worker->canClockAt((int) $unit->location_id),
         );
 
-        return RosterBlockNormalizer::normalize($block, $types, $catalog, $index, ShiftTypeLocations::priorityFor($worker, null, $worker->tenant_id !== null ? $this->checkmate((int) $worker->tenant_id) : false));
+        return RosterBlockNormalizer::normalize(
+            $block,
+            $types,
+            $catalog,
+            $index,
+            ShiftTypeLocations::priorityFor($worker, null, $worker->tenant_id !== null ? $this->checkmate((int) $worker->tenant_id) : false),
+            $payrollCodes,
+            $keepPayrollCodeIds,
+        );
     }
 
     /**
@@ -285,6 +306,7 @@ class CorrectPlannedShiftAction
             'worker_id' => (int) $shift->worker_id,
             'work_date' => $shift->work_date->toDateString(),
             'shift_type_id' => $shift->shift_type_id !== null ? (int) $shift->shift_type_id : null,
+            'payroll_code_id' => $shift->payroll_code_id !== null ? (int) $shift->payroll_code_id : null,
             'kind' => $shift->kind->value,
             'unit_id' => $shift->unit_id !== null ? (int) $shift->unit_id : null,
             'unit_code' => $shift->unit_code,

@@ -194,7 +194,8 @@
         "firmware.batch_size_changed": "Taille de groupe des mises à jour modifiée",
         "hardware_device.ota_settings_updated": "Appareil de test ou fenêtre d'une pointeuse modifié",
         "firmware.device_update_now": "Pointeuse mise à jour immédiatement (Mettre à jour maintenant)",
-        "time.payroll_code.saved": "Code de paie enregistré"
+        "time.payroll_code.saved": "Code de paie enregistré",
+        "time.schedule.payroll_codes_set": "Codes de paie définis sur des jours du planning"
     },
     "context_ref_field": ":field #:id",
     "page": {

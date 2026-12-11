@@ -7,6 +7,7 @@ use App\Enums\PlannedShiftStatus;
 use App\Enums\RosterRestorePointSource;
 use App\Events\Time\ScheduleSaved;
 use App\Exceptions\RosterValidationException;
+use App\Models\PayrollCode;
 use App\Models\PlannedShift;
 use App\Models\Tenant;
 use App\Models\Unit;
@@ -36,7 +37,7 @@ class SavePlannedDayAction
 
     /**
      * @param  list<int>|null  $actorLocationIds
-     * @return array{created: int, updated: int, deleted: int}
+     * @return array{created: int, updated: int, deleted: int, planned_shift_ids: list<int>}
      */
     public function handle(Tenant $tenant, SavePlannedDayData $data, ?int $actorUserId, ?array $actorLocationIds = null): array
     {
@@ -67,10 +68,20 @@ class SavePlannedDayAction
             fn (Unit $unit) => $worker->canClockAt((int) $unit->location_id),
         );
 
+        $payrollCodes = PayrollCode::query()->where('tenant_id', $tenant->id)->get()->keyBy('id');
+        $keepCodeIds = PlannedShift::query()
+            ->where('tenant_id', $tenant->id)
+            ->where('worker_id', $worker->id)
+            ->whereDate('work_date', $date)
+            ->whereNotNull('payroll_code_id')
+            ->pluck('payroll_code_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
         $normalized = [];
         $priority = ShiftTypeLocations::priorityFor($worker, null, $tenant->checkmateMode());
         foreach ($data->blocks as $index => $block) {
-            $normalized[] = RosterBlockNormalizer::normalize($block, $types, $catalog, $index, $priority);
+            $normalized[] = RosterBlockNormalizer::normalize($block, $types, $catalog, $index, $priority, $payrollCodes, $keepCodeIds);
         }
 
         $this->assertGlide->handle(array_map(
@@ -126,6 +137,7 @@ class SavePlannedDayAction
             $updated = 0;
             $cursor = 0;
             $keptIds = [];
+            $touchedIds = [];
 
             foreach ($normalized as $block) {
                 $id = $data->blocks[$cursor]['id'] ?? null;
@@ -153,21 +165,34 @@ class SavePlannedDayAction
                         'glide_out_start' => $block['glide_out_start'],
                         'glide_out_end' => $block['glide_out_end'],
                     ]);
+                    if (array_key_exists('payroll_code_id', $block)) {
+                        $row->payroll_code_id = $block['payroll_code_id'];
+                    } elseif ($row->isDirty('shift_type_id')) {
+                        $row->payroll_code_id = $block['default_payroll_code_id'];
+                    }
                     if ($row->isDirty()) {
-                        $row->status = $status;
+                        // Alleen een andere code is geen roosterwijziging:
+                        // de uitvoerder ziet geen codes, de status blijft.
+                        if (array_keys($row->getDirty()) !== ['payroll_code_id']) {
+                            $row->status = $status;
+                        }
                         $row->save();
                         $updated++;
+                        $touchedIds[] = (int) $row->id;
                     }
                     $keptIds[] = $id;
 
                     continue;
                 }
 
-                PlannedShift::create([
+                $createdShift = PlannedShift::create([
                     'tenant_id' => $tenant->id,
                     'worker_id' => $worker->id,
                     'work_date' => $date,
                     'shift_type_id' => $block['shift_type_id'],
+                    'payroll_code_id' => array_key_exists('payroll_code_id', $block)
+                        ? $block['payroll_code_id']
+                        : $block['default_payroll_code_id'],
                     'kind' => $block['kind'],
                     'unit_id' => $block['unit_id'],
                     'unit_code' => $block['unit_code'],
@@ -186,6 +211,7 @@ class SavePlannedDayAction
                     'glide_out_end' => $block['glide_out_end'],
                 ]);
                 $created++;
+                $touchedIds[] = (int) $createdShift->id;
             }
 
             $deleted = PlannedShift::query()
@@ -220,6 +246,7 @@ class SavePlannedDayAction
                 'created' => $created,
                 'updated' => $updated,
                 'deleted' => (int) $deleted,
+                'planned_shift_ids' => $touchedIds,
             ];
         });
     }

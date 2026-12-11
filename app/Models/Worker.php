@@ -114,8 +114,16 @@ class Worker extends Model
      */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
-        $allowed = $user->accessibleLocationIds();
+        return $this->scopeVisibleForLocations($query, $user->accessibleLocationIds());
+    }
 
+    /**
+     * Zelfde zichtbaarheid als visibleTo, op een lijst locaties (null = alle).
+     *
+     * @param  list<int>|null  $allowed
+     */
+    public function scopeVisibleForLocations(Builder $query, ?array $allowed): Builder
+    {
         if ($allowed === null) {
             return $query;
         }

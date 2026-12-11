@@ -26,6 +26,7 @@ class DecideAbsenceRequestRequest extends FormRequest
             'reason' => $approve
                 ? ['nullable', 'string', 'max:'.TextDescriptionLimits::MAX]
                 : ['required', 'string', 'min:3', 'max:'.TextDescriptionLimits::MAX],
+            'payroll_code_id' => ['nullable', 'integer', 'min:1'],
         ];
     }
 }

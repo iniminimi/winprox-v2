@@ -42,6 +42,7 @@ class RestoreAbsenceDaysToRosterAction
                     'worker_id' => $request->worker_id,
                     'work_date' => $row['date'],
                     'shift_type_id' => $row['shift_type_id'] ?? null,
+                    'payroll_code_id' => $row['payroll_code_id'] ?? null,
                     'kind' => $kind,
                     'unit_id' => $row['unit_id'] ?? null,
                     'unit_code' => $row['unit_code'] ?? null,

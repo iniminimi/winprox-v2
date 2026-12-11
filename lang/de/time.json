@@ -942,7 +942,8 @@
                 "end_time": "Ende",
                 "break_minutes": "Pause",
                 "description": "Notiz",
-                "status": "Status"
+                "status": "Status",
+                "payroll_code_id": "Lohncode"
             },
             "block": {
                 "locked_day": ":date ist gesperrt.",
@@ -1354,7 +1355,9 @@
             "other_single_day": "Dieser Typ kann nur für einen einzelnen Tag beantragt werden.",
             "photos_max": "Höchstens 4 Fotos.",
             "photos_image": "Nur Fotos.",
-            "photos_size": "Ein Foto ist zu groß."
+            "photos_size": "Ein Foto ist zu groß.",
+            "payroll_code_required": "Wählen Sie einen Lohncode für diese Abwesenheit.",
+            "payroll_code_invalid": "Dieser Lohncode passt nicht zu dieser Abwesenheitsart oder ist nicht aktiv."
         },
         "photos_kept": "Fotos zu einem Antrag bleiben 6 Monate beim Antrag. Danach liegen sie einen Monat unten auf Abonnement.",
         "photos_expiring_note": "Diese Fotos verschwinden innerhalb eines Monats aus dem Antrag. Danach liegen sie einen Monat unten auf Abonnement.",
@@ -1496,7 +1499,20 @@
             "code_taken": "Dieser Code existiert bereits.",
             "code_in_use": "Dieser Code wird bereits verwendet und kann nicht mehr geändert werden. Legen Sie einen neuen Code an und deaktivieren Sie diesen.",
             "kind_in_use": "Die Art kann nicht mehr geändert werden: Der Code wird verwendet oder ist Standardcode eines Schichttyps.",
-            "default_kind_mismatch": "Wählen Sie einen aktiven Lohncode derselben Art wie der Schichttyp."
+            "default_kind_mismatch": "Wählen Sie einen aktiven Lohncode derselben Art wie der Schichttyp.",
+            "code_kind_mismatch": "Wählen Sie einen aktiven Lohncode derselben Art wie der Typ."
+        },
+        "picker_label": "Lohncode",
+        "decide_no_codes": "Es gibt noch keine aktiven Lohncodes der Art :kind. Legen Sie sie an unter",
+        "decide_required_hint": "Zum Genehmigen ist ein Lohncode erforderlich.",
+        "missing": {
+            "title": "Lohncode fehlt",
+            "intro": "{1} Diesem geänderten Abwesenheitstag fehlt ein Lohncode. Wählen Sie ihn jetzt oder tragen Sie ihn später ein.|[2,*] :count geänderten Abwesenheitstagen fehlt ein Lohncode. Wählen Sie sie jetzt oder tragen Sie sie später ein.",
+            "all": "Ein Code für alle",
+            "later": "Später eintragen",
+            "saved": "Lohncodes gespeichert.",
+            "no_codes": "Für manche Arten gibt es noch keine aktiven Lohncodes. Legen Sie sie an unter",
+            "cell_title": "Code fehlt"
         }
     }
 }

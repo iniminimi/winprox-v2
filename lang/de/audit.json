@@ -194,7 +194,8 @@
         "firmware.batch_size_changed": "Gruppengröße für Updates geändert",
         "hardware_device.ota_settings_updated": "Testgerät oder Zeitfenster einer Stempeluhr geändert",
         "firmware.device_update_now": "Zeiterfassungsgerät sofort aktualisiert (Jetzt aktualisieren)",
-        "time.payroll_code.saved": "Lohncode gespeichert"
+        "time.payroll_code.saved": "Lohncode gespeichert",
+        "time.schedule.payroll_codes_set": "Lohncodes für Dienstplantage gesetzt"
     },
     "context_ref_field": ":field #:id",
     "page": {

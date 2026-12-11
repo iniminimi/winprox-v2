@@ -10,11 +10,13 @@ use App\Enums\RosterRestorePointSource;
 use App\Enums\ShiftTypeKind;
 use App\Events\Time\ScheduleSaved;
 use App\Exceptions\RosterValidationException;
+use App\Models\PayrollCode;
 use App\Models\PlannedShift;
 use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\Worker;
+use App\Support\Time\RosterBlockNormalizer;
 use App\Support\Time\RosterHistoryLock;
 use App\Support\Time\ShiftTypeLocations;
 use App\Support\Time\TimeModuleAccess;
@@ -91,7 +93,14 @@ class SavePlannedShiftsAction
             );
         }
 
-        return DB::transaction(function () use ($tenant, $data, $workerIds, $weekStart, $weekEnd, $actorUserId, $dates, $dateSet, $parsedByIndex) {
+        // Celtekst draagt geen code: een nieuwe afwezigheid krijgt de
+        // standaardcode van haar shifttype (als die actief is), anders geen.
+        $payrollCodes = PayrollCode::query()->where('tenant_id', $tenant->id)->get()->keyBy('id');
+        $defaultCodes = $types->mapWithKeys(fn (ShiftType $type) => [
+            (int) $type->id => RosterBlockNormalizer::defaultPayrollCodeId($type, $payrollCodes),
+        ]);
+
+        return DB::transaction(function () use ($tenant, $data, $workerIds, $weekStart, $weekEnd, $actorUserId, $dates, $dateSet, $parsedByIndex, $defaultCodes) {
             // Alleen rijen op zichtbare datums horen bij deze save. In een
             // maand zonder weekends liggen weekenddagen binnen [start, eind]
             // maar buiten de grid: die rijen worden niet verwijderd en niet
@@ -229,6 +238,7 @@ class SavePlannedShiftsAction
                         'worker_id' => (int) $item['cell']['worker_id'],
                         'work_date' => $item['cell']['date'],
                         'shift_type_id' => $parsed->shiftTypeId,
+                        'payroll_code_id' => $parsed->shiftTypeId !== null ? $defaultCodes->get((int) $parsed->shiftTypeId) : null,
                         'kind' => $parsed->shiftTypeKind ?? ShiftTypeKind::Work,
                         'unit_id' => $parsed->unitId,
                         'unit_code' => $parsed->unitCode,

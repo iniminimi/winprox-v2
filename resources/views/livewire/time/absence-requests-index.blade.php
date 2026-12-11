@@ -221,6 +221,35 @@
                     @endif
                 </div>
 
+                <div class="wp-field">
+                    <label class="wp-label" for="decision-payroll-code">
+                        {{ __('time.payroll_codes.picker_label') }}@if ($decisionCodeRequired) *@endif
+                    </label>
+                    @if ($decisionCodes === [])
+                        <p class="wp-muted">
+                            {{ __('time.payroll_codes.decide_no_codes', ['kind' => __('time.schedule.types.kinds.'.$deciding->kind->value)]) }}
+                            <a href="{{ route('time.shift-types.index', ['tab' => 'codes']) }}">{{ __('time.payroll_codes.tab_codes') }}</a>
+                        </p>
+                    @else
+                        <select
+                            id="decision-payroll-code"
+                            class="wp-select @if ($decisionCodeRequired && $decisionPayrollCodeId === '') wp-select--warning @endif"
+                            wire:model.live="decisionPayrollCodeId"
+                        >
+                            <option value="">{{ __('time.payroll_codes.none') }}</option>
+                            @foreach ($decisionCodes as $code)
+                                <option value="{{ $code->id }}">
+                                    {{ $code->displayLabel() }}@if ((int) $code->id === $decisionDefaultCodeId) ({{ __('time.payroll_codes.default_label') }})@endif
+                                </option>
+                            @endforeach
+                        </select>
+                        @if ($decisionCodeRequired)
+                            <p class="wp-muted">{{ __('time.payroll_codes.decide_required_hint') }}</p>
+                        @endif
+                    @endif
+                    @error('decisionPayrollCodeId') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
+
                 <div class="wp-field" x-data="{ n: 0, max: {{ $reasonMax }} }">
                     <label class="wp-label" for="decision-reason">{{ __('time.absence.decision_reason') }}</label>
                     <p class="wp-muted">{{ __('time.absence.decision_reason_help') }}</p>

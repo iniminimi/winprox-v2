@@ -6,6 +6,8 @@ use App\Actions\Time\CopyRosterWeeksAction;
 use App\Actions\Time\CorrectPlannedShiftAction;
 use App\Actions\Time\FillStaffingGapAction;
 use App\Actions\Time\ListLocationStaffingShortfallsAction;
+use App\Actions\Time\ListMissingPayrollCodesAction;
+use App\Actions\Time\ListPayrollCodesAction;
 use App\Actions\Time\ListRosterCopySourceAbsencesAction;
 use App\Actions\Time\ListRosterRestorePointsAction;
 use App\Actions\Time\ListRosterWeekAction;
@@ -17,6 +19,7 @@ use App\Actions\Time\ResolveRosterPeriodAction;
 use App\Actions\Time\RestoreRosterPointAction;
 use App\Actions\Time\SavePlannedDayAction;
 use App\Actions\Time\SavePlannedShiftsAction;
+use App\Actions\Time\SetPlannedShiftPayrollCodeAction;
 use App\Actions\Time\SuggestReplacementAction;
 use App\Actions\Time\SuggestStaffingFillAction;
 use App\Data\Time\CopyRosterWeeksData;
@@ -35,8 +38,10 @@ use App\Http\Requests\Time\PublishWeekRequest;
 use App\Http\Requests\Time\RestoreRosterPointRequest;
 use App\Http\Requests\Time\SavePlannedDayRequest;
 use App\Http\Requests\Time\SavePlannedShiftsRequest;
+use App\Http\Requests\Time\SetPlannedShiftPayrollCodesRequest;
 use App\Livewire\Concerns\ProvidesTimeNavAlarmCount;
 use App\Models\AbsenceRequest;
+use App\Models\PayrollCode;
 use App\Models\PlannedShift;
 use App\Models\RosterRestorePoint;
 use App\Models\Tenant;
@@ -207,6 +212,29 @@ class RosterIndex extends Component
 
     public bool $restoreDone = false;
 
+    /** Opent de dag-editor bij laden (vanuit Alarmen). */
+    #[Url(as: 'day')]
+    public string $openDay = '';
+
+    #[Url(as: 'worker')]
+    public ?int $openWorker = null;
+
+    /** Venster na bewaren: gewijzigde afwezigheidsdagen zonder looncode. */
+    public bool $showMissingCodes = false;
+
+    /** @var list<array{id: int, worker_id: int, worker_name: string, date: string, kind: string, type_code: ?string, type_label: ?string}> */
+    public array $missingCodeRows = [];
+
+    /** @var array<int|string, string> planned_shift_id => gekozen code-id */
+    public array $missingCodeChoices = [];
+
+    public string $missingCodeAll = '';
+
+    /** @var array<string, list<array{id: int, label: string}>> soort => actieve codes */
+    public array $missingCodeOptions = [];
+
+    public string $missingCodeError = '';
+
     public ?int $restoreUndoPointId = null;
 
     public function boot(): void
@@ -232,6 +260,34 @@ class RosterIndex extends Component
         }
 
         $this->syncGroupFiltersFromLocation();
+        $this->openRequestedDay($resolvePeriod);
+    }
+
+    /**
+     * ?day=Y-m-d&worker=id (link uit Alarmen): toon die periode en open de
+     * dag-editor. Een ongeldige of verborgen uitvoerder opent niets.
+     */
+    private function openRequestedDay(ResolveRosterPeriodAction $resolvePeriod): void
+    {
+        $day = $this->openDay;
+        $workerId = $this->openWorker;
+        $this->openDay = '';
+        $this->openWorker = null;
+        if ($workerId === null || preg_match('/^\d{4}-\d{2}-\d{2}$/', $day) !== 1) {
+            return;
+        }
+        if (! auth()->user()?->can('update', PlannedShift::class)) {
+            return;
+        }
+
+        [$start] = $resolvePeriod->handle($day, $this->period());
+        $this->weekStart = $start->toDateString();
+
+        try {
+            $this->openDayEditor($workerId, $day, app(LoadRosterDayEditorAction::class));
+        } catch (InvalidArgumentException) {
+            $this->closeDayEditor();
+        }
     }
 
     public function openLegendModal(): void
@@ -271,6 +327,7 @@ class RosterIndex extends Component
             'break_minutes' => $block['break_minutes'],
             'unit_id' => $block['unit_id'],
             'description' => $block['description'] ?? '',
+            'payroll_code_id' => $block['payroll_code_id'] ?? null,
         ], $this->dayEditorContext['blocks']);
         $this->dayEditorLocked = RosterHistoryLock::isLockedDate(
             Carbon::parse($date)->toDateString(),
@@ -316,6 +373,20 @@ class RosterIndex extends Component
 
         $this->dayEditorBlocks[$index]['start_time'] = $type['start'] ?? '';
         $this->dayEditorBlocks[$index]['end_time'] = $type['end'] ?? '';
+        $this->dayEditorBlocks[$index]['payroll_code_id'] = $type['default_payroll_code_id'] ?? null;
+    }
+
+    /**
+     * In het correctievenster neemt een ander type ook zijn standaardcode mee.
+     */
+    public function updatedCorrectionBlock(mixed $value, ?string $key = null): void
+    {
+        if ($key !== 'shift_type_id') {
+            return;
+        }
+
+        $type = collect($this->dayEditorContext['types'] ?? [])->firstWhere('id', (int) $value);
+        $this->correctionBlock['payroll_code_id'] = $type['default_payroll_code_id'] ?? null;
     }
 
     public function addDayEditorBlock(): void
@@ -354,6 +425,7 @@ class RosterIndex extends Component
             'break_minutes' => 0,
             'unit_id' => null,
             'description' => '',
+            'payroll_code_id' => null,
         ];
     }
 
@@ -372,6 +444,7 @@ class RosterIndex extends Component
             'break_minutes' => (int) ($block['break_minutes'] ?? 0),
             'unit_id' => $block['unit_id'] !== null && $block['unit_id'] !== '' ? (int) $block['unit_id'] : null,
             'description' => $block['description'] ?? null,
+            'payroll_code_id' => $this->blockPayrollCodeId($block),
         ], $this->dayEditorBlocks);
 
         try {
@@ -386,7 +459,7 @@ class RosterIndex extends Component
         }
 
         try {
-            $save->handle(
+            $result = $save->handle(
                 Tenant::query()->findOrFail(Tenancy::id()),
                 new SavePlannedDayData($workerId, $date, $blocks),
                 auth()->id(),
@@ -401,6 +474,111 @@ class RosterIndex extends Component
         $this->closeDayEditor();
         session()->flash('time_flash', __('time.schedule.saved'));
         $this->dispatch('roster-week-changed');
+        $this->promptMissingCodes($result['planned_shift_ids']);
+    }
+
+    /**
+     * Leeg veld = "geen code"; een blok zonder sleutel laat de bestaande code.
+     *
+     * @param  array<string, mixed>  $block
+     */
+    private function blockPayrollCodeId(array $block): ?int
+    {
+        $value = $block['payroll_code_id'] ?? null;
+
+        return $value !== null && $value !== '' ? (int) $value : null;
+    }
+
+    /**
+     * Toont één venster met enkel de gewijzigde afwezigheidsdagen zonder
+     * looncode. Niets ontbreekt → geen venster.
+     *
+     * @param  list<int>  $plannedShiftIds
+     */
+    private function promptMissingCodes(array $plannedShiftIds): void
+    {
+        $rows = app(ListMissingPayrollCodesAction::class)->handle(
+            Tenant::query()->findOrFail(Tenancy::id()),
+            $plannedShiftIds,
+        );
+        if ($rows === []) {
+            return;
+        }
+
+        $options = [];
+        foreach (app(ListPayrollCodesAction::class)->handle((int) Tenancy::id(), null, true) as $code) {
+            /** @var PayrollCode $code */
+            $options[$code->kind->value][] = ['id' => (int) $code->id, 'label' => $code->displayLabel()];
+        }
+
+        $this->missingCodeRows = $rows;
+        $this->missingCodeOptions = $options;
+        $this->missingCodeChoices = collect($rows)->mapWithKeys(fn (array $row) => [$row['id'] => ''])->all();
+        $this->missingCodeAll = '';
+        $this->missingCodeError = '';
+        $this->showMissingCodes = true;
+    }
+
+    /**
+     * "Eén code voor allemaal" vult elke rij (alleen getoond als alle
+     * rijen dezelfde soort hebben).
+     */
+    public function updatedMissingCodeAll(mixed $value): void
+    {
+        foreach (array_keys($this->missingCodeChoices) as $id) {
+            $this->missingCodeChoices[$id] = (string) $value;
+        }
+    }
+
+    public function saveMissingCodes(SetPlannedShiftPayrollCodeAction $set): void
+    {
+        $this->authorize('update', PlannedShift::class);
+
+        $assignments = [];
+        foreach ($this->missingCodeChoices as $id => $codeId) {
+            if ($codeId !== '' && $codeId !== null) {
+                $assignments[] = ['planned_shift_id' => (int) $id, 'payroll_code_id' => (int) $codeId];
+            }
+        }
+        if ($assignments === []) {
+            $this->laterMissingCodes();
+
+            return;
+        }
+
+        try {
+            Validator::make(['assignments' => $assignments], SetPlannedShiftPayrollCodesRequest::rulesFor())->validate();
+            $set->handle(
+                Tenant::query()->findOrFail(Tenancy::id()),
+                $assignments,
+                auth()->id(),
+                auth()->user()?->accessibleLocationIds(),
+            );
+        } catch (ValidationException) {
+            $this->missingCodeError = __('time.payroll_codes.errors.code_kind_mismatch');
+
+            return;
+        } catch (RosterValidationException|InvalidArgumentException $e) {
+            $this->missingCodeError = __($e->getMessage());
+
+            return;
+        }
+
+        $this->laterMissingCodes();
+        session()->flash('time_flash', __('time.payroll_codes.missing.saved'));
+        $this->dispatch('roster-week-changed');
+    }
+
+    public function laterMissingCodes(): void
+    {
+        $this->reset([
+            'showMissingCodes',
+            'missingCodeRows',
+            'missingCodeChoices',
+            'missingCodeAll',
+            'missingCodeOptions',
+            'missingCodeError',
+        ]);
     }
 
     /**
@@ -506,6 +684,7 @@ class RosterIndex extends Component
             'break_minutes' => $block['break_minutes'],
             'unit_id' => $block['unit_id'],
             'description' => $block['description'] ?? '',
+            'payroll_code_id' => $block['payroll_code_id'] ?? null,
         ];
         $this->correctionReason = '';
         $this->correctionError = '';
@@ -526,6 +705,7 @@ class RosterIndex extends Component
             'break_minutes' => 0,
             'unit_id' => null,
             'description' => '',
+            'payroll_code_id' => null,
         ];
         $this->correctionReason = '';
         $this->correctionError = '';
@@ -560,6 +740,7 @@ class RosterIndex extends Component
                 ? (int) $this->correctionBlock['unit_id']
                 : null,
             'description' => $this->correctionBlock['description'] ?? null,
+            'payroll_code_id' => $this->blockPayrollCodeId($this->correctionBlock),
         ];
 
         $op = $this->correctionIsNew
@@ -600,7 +781,7 @@ class RosterIndex extends Component
         array $ops,
     ): void {
         try {
-            $correct->handle(
+            $results = $correct->handle(
                 Tenant::query()->findOrFail(Tenancy::id()),
                 $ops,
                 $this->correctionReason,
@@ -621,6 +802,10 @@ class RosterIndex extends Component
         }
         session()->flash('time_flash', __('time.schedule.correction.done'));
         $this->dispatch('roster-week-changed');
+        $this->promptMissingCodes(array_column(
+            array_filter($results, fn (array $result) => $result['type'] !== 'delete'),
+            'planned_shift_id',
+        ));
     }
 
     public function setView(string $view): void
@@ -843,7 +1028,7 @@ class RosterIndex extends Component
         )->validate();
 
         try {
-            $save->handle(
+            $result = $save->handle(
                 Tenant::query()->findOrFail(Tenancy::id()),
                 new SavePlannedShiftsData(
                     $this->weekStart,
@@ -864,6 +1049,7 @@ class RosterIndex extends Component
 
         session()->flash('time_flash', __('time.schedule.saved'));
         $this->dispatch('roster-week-changed');
+        $this->promptMissingCodes(array_map(fn (PlannedShift $shift) => (int) $shift->id, $result['shifts']));
     }
 
     public function openCopyModal(ResolveRosterPeriodAction $resolvePeriod): void

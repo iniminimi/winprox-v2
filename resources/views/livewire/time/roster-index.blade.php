@@ -325,7 +325,17 @@
                                 @endforeach
                             </select>
 
-                            @if (! $isAbsence)
+                            @if ($isAbsence)
+                                @include('partials.wp-roster-payroll-code-select', [
+                                    'model' => 'dayEditorBlocks.'.$i.'.payroll_code_id',
+                                    'typeId' => $block['shift_type_id'] ?? null,
+                                    'selected' => $block['payroll_code_id'] ?? null,
+                                    'types' => $dayEditorContext['types'] ?? [],
+                                    'codes' => $dayEditorContext['payroll_codes'] ?? [],
+                                    'required' => $dayEditorContext['payroll_codes_required'] ?? false,
+                                    'disabled' => $dayEditorLocked,
+                                ])
+                            @else
                                 <input
                                     type="text"
                                     class="wp-input"
@@ -504,7 +514,17 @@
                         @endforeach
                     </select>
 
-                    @if (! $correctionIsAbsence)
+                    @if ($correctionIsAbsence)
+                        @include('partials.wp-roster-payroll-code-select', [
+                            'model' => 'correctionBlock.payroll_code_id',
+                            'typeId' => $correctionBlock['shift_type_id'] ?? null,
+                            'selected' => $correctionBlock['payroll_code_id'] ?? null,
+                            'types' => $dayEditorContext['types'] ?? [],
+                            'codes' => $dayEditorContext['payroll_codes'] ?? [],
+                            'required' => $dayEditorContext['payroll_codes_required'] ?? false,
+                            'disabled' => false,
+                        ])
+                    @else
                         <input
                             type="text"
                             class="wp-input"
@@ -577,6 +597,79 @@
                     @endif
                     <button type="button" class="btn btn--ghost" wire:click="closeCorrection">
                         {{ __('common.button.cancel') }}
+                    </button>
+                </div>
+            </div>
+        </x-wp-modal>
+    @endif
+
+    @if ($showMissingCodes)
+        @php
+            $missingKinds = collect($missingCodeRows)->pluck('kind')->unique()->values();
+            $missingSharedKind = $missingKinds->count() === 1 ? $missingKinds->first() : null;
+        @endphp
+        <x-wp-modal closeMethod="laterMissingCodes" aria-labelledby="roster-missing-codes-title">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
+                <div class="wp-modal-head">
+                    <h2 id="roster-missing-codes-title" class="wp-section-title">{{ __('time.payroll_codes.missing.title') }}</h2>
+                    <x-wp-modal-close wire:click="laterMissingCodes" />
+                </div>
+
+                @if ($missingCodeError !== '')
+                    <p class="wp-flash wp-flash--danger">{{ $missingCodeError }}</p>
+                @endif
+
+                <p class="wp-muted">{{ trans_choice('time.payroll_codes.missing.intro', count($missingCodeRows), ['count' => count($missingCodeRows)]) }}</p>
+
+                @if ($missingSharedKind !== null && count($missingCodeRows) > 1)
+                    <div class="wp-field">
+                        <label class="wp-label" for="roster-missing-all">{{ __('time.payroll_codes.missing.all') }}</label>
+                        <select id="roster-missing-all" class="wp-select" wire:model.live="missingCodeAll">
+                            <option value="">{{ __('time.payroll_codes.none') }}</option>
+                            @foreach ($missingCodeOptions[$missingSharedKind] ?? [] as $option)
+                                <option value="{{ $option['id'] }}">{{ $option['label'] }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                @endif
+
+                <div class="wp-stack">
+                    @foreach ($missingCodeRows as $row)
+                        <div class="wp-roster-day-block" wire:key="missing-code-{{ $row['id'] }}">
+                            <span>
+                                <strong>{{ $row['worker_name'] }}</strong>
+                                · {{ \Carbon\Carbon::parse($row['date'])->locale(app()->getLocale())->translatedFormat('D d/m/Y') }}
+                                @if ($row['type_code'] !== null)
+                                    · <span class="wp-pill">{{ $row['type_code'] }}</span> {{ $row['type_label'] }}
+                                @endif
+                            </span>
+                            <select
+                                class="wp-select"
+                                wire:model="missingCodeChoices.{{ $row['id'] }}"
+                                aria-label="{{ __('time.payroll_codes.picker_label') }}"
+                            >
+                                <option value="">{{ __('time.payroll_codes.none') }}</option>
+                                @foreach ($missingCodeOptions[$row['kind']] ?? [] as $option)
+                                    <option value="{{ $option['id'] }}">{{ $option['label'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endforeach
+                </div>
+
+                @if (collect($missingCodeRows)->contains(fn (array $row) => ($missingCodeOptions[$row['kind']] ?? []) === []))
+                    <p class="wp-muted">
+                        {{ __('time.payroll_codes.missing.no_codes') }}
+                        <a href="{{ route('time.shift-types.index', ['tab' => 'codes']) }}">{{ __('time.payroll_codes.tab_codes') }}</a>
+                    </p>
+                @endif
+
+                <div class="wp-modal-foot">
+                    <button type="button" class="btn btn--primary" wire:click="saveMissingCodes">
+                        {{ __('common.button.save') }}
+                    </button>
+                    <button type="button" class="btn btn--ghost" wire:click="laterMissingCodes">
+                        {{ __('time.payroll_codes.missing.later') }}
                     </button>
                 </div>
             </div>

@@ -942,7 +942,8 @@
                 "end_time": "einde",
                 "break_minutes": "pauze",
                 "description": "notitie",
-                "status": "status"
+                "status": "status",
+                "payroll_code_id": "looncode"
             },
             "block": {
                 "locked_day": ":date is vergrendeld.",
@@ -1354,7 +1355,9 @@
             "other_single_day": "Voor dit type mag je maar één dag aanvragen.",
             "photos_max": "Hoogstens 4 foto's.",
             "photos_image": "Alleen foto's.",
-            "photos_size": "Een foto is te groot."
+            "photos_size": "Een foto is te groot.",
+            "payroll_code_required": "Kies een looncode voor deze afwezigheid.",
+            "payroll_code_invalid": "Deze looncode past niet bij dit soort afwezigheid of is niet actief."
         },
         "photos_kept": "Foto's bij een aanvraag blijven 6 maanden bij de aanvraag. Daarna staan ze één maand onderaan Abonnement.",
         "photos_expiring_note": "Deze foto's verdwijnen binnen een maand uit de aanvraag. Daarna staan ze één maand onderaan Abonnement.",
@@ -1496,7 +1499,20 @@
             "code_taken": "Deze code bestaat al.",
             "code_in_use": "Deze code is al gebruikt en kan niet meer wijzigen. Maak een nieuwe code en zet deze inactief.",
             "kind_in_use": "De soort kan niet meer wijzigen: de code is al gebruikt of staat als standaardcode bij een shifttype.",
-            "default_kind_mismatch": "Kies een actieve looncode van dezelfde soort als het shifttype."
+            "default_kind_mismatch": "Kies een actieve looncode van dezelfde soort als het shifttype.",
+            "code_kind_mismatch": "Kies een actieve looncode van dezelfde soort als het type."
+        },
+        "picker_label": "Looncode",
+        "decide_no_codes": "Er zijn nog geen actieve looncodes van de soort :kind. Maak ze aan onder",
+        "decide_required_hint": "Een looncode is verplicht voor goedkeuren.",
+        "missing": {
+            "title": "Looncode ontbreekt",
+            "intro": "{1} Bij deze gewijzigde afwezigheidsdag ontbreekt een looncode. Kies hem nu of vul hem later in.|[2,*] Bij :count gewijzigde afwezigheidsdagen ontbreekt een looncode. Kies ze nu of vul ze later in.",
+            "all": "Eén code voor allemaal",
+            "later": "Later invullen",
+            "saved": "Looncodes bewaard.",
+            "no_codes": "Voor sommige soorten bestaan nog geen actieve looncodes. Maak ze aan onder",
+            "cell_title": "Code ontbreekt"
         }
     }
 }

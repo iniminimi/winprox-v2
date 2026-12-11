@@ -194,7 +194,8 @@
         "firmware.batch_size_changed": "Dimensione del gruppo per gli aggiornamenti modificata",
         "hardware_device.ota_settings_updated": "Dispositivo di prova o finestra di un marcatempo modificati",
         "firmware.device_update_now": "Terminale presenze aggiornato subito (Aggiorna ora)",
-        "time.payroll_code.saved": "Codice paga salvato"
+        "time.payroll_code.saved": "Codice paga salvato",
+        "time.schedule.payroll_codes_set": "Codici paghe impostati sui giorni del turno"
     },
     "context_ref_field": ":field #:id",
     "page": {

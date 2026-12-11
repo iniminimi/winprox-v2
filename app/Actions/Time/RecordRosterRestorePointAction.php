@@ -138,6 +138,7 @@ class RecordRosterRestorePointAction
             'shift_type_id' => $shift->shift_type_id !== null ? (int) $shift->shift_type_id : null,
             'shift_type_code' => $type?->code,
             'shift_type_label' => $type?->label,
+            'payroll_code_id' => $shift->payroll_code_id !== null ? (int) $shift->payroll_code_id : null,
             'kind' => $shift->kind->value,
             'unit_id' => $shift->unit_id !== null ? (int) $shift->unit_id : null,
             'unit_code' => $shift->unit_code,

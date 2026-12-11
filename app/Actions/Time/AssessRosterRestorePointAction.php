@@ -20,6 +20,7 @@ class AssessRosterRestorePointAction
         'worker_id',
         'work_date',
         'shift_type_id',
+        'payroll_code_id',
         'kind',
         'unit_id',
         'unit_code',
@@ -213,7 +214,7 @@ class AssessRosterRestorePointAction
     private function value(array $row, string $field): mixed
     {
         $value = $row[$field] ?? null;
-        if (in_array($field, ['worker_id', 'shift_type_id', 'unit_id', 'location_id', 'break_minutes'], true)) {
+        if (in_array($field, ['worker_id', 'shift_type_id', 'payroll_code_id', 'unit_id', 'location_id', 'break_minutes'], true)) {
             return $value === null || $value === '' ? ($field === 'break_minutes' ? 0 : null) : (int) $value;
         }
         if ($value === null || $value === '') {

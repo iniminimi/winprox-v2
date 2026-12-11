@@ -2,16 +2,18 @@
 
 namespace App\Actions\Time;
 
-use App\Enums\PlannedShiftStatus;
 use App\Enums\ShiftTypeKind;
 use App\Events\Time\ScheduleSaved;
 use App\Exceptions\RosterValidationException;
+use App\Models\PayrollCode;
 use App\Models\PlannedShift;
 use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Models\Worker;
+use App\Support\Time\RosterBlockNormalizer;
 use App\Support\Time\RosterHistoryLock;
 use App\Support\Time\TimeModuleAccess;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -67,7 +69,7 @@ class ReplacePlannedShiftAction
             ->whereIn('id', $plannedShiftIds)
             ->pluck('work_date');
         foreach ($dates as $workDate) {
-            RosterHistoryLock::assertWritableDate(\Illuminate\Support\Carbon::parse($workDate)->toDateString());
+            RosterHistoryLock::assertWritableDate(Carbon::parse($workDate)->toDateString());
         }
 
         // Server-side hercontrole: de vervanger moet in de kandidatenlijst staan.
@@ -78,7 +80,13 @@ class ReplacePlannedShiftAction
             throw new RosterValidationException('time.schedule.errors.replacement_not_eligible');
         }
 
-        return DB::transaction(function () use ($tenant, $plannedShiftIds, $replacement, $absenceType, $actorUserId) {
+        // Het omgezette blok krijgt de standaardcode van het afwezigheidstype.
+        $absenceCodeId = RosterBlockNormalizer::defaultPayrollCodeId(
+            $absenceType,
+            PayrollCode::query()->where('tenant_id', $tenant->id)->get()->keyBy('id'),
+        );
+
+        return DB::transaction(function () use ($tenant, $plannedShiftIds, $replacement, $absenceType, $absenceCodeId, $actorUserId) {
             $blocks = PlannedShift::query()
                 ->with('shiftType')
                 ->where('tenant_id', $tenant->id)
@@ -149,6 +157,7 @@ class ReplacePlannedShiftAction
                     'worker_id' => $replacement->id,
                     'work_date' => $date,
                     'shift_type_id' => $block->shift_type_id,
+                    'payroll_code_id' => $block->payroll_code_id,
                     'kind' => $block->kind,
                     'unit_id' => $block->unit_id,
                     'unit_code' => $block->unit_code,
@@ -164,6 +173,7 @@ class ReplacePlannedShiftAction
 
                 $block->kind = $absenceType->kind;
                 $block->shift_type_id = $absenceType->id;
+                $block->payroll_code_id = $absenceCodeId;
                 $block->unit_id = null;
                 $block->unit_code = null;
                 $block->unit_name = null;
