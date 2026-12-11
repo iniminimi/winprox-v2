@@ -1,8 +1,4 @@
 <div class="wp-overtime-batch">
-    @if ($canManage)
-        <button type="button" class="btn btn--surface btn--sm" wire:click="openBatch">{{ __('time.balance.batch.open') }}</button>
-    @endif
-
     @if ($open && $canManage)
         <x-wp-modal closeMethod="closeBatch">
             <form wire:submit.prevent="save" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">

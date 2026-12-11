@@ -19,6 +19,7 @@ use App\Support\Validation\TextDescriptionLimits;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
@@ -53,6 +54,7 @@ class OvertimeBatch extends Component
 
     public ?string $notice = null;
 
+    #[On('open-balance-batch')]
     public function openBatch(): void
     {
         $this->authorize('manageBalanceAny', Worker::class);

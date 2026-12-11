@@ -29,11 +29,6 @@
         "carry_help": "Saldo zu Beginn von :year oder der Stichtag dieses Jahres."
     },
     "balance": {
-        "column": "Stichtag",
-        "set": "Stichtag setzen",
-        "since": "Seit :date",
-        "title": "Überstundensaldo von :name",
-        "help": "Ab dem Datum des Stichtags gilt dieses Saldo und WinProx zählt weiter. Was davor liegt, zählt nicht mehr.",
         "reason": "Grund",
         "reasons": {
             "start": "Start der Zeiterfassung",
@@ -42,13 +37,7 @@
         },
         "date": "Ab",
         "date_help": "Das Saldo gilt zu Beginn dieses Tages. Ende Januar ausgezahlt? Wählen Sie den 1. Februar.",
-        "amount": "Saldo",
-        "amount_help": "In Stunden, z. B. 12:30, -3:15 oder 7,5. Nach einer Auszahlung meist 0.",
         "description": "Bemerkung",
-        "history": "Verlauf",
-        "history_empty": "Noch keine Stichtage. Das Saldo zählt alles.",
-        "was": "berechnet waren :amount",
-        "delete_confirm": "Diesen Stichtag löschen? Das Saldo zählt dann ab dem vorherigen Stichtag weiter.",
         "errors": {
             "amount": "Geben Sie das Saldo in Stunden ein, z. B. 12:30 oder -3,5.",
             "start_exists": "Diese Person hat bereits einen Start der Zeiterfassung. Löschen Sie ihn zuerst oder wählen Sie dasselbe Datum.",

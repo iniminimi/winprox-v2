@@ -29,11 +29,6 @@
         "carry_help": "Saldo al comienzo de :year, o el punto de control de este año."
     },
     "balance": {
-        "column": "Punto de control",
-        "set": "Fijar punto",
-        "since": "Desde :date",
-        "title": "Saldo de horas extra de :name",
-        "help": "Desde la fecha del punto de control rige este saldo y WinProx sigue contando. Lo anterior ya no cuenta.",
         "reason": "Motivo",
         "reasons": {
             "start": "Inicio del registro horario",
@@ -42,13 +37,7 @@
         },
         "date": "Desde",
         "date_help": "El saldo rige al comienzo de este día. ¿Pagado a finales de enero? Elija el 1 de febrero.",
-        "amount": "Saldo",
-        "amount_help": "En horas, p. ej. 12:30, -3:15 o 7,5. Normalmente 0 tras un pago.",
         "description": "Nota",
-        "history": "Historial",
-        "history_empty": "Aún no hay puntos de control. El saldo cuenta todo.",
-        "was": "el cálculo daba :amount",
-        "delete_confirm": "¿Eliminar este punto de control? El saldo seguirá contando desde el punto anterior.",
         "errors": {
             "amount": "Indique el saldo en horas, p. ej. 12:30 o -3,5.",
             "start_exists": "Este trabajador ya tiene un inicio del registro horario. Elimínelo primero o elija la misma fecha.",

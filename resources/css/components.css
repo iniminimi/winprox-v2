@@ -7358,6 +7358,10 @@ button.wp-time-shift-card__name--link:hover {
     border: 2px solid #ea580c;
 }
 
+.wp-toolbar-group.wp-time-nav--balance {
+    border: 2px solid #0ea5e9;
+}
+
 .wp-toolbar-group.wp-time-nav--actions {
     border: 2px solid var(--wp-info);
 }

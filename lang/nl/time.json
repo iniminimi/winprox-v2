@@ -29,11 +29,6 @@
         "carry_help": "Saldo bij de start van :year, of het ijkpunt van dit jaar."
     },
     "balance": {
-        "column": "Ijkpunt",
-        "set": "Ijkpunt zetten",
-        "since": "Sinds :date",
-        "title": "Overurensaldo van :name",
-        "help": "Vanaf de datum van het ijkpunt geldt dit saldo en telt WinProx verder. Wat ervoor ligt telt niet meer mee.",
         "reason": "Reden",
         "reasons": {
             "start": "Start uurregistratie",
@@ -42,13 +37,7 @@
         },
         "date": "Vanaf",
         "date_help": "Het saldo geldt bij het begin van deze dag. Uitbetaald eind januari? Kies 1 februari.",
-        "amount": "Saldo",
-        "amount_help": "In uren, bv. 12:30, -3:15 of 7,5. Na een uitbetaling meestal 0.",
         "description": "Toelichting",
-        "history": "Historiek",
-        "history_empty": "Nog geen ijkpunten. Het saldo telt alles mee.",
-        "was": "berekend was :amount",
-        "delete_confirm": "Dit ijkpunt wissen? Het saldo telt dan verder vanaf het vorige ijkpunt.",
         "errors": {
             "amount": "Vul het saldo in als uren, bv. 12:30 of -3,5.",
             "start_exists": "Deze uitvoerder heeft al een start uurregistratie. Wis die eerst of kies dezelfde datum.",

@@ -1,9 +1,10 @@
-@props(['alarmCount' => null, 'ciaoFailCount' => null, 'pendingAbsenceCount' => null, 'showShiftActions' => false, 'showManualClockIn' => false])
+@props(['alarmCount' => null, 'ciaoFailCount' => null, 'pendingAbsenceCount' => null, 'showShiftActions' => false, 'showManualClockIn' => false, 'showBalanceBatch' => false])
 
 {{--
   Time-balk: alleen links die niet in de Time-zijbalk staan.
   Links (groen): geklokte uren, overuren, alarmen, CIAO.
   Midden (oranje): shifttypes, feestdagen, minimumbezetting.
+  Daarnaast (azuur): ijkpunten per locatie, alleen op het overurenscherm; de popup staat in OvertimeBatch.
   Rechts (blauw): manueel inklokken op aanwezigheid en geklokte uren; rapport alleen op geklokte uren.
   Zijbalk (Checkmate): Clock Points, Aanwezigheid, Uren, CIAO. Geen balk.
 --}}
@@ -28,6 +29,10 @@
     $showCiao = $ciaoEnabled && ! $checkmateMode && ! request()->routeIs('time.ciao.*');
     $showClockGroup = $showShifts || $showOvertime || $showAlarms || $showCiao;
     $showPlanGroup = $showShiftTypes || $showHolidays || $showStaffing;
+    $canBalanceBatch = $showBalanceBatch
+        && $rosterOn
+        && ! $checkmateMode
+        && (auth()->user()?->can('manageBalanceAny', \App\Models\Worker::class) ?? false);
     $canManualClockIn = ($showShiftActions || $showManualClockIn)
         && ! $checkmateMode
         && (auth()->user()?->can('manualClockIn', \App\Models\WorkShift::class) ?? false);
@@ -37,7 +42,7 @@
         && filled($printUrl ?? null);
 @endphp
 
-@if ($showClockGroup || $showPlanGroup || $canManualClockIn || $canExportShifts)
+@if ($showClockGroup || $showPlanGroup || $canBalanceBatch || $canManualClockIn || $canExportShifts)
     <div class="wp-time-nav-split">
         @if ($showClockGroup)
             <nav class="wp-toolbar-group wp-toolbar-group--edit wp-time-nav wp-time-nav--clock" aria-label="{{ __('time.nav.clock_group') }}">
@@ -87,6 +92,13 @@
                     </a>
                 @endif
             </nav>
+        @endif
+        @if ($canBalanceBatch)
+            <div class="wp-toolbar-group wp-toolbar-group--edit wp-time-nav wp-time-nav--balance">
+                <button type="button" class="btn btn--sm btn--surface" wire:click="$dispatch('open-balance-batch')">
+                    {{ __('time.balance.batch.open') }}
+                </button>
+            </div>
         @endif
         @if ($canManualClockIn || $canExportShifts)
             <div class="wp-toolbar-group wp-toolbar-group--edit wp-time-nav wp-time-nav--actions" aria-label="{{ __('time.nav.shift_actions') }}">

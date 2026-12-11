@@ -11,6 +11,7 @@ use App\Data\Time\SaveBalanceCheckpointData;
 use App\Enums\BalanceCheckpointReason;
 use App\Enums\PlannedShiftStatus;
 use App\Enums\ShiftTypeKind;
+use App\Livewire\Time\OvertimeBatch;
 use App\Livewire\Time\OvertimeIndex;
 use App\Models\AuditLog;
 use App\Models\ClockPoint;
@@ -206,20 +207,25 @@ it('telt de maandnorm en weeknorm pas vanaf de start uurregistratie', function (
         ->and($weekAfter->contractMinutes)->toBe(2280);
 });
 
-it('laat een medewerker het beginsaldo zetten in het overurenscherm', function () {
+it('laat een medewerker het beginsaldo zetten via ijkpunten per locatie', function () {
     [$tenant, , $worker] = checkpointTenant();
     $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
 
     Livewire::actingAs($employee)
         ->test(OvertimeIndex::class)
-        ->assertSee(__('time.balance.set'))
-        ->call('openBalance', $worker->id)
-        ->assertSet('balanceReason', BalanceCheckpointReason::Start->value)
-        ->set('balanceDate', '2026-12-14')
-        ->set('balanceAmount', '−12:30')
-        ->call('saveBalance')
-        ->assertHasNoErrors()
-        ->assertSee('14-12-2026');
+        ->assertSee(__('time.balance.batch.open'));
+
+    Livewire::actingAs($employee)
+        ->test(OvertimeBatch::class)
+        ->dispatch('open-balance-batch')
+        ->assertSet('open', true)
+        ->set('location', OvertimeBatch::EVERYWHERE)
+        ->set('reason', BalanceCheckpointReason::Start->value)
+        ->set('date', '2026-12-14')
+        ->set('checked.'.$worker->id, true)
+        ->set('amounts.'.$worker->id, '−12:30')
+        ->call('save')
+        ->assertHasNoErrors();
 
     $checkpoint = WorkerBalanceCheckpoint::query()->sole();
     expect($checkpoint->balance_minutes)->toBe(-750)
@@ -231,11 +237,14 @@ it('toont een fout bij een onleesbaar saldo', function () {
     [$tenant, , $worker, $admin] = checkpointTenant();
 
     Livewire::actingAs($admin)
-        ->test(OvertimeIndex::class)
-        ->call('openBalance', $worker->id)
-        ->set('balanceAmount', 'veel')
-        ->call('saveBalance')
-        ->assertHasErrors('balanceAmount');
+        ->test(OvertimeBatch::class)
+        ->call('openBatch')
+        ->set('location', OvertimeBatch::EVERYWHERE)
+        ->set('reason', BalanceCheckpointReason::Start->value)
+        ->set('checked.'.$worker->id, true)
+        ->set('amounts.'.$worker->id, 'veel')
+        ->call('save')
+        ->assertHasErrors('amounts.'.$worker->id);
 
     expect(WorkerBalanceCheckpoint::query()->count())->toBe(0);
 });
