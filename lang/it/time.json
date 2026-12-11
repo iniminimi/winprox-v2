@@ -47,8 +47,8 @@
             "batch_empty": "Spunta almeno una persona."
         },
         "batch": {
-            "open": "Punti per sede",
-            "title": "Punti di riferimento per sede",
+            "open": "Correzione straordinari",
+            "title": "Correzione straordinari",
             "help": "Scegli una sede, un motivo e un giorno. Spunta chi partecipa e inserisci il nuovo saldo di ognuno. Chi ha già un punto quel giorno non viene sovrascritto.",
             "location": "Sede",
             "choose_location": "Scegli una sede",

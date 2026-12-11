@@ -47,8 +47,8 @@
             "batch_empty": "Vink minstens één persoon aan."
         },
         "batch": {
-            "open": "Ijkpunten per locatie",
-            "title": "Ijkpunten per locatie",
+            "open": "Overurencorrectie",
+            "title": "Overurencorrectie",
             "help": "Kies een locatie, een reden en een dag. Vink aan wie meedoet en vul per persoon het nieuwe saldo in. Wie op die dag al een ijkpunt heeft, wordt niet overschreven.",
             "location": "Locatie",
             "choose_location": "Kies een locatie",

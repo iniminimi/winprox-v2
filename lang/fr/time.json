@@ -47,8 +47,8 @@
             "batch_empty": "Cochez au moins une personne."
         },
         "batch": {
-            "open": "Points par site",
-            "title": "Points de référence par site",
+            "open": "Correction des heures supplémentaires",
+            "title": "Correction des heures supplémentaires",
             "help": "Choisissez un site, un motif et un jour. Cochez qui participe et indiquez le nouveau solde de chacun. Un point déjà présent ce jour-là n’est pas écrasé.",
             "location": "Site",
             "choose_location": "Choisissez un site",

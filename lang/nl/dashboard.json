@@ -124,6 +124,10 @@
                 "title": "Uurrooster bekijken",
                 "body": "Bekijk en plan wie wanneer werkt."
             },
+            "overtime_correction": {
+                "title": "Overurencorrectie",
+                "body": "Zet overuren op 0 na uitbetaling of vul het beginsaldo in."
+            },
             "presence": {
                 "title": "Wie werkt waar vandaag?",
                 "body": "Zie wie ingeklokt is en waar het team staat."

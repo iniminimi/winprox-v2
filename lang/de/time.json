@@ -47,8 +47,8 @@
             "batch_empty": "Haken Sie mindestens eine Person an."
         },
         "batch": {
-            "open": "Stichtage pro Standort",
-            "title": "Stichtage pro Standort",
+            "open": "Überstundenkorrektur",
+            "title": "Überstundenkorrektur",
             "help": "Wählen Sie einen Standort, einen Grund und einen Tag. Haken Sie an, wer mitmacht, und geben Sie pro Person das neue Saldo ein. Wer an diesem Tag schon einen Stichtag hat, wird nicht überschrieben.",
             "location": "Standort",
             "choose_location": "Standort wählen",

@@ -47,8 +47,8 @@
             "batch_empty": "Marque al menos una persona."
         },
         "batch": {
-            "open": "Puntos por ubicación",
-            "title": "Puntos de control por ubicación",
+            "open": "Corrección de horas extra",
+            "title": "Corrección de horas extra",
             "help": "Elija una ubicación, un motivo y un día. Marque quién participa e indique el nuevo saldo de cada persona. Quien ya tenga un punto ese día no se sobrescribe.",
             "location": "Ubicación",
             "choose_location": "Elija una ubicación",

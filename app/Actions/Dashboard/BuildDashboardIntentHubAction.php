@@ -12,6 +12,7 @@ use App\Models\Tenant;
 use App\Models\User;
 use App\Models\Worker;
 use App\Models\WorkShift;
+use App\Support\Checkmate\CheckmateMode;
 use Carbon\CarbonInterface;
 
 class BuildDashboardIntentHubAction
@@ -26,6 +27,7 @@ class BuildDashboardIntentHubAction
         'manual_clock_in',
         'today_tasks',
         'roster',
+        'overtime_correction',
         'workers',
         'add_device',
         'release_phone',
@@ -139,6 +141,20 @@ class BuildDashboardIntentHubAction
                 'title' => 'dashboard.intent.tiles.roster.title',
                 'body' => 'dashboard.intent.tiles.roster.body',
                 'href' => route('time.schedule.index'),
+            ];
+        }
+
+        if ($tenant->timeRosterEnabled()
+            && ! CheckmateMode::isActive($tenant)
+            && $user->can('manageBalanceAny', Worker::class)) {
+            $tiles[] = [
+                'key' => 'overtime_correction',
+                'icon' => 'time',
+                'tone' => 'units',
+                'title' => 'dashboard.intent.tiles.overtime_correction.title',
+                'body' => 'dashboard.intent.tiles.overtime_correction.body',
+                // Opent Overuren met de popup Overurencorrectie meteen open.
+                'href' => route('time.overtime.index', ['correction' => 1]),
             ];
         }
 

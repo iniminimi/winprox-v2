@@ -47,8 +47,8 @@
             "batch_empty": "Tick at least one person."
         },
         "batch": {
-            "open": "Checkpoints per location",
-            "title": "Checkpoints per location",
+            "open": "Overtime correction",
+            "title": "Overtime correction",
             "help": "Choose a location, a reason and a day. Tick who takes part and enter each person's new balance. Anyone who already has a checkpoint on that day is not overwritten.",
             "location": "Location",
             "choose_location": "Choose a location",

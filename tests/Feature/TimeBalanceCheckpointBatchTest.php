@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\Dashboard\BuildDashboardIntentHubAction;
 use App\Actions\Time\ListBalanceBatchCandidatesAction;
 use App\Actions\Time\SaveWorkerBalanceCheckpointAction;
 use App\Actions\Time\SaveWorkerBalanceCheckpointBatchAction;
@@ -209,4 +210,31 @@ it('zet en draait een reeks terug via de API', function () {
         ->assertJsonPath('data.deleted', 1);
 
     expect(app(WorkerRecupBalanceAction::class)->handle($tenant, $a))->toBe(600);
+});
+
+it('toont de tegel Overurencorrectie op de startpagina en opent de popup meteen', function () {
+    [$tenant, , , $admin] = batchTenant();
+    $hub = app(BuildDashboardIntentHubAction::class)->handle($tenant, $admin);
+    $tile = collect($hub->tiles)->firstWhere('key', 'overtime_correction');
+    expect($tile)->not->toBeNull()
+        ->and($tile['href'])->toBe(route('time.overtime.index', ['correction' => 1]));
+
+    $this->actingAs($admin)
+        ->get(route('time.overtime.index', ['correction' => 1]))
+        ->assertOk()
+        ->assertSee(__('time.balance.batch.help'));
+
+    $this->actingAs($admin)
+        ->get(route('time.overtime.index'))
+        ->assertOk()
+        ->assertDontSee(__('time.balance.batch.help'));
+});
+
+it('toont de tegel Overurencorrectie niet zonder uurrooster', function () {
+    [$tenant, , , $admin] = batchTenant();
+    $tenant->forceFill(['has_time_module' => false])->save();
+
+    $hub = app(BuildDashboardIntentHubAction::class)->handle($tenant->fresh(), $admin);
+
+    expect(collect($hub->tiles)->pluck('key'))->not->toContain('overtime_correction');
 });

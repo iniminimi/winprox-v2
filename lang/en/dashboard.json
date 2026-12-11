@@ -124,6 +124,10 @@
                 "title": "View the roster",
                 "body": "See and plan who works when."
             },
+            "overtime_correction": {
+                "title": "Overtime correction",
+                "body": "Set overtime to 0 after payout or enter the opening balance."
+            },
             "presence": {
                 "title": "Who works where today?",
                 "body": "See who is clocked in and where the team is."

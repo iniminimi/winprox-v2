@@ -124,6 +124,10 @@
                 "title": "Ver el horario",
                 "body": "Consulta y planifica quién trabaja cuándo."
             },
+            "overtime_correction": {
+                "title": "Corrección de horas extra",
+                "body": "Ponga las horas extra a 0 tras el pago o introduzca el saldo inicial."
+            },
             "presence": {
                 "title": "¿Quién trabaja dónde hoy?",
                 "body": "Mira quién está fichado y dónde está el equipo."

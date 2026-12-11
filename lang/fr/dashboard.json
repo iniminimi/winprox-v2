@@ -124,6 +124,10 @@
                 "title": "Voir le planning",
                 "body": "Consultez et planifiez qui travaille quand."
             },
+            "overtime_correction": {
+                "title": "Correction des heures supplémentaires",
+                "body": "Remettez les heures supplémentaires à 0 après paiement ou saisissez le solde de départ."
+            },
             "presence": {
                 "title": "Qui travaille où aujourd'hui ?",
                 "body": "Voyez qui est pointé et où se trouve l'équipe."

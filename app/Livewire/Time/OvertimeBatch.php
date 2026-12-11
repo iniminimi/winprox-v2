@@ -23,7 +23,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
- * Ijkpunten per locatie in één keer: zelfde reden en dag, eigen saldo per
+ * Overurencorrectie in één keer: zelfde reden en dag, eigen saldo per
  * uitvoerder, snelknoppen "op 0" en "begrenzen op X uur". Uitvoerders die
  * overal inklokken staan apart onder "Overal".
  */
@@ -53,6 +53,17 @@ class OvertimeBatch extends Component
     public array $amounts = [];
 
     public ?string $notice = null;
+
+    /** Via de startpagina-tegel (?correction=1): popup meteen open. */
+    public function mount(): void
+    {
+        $viewer = auth()->user();
+        if (request()->boolean('correction')
+            && $viewer instanceof User
+            && $viewer->can('manageBalanceAny', Worker::class)) {
+            $this->openBatch();
+        }
+    }
 
     #[On('open-balance-batch')]
     public function openBatch(): void

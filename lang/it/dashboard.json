@@ -124,6 +124,10 @@
                 "title": "Vedi il turno",
                 "body": "Consulta e pianifica chi lavora quando."
             },
+            "overtime_correction": {
+                "title": "Correzione straordinari",
+                "body": "Azzera gli straordinari dopo il pagamento o inserisci il saldo iniziale."
+            },
             "presence": {
                 "title": "Chi lavora dove oggi?",
                 "body": "Vedi chi è timbrato e dove si trova la squadra."
