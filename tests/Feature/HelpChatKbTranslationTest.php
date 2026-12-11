@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Actions\Communication\ExportPendingHelpChatKbEntryTranslationsAction;
 use App\Actions\Communication\ImportHelpChatKbEntryTranslationsAction;
 use App\Actions\HelpChat\SaveHelpChatKbEntryAction;
+use App\Actions\HelpChat\SaveHelpChatKbEntryTranslationAction;
 use App\Enums\HelpChatKnowledgeBaseEntryTranslationStatus;
 use App\Livewire\Platform\Help as PlatformHelp;
 use App\Models\HelpChatKnowledgeBaseEntryTranslation;
@@ -131,8 +132,9 @@ it('toont vertalingen in de bewerk-modal', function (): void {
     Livewire::actingAs($super)
         ->test(PlatformHelp::class)
         ->call('openEditKb', $entry->id)
-        ->assertSee('EN')
-        ->assertSee('English answer.')
+        ->assertSee('(EN)')
+        ->assertSet('kbTranslationDrafts.en.answer', 'English answer.')
+        ->assertSet('kbTranslationDrafts.en.patterns', 'qzxwplkmn kb edit modal en')
         ->assertSee(__('platform.help.kb_translation_status_completed'));
 });
 
@@ -239,3 +241,71 @@ it('zet vertalingen opnieuw pending bij wijziging bronantwoord', function (): vo
     expect($row?->status)->toBe(HelpChatKnowledgeBaseEntryTranslationStatus::Pending)
         ->and($row?->answer)->toBeNull();
 });
+
+it('bewaart een manuele kennisbankvertaling als voltooid', function (): void {
+    $entry = app(SaveHelpChatKbEntryAction::class)->handle(
+        null,
+        'nl',
+        'qzxw_kb_manual_test',
+        ['qzxw manueel rapport'],
+        'Ga naar Taken en klik Download rapport.',
+        true,
+    );
+
+    $superuser = User::factory()->superuser()->create();
+
+    Livewire::actingAs($superuser)
+        ->test(PlatformHelp::class)
+        ->call('openEditKb', $entry->id)
+        ->assertSet('kbTranslationDrafts.fr.patterns', 'qzxw manueel rapport')
+        ->set('kbTranslationDrafts.fr.patterns', "qzxw rapport manuel\n")
+        ->set('kbTranslationDrafts.fr.answer', 'Allez dans Tâches et cliquez sur Télécharger le rapport.')
+        ->call('saveKbTranslation', 'fr')
+        ->assertHasNoErrors()
+        ->assertSet('kbTranslationSavedLocale', 'fr')
+        ->assertSet('kbTranslationDrafts.fr.status', 'completed');
+
+    $row = HelpChatKnowledgeBaseEntryTranslation::query()
+        ->where('help_chat_knowledge_base_entry_id', $entry->id)
+        ->where('locale', 'fr')
+        ->first();
+
+    expect($row?->status)->toBe(HelpChatKnowledgeBaseEntryTranslationStatus::Completed)
+        ->and($row?->patterns)->toBe(['qzxw rapport manuel'])
+        ->and($row?->answer)->toBe('Allez dans Tâches et cliquez sur Télécharger le rapport.');
+
+    $exported = app(ExportPendingHelpChatKbEntryTranslationsAction::class)->handle();
+    expect(collect($exported)->where('help_chat_kb_entry_id', $entry->id)->where('locale', 'fr'))->toBeEmpty();
+});
+
+it('weigert een lege manuele kennisbankvertaling', function (): void {
+    $entry = app(SaveHelpChatKbEntryAction::class)->handle(
+        null,
+        'nl',
+        'qzxw_kb_manual_empty',
+        ['qzxw leeg'],
+        'Antwoord.',
+        true,
+    );
+
+    Livewire::actingAs(User::factory()->superuser()->create())
+        ->test(PlatformHelp::class)
+        ->call('openEditKb', $entry->id)
+        ->set('kbTranslationDrafts.de.answer', '')
+        ->call('saveKbTranslation', 'de')
+        ->assertHasErrors(['kbTranslationDrafts.de.answer']);
+});
+
+it('laat geen manuele vertaling toe in de brontaal', function (): void {
+    $entry = app(SaveHelpChatKbEntryAction::class)->handle(
+        null,
+        'nl',
+        'qzxw_kb_manual_source',
+        ['qzxw bron'],
+        'Antwoord.',
+        true,
+    );
+
+    app(SaveHelpChatKbEntryTranslationAction::class)
+        ->handle($entry->id, 'nl', ['qzxw bron'], 'Antwoord.');
+})->throws(InvalidArgumentException::class, 'locale_not_translatable');

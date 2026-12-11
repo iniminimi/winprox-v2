@@ -112,12 +112,16 @@
         "kb_translation_import_missing": "Elemento knowledge base non trovato o inattivo.",
         "kb_translation_import_patterns_mismatch": "Il numero di pattern non corrisponde alla lingua di origine.",
         "kb_translations_title": "Traduzioni",
-        "kb_translations_hint": "Sola lettura. Modifichi l'origine sopra; traduzioni via Piattaforma → Traduzioni (Ollama).",
+        "kb_translations_hint": "Traduci manualmente i modelli e la risposta per lingua, oppure lascia che lo faccia Ollama da Piattaforma → Traduzioni. Se modifichi il testo sorgente qui sopra, tutte le traduzioni vanno rifatte.",
         "kb_translations_empty": "Nessuno slot di traduzione ancora.",
         "kb_translation_status_pending": "In sospeso",
         "kb_translation_status_completed": "Tradotto",
         "kb_translation_status_failed": "Non riuscito",
-        "kb_translation_pending_body": "In attesa della traduzione Ollama."
+        "kb_translation_save": "Salva traduzione",
+        "kb_translation_saved": "Salvato.",
+        "kb_translation_answer_placeholder": "Non ancora tradotto.",
+        "kb_translation_patterns_required": "Aggiungi almeno un modello.",
+        "kb_translation_answer_required": "Inserisci la risposta tradotta."
     },
     "email_unsubscribe": {
         "title": "Disiscrizioni email",

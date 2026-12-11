@@ -82,7 +82,7 @@
     </div>
 
     @if ($showKbModal)
-        <div class="wp-modal">
+        <x-wp-modal closeMethod="closeKbModal">
             <form wire:submit="saveKb" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-section-title">
@@ -139,43 +139,50 @@
                         <h3 class="wp-section-title">{{ __('platform.help.kb_translations_title') }}</h3>
                         <p class="wp-muted wp-text-sm">{{ __('platform.help.kb_translations_hint') }}</p>
 
-                        @if ($kbTranslations === [])
+                        @if ($kbTranslationDrafts === [])
                             <p class="wp-muted wp-text-sm">{{ __('platform.help.kb_translations_empty') }}</p>
                         @else
                             <ul class="wp-list-plain wp-stack-tight">
-                                @foreach ($kbTranslations as $translation)
+                                @foreach ($kbTranslationDrafts as $locale => $draft)
                                     @php
-                                        $statusValue = $translation->status->value;
-                                        $statusLabel = match ($statusValue) {
+                                        $statusLabel = match ($draft['status']) {
                                             'completed' => __('platform.help.kb_translation_status_completed'),
                                             'failed' => __('platform.help.kb_translation_status_failed'),
                                             default => __('platform.help.kb_translation_status_pending'),
                                         };
-                                        $statusPill = match ($statusValue) {
+                                        $statusPill = match ($draft['status']) {
                                             'completed' => 'wp-pill wp-pill--done',
                                             'failed' => 'wp-pill wp-pill--closed',
                                             default => 'wp-pill wp-pill--new',
                                         };
                                     @endphp
-                                    <li class="wp-card wp-card-pad wp-stack-tight" wire:key="kb-translation-{{ $translation->id }}">
+                                    <li class="wp-card wp-card-pad wp-stack-tight" wire:key="kb-translation-{{ $editingKbId }}-{{ $locale }}">
                                         <div class="wp-row">
-                                            <strong>{{ strtoupper($translation->locale) }}</strong>
+                                            <strong>{{ \App\Support\Translation\LocaleSupport::languageLabel($locale) }} ({{ strtoupper($locale) }})</strong>
                                             <span class="{{ $statusPill }}">{{ $statusLabel }}</span>
                                         </div>
-                                        @if (filled($translation->patterns))
-                                            <div class="wp-field">
-                                                <p class="wp-label">{{ __('platform.help.kb_patterns') }}</p>
-                                                <p class="wp-text-body wp-text-sm">{!! nl2br(e(implode("\n", $translation->patterns ?? []))) !!}</p>
-                                            </div>
-                                        @endif
-                                        @if (filled($translation->answer))
-                                            <div class="wp-field">
-                                                <p class="wp-label">{{ __('platform.help.kb_answer') }}</p>
-                                                <p class="wp-text-body wp-text-sm">{!! nl2br(e($translation->answer)) !!}</p>
-                                            </div>
-                                        @elseif ($statusValue === 'pending')
-                                            <p class="wp-muted wp-text-sm">{{ __('platform.help.kb_translation_pending_body') }}</p>
-                                        @endif
+                                        <div class="wp-field">
+                                            <label class="wp-label" for="kbTranslationPatterns-{{ $locale }}">{{ __('platform.help.kb_patterns') }}</label>
+                                            <textarea id="kbTranslationPatterns-{{ $locale }}" class="wp-textarea" rows="3"
+                                                      wire:model="kbTranslationDrafts.{{ $locale }}.patterns"></textarea>
+                                            @error('kbTranslationDrafts.'.$locale.'.patterns') <p class="wp-error">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div class="wp-field">
+                                            <label class="wp-label" for="kbTranslationAnswer-{{ $locale }}">{{ __('platform.help.kb_answer') }}</label>
+                                            <textarea id="kbTranslationAnswer-{{ $locale }}" class="wp-textarea" rows="4"
+                                                      wire:model="kbTranslationDrafts.{{ $locale }}.answer"
+                                                      placeholder="{{ __('platform.help.kb_translation_answer_placeholder') }}"></textarea>
+                                            @error('kbTranslationDrafts.'.$locale.'.answer') <p class="wp-error">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div class="wp-cluster">
+                                            <button type="button" class="btn btn--ghost btn--sm"
+                                                    wire:click="saveKbTranslation('{{ $locale }}')">
+                                                {{ __('platform.help.kb_translation_save') }}
+                                            </button>
+                                            @if ($kbTranslationSavedLocale === $locale)
+                                                <span class="wp-muted wp-text-sm">{{ __('platform.help.kb_translation_saved') }}</span>
+                                            @endif
+                                        </div>
                                     </li>
                                 @endforeach
                             </ul>
@@ -185,6 +192,6 @@
 
                 <button type="submit" class="btn btn--primary">{{ __('common.button.save') }}</button>
             </form>
-        </div>
+        </x-wp-modal>
     @endif
 </div>

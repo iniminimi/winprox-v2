@@ -6,10 +6,12 @@ use App\Actions\HelpChat\DeleteHelpChatKbEntryAction;
 use App\Actions\HelpChat\DismissHelpChatUnansweredQuestionAction;
 use App\Actions\HelpChat\EnsureHelpChatKbEntryTranslationSlotsAction;
 use App\Actions\HelpChat\SaveHelpChatKbEntryAction;
+use App\Actions\HelpChat\SaveHelpChatKbEntryTranslationAction;
+use App\Http\Requests\HelpChat\SaveHelpChatKbEntryTranslationRequest;
 use App\Models\HelpChatKnowledgeBaseEntry;
-use App\Models\HelpChatKnowledgeBaseEntryTranslation;
 use App\Models\HelpChatUnansweredQuestion;
 use App\Models\Tenant;
+use App\Support\Translation\LocaleSupport;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
@@ -40,8 +42,10 @@ class Help extends Component
 
     public ?string $answeringQuestionText = null;
 
-    /** @var list<HelpChatKnowledgeBaseEntryTranslation> */
-    public array $kbTranslations = [];
+    /** @var array<string, array{patterns: string, answer: string, status: string}> */
+    public array $kbTranslationDrafts = [];
+
+    public ?string $kbTranslationSavedLocale = null;
 
     public function mount(): void
     {
@@ -86,7 +90,7 @@ class Help extends Component
         $this->kbPatterns = implode("\n", $entry->patterns ?? []);
         $this->kbAnswer = $entry->answer;
         $this->kbIsActive = $entry->is_active;
-        $this->kbTranslations = $entry->translations->sortBy('locale')->values()->all();
+        $this->fillTranslationDrafts($entry);
         $this->answeringQuestionId = null;
         $this->answeringQuestionText = null;
         $this->resetErrorBag();
@@ -175,8 +179,59 @@ class Help extends Component
         $this->kbIsActive = true;
         $this->answeringQuestionId = null;
         $this->answeringQuestionText = null;
-        $this->kbTranslations = [];
+        $this->kbTranslationDrafts = [];
+        $this->kbTranslationSavedLocale = null;
         $this->resetErrorBag();
+    }
+
+    public function saveKbTranslation(string $locale, SaveHelpChatKbEntryTranslationAction $save): void
+    {
+        if ($this->editingKbId === null || ! array_key_exists($locale, $this->kbTranslationDrafts)) {
+            return;
+        }
+
+        $entry = HelpChatKnowledgeBaseEntry::query()->findOrFail($this->editingKbId);
+        $this->authorize('update', $entry);
+
+        $prefix = 'kbTranslationDrafts.'.$locale.'.';
+        $this->kbTranslationSavedLocale = null;
+        $validated = $this->validate(SaveHelpChatKbEntryTranslationRequest::rulesFor($prefix));
+        $draft = $validated['kbTranslationDrafts'][$locale];
+
+        $patterns = preg_split('/\r\n|\r|\n/', $draft['patterns']) ?: [];
+
+        try {
+            $save->handle($entry->id, $locale, $patterns, $draft['answer'], auth()->id());
+        } catch (\InvalidArgumentException $e) {
+            $field = $e->getMessage() === 'answer_required' ? 'answer' : 'patterns';
+            $this->addError($prefix.$field, __('platform.help.kb_translation_'.$field.'_required'));
+
+            return;
+        }
+
+        $entry->load('translations');
+        $this->fillTranslationDrafts($entry);
+        $this->kbTranslationSavedLocale = $locale;
+    }
+
+    private function fillTranslationDrafts(HelpChatKnowledgeBaseEntry $entry): void
+    {
+        $rows = $entry->translations->keyBy('locale');
+        $sourcePatterns = implode("\n", $entry->patterns ?? []);
+        $drafts = [];
+
+        foreach (LocaleSupport::targetLocalesForSource($entry->original_language) as $locale) {
+            $row = $rows->get($locale);
+            $patterns = implode("\n", $row?->patterns ?? []);
+
+            $drafts[$locale] = [
+                'patterns' => $patterns !== '' ? $patterns : $sourcePatterns,
+                'answer' => (string) ($row?->answer ?? ''),
+                'status' => $row?->status->value ?? 'pending',
+            ];
+        }
+
+        $this->kbTranslationDrafts = $drafts;
     }
 
     public function render()

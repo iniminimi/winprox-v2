@@ -112,12 +112,16 @@
         "kb_translation_import_missing": "Wissensbasis-Eintrag nicht gefunden oder inaktiv.",
         "kb_translation_import_patterns_mismatch": "Anzahl der Muster stimmt nicht mit der Quellsprache überein.",
         "kb_translations_title": "Übersetzungen",
-        "kb_translations_hint": "Nur Lesen. Quelle oben bearbeiten; Übersetzungen über Plattform → Übersetzungen (Ollama).",
+        "kb_translations_hint": "Übersetzen Sie Muster und Antwort manuell pro Sprache, oder lassen Sie Ollama das über Plattform → Übersetzungen erledigen. Wenn Sie den Quelltext oben ändern, müssen alle Übersetzungen neu erstellt werden.",
         "kb_translations_empty": "Noch keine Übersetzungsslots.",
         "kb_translation_status_pending": "Pending",
         "kb_translation_status_completed": "Übersetzt",
         "kb_translation_status_failed": "Fehlgeschlagen",
-        "kb_translation_pending_body": "Wartet auf Ollama-Übersetzung."
+        "kb_translation_save": "Übersetzung speichern",
+        "kb_translation_saved": "Gespeichert.",
+        "kb_translation_answer_placeholder": "Noch nicht übersetzt.",
+        "kb_translation_patterns_required": "Fügen Sie mindestens ein Muster hinzu.",
+        "kb_translation_answer_required": "Geben Sie die übersetzte Antwort ein."
     },
     "email_unsubscribe": {
         "title": "E-Mail-Abmeldungen",

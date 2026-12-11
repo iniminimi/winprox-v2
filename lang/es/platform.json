@@ -112,12 +112,16 @@
         "kb_translation_import_missing": "Elemento de base de conocimiento no encontrado o inactivo.",
         "kb_translation_import_patterns_mismatch": "El número de patrones no coincide con el idioma de origen.",
         "kb_translations_title": "Traducciones",
-        "kb_translations_hint": "Solo lectura. Edite el origen arriba; traducciones via Plataforma → Traducciones (Ollama).",
+        "kb_translations_hint": "Traduce los patrones y la respuesta manualmente por idioma, o deja que Ollama lo haga en Plataforma → Traducciones. Si cambias el texto de origen arriba, hay que rehacer todas las traducciones.",
         "kb_translations_empty": "Aún no hay slots de traducción.",
         "kb_translation_status_pending": "Pendiente",
         "kb_translation_status_completed": "Traducido",
         "kb_translation_status_failed": "Fallido",
-        "kb_translation_pending_body": "Esperando traducción Ollama."
+        "kb_translation_save": "Guardar traducción",
+        "kb_translation_saved": "Guardado.",
+        "kb_translation_answer_placeholder": "Aún sin traducir.",
+        "kb_translation_patterns_required": "Añade al menos un patrón.",
+        "kb_translation_answer_required": "Introduce la respuesta traducida."
     },
     "email_unsubscribe": {
         "title": "Bajas de correo",
