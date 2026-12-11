@@ -149,7 +149,7 @@ class BuildDashboardIntentHubAction
             && $user->can('manageBalanceAny', Worker::class)) {
             $tiles[] = [
                 'key' => 'overtime_correction',
-                'icon' => 'time',
+                'icon' => 'adjustments',
                 'tone' => 'units',
                 'title' => 'dashboard.intent.tiles.overtime_correction.title',
                 'body' => 'dashboard.intent.tiles.overtime_correction.body',

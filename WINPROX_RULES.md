@@ -354,6 +354,7 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
 - **Knop:** altijd `.btn` + één variant (`--primary` emerald, `--ghost` secundair, `--warning` amber, `--danger` red). Geometrie uit tokens (hoogte 2.5rem, radius 1rem, `font-weight:700`). Hover `translateY(-2px)` + zachte schaduw; active terug naar 0. **Geen** losse utility-knoppen per scherm.
 - **Pil/status:** altijd `.wp-pill` + één variant per status: `--new` (Nieuw), `--progress` (In uitvoering), `--done` (Afgehandeld), `--closed` (Gesloten). **Geen tien stijlen voor dezelfde pil.**
 - **Kader/kaart/paneel:** altijd `.wp-card` (oppervlak `#ffffff`, rand `#e5e7eb`, radius 12–16px, zachte gelaagde schaduw, consistente padding). Sectiekop binnen een kaart via gedeelde class, geen ad-hoc varianten. **Geen tien soorten kaders.**
+- **Iconen in tegels, knoppen en kaders:** altijd een lijn-icoon uit `<x-wp-icon>` (inline SVG, heroicons-outline, `currentColor`), zoals de andere tegels. **Nooit** een afbeelding (PNG uit `images/icons`, `wp-icon--img`) op een startpagina-tegel of KPI-kader. Bestaat er geen passend lijn-icoon, voeg dan één SVG-pad toe aan `$paths` in `wp-icon.blade.php`.
 - Nieuwe variant nodig? Definieer hem **één keer** in de gedeelde CSS (tokens + component-class), hergebruik daarna overal. Wijk je af, dan eerst de gedeelde class uitbreiden — niet lokaal overschrijven.
 
 ### 6.5 Apparaat-targeting (responsive)

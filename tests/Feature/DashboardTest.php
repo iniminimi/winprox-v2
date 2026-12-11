@@ -1,5 +1,9 @@
 <?php
 
+use App\Actions\Dashboard\BuildDashboardIntentHubAction;
+use App\Enums\IssueSource;
+use App\Enums\PlannedShiftStatus;
+use App\Enums\ShiftTypeKind;
 use App\Enums\TaskStatus;
 use App\Livewire\Dashboard;
 use App\Models\Category;
@@ -7,11 +11,15 @@ use App\Models\ClockPoint;
 use App\Models\InternalTeam;
 use App\Models\Issue;
 use App\Models\Location;
+use App\Models\PlannedShift;
+use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\User;
 use App\Models\Worker;
 use App\Support\Tenancy;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Blade;
 use Livewire\Livewire;
 
 afterEach(fn () => Tenancy::forget());
@@ -120,7 +128,7 @@ it('zet wacht-op-controle meldingen bovenaan en daarna de nieuwste', function ()
     Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $location->id]);
     ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
 
-    $makeApproved = function (string $description, \Carbon\CarbonInterface $createdAt) use ($tenant) {
+    $makeApproved = function (string $description, CarbonInterface $createdAt) use ($tenant) {
         return Issue::factory()->create([
             'tenant_id' => $tenant->id,
             'status' => TaskStatus::New,
@@ -266,7 +274,7 @@ it('toont conditionele actie-KPIâ€™s alleen bij telling groter dan nul', fu
         'tenant_id' => $tenant->id,
         'status' => TaskStatus::New,
         'approved_at' => now(),
-        'source' => \App\Enums\IssueSource::Iot,
+        'source' => IssueSource::Iot,
         'description' => 'Open IoT-alarm',
     ]);
 
@@ -298,7 +306,7 @@ it('verbergt IoT-KPI zonder IoT-module ook bij open IoT-meldingen', function () 
         'tenant_id' => $tenant->id,
         'status' => TaskStatus::New,
         'approved_at' => now(),
-        'source' => \App\Enums\IssueSource::Iot,
+        'source' => IssueSource::Iot,
         'description' => 'Verborgen IoT zonder module',
     ]);
 
@@ -596,10 +604,10 @@ it('toont bezettingstekort-KPI met link naar het uurrooster', function () {
     Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $location->id]);
     ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
 
-    $type = \App\Models\ShiftType::factory()->create([
+    $type = ShiftType::factory()->create([
         'tenant_id' => $tenant->id,
         'code' => 'D',
-        'kind' => \App\Enums\ShiftTypeKind::Work,
+        'kind' => ShiftTypeKind::Work,
         'is_active' => true,
     ]);
     $location->update(['min_staffing' => [(string) $type->id => 1]]);
@@ -613,14 +621,14 @@ it('toont bezettingstekort-KPI met link naar het uurrooster', function () {
     for ($i = 0; $i < 7; $i++) {
         $date = now()->startOfWeek()->addDays($i);
         if ($date->isToday() || $date->isFuture()) {
-            \App\Models\PlannedShift::factory()->create([
+            PlannedShift::factory()->create([
                 'tenant_id' => $tenant->id,
                 'worker_id' => $worker->id,
                 'work_date' => $date->toDateString(),
                 'shift_type_id' => $type->id,
-                'kind' => \App\Enums\ShiftTypeKind::Work,
+                'kind' => ShiftTypeKind::Work,
                 'location_id' => $location->id,
-                'status' => \App\Enums\PlannedShiftStatus::Draft,
+                'status' => PlannedShiftStatus::Draft,
             ]);
         }
     }
@@ -628,4 +636,24 @@ it('toont bezettingstekort-KPI met link naar het uurrooster', function () {
     Livewire::actingAs($user)
         ->test(Dashboard::class)
         ->assertDontSee(__('dashboard.kpi.staffing_shortfalls'));
+});
+
+it('gebruikt op elke startpagina-tegel een lijn-icoon en nooit een afbeelding', function () {
+    $tenant = Tenant::factory()->create([
+        'has_time_module' => true,
+        'work_menu_inspection_rounds_enabled' => true,
+    ]);
+    $user = User::factory()->create(['tenant_id' => $tenant->id]);
+    Tenancy::actAs($tenant->id);
+    InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
+
+    $hub = app(BuildDashboardIntentHubAction::class)->handle($tenant, $user);
+
+    expect($hub->tiles)->not->toBeEmpty();
+    foreach ($hub->tiles as $tile) {
+        $html = Blade::render('<x-wp-icon :name="$name" />', ['name' => $tile['icon']]);
+        expect($html)->toContain('<svg')
+            ->and($html)->not->toContain('wp-icon--img');
+    }
 });
