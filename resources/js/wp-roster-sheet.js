@@ -371,6 +371,28 @@ function lockedColumnIndexes(payload) {
     );
 }
 
+/** Is deze gridkolom (1-based datumkolom) een vergrendelde dag in het verleden? */
+function isLockedColumn(payload, colIndex) {
+    const date = payload?.dates?.[Number(colIndex) - 1];
+
+    return Boolean(date) && (payload.locked_dates ?? []).includes(date);
+}
+
+/**
+ * Selecteerbaar bereik van datumkolommen: vergrendelde dagen (altijd de
+ * vroegste datums) vallen erbuiten. Geeft null als niets selecteerbaar is.
+ */
+function selectableDayRange(payload, x1, x2) {
+    const dayCount = payload?.dates?.length ?? 0;
+    let lo = Math.max(1, x1);
+    const hi = Math.min(dayCount, x2);
+    while (lo <= hi && isLockedColumn(payload, lo)) {
+        lo += 1;
+    }
+
+    return lo <= hi ? [lo, hi] : null;
+}
+
 /** Kolommen die een nieuwe week starten na een gap (vrijdag → maandag zonder weekends). */
 function weekStartColumnIndexes(payload) {
     const dates = payload.dates ?? [];
@@ -504,14 +526,17 @@ function applyStaffingMarkers(worksheet, payload) {
         const date = payload.dates?.[colIndex - 1];
         const groups = date ? (byDate[date] ?? []) : [];
         const marked = groups.length > 0;
+        // Aanvullen kan niet op een vergrendelde dag: geen klik-hint of -doel.
+        const fillable = Boolean(payload.staffing_fill_hint) && !isLockedColumn(payload, colIndex);
         header.classList.toggle('wp-roster-col--staffing-shortfall', marked);
         if (marked) {
             header.dataset.wpStaffingTip = JSON.stringify({
                 title: payload.staffing_shortfalls_title || '',
                 groups,
-                hint: payload.staffing_fill_hint || '',
+                hint: fillable ? payload.staffing_fill_hint : '',
             });
-            if (payload.staffing_fill_hint) {
+            delete header.dataset.wpStaffingDate;
+            if (fillable) {
                 header.dataset.wpStaffingDate = date;
             }
         } else {
@@ -1395,12 +1420,25 @@ export function bind(root, wire) {
         td.classList.add('wp-roster-cell--day-selected');
         lastDayCell = td;
     };
+    const clearDaySelection = () => {
+        lastDayCell?.classList.remove('wp-roster-cell--day-selected');
+        lastDayCell = null;
+        lastDaySelection = null;
+        worksheet?.resetSelection?.();
+    };
     const trackDaySelection = (event) => {
         if (event.button !== 0) {
             return;
         }
         const td = event.target?.closest?.('td');
         if (!td || td.dataset.x == null || td.dataset.y == null) {
+            return;
+        }
+        if (isLockedColumn(payload, td.dataset.x)) {
+            // Dag in het verleden: geen kader, en "Dag bewerken" in de
+            // toolbar mag niet stilletjes de vorige selectie openen.
+            clearDaySelection();
+
             return;
         }
         selectDayCell(td);
@@ -1442,10 +1480,18 @@ export function bind(root, wire) {
     // bestaande root click-handler via data-wp-roster-day.
     const menu = root.querySelector('[data-wp-roster-menu]');
     const menuHours = menu?.querySelector('[data-wp-roster-menu-hours]');
+    const menuDay = menu?.querySelector('[data-wp-roster-day]');
+    if (menuDay && !menuDay.dataset.labelEdit) {
+        menuDay.dataset.labelEdit = menuDay.textContent.trim();
+    }
+    // Cel waarop het menu geopend werd (ook een vergrendelde dag, die geen
+    // selectiekader krijgt).
+    let menuTarget = null;
     const closeMenu = () => {
         if (menu) {
             menu.hidden = true;
         }
+        menuTarget = null;
     };
     const openGridMenu = (event) => {
         const td = event.target?.closest?.('td');
@@ -1462,8 +1508,27 @@ export function bind(root, wire) {
             closeMenu();
             return;
         }
-        selectDayCell(td);
+        const locked = isLockedColumn(payload, colIndex);
         const hoursUrl = td.dataset.wpHoursUrl ?? '';
+        // Verleden: enkel "Corrigeren" voor wie dat mag, en "Uren openen".
+        const showDay = !locked || Boolean(payload.can_correct);
+        if (!showDay && hoursUrl === '') {
+            closeMenu();
+            clearDaySelection();
+            return;
+        }
+        if (locked) {
+            clearDaySelection();
+        } else {
+            selectDayCell(td);
+        }
+        menuTarget = [colIndex, rowIndex];
+        if (menuDay) {
+            menuDay.hidden = !showDay;
+            menuDay.textContent = locked
+                ? (payload.correct_label || menuDay.dataset.labelEdit)
+                : menuDay.dataset.labelEdit;
+        }
         if (menuHours) {
             menuHours.hidden = hoursUrl === '';
             menuHours.dataset.hoursUrl = hoursUrl;
@@ -1617,12 +1682,14 @@ export function bind(root, wire) {
                 // Enkel echte datumcellen zijn selecteerbaar: naamkolom (0)
                 // en de statistiekkolommen (> dayCount) niet. Selecties die
                 // er deels overheen lopen klemmen naar de datumkolommen.
-                if (x2 < 1 || x1 > dayCount) {
+                // Vergrendelde dagen (verleden) vallen er ook buiten: geen
+                // kader, niet mee in slepen, shift-klik of pijltjes.
+                const range = selectableDayRange(payload, x1, x2);
+                if (!range) {
                     return false;
                 }
-                if (x1 < 1 || x2 > dayCount) {
-                    const cx1 = Math.max(1, x1);
-                    const cx2 = Math.min(dayCount, x2);
+                const [cx1, cx2] = range;
+                if (cx1 !== x1 || cx2 !== x2) {
                     requestAnimationFrame(() => {
                         worksheet?.updateSelectionFromCoords(cx1, y1, cx2, y2);
                     });
@@ -1771,15 +1838,19 @@ export function bind(root, wire) {
             if (!worksheet || !payload || typeof wire.openDayEditor !== 'function') {
                 return;
             }
+            const fromMenu = Boolean(menu?.contains(event.target));
+            const target = fromMenu ? menuTarget : null;
             closeMenu();
             // Jspreadsheet reset selectedCell bij mousedown buiten het grid (o.a.
             // deze knop) — gebruik de bijgehouden laatste selectie.
-            const sel = lastDaySelection ?? worksheet.selectedCell;
+            const sel = target ?? lastDaySelection ?? worksheet.selectedCell;
             const colIndex = Array.isArray(sel) ? Number(sel[0]) : NaN;
             const rowIndex = Array.isArray(sel) ? Number(sel[1]) : NaN;
             const rowDef = gridRowDefs(payload)[rowIndex];
             const date = payload.dates?.[colIndex - 1];
-            if (!rowDef || rowDef.type !== 'worker' || !date) {
+            // Vroegere dag enkel via het menu "Corrigeren", voor wie dat mag.
+            const lockedBlocked = isLockedColumn(payload, colIndex) && !(fromMenu && payload.can_correct);
+            if (!rowDef || rowDef.type !== 'worker' || !date || lockedBlocked) {
                 showError(payload.day_editor_hint || '');
 
                 return;

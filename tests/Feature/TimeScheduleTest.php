@@ -2312,6 +2312,30 @@ it('laat een medewerker het verleden corrigeren als de tenant het vinkje aanzet'
         ->and($admin->fresh()->can('correct', PlannedShift::class))->toBeTrue();
 });
 
+it('geeft het rooster door wie vroegere dagen mag corrigeren (geen bewerkopties voor de rest)', function () {
+    $this->travelTo(Carbon::parse('2026-10-15 12:00:00'));
+    [$tenant, $admin] = scheduleTenant();
+    $employee = User::factory()->create([
+        'tenant_id' => $tenant->id,
+        'role' => User::ROLE_EMPLOYEE,
+    ]);
+
+    $payloadFor = fn (User $user) => Livewire::actingAs($user)
+        ->test(RosterIndex::class)
+        ->instance()
+        ->payload(app(ListRosterWeekAction::class));
+
+    $employeePayload = $payloadFor($employee);
+    expect($employeePayload['can_correct'])->toBeFalse()
+        ->and($employeePayload['locked_dates'])->toContain('2026-10-12', '2026-10-14')
+        ->and($employeePayload['locked_dates'])->not->toContain('2026-10-15')
+        ->and($payloadFor($admin)['can_correct'])->toBeTrue()
+        ->and($payloadFor($admin)['correct_label'])->toBe(__('time.schedule.correction.open'));
+
+    app(UpdateTenantEmployeesMayCorrectRosterAction::class)->handle($tenant->fresh(), true, (int) $admin->id);
+    expect($payloadFor($employee->fresh())['can_correct'])->toBeTrue();
+});
+
 it('beoordeelt vergrendeling rond middernacht en DST-overgangen op de app-tijdzone', function () {
     // Middernacht: gisteren vergrendeld, vandaag bewerkbaar.
     $this->travelTo(Carbon::parse('2026-10-15 00:30:00', 'Europe/Brussels'));
