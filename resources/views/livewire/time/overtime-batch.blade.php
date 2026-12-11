@@ -17,7 +17,7 @@
                 @endif
                 @error('batch') <p class="wp-flash wp-flash--danger">{{ $message }}</p> @enderror
 
-                <div class="wp-overtime-batch__settings">
+                <div class="wp-form-grid-2">
                     <div class="wp-field">
                         <label class="wp-label" for="batch-location">{{ __('time.balance.batch.location') }}</label>
                         <select id="batch-location" class="wp-select" wire:model.live="location">
@@ -36,6 +36,8 @@
                             @endforeach
                         </select>
                     </div>
+                </div>
+                <div class="wp-form-grid-2">
                     <div class="wp-field">
                         <label class="wp-label" for="batch-date">{{ __('time.balance.date') }}</label>
                         <input id="batch-date" type="date" class="wp-input" wire:model.live="date">
