@@ -37,6 +37,7 @@ use App\Models\WorkShift;
 use App\Support\Portal\WorkerDeviceSession;
 use App\Support\Tenancy;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 
 afterEach(function () {
@@ -613,4 +614,12 @@ it('toont de schakelaar voor de herinnering op het beginscherm van het portaal',
 
     Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
         ->assertDontSee('wire:click="setClockReminders($event.target.checked)"', false);
+});
+
+it('slaat de herinneringen over zolang de migratie nog niet gedraaid is', function () {
+    pushWorker('https://push.example/no-migration');
+    Schema::shouldReceive('hasColumn')->with('tenants', 'time_clock_reminders')->andReturn(false);
+
+    expect(app(RemindMissedClockInsAction::class)->handle())->toBe(0)
+        ->and(app(RemindForgottenClockOutsAction::class)->handle())->toBe(0);
 });

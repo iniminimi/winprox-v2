@@ -14,6 +14,7 @@ use App\Models\Worker;
 use App\Models\WorkShift;
 use App\Support\Tenancy;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Collection;
 
 /**
@@ -31,6 +32,10 @@ class RemindForgottenClockOutsAction
 
     public function handle(?Carbon $now = null): int
     {
+        // Een deploy zet de code live vóór de migratie: zonder de kolommen slaat de cron over.
+        if (! Schema::hasColumn('tenants', 'time_clock_reminders') || ! Schema::hasColumn('workers', 'clock_reminders')) {
+            return 0;
+        }
         $now = ($now ?? now())->copy();
         $sent = 0;
 
