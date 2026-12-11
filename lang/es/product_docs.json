@@ -149,7 +149,8 @@
                     "Un rechazo pide un motivo. Tras la decisión se ve quién aprobó o rechazó.",
                     "Una solicitud abierta o aprobada se puede retirar mientras la ausencia no haya empezado.",
                     "Al aprobar, los turnos existentes se quedan primero. Después WinProx los sustituye en el cuadrante por la ausencia.",
-                    "En Clock Point la persona ve el permiso restante de este año sobre el derecho, y del año siguiente si hay un derecho. Las horas extra son el tiempo trabajado hasta hoy menos el cuadrante publicado, menos la compensación ya en el cuadrante o en una solicitud abierta. No es un cálculo de nómina."
+                    "En Clock Point la persona ve el permiso restante de este año sobre el derecho, y del año siguiente si hay un derecho. Las horas extra son el tiempo trabajado hasta hoy menos el cuadrante publicado, menos la compensación ya en el cuadrante o en una solicitud abierta. No es un cálculo de nómina.",
+                    "Códigos de nómina: cada organización crea sus propios códigos por tipo (vacaciones, recuperación, enfermedad, otros) en Time → Tipos de turno → Códigos de nómina, con un código predeterminado por tipo de turno. A partir de una fecha elegida, cada día de ausencia necesita un código. Usted elige el código al aprobar, en el editor del día y después de guardar el cuadrante; Alarmas, un contador junto a Publicar y un mosaico de inicio muestran los días sin código. WinProx no calcula nóminas; los trabajadores no ven los códigos."
                 ]
             },
             {
@@ -701,7 +702,7 @@
                         ],
                         [
                             "Time",
-                            "Fichar entrada/salida, turnos (el fichaje API no vincula un móvil); liberar dispositivo vinculado; fichaje manual (POST /api/v1/time/manual-clock-in, origen admin, no vincula teléfono); aplicar pausa mínima (POST /api/v1/time/work-shifts/{id}/apply-required-break); los equipos exponen required_break_minutes; visitas GPS POST /api/v1/time/work-visits/start (unit_id o location_id) y .../end (time:write); webhooks time.visit.started / time.visit.ended. La planificación (GET/PUT /api/v1/time/schedule y shift-types) responde 403 si el cuadrante está apagado; el fichaje sigue. Un tipo de trabajo puede enviar franjas flexibles; no cambian el fichaje. Los shift-types llevan all_locations y location_ids (filtro ?location_id=); el mismo código puede tener otro horario por ubicación"
+                            "Fichar entrada/salida, turnos (el fichaje API no vincula un móvil); liberar dispositivo vinculado; fichaje manual (POST /api/v1/time/manual-clock-in, origen admin, no vincula teléfono); aplicar pausa mínima (POST /api/v1/time/work-shifts/{id}/apply-required-break); los equipos exponen required_break_minutes; visitas GPS POST /api/v1/time/work-visits/start (unit_id o location_id) y .../end (time:write); webhooks time.visit.started / time.visit.ended. La planificación (GET/PUT /api/v1/time/schedule y shift-types) responde 403 si el cuadrante está apagado; el fichaje sigue. Un tipo de trabajo puede enviar franjas flexibles; no cambian el fichaje. Los shift-types llevan all_locations y location_ids (filtro ?location_id=); el mismo código puede tener otro horario por ubicación Códigos de nómina: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from y POST /api/v1/time/schedule/payroll-codes (código en días del cuadrante, también a posteriori); webhooks time.payroll_code.saved y time.schedule.payroll_codes_set."
                         ],
                         [
                             "ESG",

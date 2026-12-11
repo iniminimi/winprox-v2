@@ -149,7 +149,8 @@
                     "Een weigering vraagt een reden. Na de beslissing is zichtbaar wie heeft goedgekeurd of geweigerd.",
                     "Een open of goedgekeurde aanvraag kan worden ingetrokken zolang de afwezigheid nog niet begonnen is.",
                     "Bij goedkeuring blijven de bestaande diensten eerst staan. Daarna vervangt WinProx ze in het rooster door de afwezigheid.",
-                    "Op Clock Point ziet de medewerker het resterende verlof van dit jaar van het recht, en van volgend jaar als daar een recht is. De overuren zijn de gewerkte tijd tot vandaag min het gepubliceerde rooster, min recup die al op het rooster staat of als aanvraag openstaat. Dat is geen loonberekening."
+                    "Op Clock Point ziet de medewerker het resterende verlof van dit jaar van het recht, en van volgend jaar als daar een recht is. De overuren zijn de gewerkte tijd tot vandaag min het gepubliceerde rooster, min recup die al op het rooster staat of als aanvraag openstaat. Dat is geen loonberekening.",
+                    "Looncodes: elke organisatie maakt in Time → Shifttypes → Looncodes haar eigen codes per soort (verlof, recup, ziek, andere), met een standaardcode per shifttype. Vanaf een gekozen datum heeft elke afwezigheidsdag een code nodig. Bij goedkeuren, in de dag-editor en na het bewaren van het rooster kiest u de code; Alarmen, een teller naast Publiceren en een tegel op het beginscherm tonen dagen zonder code. WinProx berekent geen loon; uitvoerders zien geen codes."
                 ]
             },
             {
@@ -703,7 +704,7 @@
                         ],
                         [
                             "Time",
-                            "In-/uitklokken, shifts (API-inkloken bindt geen gsm); gekoppeld toestel vrijgeven; manueel inklokken (POST /api/v1/time/manual-clock-in, bron admin, bindt geen gsm); minimumpauze toepassen (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams tonen required_break_minutes; GPS-werkbezoeken POST /api/v1/time/work-visits/start (unit_id of location_id) en .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule en shift-types) antwoordt 403 als het uurrooster uit staat; inklokken blijft. Een werktype kan glijvensters meesturen; die wijzigen de prik niet. Shift-types hebben all_locations en location_ids (filter ?location_id=); dezelfde code mag per locatie andere uren hebben"
+                            "In-/uitklokken, shifts (API-inkloken bindt geen gsm); gekoppeld toestel vrijgeven; manueel inklokken (POST /api/v1/time/manual-clock-in, bron admin, bindt geen gsm); minimumpauze toepassen (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams tonen required_break_minutes; GPS-werkbezoeken POST /api/v1/time/work-visits/start (unit_id of location_id) en .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule en shift-types) antwoordt 403 als het uurrooster uit staat; inklokken blijft. Een werktype kan glijvensters meesturen; die wijzigen de prik niet. Shift-types hebben all_locations en location_ids (filter ?location_id=); dezelfde code mag per locatie andere uren hebben Looncodes: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from en POST /api/v1/time/schedule/payroll-codes (code op roosterdagen, ook achteraf); webhooks time.payroll_code.saved en time.schedule.payroll_codes_set."
                         ],
                         [
                             "ESG",

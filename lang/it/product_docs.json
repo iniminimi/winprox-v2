@@ -149,7 +149,8 @@
                     "Un rifiuto chiede un motivo. Dopo la decisione si vede chi ha approvato o rifiutato.",
                     "Una richiesta aperta o approvata si può ritirare finché l’assenza non è iniziata.",
                     "All’approvazione i turni esistenti restano prima al loro posto. Poi WinProx li sostituisce nei turni con l’assenza.",
-                    "Su Clock Point la persona vede le ferie residue di quest’anno sul diritto, e dell’anno prossimo se c’è un diritto. Gli straordinari sono il tempo lavorato fino a oggi meno il turno pubblicato, meno il recupero già in turno o in una richiesta aperta. Non è un calcolo della paga."
+                    "Su Clock Point la persona vede le ferie residue di quest’anno sul diritto, e dell’anno prossimo se c’è un diritto. Gli straordinari sono il tempo lavorato fino a oggi meno il turno pubblicato, meno il recupero già in turno o in una richiesta aperta. Non è un calcolo della paga.",
+                    "Codici paga: ogni organizzazione crea i propri codici per genere (ferie, recupero, malattia, altro) in Time → Tipi di turno → Codici paga, con un codice predefinito per tipo di turno. Da una data scelta ogni giorno di assenza richiede un codice. Scegli il codice all’approvazione, nell’editor del giorno e dopo aver salvato il turno; Allarmi, un contatore accanto a Pubblica e un riquadro iniziale mostrano i giorni senza codice. WinProx non calcola le paghe; gli esecutori non vedono i codici."
                 ]
             },
             {
@@ -701,7 +702,7 @@
                         ],
                         [
                             "Time",
-                            "Timbratura ingresso/uscita, turni (la timbratura API non associa un telefono); svincolare dispositivo; timbratura manuale (POST /api/v1/time/manual-clock-in, origine admin, non collega un telefono); applica pausa minima (POST /api/v1/time/work-shifts/{id}/apply-required-break); i team espongono required_break_minutes; visite GPS POST /api/v1/time/work-visits/start (unit_id o location_id) e .../end (time:write); webhook time.visit.started / time.visit.ended. La pianificazione (GET/PUT /api/v1/time/schedule e shift-types) risponde 403 se i turni sono spenti; la timbratura resta. Un tipo di lavoro può inviare fasce flessibili; non cambiano la timbratura. Gli shift-types hanno all_locations e location_ids (filtro ?location_id=); lo stesso codice può avere orari diversi per sede"
+                            "Timbratura ingresso/uscita, turni (la timbratura API non associa un telefono); svincolare dispositivo; timbratura manuale (POST /api/v1/time/manual-clock-in, origine admin, non collega un telefono); applica pausa minima (POST /api/v1/time/work-shifts/{id}/apply-required-break); i team espongono required_break_minutes; visite GPS POST /api/v1/time/work-visits/start (unit_id o location_id) e .../end (time:write); webhook time.visit.started / time.visit.ended. La pianificazione (GET/PUT /api/v1/time/schedule e shift-types) risponde 403 se i turni sono spenti; la timbratura resta. Un tipo di lavoro può inviare fasce flessibili; non cambiano la timbratura. Gli shift-types hanno all_locations e location_ids (filtro ?location_id=); lo stesso codice può avere orari diversi per sede Codici paga: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from e POST /api/v1/time/schedule/payroll-codes (codice sui giorni del turno, anche dopo); webhook time.payroll_code.saved e time.schedule.payroll_codes_set."
                         ],
                         [
                             "ESG",

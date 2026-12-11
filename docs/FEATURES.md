@@ -1115,7 +1115,8 @@ productsector op `Tenant`.
   `time.presence.submitted` / `time.presence.failed` / `time.presence.skipped` (geen NISS in payload);
   `time.visit.started` / `time.visit.ended`;
   `time.schedule.saved` / `time.schedule.copied` / `time.schedule.published` / `time.shift_type.saved`;
-  `time.balance_checkpoint.saved` / `time.balance_checkpoint.deleted`.
+  `time.balance_checkpoint.saved` / `time.balance_checkpoint.deleted`;
+  `time.payroll_code.saved` / `time.schedule.payroll_codes_set` (looncodes).
 - Billing: CIAO zit in de jaarprijs (op aanvraag); geen los CIAO-only-plan zonder Time.
   Product_docs + FAQ bij implementatie (alle locales).
 
@@ -1480,6 +1481,45 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
 - **Print:** knop naast de titel opent een **nieuw venster** (zoals briefing); A4 **liggend**,
   zichtbare periode/filters. Achternaam langer dan **15 tekens** wordt afgekort met een punt,
   zodat de naam op één regel blijft.
+
+#### Looncodes (beslist 11 dec 2026)
+
+Eén generiek mechanisme voor alle klanten; geen sociaal secretariaat in code, data of tekst.
+WinProx bewaart per afwezigheidsdag de code die de klant zelf opgeeft. Geen loonberekening,
+geen export (volgt later), geen personeelsnummer.
+
+- **Beheer:** Time → Shifttypes, tabblad **Looncodes** (`?tab=codes`, `PayrollCodesPanel`).
+  Elke organisatie maakt eigen codes: code (max. 16 tekens, letters/cijfers/`. _ / -`, uniek per
+  organisatie), label (max. 80), soort (`ShiftTypeKind`: verlof, recup, ziek, andere; `work`
+  bestaat in het datamodel maar heeft nog geen scherm) en optionele toelichting. Geen standaardlijst.
+  Deactiveren kan altijd; wissen niet zodra een code gebruikt is (FK restrict). Code en soort
+  liggen vast zodra de code gebruikt is; de soort ook zolang ze standaardcode van een type is.
+  Tabel `payroll_codes`. Rechten: `PayrollCodePolicy` (beheerder, medewerker, superuser; rooster aan).
+- **Standaardcode** op het shifttype (`shift_types.default_payroll_code_id`, zelfde soort, actief).
+  Grid, dag-editor bij een ander type, vervanging en correctie nemen die code over.
+- **Plicht:** `tenants.payroll_codes_required_from` (datum op het tabblad Looncodes). Leeg = uit.
+  Vanaf die dag moet elke afwezigheidsdag een code hebben.
+- **Per dag:** `planned_shifts.payroll_code_id` en `absence_requests.payroll_code_id`. De keuzelijst
+  toont enkel actieve codes van de soort van het type (een al gekozen inactieve code blijft staan).
+  Beslismodal in Time → Aanvragen: keuzelijst **Looncode**, voorgevuld met de standaardcode;
+  verplicht om goed te keuren als de aanvraag op of na de startdatum eindigt. Zonder codes van die
+  soort: uitleg plus link naar het tabblad. Goedkeuren zet de code op elke dag; `AbsenceApproved`
+  draagt `payroll_code_id` en `payroll_code`. Dag-editor en correctievenster: keuzelijst naast het
+  afwezigheidstype. Alleen de code wijzigen zet een gepubliceerde dag niet terug in concept.
+  Herstelpunten en het terugzetten van een afwezigheid bewaren de code.
+- **Controle bij bewaren** (dag-editor, grid, correctie; ook in het verleden): één venster met enkel
+  de in die bewaring gewijzigde afwezigheidsdagen zonder code. Code per dag of één code voor
+  allemaal (als alle dagen dezelfde soort hebben); knoppen **Bewaren** en **Later invullen**.
+  Publiceren opent geen venster en blokkeert nooit; naast Publiceren staat een teller.
+- **Opvolging:** Alarmen-filter **Code ontbreekt** (concept en gepubliceerd, vanaf de startdatum,
+  per locatie van de kijker; een rij opent het rooster op `?day=&worker=` met de dag-editor open),
+  amber cel met tooltip "Code ontbreekt" in het rooster, dashboardtegel `missing_payroll_codes`
+  (alleen > 0, niet voor Checkmate). Uitvoerders en het Clock Point-portaal zien geen codes.
+- **API:** `GET/POST /time/payroll-codes`, `PATCH /time/payroll-codes/{id}`,
+  `POST /time/payroll-codes/{id}/active`, `PUT /time/payroll-codes/required-from`,
+  `POST /time/schedule/payroll-codes` (code op roosterdagen zetten, ook achteraf). `GET /time/schedule`
+  geeft per blok `payroll_code_id` en `missing_code`. Webhooks `time.payroll_code.saved` en
+  `time.schedule.payroll_codes_set`.
 
 ### 5g.7 Klokschermen (TFT met roterende QR)
 

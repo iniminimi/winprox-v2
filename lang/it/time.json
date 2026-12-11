@@ -171,7 +171,7 @@
         "type_roster_viewed": "Elenco evacuazione",
         "type_absence_clock_in": "Assenza",
         "type_missing_payroll_code": "Codice mancante",
-        "missing_payroll_code_hint": "Giorni di assenza senza codice paghe. Clicca per aprire il giorno nel turno."
+        "missing_payroll_code_hint": "Giorni di assenza senza codice paga. Clicca per aprire il giorno nel turno."
     },
     "manual_clock_in": {
         "button": "Timbratura manuale",
@@ -945,7 +945,7 @@
                 "break_minutes": "pausa",
                 "description": "nota",
                 "status": "stato",
-                "payroll_code_id": "codice paghe"
+                "payroll_code_id": "codice paga"
             },
             "block": {
                 "locked_day": ":date è bloccato.",
@@ -1358,8 +1358,8 @@
             "photos_max": "Al massimo 4 foto.",
             "photos_image": "Solo foto.",
             "photos_size": "Una foto è troppo grande.",
-            "payroll_code_required": "Scegli un codice paghe per questa assenza.",
-            "payroll_code_invalid": "Questo codice paghe non corrisponde a questo tipo di assenza o non è attivo."
+            "payroll_code_required": "Scegli un codice paga per questa assenza.",
+            "payroll_code_invalid": "Questo codice paga non corrisponde a questo tipo di assenza o non è attivo."
         },
         "photos_kept": "Le foto di una richiesta restano 6 mesi con la richiesta. Poi restano un mese in fondo ad Abbonamento.",
         "photos_expiring_note": "Queste foto escono dalla richiesta entro un mese. Poi restano un mese in fondo ad Abbonamento.",
@@ -1502,21 +1502,21 @@
             "code_in_use": "Questo codice è già in uso e non può più cambiare. Create un nuovo codice e disattivate questo.",
             "kind_in_use": "Il tipo non può più cambiare: il codice è in uso o è il codice predefinito di un tipo di turno.",
             "default_kind_mismatch": "Scegliete un codice paga attivo dello stesso tipo del tipo di turno.",
-            "code_kind_mismatch": "Scegli un codice paghe attivo dello stesso genere del tipo."
+            "code_kind_mismatch": "Scegli un codice paga attivo dello stesso genere del tipo."
         },
-        "picker_label": "Codice paghe",
-        "decide_no_codes": "Non ci sono ancora codici paghe attivi del genere :kind. Creali in",
-        "decide_required_hint": "Per approvare serve un codice paghe.",
+        "picker_label": "Codice paga",
+        "decide_no_codes": "Non ci sono ancora codici paga attivi del genere :kind. Creali in",
+        "decide_required_hint": "Per approvare serve un codice paga.",
         "missing": {
-            "title": "Codice paghe mancante",
-            "intro": "{1} A questo giorno di assenza modificato manca un codice paghe. Sceglilo ora o compilalo più tardi.|[2,*] A :count giorni di assenza modificati manca un codice paghe. Sceglili ora o compilali più tardi.",
+            "title": "Codice paga mancante",
+            "intro": "{1} A questo giorno di assenza modificato manca un codice paga. Sceglilo ora o compilalo più tardi.|[2,*] A :count giorni di assenza modificati manca un codice paga. Sceglili ora o compilali più tardi.",
             "all": "Un codice per tutti",
             "later": "Compila più tardi",
-            "saved": "Codici paghe salvati.",
-            "no_codes": "Alcuni generi non hanno ancora codici paghe attivi. Creali in",
+            "saved": "Codici paga salvati.",
+            "no_codes": "Alcuni generi non hanno ancora codici paga attivi. Creali in",
             "cell_title": "Codice mancante",
             "counter": "{1} Manca :count codice|[2,*] Mancano :count codici",
-            "counter_title": "Giorni di assenza di questo periodo senza codice paghe. Puoi comunque pubblicare; compilali da Allarmi o dall’editor del giorno."
+            "counter_title": "Giorni di assenza di questo periodo senza codice paga. Puoi comunque pubblicare; compilali da Allarmi o dall’editor del giorno."
         }
     }
 }

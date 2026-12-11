@@ -28,7 +28,7 @@
         "staffing_shortfalls": "Carenza di personale",
         "pending_absence_other": ":count Altro",
         "pending_absence_sick": ":count Malattia",
-        "missing_payroll_codes": "Codice paghe mancante"
+        "missing_payroll_codes": "Codice paga mancante"
     },
     "recent": {
         "title": "Segnalazioni recenti",

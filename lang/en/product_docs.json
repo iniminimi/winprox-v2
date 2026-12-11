@@ -149,7 +149,8 @@
                     "A refusal needs a reason. After the decision you can see who approved or refused.",
                     "An open or approved request can be withdrawn as long as the absence has not started.",
                     "On approval, the existing shifts stay at first. WinProx then replaces them in the roster with the absence.",
-                    "On Clock Point the person sees leave left this year of the entitlement, and next year when an entitlement is set. Overtime is time worked up to today minus the published roster, minus time off already on the roster or in an open request. This is not a pay calculation."
+                    "On Clock Point the person sees leave left this year of the entitlement, and next year when an entitlement is set. Overtime is time worked up to today minus the published roster, minus time off already on the roster or in an open request. This is not a pay calculation.",
+                    "Payroll codes: each organisation creates its own codes per kind (leave, time off in lieu, sick, other) in Time → Shift types → Payroll codes, with a default code per shift type. From a chosen date every absence day needs a code. You choose the code when approving, in the day editor and after saving the roster; Alarms, a counter next to Publish and a home tile show days without a code. WinProx does not calculate pay; workers do not see codes."
                 ]
             },
             {
@@ -702,7 +703,7 @@
                         ],
                         [
                             "Time",
-                            "Clock in/out, shifts (API clock-in does not bind a phone); release bound device; manual clock-in (POST /api/v1/time/manual-clock-in, admin source, does not bind a phone); apply minimum break (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams expose required_break_minutes; GPS work visits POST /api/v1/time/work-visits/start (unit_id or location_id) and .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule and shift-types) returns 403 when the roster is off; clock-in stays. A work type can include glide windows; they do not change the punch. Shift types carry all_locations and location_ids (filter ?location_id=); the same code may have other hours per location"
+                            "Clock in/out, shifts (API clock-in does not bind a phone); release bound device; manual clock-in (POST /api/v1/time/manual-clock-in, admin source, does not bind a phone); apply minimum break (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams expose required_break_minutes; GPS work visits POST /api/v1/time/work-visits/start (unit_id or location_id) and .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule and shift-types) returns 403 when the roster is off; clock-in stays. A work type can include glide windows; they do not change the punch. Shift types carry all_locations and location_ids (filter ?location_id=); the same code may have other hours per location Payroll codes: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from and POST /api/v1/time/schedule/payroll-codes (code on roster days, also afterwards); webhooks time.payroll_code.saved and time.schedule.payroll_codes_set."
                         ],
                         [
                             "ESG",

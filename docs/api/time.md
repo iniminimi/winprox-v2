@@ -81,4 +81,13 @@ Overtime checkpoints (start of time registration with an opening balance, payout
 `POST /time/balance-checkpoints/batch` with `date`, `reason`, optional `description` and `rows` (max 500) of `{worker_id, balance_minutes}`: one checkpoint per row with a shared `batch_id`. Workers who already have a checkpoint on that day are skipped, not overwritten. One invalid row saves nothing (422, error under `rows.{worker_id}`). Returns `batch_id`, `saved` and `skipped` (worker ids).
 `DELETE /time/balance-checkpoints/batch/{batch_id}` deletes every checkpoint of the batch and returns `deleted`. The caller must be allowed to manage every worker in the batch.
 
-Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`, `time.balance_checkpoint.saved`, `time.balance_checkpoint.deleted`.
+Payroll codes (the customer's own code per absence day; WinProx does no payroll calculation):
+`GET /time/payroll-codes` (`time:read`, optional `kind` and `active_only`) returns `required_from` and `codes` (`id`, `code`, `label`, `kind`, `is_active`, `sort_order`, `description`).
+`POST /time/payroll-codes` and `PATCH /time/payroll-codes/{id}` with `code` (max 16, letters, digits and `. _ / -`, unique per organisation), `label` (max 80), `kind` (`work`, `leave`, `recup`, `sick`, `other`) and optional `description` and `sort_order`. Once a code is used, its code and kind are fixed (422).
+`POST /time/payroll-codes/{id}/active` with `is_active`. A used code cannot be deleted, only deactivated.
+`PUT /time/payroll-codes/required-from` with `required_from` (Y-m-d or null). From that day every absence day needs a code.
+Shift types accept `default_payroll_code_id` (an active code of the same kind); omitting it on update keeps the stored value.
+`POST /time/schedule/payroll-codes` (`time:write`) with `assignments` (1–500) of `{planned_shift_id, payroll_code_id}` sets the code on roster days, also in the past. Only the code changes, not the status. The code must be active and of the same kind as the day. Returns `count` (days changed).
+`GET /time/schedule` includes `payroll_code_id` and `missing_code` per block.
+
+Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`, `time.balance_checkpoint.saved`, `time.balance_checkpoint.deleted`, `time.payroll_code.saved`, `time.schedule.payroll_codes_set`.
