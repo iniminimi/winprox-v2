@@ -32,6 +32,8 @@ use InvalidArgumentException;
  */
 class WorkerRecupBalanceAction
 {
+    public function __construct(private ResolveAbsenceDayMinutesAction $dayMinutes) {}
+
     public function handle(Tenant $tenant, Worker $worker, ?CarbonImmutable $today = null): int
     {
         if ((int) $worker->tenant_id !== (int) $tenant->id) {
@@ -263,7 +265,7 @@ class WorkerRecupBalanceAction
             $contract = $contracts->has($workerId) ? $contracts[$workerId] : null;
             $contract = $contract === null ? null : (int) $contract;
             foreach (array_keys($dates) as $date) {
-                $add($workerId, $date, -$this->fullDayMinutes($pattern, $contract, $date));
+                $add($workerId, $date, -$this->dayMinutes->handle($pattern, $contract, $date));
             }
         }
         foreach ($timedRecup as $workerId => $dates) {
@@ -303,7 +305,7 @@ class WorkerRecupBalanceAction
                 if (isset($fullRecup[$workerId][$date]) || isset($timedRecup[$workerId][$date])) {
                     continue;
                 }
-                $add($workerId, $date, -$this->fullDayMinutes($pattern, $contract, $date));
+                $add($workerId, $date, -$this->dayMinutes->handle($pattern, $contract, $date));
             }
         }
 
@@ -328,22 +330,6 @@ class WorkerRecupBalanceAction
         }
 
         return $byDate;
-    }
-
-    /**
-     * @param  array<int|string, int>  $pattern
-     */
-    private function fullDayMinutes(array $pattern, ?int $contractMinutes, string $date): int
-    {
-        $weekday = CarbonImmutable::parse($date)->isoWeekday();
-        if ($pattern !== []) {
-            return (int) ($pattern[$weekday] ?? 0);
-        }
-        if ($contractMinutes !== null && $contractMinutes > 0) {
-            return Worker::defaultWeekPattern($contractMinutes)[$weekday];
-        }
-
-        return 0;
     }
 
     private function hasTime(mixed $time): bool

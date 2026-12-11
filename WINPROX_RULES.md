@@ -236,7 +236,13 @@ credentials liggen op het WinProx-platform). Location (DDT + werkplaats), Worker
 Time → CIAO (submission-status/remarks + opnieuw). Geen nieuwe sidebar-producten buiten
 Time/Instellingen.
 
-**Verboden in deze laag:** Protime-achtige payroll (loonberekening, tellers voor het sociaal secretariaat, Dimona); CAW-webservice (ook niet in golf 2);
+**Looncodes (beslist 11 dec 2026):** WinProx registreert prestaties met een code van de klant
+(looncodes, `payroll_codes`): elke tenant beheert zelf zijn codes (code, label, soort zoals bij
+shifttypes) en kiest per afwezigheidsdag een code. Eén generiek mechanisme, nooit per klant of
+per sociaal secretariaat: geen naam van een secretariaat in tabellen, klassen of instellingen.
+De code is een label voor de loonadministratie van de klant, geen berekening.
+
+**Verboden in deze laag:** Protime-achtige payroll (loonberekening, loonregels per paritair comité, Dimona); CAW-webservice (ook niet in golf 2);
 `tenant.sector`; losse “Schoonmaak”-welkompagina als productvariant (campagne-landings blijven
 marketing, geen tenant-fork).
 
