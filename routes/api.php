@@ -261,6 +261,13 @@ Route::prefix('v1')->group(function () {
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->whereNumber('worker')
                 ->name('api.v1.time.workers.balance-checkpoints.store');
+            Route::post('time/balance-checkpoints/batch', [WorkerBalanceCheckpointController::class, 'storeBatch'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->name('api.v1.time.balance-checkpoints.batch.store');
+            Route::delete('time/balance-checkpoints/batch/{batchId}', [WorkerBalanceCheckpointController::class, 'destroyBatch'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->whereUuid('batchId')
+                ->name('api.v1.time.balance-checkpoints.batch.destroy');
             Route::delete('time/balance-checkpoints/{checkpoint}', [WorkerBalanceCheckpointController::class, 'destroy'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->whereNumber('checkpoint')

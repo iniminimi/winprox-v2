@@ -53,7 +53,31 @@
             "amount": "Indiquez le solde en heures, p. ex. 12:30 ou -3,5.",
             "start_exists": "Cet exécutant a déjà un début d'enregistrement. Supprimez-le d'abord ou choisissez la même date.",
             "start_after_checkpoint": "Il existe déjà un point de référence avant cette date. Le début doit être le premier point.",
-            "before_start": "Choisissez une date après le début de l'enregistrement des heures."
+            "before_start": "Choisissez une date après le début de l'enregistrement des heures.",
+            "exists_on_day": "A déjà un point ce jour-là.",
+            "batch_empty": "Cochez au moins une personne."
+        },
+        "batch": {
+            "open": "Points par site",
+            "title": "Points de référence par site",
+            "help": "Choisissez un site, un motif et un jour. Cochez qui participe et indiquez le nouveau solde de chacun. Un point déjà présent ce jour-là n’est pas écrasé.",
+            "location": "Site",
+            "choose_location": "Choisissez un site",
+            "everywhere": "Partout (pointe partout)",
+            "empty": "Aucun exécutant actif ici.",
+            "select_all": "Tout cocher",
+            "set_zero": "Mettre les cochés à 0",
+            "cap": "Plafonner à",
+            "apply_cap": "Appliquer aux cochés",
+            "current": "Solde avant ce jour",
+            "new": "Nouveau solde",
+            "save": "{0} Enregistrer|{1} Enregistrer pour :count personne|[2,*] Enregistrer pour :count personnes",
+            "saved": "{0} Rien enregistré.|{1} :saved point enregistré, :skipped ignoré(s).|[2,*] :saved points enregistrés, :skipped ignoré(s).",
+            "undone": "{1} :count point annulé.|[0,*] :count points annulés.",
+            "recent": "Séries récentes",
+            "people": "{1} :count personne|[0,*] :count personnes",
+            "undo": "Annuler",
+            "undo_confirm": "Annuler cette série de :count points ? Le solde compte alors à partir du point précédent."
         }
     },
     "presence": {

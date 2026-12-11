@@ -53,7 +53,31 @@
             "amount": "Inserisci il saldo in ore, ad es. 12:30 o -3,5.",
             "start_exists": "Questo operatore ha già un inizio registrazione. Eliminalo prima o scegli la stessa data.",
             "start_after_checkpoint": "Esiste già un punto di riferimento prima di questa data. L'inizio deve essere il primo punto.",
-            "before_start": "Scegli una data successiva all'inizio della registrazione ore."
+            "before_start": "Scegli una data successiva all'inizio della registrazione ore.",
+            "exists_on_day": "Ha già un punto quel giorno.",
+            "batch_empty": "Spunta almeno una persona."
+        },
+        "batch": {
+            "open": "Punti per sede",
+            "title": "Punti di riferimento per sede",
+            "help": "Scegli una sede, un motivo e un giorno. Spunta chi partecipa e inserisci il nuovo saldo di ognuno. Chi ha già un punto quel giorno non viene sovrascritto.",
+            "location": "Sede",
+            "choose_location": "Scegli una sede",
+            "everywhere": "Ovunque (timbra ovunque)",
+            "empty": "Nessun operatore attivo qui.",
+            "select_all": "Spunta tutti",
+            "set_zero": "Porta gli spuntati a 0",
+            "cap": "Limita a",
+            "apply_cap": "Applica agli spuntati",
+            "current": "Saldo prima di quel giorno",
+            "new": "Nuovo saldo",
+            "save": "{0} Salva|{1} Salva per :count persona|[2,*] Salva per :count persone",
+            "saved": "{0} Nulla salvato.|{1} :saved punto salvato, :skipped saltati.|[2,*] :saved punti salvati, :skipped saltati.",
+            "undone": "{1} :count punto annullato.|[0,*] :count punti annullati.",
+            "recent": "Serie recenti",
+            "people": "{1} :count persona|[0,*] :count persone",
+            "undo": "Annulla",
+            "undo_confirm": "Annullare questa serie di :count punti? Il saldo riprende dal punto precedente."
         }
     },
     "presence": {

@@ -53,7 +53,31 @@
             "amount": "Geben Sie das Saldo in Stunden ein, z. B. 12:30 oder -3,5.",
             "start_exists": "Diese Person hat bereits einen Start der Zeiterfassung. Löschen Sie ihn zuerst oder wählen Sie dasselbe Datum.",
             "start_after_checkpoint": "Vor diesem Datum gibt es bereits einen Stichtag. Der Start muss der erste Stichtag sein.",
-            "before_start": "Wählen Sie ein Datum nach dem Start der Zeiterfassung."
+            "before_start": "Wählen Sie ein Datum nach dem Start der Zeiterfassung.",
+            "exists_on_day": "Hat an diesem Tag schon einen Stichtag.",
+            "batch_empty": "Haken Sie mindestens eine Person an."
+        },
+        "batch": {
+            "open": "Stichtage pro Standort",
+            "title": "Stichtage pro Standort",
+            "help": "Wählen Sie einen Standort, einen Grund und einen Tag. Haken Sie an, wer mitmacht, und geben Sie pro Person das neue Saldo ein. Wer an diesem Tag schon einen Stichtag hat, wird nicht überschrieben.",
+            "location": "Standort",
+            "choose_location": "Standort wählen",
+            "everywhere": "Überall (stempelt überall)",
+            "empty": "Hier keine aktiven Personen.",
+            "select_all": "Alle anhaken",
+            "set_zero": "Angehakte auf 0 setzen",
+            "cap": "Begrenzen auf",
+            "apply_cap": "Auf Angehakte anwenden",
+            "current": "Saldo vor diesem Tag",
+            "new": "Neues Saldo",
+            "save": "{0} Speichern|{1} Für :count Person speichern|[2,*] Für :count Personen speichern",
+            "saved": "{0} Nichts gespeichert.|{1} :saved Stichtag gespeichert, :skipped übersprungen.|[2,*] :saved Stichtage gespeichert, :skipped übersprungen.",
+            "undone": "{1} :count Stichtag zurückgenommen.|[0,*] :count Stichtage zurückgenommen.",
+            "recent": "Letzte Reihen",
+            "people": "{1} :count Person|[0,*] :count Personen",
+            "undo": "Zurücknehmen",
+            "undo_confirm": "Diese Reihe von :count Stichtagen zurücknehmen? Das Saldo zählt dann ab dem vorherigen Stichtag weiter."
         }
     },
     "presence": {

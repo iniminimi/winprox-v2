@@ -26,6 +26,7 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -66,6 +67,12 @@ class OvertimeIndex extends Component
     }
 
     public function applyFilters(): void
+    {
+    }
+
+    /** Na ijkpunten per locatie: saldi opnieuw tonen. */
+    #[On('balance-batch-saved')]
+    public function refreshBalances(): void
     {
     }
 

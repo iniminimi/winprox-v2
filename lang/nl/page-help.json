@@ -1759,6 +1759,10 @@
                     "text": "Klik in de kolom <strong>Ijkpunt</strong> op de knop van een uitvoerder. Kies een reden, een datum en het saldo in uren (bv. 12:30, -3:15 of 7,5).<br>• <strong>Start uurregistratie</strong>: de dag vanaf wanneer WinProx telt, met het saldo dat de uitvoerder van papier meebrengt. Wat ervoor ligt telt niet. Ook de norm in het uurrooster telt pas vanaf die dag, zodat wie de laatste week van de maand begint geen tekort krijgt.<br>• <strong>Uitbetaling</strong>: zet het saldo op het getal dat overblijft, meestal 0. Uitbetaald eind januari? Kies 1 februari.<br>• <strong>Correctie</strong>: een ander saldo vanaf die dag.<br><br>De historiek toont elk ijkpunt met wat er berekend was en wie het zette. Een ijkpunt wissen kan; het saldo telt dan verder vanaf het vorige."
                 },
                 {
+                    "label": "Ijkpunten per locatie",
+                    "text": "Met <strong>Ijkpunten per locatie</strong> zet u in één keer een ijkpunt voor een hele locatie. Kies de locatie (of <strong>Overal</strong> voor wie overal inklokt), de reden en de dag. De tabel toont per uitvoerder het saldo vóór die dag.<br>• <strong>Alles aanvinken</strong> en <strong>Aangevinkten op 0 zetten</strong> voor een volledige uitbetaling.<br>• <strong>Begrenzen op</strong> bv. 30: wie meer heeft, gaat naar 30 uur; wie minder heeft, wordt uitgevinkt en blijft ongemoeid.<br>• Bij een start vult u per persoon het saldo van papier in.<br><br>Wie op die dag al een ijkpunt heeft, wordt niet overschreven. Kan één lijn niet, dan wordt niets bewaard en ziet u welke. Onder <strong>Recente reeksen</strong> draait u een reeks in één keer terug."
+                },
+                {
                     "label": "Team en clock point",
                     "text": "Filter op team of clock point en druk op <strong>Toepassen</strong>. Team toont de uitvoerders van dat team. Clock point toont wie dit jaar daar een gesloten dienst heeft. Het saldo blijft het jaarsaldo, ook uren op een ander clock point."
                 }

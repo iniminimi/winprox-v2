@@ -53,7 +53,31 @@
             "amount": "Vul het saldo in als uren, bv. 12:30 of -3,5.",
             "start_exists": "Deze uitvoerder heeft al een start uurregistratie. Wis die eerst of kies dezelfde datum.",
             "start_after_checkpoint": "Er staat al een ijkpunt vóór deze datum. De start moet het eerste ijkpunt zijn.",
-            "before_start": "Kies een datum na de start uurregistratie."
+            "before_start": "Kies een datum na de start uurregistratie.",
+            "exists_on_day": "Heeft op die dag al een ijkpunt.",
+            "batch_empty": "Vink minstens één persoon aan."
+        },
+        "batch": {
+            "open": "Ijkpunten per locatie",
+            "title": "Ijkpunten per locatie",
+            "help": "Kies een locatie, een reden en een dag. Vink aan wie meedoet en vul per persoon het nieuwe saldo in. Wie op die dag al een ijkpunt heeft, wordt niet overschreven.",
+            "location": "Locatie",
+            "choose_location": "Kies een locatie",
+            "everywhere": "Overal (wie overal inklokt)",
+            "empty": "Geen actieve uitvoerders hier.",
+            "select_all": "Alles aanvinken",
+            "set_zero": "Aangevinkten op 0 zetten",
+            "cap": "Begrenzen op",
+            "apply_cap": "Toepassen op aangevinkten",
+            "current": "Saldo vóór die dag",
+            "new": "Nieuw saldo",
+            "save": "{0} Opslaan|{1} Opslaan voor :count persoon|[2,*] Opslaan voor :count personen",
+            "saved": "{0} Niets opgeslagen.|{1} :saved ijkpunt opgeslagen, :skipped overgeslagen.|[2,*] :saved ijkpunten opgeslagen, :skipped overgeslagen.",
+            "undone": "{1} :count ijkpunt teruggedraaid.|[0,*] :count ijkpunten teruggedraaid.",
+            "recent": "Recente reeksen",
+            "people": "{1} :count persoon|[0,*] :count personen",
+            "undo": "Terugdraaien",
+            "undo_confirm": "Deze reeks van :count ijkpunten terugdraaien? Het saldo telt dan verder vanaf het vorige ijkpunt."
         }
     },
     "presence": {

@@ -30,6 +30,13 @@ class WorkerPolicy
      * Ijkpunten van het overurensaldo (start uurregistratie, uitbetaling,
      * correctie): beheerder of medewerker die de uitvoerder ziet, met uurrooster.
      */
+    public function manageBalanceAny(User $user): bool
+    {
+        return $user->tenant_id !== null
+            && TimeModuleAccess::rosterEnabledForTenantId((int) $user->tenant_id)
+            && ($user->isAdmin() || $user->isEmployee());
+    }
+
     public function manageBalance(User $user, Worker $worker): bool
     {
         return TimeModuleAccess::rosterEnabledForTenantId((int) $worker->tenant_id)

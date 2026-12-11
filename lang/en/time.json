@@ -53,7 +53,31 @@
             "amount": "Enter the balance in hours, e.g. 12:30 or -3.5.",
             "start_exists": "This worker already has a start of time registration. Delete it first or choose the same date.",
             "start_after_checkpoint": "There is already a checkpoint before this date. The start must be the first checkpoint.",
-            "before_start": "Choose a date after the start of time registration."
+            "before_start": "Choose a date after the start of time registration.",
+            "exists_on_day": "Already has a checkpoint on that day.",
+            "batch_empty": "Tick at least one person."
+        },
+        "batch": {
+            "open": "Checkpoints per location",
+            "title": "Checkpoints per location",
+            "help": "Choose a location, a reason and a day. Tick who takes part and enter each person's new balance. Anyone who already has a checkpoint on that day is not overwritten.",
+            "location": "Location",
+            "choose_location": "Choose a location",
+            "everywhere": "Everywhere (clocks in anywhere)",
+            "empty": "No active workers here.",
+            "select_all": "Tick all",
+            "set_zero": "Set ticked to 0",
+            "cap": "Cap at",
+            "apply_cap": "Apply to ticked",
+            "current": "Balance before that day",
+            "new": "New balance",
+            "save": "{0} Save|{1} Save for :count person|[2,*] Save for :count people",
+            "saved": "{0} Nothing saved.|{1} :saved checkpoint saved, :skipped skipped.|[2,*] :saved checkpoints saved, :skipped skipped.",
+            "undone": "{1} :count checkpoint undone.|[0,*] :count checkpoints undone.",
+            "recent": "Recent batches",
+            "people": "{1} :count person|[0,*] :count people",
+            "undo": "Undo",
+            "undo_confirm": "Undo this batch of :count checkpoints? The balance then counts on from the previous checkpoint."
         }
     },
     "presence": {

@@ -7432,6 +7432,16 @@ button.wp-time-shift-card__name--link:hover {
     color: var(--wp-danger);
 }
 
+.wp-overtime-batch__settings {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.wp-overtime-batch__amount {
+    width: 6.5rem;
+}
+
 .wp-time-nav__alarms {
     display: inline-flex;
     align-items: center;

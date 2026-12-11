@@ -53,7 +53,31 @@
             "amount": "Indique el saldo en horas, p. ej. 12:30 o -3,5.",
             "start_exists": "Este trabajador ya tiene un inicio del registro horario. Elimínelo primero o elija la misma fecha.",
             "start_after_checkpoint": "Ya hay un punto de control antes de esta fecha. El inicio debe ser el primer punto.",
-            "before_start": "Elija una fecha posterior al inicio del registro horario."
+            "before_start": "Elija una fecha posterior al inicio del registro horario.",
+            "exists_on_day": "Ya tiene un punto ese día.",
+            "batch_empty": "Marque al menos una persona."
+        },
+        "batch": {
+            "open": "Puntos por ubicación",
+            "title": "Puntos de control por ubicación",
+            "help": "Elija una ubicación, un motivo y un día. Marque quién participa e indique el nuevo saldo de cada persona. Quien ya tenga un punto ese día no se sobrescribe.",
+            "location": "Ubicación",
+            "choose_location": "Elija una ubicación",
+            "everywhere": "En todas partes (ficha en cualquier sitio)",
+            "empty": "No hay trabajadores activos aquí.",
+            "select_all": "Marcar todos",
+            "set_zero": "Poner los marcados a 0",
+            "cap": "Limitar a",
+            "apply_cap": "Aplicar a los marcados",
+            "current": "Saldo antes de ese día",
+            "new": "Nuevo saldo",
+            "save": "{0} Guardar|{1} Guardar para :count persona|[2,*] Guardar para :count personas",
+            "saved": "{0} No se guardó nada.|{1} :saved punto guardado, :skipped omitido(s).|[2,*] :saved puntos guardados, :skipped omitido(s).",
+            "undone": "{1} :count punto deshecho.|[0,*] :count puntos deshechos.",
+            "recent": "Series recientes",
+            "people": "{1} :count persona|[0,*] :count personas",
+            "undo": "Deshacer",
+            "undo_confirm": "¿Deshacer esta serie de :count puntos? El saldo seguirá contando desde el punto anterior."
         }
     },
     "presence": {

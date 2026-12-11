@@ -1759,6 +1759,10 @@
                     "text": "En la columna <strong>Punto de control</strong>, haga clic en el botón de un trabajador. Elija un motivo, una fecha y el saldo en horas (p. ej. 12:30, -3:15 o 7,5).<br>• <strong>Inicio del registro horario</strong>: el día desde el que WinProx cuenta, con el saldo que el trabajador trae en papel. Lo anterior no cuenta. La norma del cuadrante también cuenta solo desde ese día, así que quien empieza la última semana del mes no tiene déficit.<br>• <strong>Pago</strong>: fija el saldo en lo que queda, normalmente 0. ¿Pagado a finales de enero? Elija el 1 de febrero.<br>• <strong>Corrección</strong>: otro saldo desde ese día.<br><br>El historial muestra cada punto con lo que se había calculado y quién lo fijó. Puede eliminar un punto; el saldo sigue contando desde el anterior."
                 },
                 {
+                    "label": "Puntos por ubicación",
+                    "text": "Con <strong>Puntos por ubicación</strong> fija de una vez un punto de control para toda una ubicación. Elija la ubicación (o <strong>En todas partes</strong> para quien ficha en cualquier sitio), el motivo y el día. La tabla muestra el saldo de cada trabajador antes de ese día.<br>• <strong>Marcar todos</strong> y <strong>Poner los marcados a 0</strong> para un pago completo.<br>• <strong>Limitar a</strong> p. ej. 30: quien tiene más pasa a 30 horas; quien tiene menos se desmarca y no cambia.<br>• Para un inicio, indique el saldo en papel de cada persona.<br><br>Quien ya tenga un punto ese día no se sobrescribe. Si una línea no es posible, no se guarda nada y verá cuál. En <strong>Series recientes</strong> deshace una serie de una vez."
+                },
+                {
                     "label": "Equipo y clock point",
                     "text": "Filtre por equipo o clock point y pulse <strong>Aplicar</strong>. El equipo muestra a las personas de ese equipo. El clock point muestra quién tiene allí un servicio cerrado este año. El saldo sigue siendo el del año, también las horas en otro clock point."
                 }

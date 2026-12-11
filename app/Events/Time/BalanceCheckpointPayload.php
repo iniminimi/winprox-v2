@@ -22,6 +22,7 @@ final class BalanceCheckpointPayload
             'balance_minutes' => (int) $checkpoint->balance_minutes,
             'calculated_minutes' => $checkpoint->calculated_minutes === null ? null : (int) $checkpoint->calculated_minutes,
             'description' => $checkpoint->description,
+            'batch_id' => $checkpoint->batch_id,
             'actor_user_id' => $actorUserId,
         ];
     }

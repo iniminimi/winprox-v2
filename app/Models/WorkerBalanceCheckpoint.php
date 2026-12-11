@@ -28,6 +28,7 @@ class WorkerBalanceCheckpoint extends Model
         'balance_minutes',
         'calculated_minutes',
         'description',
+        'batch_id',
         'created_by_user_id',
     ];
 

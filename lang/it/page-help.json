@@ -1759,6 +1759,10 @@
                     "text": "Nella colonna <strong>Punto di riferimento</strong>, clicca il pulsante di un operatore. Scegli un motivo, una data e il saldo in ore (ad es. 12:30, -3:15 o 7,5).<br>• <strong>Inizio registrazione ore</strong>: il giorno da cui WinProx conta, con il saldo che l’operatore porta su carta. Ciò che precede non conta. Anche la norma nel turno conta solo da quel giorno, così chi inizia nell’ultima settimana del mese non ha un ammanco.<br>• <strong>Pagamento</strong>: porta il saldo a quanto resta, di solito 0. Pagato a fine gennaio? Scegli il 1° febbraio.<br>• <strong>Correzione</strong>: un altro saldo da quel giorno.<br><br>La cronologia mostra ogni punto con quanto era stato calcolato e chi lo ha impostato. Puoi eliminare un punto; il saldo riprende dal precedente."
                 },
                 {
+                    "label": "Punti per sede",
+                    "text": "Con <strong>Punti per sede</strong> imposti in una volta un punto di riferimento per un’intera sede. Scegli la sede (o <strong>Ovunque</strong> per chi timbra ovunque), il motivo e il giorno. La tabella mostra il saldo di ogni operatore prima di quel giorno.<br>• <strong>Spunta tutti</strong> e <strong>Porta gli spuntati a 0</strong> per un pagamento completo.<br>• <strong>Limita a</strong> ad es. 30: chi ha di più scende a 30 ore; chi ha di meno viene tolto e resta com’è.<br>• Per un inizio, inserisci il saldo su carta di ognuno.<br><br>Chi ha già un punto quel giorno non viene sovrascritto. Se una riga non è possibile, non si salva nulla e vedi quale. In <strong>Serie recenti</strong> annulli una serie in una volta."
+                },
+                {
                     "label": "Team e clock point",
                     "text": "Filtri per team o clock point e clicchi <strong>Applica</strong>. Il team mostra le persone di quel team. Il clock point mostra chi vi ha un servizio chiuso quest’anno. Il saldo resta quello dell’anno, anche le ore su un altro clock point."
                 }

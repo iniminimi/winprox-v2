@@ -1759,6 +1759,10 @@
                     "text": "In the <strong>Checkpoint</strong> column, click a worker’s button. Choose a reason, a date and the balance in hours (e.g. 12:30, -3:15 or 7.5).<br>• <strong>Start of time registration</strong>: the day WinProx starts counting, with the balance the worker brings from paper. Anything before it does not count. The norm in the roster also only counts from that day, so someone starting in the last week of the month gets no shortfall.<br>• <strong>Payout</strong>: sets the balance to what remains, usually 0. Paid out at the end of January? Choose 1 February.<br>• <strong>Correction</strong>: a different balance from that day.<br><br>The history shows each checkpoint with what had been calculated and who set it. You can delete a checkpoint; the balance then counts on from the previous one."
                 },
                 {
+                    "label": "Checkpoints per location",
+                    "text": "With <strong>Checkpoints per location</strong> you set a checkpoint for a whole location at once. Choose the location (or <strong>Everywhere</strong> for people who clock in anywhere), the reason and the day. The table shows each worker’s balance before that day.<br>• <strong>Tick all</strong> and <strong>Set ticked to 0</strong> for a full payout.<br>• <strong>Cap at</strong> e.g. 30: anyone above goes to 30 hours; anyone below is unticked and left alone.<br>• For a start, enter each person’s balance from paper.<br><br>Anyone who already has a checkpoint on that day is not overwritten. If one line cannot be saved, nothing is saved and you see which one. Under <strong>Recent batches</strong> you undo a batch in one go."
+                },
+                {
                     "label": "Team and clock point",
                     "text": "Filter by team or clock point and click <strong>Apply</strong>. Team shows the workers of that team. Clock point shows who has a closed shift there this year. The balance stays the year balance, including hours at another clock point."
                 }

@@ -83,6 +83,22 @@ class WorkerRecupBalanceAction
     }
 
     /**
+     * Zelfde als balanceBefore() voor een lijst uitvoerders (ijkpunten per locatie).
+     *
+     * @param  list<int>  $workerIds
+     * @return array<int, int>
+     */
+    public function balancesBefore(Tenant $tenant, array $workerIds, string $date): array
+    {
+        $today = CarbonImmutable::parse($date, (string) config('app.timezone'))->startOfDay()->subDay();
+
+        return array_map(
+            fn (array $row) => $row['total'],
+            $this->compute($tenant, $workerIds, $today, $date),
+        );
+    }
+
+    /**
      * @param  list<int>  $workerIds
      * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint}>
      */

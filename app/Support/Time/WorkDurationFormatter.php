@@ -77,4 +77,13 @@ final class WorkDurationFormatter
 
         return null;
     }
+
+    /** Invulwaarde voor een saldo: 12:30, -3:05, 0:00. */
+    public static function input(int $minutes): string
+    {
+        $sign = $minutes < 0 ? '-' : '';
+        $minutes = abs($minutes);
+
+        return $sign.intdiv($minutes, 60).':'.str_pad((string) ($minutes % 60), 2, '0', STR_PAD_LEFT);
+    }
 }

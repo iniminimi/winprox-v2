@@ -10,6 +10,7 @@ use App\Models\Tenant;
 use App\Models\Worker;
 use App\Models\WorkerBalanceCheckpoint;
 use App\Support\Time\TimeModuleAccess;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 
@@ -24,8 +25,12 @@ class SaveWorkerBalanceCheckpointAction
 {
     public function __construct(private WorkerRecupBalanceAction $balance) {}
 
-    public function handle(Tenant $tenant, SaveBalanceCheckpointData $data, ?int $actorUserId): WorkerBalanceCheckpoint
-    {
+    public function handle(
+        Tenant $tenant,
+        SaveBalanceCheckpointData $data,
+        ?int $actorUserId,
+        ?string $batchId = null,
+    ): WorkerBalanceCheckpoint {
         TimeModuleAccess::assertEnabledForTenantId((int) $tenant->id);
 
         $worker = Worker::query()
@@ -44,24 +49,15 @@ class SaveWorkerBalanceCheckpointAction
             ->orderBy('effective_date')
             ->get();
 
-        $start = $existing->first(fn (WorkerBalanceCheckpoint $row) => $row->reason === BalanceCheckpointReason::Start);
         $sameDay = $existing->first(fn (WorkerBalanceCheckpoint $row) => $row->effective_date->toDateString() === $data->date);
 
-        if ($data->reason === BalanceCheckpointReason::Start) {
-            if ($start instanceof WorkerBalanceCheckpoint && $start->effective_date->toDateString() !== $data->date) {
-                throw ValidationException::withMessages(['date' => __('time.balance.errors.start_exists')]);
-            }
-            $earlier = $existing->first(fn (WorkerBalanceCheckpoint $row) => $row->effective_date->toDateString() < $data->date);
-            if ($earlier instanceof WorkerBalanceCheckpoint) {
-                throw ValidationException::withMessages(['date' => __('time.balance.errors.start_after_checkpoint')]);
-            }
-            $calculated = null;
-        } else {
-            if ($start instanceof WorkerBalanceCheckpoint && $data->date <= $start->effective_date->toDateString()) {
-                throw ValidationException::withMessages(['date' => __('time.balance.errors.before_start')]);
-            }
-            $calculated = $this->balance->balanceBefore($tenant, $worker, $data->date);
+        $problem = $this->blockingReason($existing, $data->date, $data->reason);
+        if ($problem !== null) {
+            throw ValidationException::withMessages(['date' => __('time.balance.errors.'.$problem)]);
         }
+        $calculated = $data->reason === BalanceCheckpointReason::Start
+            ? null
+            : $this->balance->balanceBefore($tenant, $worker, $data->date);
 
         $attributes = [
             'reason' => $data->reason,
@@ -69,6 +65,7 @@ class SaveWorkerBalanceCheckpointAction
             'calculated_minutes' => $calculated,
             'description' => $this->description($data->description),
             'created_by_user_id' => $actorUserId,
+            'batch_id' => $batchId,
         ];
 
         if ($sameDay instanceof WorkerBalanceCheckpoint) {
@@ -86,6 +83,32 @@ class SaveWorkerBalanceCheckpointAction
         event(new BalanceCheckpointSaved($checkpoint, $actorUserId));
 
         return $checkpoint;
+    }
+
+    /**
+     * Waarom dit ijkpunt niet kan (sleutel onder time.balance.errors), of null.
+     * Een ijkpunt op dezelfde dag telt niet als bezwaar: dat wordt bijgewerkt.
+     *
+     * @param  Collection<int, WorkerBalanceCheckpoint>  $existing  ijkpunten van de uitvoerder
+     */
+    public function blockingReason(Collection $existing, string $date, BalanceCheckpointReason $reason): ?string
+    {
+        $start = $existing->first(fn (WorkerBalanceCheckpoint $row) => $row->reason === BalanceCheckpointReason::Start);
+
+        if ($reason === BalanceCheckpointReason::Start) {
+            if ($start instanceof WorkerBalanceCheckpoint && $start->effective_date->toDateString() !== $date) {
+                return 'start_exists';
+            }
+            $earlier = $existing->first(fn (WorkerBalanceCheckpoint $row) => $row->effective_date->toDateString() < $date);
+
+            return $earlier instanceof WorkerBalanceCheckpoint ? 'start_after_checkpoint' : null;
+        }
+
+        if ($start instanceof WorkerBalanceCheckpoint && $date <= $start->effective_date->toDateString()) {
+            return 'before_start';
+        }
+
+        return null;
     }
 
     private function description(?string $raw): ?string

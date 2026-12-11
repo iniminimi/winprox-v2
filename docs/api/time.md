@@ -78,5 +78,7 @@ Overtime checkpoints (start of time registration with an opening balance, payout
 `GET /time/workers/{id}/balance-checkpoints` returns `balance_minutes` (balance today) and `checkpoints` (newest first).
 `POST /time/workers/{id}/balance-checkpoints` with `date` (Y-m-d), `reason` (`start`, `payout`, `correction`), `balance_minutes` (may be negative) and optional `description`. The balance applies from the start of that day and counting continues from there; earlier days no longer count. One checkpoint per day (posting again updates it), one `start` per worker, and no other checkpoint on or before the start (422). A payout or correction returns `calculated_minutes`, the balance just before it.
 `DELETE /time/balance-checkpoints/{id}`. Admin or employee who can see the worker; roster module required.
+`POST /time/balance-checkpoints/batch` with `date`, `reason`, optional `description` and `rows` (max 500) of `{worker_id, balance_minutes}`: one checkpoint per row with a shared `batch_id`. Workers who already have a checkpoint on that day are skipped, not overwritten. One invalid row saves nothing (422, error under `rows.{worker_id}`). Returns `batch_id`, `saved` and `skipped` (worker ids).
+`DELETE /time/balance-checkpoints/batch/{batch_id}` deletes every checkpoint of the batch and returns `deleted`. The caller must be allowed to manage every worker in the batch.
 
 Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`, `time.balance_checkpoint.saved`, `time.balance_checkpoint.deleted`.
