@@ -984,10 +984,6 @@ function applyCellClasses(worksheet, payload) {
                     cell.title = cell.title ? `${cell.title}\n${originLine}` : originLine;
                 }
             }
-            // Vergrendelde dag (verleden): cel is readOnly; tooltip legt uit waarom.
-            if (isLocked && payload.locked_hint) {
-                cell.title = cell.title ? `${cell.title}\n${payload.locked_hint}` : payload.locked_hint;
-            }
             // Vaste vrije dag: cel blijft bewerkbaar; tooltip markeert haar.
             if (isOffDay && payload.off_day_label) {
                 cell.title = cell.title ? `${cell.title}\n${payload.off_day_label}` : payload.off_day_label;

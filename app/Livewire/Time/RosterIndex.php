@@ -774,7 +774,6 @@ class RosterIndex extends Component
             $array['dates'] ?? [],
             fn (string $date) => RosterHistoryLock::isLockedDate($date),
         ));
-        $array['locked_hint'] = __('time.schedule.errors.locked_day');
         // Vroegere dagen zijn niet selecteerbaar. Wie mag corrigeren, krijgt
         // er via rechtsklik "Corrigeren" (opent de readonly dag-editor met
         // de correctieknoppen); wie het niet mag, ziet er geen bewerkopties.
