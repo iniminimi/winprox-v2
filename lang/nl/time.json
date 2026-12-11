@@ -1466,5 +1466,37 @@
                 "file": "Bestand"
             }
         }
+    },
+    "payroll_codes": {
+        "tabs_label": "Shifttypes en looncodes",
+        "tab_types": "Shifttypes",
+        "tab_codes": "Looncodes",
+        "intro": "De codes van uw loonadministratie. Bij elke afwezigheidsdag kiest u een code van dezelfde soort.",
+        "org_warning": "Looncodes gelden voor de hele organisatie.",
+        "add": "Looncode toevoegen",
+        "edit": "Looncode bewerken",
+        "empty": "Nog geen looncodes.",
+        "code": "Code",
+        "label": "Omschrijving",
+        "kind": "Soort",
+        "description": "Toelichting",
+        "code_locked": "Deze code is al gebruikt. De code en de soort liggen vast; de omschrijving kunt u nog wijzigen.",
+        "saved": "Looncode bewaard.",
+        "required_from": "Code verplicht vanaf",
+        "required_from_hint": "Vanaf deze dag vraagt WinProx bij het bewaren van het rooster een code voor elke afwezigheidsdag. Leeg = niet verplicht.",
+        "required_saved": "De datum is bewaard.",
+        "required_off_saved": "Een code is niet meer verplicht.",
+        "default_label": "Standaardcode",
+        "default_short": "Standaardcode: :code",
+        "default_hint": "Alleen codes van deze soort. Deze code staat vooraf ingevuld bij goedkeuren en in het rooster.",
+        "none": "Geen code",
+        "errors": {
+            "invalid_code": "Gebruik maximaal 16 tekens: letters, cijfers, punt, streepje, schuine streep of liggend streepje.",
+            "invalid_label": "Vul een omschrijving in van maximaal 80 tekens.",
+            "code_taken": "Deze code bestaat al.",
+            "code_in_use": "Deze code is al gebruikt en kan niet meer wijzigen. Maak een nieuwe code en zet deze inactief.",
+            "kind_in_use": "De soort kan niet meer wijzigen: de code is al gebruikt of staat als standaardcode bij een shifttype.",
+            "default_kind_mismatch": "Kies een actieve looncode van dezelfde soort als het shifttype."
+        }
     }
 }

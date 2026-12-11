@@ -39,6 +39,7 @@ class WebhookEndpoint extends Model
         'time.shift_type.saved',
         'time.balance_checkpoint.saved',
         'time.balance_checkpoint.deleted',
+        'time.payroll_code.saved',
         'time.absence.requested',
         'time.absence.cancelled',
         'time.absence.approved',

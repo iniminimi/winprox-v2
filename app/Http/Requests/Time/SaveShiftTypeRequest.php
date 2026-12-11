@@ -43,6 +43,7 @@ class SaveShiftTypeRequest extends FormRequest
             'all_locations' => ['sometimes', 'boolean'],
             'location_ids' => ['sometimes', 'array', 'max:500'],
             'location_ids.*' => ['integer', 'min:1'],
+            'default_payroll_code_id' => ['sometimes', 'nullable', 'integer', 'min:1'],
         ];
     }
 }

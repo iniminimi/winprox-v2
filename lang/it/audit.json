@@ -193,7 +193,8 @@
         "firmware.upload_key_revoked": "Chiave di caricamento delle versioni del marcatempo revocata",
         "firmware.batch_size_changed": "Dimensione del gruppo per gli aggiornamenti modificata",
         "hardware_device.ota_settings_updated": "Dispositivo di prova o finestra di un marcatempo modificati",
-        "firmware.device_update_now": "Terminale presenze aggiornato subito (Aggiorna ora)"
+        "firmware.device_update_now": "Terminale presenze aggiornato subito (Aggiorna ora)",
+        "time.payroll_code.saved": "Codice paga salvato"
     },
     "context_ref_field": ":field #:id",
     "page": {

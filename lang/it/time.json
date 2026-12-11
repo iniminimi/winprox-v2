@@ -1466,5 +1466,37 @@
                 "file": "File"
             }
         }
+    },
+    "payroll_codes": {
+        "tabs_label": "Tipi di turno e codici paga",
+        "tab_types": "Tipi di turno",
+        "tab_codes": "Codici paga",
+        "intro": "I codici della vostra amministrazione paghe. Per ogni giorno di assenza scegliete un codice dello stesso tipo.",
+        "org_warning": "I codici paga valgono per tutta l'organizzazione.",
+        "add": "Aggiungi codice paga",
+        "edit": "Modifica codice paga",
+        "empty": "Nessun codice paga.",
+        "code": "Codice",
+        "label": "Etichetta",
+        "kind": "Tipo",
+        "description": "Nota",
+        "code_locked": "Questo codice è già in uso. Codice e tipo sono fissi; potete ancora cambiare l'etichetta.",
+        "saved": "Codice paga salvato.",
+        "required_from": "Codice obbligatorio dal",
+        "required_from_hint": "Da questo giorno WinProx chiede un codice per ogni giorno di assenza quando salvate il turno. Vuoto = non obbligatorio.",
+        "required_saved": "La data è stata salvata.",
+        "required_off_saved": "Il codice non è più obbligatorio.",
+        "default_label": "Codice predefinito",
+        "default_short": "Codice predefinito: :code",
+        "default_hint": "Solo codici di questo tipo. Questo codice è già compilato all'approvazione e nel turno.",
+        "none": "Nessun codice",
+        "errors": {
+            "invalid_code": "Usate al massimo 16 caratteri: lettere, cifre, punto, trattino, barra o trattino basso.",
+            "invalid_label": "Inserite un'etichetta di massimo 80 caratteri.",
+            "code_taken": "Questo codice esiste già.",
+            "code_in_use": "Questo codice è già in uso e non può più cambiare. Create un nuovo codice e disattivate questo.",
+            "kind_in_use": "Il tipo non può più cambiare: il codice è in uso o è il codice predefinito di un tipo di turno.",
+            "default_kind_mismatch": "Scegliete un codice paga attivo dello stesso tipo del tipo di turno."
+        }
     }
 }

@@ -19,6 +19,7 @@ class AbsenceRequest extends Model
         'worker_id',
         'kind',
         'shift_type_id',
+        'payroll_code_id',
         'date_from',
         'date_to',
         'day_portion',
@@ -53,6 +54,11 @@ class AbsenceRequest extends Model
     public function shiftType(): BelongsTo
     {
         return $this->belongsTo(ShiftType::class);
+    }
+
+    public function payrollCode(): BelongsTo
+    {
+        return $this->belongsTo(PayrollCode::class);
     }
 
     public function decidedBy(): BelongsTo

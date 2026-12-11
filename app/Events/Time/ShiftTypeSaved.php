@@ -39,6 +39,7 @@ class ShiftTypeSaved implements WebhookEvent
             'is_replacement_pool' => $this->shiftType->is_replacement_pool,
             'all_locations' => (bool) $this->shiftType->all_locations,
             'location_ids' => $this->shiftType->locationIds(),
+            'default_payroll_code_id' => $this->shiftType->default_payroll_code_id !== null ? (int) $this->shiftType->default_payroll_code_id : null,
             'actor_user_id' => $this->actorUserId,
         ];
     }

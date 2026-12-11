@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Time;
 
+use App\Actions\Time\ListPayrollCodesAction;
 use App\Actions\Time\ListShiftTypesAction;
 use App\Actions\Time\SaveShiftTypeAction;
 use App\Actions\Time\SetShiftTypeActiveAction;
@@ -23,6 +24,7 @@ use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('components.layouts.app')]
@@ -74,6 +76,9 @@ class ShiftTypesIndex extends Component
 
     public bool $typeAllLocations = true;
 
+    /** Standaard-looncode van dezelfde soort ('' = geen). */
+    public string $typeDefaultPayrollCodeId = '';
+
     /** @var list<int|string> */
     public array $typeLocationIds = [];
 
@@ -81,6 +86,10 @@ class ShiftTypesIndex extends Component
     public ?string $shareWithCode = null;
 
     public ?string $locationFilter = '';
+
+    /** Tabblad: shifttypes of looncodes. */
+    #[Url(as: 'tab')]
+    public string $tab = 'types';
 
     public bool $includeUnplanned = false;
 
@@ -92,8 +101,14 @@ class ShiftTypesIndex extends Component
     public function mount(): void
     {
         $this->authorize('viewAny', ShiftType::class);
+        $this->setTab($this->tab);
         $tenant = Tenant::query()->find(Tenancy::id());
         $this->includeUnplanned = (bool) ($tenant?->time_replacement_include_unplanned ?? false);
+    }
+
+    public function setTab(string $tab): void
+    {
+        $this->tab = $tab === 'codes' ? 'codes' : 'types';
     }
 
     public function updatedIncludeUnplanned(bool $value, SetTenantReplacementIncludeUnplannedAction $set): void
@@ -136,6 +151,7 @@ class ShiftTypesIndex extends Component
         $this->typeReplacementPool = (bool) $type->is_replacement_pool;
         $this->typeAllLocations = (bool) $type->all_locations;
         $this->typeLocationIds = $type->locationIds();
+        $this->typeDefaultPayrollCodeId = $type->default_payroll_code_id !== null ? (string) $type->default_payroll_code_id : '';
         $this->showModal = true;
     }
 
@@ -209,6 +225,12 @@ class ShiftTypesIndex extends Component
         }
 
         $this->followGlideHours();
+    }
+
+    /** Een andere soort past niet bij de gekozen standaardcode. */
+    public function updatedTypeKind(): void
+    {
+        $this->typeDefaultPayrollCodeId = '';
     }
 
     public function updatedTypeGlideInStart(): void
@@ -322,7 +344,7 @@ class ShiftTypesIndex extends Component
         $setActive->handle($type, ! $type->is_active, auth()->id());
     }
 
-    public function render(ListShiftTypesAction $listTypes)
+    public function render(ListShiftTypesAction $listTypes, ListPayrollCodesAction $listPayrollCodes)
     {
         $locations = $this->locationOptions();
         $filter = $this->locationFilter !== null && $this->locationFilter !== '' ? (int) $this->locationFilter : null;
@@ -337,6 +359,17 @@ class ShiftTypesIndex extends Component
             'colors' => ShiftTypeColor::cases(),
             'kinds' => ShiftTypeKind::cases(),
             'alarmCount' => $this->timeNavAlarmCount(),
+            'payrollCodes' => $this->showModal && ShiftTypeKind::tryFrom($this->typeKind) !== null
+                ? $listPayrollCodes->handle(
+                    (int) Tenancy::id(),
+                    ShiftTypeKind::from($this->typeKind),
+                    true,
+                    $this->typeDefaultPayrollCodeId !== '' ? [(int) $this->typeDefaultPayrollCodeId] : [],
+                )
+                : [],
+            'payrollCodeLabels' => collect($listPayrollCodes->handle((int) Tenancy::id()))
+                ->mapWithKeys(fn ($code) => [(int) $code->id => $code->displayLabel()])
+                ->all(),
         ]);
     }
 
@@ -357,6 +390,7 @@ class ShiftTypesIndex extends Component
         $this->typeReplacementPool = false;
         $this->typeAllLocations = true;
         $this->typeLocationIds = [];
+        $this->typeDefaultPayrollCodeId = '';
         $this->shareWithCode = null;
         $this->resetErrorBag();
     }
@@ -393,6 +427,7 @@ class ShiftTypesIndex extends Component
             locationIds: $this->tenantHasSeveralLocations() && ! $this->typeAllLocations
                 ? array_values(array_map('intval', $this->typeLocationIds))
                 : [],
+            defaultPayrollCodeId: $this->typeDefaultPayrollCodeId !== '' ? (int) $this->typeDefaultPayrollCodeId : null,
         );
     }
 
@@ -466,6 +501,7 @@ class ShiftTypesIndex extends Component
         $field = match ($key) {
             'time.schedule.errors.type_locations_required',
             'time.schedule.errors.type_location_outside_scope' => 'typeLocationIds',
+            'time.payroll_codes.errors.default_kind_mismatch' => 'typeDefaultPayrollCodeId',
             'time.schedule.errors.glide_start_outside' => 'typeStart',
             'time.schedule.errors.glide_end_outside' => 'typeEnd',
             'time.schedule.errors.glide_break_short' => 'typeBreak',

@@ -28,5 +28,7 @@ final class SaveShiftTypeData
         public ?bool $allLocations = null,
         /** @var list<int>|null */
         public ?array $locationIds = null,
+        // Standaard-looncode van dezelfde soort; null = geen standaardcode.
+        public ?int $defaultPayrollCodeId = null,
     ) {}
 }

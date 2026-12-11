@@ -1466,5 +1466,37 @@
                 "file": "Fichier"
             }
         }
+    },
+    "payroll_codes": {
+        "tabs_label": "Types de service et codes de paie",
+        "tab_types": "Types de service",
+        "tab_codes": "Codes de paie",
+        "intro": "Les codes de votre administration salariale. Pour chaque jour d'absence, vous choisissez un code du même type.",
+        "org_warning": "Les codes de paie s'appliquent à toute l'organisation.",
+        "add": "Ajouter un code de paie",
+        "edit": "Modifier le code de paie",
+        "empty": "Pas encore de codes de paie.",
+        "code": "Code",
+        "label": "Libellé",
+        "kind": "Type",
+        "description": "Remarque",
+        "code_locked": "Ce code est déjà utilisé. Le code et le type sont figés ; vous pouvez encore modifier le libellé.",
+        "saved": "Code de paie enregistré.",
+        "required_from": "Code obligatoire à partir du",
+        "required_from_hint": "À partir de ce jour, WinProx demande un code pour chaque jour d'absence lors de l'enregistrement de l'horaire. Vide = pas obligatoire.",
+        "required_saved": "La date est enregistrée.",
+        "required_off_saved": "Un code n'est plus obligatoire.",
+        "default_label": "Code par défaut",
+        "default_short": "Code par défaut : :code",
+        "default_hint": "Uniquement des codes de ce type. Ce code est prérempli lors de l'approbation et dans l'horaire.",
+        "none": "Aucun code",
+        "errors": {
+            "invalid_code": "Utilisez au maximum 16 caractères : lettres, chiffres, point, tiret, barre oblique ou tiret bas.",
+            "invalid_label": "Saisissez un libellé de 80 caractères maximum.",
+            "code_taken": "Ce code existe déjà.",
+            "code_in_use": "Ce code est déjà utilisé et ne peut plus changer. Créez un nouveau code et désactivez celui-ci.",
+            "kind_in_use": "Le type ne peut plus changer : le code est utilisé ou sert de code par défaut d'un type de service.",
+            "default_kind_mismatch": "Choisissez un code de paie actif du même type que le type de service."
+        }
     }
 }

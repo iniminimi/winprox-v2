@@ -1466,5 +1466,37 @@
                 "file": "Datei"
             }
         }
+    },
+    "payroll_codes": {
+        "tabs_label": "Schichttypen und Lohncodes",
+        "tab_types": "Schichttypen",
+        "tab_codes": "Lohncodes",
+        "intro": "Die Codes Ihrer Lohnbuchhaltung. Für jeden Abwesenheitstag wählen Sie einen Code derselben Art.",
+        "org_warning": "Lohncodes gelten für die gesamte Organisation.",
+        "add": "Lohncode hinzufügen",
+        "edit": "Lohncode bearbeiten",
+        "empty": "Noch keine Lohncodes.",
+        "code": "Code",
+        "label": "Bezeichnung",
+        "kind": "Art",
+        "description": "Hinweis",
+        "code_locked": "Dieser Code wird bereits verwendet. Code und Art stehen fest; die Bezeichnung können Sie noch ändern.",
+        "saved": "Lohncode gespeichert.",
+        "required_from": "Code Pflicht ab",
+        "required_from_hint": "Ab diesem Tag fragt WinProx beim Speichern des Dienstplans nach einem Code für jeden Abwesenheitstag. Leer = keine Pflicht.",
+        "required_saved": "Das Datum wurde gespeichert.",
+        "required_off_saved": "Ein Code ist nicht mehr Pflicht.",
+        "default_label": "Standardcode",
+        "default_short": "Standardcode: :code",
+        "default_hint": "Nur Codes dieser Art. Dieser Code ist beim Genehmigen und im Dienstplan vorausgefüllt.",
+        "none": "Kein Code",
+        "errors": {
+            "invalid_code": "Höchstens 16 Zeichen: Buchstaben, Ziffern, Punkt, Bindestrich, Schrägstrich oder Unterstrich.",
+            "invalid_label": "Geben Sie eine Bezeichnung mit höchstens 80 Zeichen ein.",
+            "code_taken": "Dieser Code existiert bereits.",
+            "code_in_use": "Dieser Code wird bereits verwendet und kann nicht mehr geändert werden. Legen Sie einen neuen Code an und deaktivieren Sie diesen.",
+            "kind_in_use": "Die Art kann nicht mehr geändert werden: Der Code wird verwendet oder ist Standardcode eines Schichttyps.",
+            "default_kind_mismatch": "Wählen Sie einen aktiven Lohncode derselben Art wie der Schichttyp."
+        }
     }
 }

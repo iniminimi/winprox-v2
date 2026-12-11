@@ -244,6 +244,7 @@ class TimeScheduleController extends Controller
             'is_replacement_pool' => $type->is_replacement_pool,
             'all_locations' => (bool) $type->all_locations,
             'location_ids' => $type->locationIds(),
+            'default_payroll_code_id' => $type->default_payroll_code_id !== null ? (int) $type->default_payroll_code_id : null,
         ], $types));
     }
 
@@ -312,6 +313,9 @@ class TimeScheduleController extends Controller
                     array_key_exists('location_ids', $validated)
                         ? array_map('intval', (array) $validated['location_ids'])
                         : null,
+                    array_key_exists('default_payroll_code_id', $validated)
+                        ? ($validated['default_payroll_code_id'] !== null ? (int) $validated['default_payroll_code_id'] : null)
+                        : ($existing?->default_payroll_code_id !== null ? (int) $existing->default_payroll_code_id : null),
                 ),
                 $request->user()?->id,
                 $shiftTypeId,

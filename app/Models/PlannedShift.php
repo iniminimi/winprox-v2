@@ -19,6 +19,7 @@ class PlannedShift extends Model
         'worker_id',
         'work_date',
         'shift_type_id',
+        'payroll_code_id',
         'kind',
         'unit_id',
         'unit_code',
@@ -72,6 +73,11 @@ class PlannedShift extends Model
     public function shiftType(): BelongsTo
     {
         return $this->belongsTo(ShiftType::class);
+    }
+
+    public function payrollCode(): BelongsTo
+    {
+        return $this->belongsTo(PayrollCode::class);
     }
 
     public function unit(): BelongsTo

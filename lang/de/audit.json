@@ -193,7 +193,8 @@
         "firmware.upload_key_revoked": "Upload-Schlüssel für Stempeluhr-Versionen widerrufen",
         "firmware.batch_size_changed": "Gruppengröße für Updates geändert",
         "hardware_device.ota_settings_updated": "Testgerät oder Zeitfenster einer Stempeluhr geändert",
-        "firmware.device_update_now": "Zeiterfassungsgerät sofort aktualisiert (Jetzt aktualisieren)"
+        "firmware.device_update_now": "Zeiterfassungsgerät sofort aktualisiert (Jetzt aktualisieren)",
+        "time.payroll_code.saved": "Lohncode gespeichert"
     },
     "context_ref_field": ":field #:id",
     "page": {

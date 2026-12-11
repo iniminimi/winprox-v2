@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\V1\ScreenClaimController;
 use App\Http\Controllers\Api\V1\SenseReadingController;
 use App\Http\Controllers\Api\V1\TaskController;
 use App\Http\Controllers\Api\V1\TeamController;
+use App\Http\Controllers\Api\V1\PayrollCodeController;
 use App\Http\Controllers\Api\V1\TimeScheduleController;
 use App\Http\Controllers\Api\V1\TranslationController;
 use App\Http\Controllers\Api\V1\UnitCheckController;
@@ -180,6 +181,9 @@ Route::prefix('v1')->group(function () {
         Route::get('time/shift-types', [TimeScheduleController::class, 'types'])
             ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
             ->name('api.v1.time.shift-types.index');
+        Route::get('time/payroll-codes', [PayrollCodeController::class, 'index'])
+            ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
+            ->name('api.v1.time.payroll-codes.index');
         Route::get('announcements', [AnnouncementController::class, 'index'])
             ->middleware([CheckTokenAbilities::class.':locations:read'])
             ->name('api.v1.announcements.index');
@@ -287,6 +291,20 @@ Route::prefix('v1')->group(function () {
             Route::post('time/shift-types/{shiftType}/active', [TimeScheduleController::class, 'setTypeActive'])
                 ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
                 ->name('api.v1.time.shift-types.active');
+            Route::post('time/payroll-codes', [PayrollCodeController::class, 'store'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->name('api.v1.time.payroll-codes.store');
+            Route::put('time/payroll-codes/required-from', [PayrollCodeController::class, 'requiredFrom'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->name('api.v1.time.payroll-codes.required-from');
+            Route::patch('time/payroll-codes/{payrollCode}', [PayrollCodeController::class, 'update'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->whereNumber('payrollCode')
+                ->name('api.v1.time.payroll-codes.update');
+            Route::post('time/payroll-codes/{payrollCode}/active', [PayrollCodeController::class, 'setActive'])
+                ->middleware([CheckTokenAbilities::class.':time:write', 'time.roster'])
+                ->whereNumber('payrollCode')
+                ->name('api.v1.time.payroll-codes.active');
 
             Route::get('reservations', [ReservationController::class, 'index'])
                 ->middleware([CheckTokenAbilities::class.':reservations:read'])

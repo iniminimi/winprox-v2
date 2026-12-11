@@ -8,12 +8,27 @@
                 :subtitle="__('time.shift_types.subtitle')"
             />
         </div>
-        @can('create', \App\Models\ShiftType::class)
-            <button type="button" class="btn btn--primary" wire:click="openCreate">{{ __('time.schedule.types.add') }}</button>
-        @endcan
+        @if ($tab !== 'codes')
+            @can('create', \App\Models\ShiftType::class)
+                <button type="button" class="btn btn--primary" wire:click="openCreate">{{ __('time.schedule.types.add') }}</button>
+            @endcan
+        @endif
     </div>
 
     @include('partials.wp-time-nav', ['alarmCount' => $alarmCount])
+
+    @can('viewAny', \App\Models\PayrollCode::class)
+        <div class="wp-cluster wp-cluster--tight" role="tablist" aria-label="{{ __('time.payroll_codes.tabs_label') }}">
+            <button type="button" role="tab" aria-selected="{{ $tab !== 'codes' ? 'true' : 'false' }}" wire:click="setTab('types')" @class(['btn btn--sm', $tab !== 'codes' ? 'btn--primary' : 'btn--surface'])>{{ __('time.payroll_codes.tab_types') }}</button>
+            <button type="button" role="tab" aria-selected="{{ $tab === 'codes' ? 'true' : 'false' }}" wire:click="setTab('codes')" @class(['btn btn--sm', $tab === 'codes' ? 'btn--primary' : 'btn--surface'])>{{ __('time.payroll_codes.tab_codes') }}</button>
+        </div>
+    @endcan
+
+    @if ($tab === 'codes')
+        @can('viewAny', \App\Models\PayrollCode::class)
+            <livewire:time.payroll-codes-panel />
+        @endcan
+    @else
 
     @can('create', \App\Models\ShiftType::class)
         <div class="wp-card wp-card-pad wp-stack-tight">
@@ -60,6 +75,9 @@
                             @endif
                         </p>
                     @endif
+                    @if ($type->default_payroll_code_id !== null && isset($payrollCodeLabels[(int) $type->default_payroll_code_id]))
+                        <p class="wp-muted">{{ __('time.payroll_codes.default_short', ['code' => $payrollCodeLabels[(int) $type->default_payroll_code_id]]) }}</p>
+                    @endif
                     <div class="wp-cluster wp-cluster--wrap">
                         <span class="wp-pill {{ $type->is_active ? 'wp-pill--done' : 'wp-pill--closed' }}">
                             {{ $type->is_active ? __('time.shift_types.status.active') : __('time.shift_types.status.inactive') }}
@@ -77,6 +95,7 @@
             @endforelse
         </div>
     </div>
+    @endif
 
     @if ($showModal && ! $showOrgConfirm)
         <x-wp-modal closeMethod="closeModal">
@@ -104,6 +123,19 @@
                     </select>
                     @error('typeKind') <p class="wp-error">{{ $message }}</p> @enderror
                 </div>
+                @can('viewAny', \App\Models\PayrollCode::class)
+                    <div class="wp-field">
+                        <label class="wp-label" for="type-default-payroll-code">{{ __('time.payroll_codes.default_label') }}</label>
+                        <select id="type-default-payroll-code" class="wp-select" wire:model="typeDefaultPayrollCodeId">
+                            <option value="">{{ __('time.payroll_codes.none') }}</option>
+                            @foreach ($payrollCodes as $payrollCode)
+                                <option value="{{ $payrollCode->id }}">{{ $payrollCode->displayLabel() }}</option>
+                            @endforeach
+                        </select>
+                        <p class="wp-hint">{{ __('time.payroll_codes.default_hint') }}</p>
+                        @error('typeDefaultPayrollCodeId') <p class="wp-error">{{ $message }}</p> @enderror
+                    </div>
+                @endcan
                 @if ($typeKind === \App\Enums\ShiftTypeKind::Work->value)
                 @if ($showLocations)
                 <div class="wp-field">

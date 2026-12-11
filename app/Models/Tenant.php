@@ -55,6 +55,7 @@ class Tenant extends Model
         'time_employee_roster_corrections',
         'time_allow_external_workers',
         'time_replacement_include_unplanned',
+        'payroll_codes_required_from',
         'time_clock_reminders',
         'time_clock_reminder_minutes',
         'enterprise_number',
@@ -114,6 +115,7 @@ class Tenant extends Model
             'time_employee_roster_corrections' => 'boolean',
             'time_allow_external_workers' => 'boolean',
             'time_replacement_include_unplanned' => 'boolean',
+            'payroll_codes_required_from' => 'date',
             'time_clock_reminders' => 'boolean',
             'time_clock_reminder_minutes' => 'integer',
             'presence_compliance_enabled' => 'boolean',
@@ -385,6 +387,19 @@ class Tenant extends Model
         }
 
         return $this->hasTimeModule() && (bool) ($this->time_roster_enabled ?? true);
+    }
+
+    /**
+     * Vanaf welke dag (Y-m-d) een looncode verplicht is op een afwezigheidsdag.
+     * null = de plicht staat uit (ook zonder planning).
+     */
+    public function payrollCodesRequiredFrom(): ?string
+    {
+        if (! $this->timeRosterEnabled() || $this->payroll_codes_required_from === null) {
+            return null;
+        }
+
+        return $this->payroll_codes_required_from->toDateString();
     }
 
     /** Pushherinnering bij vergeten in- of uitklokken: alleen met een gepubliceerd rooster. */

@@ -8,6 +8,7 @@ use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -37,6 +38,7 @@ class ShiftType extends Model
         'is_active',
         'is_replacement_pool',
         'all_locations',
+        'default_payroll_code_id',
         'glide_in_start',
         'glide_in_end',
         'glide_break_start',
@@ -53,6 +55,11 @@ class ShiftType extends Model
         'color' => ShiftTypeColor::class,
         'kind' => ShiftTypeKind::class,
     ];
+
+    public function defaultPayrollCode(): BelongsTo
+    {
+        return $this->belongsTo(PayrollCode::class, 'default_payroll_code_id');
+    }
 
     public function plannedShifts(): HasMany
     {

@@ -1466,5 +1466,37 @@
                 "file": "Archivo"
             }
         }
+    },
+    "payroll_codes": {
+        "tabs_label": "Tipos de turno y códigos de nómina",
+        "tab_types": "Tipos de turno",
+        "tab_codes": "Códigos de nómina",
+        "intro": "Los códigos de su administración de nóminas. Para cada día de ausencia elige un código del mismo tipo.",
+        "org_warning": "Los códigos de nómina se aplican a toda la organización.",
+        "add": "Añadir código de nómina",
+        "edit": "Editar código de nómina",
+        "empty": "Aún no hay códigos de nómina.",
+        "code": "Código",
+        "label": "Etiqueta",
+        "kind": "Tipo",
+        "description": "Nota",
+        "code_locked": "Este código ya se usa. El código y el tipo son fijos; aún puede cambiar la etiqueta.",
+        "saved": "Código de nómina guardado.",
+        "required_from": "Código obligatorio desde",
+        "required_from_hint": "A partir de este día WinProx pide un código para cada día de ausencia al guardar el horario. Vacío = no obligatorio.",
+        "required_saved": "La fecha se ha guardado.",
+        "required_off_saved": "El código ya no es obligatorio.",
+        "default_label": "Código predeterminado",
+        "default_short": "Código predeterminado: :code",
+        "default_hint": "Solo códigos de este tipo. Este código aparece ya rellenado al aprobar y en el horario.",
+        "none": "Sin código",
+        "errors": {
+            "invalid_code": "Use como máximo 16 caracteres: letras, cifras, punto, guion, barra o guion bajo.",
+            "invalid_label": "Introduzca una etiqueta de 80 caracteres como máximo.",
+            "code_taken": "Este código ya existe.",
+            "code_in_use": "Este código ya se usa y no puede cambiar. Cree un código nuevo y desactive este.",
+            "kind_in_use": "El tipo ya no puede cambiar: el código se usa o es el código predeterminado de un tipo de turno.",
+            "default_kind_mismatch": "Elija un código de nómina activo del mismo tipo que el tipo de turno."
+        }
     }
 }

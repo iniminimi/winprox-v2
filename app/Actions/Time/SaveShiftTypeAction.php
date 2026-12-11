@@ -7,6 +7,7 @@ use App\Enums\RosterCellKind;
 use App\Events\Time\ShiftTypeSaved;
 use App\Exceptions\RosterValidationException;
 use App\Models\Location;
+use App\Models\PayrollCode;
 use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Support\Time\TimeModuleAccess;
@@ -113,7 +114,35 @@ class SaveShiftTypeAction
             'is_active' => $data->isActive,
             'is_replacement_pool' => $data->kind->allowsReplacementPool() ? $data->isReplacementPool : false,
             'all_locations' => $allLocations,
+            'default_payroll_code_id' => $this->defaultPayrollCodeId($tenant, $data, $existing),
         ], $locationIds, $shareWith];
+    }
+
+    /**
+     * Standaardcode: een looncode van de tenant met dezelfde soort als het
+     * type. Een inactieve code mag alleen blijven staan als ze al de
+     * standaard was.
+     */
+    private function defaultPayrollCodeId(Tenant $tenant, SaveShiftTypeData $data, ?ShiftType $existing): ?int
+    {
+        if ($data->defaultPayrollCodeId === null) {
+            return null;
+        }
+
+        $code = PayrollCode::query()
+            ->where('tenant_id', $tenant->id)
+            ->whereKey($data->defaultPayrollCodeId)
+            ->first();
+        $unchanged = $existing instanceof ShiftType
+            && (int) $existing->default_payroll_code_id === (int) $data->defaultPayrollCodeId;
+
+        if (! $code instanceof PayrollCode
+            || $code->kind !== $data->kind
+            || (! $code->is_active && ! $unchanged)) {
+            throw new RosterValidationException('time.payroll_codes.errors.default_kind_mismatch');
+        }
+
+        return (int) $code->id;
     }
 
     /**

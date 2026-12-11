@@ -1466,5 +1466,37 @@
                 "file": "File"
             }
         }
+    },
+    "payroll_codes": {
+        "tabs_label": "Shift types and payroll codes",
+        "tab_types": "Shift types",
+        "tab_codes": "Payroll codes",
+        "intro": "The codes of your payroll administration. For every day of absence you pick a code of the same kind.",
+        "org_warning": "Payroll codes apply to the whole organisation.",
+        "add": "Add payroll code",
+        "edit": "Edit payroll code",
+        "empty": "No payroll codes yet.",
+        "code": "Code",
+        "label": "Label",
+        "kind": "Kind",
+        "description": "Note",
+        "code_locked": "This code is already in use. The code and kind are fixed; you can still change the label.",
+        "saved": "Payroll code saved.",
+        "required_from": "Code required from",
+        "required_from_hint": "From this day WinProx asks for a code for every day of absence when the roster is saved. Empty = not required.",
+        "required_saved": "The date has been saved.",
+        "required_off_saved": "A code is no longer required.",
+        "default_label": "Default code",
+        "default_short": "Default code: :code",
+        "default_hint": "Only codes of this kind. This code is filled in beforehand when approving and in the roster.",
+        "none": "No code",
+        "errors": {
+            "invalid_code": "Use at most 16 characters: letters, digits, dot, hyphen, slash or underscore.",
+            "invalid_label": "Enter a label of at most 80 characters.",
+            "code_taken": "This code already exists.",
+            "code_in_use": "This code is already in use and can no longer change. Create a new code and deactivate this one.",
+            "kind_in_use": "The kind can no longer change: the code is in use or is the default code of a shift type.",
+            "default_kind_mismatch": "Choose an active payroll code of the same kind as the shift type."
+        }
     }
 }

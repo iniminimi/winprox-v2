@@ -193,7 +193,8 @@
         "firmware.upload_key_revoked": "Clave de subida de versiones del reloj revocada",
         "firmware.batch_size_changed": "Tamaño de grupo de las actualizaciones cambiado",
         "hardware_device.ota_settings_updated": "Dispositivo de prueba o ventana de un reloj de fichaje cambiado",
-        "firmware.device_update_now": "Reloj de fichaje actualizado al momento (Actualizar ahora)"
+        "firmware.device_update_now": "Reloj de fichaje actualizado al momento (Actualizar ahora)",
+        "time.payroll_code.saved": "Código de nómina guardado"
     },
     "context_ref_field": ":field #:id",
     "page": {
