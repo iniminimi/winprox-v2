@@ -296,6 +296,10 @@
         "roster_label": "Dienstplan verwenden",
         "roster_saved": "Dienstplan gespeichert.",
         "roster_hint": "Aus blendet Dienstplan, Diensttypen, Feiertage, Mindestbesetzung und Abwesenheitsanträge aus. QR-Anmeldung, Aufgaben und die Stechuhr bleiben. Bestehende Dienste bleiben gespeichert.",
+        "clock_reminders": "Erinnerung bei vergessenem Ein- oder Ausstempeln",
+        "clock_reminders_hint": "Ausführende mit Push-Benachrichtigungen erhalten eine Erinnerung, wenn sie nach Beginn einer veröffentlichten Schicht noch nicht eingestempelt oder nach dem Ende noch nicht ausgestempelt sind. Nicht bei Urlaub oder Krankheit. Jede ausführende Person kann es im Portal selbst ausschalten.",
+        "clock_reminder_minutes": "Spielraum in Minuten",
+        "clock_reminder_minutes_hint": "Nach wie vielen Minuten die Erinnerung gesendet wird (1 bis 60, Standard 5).",
         "team_roster": "Team-Dienstplan für Ausführer sichtbar",
         "team_roster_hint": "Ausführer sehen auf ihrem Handy den veröffentlichten Dienstplan der Kollegen an ihrem/ihren Standort(en)."
     },

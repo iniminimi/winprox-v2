@@ -634,7 +634,7 @@
             "help_push_title": "Un avviso sul telefono?",
             "help_push_intro": "Vuoi un avviso quando cambia qualcosa?",
             "help_push": "Apri WinProx dall’icona sulla schermata Home. Tocca Attiva le notifiche push e scegli Consenti.",
-            "help_push_examples": "Ricevi un avviso, per esempio, quando il tuo orario cambia, ferie o recupero sono approvati, un nuovo documento è pronto o hai dimenticato di timbrare l’uscita.",
+            "help_push_examples": "Ricevi un avviso, per esempio, quando il tuo orario cambia, ferie o recupero sono approvati, un nuovo documento è pronto o hai dimenticato di timbrare l’entrata o l’uscita.",
             "help_push_ios": "Su un iPhone gli avvisi funzionano solo dall’icona sulla schermata Home.",
             "installing_title": "WinProx è in fase di installazione",
             "installing_text": "Chiudi ora il browser. Così torni alla schermata Home. Poi apri WinProx con la nuova icona di WinProx (può richiedere un po’ di tempo)."
@@ -740,6 +740,8 @@
             "roster_corrected_body": "Un turno precedente del :date è stato corretto.",
             "clock_out_title": "Risulta ancora in servizio",
             "clock_out_body": "Il turno previsto è finito. Timbri l'uscita quando ha finito.",
+            "clock_in_title": "Non hai ancora timbrato?",
+            "clock_in_body": "Il turno è iniziato alle :time. Non dimentichi di timbrare l'entrata.",
             "document_title": "Nuovo documento",
             "document_body": "C'è un documento per lei.",
             "announcement_title": "Nuova comunicazione",
@@ -774,6 +776,10 @@
             "absence_sick_rejected_title": "Malattia rifiutata",
             "absence_sick_rejected_body": "La tua malattia del :date è stata rifiutata.",
             "absence_sick_rejected_body_range": "La tua malattia dal :from al :to è stata rifiutata."
+        },
+        "clock_reminders": {
+            "label": "Promemoria se dimentico di timbrare entrata o uscita",
+            "hint": "Ricevi un avviso se non hai timbrato l'entrata :minutes minuti dopo l'inizio del turno, o l'uscita :minutes minuti dopo la fine."
         }
     },
     "ciao": {

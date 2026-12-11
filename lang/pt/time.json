@@ -189,7 +189,7 @@
             "help_push_title": "Um aviso no telemóvel?",
             "help_push_intro": "Quer um aviso quando algo mudar?",
             "help_push": "Abra o WinProx pelo ícone no ecrã inicial. Prima Ativar notificações push e escolha Permitir.",
-            "help_push_examples": "Recebe um aviso, por exemplo, quando o horário muda, as férias ou a compensação são aprovadas, há um documento novo ou se esqueceu de registar a saída.",
+            "help_push_examples": "Recebe um aviso, por exemplo, quando o horário muda, as férias ou a compensação são aprovadas, há um documento novo ou se esqueceu de registar a entrada ou a saída.",
             "help_push_ios": "Num iPhone os avisos só funcionam pelo ícone no ecrã inicial.",
             "installing_title": "O WinProx está a ser instalado",
             "installing_text": "Feche agora o navegador. Assim volta ao ecrã inicial. Depois abra o WinProx através do novo ícone do WinProx (pode demorar um pouco)."
@@ -295,6 +295,8 @@
             "roster_corrected_body": "Um turno anterior em :date foi corrigido.",
             "clock_out_title": "Ainda está com o ponto aberto",
             "clock_out_body": "O turno previsto terminou. Registe a saída quando terminar.",
+            "clock_in_title": "Ainda não registou a entrada?",
+            "clock_in_body": "O seu turno começou às :time. Não se esqueça de registar a entrada.",
             "document_title": "Novo documento",
             "document_body": "Há um documento à sua espera.",
             "announcement_title": "Novo comunicado",
@@ -329,6 +331,10 @@
             "absence_sick_rejected_title": "Baixa recusada",
             "absence_sick_rejected_body": "A sua baixa em :date foi recusada.",
             "absence_sick_rejected_body_range": "A sua baixa de :from a :to foi recusada."
+        },
+        "clock_reminders": {
+            "label": "Lembrete se me esquecer de registar a entrada ou a saída",
+            "hint": "Recebe um aviso se não tiver registado a entrada :minutes minutos após o início do turno, ou a saída :minutes minutos após o fim."
         }
     }
 }

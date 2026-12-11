@@ -40,6 +40,7 @@ use App\Actions\Time\ResolveClockPointPortalTokenAction;
 use App\Actions\Time\ResolveRosterMonthAction;
 use App\Actions\Time\ResolveWorkerPortalRosterAlertsAction;
 use App\Actions\Time\SetWorkerClockPinAction;
+use App\Actions\Time\SetWorkerClockRemindersAction;
 use App\Actions\Time\StartWorkBreakAction;
 use App\Actions\Time\StartWorkVisitAction;
 use App\Actions\Time\SuggestNearbyClockUnitsAction;
@@ -65,6 +66,7 @@ use App\Http\Requests\Public\CompletePortalTaskRequest;
 use App\Http\Requests\Time\AcknowledgeTimeRosterViewRequest;
 use App\Http\Requests\Time\ListWorkerHoursRequest;
 use App\Http\Requests\Time\RequestAbsenceRequest;
+use App\Http\Requests\Time\SetWorkerClockRemindersRequest;
 use App\Http\Requests\Time\WorkerClockPinRequest;
 use App\Http\Requests\Units\RecordUnitCheckRequest;
 use App\Livewire\Concerns\ManagesPortalUnitAlbum;
@@ -1137,6 +1139,25 @@ class TimePortal extends Component
 
         $this->rosterAckOpen = false;
         $this->rosterListOpen = true;
+    }
+
+    public function setClockReminders(bool $enabled, SetWorkerClockRemindersAction $set): void
+    {
+        $worker = $this->authorizedWorker();
+        if ($worker === null) {
+            return;
+        }
+
+        $validated = Validator::make(
+            ['clock_reminders' => $enabled],
+            SetWorkerClockRemindersRequest::rulesFor(),
+        )->validate();
+
+        try {
+            $set->handle($worker, $this->tenantId, (bool) $validated['clock_reminders']);
+        } catch (InvalidArgumentException) {
+            return;
+        }
     }
 
     public function signInWithIcon(): void
@@ -2345,6 +2366,7 @@ class TimePortal extends Component
             ? TimePortalData::lastClosedShiftToday($verifiedWorker)
             : null;
         $evacuationList = ! $checkmateMode && TimePortalData::tenantAllowsEvacuationList($this->tenantId);
+        $clockRemindersOffered = $canAct && $verifiedWorker !== null && ($portalTenant?->clockRemindersEnabled() ?? false);
         $gpsVisits = TimePortalData::tenantAllowsGpsWorkVisits($this->tenantId);
         $tasks = $canAct && $verifiedWorker !== null && ! $checkmateMode
             ? TimePortalData::openTasksForWorker($verifiedWorker)
@@ -2623,6 +2645,9 @@ class TimePortal extends Component
             'hasTimeModule' => $hasTimeModule,
             'timeRosterEnabled' => $timeRosterEnabled,
             'evacuationList' => $evacuationList,
+            'clockRemindersOffered' => $clockRemindersOffered,
+            'clockRemindersOn' => (bool) ($verifiedWorker?->clock_reminders ?? true),
+            'clockReminderMinutes' => $portalTenant?->clockReminderMinutes() ?? 5,
             'gpsOnClock' => $this->tenantRequestsClockGps(),
             'gpsVisits' => $gpsVisits,
             'canPunch' => $this->canPunchNow(),

@@ -296,6 +296,10 @@
         "roster_label": "Utiliser le planning",
         "roster_saved": "Planning enregistré.",
         "roster_hint": "Désactivé masque le planning, les types de service, les jours fériés, l’effectif minimum et les demandes de congé. La connexion QR, les tâches et la pointeuse restent. Les services existants sont conservés.",
+        "clock_reminders": "Rappel en cas d'oubli de pointage",
+        "clock_reminders_hint": "Les exécutants avec notifications push reçoivent un rappel s'ils n'ont pas pointé l'entrée après le début d'un service publié, ou la sortie après la fin. Pas pendant un congé ou une maladie. Chaque exécutant peut le désactiver dans le portail.",
+        "clock_reminder_minutes": "Marge en minutes",
+        "clock_reminder_minutes_hint": "Après combien de minutes le rappel part (1 à 60, 5 par défaut).",
         "team_roster": "Horaire d’équipe visible pour les exécutants",
         "team_roster_hint": "Les exécutants voient sur leur gsm l’horaire publié des collègues de leur(s) lieu(x)."
     },

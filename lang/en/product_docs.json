@@ -49,7 +49,7 @@
                     "Manage locations, teams, people and units.",
                     "RSZ/CIAO presence reporting can be turned on in settings. Optional GPS work visits tie a visit to a location.",
                     "Optional photo album per room: workers take photos, and you send them on or download them, for example from a nursery to the parents. See Photo album per unit.",
-                    "The worker first puts WinProx on the home screen (logo with plus). Then the phone shows Turn on push notifications. After Allow, that button disappears at once. If denied or blocked, Notifications are off stays visible with phone-settings steps; after fixing, the app checks again. Alerts can then appear when a shift changes, leave or time off is approved, a document or announcement is ready, or the worker is still clocked in after the shift. Also for a new task for them or their team, once each morning for recurring tasks, and when leave or time off is declined. On an iPhone this only works from the home screen icon.",
+                    "The worker first puts WinProx on the home screen (logo with plus). Then the phone shows Turn on push notifications. After Allow, that button disappears at once. If denied or blocked, Notifications are off stays visible with phone-settings steps; after fixing, the app checks again. Alerts can then appear when a shift changes, leave or time off is approved, a document or announcement is ready, or the worker is still clocked in after the shift. Also for a new task for them or their team, once each morning for recurring tasks, and when leave or time off is declined. On an iPhone this only works from the home screen icon. Also a reminder when the worker has not clocked in 5 minutes (adjustable) after a published shift starts, or not clocked out after it ends; on by default, the worker can turn it off.",
                     "Three models: Time, Sense and Trace."
                 ],
                 "badge": "included",
@@ -488,7 +488,7 @@
                     "Other software uses a revocable access token with chosen permissions, not the ordinary login.",
                     "Workers sign in via Clock Point (name and personal icon, or a PIN or biometrics). No email account.",
                     "Reporters use the public QR portal without an account. With optional email confirmation, the issue is created only after the link.",
-                    "On the phone the worker can receive push alerts about a shift, leave (approved or declined), a task for them or their team, a document, an announcement or a forgotten clock-out. After WinProx is on the home screen, they turn this on with Turn on push notifications; it disappears right after Allow. If blocked, Notifications are off shows recovery steps. On an iPhone only from the home screen icon. The alert does not include document content."
+                    "On the phone the worker can receive push alerts about a shift, leave (approved or declined), a task for them or their team, a document, an announcement or a forgotten clock-out. After WinProx is on the home screen, they turn this on with Turn on push notifications; it disappears right after Allow. If blocked, Notifications are off shows recovery steps. On an iPhone only from the home screen icon. The alert does not include document content. Also a reminder when the worker has not clocked in after a published shift starts, or not clocked out after it ends; on by default, the worker can turn it off."
                 ]
             },
             {

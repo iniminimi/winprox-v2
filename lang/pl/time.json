@@ -189,7 +189,7 @@
             "help_push_title": "Powiadomienie na telefonie?",
             "help_push_intro": "Czy chcą Państwo dostać powiadomienie, gdy coś się zmieni?",
             "help_push": "Proszę otworzyć WinProx z ikony na ekranie głównym. Proszę stuknąć Włącz powiadomienia push i wybrać Zezwól.",
-            "help_push_examples": "Powiadomienie przychodzi na przykład, gdy zmienia się grafik, urlop lub odbiór zostaje zatwierdzony, jest nowy dokument albo zapomnieli Państwo o wyjściu.",
+            "help_push_examples": "Powiadomienie przychodzi na przykład, gdy zmienia się grafik, urlop lub odbiór zostaje zatwierdzony, jest nowy dokument albo zapomnieli Państwo o wejściu lub wyjściu.",
             "help_push_ios": "Na iPhonie powiadomienia działają tylko z ikony na ekranie głównym.",
             "installing_title": "WinProx jest instalowany",
             "installing_text": "Proszę teraz zamknąć przeglądarkę. W ten sposób nastąpi powrót do ekranu głównego. Następnie proszę otworzyć WinProx za pomocą nowej ikony WinProx (może to chwilę potrwać)."
@@ -295,6 +295,8 @@
             "roster_corrected_body": "Wcześniejsza zmiana z :date została poprawiona.",
             "clock_out_title": "Nadal jesteś w pracy",
             "clock_out_body": "Planowana zmiana się skończyła. Odbij wyjście, gdy skończysz.",
+            "clock_in_title": "Jeszcze nie odbito wejścia?",
+            "clock_in_body": "Zmiana zaczęła się o :time. Proszę pamiętać o odbiciu wejścia.",
             "document_title": "Nowy dokument",
             "document_body": "Czeka na ciebie dokument.",
             "announcement_title": "Nowe ogłoszenie",
@@ -329,6 +331,10 @@
             "absence_sick_rejected_title": "Chorobowe odrzucone",
             "absence_sick_rejected_body": "Twoje chorobowe w dniu :date zostało odrzucone.",
             "absence_sick_rejected_body_range": "Twoje chorobowe od :from do :to zostało odrzucone."
+        },
+        "clock_reminders": {
+            "label": "Przypomnienie, gdy zapomnę odbić wejście lub wyjście",
+            "hint": "Powiadomienie przychodzi, jeśli :minutes minut po początku zmiany nie odbito wejścia albo :minutes minut po jej końcu nie odbito wyjścia."
         }
     }
 }

@@ -1178,6 +1178,16 @@
                             </button>
                         </div>
                     @endif
+                    @if (($clockRemindersOffered ?? false) && ($pushPublicKey ?? '') !== '')
+                        <div class="wp-stack">
+                            <label class="wp-switch">
+                                <input type="checkbox" wire:click="setClockReminders($event.target.checked)" @checked($clockRemindersOn)>
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('time.portal.clock_reminders.label') }}</span>
+                            </label>
+                            <p class="wp-hint">{{ __('time.portal.clock_reminders.hint', ['minutes' => $clockReminderMinutes]) }}</p>
+                        </div>
+                    @endif
                     @if (($pushPublicKey ?? '') !== '')
                         <div class="wp-portal-push-quiet">
                             <button type="button" class="btn btn--primary btn--block" data-wp-push-enable>

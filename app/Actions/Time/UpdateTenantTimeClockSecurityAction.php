@@ -12,7 +12,7 @@ class UpdateTenantTimeClockSecurityAction
     public function __construct(private AuditRecorder $audit) {}
 
     /**
-     * @param  array{time_require_worker_pin?: bool, time_worker_passkeys?: bool, time_gps_on_clock?: bool, time_gps_visits?: bool, time_gps_visit_radius_meters?: int|null, time_evacuation_list?: bool, time_backoffice_clock?: bool, time_team_roster?: bool, time_roster_enabled?: bool, time_allow_external_workers?: bool}  $data
+     * @param  array{time_require_worker_pin?: bool, time_worker_passkeys?: bool, time_gps_on_clock?: bool, time_gps_visits?: bool, time_gps_visit_radius_meters?: int|null, time_evacuation_list?: bool, time_backoffice_clock?: bool, time_team_roster?: bool, time_roster_enabled?: bool, time_allow_external_workers?: bool, time_clock_reminders?: bool, time_clock_reminder_minutes?: int}  $data
      */
     public function handle(Tenant $tenant, int $tenantId, array $data, ?int $actorUserId): Tenant
     {
@@ -42,6 +42,12 @@ class UpdateTenantTimeClockSecurityAction
         $allowExternalWorkers = array_key_exists('time_allow_external_workers', $data)
             ? (bool) $data['time_allow_external_workers']
             : (bool) $tenant->time_allow_external_workers;
+        $clockReminders = array_key_exists('time_clock_reminders', $data)
+            ? (bool) $data['time_clock_reminders']
+            : (bool) ($tenant->time_clock_reminders ?? true);
+        $clockReminderMinutes = array_key_exists('time_clock_reminder_minutes', $data)
+            ? min(60, max(1, (int) $data['time_clock_reminder_minutes']))
+            : $tenant->clockReminderMinutes();
         $radius = $data['time_gps_visit_radius_meters'] ?? null;
         $radius = $radius === null || $radius === '' ? null : (int) $radius;
         if ($radius !== null && $radius < 10) {
@@ -62,6 +68,8 @@ class UpdateTenantTimeClockSecurityAction
             'time_team_roster' => $teamRoster,
             'time_roster_enabled' => $rosterEnabled,
             'time_allow_external_workers' => $allowExternalWorkers,
+            'time_clock_reminders' => $clockReminders,
+            'time_clock_reminder_minutes' => $clockReminderMinutes,
         ]);
 
         $fresh = $tenant->fresh();
@@ -83,6 +91,8 @@ class UpdateTenantTimeClockSecurityAction
                 'time_team_roster' => $teamRoster,
                 'time_roster_enabled' => $rosterEnabled,
                 'time_allow_external_workers' => $allowExternalWorkers,
+                'time_clock_reminders' => $clockReminders,
+                'time_clock_reminder_minutes' => $clockReminderMinutes,
             ],
         );
 

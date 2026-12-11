@@ -9,12 +9,18 @@ use App\Actions\Team\UpdateTeamDocumentAction;
 use App\Actions\Time\DecideAbsenceRequestAction;
 use App\Actions\Time\NotifyWorkersRosterChangedAction;
 use App\Actions\Time\RemindForgottenClockOutsAction;
+use App\Actions\Time\RemindMissedClockInsAction;
+use App\Actions\Time\SetWorkerClockRemindersAction;
+use App\Actions\Time\UpdateTenantTimeClockSecurityAction;
 use App\Contracts\WebPushClient;
 use App\Data\Notifications\WebPushResult;
 use App\Data\Time\DecideAbsenceRequestData;
+use App\Enums\AbsenceRequestStatus;
 use App\Enums\PlannedShiftStatus;
 use App\Enums\ShiftTypeKind;
 use App\Enums\WorkerNotificationType;
+use App\Livewire\Pages\Settings;
+use App\Livewire\Public\TimePortal;
 use App\Models\AbsenceRequest;
 use App\Models\ClockPoint;
 use App\Models\InternalTeam;
@@ -31,6 +37,7 @@ use App\Models\WorkShift;
 use App\Support\Portal\WorkerDeviceSession;
 use App\Support\Tenancy;
 use Carbon\Carbon;
+use Livewire\Livewire;
 
 afterEach(function () {
     Carbon::setTestNow();
@@ -426,4 +433,184 @@ it('pusht wederkerende taken als één ochtendmelding per uitvoerder', function 
     expect($this->push->sent)->toHaveCount(1)
         ->and($this->push->sent[0]['payload']['title'])->toBe('Taken voor vandaag')
         ->and($this->push->sent[0]['payload']['body'])->toContain('3');
+});
+
+function clockReminderPlan(Tenant $tenant, Worker $worker, string $start = '08:00', string $end = '12:00', ShiftTypeKind $kind = ShiftTypeKind::Work): PlannedShift
+{
+    return PlannedShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'work_date' => '2026-11-17',
+        'start_time' => $start,
+        'end_time' => $end,
+        'status' => PlannedShiftStatus::Published,
+        'kind' => $kind,
+    ]);
+}
+
+it('herinnert één keer aan inklokken 5 minuten na de geplande start', function () {
+    Carbon::setTestNow(Carbon::parse('2026-11-17 08:04:00'));
+    [$tenant, , $worker] = pushWorker('https://push.example.test/clock-in');
+    clockReminderPlan($tenant, $worker);
+
+    $remind = app(RemindMissedClockInsAction::class);
+    expect($remind->handle())->toBe(0);
+
+    Carbon::setTestNow(Carbon::parse('2026-11-17 08:05:00'));
+    expect($remind->handle())->toBe(1)
+        ->and($this->push->sent[0]['payload']['title'])->toBe('Nog niet ingeklokt?')
+        ->and($this->push->sent[0]['payload']['body'])->toContain('08:00');
+
+    Carbon::setTestNow(Carbon::parse('2026-11-17 08:20:00'));
+    expect($remind->handle())->toBe(0)
+        ->and($this->push->sent)->toHaveCount(1)
+        ->and(WorkerNotification::query()->where('type', WorkerNotificationType::ClockInReminder)->count())->toBe(1);
+});
+
+it('stuurt geen inklokherinnering als de uitvoerder al ingeklokt is', function () {
+    Carbon::setTestNow(Carbon::parse('2026-11-17 08:10:00'));
+    [$tenant, $team, $worker] = pushWorker('https://push.example.test/clocked');
+    clockReminderPlan($tenant, $worker);
+    WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => ClockPoint::factory()->create(['tenant_id' => $tenant->id])->id,
+        'clock_in_at' => Carbon::parse('2026-11-17 07:55:00'),
+    ]);
+
+    expect(app(RemindMissedClockInsAction::class)->handle())->toBe(0)
+        ->and($this->push->sent)->toHaveCount(0);
+});
+
+it('herinnert na de middagpauze als de uitvoerder voor het tweede blok niet terug inklokt', function () {
+    Carbon::setTestNow(Carbon::parse('2026-11-17 13:06:00'));
+    [$tenant, $team, $worker] = pushWorker('https://push.example.test/split');
+    clockReminderPlan($tenant, $worker, '08:00', '12:00');
+    clockReminderPlan($tenant, $worker, '13:00', '17:00');
+    WorkShift::factory()->closed()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => ClockPoint::factory()->create(['tenant_id' => $tenant->id])->id,
+        'clock_in_at' => Carbon::parse('2026-11-17 08:00:00'),
+        'clock_out_at' => Carbon::parse('2026-11-17 12:00:00'),
+    ]);
+
+    expect(app(RemindMissedClockInsAction::class)->handle())->toBe(1)
+        ->and($this->push->sent[0]['payload']['body'])->toContain('13:00');
+});
+
+it('stuurt geen inklokherinnering bij verlof, na het einde van het blok of als het uitstaat', function () {
+    Carbon::setTestNow(Carbon::parse('2026-11-17 08:10:00'));
+    [$tenant, , $worker] = pushWorker('https://push.example.test/skip');
+    clockReminderPlan($tenant, $worker);
+    $remind = app(RemindMissedClockInsAction::class);
+
+    $leave = clockReminderPlan($tenant, $worker, '00:00', '23:59', ShiftTypeKind::Leave);
+    expect($remind->handle())->toBe(0);
+    $leave->delete();
+
+    AbsenceRequest::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'kind' => ShiftTypeKind::Sick,
+        'date_from' => '2026-11-17',
+        'date_to' => '2026-11-17',
+        'status' => AbsenceRequestStatus::Approved,
+    ]);
+    expect($remind->handle())->toBe(0);
+    AbsenceRequest::query()->delete();
+
+    $worker->forceFill(['clock_reminders' => false])->save();
+    expect($remind->handle())->toBe(0);
+    $worker->forceFill(['clock_reminders' => true])->save();
+
+    $tenant->forceFill(['time_clock_reminders' => false])->save();
+    expect($remind->handle())->toBe(0);
+    $tenant->forceFill(['time_clock_reminders' => true])->save();
+
+    Carbon::setTestNow(Carbon::parse('2026-11-17 12:00:00'));
+    expect($remind->handle())->toBe(0)
+        ->and($this->push->sent)->toHaveCount(0);
+
+    Carbon::setTestNow(Carbon::parse('2026-11-17 08:10:00'));
+    expect($remind->handle())->toBe(1);
+});
+
+it('volgt de marge van de organisatie bij uitklokken en respecteert de keuze van de uitvoerder', function () {
+    Carbon::setTestNow(Carbon::parse('2026-11-17 12:04:00'));
+    [$tenant, $team, $worker] = pushWorker('https://push.example.test/out-margin');
+    $tenant->forceFill(['time_clock_reminder_minutes' => 5])->save();
+    clockReminderPlan($tenant, $worker);
+    WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => ClockPoint::factory()->create(['tenant_id' => $tenant->id])->id,
+        'clock_in_at' => Carbon::parse('2026-11-17 08:00:00'),
+    ]);
+    $remind = app(RemindForgottenClockOutsAction::class);
+
+    expect($remind->handle())->toBe(0);
+
+    Carbon::setTestNow(Carbon::parse('2026-11-17 12:05:00'));
+    $worker->forceFill(['clock_reminders' => false])->save();
+    expect($remind->handle())->toBe(0);
+
+    $worker->forceFill(['clock_reminders' => true])->save();
+    expect($remind->handle())->toBe(1);
+});
+
+it('laat de uitvoerder de herinnering zelf uitzetten, alleen als de organisatie ze aanbiedt', function () {
+    [$tenant, , $worker] = pushWorker('https://push.example.test/toggle');
+    $set = app(SetWorkerClockRemindersAction::class);
+
+    expect($worker->clock_reminders)->toBeTrue();
+    expect($set->handle($worker, (int) $tenant->id, false)->fresh()->clock_reminders)->toBeFalse();
+
+    $tenant->forceFill(['time_clock_reminders' => false])->save();
+    expect(fn () => $set->handle($worker->fresh(), (int) $tenant->id, true))
+        ->toThrow(InvalidArgumentException::class, 'clock_reminders_disabled');
+});
+
+it('bewaart de herinnering en de marge in de organisatie-instellingen', function () {
+    [$tenant] = pushWorker('https://push.example.test/settings');
+    expect($tenant->fresh()->clockRemindersEnabled())->toBeTrue()
+        ->and($tenant->fresh()->clockReminderMinutes())->toBe(5);
+
+    $updated = app(UpdateTenantTimeClockSecurityAction::class)->handle($tenant, (int) $tenant->id, [
+        'time_clock_reminders' => false,
+        'time_clock_reminder_minutes' => 10,
+    ], null);
+
+    expect($updated->time_clock_reminders)->toBeFalse()
+        ->and($updated->clockReminderMinutes())->toBe(10);
+});
+
+it('toont de herinnering en de marge in de instellingen, standaard aan', function () {
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    $user = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    Tenancy::actAs($tenant->id);
+
+    Livewire::actingAs($user)
+        ->test(Settings::class)
+        ->assertSet('timeClockReminders', true)
+        ->assertSet('timeClockReminderMinutes', '5')
+        ->assertSee(__('settings.time_clock.clock_reminders'))
+        ->assertSee(__('settings.time_clock.clock_reminder_minutes'));
+});
+
+it('toont de schakelaar voor de herinnering op het beginscherm van het portaal', function () {
+    [$tenant, $team, $worker] = pushWorker('https://push.example/portal-toggle');
+    $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id, 'is_active' => true]);
+    signInWorkerOnPortal($team, $worker);
+
+    Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
+        ->assertSee('wire:click="setClockReminders($event.target.checked)"', false);
+
+    $tenant->forceFill(['time_clock_reminders' => false])->save();
+
+    Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
+        ->assertDontSee('wire:click="setClockReminders($event.target.checked)"', false);
 });

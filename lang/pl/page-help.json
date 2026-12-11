@@ -128,7 +128,7 @@
                 },
                 {
                     "label": "Powiadomienia push",
-                    "text": "Najpierw dodaj WinProx do ekranu głównego przez logo z plusem. Potem otwórz tę ikonę. Przycisk Włącz powiadomienia push jest tylko w tej aplikacji. Stuknij i zezwól na powiadomienia. Przycisk znika od razu; nie trzeba odświeżać strony. Dostaniesz powiadomienie, gdy zmieni się zmiana, urlop lub odbiór zostanie zatwierdzony, jest dokument lub ogłoszenie, albo nadal jesteś zarejestrowany po zmianie. Na iPhonie działa to tylko po otwarciu WinProx z ikony na ekranie głównym. Tylko na tym telefonie. Powiadomienie nie zawiera treści dokumentu."
+                    "text": "Najpierw dodaj WinProx do ekranu głównego przez logo z plusem. Potem otwórz tę ikonę. Przycisk Włącz powiadomienia push jest tylko w tej aplikacji. Stuknij i zezwól na powiadomienia. Przycisk znika od razu; nie trzeba odświeżać strony. Dostaniesz powiadomienie, gdy zmieni się zmiana, urlop lub odbiór zostanie zatwierdzony, jest dokument lub ogłoszenie, albo nadal jesteś zarejestrowany po zmianie. Na iPhonie działa to tylko po otwarciu WinProx z ikony na ekranie głównym. Tylko na tym telefonie. Powiadomienie nie zawiera treści dokumentu. Nie odbito wejścia 5 minut po początku zmiany albo wyjścia 5 minut po jej końcu? Przychodzi przypomnienie. Nie chcą go Państwo? Proszę wyłączyć Przypomnienie, gdy zapomnę odbić wejście lub wyjście na dole ekranu głównego."
                 },
                 {
                     "label": "Wyloguj się",

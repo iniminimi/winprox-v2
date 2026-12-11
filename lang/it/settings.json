@@ -296,6 +296,10 @@
         "roster_label": "Usare i turni",
         "roster_saved": "Turni salvati.",
         "roster_hint": "Disattivato nasconde i turni, i tipi di turno, le festività, l’organico minimo e le richieste di assenza. L’accesso QR, i compiti e il timbratore restano. I turni esistenti restano salvati.",
+        "clock_reminders": "Promemoria se qualcuno dimentica di timbrare",
+        "clock_reminders_hint": "Gli operatori con notifiche push ricevono un promemoria se non hanno timbrato l'entrata dopo l'inizio di un turno pubblicato, o l'uscita dopo la fine. Non durante ferie o malattia. Ogni operatore può disattivarlo nel portale.",
+        "clock_reminder_minutes": "Margine in minuti",
+        "clock_reminder_minutes_hint": "Dopo quanti minuti parte il promemoria (da 1 a 60, predefinito 5).",
         "team_roster": "Turni del team visibili agli esecutori",
         "team_roster_hint": "Gli esecutori vedono sul telefono i turni pubblicati dei colleghi della/e loro sede/i."
     },

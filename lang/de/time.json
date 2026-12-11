@@ -634,7 +634,7 @@
             "help_push_title": "Ein Hinweis auf dem Handy?",
             "help_push_intro": "Möchten Sie einen Hinweis, wenn sich etwas ändert?",
             "help_push": "Öffnen Sie WinProx über das Symbol auf dem Startbildschirm. Tippen Sie auf Push-Mitteilungen einschalten und wählen Sie Erlauben.",
-            "help_push_examples": "Sie erhalten zum Beispiel einen Hinweis, wenn sich Ihr Dienstplan ändert, Urlaub oder Ausgleich genehmigt ist, ein neues Dokument bereitliegt oder Sie vergessen haben auszustempeln.",
+            "help_push_examples": "Sie erhalten zum Beispiel einen Hinweis, wenn sich Ihr Dienstplan ändert, Urlaub oder Ausgleich genehmigt ist, ein neues Dokument bereitliegt oder Sie vergessen haben ein- oder auszustempeln.",
             "help_push_ios": "Auf einem iPhone funktionieren Hinweise nur über das Symbol auf dem Startbildschirm.",
             "installing_title": "WinProx wird installiert",
             "installing_text": "Schließen Sie jetzt Ihren Browser. So kommen Sie zurück zu Ihrem Startbildschirm. Öffnen Sie WinProx danach über das neue WinProx-Symbol (das kann einen Moment dauern)."
@@ -740,6 +740,8 @@
             "roster_corrected_body": "Eine frühere Schicht am :date wurde korrigiert.",
             "clock_out_title": "Sie sind noch eingestempelt",
             "clock_out_body": "Ihre geplante Schicht ist zu Ende. Stempeln Sie aus, wenn Sie fertig sind.",
+            "clock_in_title": "Noch nicht eingestempelt?",
+            "clock_in_body": "Ihre Schicht hat um :time begonnen. Vergessen Sie nicht einzustempeln.",
             "document_title": "Neues Dokument",
             "document_body": "Ein Dokument liegt für Sie bereit.",
             "announcement_title": "Neue Mitteilung",
@@ -774,6 +776,10 @@
             "absence_sick_rejected_title": "Krankheit abgelehnt",
             "absence_sick_rejected_body": "Ihre Krankmeldung am :date wurde abgelehnt.",
             "absence_sick_rejected_body_range": "Ihre Krankmeldung vom :from bis :to wurde abgelehnt."
+        },
+        "clock_reminders": {
+            "label": "Erinnerung, wenn ich das Ein- oder Ausstempeln vergesse",
+            "hint": "Sie erhalten einen Hinweis, wenn Sie :minutes Minuten nach Schichtbeginn noch nicht eingestempelt oder :minutes Minuten nach Schichtende noch nicht ausgestempelt sind."
         }
     },
     "ciao": {

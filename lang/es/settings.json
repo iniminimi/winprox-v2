@@ -296,6 +296,10 @@
         "roster_label": "Usar el cuadrante",
         "roster_saved": "Cuadrante guardado.",
         "roster_hint": "Desactivado oculta el cuadrante, los tipos de turno, los festivos, la ocupación mínima y las solicitudes de ausencia. El acceso por QR, las tareas y el reloj siguen. Los turnos existentes se conservan.",
+        "clock_reminders": "Aviso si alguien olvida fichar",
+        "clock_reminders_hint": "Los operarios con notificaciones push reciben un aviso si no han fichado la entrada tras el inicio de un turno publicado, o la salida tras el final. No durante vacaciones o enfermedad. Cada operario puede desactivarlo en el portal.",
+        "clock_reminder_minutes": "Margen en minutos",
+        "clock_reminder_minutes_hint": "Cuántos minutos antes de enviar el aviso (de 1 a 60, 5 por defecto).",
         "team_roster": "Cuadrante del equipo visible para ejecutores",
         "team_roster_hint": "Los ejecutores ven en su móvil el cuadrante publicado de los compañeros de su(s) ubicación(es)."
     },

@@ -296,6 +296,10 @@
         "roster_label": "Uurrooster gebruiken",
         "roster_saved": "Uurrooster opgeslagen.",
         "roster_hint": "Uit verbergt het uurrooster, shifttypes, feestdagen, minimumbezetting en verlofaanvragen. QR-aanmelding, taken en de prikklok blijven. Bestaande diensten blijven bewaard.",
+        "clock_reminders": "Herinnering bij vergeten in- of uitklokken",
+        "clock_reminders_hint": "Uitvoerders met pushmeldingen krijgen een seintje als ze na de start van een gepubliceerde dienst nog niet zijn ingeklokt, of na het einde nog niet zijn uitgeklokt. Niet bij verlof of ziekte. Elke uitvoerder kan het in het portaal zelf uitzetten.",
+        "clock_reminder_minutes": "Marge in minuten",
+        "clock_reminder_minutes_hint": "Na hoeveel minuten de herinnering vertrekt (1 tot 60, standaard 5).",
         "team_roster": "Teamrooster zichtbaar voor uitvoerders",
         "team_roster_hint": "Uitvoerders zien op hun gsm het gepubliceerde rooster van collega’s op hun locatie(s)."
     },

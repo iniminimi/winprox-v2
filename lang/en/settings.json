@@ -296,6 +296,10 @@
         "roster_label": "Use the roster",
         "roster_saved": "Roster saved.",
         "roster_hint": "Off hides the roster, shift types, holidays, minimum staffing and leave requests. QR sign-in, tasks and the clock stay. Existing shifts are kept.",
+        "clock_reminders": "Reminder when someone forgets to clock in or out",
+        "clock_reminders_hint": "Workers with push notifications get a reminder if they have not clocked in after a published shift starts, or not clocked out after it ends. Not during leave or sickness. Each worker can turn it off in the portal.",
+        "clock_reminder_minutes": "Margin in minutes",
+        "clock_reminder_minutes_hint": "How many minutes before the reminder is sent (1 to 60, default 5).",
         "team_roster": "Team roster visible to workers",
         "team_roster_hint": "Workers see the published roster of colleagues at their location(s) on their phone."
     },

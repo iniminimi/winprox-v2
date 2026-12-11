@@ -634,7 +634,7 @@
             "help_push_title": "A notification on your phone?",
             "help_push_intro": "Do you want a notification when something changes?",
             "help_push": "Open WinProx from the icon on your home screen. Tap Turn on push notifications and choose Allow.",
-            "help_push_examples": "You get a notification, for example, when your roster changes, leave or time off in lieu is approved, a new document is ready, or you forgot to clock out.",
+            "help_push_examples": "You get a notification, for example, when your roster changes, leave or time off in lieu is approved, a new document is ready, or you forgot to clock in or out.",
             "help_push_ios": "On an iPhone, notifications only work from the icon on your home screen.",
             "installing_title": "WinProx is being installed",
             "installing_text": "Close your browser now. This takes you back to your home screen. Then open WinProx with the new WinProx icon (this can take a moment)."
@@ -740,6 +740,8 @@
             "roster_corrected_body": "An earlier shift on :date was corrected.",
             "clock_out_title": "You are still clocked in",
             "clock_out_body": "Your planned shift has ended. Clock out when you are done.",
+            "clock_in_title": "Not clocked in yet?",
+            "clock_in_body": "Your shift started at :time. Don't forget to clock in.",
             "document_title": "New document",
             "document_body": "A document is waiting for you.",
             "announcement_title": "New announcement",
@@ -774,6 +776,10 @@
             "absence_sick_rejected_title": "Sick leave rejected",
             "absence_sick_rejected_body": "Your sick leave on :date was rejected.",
             "absence_sick_rejected_body_range": "Your sick leave from :from to :to was rejected."
+        },
+        "clock_reminders": {
+            "label": "Reminder when I forget to clock in or out",
+            "hint": "You get a notification if you have not clocked in :minutes minutes after your shift starts, or not clocked out :minutes minutes after it ends."
         }
     },
     "ciao": {

@@ -1746,8 +1746,13 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   document of nieuwe mededeling; een taak persoonlijk toegewezen (één keer per taak); een
   nieuwe teamtaak zonder vaste persoon (max. 1 push per kwartier per uitvoerder); na de
   dagelijkse tick één ochtendpush per uitvoerder met het aantal nieuwe wederkerende taken;
-  taken pas na goedkeuring van de melding; nog ingeklokt 15 minuten na het laatste
-  gepubliceerde blok van die inklokdag. Zonder rooster geen uitklokherinnering.
+  taken pas na goedkeuring van de melding. **Herinnering bij vergeten in- of uitklokken**
+  (Instellingen › Uurrooster, standaard aan, marge 1–60 min, standaard 5): nog niet
+  ingeklokt de marge na de start van een gepubliceerd werkblok (bij glijtijd: einde van het
+  inklokvenster; één push per blok, niet meer na het einde van het blok, niet bij een
+  afwezigheid of goedgekeurd verlof die dag), en nog ingeklokt de marge na het laatste
+  gepubliceerde blok van die inklokdag (één push per dienst). Zonder rooster geen
+  herinnering. De uitvoerder zet het onderaan het portaal zelf uit (`workers.clock_reminders`).
   Geen sms. De melding bevat geen documenttekst. Bij geweigerde of geblokkeerde
   meldingen blijft **Meldingen staan uit** zichtbaar met stappen om ze in de
   telefooninstellingen weer toe te staan (Android: app-info én Chrome-site-instellingen

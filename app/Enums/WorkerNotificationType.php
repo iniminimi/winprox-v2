@@ -22,6 +22,7 @@ use InvalidArgumentException;
  * | team_announcement | team_announcements.id                             | willekeurige string          | Clock Point → mededelingen                     |
  * | absence_approved  | absence_requests.id                               | willekeurige string          | Clock Point → verlof                           |
  * | clock_out_reminder| work_shifts.id                                    | willekeurige string          | Clock Point (nog ingeklokt)                    |
+ * | clock_in_reminder | planned_shifts.id                                 | willekeurige string          | Clock Point (nog niet ingeklokt)               |
  * | absence_rejected  | absence_requests.id                               | willekeurige string          | Clock Point → verlof                           |
  * | task_assigned     | tasks.id                                          | willekeurige string          | Clock Point (taken op het beginscherm)         |
  */
@@ -36,6 +37,7 @@ enum WorkerNotificationType: string
     case ClockOutReminder = 'clock_out_reminder';
     case AbsenceRejected = 'absence_rejected';
     case TaskAssigned = 'task_assigned';
+    case ClockInReminder = 'clock_in_reminder';
 
     public function assertReferenceId(string $referenceId): void
     {
@@ -62,7 +64,7 @@ enum WorkerNotificationType: string
             return;
         }
 
-        if (in_array($this, [self::TeamDocument, self::TeamAnnouncement, self::AbsenceApproved, self::ClockOutReminder, self::AbsenceRejected, self::TaskAssigned], true)) {
+        if (in_array($this, [self::TeamDocument, self::TeamAnnouncement, self::AbsenceApproved, self::ClockOutReminder, self::AbsenceRejected, self::TaskAssigned, self::ClockInReminder], true)) {
             if (! preg_match('/^[1-9]\d{0,18}$/', $referenceId)) {
                 throw new InvalidArgumentException('time.schedule.errors.invalid_notification_reference');
             }
@@ -80,7 +82,7 @@ enum WorkerNotificationType: string
             self::TeamDocument => WorkerPushScreen::DOCUMENTS,
             self::TeamAnnouncement => WorkerPushScreen::ANNOUNCEMENTS,
             self::AbsenceApproved, self::AbsenceRejected => WorkerPushScreen::ABSENCE,
-            self::ClockOutReminder, self::TaskAssigned => '',
+            self::ClockOutReminder, self::ClockInReminder, self::TaskAssigned => '',
         };
     }
 
@@ -100,7 +102,7 @@ enum WorkerNotificationType: string
             self::TeamDocument => new WorkerNotificationPortalTarget(screen: WorkerPushScreen::DOCUMENTS, cursor: $referenceId),
             self::TeamAnnouncement => new WorkerNotificationPortalTarget(screen: WorkerPushScreen::ANNOUNCEMENTS, cursor: $referenceId),
             self::AbsenceApproved, self::AbsenceRejected => new WorkerNotificationPortalTarget(screen: WorkerPushScreen::ABSENCE, cursor: $referenceId),
-            self::ClockOutReminder, self::TaskAssigned => new WorkerNotificationPortalTarget(screen: 'home', cursor: $referenceId),
+            self::ClockOutReminder, self::ClockInReminder, self::TaskAssigned => new WorkerNotificationPortalTarget(screen: 'home', cursor: $referenceId),
         };
     }
 }

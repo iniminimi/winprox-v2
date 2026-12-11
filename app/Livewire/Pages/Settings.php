@@ -191,6 +191,10 @@ class Settings extends Component
 
     public bool $timeAllowExternalWorkers = false;
 
+    public bool $timeClockReminders = true;
+
+    public string $timeClockReminderMinutes = '5';
+
     public bool $customersOnLocation = false;
 
     public string $timeGpsVisitRadiusMeters = '250';
@@ -445,6 +449,8 @@ class Settings extends Component
                 'time_team_roster' => $this->timeTeamRoster,
                 'time_roster_enabled' => $this->timeRosterEnabled,
                 'time_allow_external_workers' => $this->timeAllowExternalWorkers,
+                'time_clock_reminders' => $this->timeClockReminders,
+                'time_clock_reminder_minutes' => $this->timeClockReminderMinutes,
             ],
             UpdateTenantTimeClockSecurityRequest::ruleSet(),
         )->validate();
@@ -1374,6 +1380,8 @@ class Settings extends Component
         $this->timeTeamRoster = (bool) ($tenant->time_team_roster ?? true);
         $this->timeRosterEnabled = (bool) ($tenant->time_roster_enabled ?? true);
         $this->timeAllowExternalWorkers = (bool) $tenant->time_allow_external_workers;
+        $this->timeClockReminders = (bool) ($tenant->time_clock_reminders ?? true);
+        $this->timeClockReminderMinutes = (string) $tenant->clockReminderMinutes();
         $this->customersOnLocation = $tenant->customersOnLocation();
         $this->timeGpsVisitRadiusMeters = $tenant->time_gps_visit_radius_meters
             ? (string) $tenant->time_gps_visit_radius_meters

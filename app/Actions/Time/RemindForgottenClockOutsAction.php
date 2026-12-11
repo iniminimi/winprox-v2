@@ -17,8 +17,9 @@ use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
 /**
- * Eén push per open dienst, 15 minuten na het einde van het laatste gepubliceerde
- * werkblok van die inklokdag. Zonder rooster geen gisbericht. Geen abonnement
+ * Eén push per open dienst, de ingestelde marge (standaard 5 minuten) na het einde
+ * van het laatste gepubliceerde werkblok van die inklokdag. Zonder rooster geen
+ * gisbericht. Niet als de organisatie of de uitvoerder het uitzette. Geen abonnement
  * nog: de volgende run probeert opnieuw zolang de dienst open is.
  */
 class RemindForgottenClockOutsAction
@@ -31,11 +32,15 @@ class RemindForgottenClockOutsAction
     public function handle(?Carbon $now = null): int
     {
         $now = ($now ?? now())->copy();
-        $tolerance = max(0, (int) config('time.roster_attendance_tolerance_minutes', 15));
         $sent = 0;
 
-        Tenant::query()->where('has_time_module', true)->orderBy('id')->each(function (Tenant $tenant) use ($now, $tolerance, &$sent): void {
+        Tenant::query()->where('has_time_module', true)->where('time_clock_reminders', true)->orderBy('id')->each(function (Tenant $tenant) use ($now, &$sent): void {
+            if (! $tenant->clockRemindersEnabled()) {
+                return;
+            }
+
             Tenancy::actAs($tenant->id);
+            $tolerance = $tenant->clockReminderMinutes();
 
             $shifts = WorkShift::query()->open()->orderBy('id')->get();
             if ($shifts->isEmpty()) {
@@ -94,7 +99,7 @@ class RemindForgottenClockOutsAction
         }
 
         $worker = Worker::query()->whereKey($shift->worker_id)->first();
-        if (! $worker instanceof Worker || ! $worker->is_active) {
+        if (! $worker instanceof Worker || ! $worker->is_active || ! (bool) ($worker->clock_reminders ?? true)) {
             return false;
         }
 

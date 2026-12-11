@@ -189,7 +189,7 @@
             "help_push_title": "Un mesaj pe telefon?",
             "help_push_intro": "Vreți un mesaj când se schimbă ceva?",
             "help_push": "Deschideți WinProx din pictograma de pe ecranul de start. Apăsați Activați notificările push și alegeți Permite.",
-            "help_push_examples": "Primiți un mesaj, de exemplu, când se schimbă programul, concediul sau recuperarea este aprobată, este gata un document nou sau ați uitat să vă pontați la ieșire.",
+            "help_push_examples": "Primiți un mesaj, de exemplu, când se schimbă programul, concediul sau recuperarea este aprobată, este gata un document nou sau ați uitat să vă pontați la intrare sau la ieșire.",
             "help_push_ios": "Pe un iPhone mesajele funcționează doar din pictograma de pe ecranul de start.",
             "installing_title": "WinProx se instalează",
             "installing_text": "Închideți acum browserul. Astfel reveniți la ecranul de start. Apoi deschideți WinProx din noua pictogramă WinProx (poate dura puțin)."
@@ -295,6 +295,8 @@
             "roster_corrected_body": "O tură anterioară din :date a fost corectată.",
             "clock_out_title": "Sunteți încă pontat",
             "clock_out_body": "Tura planificată s-a încheiat. Pontați ieșirea când ați terminat.",
+            "clock_in_title": "Încă nu v-ați pontat?",
+            "clock_in_body": "Tura a început la :time. Nu uitați să vă pontați la intrare.",
             "document_title": "Document nou",
             "document_body": "Vă așteaptă un document.",
             "announcement_title": "Anunț nou",
@@ -329,6 +331,10 @@
             "absence_sick_rejected_title": "Boală respinsă",
             "absence_sick_rejected_body": "Concediul medical din :date a fost respins.",
             "absence_sick_rejected_body_range": "Concediul medical din :from până la :to a fost respins."
+        },
+        "clock_reminders": {
+            "label": "Memento dacă uit să mă pontez la intrare sau la ieșire",
+            "hint": "Primiți un mesaj dacă nu v-ați pontat la intrare la :minutes minute după începutul turei, sau la ieșire la :minutes minute după sfârșit."
         }
     }
 }

@@ -65,6 +65,7 @@ class Worker extends Model
         'photo_path',
         'clock_pin_hash',
         'clock_device_id',
+        'clock_reminders',
     ];
 
     protected $hidden = [
@@ -75,6 +76,7 @@ class Worker extends Model
         'field_icon_failed_attempts' => 'integer',
         'field_icon_locked_at' => 'datetime',
         'is_active' => 'boolean',
+        'clock_reminders' => 'boolean',
         'clocks_all_locations' => 'boolean',
         'is_teamleader' => 'boolean',
         'needs_admin_follow_up' => 'boolean',

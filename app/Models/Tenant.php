@@ -55,6 +55,8 @@ class Tenant extends Model
         'time_employee_roster_corrections',
         'time_allow_external_workers',
         'time_replacement_include_unplanned',
+        'time_clock_reminders',
+        'time_clock_reminder_minutes',
         'enterprise_number',
         'foreign_vat_number',
         'presence_compliance_enabled',
@@ -112,6 +114,8 @@ class Tenant extends Model
             'time_employee_roster_corrections' => 'boolean',
             'time_allow_external_workers' => 'boolean',
             'time_replacement_include_unplanned' => 'boolean',
+            'time_clock_reminders' => 'boolean',
+            'time_clock_reminder_minutes' => 'integer',
             'presence_compliance_enabled' => 'boolean',
             'presence_rsz_client_id' => 'encrypted',
             'presence_rsz_private_key' => 'encrypted',
@@ -381,6 +385,20 @@ class Tenant extends Model
         }
 
         return $this->hasTimeModule() && (bool) ($this->time_roster_enabled ?? true);
+    }
+
+    /** Pushherinnering bij vergeten in- of uitklokken: alleen met een gepubliceerd rooster. */
+    public function clockRemindersEnabled(): bool
+    {
+        return $this->timeRosterEnabled() && (bool) ($this->time_clock_reminders ?? true);
+    }
+
+    /** Minuten na de geplande start of het geplande einde (1–60, standaard 5). */
+    public function clockReminderMinutes(): int
+    {
+        $minutes = (int) ($this->time_clock_reminder_minutes ?? 5);
+
+        return min(60, max(1, $minutes));
     }
 
     /** Checkmate = plan-preset (RSZ-compliance) — zie docs/CHECKMATE.md. */

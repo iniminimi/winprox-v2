@@ -479,6 +479,25 @@
                 </label>
                 <p class="wp-hint">{{ __('settings.time_clock.roster_hint') }}</p>
                 @error('time_roster_enabled') <p class="wp-error">{{ $message }}</p> @enderror
+                @if ($timeRosterEnabled)
+                    <label class="wp-switch">
+                        <input type="checkbox" wire:model="timeClockReminders">
+                        <span class="wp-switch__track" aria-hidden="true"></span>
+                        <span>{{ __('settings.time_clock.clock_reminders') }}</span>
+                    </label>
+                    <p class="wp-hint">{{ __('settings.time_clock.clock_reminders_hint') }}</p>
+                    @error('time_clock_reminders') <p class="wp-error">{{ $message }}</p> @enderror
+                    <div class="wp-field">
+                        <label class="wp-label" for="timeClockReminderMinutes">{{ __('settings.time_clock.clock_reminder_minutes') }}</label>
+                        <div class="wp-cluster">
+                            <div class="wp-field--code">
+                                <input type="number" id="timeClockReminderMinutes" class="wp-input" wire:model="timeClockReminderMinutes" min="1" max="60" step="1">
+                            </div>
+                            <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.clock_reminder_minutes_hint') }}</p>
+                        </div>
+                    </div>
+                    @error('time_clock_reminder_minutes') <p class="wp-error">{{ $message }}</p> @enderror
+                @endif
                 <button type="submit" class="btn btn--primary btn--sm">{{ __('common.button.save') }}</button>
             </form>
         </x-wp-settings-section>

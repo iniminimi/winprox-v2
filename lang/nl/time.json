@@ -634,7 +634,7 @@
             "help_push_title": "Seintje op je gsm?",
             "help_push_intro": "Wil je een melding krijgen als er iets verandert?",
             "help_push": "Open WinProx via het icoon op je startscherm. Tik op Pushmeldingen aanzetten en kies Toestaan.",
-            "help_push_examples": "Je krijgt bijvoorbeeld een seintje wanneer je rooster wijzigt, verlof of recup is goedgekeurd, er een nieuw document klaarstaat of je vergeten bent uit te klokken.",
+            "help_push_examples": "Je krijgt bijvoorbeeld een seintje wanneer je rooster wijzigt, verlof of recup is goedgekeurd, er een nieuw document klaarstaat of je vergeten bent in of uit te klokken.",
             "help_push_ios": "Op een iPhone werken meldingen alleen via het icoon op je startscherm.",
             "installing_title": "WinProx wordt geïnstalleerd",
             "installing_text": "Sluit nu je browser. Zo kom je terug op je startscherm. Open WinProx daarna via het nieuwe WinProx-icoon (dat kan even duren)."
@@ -740,6 +740,8 @@
             "roster_corrected_body": "Een vroegere dienst op :date is gecorrigeerd.",
             "clock_out_title": "Je bent nog ingeklokt",
             "clock_out_body": "Je geplande dienst is afgelopen. Klok uit als je klaar bent.",
+            "clock_in_title": "Nog niet ingeklokt?",
+            "clock_in_body": "Je dienst begon om :time. Vergeet niet in te klokken.",
             "document_title": "Nieuw document",
             "document_body": "Er staat een document voor je klaar.",
             "announcement_title": "Nieuwe mededeling",
@@ -774,6 +776,10 @@
             "absence_sick_rejected_title": "Ziekte geweigerd",
             "absence_sick_rejected_body": "Je ziekmelding op :date is geweigerd.",
             "absence_sick_rejected_body_range": "Je ziekmelding van :from tot :to is geweigerd."
+        },
+        "clock_reminders": {
+            "label": "Herinnering bij vergeten in- of uitklokken",
+            "hint": "Je krijgt een seintje als je :minutes minuten na de start van je dienst nog niet bent ingeklokt, of :minutes minuten na het einde nog niet bent uitgeklokt."
         }
     },
     "ciao": {

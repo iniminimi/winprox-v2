@@ -32,6 +32,8 @@ class UpdateTenantTimeClockSecurityRequest extends FormRequest
             'time_team_roster' => ['required', 'boolean'],
             'time_roster_enabled' => ['required', 'boolean'],
             'time_allow_external_workers' => ['required', 'boolean'],
+            'time_clock_reminders' => ['sometimes', 'boolean'],
+            'time_clock_reminder_minutes' => ['sometimes', 'integer', 'min:1', 'max:60'],
         ];
     }
 }
