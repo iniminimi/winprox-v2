@@ -336,7 +336,7 @@ final class ExecuteTenantPurgeAction
     /**
      * Tenant-delete cascaded kinderen in een onbepaalde volgorde. Restrict-FK's
      * tussen die tabellen blokkeren dat (meting → indicator, meting → unit,
-     * issue → indicator, unitmeting → meetveld).
+     * issue → indicator, unitmeting → meetveld, roosterdag/aanvraag → looncode).
      */
     private function deleteRestrictChildren(int $tenantId): void
     {
@@ -348,5 +348,11 @@ final class ExecuteTenantPurgeAction
             'esg_indicator_id' => null,
         ]);
         DB::table('unit_measurements')->where('tenant_id', $tenantId)->delete();
+        DB::table('planned_shifts')->where('tenant_id', $tenantId)->whereNotNull('payroll_code_id')->update([
+            'payroll_code_id' => null,
+        ]);
+        DB::table('absence_requests')->where('tenant_id', $tenantId)->whereNotNull('payroll_code_id')->update([
+            'payroll_code_id' => null,
+        ]);
     }
 }

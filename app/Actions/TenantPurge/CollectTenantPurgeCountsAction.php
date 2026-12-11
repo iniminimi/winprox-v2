@@ -18,6 +18,7 @@ use App\Models\Issue;
 use App\Models\IssuePhoto;
 use App\Models\IssueUpdate;
 use App\Models\Location;
+use App\Models\PayrollCode;
 use App\Models\PlannedShift;
 use App\Models\QrCode;
 use App\Models\Reservation;
@@ -118,6 +119,7 @@ final class CollectTenantPurgeCountsAction
             'planned_shifts' => PlannedShift::query()->withoutGlobalScopes()->where('tenant_id', $id)->count(),
             'absence_requests' => AbsenceRequest::query()->withoutGlobalScopes()->where('tenant_id', $id)->count(),
             'shift_types' => ShiftType::query()->withoutGlobalScopes()->where('tenant_id', $id)->count(),
+            'payroll_codes' => PayrollCode::query()->withoutGlobalScopes()->where('tenant_id', $id)->count(),
             'worker_notifications' => WorkerNotification::query()->withoutGlobalScopes()->where('tenant_id', $id)->count(),
             'clock_points' => ClockPoint::query()->withoutGlobalScopes()->where('tenant_id', $id)->count(),
             'esg_indicators' => EsgIndicator::query()->withoutGlobalScopes()->where('tenant_id', $id)->count(),

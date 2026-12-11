@@ -224,7 +224,8 @@
                 "cameras": "Camera's: :count",
                 "camera_claims": "Camerakoppelingen: :count",
                 "camera_enrollment_tickets": "Camera-inschrijftickets: :count",
-                "camera_photos": "Camerafoto's: :count"
+                "camera_photos": "Camerafoto's: :count",
+                "payroll_codes": "Looncodes: :count"
             }
         },
         "link_fallback": "Als de knop niet werkt, kopieer dan deze link:",

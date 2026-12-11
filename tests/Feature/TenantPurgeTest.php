@@ -162,6 +162,39 @@ it('wist een tenant met esg-metingen en unitmetingen', function () {
         ->and(UnitMeasurement::query()->withoutGlobalScopes()->where('tenant_id', $tenant->id)->exists())->toBeFalse();
 });
 
+it('wist een tenant met gebruikte looncodes', function () {
+    Mail::fake();
+    Storage::fake('local');
+    Storage::fake('public');
+
+    $tenant = Tenant::factory()->create(['name' => 'Codes Co', 'has_time_module' => true]);
+    $super = User::factory()->superuser()->create();
+    $code = \App\Models\PayrollCode::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = \App\Models\Worker::factory()->create(['tenant_id' => $tenant->id]);
+    \App\Models\PlannedShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'kind' => \App\Enums\ShiftTypeKind::Leave,
+        'start_time' => null,
+        'end_time' => null,
+        'payroll_code_id' => $code->id,
+    ]);
+
+    $purge = TenantPurgeRequest::query()->create([
+        'tenant_id' => $tenant->id,
+        'tenant_name' => $tenant->name,
+        'track' => TenantPurgeTrack::Unused,
+        'status' => TenantPurgeStatus::Scheduled,
+        'initiated_by_user_id' => $super->id,
+        'scheduled_purge_at' => now(),
+    ]);
+
+    app(ExecuteTenantPurgeAction::class)->handle($purge, $super);
+
+    expect(Tenant::query()->whereKey($tenant->id)->exists())->toBeFalse()
+        ->and(\App\Models\PayrollCode::query()->withoutGlobalScopes()->where('tenant_id', $tenant->id)->exists())->toBeFalse();
+});
+
 it('paid purge: plant cool-down, reminder, alleen superuser voert uit', function () {
     Mail::fake();
     Storage::fake('local');

@@ -224,7 +224,8 @@
                 "cameras": "Cameras: :count",
                 "camera_claims": "Camera pairings: :count",
                 "camera_enrollment_tickets": "Camera enrollment tickets: :count",
-                "camera_photos": "Camera photos: :count"
+                "camera_photos": "Camera photos: :count",
+                "payroll_codes": "Payroll codes: :count"
             }
         },
         "link_fallback": "If the button does not work, copy this link:",
