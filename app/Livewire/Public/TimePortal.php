@@ -29,8 +29,8 @@ use App\Actions\Time\EndWorkVisitAction;
 use App\Actions\Time\FindOpenWorkShiftForWorkerAction;
 use App\Actions\Time\ListOpenTimeRosterAction;
 use App\Actions\Time\ListPublishedLocationRosterAction;
-use App\Actions\Time\ListPublishedLocationRosterSheetAction;
 use App\Actions\Time\ListPublishedWorkerRosterAction;
+use App\Actions\Time\ListTeamRosterSheetPdfOptionsAction;
 use App\Actions\Time\ListWorkDestinationsForWorkerAction;
 use App\Actions\Time\ListWorkerAbsenceRequestsAction;
 use App\Actions\Time\ListWorkerHoursAction;
@@ -228,19 +228,8 @@ class TimePortal extends Component
     #[Locked]
     public bool $teamScheduleOpen = false;
 
-    /** Maandblad (afdruklayout) binnen het teamrooster. */
-    #[Locked]
-    public bool $teamSheetOpen = false;
-
-    /** Eerste dag (Y-m-d) van de getoonde maand op het maandblad. */
-    #[Locked]
-    public string $teamSheetMonth = '';
-
-    #[Locked]
-    public bool $teamSheetCanGoNext = false;
-
-    /** Gekozen locatie op het maandblad (gecontroleerd in de Action). */
-    public int $teamSheetLocationId = 0;
+    /** Gekozen locatie voor de PDF van het teamrooster (gecontroleerd in de Action). */
+    public int $teamPdfLocationId = 0;
 
     #[Locked]
     public bool $absenceListOpen = false;
@@ -618,7 +607,7 @@ class TimePortal extends Component
     private function forgetPortalSignInState(): void
     {
         $this->taskBaselineSyncedThisVisit = false;
-        $this->reset(['first_name', 'last_name', 'sign_in_icon_slug', 'selected_icon_slug', 'showRegisterForm', 'pin_code', 'pin_code_confirm', 'ownDeviceReleaseOffered', 'rosterAckOpen', 'rosterListOpen', 'hoursListOpen', 'hoursMonth', 'rosterAcknowledged', 'scheduleListOpen', 'scheduleMonth', 'scheduleChangedDates', 'schedulePublishedFrom', 'teamScheduleOpen', 'teamScheduleWeek', 'teamSheetOpen', 'teamSheetMonth', 'teamSheetCanGoNext', 'teamSheetLocationId', 'absenceListOpen', 'absenceKind', 'absenceShiftTypeId', 'absenceDateFrom', 'absenceDateTo', 'absenceHalfDay', 'absenceDescription', 'completingTaskId', 'checkingUnitId', 'skipRoundTaskId', 'flashMessage', 'flashMessageKey', 'flashMessageReplace', 'homescreenHelpOpen', 'teamleaderOpen', 'teamDocumentsOpen', 'teamAnnouncementsOpen', 'openScreen']);
+        $this->reset(['first_name', 'last_name', 'sign_in_icon_slug', 'selected_icon_slug', 'showRegisterForm', 'pin_code', 'pin_code_confirm', 'ownDeviceReleaseOffered', 'rosterAckOpen', 'rosterListOpen', 'hoursListOpen', 'hoursMonth', 'rosterAcknowledged', 'scheduleListOpen', 'scheduleMonth', 'scheduleChangedDates', 'schedulePublishedFrom', 'teamScheduleOpen', 'teamScheduleWeek', 'teamPdfLocationId', 'absenceListOpen', 'absenceKind', 'absenceShiftTypeId', 'absenceDateFrom', 'absenceDateTo', 'absenceHalfDay', 'absenceDescription', 'completingTaskId', 'checkingUnitId', 'skipRoundTaskId', 'flashMessage', 'flashMessageKey', 'flashMessageReplace', 'homescreenHelpOpen', 'teamleaderOpen', 'teamDocumentsOpen', 'teamAnnouncementsOpen', 'openScreen']);
         $this->resetErrorBag(['identify', 'sign_in_icon_slug', 'selected_icon_slug', 'pin_code', 'pin_code_confirm', 'rosterAcknowledged']);
     }
 
@@ -797,53 +786,12 @@ class TimePortal extends Component
         $this->teamleaderOpen = false;
         $this->closeWorkerLibrary();
         $this->teamScheduleWeek = now()->startOfWeek(Carbon::MONDAY)->toDateString();
-        $this->teamSheetOpen = false;
         $this->teamScheduleOpen = true;
     }
 
     public function closeTeamSchedule(): void
     {
         $this->teamScheduleOpen = false;
-        $this->teamSheetOpen = false;
-    }
-
-    public function openTeamSheet(): void
-    {
-        if (! $this->teamScheduleOpen) {
-            return;
-        }
-        $this->teamSheetMonth = now()->startOfMonth()->toDateString();
-        $this->teamSheetCanGoNext = false;
-        $this->teamSheetOpen = true;
-    }
-
-    public function closeTeamSheet(): void
-    {
-        $this->teamSheetOpen = false;
-    }
-
-    public function previousTeamSheetMonth(): void
-    {
-        $base = $this->teamSheetMonth !== '' ? $this->teamSheetMonth : now()->toDateString();
-        $candidate = Carbon::parse($base)->startOfMonth()->subMonthNoOverflow();
-        if ($candidate->lt(now()->startOfMonth())) {
-            return;
-        }
-        $this->teamSheetMonth = $candidate->toDateString();
-    }
-
-    public function nextTeamSheetMonth(): void
-    {
-        if (! $this->teamSheetCanGoNext) {
-            return;
-        }
-        $base = $this->teamSheetMonth !== '' ? $this->teamSheetMonth : now()->toDateString();
-        $this->teamSheetMonth = Carbon::parse($base)->startOfMonth()->addMonthNoOverflow()->toDateString();
-    }
-
-    public function thisTeamSheetMonth(): void
-    {
-        $this->teamSheetMonth = now()->startOfMonth()->toDateString();
     }
 
     public function previousTeamScheduleWeek(): void
@@ -891,12 +839,12 @@ class TimePortal extends Component
      * Ondertekende link naar de PDF van het maandblad: de locatie komt uit
      * de toegelaten locaties van deze uitvoerder.
      */
-    private function teamSheetPdfUrl(int $locationId, string $monthStart): string
+    private function teamSheetPdfUrl(int $locationId, string $month): string
     {
         return URL::temporarySignedRoute('portal.team-sheet.pdf', now()->addHours(2), [
             'tenant' => $this->tenantId,
             'location' => $locationId,
-            'month' => substr($monthStart, 0, 7),
+            'month' => $month,
             'locale' => in_array($this->locale, (array) config('locales.portal', []), true) ? $this->locale : (string) config('locales.default', 'nl'),
         ]);
     }
@@ -2304,7 +2252,7 @@ class TimePortal extends Component
         }
     }
 
-    public function render(FindOpenWorkShiftForWorkerAction $findShift, SyncWorkerOpenTaskBaselineAction $syncBaseline, ListOpenTimeRosterAction $listRoster, ListWorkerHoursAction $listHours, ListPublishedWorkerRosterAction $listSchedule, ListPublishedLocationRosterAction $listTeamSchedule, ListPublishedLocationRosterSheetAction $listTeamSheet, ListWorkerNotificationsAction $listNotifications, ListWorkDestinationsForWorkerAction $listDestinations, ResolveWorkerPortalRosterAlertsAction $rosterAlerts, ListWorkerAbsenceRequestsAction $listAbsenceRequests, CollectAbsenceClockInAttentionAction $absenceClockIns)
+    public function render(FindOpenWorkShiftForWorkerAction $findShift, SyncWorkerOpenTaskBaselineAction $syncBaseline, ListOpenTimeRosterAction $listRoster, ListWorkerHoursAction $listHours, ListPublishedWorkerRosterAction $listSchedule, ListPublishedLocationRosterAction $listTeamSchedule, ListTeamRosterSheetPdfOptionsAction $listTeamPdfOptions, ListWorkerNotificationsAction $listNotifications, ListWorkDestinationsForWorkerAction $listDestinations, ResolveWorkerPortalRosterAlertsAction $rosterAlerts, ListWorkerAbsenceRequestsAction $listAbsenceRequests, CollectAbsenceClockInAttentionAction $absenceClockIns)
     {
         app()->setLocale($this->locale);
         $this->refreshPortalFlash();
@@ -2554,38 +2502,35 @@ class TimePortal extends Component
 
         $teamSchedule = null;
         $teamScheduleWeekLabel = '';
-        $teamSheet = null;
-        $teamSheetPdfUrl = null;
+        $teamPdf = [];
+        $teamPdfLocations = [];
         $teamScheduleEnabled = $hasTimeModule && ! $checkmateMode && $this->teamScheduleEnabled();
-        if ($canAct && $this->teamScheduleOpen && $this->teamSheetOpen && $verifiedWorker !== null && $teamScheduleEnabled) {
-            $teamSheet = $listTeamSheet->handle(
-                $verifiedWorker,
-                $this->tenantId,
-                $this->teamScheduleLocationIds($verifiedWorker),
-                $this->teamSheetLocationId ?: null,
-                $this->teamSheetMonth !== '' ? $this->teamSheetMonth : now()->toDateString(),
-                $this->locale,
-            );
-            $this->teamSheetMonth = $teamSheet->monthStart;
-            $this->teamSheetLocationId = $teamSheet->locationId;
-            $this->teamSheetCanGoNext = $teamSheet->canGoNext;
-            if ($teamSheet->locationId > 0) {
-                $teamSheetPdfUrl = $this->teamSheetPdfUrl($teamSheet->locationId, $teamSheet->monthStart);
-            }
-        } elseif ($canAct && $this->teamScheduleOpen && $verifiedWorker !== null && $teamScheduleEnabled) {
+        if ($canAct && $this->teamScheduleOpen && $verifiedWorker !== null && $teamScheduleEnabled) {
+            $teamLocationIds = $this->teamScheduleLocationIds($verifiedWorker);
             $cursor = $this->teamScheduleWeek !== '' ? $this->teamScheduleWeek : now()->toDateString();
             $teamSchedule = $listTeamSchedule->handle(
                 $verifiedWorker,
                 $this->tenantId,
-                $this->teamScheduleLocationIds($verifiedWorker),
+                $teamLocationIds,
                 $cursor,
                 $this->locale,
             );
             $this->teamScheduleWeek = $teamSchedule->weekStart;
             $teamScheduleWeekLabel = $teamSchedule->weekLabel;
-            $teamLocationIds = $this->teamScheduleLocationIds($verifiedWorker);
-            if (count($teamLocationIds) === 1) {
-                $teamSheetPdfUrl = $this->teamSheetPdfUrl($teamLocationIds[0], now()->startOfMonth()->toDateString());
+
+            $pdfOptions = $listTeamPdfOptions->handle(
+                $this->tenantId,
+                $teamLocationIds,
+                $this->teamPdfLocationId ?: null,
+                $this->locale,
+            );
+            $this->teamPdfLocationId = $pdfOptions->locationId;
+            $teamPdfLocations = $pdfOptions->locations;
+            foreach ($pdfOptions->months as $month) {
+                $teamPdf[] = [
+                    'label' => $month['label'],
+                    'url' => $this->teamSheetPdfUrl($pdfOptions->locationId, $month['month']),
+                ];
             }
         }
 
@@ -2698,8 +2643,8 @@ class TimePortal extends Component
             'schedule' => $schedule,
             'scheduleMonthLabel' => $scheduleMonthLabel,
             'teamSchedule' => $teamSchedule,
-            'teamSheet' => $teamSheet,
-            'teamSheetPdfUrl' => $teamSheetPdfUrl,
+            'teamPdf' => $teamPdf,
+            'teamPdfLocations' => $teamPdfLocations,
             'teamScheduleWeekLabel' => $teamScheduleWeekLabel,
             'teamScheduleEnabled' => $teamScheduleEnabled,
             'schedulePublishedLabel' => $schedulePublishedLabel,

@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\Time\ListPublishedLocationRosterSheetAction;
+use App\Actions\Time\ListTeamRosterSheetPdfOptionsAction;
 use App\Enums\PlannedShiftStatus;
 use App\Enums\ShiftTypeColor;
 use App\Enums\ShiftTypeKind;
@@ -69,16 +70,7 @@ function teamSheetShift(Tenant $tenant, Worker $worker, string $date, array $ove
 }
 
 /** Alleen de HTML van het maandblad, zonder de rest van het portaal (hulpteksten e.d.). */
-function teamSheetHtml(string $html): string
-{
-    $dom = new DOMDocument;
-    @$dom->loadHTML('<?xml encoding="utf-8"?>'.$html, LIBXML_NOERROR);
-    $node = (new DOMXPath($dom))->query('//div[contains(concat(" ", normalize-space(@class), " "), " wp-team-sheet ")]')->item(0);
-
-    return $node === null ? '' : (string) $dom->saveHTML($node);
-}
-
-function teamSheetOpen(ClockPoint $clockPoint): mixed
+function teamSheetPortal(ClockPoint $clockPoint): mixed
 {
     return Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
         ->set('first_name', 'Jan')
@@ -86,61 +78,56 @@ function teamSheetOpen(ClockPoint $clockPoint): mixed
         ->call('identifyWorker')
         ->set('sign_in_icon_slug', 'heart')
         ->call('signInWithIcon')
-        ->call('openTeamSchedule')
-        ->call('openTeamSheet');
+        ->call('openTeamSchedule');
 }
 
-it('toont het maandblad met gepubliceerde diensten, ook van voorbije dagen', function () {
+function teamSheetFor(Tenant $tenant, Location $location, string $month = '2026-10-01')
+{
+    return app(ListPublishedLocationRosterSheetAction::class)->handle((int) $tenant->id, (int) $location->id, $month, 'nl');
+}
+
+it('zet gepubliceerde diensten van de hele maand op het blad, zonder concepten', function () {
     $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
+    [$tenant, $team, , $worker, $location] = teamSheetTenant();
     $colleague = teamSheetColleague($tenant, $team, 'Iris', 'Vandamme', $location);
     $type = ShiftType::factory()->create([
         'tenant_id' => $tenant->id, 'code' => 'VR', 'color' => ShiftTypeColor::Blue,
         'start_time' => '06:00', 'end_time' => '14:00',
     ]);
-
     teamSheetShift($tenant, $colleague, '2026-10-02', ['shift_type_id' => $type->id]);
     teamSheetShift($tenant, $worker, '2026-10-20', ['start_time' => '08:00', 'end_time' => '16:00']);
     teamSheetShift($tenant, $colleague, '2026-10-21', [
         'start_time' => '18:00', 'end_time' => '22:00', 'status' => PlannedShiftStatus::Draft,
     ]);
 
-    $component = teamSheetOpen($clockPoint)
-        ->assertSet('teamSheetOpen', true)
-        ->assertSee(__('time.portal.team_schedule.sheet_button'), false)
-        ->assertSee('Iris Vandamme', false)
-        ->assertSee('VR', false)
-        ->assertSee('wp-roster-cell--blue', false)
-        ->assertSee('08:00-16:00', false)
-        ->assertSee('06:00–14:00', false) // legende
-        ->assertDontSee('18:00-22:00', false); // concept nooit zichtbaar
+    $sheet = teamSheetFor($tenant, $location);
 
-    expect(substr_count($component->html(), '<th scope="row"'))->toBe(2);
+    expect($sheet->dates)->toHaveCount(31)
+        ->and($sheet->locationName)->toBe('Abdij')
+        ->and(collect($sheet->rows)->where('type', 'worker')->pluck('name')->all())->toBe(['Iris Vandamme', 'Jan Janssen'])
+        ->and($sheet->cells[$colleague->id.':2026-10-02'])->toMatchArray(['display' => 'VR', 'color' => 'blue', 'absent' => false])
+        ->and($sheet->cells[$worker->id.':2026-10-20']['display'])->toBe('08:00-16:00')
+        ->and($sheet->cells)->not->toHaveKey($colleague->id.':2026-10-21')
+        ->and($sheet->legend)->toBe([['code' => 'VR', 'hours' => '06:00–14:00', 'color' => 'blue']]);
 });
 
-it('toont afwezigheid grijs gestreept zonder code', function () {
+it('toont afwezigheid zonder code', function () {
     $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
+    [$tenant, $team, , , $location] = teamSheetTenant();
     $colleague = teamSheetColleague($tenant, $team, 'Zieke', 'Collega', $location);
     teamSheetShift($tenant, $colleague, '2026-10-22', [
         'kind' => ShiftTypeKind::Sick, 'start_time' => null, 'end_time' => null,
     ]);
 
-    $html = teamSheetHtml(teamSheetOpen($clockPoint)->html());
-
-    expect($html)
-        ->toContain('Zieke Collega')
-        ->toContain('wp-team-sheet__absent')
-        ->not->toContain('SICK')
-        ->not->toContain(__('time.schedule.types.kinds.'.ShiftTypeKind::Sick->value));
+    expect(teamSheetFor($tenant, $location)->cells[$colleague->id.':2026-10-22'])
+        ->toBe(['display' => '', 'color' => 'none', 'multi' => false, 'absent' => true]);
 });
 
-it('toont van invallers alleen de diensten op deze locatie', function () {
+it('neemt van invallers alleen de diensten op deze locatie', function () {
     $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
+    [$tenant, $team, , , $location] = teamSheetTenant();
     $elsewhere = Location::factory()->create(['tenant_id' => $tenant->id]);
     $invaller = teamSheetColleague($tenant, $team, 'Vlinder', 'Invaller');
-
     teamSheetShift($tenant, $invaller, '2026-10-20', [
         'location_id' => $location->id, 'start_time' => '09:00', 'end_time' => '13:00',
     ]);
@@ -148,93 +135,71 @@ it('toont van invallers alleen de diensten op deze locatie', function () {
         'location_id' => $elsewhere->id, 'start_time' => '14:00', 'end_time' => '19:00',
     ]);
 
-    teamSheetOpen($clockPoint)
-        ->assertSee('Vlinder Invaller', false)
-        ->assertSee('09:00-13:00', false)
-        ->assertDontSee('14:00-19:00', false);
+    $sheet = teamSheetFor($tenant, $location);
+
+    expect($sheet->cells)->toHaveKey($invaller->id.':2026-10-20')
+        ->and($sheet->cells)->not->toHaveKey($invaller->id.':2026-10-21');
 });
 
-it('bladert alleen naar gepubliceerde maanden, hoogstens twee vooruit', function () {
+it('biedt de lopende maand en de volgende gepubliceerde maanden aan, hoogstens twee vooruit', function () {
     $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
-    teamSheetShift($tenant, $worker, '2026-11-05', ['start_time' => '05:00', 'end_time' => '11:00']);
-    teamSheetShift($tenant, $worker, '2026-12-05', ['start_time' => '06:00', 'end_time' => '12:00']);
-    teamSheetShift($tenant, $worker, '2027-01-05', ['start_time' => '07:00', 'end_time' => '13:00']);
+    [$tenant, , , $worker, $location] = teamSheetTenant();
+    teamSheetShift($tenant, $worker, '2026-11-05');
+    teamSheetShift($tenant, $worker, '2026-12-05');
+    teamSheetShift($tenant, $worker, '2027-01-05');
 
-    $component = teamSheetOpen($clockPoint)->assertSet('teamSheetCanGoNext', true);
+    $options = app(ListTeamRosterSheetPdfOptionsAction::class)->handle($tenant->id, [$location->id], null, 'nl');
 
-    $component->call('nextTeamSheetMonth')
-        ->assertSet('teamSheetMonth', '2026-11-01')
-        ->assertSee('05:00-11:00', false)
-        ->call('nextTeamSheetMonth')
-        ->assertSet('teamSheetMonth', '2026-12-01')
-        ->assertSee('06:00-12:00', false)
-        ->assertSet('teamSheetCanGoNext', false)
-        ->call('nextTeamSheetMonth')
-        ->assertSet('teamSheetMonth', '2026-12-01')
-        ->call('previousTeamSheetMonth')
-        ->call('previousTeamSheetMonth')
-        ->call('previousTeamSheetMonth')
-        ->assertSet('teamSheetMonth', '2026-10-01');
+    expect(array_column($options->months, 'month'))->toBe(['2026-10', '2026-11', '2026-12']);
 });
 
 it('stopt bij een maand zonder gepubliceerde diensten', function () {
     $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
+    [$tenant, , , $worker, $location] = teamSheetTenant();
     teamSheetShift($tenant, $worker, '2026-11-05', ['status' => PlannedShiftStatus::Draft]);
+    teamSheetShift($tenant, $worker, '2026-12-05');
 
-    teamSheetOpen($clockPoint)
-        ->assertSet('teamSheetCanGoNext', false)
-        ->call('nextTeamSheetMonth')
-        ->assertSet('teamSheetMonth', '2026-10-01');
+    $options = app(ListTeamRosterSheetPdfOptionsAction::class)->handle($tenant->id, [$location->id], null, 'nl');
+
+    expect(array_column($options->months, 'month'))->toBe(['2026-10']);
+});
+
+it('valt terug op een eigen locatie bij een vreemde locatie', function () {
+    [$tenant, , , , $location] = teamSheetTenant();
+    $foreign = Location::factory()->create(['tenant_id' => $tenant->id]);
+
+    $options = app(ListTeamRosterSheetPdfOptionsAction::class)->handle($tenant->id, [$location->id], $foreign->id, 'nl');
+
+    expect($options->locationId)->toBe((int) $location->id)
+        ->and($options->locations)->toBe([['id' => (int) $location->id, 'name' => 'Abdij']]);
+});
+
+it('toont in het teamrooster een PDF-knop per maand met een ondertekende link', function () {
+    $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
+    [$tenant, , $clockPoint, $worker, $location] = teamSheetTenant();
+    teamSheetShift($tenant, $worker, '2026-11-05');
+
+    $locale = app()->getLocale();
+    $label = fn (string $date) => Carbon::parse($date)->locale($locale)->translatedFormat('F Y');
+
+    teamSheetPortal($clockPoint)
+        ->assertSee(__('time.portal.team_schedule.pdf_button').' · '.$label('2026-10-01'), false)
+        ->assertSee(__('time.portal.team_schedule.pdf_button').' · '.$label('2026-11-01'), false)
+        ->assertSee('/team-sheet/'.$tenant->id.'/'.$location->id.'/2026-10/'.$locale, false)
+        ->assertSee('signature=', false)
+        ->assertDontSee('wire:model.live="teamPdfLocationId"', false);
 });
 
 it('toont een keuzelijst bij meerdere locaties', function () {
     $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
+    [$tenant, , $clockPoint, $worker, $location] = teamSheetTenant();
     $second = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Zeedijk']);
     $worker->locations()->attach($second->id);
-    $abdij = teamSheetColleague($tenant, $team, 'Anna', 'Abdij', $location);
-    $zee = teamSheetColleague($tenant, $team, 'Zeno', 'Zee', $second);
-    teamSheetShift($tenant, $abdij, '2026-10-20');
-    teamSheetShift($tenant, $zee, '2026-10-20');
 
-    teamSheetOpen($clockPoint)
-        ->assertSee('wp-team-sheet__location', false)
-        ->assertSet('teamSheetLocationId', $location->id)
-        ->assertSee('Anna Abdij', false)
-        ->assertDontSee('Zeno Zee', false)
-        ->set('teamSheetLocationId', $second->id)
-        ->assertSee('Zeno Zee', false)
-        ->assertDontSee('Anna Abdij', false);
-});
-
-it('valt terug op een eigen locatie bij een vreemde locatie', function () {
-    $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
-    $foreign = Location::factory()->create(['tenant_id' => $tenant->id]);
-
-    $sheet = app(ListPublishedLocationRosterSheetAction::class)->handle(
-        $worker,
-        (int) $tenant->id,
-        [(int) $location->id],
-        (int) $foreign->id,
-        '2026-10-01',
-    );
-
-    expect($sheet->locationId)->toBe((int) $location->id)
-        ->and($sheet->locations)->toHaveCount(1)
-        ->and($sheet->dates)->toHaveCount(31)
-        ->and($sheet->dates[0])->toBe('2026-10-01');
-});
-
-it('toont een PDF-knop met een ondertekende link', function () {
-    $this->travelTo(Carbon::parse('2026-10-19 12:00:00'));
-    [$tenant, $team, $clockPoint, $worker, $location] = teamSheetTenant();
-    teamSheetShift($tenant, $worker, '2026-10-20');
-
-    teamSheetOpen($clockPoint)
-        ->assertSee(__('time.portal.team_schedule.pdf_button'), false)
+    teamSheetPortal($clockPoint)
+        ->assertSee('wire:model.live="teamPdfLocationId"', false)
+        ->assertSet('teamPdfLocationId', $location->id)
         ->assertSee('/team-sheet/'.$tenant->id.'/'.$location->id.'/2026-10/', false)
-        ->assertSee('signature=', false);
+        ->set('teamPdfLocationId', $second->id)
+        ->assertSee('/team-sheet/'.$tenant->id.'/'.$second->id.'/2026-10/', false);
 });

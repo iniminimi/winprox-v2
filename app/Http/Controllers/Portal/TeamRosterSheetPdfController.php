@@ -8,6 +8,7 @@ use App\Support\Checkmate\CheckmateMode;
 use App\Support\Portal\WorkerDeviceSession;
 use App\Support\Time\TimeModuleAccess;
 use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -38,7 +39,11 @@ class TeamRosterSheetPdfController
             404,
         );
 
-        $pdf = $render->handle($tenant, $location, $month.'-01', $locale);
+        try {
+            $pdf = $render->handle($tenant, $location, $month.'-01', $locale);
+        } catch (InvalidArgumentException) {
+            abort(404);
+        }
 
         return Storage::disk($pdf->disk)->response(
             $pdf->path,

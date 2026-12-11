@@ -30,8 +30,8 @@ class RenderTeamRosterSheetPdfAction
         app()->setLocale($locale);
 
         try {
-            $sheet = $this->listSheet->handle(null, $tenantId, [$locationId], $locationId, $month, $locale);
-            $locationName = (string) (collect($sheet->locations)->firstWhere('id', $sheet->locationId)['name'] ?? '');
+            $sheet = $this->listSheet->handle($tenantId, $locationId, $month, $locale);
+            $locationName = $sheet->locationName;
 
             $fingerprint = substr(sha1((string) json_encode([
                 $locationName,

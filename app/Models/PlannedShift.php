@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\PlannedShiftStatus;
 use App\Enums\ShiftTypeKind;
 use App\Models\Concerns\BelongsToTenant;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -43,6 +44,25 @@ class PlannedShift extends Model
         'break_minutes' => 'integer',
         'status' => PlannedShiftStatus::class,
     ];
+
+    /**
+     * Teamrooster van een locatie: gepubliceerde diensten van de aan die
+     * locatie toegewezen uitvoerders, plus elke dienst op die locatie
+     * (invallers).
+     */
+    public function scopePublishedForLocationRoster(Builder $query, int $tenantId, int $locationId): Builder
+    {
+        return $query
+            ->where('planned_shifts.tenant_id', $tenantId)
+            ->where('planned_shifts.status', PlannedShiftStatus::Published->value)
+            ->where(function (Builder $q) use ($tenantId, $locationId): void {
+                $q->where('planned_shifts.location_id', $locationId)
+                    ->orWhereIn('planned_shifts.worker_id', Worker::query()
+                        ->select('workers.id')
+                        ->where('workers.tenant_id', $tenantId)
+                        ->whereHas('locations', fn (Builder $l) => $l->where('locations.id', $locationId)));
+            });
+    }
 
     public function worker(): BelongsTo
     {
