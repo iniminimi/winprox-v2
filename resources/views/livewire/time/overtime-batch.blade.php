@@ -54,7 +54,7 @@
                         <div class="wp-cluster wp-cluster--wrap">
                             <button type="button" class="btn btn--ghost btn--sm" wire:click="selectAll">{{ __('time.balance.batch.select_all') }}</button>
                             <button type="button" class="btn btn--ghost btn--sm" wire:click="setZero">{{ __('time.balance.batch.set_zero') }}</button>
-                            <span class="wp-cluster">
+                            <span class="wp-overtime-batch__cap">
                                 <label class="wp-filter-inline-label" for="batch-cap">{{ __('time.balance.batch.cap') }}</label>
                                 <input id="batch-cap" type="text" class="wp-input wp-input--auto wp-overtime-batch__amount" wire:model="cap" placeholder="30:00">
                                 <button type="button" class="btn btn--ghost btn--sm" wire:click="applyCap">{{ __('time.balance.batch.apply_cap') }}</button>
