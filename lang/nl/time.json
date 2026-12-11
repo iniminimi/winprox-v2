@@ -169,7 +169,9 @@
         "shown": ":shown van :total alarmen getoond",
         "type_rapid_hop": "Snelle hop",
         "type_roster_viewed": "Evacuatielijst",
-        "type_absence_clock_in": "Afwezigheid"
+        "type_absence_clock_in": "Afwezigheid",
+        "type_missing_payroll_code": "Code ontbreekt",
+        "missing_payroll_code_hint": "Afwezigheidsdagen zonder looncode. Klik om de dag in het rooster te openen."
     },
     "manual_clock_in": {
         "button": "Manueel inklokken",
@@ -1512,7 +1514,9 @@
             "later": "Later invullen",
             "saved": "Looncodes bewaard.",
             "no_codes": "Voor sommige soorten bestaan nog geen actieve looncodes. Maak ze aan onder",
-            "cell_title": "Code ontbreekt"
+            "cell_title": "Code ontbreekt",
+            "counter": "{1} :count code ontbreekt|[2,*] :count codes ontbreken",
+            "counter_title": "Afwezigheidsdagen in deze periode zonder looncode. Publiceren kan gewoon; vul ze in via Alarmen of de dag-editor."
         }
     }
 }

@@ -27,7 +27,8 @@
         "iot_alarms": "Allarmi IoT",
         "staffing_shortfalls": "Carenza di personale",
         "pending_absence_other": ":count Altro",
-        "pending_absence_sick": ":count Malattia"
+        "pending_absence_sick": ":count Malattia",
+        "missing_payroll_codes": "Codice paghe mancante"
     },
     "recent": {
         "title": "Segnalazioni recenti",

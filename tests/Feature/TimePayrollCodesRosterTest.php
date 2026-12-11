@@ -406,3 +406,86 @@ it('zet looncodes op roosterdagen via de API', function () {
 
     expect((int) $shift->fresh()->payroll_code_id)->toBe((int) $sickCode->id);
 });
+
+/**
+ * Afwezigheidsdag zonder code voor fase 3.
+ */
+function payrollMissingDay(Tenant $tenant, Worker $worker, ShiftType $type, string $date, PlannedShiftStatus $status = PlannedShiftStatus::Published): PlannedShift
+{
+    return PlannedShift::query()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'work_date' => $date,
+        'shift_type_id' => $type->id,
+        'kind' => $type->kind,
+        'status' => $status,
+        'break_minutes' => 0,
+    ]);
+}
+
+it('verzamelt afwezigheidsdagen zonder code vanaf de startdatum, per locatie van de kijker', function () {
+    [$tenant, , $worker, , $leaveCode, , $sickType] = payrollRosterSetup();
+    $here = \App\Models\Location::factory()->create(['tenant_id' => $tenant->id]);
+    $away = \App\Models\Location::factory()->create(['tenant_id' => $tenant->id]);
+    $worker->forceFill(['clocks_all_locations' => false])->save();
+    $worker->locations()->attach($here->id);
+
+    payrollMissingDay($tenant, $worker, $sickType, '2026-12-03');
+    payrollMissingDay($tenant, $worker, $sickType, '2026-12-04', PlannedShiftStatus::Draft);
+    payrollMissingDay($tenant, $worker, $sickType, '2026-11-28'); // vóór de startdatum
+    payrollMissingDay($tenant, $worker, $sickType, '2026-12-05')->forceFill(['payroll_code_id' => PayrollCode::query()->where('code', '003')->value('id')])->save();
+
+    $collect = app(\App\Actions\Time\CollectMissingPayrollCodeAttentionAction::class);
+    $all = $collect->handle($tenant, null);
+
+    expect($all['count'])->toBe(2)
+        ->and(array_column($all['items'], 'date'))->toBe(['2026-12-03', '2026-12-04'])
+        ->and($collect->count($tenant, [$here->id]))->toBe(2)
+        ->and($collect->count($tenant, [$away->id]))->toBe(0)
+        ->and($collect->count($tenant->fresh()->forceFill(['payroll_codes_required_from' => null]), null))->toBe(0);
+});
+
+it('toont de filter Code ontbreekt in Alarmen met een link naar de dag', function () {
+    [$tenant, $admin, $worker, , , , $sickType] = payrollRosterSetup();
+    payrollMissingDay($tenant, $worker, $sickType, '2026-12-03');
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Time\AlarmsIndex::class)
+        ->assertSee(__('time.alarms.type_missing_payroll_code'))
+        ->call('setAttentionType', \App\Livewire\Time\AlarmsIndex::MISSING_PAYROLL_CODE)
+        ->assertSee('Jan')
+        ->assertSee(route('time.schedule.index', ['day' => '2026-12-03', 'worker' => $worker->id]));
+});
+
+it('opent de dag-editor vanuit een link en toont teller en celmarkering', function () {
+    [$tenant, $admin, $worker, , , , $sickType] = payrollRosterSetup();
+    payrollMissingDay($tenant, $worker, $sickType, '2026-12-03');
+    $team = \App\Models\InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker->forceFill(['internal_team_id' => $team->id])->save();
+
+    $component = Livewire::actingAs($admin)
+        ->withQueryParams(['day' => '2026-12-03', 'worker' => $worker->id, 'team' => $team->id])
+        ->test(RosterIndex::class)
+        ->assertSet('showDayEditor', true)
+        ->assertSet('weekStart', '2026-11-30')
+        ->assertSee(trans_choice('time.payroll_codes.missing.counter', 1, ['count' => 1]));
+
+    $payload = $component->instance()->payload(app(\App\Actions\Time\ListRosterWeekAction::class));
+    expect($payload['cells'][$worker->id.':2026-12-03']['missing_code'])->toBeTrue();
+});
+
+it('toont de dashboardtegel alleen als er codes ontbreken en niet voor Checkmate', function () {
+    [$tenant, , $worker, , , , $sickType] = payrollRosterSetup();
+    $build = app(\App\Actions\Dashboard\BuildDashboardStatsAction::class);
+    $keys = fn () => array_column($build->handle($tenant->id, true, false)->kpiTiles(), 'key');
+
+    expect($keys())->not->toContain('missing_payroll_codes');
+
+    payrollMissingDay($tenant, $worker, $sickType, '2026-12-03');
+    expect($keys())->toContain('missing_payroll_codes')
+        ->and($build->handle($tenant->id, true, false)->valueFor('missing_payroll_codes'))->toBe(1)
+        ->and(\App\Actions\Dashboard\HideDashboardKpiAction::KEYS)->toContain('missing_payroll_codes');
+
+    $tenant->forceFill(['checkmate_mode' => true])->save();
+    expect($keys())->not->toContain('missing_payroll_codes');
+});

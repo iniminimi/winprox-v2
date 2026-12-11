@@ -169,7 +169,9 @@
         "shown": ":shown von :total Alarmen angezeigt",
         "type_rapid_hop": "Schneller Wechsel",
         "type_roster_viewed": "Evakuierungsliste",
-        "type_absence_clock_in": "Abwesenheit"
+        "type_absence_clock_in": "Abwesenheit",
+        "type_missing_payroll_code": "Code fehlt",
+        "missing_payroll_code_hint": "Abwesenheitstage ohne Lohncode. Klicken Sie, um den Tag im Dienstplan zu öffnen."
     },
     "manual_clock_in": {
         "button": "Manuell einstempeln",
@@ -1512,7 +1514,9 @@
             "later": "Später eintragen",
             "saved": "Lohncodes gespeichert.",
             "no_codes": "Für manche Arten gibt es noch keine aktiven Lohncodes. Legen Sie sie an unter",
-            "cell_title": "Code fehlt"
+            "cell_title": "Code fehlt",
+            "counter": "{1} :count Code fehlt|[2,*] :count Codes fehlen",
+            "counter_title": "Abwesenheitstage in diesem Zeitraum ohne Lohncode. Veröffentlichen geht trotzdem; tragen Sie sie über Alarme oder den Tageseditor ein."
         }
     }
 }

@@ -964,6 +964,7 @@ class RosterIndex extends Component
         // de correctieknoppen); wie het niet mag, ziet er geen bewerkopties.
         $array['can_correct'] = (bool) auth()->user()?->can('correct', PlannedShift::class);
         $array['correct_label'] = __('time.schedule.correction.open');
+        $array['missing_code_title'] = __('time.payroll_codes.missing.cell_title');
 
         // Minimum bezetting: per datum vertaalde tooltip-lijnen; JS markeert
         // de dagheader rood en toont de lijnen als hover-ballon.
@@ -1477,6 +1478,11 @@ class RosterIndex extends Component
                 },
             ),
             'hasScope' => $this->teamFilter !== null || $this->locationFilter !== null,
+            // Teller naast Publiceren: afwezigheidsdagen zonder looncode in
+            // deze periode. Publiceren blokkeert nooit en opent geen venster.
+            'missingCodeCount' => collect($snapshot->cells)->sum(
+                fn (array $cell) => collect($cell['shifts'] ?? [])->where('missing_code', true)->count(),
+            ),
             'isMonth' => $this->isMonth(),
             'alarmCount' => $this->timeNavAlarmCount(),
         ]);

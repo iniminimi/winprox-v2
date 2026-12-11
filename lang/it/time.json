@@ -169,7 +169,9 @@
         "shown": ":shown di :total allarmi mostrati",
         "type_rapid_hop": "Salto rapido",
         "type_roster_viewed": "Elenco evacuazione",
-        "type_absence_clock_in": "Assenza"
+        "type_absence_clock_in": "Assenza",
+        "type_missing_payroll_code": "Codice mancante",
+        "missing_payroll_code_hint": "Giorni di assenza senza codice paghe. Clicca per aprire il giorno nel turno."
     },
     "manual_clock_in": {
         "button": "Timbratura manuale",
@@ -1512,7 +1514,9 @@
             "later": "Compila più tardi",
             "saved": "Codici paghe salvati.",
             "no_codes": "Alcuni generi non hanno ancora codici paghe attivi. Creali in",
-            "cell_title": "Codice mancante"
+            "cell_title": "Codice mancante",
+            "counter": "{1} Manca :count codice|[2,*] Mancano :count codici",
+            "counter_title": "Giorni di assenza di questo periodo senza codice paghe. Puoi comunque pubblicare; compilali da Allarmi o dall’editor del giorno."
         }
     }
 }

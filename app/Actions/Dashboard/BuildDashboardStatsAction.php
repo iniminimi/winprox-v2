@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Dashboard;
 
 use App\Actions\Team\CountWorkerAdminFollowUpAction;
+use App\Actions\Time\CollectMissingPayrollCodeAttentionAction;
 use App\Actions\Time\CountPendingAbsenceRequestsAction;
 use App\Actions\Time\CountTimePresenceAttentionAction;
 use App\Actions\Time\ListLocationStaffingShortfallsAction;
@@ -15,6 +16,7 @@ use App\Enums\WorkShiftStatus;
 use App\Models\Issue;
 use App\Models\Location;
 use App\Models\Task;
+use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\WorkShift;
 use App\Support\Time\TimeModuleAccess;
@@ -26,6 +28,7 @@ class BuildDashboardStatsAction
         private CountPendingAbsenceRequestsAction $countPendingAbsence,
         private CountWorkerAdminFollowUpAction $countWorkerFollowUp,
         private ListLocationStaffingShortfallsAction $staffingShortfalls,
+        private CollectMissingPayrollCodeAttentionAction $missingPayrollCodes,
     ) {}
 
     /**
@@ -40,6 +43,7 @@ class BuildDashboardStatsAction
         $pendingAbsenceSick = 0;
         $pendingAbsenceOther = 0;
         $staffingShortfalls = 0;
+        $missingPayrollCodes = 0;
 
         $timeRosterEnabled = $hasTimeModule && TimeModuleAccess::rosterEnabledForTenantId($tenantId);
 
@@ -70,6 +74,11 @@ class BuildDashboardStatsAction
                     $actorLocationIds,
                     onlyLocationsWithClockPoint: $actorLocationIds !== null,
                 )['total'];
+
+                $tenant = Tenant::query()->find($tenantId);
+                if ($tenant instanceof Tenant) {
+                    $missingPayrollCodes = $this->missingPayrollCodes->count($tenant, $actorLocationIds);
+                }
             }
         }
 
@@ -123,6 +132,7 @@ class BuildDashboardStatsAction
             workerFollowUp: $this->countWorkerFollowUp->handle($tenantId, $actorLocationIds),
             iotAlarms: $iotAlarms,
             staffingShortfalls: $staffingShortfalls,
+            missingPayrollCodes: $missingPayrollCodes,
             hasTimeModule: $hasTimeModule,
             hasIotModule: $hasIotModule,
             workMenuIssuesTasksEnabled: $workMenuIssuesTasksEnabled,

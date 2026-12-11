@@ -27,7 +27,8 @@
         "iot_alarms": "IoT-Alarme",
         "staffing_shortfalls": "Unterbesetzung",
         "pending_absence_other": ":count Sonstige",
-        "pending_absence_sick": ":count Krank"
+        "pending_absence_sick": ":count Krank",
+        "missing_payroll_codes": "Lohncode fehlt"
     },
     "recent": {
         "title": "Aktuelle Meldungen",

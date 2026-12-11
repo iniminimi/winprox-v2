@@ -27,7 +27,8 @@
         "iot_alarms": "IoT-alarmen",
         "staffing_shortfalls": "Bezettingstekort",
         "pending_absence_other": ":count Andere",
-        "pending_absence_sick": ":count Ziek"
+        "pending_absence_sick": ":count Ziek",
+        "missing_payroll_codes": "Looncode ontbreekt"
     },
     "recent": {
         "title": "Recente meldingen",

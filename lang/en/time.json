@@ -169,7 +169,9 @@
         "shown": ":shown of :total alarms shown",
         "type_rapid_hop": "Rapid hop",
         "type_roster_viewed": "Evacuation list",
-        "type_absence_clock_in": "Absence"
+        "type_absence_clock_in": "Absence",
+        "type_missing_payroll_code": "Code missing",
+        "missing_payroll_code_hint": "Absence days without a payroll code. Click to open the day in the roster."
     },
     "manual_clock_in": {
         "button": "Clock in manually",
@@ -1512,7 +1514,9 @@
             "later": "Fill in later",
             "saved": "Payroll codes saved.",
             "no_codes": "Some kinds have no active payroll codes yet. Create them under",
-            "cell_title": "Code missing"
+            "cell_title": "Code missing",
+            "counter": "{1} :count code missing|[2,*] :count codes missing",
+            "counter_title": "Absence days in this period without a payroll code. You can still publish; fill them in via Alarms or the day editor."
         }
     }
 }

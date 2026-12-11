@@ -27,7 +27,8 @@
         "iot_alarms": "IoT alarms",
         "staffing_shortfalls": "Staffing shortfall",
         "pending_absence_other": ":count Other",
-        "pending_absence_sick": ":count Sick"
+        "pending_absence_sick": ":count Sick",
+        "missing_payroll_codes": "Payroll code missing"
     },
     "recent": {
         "title": "Recent issues",

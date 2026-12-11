@@ -16,6 +16,7 @@ final class HideDashboardKpiAction
         'pending_review',
         'worker_follow_up',
         'staffing_shortfalls',
+        'missing_payroll_codes',
         'time_attention',
         'pending_absence',
         'iot_alarms',

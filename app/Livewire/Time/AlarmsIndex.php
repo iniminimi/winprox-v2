@@ -3,11 +3,14 @@
 namespace App\Livewire\Time;
 
 use App\Actions\Time\BuildTimePresenceDashboardAction;
+use App\Actions\Time\CollectMissingPayrollCodeAttentionAction;
 use App\Enums\TimePresenceAttentionType;
 use App\Enums\TimePresenceStatusFilter;
 use App\Livewire\Concerns\ManagesWorkShiftForceClose;
 use App\Models\InternalTeam;
 use App\Models\Location;
+use App\Models\PlannedShift;
+use App\Models\Tenant;
 use App\Models\User;
 use App\Models\WorkShift;
 use App\Support\Tenancy;
@@ -23,6 +26,9 @@ class AlarmsIndex extends Component
 {
     use AuthorizesRequests;
     use ManagesWorkShiftForceClose;
+
+    /** Filterwaarde voor afwezigheidsdagen zonder looncode (geen aanwezigheidsalarm). */
+    public const MISSING_PAYROLL_CODE = 'missing_payroll_code';
 
     #[Url(as: 'team')]
     public ?int $teamFilter = null;
@@ -72,7 +78,7 @@ class AlarmsIndex extends Component
         return max(1, (int) config('time.presence_team_page_size', 50));
     }
 
-    public function render(BuildTimePresenceDashboardAction $buildDashboard)
+    public function render(BuildTimePresenceDashboardAction $buildDashboard, CollectMissingPayrollCodeAttentionAction $collectMissingCodes)
     {
         $tenantId = (int) Tenancy::id();
         $viewer = auth()->user();
@@ -91,9 +97,27 @@ class AlarmsIndex extends Component
         );
 
         $typeFilter = TimePresenceAttentionType::tryFrom((string) $this->attentionType);
+        $missingFilter = $this->attentionType === self::MISSING_PAYROLL_CODE;
         $items = $dashboard->attentionItems;
         if ($typeFilter !== null) {
             $items = $items->filter(fn ($item) => $item->type === $typeFilter)->values();
+        } elseif ($missingFilter) {
+            $items = $items->take(0);
+        }
+
+        // Looncode ontbreekt: enkel voor wie het rooster mag bewerken.
+        $missingCodes = ['count' => 0, 'items' => []];
+        if ($viewer instanceof User && $viewer->can('update', PlannedShift::class)) {
+            $missingCodes = $collectMissingCodes->handle(
+                Tenant::query()->findOrFail($tenantId),
+                $allowed,
+                max(1, $this->shownLimit),
+                $this->teamFilter,
+                $this->locationFilter,
+            );
+        }
+        if ($typeFilter !== null) {
+            $missingCodes['items'] = [];
         }
 
         $filteredCount = $items->count();
@@ -103,11 +127,14 @@ class AlarmsIndex extends Component
         $typeCounts = $dashboard->attentionItems
             ->groupBy(fn ($item) => $item->type->value)
             ->map->count();
+        $typeCounts[self::MISSING_PAYROLL_CODE] = $missingCodes['count'];
 
         return view('livewire.time.alarms-index', [
             'items' => $visibleItems,
             'filteredCount' => $filteredCount,
-            'totalCount' => $dashboard->attentionItems->count(),
+            'totalCount' => $dashboard->attentionItems->count() + $missingCodes['count'],
+            'missingCodes' => $missingCodes,
+            'missingFilter' => $missingFilter,
             'alarmCount' => null,
             'typeCounts' => $typeCounts,
             'hasMore' => $filteredCount > $visibleItems->count(),

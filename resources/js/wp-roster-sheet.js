@@ -945,6 +945,15 @@ function applyCellClasses(worksheet, payload) {
                     cell.title = `${cell.title ? `${cell.title}\n` : ''}${notes.join('\n')}`;
                 }
             }
+            // Afwezigheid zonder looncode (vanaf de startdatum van de plicht):
+            // amber markering + tooltip "Code ontbreekt".
+            if (cellDef?.missing_code) {
+                cell.classList.add('wp-roster-cell--missing-code');
+                const missingTitle = cellText(payload.missing_code_title || '').trim();
+                if (missingTitle) {
+                    cell.title = cell.title ? `${cell.title}\n${missingTitle}` : missingTitle;
+                }
+            }
             // Open verlof/recup: overlay (geen celtekst) — class + tooltip + link.
             const pendingAbsence = attendanceKey ? payload.pending_absences?.[attendanceKey] : null;
             if (pendingAbsence) {

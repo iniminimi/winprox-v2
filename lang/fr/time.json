@@ -169,7 +169,9 @@
         "shown": ":shown sur :total alarmes affichées",
         "type_rapid_hop": "Saut rapide",
         "type_roster_viewed": "Liste d’évacuation",
-        "type_absence_clock_in": "Absence"
+        "type_absence_clock_in": "Absence",
+        "type_missing_payroll_code": "Code manquant",
+        "missing_payroll_code_hint": "Jours d’absence sans code de paie. Cliquez pour ouvrir le jour dans le planning."
     },
     "manual_clock_in": {
         "button": "Pointer manuellement",
@@ -1512,7 +1514,9 @@
             "later": "Compléter plus tard",
             "saved": "Codes de paie enregistrés.",
             "no_codes": "Certains genres n’ont pas encore de codes de paie actifs. Créez-les sous",
-            "cell_title": "Code manquant"
+            "cell_title": "Code manquant",
+            "counter": "{1} :count code manquant|[2,*] :count codes manquants",
+            "counter_title": "Jours d’absence de cette période sans code de paie. Vous pouvez quand même publier ; complétez-les via Alarmes ou l’éditeur du jour."
         }
     }
 }

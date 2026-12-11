@@ -146,6 +146,13 @@
                             @can('update', \App\Models\PlannedShift::class)
                                 <button type="button" class="btn btn--ghost btn--sm" data-wp-roster-save @disabled(! $hasScope)>{{ __('common.button.save') }}</button>
                             @endcan
+                            @if ($missingCodeCount > 0)
+                                <a
+                                    class="wp-pill wp-payroll-code-missing"
+                                    href="{{ route('time.alarms.index', ['type' => \App\Livewire\Time\AlarmsIndex::MISSING_PAYROLL_CODE]) }}"
+                                    title="{{ __('time.payroll_codes.missing.counter_title') }}"
+                                >{{ trans_choice('time.payroll_codes.missing.counter', $missingCodeCount, ['count' => $missingCodeCount]) }}</a>
+                            @endif
                             @can('publish', \App\Models\PlannedShift::class)
                                 <button type="button" class="btn btn--primary btn--sm" data-wp-roster-publish data-confirm="{{ $isMonth ? __('time.schedule.publish_confirm_month') : __('time.schedule.publish_confirm') }}" @disabled(! $hasScope)>{{ __('time.schedule.publish') }}</button>
                             @endcan

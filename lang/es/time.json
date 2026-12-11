@@ -169,7 +169,9 @@
         "shown": ":shown de :total alarmas mostradas",
         "type_rapid_hop": "Salto rápido",
         "type_roster_viewed": "Lista de evacuación",
-        "type_absence_clock_in": "Ausencia"
+        "type_absence_clock_in": "Ausencia",
+        "type_missing_payroll_code": "Falta el código",
+        "missing_payroll_code_hint": "Días de ausencia sin código de nómina. Haga clic para abrir el día en el cuadrante."
     },
     "manual_clock_in": {
         "button": "Fichar manualmente",
@@ -1512,7 +1514,9 @@
             "later": "Completar más tarde",
             "saved": "Códigos de nómina guardados.",
             "no_codes": "Algunos tipos aún no tienen códigos de nómina activos. Créelos en",
-            "cell_title": "Falta el código"
+            "cell_title": "Falta el código",
+            "counter": "{1} Falta :count código|[2,*] Faltan :count códigos",
+            "counter_title": "Días de ausencia de este periodo sin código de nómina. Puede publicar igualmente; complételos en Alarmas o en el editor del día."
         }
     }
 }

@@ -44,14 +44,44 @@
                         'activeAttentionType' => $activeAttentionType,
                         'typeCounts' => $typeCounts,
                         'totalCount' => $totalCount,
+                        'attentionValue' => $attentionType,
                     ])
                 </div>
             </div>
         </div>
     </div>
 
+    @if ($missingCodes['items'] !== [])
+        <section class="wp-card wp-card-pad wp-stack" wire:key="alarms-group-missing-payroll-code">
+            <div class="wp-time-presence-attention__head">
+                <h2 class="wp-section-title">{{ __('time.alarms.type_missing_payroll_code') }}</h2>
+                <span class="wp-pill wp-payroll-code-missing">{{ $missingCodes['count'] }}</span>
+            </div>
+            <p class="wp-muted wp-text-sm">{{ __('time.alarms.missing_payroll_code_hint') }}</p>
+            <div class="wp-time-presence-attention__list">
+                @foreach ($missingCodes['items'] as $row)
+                    <div class="wp-time-presence-attention__item" wire:key="alarm-missing-code-{{ $row['id'] }}">
+                        <a class="wp-cluster wp-cluster--tight" href="{{ route('time.schedule.index', ['day' => $row['date'], 'worker' => $row['worker_id']]) }}">
+                            <strong>{{ $row['worker_name'] }}</strong>
+                            <span>{{ \Carbon\Carbon::parse($row['date'])->locale(app()->getLocale())->translatedFormat('D d/m/Y') }}</span>
+                            @if ($row['type_code'] !== null)
+                                <span class="wp-pill">{{ $row['type_code'] }}</span>
+                                <span class="wp-muted">{{ $row['type_label'] }}</span>
+                            @endif
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+            @if ($missingCodes['count'] > count($missingCodes['items']))
+                <p class="wp-muted wp-text-sm">{{ __('time.alarms.shown', ['shown' => count($missingCodes['items']), 'total' => $missingCodes['count']]) }}</p>
+            @endif
+        </section>
+    @endif
+
     @if ($items->isEmpty())
-        <div class="wp-card wp-card-pad"><p class="wp-muted">{{ __('time.alarms.empty') }}</p></div>
+        @if ($missingCodes['items'] === [])
+            <div class="wp-card wp-card-pad"><p class="wp-muted">{{ __('time.alarms.empty') }}</p></div>
+        @endif
     @else
         @if ($filteredCount > $items->count())
             <p class="wp-muted wp-text-sm">{{ __('time.alarms.shown', ['shown' => $items->count(), 'total' => $filteredCount]) }}</p>

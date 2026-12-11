@@ -654,6 +654,7 @@
                 'worker_follow_up' => route('workers.index', ['review' => 1]),
                 'iot_alarms' => route('iot.index'),
                 'staffing_shortfalls' => route('time.schedule.index'),
+                'missing_payroll_codes' => route('time.alarms.index', ['type' => \App\Livewire\Time\AlarmsIndex::MISSING_PAYROLL_CODE]),
             ];
             $highlightCutoff = now()->subHours(3);
         @endphp

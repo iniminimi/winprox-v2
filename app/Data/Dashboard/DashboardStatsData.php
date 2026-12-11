@@ -22,6 +22,7 @@ final class DashboardStatsData
         public int $workerFollowUp,
         public int $iotAlarms,
         public int $staffingShortfalls = 0,
+        public int $missingPayrollCodes = 0,
         public bool $hasTimeModule,
         public bool $hasIotModule,
         public bool $workMenuIssuesTasksEnabled = true,
@@ -52,6 +53,10 @@ final class DashboardStatsData
 
         if ($this->hasTimeModule && $this->timeRosterEnabled && $this->staffingShortfalls > 0) {
             $tiles[] = ['key' => 'staffing_shortfalls', 'icon' => 'roster', 'label' => 'dashboard.kpi.staffing_shortfalls', 'meta' => null, 'alert' => true, 'href_key' => 'staffing_shortfalls'];
+        }
+
+        if ($this->hasTimeModule && $this->timeRosterEnabled && $this->missingPayrollCodes > 0) {
+            $tiles[] = ['key' => 'missing_payroll_codes', 'icon' => 'document', 'label' => 'dashboard.kpi.missing_payroll_codes', 'meta' => null, 'alert' => true, 'href_key' => 'missing_payroll_codes'];
         }
 
         if ($this->hasTimeModule && $this->timeAttention > 0) {
@@ -109,6 +114,7 @@ final class DashboardStatsData
             'worker_follow_up' => $this->workerFollowUp,
             'iot_alarms' => $this->iotAlarms,
             'staffing_shortfalls' => $this->staffingShortfalls,
+            'missing_payroll_codes' => $this->missingPayrollCodes,
             default => 0,
         };
     }
