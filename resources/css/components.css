@@ -7436,6 +7436,20 @@ button.wp-time-shift-card__name--link:hover {
     display: grid;
     gap: 0.75rem;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    align-items: end;
+}
+
+.wp-overtime-batch__settings > .wp-field,
+.wp-overtime-batch__settings > .wp-field + .wp-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.wp-overtime-batch__settings .wp-select,
+.wp-overtime-batch__settings .wp-input {
+    width: 100%;
 }
 
 .wp-overtime-batch__amount {
