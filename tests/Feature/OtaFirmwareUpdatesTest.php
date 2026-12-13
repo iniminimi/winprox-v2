@@ -555,6 +555,51 @@ it('keurt geen oudere versie goed als er al een nieuwere goedgekeurd is', functi
         ->and(__('ops.ota.errors.ota_newer_approved'))->not->toBe('ops.ota.errors.ota_newer_approved');
 });
 
+it('toont een uitrol die alles aanbood als afgerond; een offline prikklok krijgt de update later', function () {
+    $release = otaRelease('abc1234');
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    $rollout = FirmwareRollout::query()->create([
+        'firmware_release_id' => $release->id, 'status' => FirmwareRolloutStatus::Active->value,
+        'mode' => FirmwareRolloutMode::Immediate->value, 'phase' => 2, 'next_batch_at' => null,
+    ]);
+    $updated = otaCustomerClock('CC0000000001');
+    $updated->forceFill(['firmware_version' => 'abc1234', 'ota_rollout_id' => $rollout->id, 'ota_state' => OtaDeviceState::Updated->value, 'last_ping_at' => now()])->save();
+    $away = otaCustomerClock('CC0000000002');
+    $away->forceFill(['ota_rollout_id' => $rollout->id, 'ota_state' => OtaDeviceState::Failed->value,
+        'ota_last_result' => 'failed:abc1234:http_-1', 'ota_offered_at' => now()->subDays(3), 'last_ping_at' => now()->subDays(2)])->save();
+
+    $row = app(ListOtaOverviewAction::class)->handle()['rollouts'][0];
+    expect($row['done'])->toBeTrue()->and($row['offline'])->toBe(1);
+
+    $list = app(ListOtaDevicesAction::class)->handle(OtaDeviceFilter::All);
+    expect($list['offline'])->toBe([$away->id => true])
+        ->and($list['nights'])->not->toHaveKey($away->id)
+        ->and($list['updateNow'][$away->id]['result'])->toBe('failed:abc1234:http_-1');
+
+    Livewire::actingAs(User::factory()->superuser()->create())->test(FirmwareUpdates::class)
+        ->assertSee(__('ops.ota.rollout_done'))
+        ->assertDontSeeHtml('wire:click="stopRollout('.$rollout->id.')"')
+        ->call('showDevices', 'all')
+        ->assertSee(__('ops.ota.offline_waiting'));
+
+    // Bijgewerkt toestel komt terug online met een probleem: dan loopt de uitrol weer.
+    $away->forceFill(['last_ping_at' => now()])->save();
+    expect(app(ListOtaOverviewAction::class)->handle()['rollouts'][0]['done'])->toBeFalse();
+});
+
+it('vergeet een mislukte update van een oudere versie zodra er een nieuwere is', function () {
+    $release = otaRelease('abc1234');
+    $release->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    $device = otaCustomerClock('CC0000000003');
+    $device->forceFill(['ota_state' => OtaDeviceState::Failed->value, 'ota_last_result' => 'failed:aaa1111:http_-1', 'last_ping_at' => now()])->save();
+
+    $now = app(ResolveFirmwareNowAction::class)->handle([$device->fresh()])[$device->id];
+
+    expect($now['state'])->toBeNull()
+        ->and($now['result'])->toBeNull()
+        ->and($now['release']?->version)->toBe('abc1234');
+});
+
 /* ---------- Goedkeuring door de superuser (sign_release.py --upload → wacht → goedkeuren) ---------- */
 
 /** Prikklok zonder sleutel (alleen voor de fasen, geen ping nodig). */
@@ -829,6 +874,8 @@ it('testtoestel en eigen tijdvenster staan bij Bewerken op Toestellen; wacht al 
     otaRollout(otaRelease('abc1234'), $device);
     $device->forceFill(['ota_offered_at' => now()])->save();
     $this->travelTo(CarbonImmutable::parse('2026-12-08 14:00', 'Europe/Brussels'));
+    // Ze pingt nog (online): ze wacht op een nacht, niet op een ping.
+    $device->forceFill(['last_ping_at' => now()])->save();
     $list = app(ListOtaDevicesAction::class)->handle(OtaDeviceFilter::Waiting);
     expect($list['nights'][$device->id])->toBe(3)
         ->and($list['devices']->total())->toBe(1);

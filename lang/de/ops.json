@@ -285,6 +285,8 @@
             "active": "Läuft",
             "stopped": "Gestoppt"
         },
+        "rollout_done": "Abgeschlossen",
+        "rollout_done_offline": "{1} Ein Gerät ist offline und erhält das Update, sobald es wieder online ist.|[2,*] :count Geräte sind offline und erhalten das Update, sobald sie wieder online sind.",
         "no_devices": "Noch keine Stempeluhr mit Firmware für Updates aus der Ferne. Diese kommt zuerst einmal per USB darauf.",
         "device_versions": "Jetzt: :active · Vorherige: :previous",
         "last_result": "Letztes Ergebnis: :result (:ago)",
@@ -365,6 +367,7 @@
         "test_device": "Testgerät",
         "test_device_label": "Testgerät (erhält eine neue Version zuerst)",
         "nights_waiting": "{1} Wartet seit :count Nacht auf das Update|[2,*] Wartet seit :count Nächten auf das Update",
+        "offline_waiting": "Offline: erhält die neueste Version, sobald es wieder online ist.",
         "window_from": "Von",
         "window_until": "Bis",
         "window_hint": "Für eine Stempeluhr, die nachts keinen Strom hat. Leer lassen = das normale Nachtfenster.",

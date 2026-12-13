@@ -103,11 +103,13 @@
                                 @if ($now['state'] ?? null) · {{ __('ops.ota.state.'.$now['state']->value) }} @endif
                                 · {{ $device->ota_window_from ? __('ops.ota.window_own', ['from' => $device->ota_window_from, 'until' => $device->ota_window_until]) : __('ops.ota.window_default') }}
                             </p>
-                            @if (($nights[$device->id] ?? 0) > 0)
+                            @if (isset($offline[$device->id]))
+                                <p class="wp-text-sm">{{ __('ops.ota.offline_waiting') }}</p>
+                            @elseif (($nights[$device->id] ?? 0) > 0)
                                 <p class="wp-text-sm">{{ trans_choice('ops.ota.nights_waiting', $nights[$device->id], ['count' => $nights[$device->id]]) }}</p>
                             @endif
-                            @if ($device->ota_last_result)
-                                <p class="wp-muted wp-text-sm">{{ __('ops.ota.last_result', ['result' => $device->ota_last_result, 'ago' => $device->ota_last_result_at?->diffForHumans() ?? '—']) }}</p>
+                            @if ($now['result'] ?? null)
+                                <p class="wp-muted wp-text-sm">{{ __('ops.ota.last_result', ['result' => $now['result'], 'ago' => $device->ota_last_result_at?->diffForHumans() ?? '—']) }}</p>
                             @endif
                             @if ($now['reason'] !== null)
                                 <p class="wp-muted wp-text-sm">{{ __('ops.ota.now_blocked.'.$now['reason'], ['version' => $now['release']?->version ?? '—']) }}</p>

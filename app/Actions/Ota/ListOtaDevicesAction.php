@@ -28,6 +28,7 @@ final class ListOtaDevicesAction
      * @return array{
      *     devices: LengthAwarePaginator<int, HardwareDevice>,
      *     nights: array<int, int>,
+     *     offline: array<int, true>,
      *     updateNow: array<int, array{release: ?FirmwareRelease, reason: ?string}>
      * }
      */
@@ -55,9 +56,16 @@ final class ListOtaDevicesAction
         // "Wacht al N nachten": de update staat klaar, maar de prikklok draait ze nog niet.
         $now = now();
         $nights = [];
+        $offline = [];
         foreach ($devices->getCollection() as $device) {
             $rollout = $device->otaRollout;
             if ($rollout === null || ! $rollout->isActive() || $device->firmware_version === $rollout->release?->version) {
+                continue;
+            }
+            // Offline: ze wacht niet op een nacht maar op een ping; ze krijgt de update zodra ze terug is.
+            if ($device->last_ping_at === null || $device->pingStale()) {
+                $offline[$device->id] = true;
+
                 continue;
             }
             $from = OtaSchedule::windowFor($device, $rollout)['from'];
@@ -67,6 +75,7 @@ final class ListOtaDevicesAction
         return [
             'devices' => $devices,
             'nights' => $nights,
+            'offline' => $offline,
             'updateNow' => $this->resolveNow->handle($devices->getCollection()),
         ];
     }

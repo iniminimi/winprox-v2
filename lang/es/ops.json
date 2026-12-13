@@ -285,6 +285,8 @@
             "active": "En curso",
             "stopped": "Detenido"
         },
+        "rollout_done": "Terminado",
+        "rollout_done_offline": "{1} Un reloj está sin conexión y recibirá la actualización en cuanto vuelva a estar en línea.|[2,*] :count relojes están sin conexión y recibirán la actualización en cuanto vuelvan a estar en línea.",
         "no_devices": "Aún no hay ningún reloj de fichaje con firmware de actualización a distancia. Primero se instala una vez por USB.",
         "device_versions": "Ahora: :active · Anterior: :previous",
         "last_result": "Último resultado: :result (:ago)",
@@ -365,6 +367,7 @@
         "test_device": "Dispositivo de prueba",
         "test_device_label": "Dispositivo de prueba (recibe primero una nueva versión)",
         "nights_waiting": "{1} Lleva :count noche esperando la actualización|[2,*] Lleva :count noches esperando la actualización",
+        "offline_waiting": "Sin conexión: recibirá la versión más reciente en cuanto vuelva a estar en línea.",
         "window_from": "Desde",
         "window_until": "Hasta",
         "window_hint": "Para un reloj de fichaje sin corriente por la noche. Dejar vacío = la ventana nocturna normal.",

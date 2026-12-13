@@ -27,6 +27,9 @@ use App\Models\PlatformOtaSetting;
  * state: de toestand die de pagina toont, tegenover de nieuwste versie. Draait de prikklok
  * die al, dan "bijgewerkt" (ook na een USB-flash, waar geen "ok" van komt). Een oud
  * "bijgewerkt" van een vorige versie valt weg: dan zegt de reden wat er nog moet gebeuren.
+ * Ook "mislukt" of "teruggekeerd" voor een oudere versie dan de nieuwste valt weg: die update
+ * is vervangen. result: het laatste resultaat, alleen als het over de nieuwste of de
+ * draaiende versie gaat.
  * Vaste aantallen queries, ook voor een hele pagina prikklokken (geen N+1).
  */
 final class ResolveFirmwareNowAction
@@ -35,7 +38,7 @@ final class ResolveFirmwareNowAction
 
     /**
      * @param  iterable<HardwareDevice>  $devices  met otaRollout geladen voor de reden "requested"
-     * @return array<int, array{release: ?FirmwareRelease, reason: ?string, state: ?OtaDeviceState}>
+     * @return array<int, array{release: ?FirmwareRelease, reason: ?string, state: ?OtaDeviceState, result: ?string}>
      */
     public function handle(iterable $devices): array
     {
@@ -60,20 +63,49 @@ final class ResolveFirmwareNowAction
                     $reason = 'not_tested';
                 }
             }
-            $result[$device->id] = ['release' => $release, 'reason' => $reason, 'state' => $this->state($device, $reason)];
+            $result[$device->id] = [
+                'release' => $release,
+                'reason' => $reason,
+                'state' => $this->state($device, $reason, $release),
+                'result' => $this->currentResult($device, $release),
+            ];
         }
 
         return $result;
     }
 
-    private function state(HardwareDevice $device, ?string $reason): ?OtaDeviceState
+    private function state(HardwareDevice $device, ?string $reason, ?FirmwareRelease $release): ?OtaDeviceState
     {
         $state = $device->ota_state;
         if ($reason === 'latest' && $state !== OtaDeviceState::RollbackRequested) {
             return OtaDeviceState::Updated;
         }
+        // Een mislukte of teruggekeerde update van een oudere versie is voorbij: de nieuwste vervangt ze.
+        $resultVersion = $this->resultVersion($device);
+        if ($release !== null && $resultVersion !== null && $resultVersion !== $release->version
+            && in_array($state, [OtaDeviceState::Failed, OtaDeviceState::RolledBack], true)) {
+            return null;
+        }
 
         return $state === OtaDeviceState::Updated ? null : $state;
+    }
+
+    /** Laatste resultaat, alleen als het over de nieuwste of de draaiende versie gaat (geen oude flashes). */
+    private function currentResult(HardwareDevice $device, ?FirmwareRelease $release): ?string
+    {
+        $version = $this->resultVersion($device);
+        if ($version === null) {
+            return null;
+        }
+
+        return in_array($version, array_filter([$release?->version, $device->firmware_version]), true)
+            ? (string) $device->ota_last_result
+            : null;
+    }
+
+    private function resultVersion(HardwareDevice $device): ?string
+    {
+        return RecordDeviceOtaReportAction::parse($device->ota_last_result)['version'] ?? null;
     }
 
     private function requested(HardwareDevice $device, FirmwareRelease $release): bool

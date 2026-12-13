@@ -285,6 +285,8 @@
             "active": "Running",
             "stopped": "Stopped"
         },
+        "rollout_done": "Finished",
+        "rollout_done_offline": "{1} One time clock is offline and will get the update as soon as it is back online.|[2,*] :count time clocks are offline and will get the update as soon as they are back online.",
         "no_devices": "No time clock with remote-update firmware yet. It is installed once over USB first.",
         "device_versions": "Now: :active · Previous: :previous",
         "last_result": "Last result: :result (:ago)",
@@ -365,6 +367,7 @@
         "test_device": "Test device",
         "test_device_label": "Test device (gets a new version first)",
         "nights_waiting": "{1} Has been waiting :count night for the update|[2,*] Has been waiting :count nights for the update",
+        "offline_waiting": "Offline: will get the newest version as soon as it is back online.",
         "window_from": "From",
         "window_until": "Until",
         "window_hint": "For a time clock that has no power at night. Leave empty = the normal night window.",

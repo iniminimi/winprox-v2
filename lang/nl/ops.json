@@ -285,6 +285,8 @@
             "active": "Loopt",
             "stopped": "Gestopt"
         },
+        "rollout_done": "Afgerond",
+        "rollout_done_offline": "{1} Eén prikklok is offline en krijgt de update zodra ze terug online is.|[2,*] :count prikklokken zijn offline en krijgen de update zodra ze terug online zijn.",
         "no_devices": "Nog geen prikklok met firmware voor updates op afstand. Die komt er eerst één keer via USB op.",
         "device_versions": "Nu: :active · Vorige: :previous",
         "last_result": "Laatste resultaat: :result (:ago)",
@@ -365,6 +367,7 @@
         "test_device": "Testtoestel",
         "test_device_label": "Testtoestel (krijgt een nieuwe versie eerst)",
         "nights_waiting": "{1} Wacht al :count nacht op de update|[2,*] Wacht al :count nachten op de update",
+        "offline_waiting": "Offline: krijgt de nieuwste versie zodra ze terug online is.",
         "window_from": "Van",
         "window_until": "Tot",
         "window_hint": "Voor een prikklok die 's nachts geen stroom heeft. Leeg laten = het gewone nachtvenster.",

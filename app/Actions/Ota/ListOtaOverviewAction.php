@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Ota;
 
 use App\Enums\FirmwareReleaseStatus;
+use App\Enums\FirmwareRolloutMode;
 use App\Enums\FirmwareRolloutStatus;
 use App\Enums\OtaDeviceFilter;
 use App\Enums\OtaDeviceState;
@@ -41,8 +42,8 @@ final class ListOtaOverviewAction
      *     releases: Collection<int, FirmwareRelease>,
      *     oldReleases: Collection<int, FirmwareRelease>,
      *     oldReleasesCount: int,
-     *     rollouts: list<array{rollout: FirmwareRollout, updated: int, waiting: int, problems: int, offline: int, tests: int, testsOk: int}>,
-     *     oldRollouts: list<array{rollout: FirmwareRollout, updated: int, waiting: int, problems: int, offline: int, tests: int, testsOk: int}>,
+     *     rollouts: list<array{rollout: FirmwareRollout, updated: int, waiting: int, problems: int, offline: int, tests: int, testsOk: int, done: bool}>,
+     *     oldRollouts: list<array{rollout: FirmwareRollout, updated: int, waiting: int, problems: int, offline: int, tests: int, testsOk: int, done: bool}>,
      *     counts: array<string, int>
      * }
      */
@@ -114,23 +115,31 @@ final class ListOtaOverviewAction
     }
 
     /**
-     * @return array{rollout: FirmwareRollout, updated: int, waiting: int, problems: int, offline: int, tests: int, testsOk: int}
+     * @return array{rollout: FirmwareRollout, updated: int, waiting: int, problems: int, offline: int, tests: int, testsOk: int, done: bool}
      */
     private function rolloutRow(FirmwareRollout $rollout): array
     {
         $version = $rollout->release?->version;
         $online = $rollout->devices->reject(fn (HardwareDevice $d): bool => $d->last_ping_at === null || $d->pingStale());
         $tests = $rollout->devices->where('is_test_device', true);
+        $waiting = $online->filter(fn (HardwareDevice $d): bool => $d->firmware_version !== $version
+            && ! in_array($d->ota_state, [OtaDeviceState::Failed, OtaDeviceState::RolledBack], true))->count();
+        $problems = $online->filter(fn (HardwareDevice $d): bool => in_array($d->ota_state, [OtaDeviceState::Failed, OtaDeviceState::RolledBack], true))->count();
+
+        // Afgerond: alles is aangeboden en geen prikklok die online is, wacht nog of heeft een probleem.
+        // De uitrol blijft wel open, zodat een prikklok die terug online komt de update nog krijgt.
+        $offered = $rollout->mode === FirmwareRolloutMode::Device
+            || ($rollout->mode !== null && $rollout->phase === 2 && $rollout->next_batch_at === null);
 
         return [
             'rollout' => $rollout,
             'updated' => $online->filter(fn (HardwareDevice $d): bool => $d->firmware_version === $version)->count(),
-            'waiting' => $online->filter(fn (HardwareDevice $d): bool => $d->firmware_version !== $version
-                && ! in_array($d->ota_state, [OtaDeviceState::Failed, OtaDeviceState::RolledBack], true))->count(),
-            'problems' => $online->filter(fn (HardwareDevice $d): bool => in_array($d->ota_state, [OtaDeviceState::Failed, OtaDeviceState::RolledBack], true))->count(),
+            'waiting' => $waiting,
+            'problems' => $problems,
             'offline' => $rollout->devices->count() - $online->count(),
             'tests' => $tests->count(),
             'testsOk' => $tests->filter(fn (HardwareDevice $d): bool => $d->firmware_version === $version)->count(),
+            'done' => $rollout->isActive() && $offered && $waiting === 0 && $problems === 0,
         ];
     }
 }

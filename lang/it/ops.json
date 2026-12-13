@@ -285,6 +285,8 @@
             "active": "In corso",
             "stopped": "Fermata"
         },
+        "rollout_done": "Completata",
+        "rollout_done_offline": "{1} Un terminale è offline e riceverà l’aggiornamento appena torna online.|[2,*] :count terminali sono offline e riceveranno l’aggiornamento appena tornano online.",
         "no_devices": "Ancora nessun marcatempo con firmware per aggiornamenti a distanza. Viene installato prima una volta via USB.",
         "device_versions": "Ora: :active · Precedente: :previous",
         "last_result": "Ultimo risultato: :result (:ago)",
@@ -365,6 +367,7 @@
         "test_device": "Dispositivo di prova",
         "test_device_label": "Dispositivo di prova (riceve per primo una nuova versione)",
         "nights_waiting": "{1} Attende l'aggiornamento da :count notte|[2,*] Attende l'aggiornamento da :count notti",
+        "offline_waiting": "Offline: riceverà la versione più recente appena torna online.",
         "window_from": "Dalle",
         "window_until": "Alle",
         "window_hint": "Per un marcatempo senza corrente di notte. Lasciare vuoto = la normale finestra notturna.",

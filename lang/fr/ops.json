@@ -285,6 +285,8 @@
             "active": "En cours",
             "stopped": "Arrêté"
         },
+        "rollout_done": "Terminé",
+        "rollout_done_offline": "{1} Une pointeuse est hors ligne et recevra la mise à jour dès son retour en ligne.|[2,*] :count pointeuses sont hors ligne et recevront la mise à jour dès leur retour en ligne.",
         "no_devices": "Aucune pointeuse avec le firmware de mise à jour à distance. Il est d'abord installé une fois par USB.",
         "device_versions": "Actuelle : :active · Précédente : :previous",
         "last_result": "Dernier résultat : :result (:ago)",
@@ -365,6 +367,7 @@
         "test_device": "Appareil de test",
         "test_device_label": "Appareil de test (reçoit une nouvelle version en premier)",
         "nights_waiting": "{1} Attend la mise à jour depuis :count nuit|[2,*] Attend la mise à jour depuis :count nuits",
+        "offline_waiting": "Hors ligne : recevra la version la plus récente dès son retour en ligne.",
         "window_from": "De",
         "window_until": "À",
         "window_hint": "Pour une pointeuse sans courant la nuit. Laisser vide = la fenêtre de nuit habituelle.",

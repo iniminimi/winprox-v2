@@ -282,7 +282,7 @@ class FirmwareUpdates extends Component
             'filter' => $filter,
             ...($filter !== null
                 ? $list->handle($filter, $this->deviceSearch, self::PAGE)
-                : ['devices' => null, 'nights' => [], 'updateNow' => []]),
+                : ['devices' => null, 'nights' => [], 'offline' => [], 'updateNow' => []]),
         ]);
     }
 
