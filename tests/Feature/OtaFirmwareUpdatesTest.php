@@ -513,6 +513,48 @@ it('telt in het overzicht bijgewerkt, wacht, probleem en offline per uitrol', fu
         ->and($overview['rollouts'][0]['offline'])->toBe(2);
 });
 
+it('toont bovenaan alleen de nieuwste goedgekeurde versie; oudere en afgewezen staan onder Oude flashes', function () {
+    $v1 = otaRelease('aaa1111');
+    $v2 = otaRelease('bbb2222');
+    $v3 = otaRelease('ccc3333');
+    $v4 = otaRelease('ddd4444');
+    $v1->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    $v2->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    $v3->forceFill(['status' => FirmwareReleaseStatus::Rejected->value, 'rejected_reason' => 'Toesteltest rood'])->save();
+    $r1 = FirmwareRollout::query()->create(['firmware_release_id' => $v1->id, 'status' => FirmwareRolloutStatus::Stopped->value]);
+    $r2 = FirmwareRollout::query()->create(['firmware_release_id' => $v2->id, 'status' => FirmwareRolloutStatus::Stopped->value]);
+
+    $overview = app(ListOtaOverviewAction::class)->handle();
+
+    // Wacht op goedkeuring + nieuwste goedgekeurde bovenaan; niets gewist.
+    expect($overview['releases']->pluck('version')->all())->toBe(['ddd4444', 'bbb2222'])
+        ->and($overview['oldReleases']->pluck('version')->all())->toBe(['ccc3333', 'aaa1111'])
+        ->and($overview['oldReleasesCount'])->toBe(2)
+        ->and(array_map(fn (array $row): int => $row['rollout']->id, $overview['rollouts']))->toBe([$r2->id])
+        ->and(array_map(fn (array $row): int => $row['rollout']->id, $overview['oldRollouts']))->toBe([$r1->id])
+        ->and(FirmwareRelease::count())->toBe(4);
+
+    Livewire::actingAs(User::factory()->superuser()->create())->test(FirmwareUpdates::class)
+        ->assertSee(__('ops.ota.old_title', ['count' => 2]))
+        ->assertSee('bbb2222')
+        ->assertSee('aaa1111');
+});
+
+it('keurt geen oudere versie goed als er al een nieuwere goedgekeurd is', function () {
+    $old = otaRelease('aaa1111');
+    $new = otaRelease('bbb2222');
+    $new->forceFill(['status' => FirmwareReleaseStatus::Approved->value])->save();
+    [$test] = otaClock();
+    $test->forceFill(['is_test_device' => true])->save();
+
+    expect(fn () => app(ApproveFirmwareReleaseAction::class)->handle($old, new ApproveFirmwareReleaseData(FirmwareRolloutMode::Tonight), User::factory()->superuser()->create()->id))
+        ->toThrow(InvalidArgumentException::class, 'ota_newer_approved');
+
+    expect($old->fresh()->status)->toBe(FirmwareReleaseStatus::Pending)
+        ->and(FirmwareRollout::count())->toBe(0)
+        ->and(__('ops.ota.errors.ota_newer_approved'))->not->toBe('ops.ota.errors.ota_newer_approved');
+});
+
 /* ---------- Goedkeuring door de superuser (sign_release.py --upload → wacht → goedkeuren) ---------- */
 
 /** Prikklok zonder sleutel (alleen voor de fasen, geen ping nodig). */

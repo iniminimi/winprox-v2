@@ -324,7 +324,8 @@
             "ota_now_no_release": "Er is nog geen goedgekeurde versie voor deze prikklok.",
             "ota_now_latest": "Deze prikklok draait al de nieuwste goedgekeurde versie (:version).",
             "ota_now_requested": "Bijwerken naar :version is gevraagd. De prikklok haalt de update bij haar volgende melding.",
-            "ota_now_not_tested": "Versie :version is nog op geen enkel testtoestel gelukt. Werk eerst een testtoestel bij; daarna kan deze prikklok ook."
+            "ota_now_not_tested": "Versie :version is nog op geen enkel testtoestel gelukt. Werk eerst een testtoestel bij; daarna kan deze prikklok ook.",
+            "ota_newer_approved": "Er is al een nieuwere goedgekeurde versie. Een prikklok krijgt altijd de nieuwste, dus deze oudere versie kan niet meer uitgerold worden. Wijs ze af."
         },
         "no_releases": "Nog geen versies opgeladen.",
         "release_status": {
@@ -353,6 +354,9 @@
         "rejected": ":release is afgewezen.",
         "replaced_by": "Vervangen door :release",
         "rollouts_title": "Uitrollen",
+        "old_title": "Oude flashes (:count)",
+        "old_hint": "Een prikklok krijgt altijd de nieuwste goedgekeurde versie. Oudere en afgewezen versies blijven hier bewaard als geschiedenis.",
+        "old_rollouts_title": "Vroegere uitrollen",
         "phase_test": "Fase 1 · testtoestellen: :ok van :total bijgewerkt. De klanten volgen als ze allemaal gezond terug zijn.",
         "phase_customers": "Fase 2 · klanten: :batches groep(en) van :size vrijgegeven. Volgende groep: :next.",
         "phase_all_offered": "Fase 2 · klanten: alle prikklokken kregen de update (:batches groepen).",

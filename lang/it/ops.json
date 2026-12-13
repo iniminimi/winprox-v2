@@ -324,7 +324,8 @@
             "ota_now_no_release": "Non c’è ancora una versione approvata per questo terminale.",
             "ota_now_latest": "Questo terminale usa già l’ultima versione approvata (:version).",
             "ota_now_requested": "L’aggiornamento a :version è stato richiesto. Il terminale lo scarica al prossimo contatto.",
-            "ota_now_not_tested": "La versione :version non è ancora riuscita su nessun dispositivo di prova. Aggiorna prima un dispositivo di prova; poi questo terminale potrà seguire."
+            "ota_now_not_tested": "La versione :version non è ancora riuscita su nessun dispositivo di prova. Aggiorna prima un dispositivo di prova; poi questo terminale potrà seguire.",
+            "ota_newer_approved": "È già stata approvata una versione più recente. Un terminale riceve sempre la più recente, quindi questa versione precedente non può più essere distribuita. Rifiutala."
         },
         "no_releases": "Nessuna versione caricata finora.",
         "release_status": {
@@ -353,6 +354,9 @@
         "rejected": ":release è stata rifiutata.",
         "replaced_by": "Sostituita da :release",
         "rollouts_title": "Distribuzioni",
+        "old_title": "Flash precedenti (:count)",
+        "old_hint": "Un terminale riceve sempre la versione approvata più recente. Le versioni precedenti e rifiutate restano conservate qui come storico.",
+        "old_rollouts_title": "Distribuzioni precedenti",
         "phase_test": "Fase 1 · dispositivi di prova: :ok su :total aggiornati. I clienti seguono quando sono tutti tornati in buona salute.",
         "phase_customers": "Fase 2 · clienti: :batches gruppo/i di :size rilasciato/i. Gruppo successivo: :next.",
         "phase_all_offered": "Fase 2 · clienti: tutti i marcatempo hanno ricevuto l'aggiornamento (:batches gruppi).",

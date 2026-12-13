@@ -25,6 +25,8 @@ use InvalidArgumentException;
  * (Europe/Brussels) of onmiddellijk. Er komt een uitrol in fase 1: alleen de prikklokken
  * met het vinkje testtoestel. Fase 2 (klanten in groepjes) start AdvanceFirmwareRolloutsAction
  * pas als die allemaal gezond terug zijn. Een oudere actieve uitrol van dezelfde variant stopt.
+ * Is er al een nieuwere goedgekeurde versie van dezelfde variant, dan weigert ze
+ * (ota_newer_approved): een uitrol zet een prikklok nooit terug naar een oudere versie.
  */
 final class ApproveFirmwareReleaseAction
 {
@@ -37,6 +39,15 @@ final class ApproveFirmwareReleaseAction
     {
         if (! $release->isPending()) {
             throw new InvalidArgumentException('ota_not_pending');
+        }
+        // Een prikklok krijgt altijd de nieuwste versie: nooit een oudere goedkeuren na een nieuwere.
+        $newer = FirmwareRelease::query()
+            ->where('status', FirmwareReleaseStatus::Approved->value)
+            ->where('variant', $release->variant->value)
+            ->where('id', '>', $release->id)
+            ->exists();
+        if ($newer) {
+            throw new InvalidArgumentException('ota_newer_approved');
         }
 
         $now = now()->toImmutable();
