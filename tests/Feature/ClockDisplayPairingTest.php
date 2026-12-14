@@ -846,6 +846,49 @@ it('bewaart een Sense-meting van het klokscherm wanneer Sense aan staat', functi
         ->and((int) $point->last_voc)->toBe(95);
 });
 
+it('bewaart geen Sense-meting buiten de schermuren van het klokscherm', function () {
+    $tenant = displayTenant();
+    Tenancy::actAs($tenant->id);
+    $point = displayPoint($tenant);
+    $token = linkDisplay($point);
+    $screen = app(EnsureClockScreenAction::class)->handle($point->fresh());
+    app(EnableSenseOnScreenAction::class)->handle($screen, $tenant->id, null);
+    $point->forceFill(['display_on_from' => '07:00', 'display_on_until' => '19:00'])->save();
+
+    $reading = fn (string $at) => [
+        'temperature' => 20.5,
+        'humidity' => 50,
+        'co2' => 600,
+        'voc' => 90,
+        'recorded_at' => $at,
+    ];
+
+    // 22:30 UTC = 23:30 in Brussel: scherm uit, niets bewaren, wel 200 (geen herhaling).
+    $this->postJson('/api/v1/time/clock-displays/sense', $reading('2026-11-27T22:30:00Z'),
+        ['X-WinProx-Clock-Key' => $token])
+        ->assertOk()
+        ->assertJsonPath('created', false)
+        ->assertJsonPath('skipped', 'outside_display_hours');
+    expect(\App\Models\SenseReading::query()->count())->toBe(0);
+
+    // 05:30 UTC = 06:30 in Brussel: nog voor het begin.
+    $this->postJson('/api/v1/time/clock-displays/sense', $reading('2026-11-28T05:30:00Z'),
+        ['X-WinProx-Clock-Key' => $token])
+        ->assertJsonPath('skipped', 'outside_display_hours');
+
+    // 06:00 UTC = 07:00 in Brussel: scherm aan, meting bewaard.
+    $this->postJson('/api/v1/time/clock-displays/sense', $reading('2026-11-28T06:00:00Z'),
+        ['X-WinProx-Clock-Key' => $token])
+        ->assertCreated();
+    expect(\App\Models\SenseReading::query()->count())->toBe(1);
+
+    // Zonder schermuren (altijd aan) blijft alles bewaard, ook 's nachts.
+    $point->forceFill(['display_on_from' => null, 'display_on_until' => null])->save();
+    $this->postJson('/api/v1/time/clock-displays/sense', $reading('2026-11-28T01:00:00Z'),
+        ['X-WinProx-Clock-Key' => $token])
+        ->assertCreated();
+});
+
 it('bladert bovenaan tussen de scherminstellingen van clock points', function () {
     $tenant = displayTenant();
     $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);

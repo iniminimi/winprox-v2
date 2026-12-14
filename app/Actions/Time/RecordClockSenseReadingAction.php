@@ -9,6 +9,7 @@ use App\Data\Sense\RecordSenseReadingData;
 use App\Models\ClockPoint;
 use App\Models\Screen;
 use App\Models\SensePoint;
+use App\Support\Screens\DisplayHours;
 use InvalidArgumentException;
 
 class RecordClockSenseReadingAction
@@ -16,9 +17,11 @@ class RecordClockSenseReadingAction
     public function __construct(private RecordSenseReadingAction $record) {}
 
     /**
-     * @return array{reading: \App\Models\SenseReading, created: bool}
+     * Buiten de schermuren van het Clock Point bewaren we niets: null.
+     *
+     * @return array{reading: \App\Models\SenseReading, created: bool}|null
      */
-    public function handle(ClockPoint $clockPoint, RecordSenseReadingData $data): array
+    public function handle(ClockPoint $clockPoint, RecordSenseReadingData $data): ?array
     {
         $screen = Screen::query()
             ->where('clock_point_id', $clockPoint->id)
@@ -31,6 +34,10 @@ class RecordClockSenseReadingAction
 
         if (! $point instanceof SensePoint) {
             throw new InvalidArgumentException('sense_disabled');
+        }
+
+        if (! DisplayHours::contains($clockPoint->display_on_from, $clockPoint->display_on_until, $data->recordedAt)) {
+            return null;
         }
 
         return $this->record->handle($point, $data);

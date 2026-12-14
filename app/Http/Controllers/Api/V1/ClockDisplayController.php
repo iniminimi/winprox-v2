@@ -285,10 +285,7 @@ class ClockDisplayController extends Controller
                 return response()->json(['error' => $e->getMessage()], 404);
             }
 
-            return response()->json([
-                'id' => $result['reading']->id,
-                'created' => $result['created'],
-            ], $result['created'] ? 201 : 200);
+            return $this->senseResponse($result);
         }
 
         $clockPoint = $this->linkedPoint($request);
@@ -303,6 +300,21 @@ class ClockDisplayController extends Controller
             );
         } catch (InvalidArgumentException $e) {
             return response()->json(['error' => $e->getMessage()], 404);
+        }
+
+        return $this->senseResponse($result);
+    }
+
+    /**
+     * Buiten de schermuren slaat de server de meting over. 200, zodat de
+     * prikklok niet om de 30 seconden opnieuw probeert.
+     *
+     * @param  array{reading: \App\Models\SenseReading, created: bool}|null  $result
+     */
+    private function senseResponse(?array $result): JsonResponse
+    {
+        if ($result === null) {
+            return response()->json(['created' => false, 'skipped' => 'outside_display_hours']);
         }
 
         return response()->json([
