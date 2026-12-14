@@ -26,7 +26,8 @@
         "worker": "Worker",
         "total": "Total",
         "carry": "Opening",
-        "carry_help": "Balance at the start of :year, or this year's checkpoint."
+        "carry_help": "Balance at the start of :year, or this year's checkpoint.",
+        "since": "from :date"
     },
     "balance": {
         "reason": "Reason",

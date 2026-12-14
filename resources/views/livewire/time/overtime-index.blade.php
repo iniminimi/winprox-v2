@@ -62,6 +62,12 @@
                             <td class="wp-overtime-table__gap" aria-hidden="true"></td>
                             <td @class(['wp-overtime-table__negative' => $row['carry'] < 0])>
                                 {{ \App\Support\Time\WorkDurationFormatter::signed($row['carry']) }}
+                                @if ($row['checkpoint'])
+                                    {{-- Vanaf welke dag geteld wordt (laatste ijkpunt). --}}
+                                    <span class="wp-overtime-table__since" title="{{ __('time.balance.reasons.'.$row['checkpoint']->reason->value) }}">
+                                        {{ __('time.overtime.since', ['date' => $row['checkpoint']->effective_date->format($row['checkpoint']->effective_date->year === $year ? 'd-m' : 'd-m-Y')]) }}
+                                    </span>
+                                @endif
                             </td>
                             @foreach ($monthLabels as $month => $label)
                                 <td @class(['wp-overtime-table__negative' => $row['months'][$month] < 0])>

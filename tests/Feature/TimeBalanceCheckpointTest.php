@@ -296,3 +296,13 @@ it('leest een saldo uit verschillende schrijfwijzen', function () {
         ->and(WorkDurationFormatter::parseSigned('1:75'))->toBeNull()
         ->and(WorkDurationFormatter::parseSigned('veel'))->toBeNull();
 });
+
+it('toont onder Begin vanaf welke dag geteld wordt', function () {
+    [$tenant, , $worker, $admin] = checkpointTenant('2026-12-15 10:00:00');
+    checkpointSave($tenant, $worker, '2026-12-14', BalanceCheckpointReason::Start, 600);
+
+    Livewire::actingAs($admin)
+        ->test(OvertimeIndex::class)
+        ->assertSeeHtml('wp-overtime-table__since')
+        ->assertSee(__('time.overtime.since', ['date' => '14-12']));
+});

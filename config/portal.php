@@ -30,4 +30,7 @@ return [
         'expire_minutes' => (int) env('PORTAL_QR_REPORT_EMAIL_VERIFY_EXPIRE', 60),
         'confirmed_retain_days' => (int) env('PORTAL_QR_REPORT_EMAIL_HOLD_RETAIN_DAYS', 7),
     ],
+
+    // Proef: hulp-assistent rechtsonder op Clock Point. Uitzetten met PORTAL_ASSISTANT_ENABLED=false.
+    'assistant_enabled' => filter_var(env('PORTAL_ASSISTANT_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
 ];

@@ -7444,6 +7444,12 @@ button.wp-time-shift-card__name--link:hover {
     color: var(--wp-danger);
 }
 
+.wp-overtime-table__since {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--wp-text-muted);
+}
+
 .wp-overtime-batch .wp-input.wp-overtime-batch__amount {
     width: 6.5rem;
     display: inline-block;
