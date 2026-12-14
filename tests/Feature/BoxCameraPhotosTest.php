@@ -317,7 +317,33 @@ it('toont bij Toestellen per organisatie hoeveel ruimte de camerafoto\'s innemen
     Livewire::actingAs(User::factory()->superuser()->create())
         ->test(\App\Livewire\Platform\Devices::class)
         ->assertSee(__('ops.devices.photo_usage_title'))
-        ->assertSee(\App\Models\Tenant::query()->find($point->tenant_id)->name);
+        ->assertSee(\App\Models\Tenant::query()->find($point->tenant_id)->name)
+        ->assertSee(__('ops.devices.photo_usage_total', ['size' => '0,0']))
+        ->assertSee(__('ops.devices.photo_usage_rule_series'))
+        ->assertSee(__('ops.devices.photo_usage_rule_keep', ['days' => 7, 'max' => '4.000']));
+});
+
+it('toont de bewaarregels van de camerafoto\'s in MB en volgens de instellingen', function () {
+    config(['camera.box_retention_days' => 3, 'camera.box_max_photos' => 1500, 'camera.retention_days' => 20]);
+    $point = enrolledBoxCamera()[0];
+    $camera = Camera::query()->withoutGlobalScopes()->where('clock_point_id', $point->id)->sole();
+    CameraPhoto::query()->create([
+        'tenant_id' => $point->tenant_id,
+        'camera_id' => $camera->id,
+        'path' => 'cameras/test/a.wpx',
+        'mime' => 'image/jpeg',
+        'encrypted' => true,
+        'name' => 'a.wpx',
+        'bytes' => 3 * 1048576 + 524288,
+    ]);
+
+    Livewire::actingAs(User::factory()->superuser()->create())
+        ->test(\App\Livewire\Platform\Devices::class)
+        ->assertSee(__('ops.devices.photo_usage_row', ['photos' => 1, 'size' => '3,5']))
+        ->assertSee(__('ops.devices.photo_usage_total', ['size' => '3,5']))
+        ->assertSee(__('ops.devices.photo_usage_rule_keep', ['days' => 3, 'max' => '1.500']))
+        ->assertSee(__('ops.devices.photo_usage_rule_wifi', ['days' => 20]))
+        ->assertSee(__('ops.devices.photo_usage_rule_cleanup'));
 });
 
 it('laat de beheerder de bewaarde foto\'s zien nadat de camera losgekoppeld is', function () {

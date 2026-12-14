@@ -11,7 +11,7 @@ class CameraBoxPhotosPruneCommand extends Command
 {
     protected $signature = 'winprox:camera-photos-prune';
 
-    protected $description = 'Wis camerafoto\'s na hun bewaartermijn (camera in de doos: 24 uur)';
+    protected $description = 'Wis camerafoto\'s na hun bewaartermijn en boven het maximum per camera (config/camera.php)';
 
     public function handle(PruneCameraPhotosAction $prune): int
     {

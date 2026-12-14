@@ -36,12 +36,22 @@
                 @foreach ($photoUsage as $usage)
                     <div class="wp-list-row">
                         <p class="wp-grow wp-text-body"><strong>{{ $usage['tenant'] }}</strong></p>
-                        <p class="wp-muted">{{ __('ops.devices.photo_usage_row', ['photos' => number_format($usage['photos'], 0, ',', '.'), 'size' => number_format($usage['bytes'] / 1073741824, 2, ',', '.')]) }}</p>
+                        <p class="wp-muted">{{ __('ops.devices.photo_usage_row', ['photos' => number_format($usage['photos'], 0, ',', '.'), 'size' => number_format($usage['bytes'] / 1048576, 1, ',', '.')]) }}</p>
                     </div>
                 @endforeach
             </div>
-            <p class="wp-muted wp-text-sm">{{ __('ops.devices.photo_usage_total', ['size' => number_format(array_sum(array_column($photoUsage, 'bytes')) / 1073741824, 2, ',', '.')]) }}</p>
+            <p class="wp-muted wp-text-sm">{{ __('ops.devices.photo_usage_total', ['size' => number_format(array_sum(array_column($photoUsage, 'bytes')) / 1048576, 1, ',', '.')]) }}</p>
         @endif
+        {{-- De regels uit de camera (reeks, pauze, wachtrij) en config/camera.php (bewaartermijn, maximum); opruimen: winprox:camera-photos-prune, elk uur. --}}
+        <p class="wp-label">{{ __('ops.devices.photo_usage_rules_title') }}</p>
+        <ul class="wp-list-plain wp-stack-tight wp-muted wp-text-sm">
+            <li>{{ __('ops.devices.photo_usage_rule_series') }}</li>
+            <li>{{ __('ops.devices.photo_usage_rule_pause') }}</li>
+            <li>{{ __('ops.devices.photo_usage_rule_offline') }}</li>
+            <li>{{ __('ops.devices.photo_usage_rule_keep', ['days' => max(1, (int) config('camera.box_retention_days')), 'max' => number_format(max(1, (int) config('camera.box_max_photos')), 0, ',', '.')]) }}</li>
+            <li>{{ __('ops.devices.photo_usage_rule_wifi', ['days' => max(1, (int) config('camera.retention_days'))]) }}</li>
+            <li>{{ __('ops.devices.photo_usage_rule_cleanup') }}</li>
+        </ul>
     </div>
 
     {{-- Updates op afstand (OTA) voor prikklokken. --}}
