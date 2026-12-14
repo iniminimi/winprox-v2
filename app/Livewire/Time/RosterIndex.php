@@ -30,6 +30,7 @@ use App\Data\Time\RosterWeekSnapshot;
 use App\Data\Time\SavePlannedDayData;
 use App\Data\Time\SavePlannedShiftsData;
 use App\Enums\PlannedShiftStatus;
+use App\Enums\ShiftTypeKind;
 use App\Exceptions\RosterRestoreConflictException;
 use App\Exceptions\RosterValidationException;
 use App\Http\Requests\Time\CopyWeekRequest;
@@ -1485,7 +1486,49 @@ class RosterIndex extends Component
             ),
             'isMonth' => $this->isMonth(),
             'alarmCount' => $this->timeNavAlarmCount(),
+            'dayEditorHourNotices' => $this->dayEditorHourNotices(),
         ]);
+    }
+
+    /**
+     * Een geplande dienst bewaart de uren van zijn shifttype op het moment van
+     * plannen. Kreeg het type later andere uren, dan zegt Dag bewerken dat
+     * Opslaan de uren van het type overneemt (RosterBlockNormalizer).
+     *
+     * @return array<int, string> blokindex => melding
+     */
+    private function dayEditorHourNotices(): array
+    {
+        if (! $this->showDayEditor || $this->dayEditorLocked) {
+            return [];
+        }
+
+        $types = collect($this->dayEditorContext['types'] ?? [])->keyBy(fn (array $type) => (int) $type['id']);
+        $notices = [];
+        foreach ($this->dayEditorBlocks as $index => $block) {
+            $typeId = $block['shift_type_id'] ?? null;
+            $type = $typeId !== null && $typeId !== '' ? $types->get((int) $typeId) : null;
+            if ($type === null || ($type['kind'] ?? 'work') !== ShiftTypeKind::Work->value) {
+                continue;
+            }
+            $start = $this->normalizeEditorTime($block['start_time'] ?? null);
+            $end = $this->normalizeEditorTime($block['end_time'] ?? null);
+            $typeStart = $this->normalizeEditorTime($type['start'] ?? null);
+            $typeEnd = $this->normalizeEditorTime($type['end'] ?? null);
+            if ($start === null || $end === null || $typeStart === null || $typeEnd === null) {
+                continue;
+            }
+            if ($start === $typeStart && $end === $typeEnd) {
+                continue;
+            }
+            $notices[(int) $index] = __('time.schedule.day_editor.type_hours_changed', [
+                'block' => $start.'–'.$end,
+                'code' => $type['code'] ?? '',
+                'type' => $typeStart.'–'.$typeEnd,
+            ]);
+        }
+
+        return $notices;
     }
 
     private function period(): string

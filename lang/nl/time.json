@@ -1178,7 +1178,8 @@
             "unplanned_sessions": "Ongepland geklokt",
             "description": "Notitie (optioneel)",
             "locked_hint": "Deze dag ligt in het verleden en is vergrendeld. Wijzigen kan alleen via een geauditeerde correctie.",
-            "locked_hint_admin_only": "Deze dag ligt in het verleden en is vergrendeld. Alleen een beheerder kan hem corrigeren."
+            "locked_hint_admin_only": "Deze dag ligt in het verleden en is vergrendeld. Alleen een beheerder kan hem corrigeren.",
+            "type_hours_changed": "Deze dienst staat nog op :block. Shifttype :code heeft nu :type. Bij Opslaan krijgt deze dienst de uren van het shifttype."
         },
         "correction": {
             "open": "Corrigeren",

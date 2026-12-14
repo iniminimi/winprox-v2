@@ -8866,7 +8866,8 @@ a.wp-worker-hours-link:focus-visible {
     flex: 0 0 7rem;
 }
 
-.wp-roster-day-block .wp-input--description {
+.wp-roster-day-block .wp-input--description,
+.wp-roster-day-block__note {
     flex: 1 1 100%;
 }
 

@@ -1178,7 +1178,8 @@
             "unplanned_sessions": "Timbrato fuori pianificazione",
             "description": "Nota (opzionale)",
             "locked_hint": "Questo giorno è nel passato ed è bloccato. Le modifiche sono possibili solo tramite una correzione tracciata.",
-            "locked_hint_admin_only": "Questo giorno è nel passato ed è bloccato. Solo un amministratore può correggerlo."
+            "locked_hint_admin_only": "Questo giorno è nel passato ed è bloccato. Solo un amministratore può correggerlo.",
+            "type_hours_changed": "Questo turno è ancora impostato su :block. Il tipo di turno :code ora è :type. Al salvataggio, questo turno prende gli orari del tipo di turno."
         },
         "correction": {
             "open": "Corregi",

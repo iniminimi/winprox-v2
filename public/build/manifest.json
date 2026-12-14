@@ -1,14 +1,14 @@
 {
-  "_index-BGT_InZW.js": {
-    "file": "assets/index-BGT_InZW.js",
+  "_index-Dsw40maM.js": {
+    "file": "assets/index-Dsw40maM.js",
     "name": "index",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js"
     ]
   },
-  "_jsQR-Dp1vDuWB.js": {
-    "file": "assets/jsQR-Dp1vDuWB.js",
+  "_jsQR-Brfk3oCO.js": {
+    "file": "assets/jsQR-Brfk3oCO.js",
     "name": "jsQR",
     "isDynamicEntry": true,
     "imports": [
@@ -48,18 +48,18 @@
     "src": "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-CTzaOseg.css",
+    "file": "assets/app-DK3ExGOy.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-rR6Y4oE3.js",
+    "file": "assets/app-XUan1kAl.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
-      "_jsQR-Dp1vDuWB.js",
-      "_index-BGT_InZW.js"
+      "_jsQR-Brfk3oCO.js",
+      "_index-Dsw40maM.js"
     ],
     "css": [
       "assets/app-C2Xlxaxh.css"

@@ -1178,7 +1178,8 @@
             "unplanned_sessions": "Ungeplant gestempelt",
             "description": "Notiz (optional)",
             "locked_hint": "Dieser Tag liegt in der Vergangenheit und ist gesperrt. Änderungen sind nur über eine auditierte Korrektur möglich.",
-            "locked_hint_admin_only": "Dieser Tag liegt in der Vergangenheit und ist gesperrt. Nur ein Administrator kann ihn korrigieren."
+            "locked_hint_admin_only": "Dieser Tag liegt in der Vergangenheit und ist gesperrt. Nur ein Administrator kann ihn korrigieren.",
+            "type_hours_changed": "Dieser Dienst steht noch auf :block. Schichttyp :code hat jetzt :type. Beim Speichern übernimmt dieser Dienst die Zeiten des Schichttyps."
         },
         "correction": {
             "open": "Korrigieren",

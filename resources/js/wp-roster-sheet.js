@@ -1486,9 +1486,10 @@ export function bind(root, wire) {
     const menu = root.querySelector('[data-wp-roster-menu]');
     const menuHours = menu?.querySelector('[data-wp-roster-menu-hours]');
     const menuDay = menu?.querySelector('[data-wp-roster-day]');
-    if (menuDay && !menuDay.dataset.labelEdit) {
-        menuDay.dataset.labelEdit = menuDay.textContent.trim();
-    }
+    // Het label staat als data-label-edit in de Blade. Niet zelf in dataset
+    // zetten: een Livewire-morph wist attributen die niet in de server-HTML
+    // staan, en dan werd de knop leeg (lege witte pop-up).
+    const editDayLabel = menuDay?.dataset.labelEdit || menuDay?.textContent.trim() || '';
     // Cel waarop het menu geopend werd (ook een vergrendelde dag, die geen
     // selectiekader krijgt).
     let menuTarget = null;
@@ -1530,9 +1531,10 @@ export function bind(root, wire) {
         menuTarget = [colIndex, rowIndex];
         if (menuDay) {
             menuDay.hidden = !showDay;
+            const editLabel = menuDay.dataset.labelEdit || editDayLabel;
             menuDay.textContent = locked
-                ? (payload.correct_label || menuDay.dataset.labelEdit)
-                : menuDay.dataset.labelEdit;
+                ? (payload.correct_label || editLabel)
+                : editLabel;
         }
         if (menuHours) {
             menuHours.hidden = hoursUrl === '';

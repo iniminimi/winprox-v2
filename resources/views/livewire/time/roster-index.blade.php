@@ -185,8 +185,14 @@
         <p class="wp-flash wp-flash--danger" data-wp-roster-banner hidden></p>
         <div @class(['wp-roster-grid-shell', 'wp-roster-grid-shell--hidden' => ! $hasScope])>
             <div class="wp-roster-sheet" data-wp-roster-grid wire:ignore></div>
-            <div class="wp-roster-menu" data-wp-roster-menu hidden>
-                <button type="button" class="wp-roster-menu__item" data-wp-roster-day>
+            {{-- wire:ignore: de JS zet label, positie en hidden; een morph mag dat niet terugdraaien. --}}
+            <div class="wp-roster-menu" data-wp-roster-menu hidden wire:ignore>
+                <button
+                    type="button"
+                    class="wp-roster-menu__item"
+                    data-wp-roster-day
+                    data-label-edit="{{ __('time.schedule.edit_day') }}"
+                >
                     {{ __('time.schedule.edit_day') }}
                 </button>
                 <button type="button" class="wp-roster-menu__item" data-wp-roster-menu-hours hidden>
@@ -414,6 +420,11 @@
                                 autocomplete="off"
                                 @disabled($dayEditorLocked)
                             >
+                            @if (isset($dayEditorHourNotices[$i]))
+                                <p class="wp-flash wp-flash--muted wp-roster-day-block__note" data-wp-roster-hours-notice>
+                                    {{ $dayEditorHourNotices[$i] }}
+                                </p>
+                            @endif
                         </div>
                     @endforeach
 

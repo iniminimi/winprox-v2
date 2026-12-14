@@ -1178,7 +1178,8 @@
             "unplanned_sessions": "Pointé hors planning",
             "description": "Note (optionnel)",
             "locked_hint": "Ce jour est dans le passé et est verrouillé. Les modifications ne sont possibles que via une correction auditée.",
-            "locked_hint_admin_only": "Ce jour est dans le passé et est verrouillé. Seul un administrateur peut le corriger."
+            "locked_hint_admin_only": "Ce jour est dans le passé et est verrouillé. Seul un administrateur peut le corriger.",
+            "type_hours_changed": "Ce service est encore réglé sur :block. Le type de service :code est maintenant :type. À l'enregistrement, ce service prend les heures du type de service."
         },
         "correction": {
             "open": "Corriger",
