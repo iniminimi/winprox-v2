@@ -30,6 +30,41 @@ it('laat een kennisbankzin voorgaan op de handleiding bij het lange woord', func
         ->and($matcher->match('ik weet niet', 'nl'))->not->toBe($answer);
 });
 
+it('vindt een kennisbankvraag via één zoekwoord uit die vraag', function (): void {
+    HelpChatKnowledgeBaseEntry::query()->create([
+        'original_language' => 'nl',
+        'match_key' => 'hoe_moet_ik_een_pauze_nemen',
+        'patterns' => ['Hoe moet ik een pauze nemen ?'],
+        'answer' => 'Je moet ingeklokt zijn. Tik op Pauze starten.',
+        'is_active' => true,
+    ]);
+
+    $matcher = app(HelpChatFaqMatcher::class);
+    $answer = 'Je moet ingeklokt zijn. Tik op Pauze starten.';
+
+    expect($matcher->match('pauze', 'nl'))->toBe($answer)
+        ->and($matcher->match('Pauze?', 'nl'))->toBe($answer)
+        ->and($matcher->match('pauzes', 'nl'))->toBe($answer)
+        ->and($matcher->match('pauze nemen', 'nl'))->toBe($answer)
+        ->and($matcher->match('hoe moet ik', 'nl'))->not->toBe($answer)
+        ->and($matcher->match('pauze verlof', 'nl'))->not->toBe($answer);
+});
+
+it('vindt een vertaalde kennisbankvraag via één zoekwoord', function (): void {
+    $entry = HelpChatKnowledgeBaseEntry::query()->create([
+        'original_language' => 'nl',
+        'match_key' => 'pauze_vertaald',
+        'patterns' => ['Hoe moet ik een pauze nemen ?'],
+        'answer' => 'Tik op Pauze starten.',
+        'is_active' => true,
+    ]);
+
+    app(\App\Actions\HelpChat\SaveHelpChatKbEntryTranslationAction::class)
+        ->handle($entry->id, 'fr', ['Comment prendre une pause ?'], 'Touchez Démarrer la pause.');
+
+    expect(app(HelpChatFaqMatcher::class)->match('pause', 'fr'))->toBe('Touchez Démarrer la pause.');
+});
+
 it('matcht een kort kennisbankpatroon als de vraag dat patroon bevat', function (): void {
     HelpChatKnowledgeBaseEntry::query()->create([
         'original_language' => 'nl',

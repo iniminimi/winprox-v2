@@ -16,6 +16,13 @@ class HelpChatFaqMatcher
      */
     private const PATTERN_KEYWORD_MIN_LENGTH = 8;
 
+    /**
+     * Een kort zoekwoord van de gebruiker («pauze») matcht een kennisbankzin
+     * («Hoe moet ik een pauze nemen?») als élk woord van minstens deze lengte
+     * in die zin staat. Kortere woorden («hoe», «moet», «niet») tellen niet mee.
+     */
+    private const MESSAGE_KEYWORD_MIN_LENGTH = 5;
+
     public function __construct(
         private HelpChatPageHelpMatcher $pageHelpMatcher,
     ) {}
@@ -90,6 +97,7 @@ class HelpChatFaqMatcher
     protected function knowledgeBaseScore(string $normalized, array $patterns): int
     {
         $best = 0;
+        $messageKeywords = $this->keywords($normalized, self::MESSAGE_KEYWORD_MIN_LENGTH);
 
         foreach ($patterns as $pattern) {
             $pattern = $this->normalize((string) $pattern);
@@ -102,6 +110,13 @@ class HelpChatFaqMatcher
                 $best = max($best, 1000 + Str::length($pattern));
 
                 continue;
+            }
+
+            if ($messageKeywords !== [] && $this->patternCoversKeywords($pattern, $messageKeywords)) {
+                $best = max($best, 500 + array_sum(array_map(
+                    static fn (string $word): int => Str::length($word),
+                    $messageKeywords,
+                )));
             }
 
             foreach (preg_split('/\s+/', $pattern) ?: [] as $word) {
@@ -118,6 +133,52 @@ class HelpChatFaqMatcher
         }
 
         return $best;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function keywords(string $text, int $minLength): array
+    {
+        $words = [];
+
+        foreach (preg_split('/\s+/', $text) ?: [] as $word) {
+            $word = preg_replace('/[^\p{L}\p{N}]/u', '', (string) $word) ?? '';
+
+            if (Str::length($word) >= $minLength) {
+                $words[] = $word;
+            }
+        }
+
+        return array_values(array_unique($words));
+    }
+
+    /**
+     * Elk zoekwoord staat in het patroon, ook als enkel-/meervoud («pauze» ↔ «pauzes»).
+     *
+     * @param  list<string>  $messageKeywords
+     */
+    private function patternCoversKeywords(string $pattern, array $messageKeywords): bool
+    {
+        $patternWords = $this->keywords($pattern, self::MESSAGE_KEYWORD_MIN_LENGTH);
+
+        foreach ($messageKeywords as $keyword) {
+            $found = false;
+
+            foreach ($patternWords as $patternWord) {
+                if (Str::startsWith($patternWord, $keyword) || Str::startsWith($keyword, $patternWord)) {
+                    $found = true;
+
+                    break;
+                }
+            }
+
+            if (! $found) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     protected function matchConfigFaq(string $normalized, string $locale): ?string
