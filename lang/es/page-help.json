@@ -1340,7 +1340,7 @@
             "actions": [
                 {
                     "label": "Asistente",
-                    "text": "El asistente está abajo a la derecha. Púlselo y haga una pregunta, por ejemplo cómo tomar una pausa. La respuesta sale de la ayuda. Enviar al servicio de asistencia se hace en la gestión."
+                    "text": "El asistente está abajo a la derecha. Púlselo y haga una pregunta, por ejemplo cómo tomar una pausa. La respuesta sale de la ayuda. Después puede reenviar esa pregunta al servicio de asistencia."
                 },
                 {
                     "label": "Nombre e icono",

@@ -116,7 +116,7 @@
             "actions": [
                 {
                     "label": "Asystent",
-                    "text": "Asystent jest na dole po prawej. Dotknij go i zadaj pytanie, na przykład jak zrobić przerwę. Odpowiedź pochodzi z pomocy. Przekazanie do helpdesku robisz w panelu zarządzania."
+                    "text": "Asystent jest na dole po prawej. Dotknij go i zadaj pytanie, na przykład jak zrobić przerwę. Odpowiedź pochodzi z pomocy. Potem możesz przekazać to pytanie do helpdesku."
                 },
                 {
                     "label": "Imię i ikona",

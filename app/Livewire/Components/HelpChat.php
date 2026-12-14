@@ -4,6 +4,9 @@ namespace App\Livewire\Components;
 
 use App\Actions\HelpChat\EscalateHelpChatAnswerAction;
 use App\Actions\HelpChat\ProcessHelpChatMessageAction;
+use App\Models\ClockPoint;
+use App\Models\Tenant;
+use App\Support\Portal\PortalEntryToken;
 use Livewire\Component;
 
 class HelpChat extends Component
@@ -19,8 +22,23 @@ class HelpChat extends Component
 
     public int $messageSeq = 0;
 
-    /** Clock Point-portaal: zelfde antwoorden, zonder beheeraccount en zonder doorsturen. */
+    /** Clock Point-portaal: zelfde antwoorden, zonder beheeraccount. Doorsturen noemt het Clock Point. */
     public bool $portal = false;
+
+    /** Token waarmee dit portaal geopend is. Alleen geldig samen met de sessie-grant. */
+    public ?string $portalToken = null;
+
+    public function mount(): void
+    {
+        if (! $this->portal || (is_string($this->portalToken) && $this->portalToken !== '')) {
+            return;
+        }
+
+        $token = (string) request()->route('token', '');
+        if ($token !== '' && PortalEntryToken::clockPointId($token) !== null) {
+            $this->portalToken = $token;
+        }
+    }
 
     public function send(ProcessHelpChatMessageAction $process): void
     {
@@ -56,16 +74,43 @@ class HelpChat extends Component
 
     public function escalateToHelpdesk(EscalateHelpChatAnswerAction $escalate): void
     {
-        $user = auth()->user();
-        if ($this->portal || $this->escalationQuestion === null || $user === null) {
+        if ($this->escalationQuestion === null) {
             return;
         }
 
-        $escalate->escalate(
-            $user,
-            $this->escalationQuestion,
-            $this->escalationReply,
-        );
+        if ($this->portal) {
+            $clockPoint = $this->portalClockPoint();
+            if ($clockPoint === null) {
+                return;
+            }
+
+            $tenant = $clockPoint->tenant;
+            if (! $tenant instanceof Tenant) {
+                return;
+            }
+
+            $escalate->escalate(
+                $tenant,
+                null,
+                $this->escalationQuestion,
+                $this->escalationReply,
+                $clockPoint->name,
+            );
+        } else {
+            $user = auth()->user();
+            if ($user === null) {
+                return;
+            }
+
+            $tenant = $user->tenant;
+
+            $escalate->escalate(
+                $tenant instanceof Tenant ? $tenant : null,
+                $user,
+                $this->escalationQuestion,
+                $this->escalationReply,
+            );
+        }
 
         $this->escalationQuestion = null;
         $this->escalationReply = null;
@@ -93,6 +138,21 @@ class HelpChat extends Component
     public function render()
     {
         return view('livewire.components.help-chat');
+    }
+
+    private function portalClockPoint(): ?ClockPoint
+    {
+        $token = $this->portalToken;
+        if (! is_string($token) || $token === '') {
+            return null;
+        }
+
+        $id = PortalEntryToken::clockPointId($token);
+        if ($id === null) {
+            return null;
+        }
+
+        return ClockPoint::query()->withoutGlobalScope('tenant')->find($id);
     }
 }
 

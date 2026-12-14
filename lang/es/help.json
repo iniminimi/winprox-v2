@@ -22,6 +22,7 @@
         "unanswered_subject": "WinProx: pregunta de ayuda sin responder",
         "unanswered_body": "Usuario: :user (:email)\nOrganización: :tenant\n\nPregunta:\n:question",
         "escalation_subject": "WinProx: escalación del chat de ayuda",
-        "escalation_body": "Usuario: :user (:email)\nOrganización: :tenant\n\nPregunta:\n:question\n\nÚltima respuesta:\n:reply"
+        "escalation_body": "Usuario: :user (:email)\nOrganización: :tenant\n\nPregunta:\n:question\n\nÚltima respuesta:\n:reply",
+        "escalation_body_portal": "Clock Point: :clock_point\nOrganización: :tenant\n\nPregunta:\n:question\n\nÚltima respuesta:\n:reply"
     }
 }

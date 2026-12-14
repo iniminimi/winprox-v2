@@ -78,7 +78,7 @@
                     <h3 id="wp-help-chat-title" class="wp-help-panel-title">{{ __('help.panel_title') }}</h3>
                     <p class="wp-help-panel-subtitle">
                         {{ __('help.welcome') }}
-                        @if (__('help.helpline_number') !== '')
+                        @if (! $portal && __('help.helpline_number') !== '')
                             <br>
                             {{ __('help.helpline_label') }} {{ __('help.helpline_number') }}
                         @endif

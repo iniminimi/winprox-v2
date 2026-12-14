@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Livewire\Components\HelpChat;
 use App\Mail\HelpChatEscalationToHelpdeskMail;
+use App\Models\ClockPoint;
 use App\Models\HelpChatUnansweredQuestion;
 use App\Models\User;
+use App\Support\Portal\PortalEntryToken;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 
@@ -58,11 +60,47 @@ it('stuurt de laatste onbeantwoorde vraag pas door na expliciete escalatie', fun
     expect(HelpChatUnansweredQuestion::query()->value('question'))->toBe($secondUnanswered);
 });
 
-it('beantwoordt op het portaal zonder doorstuurknop', function (): void {
+it('toont de hulplijn niet op het portaal', function (): void {
+    $portal = view('components.wp-help-assistant', ['portal' => true])->render();
+    $office = view('components.wp-help-assistant')->render();
+
+    expect($portal)->not->toContain('+32 451 09 58 72')
+        ->and($office)->toContain('+32 451 09 58 72');
+});
+
+it('stuurt een portaalvraag door met het clock point, zonder beheeraccount', function (): void {
+    $point = ClockPoint::factory()->create(['name' => 'Hoofdingang']);
+    PortalEntryToken::grant((string) $point->qr_token, (int) $point->id);
+
     Livewire::test(HelpChat::class, ['portal' => true])
+        ->set('portalToken', $point->qr_token)
         ->set('draft', 'pauze')
         ->call('send')
-        ->assertDontSee(__('help.escalate'))
+        ->assertSee(__('help.escalate'))
+        ->call('escalateToHelpdesk')
+        ->assertSet('escalationQuestion', null)
+        ->assertSee(__('help.escalated'));
+
+    Mail::assertSent(HelpChatEscalationToHelpdeskMail::class, function (HelpChatEscalationToHelpdeskMail $mail) use ($point): bool {
+        return $mail->user === null
+            && $mail->clockPointName === $point->name
+            && $mail->tenantName === $point->tenant?->name
+            && $mail->question === 'pauze';
+    });
+
+    $row = HelpChatUnansweredQuestion::query()->first();
+    expect($row)->not->toBeNull()
+        ->and($row->tenant_id)->toBe($point->tenant_id)
+        ->and($row->user_id)->toBeNull()
+        ->and($row->question)->toBe('pauze');
+});
+
+it('stuurt geen portaalvraag door zonder geopende prikklok', function (): void {
+    Livewire::test(HelpChat::class, ['portal' => true])
+        ->set('portalToken', 'niet-geopend')
+        ->set('draft', 'pauze')
+        ->call('send')
+        ->call('escalateToHelpdesk')
         ->assertSet('escalationQuestion', 'pauze');
 
     Mail::assertNothingSent();

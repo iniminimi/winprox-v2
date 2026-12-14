@@ -116,7 +116,7 @@
             "actions": [
                 {
                     "label": "Asistent",
-                    "text": "Asistentul este jos în dreapta. Atinge-l și pune o întrebare, de exemplu cum iei o pauză. Răspunsul vine din ajutor. Trimiterea la helpdesk se face în administrare."
+                    "text": "Asistentul este jos în dreapta. Atinge-l și pune o întrebare, de exemplu cum iei o pauză. Răspunsul vine din ajutor. Apoi poți trimite întrebarea la helpdesk."
                 },
                 {
                     "label": "Nume și pictogramă",

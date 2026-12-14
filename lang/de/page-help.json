@@ -1340,7 +1340,7 @@
             "actions": [
                 {
                     "label": "Assistent",
-                    "text": "Der Assistent sitzt unten rechts. Tippen Sie ihn an und stellen Sie eine Frage, zum Beispiel wie Sie eine Pause nehmen. Die Antwort kommt aus der Hilfe. Weiterleiten an den Helpdesk machen Sie in der Verwaltung."
+                    "text": "Der Assistent sitzt unten rechts. Tippen Sie ihn an und stellen Sie eine Frage, zum Beispiel wie Sie eine Pause nehmen. Die Antwort kommt aus der Hilfe. Danach können Sie diese Frage an den Helpdesk weiterleiten."
                 },
                 {
                     "label": "Name und Symbol",

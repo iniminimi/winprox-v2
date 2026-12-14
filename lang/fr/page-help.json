@@ -1344,7 +1344,7 @@
             "actions": [
                 {
                     "label": "Assistant",
-                    "text": "L’assistant est en bas à droite. Touchez-le et posez une question, par exemple comment prendre une pause. La réponse vient de l’aide. L’envoi au helpdesk se fait dans la gestion."
+                    "text": "L’assistant est en bas à droite. Touchez-le et posez une question, par exemple comment prendre une pause. La réponse vient de l’aide. Vous pouvez ensuite transférer cette question au support."
                 },
                 {
                     "label": "Nom et icône",

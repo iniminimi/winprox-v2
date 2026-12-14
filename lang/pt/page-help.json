@@ -116,7 +116,7 @@
             "actions": [
                 {
                     "label": "Assistente",
-                    "text": "O assistente fica em baixo à direita. Toque nele e faça uma pergunta, por exemplo como fazer uma pausa. A resposta vem da ajuda. Enviar para o helpdesk faz-se na gestão."
+                    "text": "O assistente fica em baixo à direita. Toque nele e faça uma pergunta, por exemplo como fazer uma pausa. A resposta vem da ajuda. Depois pode enviar essa pergunta para o helpdesk."
                 },
                 {
                     "label": "Nome e ícone",

@@ -1340,7 +1340,7 @@
             "actions": [
                 {
                     "label": "Assistent",
-                    "text": "Rechtsonder staat de assistent. Tik erop en stel een vraag, bijvoorbeeld hoe je een pauze neemt. Het antwoord komt uit de hulp. Doorsturen naar de helpdesk doe je in het beheer."
+                    "text": "Rechtsonder staat de assistent. Tik erop en stel een vraag, bijvoorbeeld hoe je een pauze neemt. Het antwoord komt uit de hulp. Daarna kun je die vraag doorsturen naar de helpdesk."
                 },
                 {
                     "label": "Naam en icoon",

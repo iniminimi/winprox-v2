@@ -165,7 +165,7 @@ linkt naar zijn lijst). Een vast kader **Weggezette kaders** staat in dat raster
   - Na elk antwoord kan de gebruiker **zelf** doorsturen naar helpdesk (ook als er wél een
     antwoord kwam); pas dan opslaan in doorgestuurde-vragen (superuser-overzicht).
   - Assistent is **gekoppeld aan de FAQ & kennisbank**.
-  - **NL-UI:** onderschrift toont ook de hulplijn (+32 451 09 58 72, plain text); andere talen niet.
+  - **NL-UI (alleen beheer):** onderschrift toont ook de hulplijn (+32 451 09 58 72, plain text); andere talen niet. Op Clock Point staat die regel niet.
 
 **Device:** computer of tablet. Een smartphone krijgt op `/login` en in het beheer geen formulier en geen schermen: een korte uitleg om een computer of tablet te gebruiken. Een tablet (ook iPad) mag wel. Wachtwoord herstellen en e-mail bevestigen blijven op de gsm werken. Clock Point, unit-QR en de website blijven op de gsm.
 
@@ -2095,9 +2095,11 @@ battery-PNG-widget als losse kaart (de vijf PNG's zitten in de compacte capsule)
   superuser-overzicht), ook wanneer de assistent wél een antwoord gaf.
 - Rate-limit (bv. 30/min). Gekoppeld aan de FAQ (§dashboard-assistent = dezelfde feature).
 - Op het **Clock Point-portaal** staat dezelfde knop. Antwoorden komen uit dezelfde hulp.
-  Doorsturen naar de helpdesk en het tenant-overzicht blijven in het beheer: het portaal
-  heeft geen beheeraccount.
-- Onderschrift: bij **NL**-locale hulplijn als plain text (desktop); andere talen tonen die regel niet.
+  Na elk antwoord kan de vraag worden doorgestuurd naar de helpdesk. Er is geen
+  beheeraccount: de mail en het overzicht noemen het Clock Point en de organisatie.
+  Het tenant-overzicht (tellingen) blijft in het beheer.
+- Onderschrift: bij **NL**-locale hulplijn als plain text in het beheer; op Clock Point
+  en in andere talen staat die regel niet.
 - **Superuser-beheer** (buiten dit menu): doorgestuurde vragen (knop **Beantwoorden** →
   kennisbank-item) + Q&A-kennisbank. Kennisbank-antwoorden krijgen **vertaalslots** voor alle
   overige talen; vertaling via **Platform → Vertalingen (Ollama)** (zelfde pipeline als

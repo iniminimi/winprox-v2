@@ -8,16 +8,11 @@ use App\Models\User;
 
 class SaveHelpChatUnansweredQuestionAction
 {
-    public function handle(User $user, string $locale, string $question): ?HelpChatUnansweredQuestion
+    public function handle(Tenant $tenant, ?User $user, string $locale, string $question): HelpChatUnansweredQuestion
     {
-        $tenant = $user->tenant;
-        if (! $tenant instanceof Tenant) {
-            return null;
-        }
-
         return HelpChatUnansweredQuestion::create([
             'tenant_id' => $tenant->id,
-            'user_id' => $user->id,
+            'user_id' => $user?->id,
             'locale' => $locale,
             'question' => $question,
         ]);

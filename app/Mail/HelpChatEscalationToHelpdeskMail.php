@@ -14,9 +14,11 @@ class HelpChatEscalationToHelpdeskMail extends Mailable
     use Queueable, SerializesModels;
 
     public function __construct(
-        public User $user,
+        public ?User $user,
         public string $question,
         public ?string $assistantReply = null,
+        public ?string $tenantName = null,
+        public ?string $clockPointName = null,
     ) {}
 
     public function envelope(): Envelope

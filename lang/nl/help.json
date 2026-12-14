@@ -22,6 +22,7 @@
         "unanswered_subject": "WinProx: onbeantwoorde help-vraag",
         "unanswered_body": "Gebruiker: :user (:email)\nOrganisatie: :tenant\n\nVraag:\n:question",
         "escalation_subject": "WinProx: escalatie help-chat",
-        "escalation_body": "Gebruiker: :user (:email)\nOrganisatie: :tenant\n\nVraag:\n:question\n\nLaatste antwoord:\n:reply"
+        "escalation_body": "Gebruiker: :user (:email)\nOrganisatie: :tenant\n\nVraag:\n:question\n\nLaatste antwoord:\n:reply",
+        "escalation_body_portal": "Clock Point: :clock_point\nOrganisatie: :tenant\n\nVraag:\n:question\n\nLaatste antwoord:\n:reply"
     }
 }

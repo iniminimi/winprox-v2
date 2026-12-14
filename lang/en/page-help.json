@@ -1340,7 +1340,7 @@
             "actions": [
                 {
                     "label": "Assistant",
-                    "text": "The assistant sits at the bottom right. Tap it and ask a question, for example how to take a break. The answer comes from the help. Sending a question to the helpdesk is done in the back office."
+                    "text": "The assistant sits at the bottom right. Tap it and ask a question, for example how to take a break. The answer comes from the help. You can then forward that question to the helpdesk."
                 },
                 {
                     "label": "Name and icon",

@@ -1340,7 +1340,7 @@
             "actions": [
                 {
                     "label": "Assistente",
-                    "text": "L’assistente è in basso a destra. Toccalo e fai una domanda, per esempio come fare una pausa. La risposta arriva dalla guida. L’invio all’helpdesk si fa nella gestione."
+                    "text": "L’assistente è in basso a destra. Toccalo e fai una domanda, per esempio come fare una pausa. La risposta arriva dalla guida. Poi puoi inoltrare quella domanda all’helpdesk."
                 },
                 {
                     "label": "Nome e icona",
