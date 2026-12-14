@@ -26,7 +26,8 @@
         "worker": "Uitvoerder",
         "total": "Totaal",
         "carry": "Begin",
-        "carry_help": "Saldo bij de start van :year, of het ijkpunt van dit jaar."
+        "carry_help": "Saldo bij de start van :year, of het ijkpunt van dit jaar.",
+        "since": "vanaf :date"
     },
     "balance": {
         "reason": "Reden",

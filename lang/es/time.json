@@ -26,7 +26,8 @@
         "worker": "Operario",
         "total": "Total",
         "carry": "Inicio",
-        "carry_help": "Saldo al comienzo de :year, o el punto de control de este año."
+        "carry_help": "Saldo al comienzo de :year, o el punto de control de este año.",
+        "since": "desde :date"
     },
     "balance": {
         "reason": "Motivo",

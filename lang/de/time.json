@@ -26,7 +26,8 @@
         "worker": "Ausführende",
         "total": "Summe",
         "carry": "Anfang",
-        "carry_help": "Saldo zu Beginn von :year oder der Stichtag dieses Jahres."
+        "carry_help": "Saldo zu Beginn von :year oder der Stichtag dieses Jahres.",
+        "since": "ab :date"
     },
     "balance": {
         "reason": "Grund",

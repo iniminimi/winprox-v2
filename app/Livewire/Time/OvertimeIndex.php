@@ -84,6 +84,7 @@ class OvertimeIndex extends Component
                 'months' => $months,
                 'carry' => $row['carry'] ?? 0,
                 'total' => $total,
+                'checkpoint' => $row['checkpoint'] ?? null,
             ];
         }
 

@@ -26,7 +26,8 @@
         "worker": "Exécutant",
         "total": "Total",
         "carry": "Début",
-        "carry_help": "Solde au début de :year, ou le point de référence de cette année."
+        "carry_help": "Solde au début de :year, ou le point de référence de cette année.",
+        "since": "à partir du :date"
     },
     "balance": {
         "reason": "Motif",
