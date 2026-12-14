@@ -447,7 +447,8 @@ Geen extra statussen (`on_hold`/`not_executed` bestaan niet; vroeger inklappen n
   (commit + datum) staat onderaan de aanmeldpagina en het portaal; zo zijn test en
   productie te vergelijken. Zie `.cursor/rules/test-omgeving.mdc`.
 - Niet afsluiten met klaar, uncommitted werk.
-- **Toestel-firmware (hard):** geen flash zonder dat de geflashte binaries in
+- **Toestel-firmware (hard):** alleen nog toestellen met OTA, ook toekomstige (§17).
+  Geen flash zonder dat de geflashte binaries in
   `C:\werkmap\winprox-clock\flash\<toestel>\` bewaard, gecommit en gepusht zijn;
   voor de camera in `C:\werkmap\winprox-camera\flash\camera\`. Zie `AGENTS.md` in beide repo's.
   - **`laatst-goed` wijzigt alleen na een groene toesteltest** op het testtoestel:
@@ -759,6 +760,15 @@ verwijder je het concept. Wijzigingen niet tot morgen verzwijgen. Een nota met e
 ---
 
 ## 17. Prikklok-updates op afstand (hard voor AI)
+
+**Alleen nog toestellen met OTA (beslist 14 december 2026, hard).** Elk toestel van WinProx
+bij een klant is op afstand bij te werken via dit pad: prikklok (D1, D1S), camera en elk
+toekomstig toestel. Ondertekend, met terugkeer naar de vorige versie, goedgekeurd door de
+superuser. Firmware zonder OTA gaat niet meer naar een klant. Een nieuw toesteltype krijgt
+OTA vóór de eerste levering. USB-flashen dient alleen nog voor de eerste installatie, de
+overstap naar een indeling met OTA en herstel van een toestel dat niet meer start.
+De camera (XIAO) heeft nog geen OTA: die wordt gebouwd (december 2026). Tot dan geen nieuwe
+camerafirmware naar klanten, behalve de eerste versie met OTA.
 
 Nieuwe prikklokversies komen vanzelf klaar te staan. **Alleen de superuser keurt goed.**
 Zie ook `AGENTS.md` en `docs/ota.md` in winprox-clock.
