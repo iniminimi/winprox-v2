@@ -32,7 +32,7 @@ it('vertaalt de hulp van het portaal naar het roemeens', function () {
 
     expect($help)->not->toBeNull()
         ->and($help['title'])->toBe('Ajutor — Portal Clock Point')
-        ->and($help['actions'][0]['label'])->toBe('Nume și pictogramă')
+        ->and(array_column($help['actions'], 'label'))->toContain('Asistent', 'Nume și pictogramă')
         ->and(\App\Support\PageHelp::for('checkmate.portal.visit')['title'])->toBe('Ajutor — Vizită la client (lucrător)')
         ->and(__('page-help.button_label'))->toBe('Ajutor pentru această pagină');
 });
@@ -44,7 +44,7 @@ it('vertaalt de hulp van het portaal naar het portugees', function () {
 
     expect($help)->not->toBeNull()
         ->and($help['title'])->toBe('Ajuda — Portal Clock Point')
-        ->and($help['actions'][0]['label'])->toBe('Nome e ícone')
+        ->and(array_column($help['actions'], 'label'))->toContain('Assistente', 'Nome e ícone')
         ->and(\App\Support\PageHelp::for('checkmate.portal.visit')['title'])->toBe('Ajuda — Visita ao cliente (trabalhador)')
         ->and(__('page-help.button_label'))->toBe('Ajuda desta página');
 });
@@ -56,7 +56,7 @@ it('vertaalt de hulp van het portaal naar het pools', function () {
 
     expect($help)->not->toBeNull()
         ->and($help['title'])->toBe('Pomoc — Portal Clock Point')
-        ->and($help['actions'][0]['label'])->toBe('Imię i ikona')
+        ->and(array_column($help['actions'], 'label'))->toContain('Asystent', 'Imię i ikona')
         ->and(\App\Support\PageHelp::for('checkmate.portal.visit')['title'])->toBe('Pomoc — Wizyta u klienta (pracownik)')
         ->and(__('page-help.button_label'))->toBe('Pomoc do tej strony');
 });
