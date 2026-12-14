@@ -165,13 +165,7 @@
                                                 'wp-roster-cell--'.$color => $color !== '' && $color !== 'none',
                                             ])
                                             @if ($pendingTitle !== '') title="{{ $pendingTitle }}" @endif
-                                        >
-                                            @if ($pendingHref && ($pending['request_id'] ?? 0))
-                                                <a class="wp-roster-print__pending-link" href="{{ $pendingHref }}">{{ $display !== '' ? $display : '·' }}</a>
-                                            @else
-                                                {{ $display }}
-                                            @endif
-                                        </td>
+                                        >{{-- Geen witruimte rond de inhoud: pre-line maakt van een regeleinde een lege regel. --}}@if ($pendingHref && ($pending['request_id'] ?? 0))<a class="wp-roster-print__pending-link" href="{{ $pendingHref }}">{{ $display !== '' ? $display : '·' }}</a>@else{{ $display }}@endif</td>
                                     @endforeach
                                 </tr>
                             @endif

@@ -152,6 +152,9 @@ it('toont multi-blok-dagen regel per blok, ook op de print', function () {
         ->get(route('time.schedule.print', ['week' => $week, 'view' => 'week']))
         ->assertOk()
         ->assertSee("D1\n1800-2000", false)
+        // Inhoud direct tegen de tags: anders zakt de tekst onderaan de cel (pre-line).
+        ->assertSee(">D1\n1800-2000</td>", false)
+        ->assertSee('size: A4 landscape', false)
         // Uren van type-codes staan in de print-legenda.
         ->assertSee('08:00–17:00', false);
 });
