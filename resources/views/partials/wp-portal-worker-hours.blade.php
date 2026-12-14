@@ -24,7 +24,7 @@
                     <strong>{{ $day->dateLabel }}</strong>
                     <span class="wp-pill wp-pill--{{ $day->isOpen ? 'progress' : 'done' }}">{{ __('time.status.'.($day->isOpen ? 'open' : 'closed')) }}</span>
                     @if ($day->viaDisplayPin)
-                        <span class="wp-pill">{{ __('time.portal.hours.pin_badge') }}</span>
+                        <span class="wp-pill wp-pill--progress">{{ __('time.portal.hours.pin_badge') }}</span>
                     @endif
                 </div>
                 <p>{{ $day->timesLine }}</p>

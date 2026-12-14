@@ -31,7 +31,7 @@
                 <span class="wp-muted wp-text-sm">{{ $attentionMessage }}</span>
             @endif
             @if ($shift->isManuallyClockedIn())
-                <span class="wp-pill">{{ __('time.manual_clock_in.badge') }}</span>
+                <span class="wp-pill wp-pill--progress">{{ __('time.manual_clock_in.badge') }}</span>
             @endif
             @if ($shift->usedClockDisplayPin())
                 @include('partials.wp-time-display-pin-pill')
