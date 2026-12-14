@@ -125,6 +125,10 @@
                 "title": "Vedi il turno",
                 "body": "Consulta e pianifica chi lavora quando."
             },
+            "overtime": {
+                "title": "Vedi straordinari",
+                "body": "Consulta quante ore di straordinario ha ogni esecutore."
+            },
             "overtime_correction": {
                 "title": "Correzione straordinari",
                 "body": "Azzera gli straordinari dopo il pagamento o inserisci il saldo iniziale."

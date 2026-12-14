@@ -27,6 +27,7 @@ class BuildDashboardIntentHubAction
         'manual_clock_in',
         'today_tasks',
         'roster',
+        'overtime',
         'overtime_correction',
         'workers',
         'add_device',
@@ -141,6 +142,19 @@ class BuildDashboardIntentHubAction
                 'title' => 'dashboard.intent.tiles.roster.title',
                 'body' => 'dashboard.intent.tiles.roster.body',
                 'href' => route('time.schedule.index'),
+            ];
+        }
+
+        if ($tenant->timeRosterEnabled()
+            && ! CheckmateMode::isActive($tenant)
+            && $user->can('viewAny', WorkShift::class)) {
+            $tiles[] = [
+                'key' => 'overtime',
+                'icon' => 'hourglass',
+                'tone' => 'present_now',
+                'title' => 'dashboard.intent.tiles.overtime.title',
+                'body' => 'dashboard.intent.tiles.overtime.body',
+                'href' => route('time.overtime.index'),
             ];
         }
 

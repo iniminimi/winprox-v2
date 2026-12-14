@@ -95,7 +95,7 @@ fouttype per uur (met het aantal herhalingen) en 10 per uur in totaal. Zie
 **Intent-hub (“Wat wil je doen?”)** — bovenaan, vóór de KPI’s:
 - Begroeting via dezelfde **`x-wp-page-head-title`** als de Dashboard-kop (zelfde lettergrootte/glass).
 - Snelkoppelingen als **`.wp-kpi`-tegels** (zelfde raster/icoon-eerst als de overzicht-KPI’s; geen aparte tegel-component):
-  - Volgorde (4 kolommen): **Nieuwe dagtaak** (favorieten) → **Nieuwe dagtaak** (planmodal) → **Locatie** → **Uitvoerder toevoegen** / **Wie werkt waar vandaag?** → **Welke taken vandaag?** → **Uurrooster** → **Overurencorrectie** → **Uitvoerders bekijken** (onder uitvoerder toevoegen)
+  - Volgorde (4 kolommen): **Nieuwe dagtaak** (favorieten) → **Nieuwe dagtaak** (planmodal) → **Locatie** → **Uitvoerder toevoegen** / **Wie werkt waar vandaag?** → **Welke taken vandaag?** → **Uurrooster** → **Overuren bekijken** → **Overurencorrectie** → **Uitvoerders bekijken** (onder uitvoerder toevoegen)
   - **Nieuwe dagtaak** (favorieten, oranje ster) → Inspectierondes gefilterd op favorieten (`favorite_rounds`)
   - **Nieuwe dagtaak** → Inspectierondes-planmodal (`round_create`)
   - **Locatie toevoegen** → Locaties + create-modal
@@ -105,6 +105,7 @@ fouttype per uur (met het aantal herhalingen) en 10 per uur in totaal. Zie
   - **Manueel inklokken** → venster op het dashboard om iemand in te klokken die zelf niet kon (admin of medewerker, Time aan; niet op Checkmate)
   - **Welke taken vandaag?** → Kalender dagweergave (taken van vandaag); alleen als kalender in het werkmenu aan staat (geen briefing-fallback)
   - **Uurrooster bekijken** → Time → Planning (alleen met Time-module; rooster-icoon, geen kalender)
+  - **Overuren bekijken** → Time → Overuren (wie uren mag bekijken, uurrooster aan; niet op Checkmate)
   - **Overurencorrectie** → Time → Overuren met de popup Overurencorrectie open (`?correction=1`; admin of medewerker, uurrooster aan; niet op Checkmate)
   - Volle titel/omschrijving op intent-tegels (geen ellipsis-afkorting); uitleg klein, titel normaal
   - Volgorde per gebruiker: een tik opent de tegel. Vasthouden tilt hem los (schaduw) en hij volgt de aanwijzer; een leeg vak toont waar hij neerkomt. Die volgorde blijft bewaard. Een nieuwe tegel komt achteraan tot u hem verplaatst. Zolang er nog niet verschoven is, staat vooraan een tijdelijke tegel met een handje in het icoonkader. Die tegel pulseert zacht, legt het uit en verdwijnt na de eerste keer. **Wat is er nieuw?** blijft de eerste tegel en schuift niet mee. Een vast kader **Weggezette kaders** blijft in het raster, ook leeg, altijd rechts in de laatste rij. Een snelkoppeling erop loslaten zet die weg voor die persoon. Een tik toont ze; vasthouden en loslaten op het raster zet er een terug. Het kader zelf, de hint en **Wat is er nieuw?** gaan er niet in.

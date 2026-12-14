@@ -125,6 +125,10 @@
                 "title": "Ver el horario",
                 "body": "Consulta y planifica quién trabaja cuándo."
             },
+            "overtime": {
+                "title": "Ver horas extra",
+                "body": "Consulta cuántas horas extra tiene cada ejecutor."
+            },
             "overtime_correction": {
                 "title": "Corrección de horas extra",
                 "body": "Ponga las horas extra a 0 tras el pago o introduzca el saldo inicial."

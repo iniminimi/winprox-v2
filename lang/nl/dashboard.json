@@ -125,6 +125,10 @@
                 "title": "Uurrooster bekijken",
                 "body": "Bekijk en plan wie wanneer werkt."
             },
+            "overtime": {
+                "title": "Overuren bekijken",
+                "body": "Zie per uitvoerder hoeveel overuren er openstaan."
+            },
             "overtime_correction": {
                 "title": "Overurencorrectie",
                 "body": "Zet overuren op 0 na uitbetaling of vul het beginsaldo in."

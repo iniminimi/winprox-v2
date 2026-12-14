@@ -125,6 +125,10 @@
                 "title": "View the roster",
                 "body": "See and plan who works when."
             },
+            "overtime": {
+                "title": "View overtime",
+                "body": "See how much overtime each worker has built up."
+            },
             "overtime_correction": {
                 "title": "Overtime correction",
                 "body": "Set overtime to 0 after payout or enter the opening balance."

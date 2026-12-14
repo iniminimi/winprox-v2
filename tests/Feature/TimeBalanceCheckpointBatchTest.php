@@ -238,3 +238,27 @@ it('toont de tegel Overurencorrectie niet zonder uurrooster', function () {
 
     expect(collect($hub->tiles)->pluck('key'))->not->toContain('overtime_correction');
 });
+
+it('toont de tegel Overuren bekijken op de startpagina en opent Overuren', function () {
+    [$tenant, , , $admin] = batchTenant();
+    $hub = app(BuildDashboardIntentHubAction::class)->handle($tenant, $admin);
+    $tile = collect($hub->tiles)->firstWhere('key', 'overtime');
+
+    expect($tile)->not->toBeNull()
+        ->and($tile['icon'])->toBe('hourglass')
+        ->and($tile['title'])->toBe('dashboard.intent.tiles.overtime.title')
+        ->and($tile['href'])->toBe(route('time.overtime.index'));
+
+    $this->actingAs($admin)
+        ->get($tile['href'])
+        ->assertOk();
+});
+
+it('toont de tegel Overuren bekijken niet zonder uurrooster', function () {
+    [$tenant, , , $admin] = batchTenant();
+    $tenant->forceFill(['has_time_module' => false])->save();
+
+    $hub = app(BuildDashboardIntentHubAction::class)->handle($tenant->fresh(), $admin);
+
+    expect(collect($hub->tiles)->pluck('key'))->not->toContain('overtime');
+});

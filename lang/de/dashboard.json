@@ -125,6 +125,10 @@
                 "title": "Dienstplan ansehen",
                 "body": "Sehen und planen, wer wann arbeitet."
             },
+            "overtime": {
+                "title": "Überstunden ansehen",
+                "body": "Sehen, wie viele Überstunden jede ausführende Person hat."
+            },
             "overtime_correction": {
                 "title": "Überstundenkorrektur",
                 "body": "Überstunden nach Auszahlung auf 0 setzen oder das Anfangssaldo eintragen."
