@@ -71,7 +71,9 @@
                             </td>
                             @foreach ($monthLabels as $month => $label)
                                 <td @class(['wp-overtime-table__negative' => $row['months'][$month] < 0])>
-                                    {{ \App\Support\Time\WorkDurationFormatter::signed($row['months'][$month]) }}
+                                    <button type="button" class="wp-overtime-table__month" wire:click="openDays({{ $row['id'] }}, {{ $month }})" title="{{ __('time.overtime.days.open') }}">
+                                        {{ \App\Support\Time\WorkDurationFormatter::signed($row['months'][$month]) }}
+                                    </button>
                                 </td>
                             @endforeach
                         </tr>
@@ -79,6 +81,71 @@
                 </tbody>
             </table>
         </div>
+    @endif
+
+
+    @if ($dayWorker && $dayOverview)
+        <x-wp-modal closeMethod="closeDays">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
+                <div class="wp-modal-head">
+                    <h2 class="wp-h2">{{ __('time.overtime.days.title', ['name' => $dayWorker->displayName(), 'month' => $dayMonthLabel]) }}</h2>
+                    <x-wp-modal-close wire:click="closeDays" />
+                </div>
+                <p class="wp-muted">{{ __('time.overtime.days.help') }}</p>
+
+                <div class="wp-overtime-table-wrap">
+                    <table class="wp-overtime-table">
+                        <thead>
+                            <tr>
+                                <th>{{ __('time.overtime.days.date') }}</th>
+                                <th>{{ __('time.overtime.days.worked') }}</th>
+                                <th>{{ __('time.overtime.days.planned') }}</th>
+                                <th>{{ __('time.overtime.days.recup') }}</th>
+                                <th>{{ __('time.overtime.days.net') }}</th>
+                                <th>{{ __('time.overtime.days.balance') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    @if ($dayOverview['checkpoint'])
+                                        {{ __('time.overtime.days.checkpoint', ['date' => $dayOverview['checkpoint']->effective_date->format('d-m'), 'reason' => __('time.balance.reasons.'.$dayOverview['checkpoint']->reason->value)]) }}
+                                    @else
+                                        {{ __('time.overtime.days.start') }}
+                                    @endif
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $dayOverview['start'] < 0])>
+                                    {{ \App\Support\Time\WorkDurationFormatter::signed($dayOverview['start']) }}
+                                </td>
+                            </tr>
+                            @forelse ($dayOverview['days'] as $day)
+                                <tr wire:key="overtime-day-{{ $day['date'] }}">
+                                    <td>
+                                        {{ \Carbon\Carbon::parse($day['date'])->locale(app()->getLocale())->translatedFormat('D d-m') }}
+                                        @if ($day['future'])
+                                            <span class="wp-overtime-table__since">{{ __('time.overtime.days.future') }}</span>
+                                        @endif
+                                    </td>
+                                    <td>{{ $day['worked'] !== 0 ? \App\Support\Time\WorkDurationFormatter::signed($day['worked']) : '' }}</td>
+                                    <td>{{ $day['planned'] !== 0 ? \App\Support\Time\WorkDurationFormatter::signed($day['planned']) : '' }}</td>
+                                    <td>{{ $day['recup'] !== 0 ? \App\Support\Time\WorkDurationFormatter::signed($day['recup']) : '' }}</td>
+                                    <td @class(['wp-overtime-table__negative' => $day['net'] < 0])>{{ \App\Support\Time\WorkDurationFormatter::signed($day['net']) }}</td>
+                                    <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $day['balance'] < 0])>{{ \App\Support\Time\WorkDurationFormatter::signed($day['balance']) }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6">{{ __('time.overtime.days.empty') }}</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </x-wp-modal>
     @endif
 
     {{-- Popup ijkpunten per locatie; de knop staat in de Time-balk. Buiten de filterbalk: de filterstijlen mogen de velden van de popup niet raken. --}}

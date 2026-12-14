@@ -27,7 +27,22 @@
         "total": "Total",
         "carry": "Début",
         "carry_help": "Solde au début de :year, ou le point de référence de cette année.",
-        "since": "à partir du :date"
+        "since": "à partir du :date",
+        "days": {
+            "open": "Aperçu par jour",
+            "title": ":name — :month",
+            "help": "Par jour : travaillé (pointé), planifié (planning publié) et récup. La récup déjà au planning ou en demande ouverte compte tout de suite, même si le jour est encore à venir.",
+            "date": "Jour",
+            "worked": "Travaillé",
+            "planned": "Planifié",
+            "recup": "Récup",
+            "net": "Différence",
+            "balance": "Solde",
+            "start": "Solde au début du mois",
+            "checkpoint": "Point de référence :date (:reason)",
+            "future": "à venir",
+            "empty": "Pas d’heures ni de récup ce mois-ci."
+        }
     },
     "balance": {
         "reason": "Motif",

@@ -306,3 +306,52 @@ it('toont onder Begin vanaf welke dag geteld wordt', function () {
         ->assertSeeHtml('wp-overtime-table__since')
         ->assertSee(__('time.overtime.since', ['date' => '14-12']));
 });
+
+it('toont per dag gewerkt, gepland, recup en het lopende saldo, ook recup die nog moet komen', function () {
+    [$tenant, $clockPoint, $worker, $admin] = checkpointTenant('2026-12-14 18:00:00');
+    checkpointSave($tenant, $worker, '2026-12-14', BalanceCheckpointReason::Start, 60);
+    checkpointPlanned($tenant, $worker, '2026-12-14');
+    checkpointWorked($tenant, $worker, $clockPoint, '2026-12-14 07:55:00', '2026-12-14 17:00:00');
+    foreach (['2026-12-16', '2026-12-17'] as $date) {
+        PlannedShift::factory()->create([
+            'tenant_id' => $tenant->id,
+            'worker_id' => $worker->id,
+            'work_date' => $date,
+            'kind' => ShiftTypeKind::Recup,
+            'start_time' => null,
+            'end_time' => null,
+            'status' => PlannedShiftStatus::Published,
+        ]);
+    }
+
+    $days = app(WorkerRecupBalanceAction::class)->days($tenant, $worker, 12);
+
+    expect($days['start'])->toBe(60)
+        ->and($days['checkpoint']?->effective_date->toDateString())->toBe('2026-12-14')
+        ->and(collect($days['days'])->pluck('date')->all())->toBe(['2026-12-14', '2026-12-16', '2026-12-17'])
+        ->and($days['days'][0])->toMatchArray(['worked' => 545, 'planned' => -480, 'recup' => 0, 'net' => 65, 'balance' => 125, 'future' => false])
+        ->and($days['days'][1])->toMatchArray(['recup' => -456, 'balance' => -331, 'future' => true])
+        ->and($days['end'])->toBe(-787)
+        ->and($days['end'])->toBe(app(WorkerRecupBalanceAction::class)->handle($tenant, $worker));
+
+    Livewire::actingAs($admin)
+        ->test(OvertimeIndex::class)
+        ->call('openDays', $worker->id, 12)
+        ->assertSee(__('time.overtime.days.recup'))
+        ->assertSee(__('time.overtime.days.future'))
+        ->assertSee(WorkDurationFormatter::signed(-787))
+        ->call('closeDays')
+        ->assertSet('dayWorkerId', null);
+
+    $token = $admin->createToken('days', ['time:read'])->plainTextToken;
+    $this->withToken($token)
+        ->getJson("/api/v1/time/workers/{$worker->id}/overtime-days?month=12")
+        ->assertOk()
+        ->assertJsonPath('data.start_minutes', 60)
+        ->assertJsonPath('data.days.1.recup_minutes', -456)
+        ->assertJsonPath('data.days.1.future', true)
+        ->assertJsonPath('data.end_minutes', -787);
+    $this->withToken($token)
+        ->getJson("/api/v1/time/workers/{$worker->id}/overtime-days?month=13")
+        ->assertUnprocessable();
+});

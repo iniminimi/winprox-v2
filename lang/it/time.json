@@ -27,7 +27,22 @@
         "total": "Totale",
         "carry": "Inizio",
         "carry_help": "Saldo all'inizio del :year, o il punto di riferimento di quest'anno.",
-        "since": "dal :date"
+        "since": "dal :date",
+        "days": {
+            "open": "Riepilogo per giorno",
+            "title": ":name — :month",
+            "help": "Per giorno: lavorato (timbrato), pianificato (turni pubblicati) e recupero. Il recupero già nei turni o in una richiesta aperta conta subito, anche se il giorno deve ancora arrivare.",
+            "date": "Giorno",
+            "worked": "Lavorato",
+            "planned": "Pianificato",
+            "recup": "Recupero",
+            "net": "Differenza",
+            "balance": "Saldo",
+            "start": "Saldo all’inizio del mese",
+            "checkpoint": "Punto di riferimento :date (:reason)",
+            "future": "ancora da venire",
+            "empty": "Nessuna ora o recupero in questo mese."
+        }
     },
     "balance": {
         "reason": "Motivo",

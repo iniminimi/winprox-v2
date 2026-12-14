@@ -182,6 +182,10 @@ Route::prefix('v1')->group(function () {
             ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
             ->whereNumber('worker')
             ->name('api.v1.time.workers.balance-checkpoints.index');
+        Route::get('time/workers/{worker}/overtime-days', [WorkerBalanceCheckpointController::class, 'days'])
+            ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
+            ->whereNumber('worker')
+            ->name('api.v1.time.workers.overtime-days');
         Route::get('time/shift-types', [TimeScheduleController::class, 'types'])
             ->middleware([CheckTokenAbilities::class.':time:read', 'time.roster'])
             ->name('api.v1.time.shift-types.index');

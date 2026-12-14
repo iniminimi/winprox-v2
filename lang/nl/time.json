@@ -27,7 +27,22 @@
         "total": "Totaal",
         "carry": "Begin",
         "carry_help": "Saldo bij de start van :year, of het ijkpunt van dit jaar.",
-        "since": "vanaf :date"
+        "since": "vanaf :date",
+        "days": {
+            "open": "Overzicht per dag",
+            "title": ":name — :month",
+            "help": "Per dag: gewerkt (geklokt), gepland (gepubliceerd rooster) en recup. Recup die al op het rooster staat of als aanvraag openstaat, telt meteen mee, ook als de dag nog moet komen.",
+            "date": "Dag",
+            "worked": "Gewerkt",
+            "planned": "Gepland",
+            "recup": "Recup",
+            "net": "Verschil",
+            "balance": "Saldo",
+            "start": "Saldo bij de start van de maand",
+            "checkpoint": "Ijkpunt :date (:reason)",
+            "future": "nog te komen",
+            "empty": "Geen uren of recup in deze maand."
+        }
     },
     "balance": {
         "reason": "Reden",

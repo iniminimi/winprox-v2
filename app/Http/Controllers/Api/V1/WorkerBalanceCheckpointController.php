@@ -14,9 +14,11 @@ use App\Enums\BalanceCheckpointReason;
 use App\Events\Time\BalanceCheckpointPayload;
 use App\Http\Requests\Time\SaveBalanceCheckpointBatchRequest;
 use App\Http\Requests\Time\SaveBalanceCheckpointRequest;
+use App\Http\Requests\Time\ShowOvertimeDaysRequest;
 use App\Models\Tenant;
 use App\Models\Worker;
 use App\Models\WorkerBalanceCheckpoint;
+use App\Models\WorkShift;
 use App\Support\Tenancy;
 use Illuminate\Http\JsonResponse;
 
@@ -39,6 +41,33 @@ class WorkerBalanceCheckpointController extends Controller
                 ->map(fn (WorkerBalanceCheckpoint $checkpoint) => BalanceCheckpointPayload::from($checkpoint))
                 ->values()
                 ->all(),
+        ]);
+    }
+
+    /**
+     * Opbouw per dag van één maand van dit jaar: gewerkt, gepland, recup en lopend saldo.
+     */
+    public function days(ShowOvertimeDaysRequest $request, Worker $worker, WorkerRecupBalanceAction $balance): JsonResponse
+    {
+        $this->authorize('viewAny', WorkShift::class);
+        $this->authorize('view', $worker);
+        $month = (int) $request->validated()['month'];
+
+        $overview = $balance->days(Tenant::query()->findOrFail(Tenancy::id()), $worker, $month);
+
+        return $this->success([
+            'start_minutes' => $overview['start'],
+            'checkpoint' => $overview['checkpoint'] !== null ? BalanceCheckpointPayload::from($overview['checkpoint']) : null,
+            'days' => array_map(fn (array $day) => [
+                'date' => $day['date'],
+                'worked_minutes' => $day['worked'],
+                'planned_minutes' => $day['planned'],
+                'recup_minutes' => $day['recup'],
+                'net_minutes' => $day['net'],
+                'balance_minutes' => $day['balance'],
+                'future' => $day['future'],
+            ], $overview['days']),
+            'end_minutes' => $overview['end'],
         ]);
     }
 

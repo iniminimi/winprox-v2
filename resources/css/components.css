@@ -7444,6 +7444,20 @@ button.wp-time-shift-card__name--link:hover {
     color: var(--wp-danger);
 }
 
+.wp-overtime-table__month {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.wp-overtime-table__month:hover,
+.wp-overtime-table__month:focus-visible {
+    text-decoration: underline;
+}
+
 .wp-overtime-table__since {
     display: block;
     font-size: 0.75rem;

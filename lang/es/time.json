@@ -27,7 +27,22 @@
         "total": "Total",
         "carry": "Inicio",
         "carry_help": "Saldo al comienzo de :year, o el punto de control de este año.",
-        "since": "desde :date"
+        "since": "desde :date",
+        "days": {
+            "open": "Resumen por día",
+            "title": ":name — :month",
+            "help": "Por día: trabajado (fichado), planificado (cuadrante publicado) y compensación. La compensación ya en el cuadrante o en una solicitud abierta cuenta enseguida, aunque el día aún no haya llegado.",
+            "date": "Día",
+            "worked": "Trabajado",
+            "planned": "Planificado",
+            "recup": "Compensación",
+            "net": "Diferencia",
+            "balance": "Saldo",
+            "start": "Saldo al inicio del mes",
+            "checkpoint": "Punto de control :date (:reason)",
+            "future": "por venir",
+            "empty": "Sin horas ni compensación este mes."
+        }
     },
     "balance": {
         "reason": "Motivo",

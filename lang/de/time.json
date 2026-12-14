@@ -27,7 +27,22 @@
         "total": "Summe",
         "carry": "Anfang",
         "carry_help": "Saldo zu Beginn von :year oder der Stichtag dieses Jahres.",
-        "since": "ab :date"
+        "since": "ab :date",
+        "days": {
+            "open": "Übersicht pro Tag",
+            "title": ":name — :month",
+            "help": "Pro Tag: gearbeitet (gestempelt), geplant (veröffentlichter Dienstplan) und Ausgleich. Ausgleich, der schon im Plan steht oder als Antrag offen ist, zählt sofort, auch wenn der Tag noch kommt.",
+            "date": "Tag",
+            "worked": "Gearbeitet",
+            "planned": "Geplant",
+            "recup": "Ausgleich",
+            "net": "Differenz",
+            "balance": "Saldo",
+            "start": "Saldo zu Monatsbeginn",
+            "checkpoint": "Stichtag :date (:reason)",
+            "future": "noch offen",
+            "empty": "Keine Stunden oder Ausgleich in diesem Monat."
+        }
     },
     "balance": {
         "reason": "Grund",

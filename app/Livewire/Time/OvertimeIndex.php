@@ -3,6 +3,7 @@
 namespace App\Livewire\Time;
 
 use App\Actions\Time\WorkerRecupBalanceAction;
+use App\Http\Requests\Time\ShowOvertimeDaysRequest;
 use App\Livewire\Concerns\ProvidesTimeNavAlarmCount;
 use App\Models\ClockPoint;
 use App\Models\InternalTeam;
@@ -15,6 +16,7 @@ use App\Support\Time\TimeModuleAccess;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Validator;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
@@ -34,6 +36,11 @@ class OvertimeIndex extends Component
     #[Url(as: 'clock_point')]
     public ?int $clockPointFilter = null;
 
+    /** Overzicht per dag: uitvoerder en maand (1–12) van het open venster. */
+    public ?int $dayWorkerId = null;
+
+    public ?int $dayMonth = null;
+
     public function boot(): void
     {
         abort_unless(TimeModuleAccess::rosterEnabledForTenantId((int) Tenancy::id()), 403);
@@ -50,6 +57,20 @@ class OvertimeIndex extends Component
     /** Na ijkpunten per locatie: saldi opnieuw tonen. */
     #[On('balance-batch-saved')]
     public function refreshBalances(): void {}
+
+    public function openDays(int $workerId, int $month): void
+    {
+        Validator::make(['month' => $month], ShowOvertimeDaysRequest::rulesFor())->validate();
+        $this->visibleWorker($workerId);
+        $this->dayWorkerId = $workerId;
+        $this->dayMonth = $month;
+    }
+
+    public function closeDays(): void
+    {
+        $this->dayWorkerId = null;
+        $this->dayMonth = null;
+    }
 
     public function render(WorkerRecupBalanceAction $overtime)
     {
@@ -107,8 +128,22 @@ class OvertimeIndex extends Component
                 ->translatedFormat('M');
         }
 
+        $dayWorker = null;
+        $dayOverview = null;
+        if ($this->dayWorkerId !== null && $this->dayMonth !== null && $tenant instanceof Tenant) {
+            $dayWorker = $this->visibleWorker($this->dayWorkerId);
+            $dayOverview = $overtime->days($tenant, $dayWorker, $this->dayMonth);
+        }
+
         return view('livewire.time.overtime-index', [
             'rows' => $rows,
+            'dayWorker' => $dayWorker,
+            'dayOverview' => $dayOverview,
+            'dayMonthLabel' => $this->dayMonth !== null
+                ? Carbon::parse(sprintf('%04d-%02d-01', (int) now()->year, $this->dayMonth))
+                    ->locale(app()->getLocale())
+                    ->translatedFormat('F Y')
+                : null,
             'year' => $year,
             'monthLabels' => $monthLabels,
             'teams' => $tenant instanceof Tenant
@@ -154,5 +189,15 @@ class OvertimeIndex extends Component
             ->orderBy('last_name')
             ->orderBy('first_name')
             ->get();
+    }
+
+    private function visibleWorker(int $workerId): Worker
+    {
+        $viewer = auth()->user();
+
+        return Worker::query()
+            ->where('tenant_id', (int) Tenancy::id())
+            ->when($viewer instanceof User, fn ($query) => $query->visibleTo($viewer))
+            ->findOrFail($workerId);
     }
 }

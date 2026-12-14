@@ -27,7 +27,22 @@
         "total": "Total",
         "carry": "Opening",
         "carry_help": "Balance at the start of :year, or this year's checkpoint.",
-        "since": "from :date"
+        "since": "from :date",
+        "days": {
+            "open": "Overview per day",
+            "title": ":name — :month",
+            "help": "Per day: worked (clocked), planned (published roster) and time off in lieu. Time off already on the roster or in an open request counts at once, even if the day is still to come.",
+            "date": "Day",
+            "worked": "Worked",
+            "planned": "Planned",
+            "recup": "Time off in lieu",
+            "net": "Difference",
+            "balance": "Balance",
+            "start": "Balance at the start of the month",
+            "checkpoint": "Checkpoint :date (:reason)",
+            "future": "still to come",
+            "empty": "No hours or time off in this month."
+        }
     },
     "balance": {
         "reason": "Reason",

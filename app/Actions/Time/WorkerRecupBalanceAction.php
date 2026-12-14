@@ -70,6 +70,69 @@ class WorkerRecupBalanceAction
     }
 
     /**
+     * Opbouw per dag van één maand van het peiljaar (voor het overzicht per dag bij Overuren).
+     * `start` = saldo vóór de eerste dag van de maand (of het ijkpunt als dat in deze maand
+     * valt); per dag gewerkt (+), gepland (−), recup (−), netto en het lopende saldo.
+     * Recup na vandaag staat er al in (`future`), zoals in het saldo zelf.
+     *
+     * @return array{start: int, checkpoint: ?WorkerBalanceCheckpoint, days: list<array{date: string, worked: int, planned: int, recup: int, net: int, balance: int, future: bool}>, end: int}
+     */
+    public function days(Tenant $tenant, Worker $worker, int $month, ?CarbonImmutable $today = null): array
+    {
+        if ((int) $worker->tenant_id !== (int) $tenant->id) {
+            throw new InvalidArgumentException('worker_tenant_mismatch');
+        }
+        if ($month < 1 || $month > 12) {
+            throw new InvalidArgumentException('month_out_of_range');
+        }
+
+        $parts = null;
+        $workerId = (int) $worker->id;
+        $timezone = (string) config('app.timezone');
+        $todayDate = ($today ?? CarbonImmutable::now($timezone))->timezone($timezone)->toDateString();
+        $row = $this->compute($tenant, [$workerId], $today, null, $parts)[$workerId];
+
+        $start = $row['carry'];
+        for ($previous = 1; $previous < $month; $previous++) {
+            $start += $row['months'][$previous];
+        }
+
+        $prefix = sprintf('%s-%02d-', substr($todayDate, 0, 4), $month);
+        $byDay = array_filter(
+            $parts[$workerId] ?? [],
+            fn (string $date) => str_starts_with($date, $prefix),
+            ARRAY_FILTER_USE_KEY,
+        );
+        ksort($byDay);
+
+        $balance = $start;
+        $days = [];
+        foreach ($byDay as $date => $day) {
+            $net = $day['worked'] + $day['planned'] + $day['recup'];
+            $balance += $net;
+            $days[] = [
+                'date' => $date,
+                'worked' => $day['worked'],
+                'planned' => $day['planned'],
+                'recup' => $day['recup'],
+                'net' => $net,
+                'balance' => $balance,
+                'future' => $date > $todayDate,
+            ];
+        }
+
+        $checkpoint = $row['checkpoint'];
+        $inMonth = $checkpoint !== null && str_starts_with($checkpoint->effective_date->toDateString(), $prefix);
+
+        return [
+            'start' => $start,
+            'checkpoint' => $inMonth ? $checkpoint : null,
+            'days' => $days,
+            'end' => $balance,
+        ];
+    }
+
+    /**
      * Berekend saldo aan het einde van de dag vóór `$date`, met alleen de
      * ijkpunten vóór die dag. Dat onthoudt een nieuw ijkpunt als `calculated_minutes`.
      */
@@ -102,9 +165,10 @@ class WorkerRecupBalanceAction
 
     /**
      * @param  list<int>  $workerIds
+     * @param  array<int, array<string, array{worked: int, planned: int, recup: int}>>|null  $parts  per dag: gewerkt (+), gepland (−), recup (−)
      * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint}>
      */
-    private function compute(Tenant $tenant, array $workerIds, ?CarbonImmutable $today, ?string $checkpointsBefore): array
+    private function compute(Tenant $tenant, array $workerIds, ?CarbonImmutable $today, ?string $checkpointsBefore, ?array &$parts = null): array
     {
         TimeModuleAccess::assertEnabledForTenantId((int) $tenant->id);
 
@@ -124,7 +188,7 @@ class WorkerRecupBalanceAction
             $floors[$workerId] = $checkpoint->effective_date->toDateString();
         }
 
-        $byDate = $this->minutesByDate($tenant, $workerIds, $today, $floors);
+        $byDate = $this->minutesByDate($tenant, $workerIds, $today, $floors, $parts);
 
         $result = [];
         foreach ($workerIds as $workerId) {
@@ -184,9 +248,10 @@ class WorkerRecupBalanceAction
      *
      * @param  list<int>  $workerIds
      * @param  array<int, string>  $floors
+     * @param  array<int, array<string, array{worked: int, planned: int, recup: int}>>|null  $parts
      * @return array<int, array<string, int>>
      */
-    private function minutesByDate(Tenant $tenant, array $workerIds, CarbonImmutable $today, array $floors): array
+    private function minutesByDate(Tenant $tenant, array $workerIds, CarbonImmutable $today, array $floors, ?array &$parts = null): array
     {
         $timezone = (string) config('app.timezone');
         $tomorrow = $today->addDay();
@@ -196,11 +261,14 @@ class WorkerRecupBalanceAction
         $lowest = count($floors) === count($workerIds) && $floors !== [] ? min($floors) : null;
 
         $byDate = [];
-        $add = function (int $workerId, string $date, int $minutes) use (&$byDate, $floors): void {
+        $parts = [];
+        $add = function (int $workerId, string $date, int $minutes, string $part) use (&$byDate, &$parts, $floors): void {
             if (isset($floors[$workerId]) && $date < $floors[$workerId]) {
                 return;
             }
             $byDate[$workerId][$date] = ($byDate[$workerId][$date] ?? 0) + $minutes;
+            $parts[$workerId][$date] ??= ['worked' => 0, 'planned' => 0, 'recup' => 0];
+            $parts[$workerId][$date][$part] += $minutes;
         };
 
         $contracts = Worker::query()
@@ -237,7 +305,7 @@ class WorkerRecupBalanceAction
                 }
                 $minutes = $this->exactMinutes($shift->start_time, $shift->end_time, (int) $shift->break_minutes);
                 if ($minutes !== null) {
-                    $add($workerId, $date, -$minutes);
+                    $add($workerId, $date, -$minutes, 'planned');
                 }
 
                 continue;
@@ -265,7 +333,7 @@ class WorkerRecupBalanceAction
             $contract = $contracts->has($workerId) ? $contracts[$workerId] : null;
             $contract = $contract === null ? null : (int) $contract;
             foreach (array_keys($dates) as $date) {
-                $add($workerId, $date, -$this->dayMinutes->handle($pattern, $contract, $date));
+                $add($workerId, $date, -$this->dayMinutes->handle($pattern, $contract, $date), 'recup');
             }
         }
         foreach ($timedRecup as $workerId => $dates) {
@@ -273,7 +341,7 @@ class WorkerRecupBalanceAction
                 if (isset($fullRecup[$workerId][$date])) {
                     continue;
                 }
-                $add($workerId, $date, -$minutes);
+                $add($workerId, $date, -$minutes, 'recup');
             }
         }
 
@@ -305,7 +373,7 @@ class WorkerRecupBalanceAction
                 if (isset($fullRecup[$workerId][$date]) || isset($timedRecup[$workerId][$date])) {
                     continue;
                 }
-                $add($workerId, $date, -$this->dayMinutes->handle($pattern, $contract, $date));
+                $add($workerId, $date, -$this->dayMinutes->handle($pattern, $contract, $date), 'recup');
             }
         }
 
@@ -326,6 +394,7 @@ class WorkerRecupBalanceAction
                 (int) $shift->worker_id,
                 $shift->clock_in_at->timezone($timezone)->toDateString(),
                 $shift->netWorkMinutes(),
+                'worked',
             );
         }
 
