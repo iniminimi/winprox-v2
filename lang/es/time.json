@@ -1028,6 +1028,9 @@
             "deactivate": "Desactivar",
             "activate": "Activar",
             "saved": "Tipo guardado.",
+            "planned_hours_notice": ":code ya figura en :days en el horario (:range, :workers). Esos turnos conservan sus horas actuales :hours. Ajústelos con Editar día y vuelva a publicar después.",
+            "planned_days": "{1} :count día|[2,*] :count días",
+            "planned_workers": "{1} :count operario|[2,*] :count operarios",
             "org_confirm_title": "Toda la organización",
             "org_confirm_body": "Esto afecta a toda la organización, todos los departamentos.",
             "org_confirm_submit": "Confirmar",
@@ -1077,7 +1080,7 @@
             "deviation": "Fichado fuera de la franja prevista",
             "unplanned": "Fichado sin plan (o durante una ausencia)",
             "ok": "Coincide con lo planificado",
-            "open_hours": "Haga clic en el punto de arriba a la derecha para ver las horas.",
+            "open_hours": "Haga clic arriba a la derecha para ver las horas.",
             "gap": "Tiempo fichado entre bloques planificados"
         },
         "nav_prev": "Anterior",

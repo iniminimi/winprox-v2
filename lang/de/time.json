@@ -1028,6 +1028,9 @@
             "deactivate": "Deaktivieren",
             "activate": "Aktivieren",
             "saved": "Schichttyp gespeichert.",
+            "planned_hours_notice": ":code steht bereits an :days im Dienstplan (:range, :workers). Diese Dienste behalten ihre aktuellen Zeiten :hours. Passen Sie sie über Tag bearbeiten an und veröffentlichen Sie danach erneut.",
+            "planned_days": "{1} :count Tag|[2,*] :count Tagen",
+            "planned_workers": "{1} :count Mitarbeiter|[2,*] :count Mitarbeiter",
             "org_confirm_title": "Gesamte Organisation",
             "org_confirm_body": "Das gilt für die gesamte Organisation, alle Abteilungen.",
             "org_confirm_submit": "Bestätigen",
@@ -1077,7 +1080,7 @@
             "deviation": "Außerhalb des geplanten Fensters gestempelt",
             "unplanned": "Gestempelt ohne Plan (oder während Abwesenheit)",
             "ok": "Stimmt mit der Planung überein",
-            "open_hours": "Klicken Sie oben rechts auf den Punkt, um die Stunden anzuzeigen.",
+            "open_hours": "Klicken Sie oben rechts, um die Stunden anzuzeigen.",
             "gap": "Gestampelte Zeit zwischen geplanten Blöcken"
         },
         "nav_prev": "Zurück",

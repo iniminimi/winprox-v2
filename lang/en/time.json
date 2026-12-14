@@ -1028,6 +1028,9 @@
             "deactivate": "Deactivate",
             "activate": "Activate",
             "saved": "Shift type saved.",
+            "planned_hours_notice": ":code is already on :days in the roster (:range, :workers). Those shifts keep their current hours :hours. Adjust them via Edit day and publish again afterwards.",
+            "planned_days": "{1} :count day|[2,*] :count days",
+            "planned_workers": "{1} :count worker|[2,*] :count workers",
             "org_confirm_title": "Whole organisation",
             "org_confirm_body": "This applies to the whole organisation, all departments.",
             "org_confirm_submit": "Confirm",
@@ -1077,7 +1080,7 @@
             "deviation": "Clocked outside the planned window",
             "unplanned": "Clocked with no plan (or during absence)",
             "ok": "Matches the plan",
-            "open_hours": "Click the dot in the top right to view the hours.",
+            "open_hours": "Click in the top right to view the hours.",
             "gap": "Clocked time between planned blocks"
         },
         "nav_prev": "Previous",

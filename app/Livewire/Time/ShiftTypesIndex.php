@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Time;
 
+use App\Actions\Time\CountPlannedShiftsForShiftTypeAction;
 use App\Actions\Time\ListPayrollCodesAction;
 use App\Actions\Time\ListShiftTypesAction;
 use App\Actions\Time\SaveShiftTypeAction;
@@ -19,6 +20,7 @@ use App\Models\Tenant;
 use App\Support\Tenancy;
 use App\Support\Time\TimeModuleAccess;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
@@ -253,6 +255,9 @@ class ShiftTypesIndex extends Component
             return;
         }
 
+        // Vóór het bewaren: daarna heeft het type al de nieuwe uren.
+        $plannedNotice = $this->plannedHoursNotice();
+
         try {
             if ($this->editingTypeId) {
                 $type = ShiftType::query()->findOrFail($this->editingTypeId);
@@ -286,6 +291,55 @@ class ShiftTypesIndex extends Component
         session()->flash('time_flash', ($shared ?? false)
             ? __('time.schedule.types.shared', ['code' => $saved->code])
             : __('time.schedule.types.saved'));
+        if ($plannedNotice !== null) {
+            session()->flash('time_warning', $plannedNotice);
+        }
+    }
+
+    /**
+     * Wijzigt dit venster de uren of pauze van een bestaand werktype dat al
+     * in het uurrooster staat (vanaf vandaag), dan zegt deze melding op
+     * hoeveel dagen. Die diensten houden hun uren: niets past zich vanzelf aan.
+     */
+    private function plannedHoursNotice(): ?string
+    {
+        if ($this->editingTypeId === null || $this->typeKind !== ShiftTypeKind::Work->value) {
+            return null;
+        }
+
+        $type = ShiftType::query()->find($this->editingTypeId);
+        if ($type === null || $type->kind !== ShiftTypeKind::Work || $type->start_time === null || $type->end_time === null) {
+            return null;
+        }
+
+        $oldStart = ShiftType::formatTime($type->start_time);
+        $oldEnd = ShiftType::formatTime($type->end_time);
+        $unchanged = $this->clock($this->typeStart) === $oldStart
+            && $this->clock($this->typeEnd) === $oldEnd
+            && (int) $this->typeBreak === (int) $type->break_minutes;
+        if ($unchanged) {
+            return null;
+        }
+
+        $count = app(CountPlannedShiftsForShiftTypeAction::class)->handle(
+            (int) Tenancy::id(),
+            (int) $type->id,
+            $this->actorLocationIds(),
+        );
+        if ($count['days'] === 0 || $count['first'] === null || $count['last'] === null) {
+            return null;
+        }
+
+        $first = Carbon::parse($count['first'])->format('d/m');
+        $last = Carbon::parse($count['last'])->format('d/m');
+
+        return __('time.schedule.types.planned_hours_notice', [
+            'code' => $type->code,
+            'days' => trans_choice('time.schedule.types.planned_days', $count['days'], ['count' => $count['days']]),
+            'range' => $first === $last ? $first : $first.'–'.$last,
+            'workers' => trans_choice('time.schedule.types.planned_workers', $count['workers'], ['count' => $count['workers']]),
+            'hours' => $oldStart.'–'.$oldEnd,
+        ]);
     }
 
     /**
@@ -359,6 +413,7 @@ class ShiftTypesIndex extends Component
             'colors' => ShiftTypeColor::cases(),
             'kinds' => ShiftTypeKind::cases(),
             'alarmCount' => $this->timeNavAlarmCount(),
+            'plannedHoursNotice' => $this->showModal || $this->showOrgConfirm ? $this->plannedHoursNotice() : null,
             'payrollCodes' => $this->showModal && ShiftTypeKind::tryFrom($this->typeKind) !== null
                 ? $listPayrollCodes->handle(
                     (int) Tenancy::id(),

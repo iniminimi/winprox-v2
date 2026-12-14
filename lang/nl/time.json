@@ -1028,6 +1028,9 @@
             "deactivate": "Deactiveren",
             "activate": "Activeren",
             "saved": "Shifttype opgeslagen.",
+            "planned_hours_notice": ":code staat al op :days in het uurrooster (:range, :workers). Die diensten houden hun huidige uren :hours. Pas ze aan via Dag bewerken en publiceer daarna opnieuw.",
+            "planned_days": "{1} :count dag|[2,*] :count dagen",
+            "planned_workers": "{1} :count uitvoerder|[2,*] :count uitvoerders",
             "org_confirm_title": "Hele organisatie",
             "org_confirm_body": "Dit heeft betrekking op de hele organisatie, alle afdelingen.",
             "org_confirm_submit": "Bevestigen",
@@ -1077,7 +1080,7 @@
             "deviation": "Geklokt buiten het geplande venster",
             "unplanned": "Geklokt zonder (of tijdens) afwezigheid",
             "ok": "Komt overeen met de planning",
-            "open_hours": "Klik op het bolletje rechtsboven om de uren te bekijken.",
+            "open_hours": "Klik rechtsboven om de uren te bekijken.",
             "gap": "Geklokte tijd tussen geplande blokken"
         },
         "nav_prev": "Vorige",

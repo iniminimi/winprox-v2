@@ -1028,6 +1028,9 @@
             "deactivate": "Désactiver",
             "activate": "Activer",
             "saved": "Type enregistré.",
+            "planned_hours_notice": ":code figure déjà sur :days dans le planning (:range, :workers). Ces services gardent leurs heures actuelles :hours. Ajustez-les via Modifier le jour, puis publiez à nouveau.",
+            "planned_days": "{1} :count jour|[2,*] :count jours",
+            "planned_workers": "{1} :count exécutant|[2,*] :count exécutants",
             "org_confirm_title": "Toute l'organisation",
             "org_confirm_body": "Cela concerne toute l'organisation, tous les départements.",
             "org_confirm_submit": "Confirmer",
@@ -1077,7 +1080,7 @@
             "deviation": "Pointé hors de la plage prévue",
             "unplanned": "Pointé sans planning (ou pendant une absence)",
             "ok": "Correspond au planning",
-            "open_hours": "Cliquez sur le point en haut à droite pour voir les heures.",
+            "open_hours": "Cliquez en haut à droite pour voir les heures.",
             "gap": "Temps pointé entre les blocs planifiés"
         },
         "nav_prev": "Précédent",

@@ -56,6 +56,9 @@
     @if (session('time_flash'))
         <div class="wp-flash wp-flash--success">{{ session('time_flash') }}</div>
     @endif
+    @if (session('time_warning'))
+        <div class="wp-flash wp-flash--warning" role="status" data-wp-type-planned-notice>{{ session('time_warning') }}</div>
+    @endif
 
     <div class="wp-card wp-card-pad wp-stack">
         <div class="wp-list wp-list--entity-rows">
@@ -163,20 +166,23 @@
                 <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-start">{{ __('time.schedule.types.start') }}</label>
-                        <input id="type-start" class="wp-input wp-input--time" wire:model="typeStart" placeholder="07:00">
+                        <input id="type-start" class="wp-input wp-input--time" wire:model.blur="typeStart" placeholder="07:00">
                         @error('typeStart') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
                     <div class="wp-field">
                         <label class="wp-label" for="type-end">{{ __('time.schedule.types.end') }}</label>
-                        <input id="type-end" class="wp-input wp-input--time" wire:model="typeEnd" placeholder="15:00">
+                        <input id="type-end" class="wp-input wp-input--time" wire:model.blur="typeEnd" placeholder="15:00">
                         @error('typeEnd') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
                 </div>
                 <div class="wp-field">
                     <label class="wp-label" for="type-break">{{ __('time.schedule.types.break') }}</label>
-                    <input id="type-break" type="number" min="0" max="720" class="wp-input wp-input--time" wire:model="typeBreak">
+                    <input id="type-break" type="number" min="0" max="720" class="wp-input wp-input--time" wire:model.blur="typeBreak">
                     @error('typeBreak') <p class="wp-error">{{ $message }}</p> @enderror
                 </div>
+                @if ($plannedHoursNotice)
+                    <div class="wp-flash wp-flash--warning" role="status" data-wp-type-planned-notice>{{ $plannedHoursNotice }}</div>
+                @endif
                 <label class="wp-check wp-check--boxed">
                     <input type="checkbox" wire:model.live="typeGlide">
                     <span>{{ __('time.schedule.types.glide_toggle') }}</span>
@@ -268,6 +274,9 @@
                         <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.locations_confirm_body', ['locations' => collect($typeLocationIds)->map(fn ($id) => $locationNames[(int) $id] ?? '')->filter()->sort()->implode(', ')]) }}</div>
                     @else
                         <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.org_confirm_body') }}</div>
+                    @endif
+                    @if ($plannedHoursNotice)
+                        <div class="wp-flash wp-flash--warning" data-wp-type-planned-notice>{{ $plannedHoursNotice }}</div>
                     @endif
                 </div>
                 <div class="wp-modal-foot wp-row wp-row--gap-sm">
