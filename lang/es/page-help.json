@@ -1339,6 +1339,10 @@
             "title": "Ayuda — Portal Clock Point",
             "actions": [
                 {
+                    "label": "Asistente",
+                    "text": "El asistente está abajo a la derecha. Púlselo y haga una pregunta, por ejemplo cómo tomar una pausa. La respuesta sale de la ayuda. Enviar al servicio de asistencia se hace en la gestión."
+                },
+                {
                     "label": "Nombre e icono",
                     "text": "Abra el portal Clock Point escaneando la pegatina o la pantalla del reloj, mediante el enlace de acceso de un correo o con el icono de inicio, y elija su nombre, apellidos e icono personal (PIN o biometría opcionales) en su propio móvil. Eso indica quién es — aún no es fichar. No hay botón para otro ejecutor: el móvil sigue siendo suyo hasta que un admin o un jefe de equipo lo libere. Tras identificarse desaparece el título Inicio de sesión. Dos intentos incorrectos bloquean temporalmente su cuenta; un jefe de equipo o administrador puede desbloquearla."
                 },

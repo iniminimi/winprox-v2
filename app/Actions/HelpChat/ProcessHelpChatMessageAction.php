@@ -16,9 +16,9 @@ class ProcessHelpChatMessageAction
     /**
      * @return array{role: string, content: string, escalated?: bool}
      */
-    public function handle(User $user, string $message): array
+    public function handle(?User $user, string $message, ?string $rateLimitKey = null): array
     {
-        $key = 'help-chat:'.$user->id;
+        $key = $rateLimitKey ?? 'help-chat:'.($user?->id ?? 'guest');
 
         if (RateLimiter::tooManyAttempts($key, 30)) {
             return [
@@ -40,7 +40,7 @@ class ProcessHelpChatMessageAction
         }
 
         if ($this->isInsightRequest($trimmed)) {
-            $tenant = $user->tenant;
+            $tenant = $user?->tenant;
             if ($tenant === null) {
                 return [
                     'role' => 'assistant',

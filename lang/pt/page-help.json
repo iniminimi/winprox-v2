@@ -115,6 +115,10 @@
             "title": "Ajuda — Portal Clock Point",
             "actions": [
                 {
+                    "label": "Assistente",
+                    "text": "O assistente fica em baixo à direita. Toque nele e faça uma pergunta, por exemplo como fazer uma pausa. A resposta vem da ajuda. Enviar para o helpdesk faz-se na gestão."
+                },
+                {
                     "label": "Nome e ícone",
                     "text": "Abra o portal Clock Point ao digitalizar o autocolante ou o ecrã do relógio, pela ligação de início de sessão de um e-mail ou pelo ícone do ecrã inicial, e escolha o nome próprio, o apelido e o ícone pessoal (PIN ou dados biométricos, opcional) no seu telemóvel. Isso diz quem é — ainda não é o ponto. Não há um botão para iniciar sessão como outro trabalhador: o telemóvel fica seu até um administrador ou um chefe de equipa o libertar. Depois de iniciar sessão desaparece o título Iniciar sessão. Duas tentativas erradas bloqueiam temporariamente a conta; um chefe de equipa ou um administrador pode libertá-la."
                 },

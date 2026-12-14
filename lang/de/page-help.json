@@ -1339,6 +1339,10 @@
             "title": "Hilfe — Clock Point-Portal",
             "actions": [
                 {
+                    "label": "Assistent",
+                    "text": "Der Assistent sitzt unten rechts. Tippen Sie ihn an und stellen Sie eine Frage, zum Beispiel wie Sie eine Pause nehmen. Die Antwort kommt aus der Hilfe. Weiterleiten an den Helpdesk machen Sie in der Verwaltung."
+                },
+                {
                     "label": "Name und Symbol",
                     "text": "Öffnen Sie das Clock-Point-Portal durch einen Scan des Aufklebers oder des Uhrenbildschirms, über den Anmeldelink aus einer E-Mail oder über das Startbildschirm-Symbol, und wählen Sie Vor- und Nachname sowie Ihr persönliches Symbol (optional PIN oder Biometrie) auf Ihrem eigenen Handy. Das sagt, wer Sie sind — das ist noch kein Einstempeln. Keine Schaltfläche für einen anderen Mitarbeiter: das Handy bleibt Ihres, bis Verwaltung oder Teamleiter es freigeben. Nach der Anmeldung verschwindet die Überschrift Anmeldung. Zwei falsche Versuche sperren Ihr Konto vorübergehend; ein Teamleiter oder Administrator kann das freigeben."
                 },

@@ -1339,6 +1339,10 @@
             "title": "Hulp — Clock Point portaal",
             "actions": [
                 {
+                    "label": "Assistent",
+                    "text": "Rechtsonder staat de assistent. Tik erop en stel een vraag, bijvoorbeeld hoe je een pauze neemt. Het antwoord komt uit de hulp. Doorsturen naar de helpdesk doe je in het beheer."
+                },
+                {
                     "label": "Naam en icoon",
                     "text": "Open het Clock Point-portaal via een scan van de sticker of het klokscherm, via de aanmeldlink uit een e-mail of via het startscherm-icoon, en kies je voor- en achternaam plus je persoonlijke icoon (optioneel pincode of biometrie) op je eigen gsm. Dat zegt wie je bent — het is nog geen inklokken. Geen knop om als andere medewerker aan te melden: de gsm blijft van jou tot beheer of teamleader vrijgeeft. Na aanmelden verdwijnt de kop Aanmelden. Twee foute pogingen blokkeren je account tijdelijk; een teamleider of beheerder kan dat vrijgeven."
                 },

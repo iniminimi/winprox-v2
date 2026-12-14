@@ -125,7 +125,7 @@ use Livewire\WithFileUploads;
  * Time-portaal (Clock Point QR): in-/uitklokken, pauze, eigen uren.
  * Taken en inspectiestops afhandelen alleen met GPS-werkbezoek op die locatie.
  */
-#[Layout('components.layouts.public')]
+#[Layout('components.layouts.public', ['showAssistant' => true])]
 #[Title('WinProx')]
 class TimePortal extends Component
 {

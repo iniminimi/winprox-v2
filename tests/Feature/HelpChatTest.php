@@ -58,6 +58,17 @@ it('stuurt de laatste onbeantwoorde vraag pas door na expliciete escalatie', fun
     expect(HelpChatUnansweredQuestion::query()->value('question'))->toBe($secondUnanswered);
 });
 
+it('beantwoordt op het portaal zonder doorstuurknop', function (): void {
+    Livewire::test(HelpChat::class, ['portal' => true])
+        ->set('draft', 'pauze')
+        ->call('send')
+        ->assertDontSee(__('help.escalate'))
+        ->assertSet('escalationQuestion', 'pauze');
+
+    Mail::assertNothingSent();
+    expect(HelpChatUnansweredQuestion::query()->count())->toBe(0);
+});
+
 it('toont de doorstuur-knop na elk assistent-antwoord', function (): void {
     $user = User::factory()->admin()->create();
 

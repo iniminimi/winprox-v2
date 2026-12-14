@@ -1343,6 +1343,10 @@
             "title": "Aide — Portail Clock Point",
             "actions": [
                 {
+                    "label": "Assistant",
+                    "text": "L’assistant est en bas à droite. Touchez-le et posez une question, par exemple comment prendre une pause. La réponse vient de l’aide. L’envoi au helpdesk se fait dans la gestion."
+                },
+                {
                     "label": "Nom et icône",
                     "text": "Ouvrez le portail Clock Point en scannant l'autocollant ou l'écran de pointage, via le lien de connexion d'un e-mail ou via l'icône d'accueil, puis choisissez votre prénom, nom et icône personnelle (PIN ou biométrie optionnels) sur votre propre téléphone. Cela indique qui vous êtes — ce n'est pas encore pointer. Pas de bouton pour un autre exécutant : le téléphone reste le vôtre jusqu’à libération par l’admin ou le chef d’équipe. Après connexion, le titre Connexion disparaît. Deux tentatives incorrectes bloquent temporairement votre compte ; un chef d'équipe ou un administrateur peut le débloquer."
                 },

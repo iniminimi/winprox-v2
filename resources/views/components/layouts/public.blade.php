@@ -1,5 +1,6 @@
 @props([
     'portalBgUrl' => null,
+    'showAssistant' => false,
     'bodyClass' => null,
     'socialTitle' => null,
     'socialDescription' => null,
@@ -100,6 +101,9 @@
 <body class="wp-shell {{ $bodyClass ?? 'wp-public-body' }}"
       @if ($promoTrackingToken) data-promo-tracking="1" data-promo-track-url="{{ route('promo.track.video') }}" data-promo-engage-url="{{ route('promo.track.engage') }}" @endif>
     <x-environment-banner />
+    @if ($showAssistant)
+        <x-wp-help-assistant :portal="true" />
+    @endif
     <main class="wp-portal">
         {{ $slot }}
         

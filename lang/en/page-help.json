@@ -1339,6 +1339,10 @@
             "title": "Help — Clock Point portal",
             "actions": [
                 {
+                    "label": "Assistant",
+                    "text": "The assistant sits at the bottom right. Tap it and ask a question, for example how to take a break. The answer comes from the help. Sending a question to the helpdesk is done in the back office."
+                },
+                {
                     "label": "Name and icon",
                     "text": "Open the Clock Point portal by scanning the sticker or the clock screen, via the sign-in link from an email or via the home screen icon, and choose your first and last name plus your personal icon (optional PIN or biometrics) on your own phone. That is who you are — it is not clocking in yet. There is no button to sign in as a different worker: the phone stays yours until an admin or team leader releases it. After sign-in the Sign in heading disappears. Two wrong attempts temporarily block your account; a team leader or administrator can release it."
                 },

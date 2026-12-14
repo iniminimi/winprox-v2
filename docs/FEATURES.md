@@ -159,7 +159,7 @@ linkt naar zijn lijst). Een vast kader **Weggezette kaders** staat in dat raster
 
 **Zwevende elementen**
 - **WinProx-logo** staat in de **sidebar** (niet zwevend rechtsboven).
-- **WinProx-assistent** zweeft rechtsonder (chat):
+- **WinProx-assistent** zweeft rechtsonder (chat), in het beheer en op het Clock Point-portaal:
   - Gebruiker stelt een vraag.
   - Staat het antwoord in de DB → toon antwoord.
   - Na elk antwoord kan de gebruiker **zelf** doorsturen naar helpdesk (ook als er wél een
@@ -2092,6 +2092,9 @@ battery-PNG-widget als losse kaart (de vijf PNG's zitten in de compacte capsule)
   (`EscalateHelpChatAnswerAction`: mail + opslaan in `help_chat_unanswered_questions` voor
   superuser-overzicht), ook wanneer de assistent wél een antwoord gaf.
 - Rate-limit (bv. 30/min). Gekoppeld aan de FAQ (§dashboard-assistent = dezelfde feature).
+- Op het **Clock Point-portaal** staat dezelfde knop. Antwoorden komen uit dezelfde hulp.
+  Doorsturen naar de helpdesk en het tenant-overzicht blijven in het beheer: het portaal
+  heeft geen beheeraccount.
 - Onderschrift: bij **NL**-locale hulplijn als plain text (desktop); andere talen tonen die regel niet.
 - **Superuser-beheer** (buiten dit menu): doorgestuurde vragen (knop **Beantwoorden** →
   kennisbank-item) + Q&A-kennisbank. Kennisbank-antwoorden krijgen **vertaalslots** voor alle

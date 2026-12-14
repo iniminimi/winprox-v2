@@ -1339,6 +1339,10 @@
             "title": "Aiuto — Portale Clock Point",
             "actions": [
                 {
+                    "label": "Assistente",
+                    "text": "L’assistente è in basso a destra. Toccalo e fai una domanda, per esempio come fare una pausa. La risposta arriva dalla guida. L’invio all’helpdesk si fa nella gestione."
+                },
+                {
                     "label": "Nome e icona",
                     "text": "Apri il portale Clock Point scansionando l'adesivo o lo schermo orologio, tramite il link di accesso di un'e-mail o tramite l'icona sulla schermata home, e scegli nome, cognome e icona personale (PIN o biometria opzionali) sul tuo telefono. Questo dice chi sei — non è ancora timbrare. Nessun pulsante per un altro esecutore: il telefono resta tuo finché un admin o un caposquadra lo sblocca. Dopo l’accesso scompare il titolo Accesso. Due tentativi errati bloccano temporaneamente l'account; un caposquadra o un amministratore può sbloccarlo."
                 },

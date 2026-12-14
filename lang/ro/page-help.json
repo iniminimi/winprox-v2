@@ -115,6 +115,10 @@
             "title": "Ajutor — Portal Clock Point",
             "actions": [
                 {
+                    "label": "Asistent",
+                    "text": "Asistentul este jos în dreapta. Atinge-l și pune o întrebare, de exemplu cum iei o pauză. Răspunsul vine din ajutor. Trimiterea la helpdesk se face în administrare."
+                },
+                {
                     "label": "Nume și pictogramă",
                     "text": "Deschideți portalul Clock Point scanând autocolantul sau ecranul ceasului, prin linkul de autentificare dintr-un e-mail sau prin pictograma de pe ecranul de start, și alegeți prenumele, numele și pictograma personală (PIN sau date biometrice, opțional) pe propriul telefon. Asta spune cine sunteți — nu este încă pontajul. Nu există un buton ca să vă autentificați ca alt lucrător: telefonul rămâne al dumneavoastră până când un administrator sau un șef de echipă îl eliberează. După autentificare dispare titlul Autentificare. Două încercări greșite blochează temporar contul; un șef de echipă sau un administrator îl poate elibera."
                 },

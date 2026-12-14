@@ -19,6 +19,8 @@ class HelpChat extends Component
 
     public int $messageSeq = 0;
 
+    /** Clock Point-portaal: zelfde antwoorden, zonder beheeraccount en zonder doorsturen. */
+    public bool $portal = false;
 
     public function send(ProcessHelpChatMessageAction $process): void
     {
@@ -28,9 +30,18 @@ class HelpChat extends Component
             return;
         }
 
+        $user = $this->portal ? null : auth()->user();
+        if (! $this->portal && $user === null) {
+            return;
+        }
+
         $this->draft = '';
 
-        $reply = $process->handle(auth()->user(), $text);
+        $rateKey = $user !== null
+            ? 'help-chat:'.$user->id
+            : 'help-chat:portal:'.session()->getId();
+
+        $reply = $process->handle($user, $text, $rateKey);
 
         // Newest exchange at the top of the panel (under the form).
         array_unshift(
@@ -45,12 +56,13 @@ class HelpChat extends Component
 
     public function escalateToHelpdesk(EscalateHelpChatAnswerAction $escalate): void
     {
-        if ($this->escalationQuestion === null) {
+        $user = auth()->user();
+        if ($this->portal || $this->escalationQuestion === null || $user === null) {
             return;
         }
 
         $escalate->escalate(
-            auth()->user(),
+            $user,
             $this->escalationQuestion,
             $this->escalationReply,
         );

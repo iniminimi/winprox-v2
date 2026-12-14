@@ -115,6 +115,10 @@
             "title": "Pomoc — Portal Clock Point",
             "actions": [
                 {
+                    "label": "Asystent",
+                    "text": "Asystent jest na dole po prawej. Dotknij go i zadaj pytanie, na przykład jak zrobić przerwę. Odpowiedź pochodzi z pomocy. Przekazanie do helpdesku robisz w panelu zarządzania."
+                },
+                {
                     "label": "Imię i ikona",
                     "text": "Proszę otworzyć portal Clock Point, skanując naklejkę albo ekran zegara, odnośnikiem logowania z e-maila albo ikoną z ekranu głównego, i wybrać imię, nazwisko oraz własną ikonę (PIN albo biometria, opcjonalnie) na własnym telefonie. To mówi, kim Państwo są — to jeszcze nie jest rejestracja wejścia. Nie ma przycisku, aby zalogować się jako inny pracownik: telefon zostaje Państwa, dopóki administrator albo kierownik zespołu go nie zwolni. Po zalogowaniu znika tytuł Logowanie. Dwie błędne próby tymczasowo blokują konto; kierownik zespołu albo administrator może je zwolnić."
                 },
