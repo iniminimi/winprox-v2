@@ -919,7 +919,8 @@
                 "grid": "Roster saved",
                 "day": "Day edited",
                 "copy": "Week copied",
-                "restore": "Previous restore"
+                "restore": "Previous restore",
+                "shift_type": "Shift type changed"
             },
             "effect": {
                 "remove": "{1} Restore removes :count shift.|[2,*] Restore removes :count shifts.",
@@ -1031,6 +1032,16 @@
             "planned_hours_notice": ":code is already on :days in the roster (:range, :workers). Those shifts keep their current hours :hours. Adjust them via Edit day and publish again afterwards.",
             "planned_days": "{1} :count day|[2,*] :count days",
             "planned_workers": "{1} :count worker|[2,*] :count workers",
+            "planned_shifts": "{1} :count shift|[2,*] :count shifts",
+            "apply_toggle": "Also update the planned shifts",
+            "apply_from": "From",
+            "apply_hint": "Past days stay unchanged. The payroll code and note of a shift stay as they are. Updated shifts become drafts until you publish the week again. A shift that would touch another block of the same worker with the new hours is skipped.",
+            "apply_count": "{1} From :date, :shifts on :days (:workers) gets the new hours :hours.|[2,*] From :date, :shifts on :days (:workers) get the new hours :hours.",
+            "apply_count_none": ":code is not in the roster from :date.",
+            "apply_done": "{1} :shifts on :days got the new hours (from :date). Publish the affected weeks again. You can undo this via Restore in the roster.|[2,*] :shifts on :days got the new hours (from :date). Publish the affected weeks again. You can undo this via Restore in the roster.",
+            "apply_none": "The planned shifts already had the new hours. Nothing was changed.",
+            "apply_skipped": "{1} :count shift was not updated because with the new hours it would touch another block of the same worker: :list. Adjust it via Edit day.|[2,*] :count shifts were not updated because with the new hours they would touch another block of the same worker: :list. Adjust them via Edit day.",
+            "apply_skipped_more": "and :count more",
             "org_confirm_title": "Whole organisation",
             "org_confirm_body": "This applies to the whole organisation, all departments.",
             "org_confirm_submit": "Confirm",

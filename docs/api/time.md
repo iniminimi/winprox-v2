@@ -72,7 +72,7 @@ The server first locks a match when a block matches exactly one shift and that s
 
 `POST /time/schedule/publish` — marks the visible week (or month if `period=month`) as published.
 
-Shift types: `GET/POST /time/shift-types`, `PATCH /time/shift-types/{id}`, `POST /time/shift-types/{id}/active`. The body may include `is_replacement_pool`. Omitting it on update keeps the stored value. A sick type is never in the pool. A work type may also send six glide times (`glide_in_start`, `glide_in_end`, `glide_break_start`, `glide_break_end`, `glide_out_start`, `glide_out_end`), all set or all empty. Omitting them on update keeps the stored windows. The windows do not change planned minutes or clock punches. Webhook `time.shift_type.saved` includes the same fields.
+Shift types: `GET/POST /time/shift-types`, `PATCH /time/shift-types/{id}`, `POST /time/shift-types/{id}/active`. The body may include `is_replacement_pool`. Omitting it on update keeps the stored value. A sick type is never in the pool. A work type may also send six glide times (`glide_in_start`, `glide_in_end`, `glide_break_start`, `glide_break_end`, `glide_out_start`, `glide_out_end`), all set or all empty. Omitting them on update keeps the stored windows. The windows do not change planned minutes or clock punches. Webhook `time.shift_type.saved` includes the same fields. `PATCH` may also send `apply_to_planned_from` (Y-m-d, today or later): planned shifts of that type from that date get the new hours, break and glide windows, become draft, and a restore point is recorded first. Shifts that would overlap another block of the same worker are skipped and listed in `planned.skipped`. Webhook `time.shift_type.hours_applied`.
 
 Overtime checkpoints (start of time registration with an opening balance, payout, correction):
 `GET /time/workers/{id}/balance-checkpoints` returns `balance_minutes` (balance today) and `checkpoints` (newest first).
@@ -90,4 +90,4 @@ Shift types accept `default_payroll_code_id` (an active code of the same kind); 
 `POST /time/schedule/payroll-codes` (`time:write`) with `assignments` (1–500) of `{planned_shift_id, payroll_code_id}` sets the code on roster days, also in the past. Only the code changes, not the status. The code must be active and of the same kind as the day. Returns `count` (days changed).
 `GET /time/schedule` includes `payroll_code_id` and `missing_code` per block.
 
-Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`, `time.balance_checkpoint.saved`, `time.balance_checkpoint.deleted`, `time.payroll_code.saved`, `time.schedule.payroll_codes_set`.
+Webhooks: `time.schedule.saved`, `time.schedule.copied`, `time.schedule.published`, `time.shift_type.saved`, `time.shift_type.hours_applied`, `time.balance_checkpoint.saved`, `time.balance_checkpoint.deleted`, `time.payroll_code.saved`, `time.schedule.payroll_codes_set`.

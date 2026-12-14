@@ -919,7 +919,8 @@
                 "grid": "Turno salvato",
                 "day": "Giorno modificato",
                 "copy": "Settimana copiata",
-                "restore": "Ripristino precedente"
+                "restore": "Ripristino precedente",
+                "shift_type": "Tipo di turno modificato"
             },
             "effect": {
                 "remove": "{1} Il ripristino toglie :count turno.|[2,*] Il ripristino toglie :count turni.",
@@ -1031,6 +1032,16 @@
             "planned_hours_notice": ":code è già in :days nel turno (:range, :workers). Quei turni mantengono gli orari attuali :hours. Modificali con Modifica giorno e poi pubblica di nuovo.",
             "planned_days": "{1} :count giorno|[2,*] :count giorni",
             "planned_workers": "{1} :count operatore|[2,*] :count operatori",
+            "planned_shifts": "{1} :count turno|[2,*] :count turni",
+            "apply_toggle": "Adegua anche i turni pianificati",
+            "apply_from": "Dal",
+            "apply_hint": "I giorni passati restano invariati. Il codice paga e la nota di un turno restano. I turni adeguati diventano bozza finché non pubblichi di nuovo la settimana. Un turno che con i nuovi orari toccherebbe un altro blocco dello stesso operatore viene saltato.",
+            "apply_count": "{1} Dal :date, :shifts in :days (:workers) riceve i nuovi orari :hours.|[2,*] Dal :date, :shifts in :days (:workers) ricevono i nuovi orari :hours.",
+            "apply_count_none": ":code non è nel turno dal :date.",
+            "apply_done": "{1} :shifts in :days ha ricevuto i nuovi orari (dal :date). Pubblica di nuovo le settimane interessate. Puoi annullare con Ripristina nel turno.|[2,*] :shifts in :days hanno ricevuto i nuovi orari (dal :date). Pubblica di nuovo le settimane interessate. Puoi annullare con Ripristina nel turno.",
+            "apply_none": "I turni pianificati avevano già i nuovi orari. Non è stato modificato nulla.",
+            "apply_skipped": "{1} :count turno non è stato adeguato perché con i nuovi orari toccherebbe un altro blocco dello stesso operatore: :list. Modificalo con Modifica giorno.|[2,*] :count turni non sono stati adeguati perché con i nuovi orari toccherebbero un altro blocco dello stesso operatore: :list. Modificali con Modifica giorno.",
+            "apply_skipped_more": "e altri :count",
             "org_confirm_title": "Intera organizzazione",
             "org_confirm_body": "Questo riguarda l'intera organizzazione, tutti i reparti.",
             "org_confirm_submit": "Conferma",

@@ -5,27 +5,34 @@ namespace App\Actions\Time;
 use App\Models\PlannedShift;
 use App\Support\Time\RosterHistoryLock;
 use App\Support\Time\TimeModuleAccess;
+use Carbon\Carbon;
 
 /**
- * Hoeveel geplande diensten gebruiken een shifttype vanaf vandaag? Een
- * dienst bewaart de uren van zijn type op het moment van plannen, dus wie
- * de uren van het type wijzigt, laat deze diensten op hun huidige uren.
- * Verleden dagen zijn vergrendeld en tellen niet mee.
+ * Hoeveel geplande diensten gebruiken een shifttype vanaf vandaag (of een
+ * latere datum)? Een dienst bewaart de uren van zijn type op het moment van
+ * plannen, dus wie de uren van het type wijzigt, laat deze diensten op hun
+ * huidige uren. Verleden dagen zijn vergrendeld en tellen niet mee.
  */
 class CountPlannedShiftsForShiftTypeAction
 {
     /**
      * @param  list<int>|null  $actorLocationIds  null = alle locaties
+     * @param  string|null  $fromDate  null of vroeger dan vandaag = vanaf vandaag
      * @return array{shifts: int, days: int, workers: int, first: ?string, last: ?string}
      */
-    public function handle(int $tenantId, int $shiftTypeId, ?array $actorLocationIds = null): array
+    public function handle(int $tenantId, int $shiftTypeId, ?array $actorLocationIds = null, ?string $fromDate = null): array
     {
         TimeModuleAccess::assertEnabledForTenantId($tenantId);
+
+        $from = RosterHistoryLock::today();
+        if ($fromDate !== null && $fromDate !== '') {
+            $from = max($from, Carbon::parse($fromDate)->toDateString());
+        }
 
         $row = PlannedShift::query()
             ->where('planned_shifts.tenant_id', $tenantId)
             ->where('planned_shifts.shift_type_id', $shiftTypeId)
-            ->where('planned_shifts.work_date', '>=', RosterHistoryLock::today())
+            ->where('planned_shifts.work_date', '>=', $from)
             ->when($actorLocationIds !== null, fn ($query) => $query->whereHas(
                 'worker',
                 fn ($workers) => $workers->visibleForLocations($actorLocationIds ?: [0]),

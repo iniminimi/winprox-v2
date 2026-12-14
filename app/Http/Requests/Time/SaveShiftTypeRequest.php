@@ -44,6 +44,8 @@ class SaveShiftTypeRequest extends FormRequest
             'location_ids' => ['sometimes', 'array', 'max:500'],
             'location_ids.*' => ['integer', 'min:1'],
             'default_payroll_code_id' => ['sometimes', 'nullable', 'integer', 'min:1'],
+            // Ook de geplande diensten vanaf deze dag de nieuwe uren geven (verleden blijft vergrendeld).
+            'apply_to_planned_from' => ['sometimes', 'nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
         ];
     }
 }

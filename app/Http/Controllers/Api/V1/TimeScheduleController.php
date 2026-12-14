@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\Time\ApplyShiftTypeHoursToPlannedShiftsAction;
 use App\Actions\Time\CopyRosterWeeksAction;
 use App\Actions\Time\CopyWeekAction;
 use App\Actions\Time\FillStaffingGapAction;
@@ -256,12 +257,42 @@ class TimeScheduleController extends Controller
         return $this->success(['id' => $type->id], 201);
     }
 
-    public function updateType(SaveShiftTypeRequest $request, ShiftType $shiftType, SaveShiftTypeAction $save): JsonResponse
+    public function updateType(SaveShiftTypeRequest $request, ShiftType $shiftType, SaveShiftTypeAction $save, ApplyShiftTypeHoursToPlannedShiftsAction $apply): JsonResponse
     {
         $this->authorize('update', $shiftType);
+        if ($request->filled('apply_to_planned_from')) {
+            $this->authorize('update', PlannedShift::class);
+        }
         $type = $this->persistType($request, $save, (int) $shiftType->id);
 
-        return $this->success(['id' => $type->id]);
+        $from = $request->validated()['apply_to_planned_from'] ?? null;
+        if ($from === null) {
+            return $this->success(['id' => $type->id]);
+        }
+
+        try {
+            $result = $apply->handle(
+                Tenant::query()->findOrFail(Tenancy::id()),
+                $type,
+                (string) $from,
+                $request->user()?->id,
+                $request->user()?->accessibleLocationIds(),
+            );
+        } catch (RosterValidationException|InvalidArgumentException $e) {
+            return response()->json(['message' => __($e->getMessage())], 422);
+        }
+
+        return $this->success([
+            'id' => $type->id,
+            'planned' => [
+                'updated' => $result['updated'],
+                'days' => $result['days'],
+                'workers' => $result['workers'],
+                'from' => $result['from'],
+                'skipped' => $result['skipped'],
+                'restore_point_id' => $result['restore_point_id'],
+            ],
+        ]);
     }
 
     public function setTypeActive(Request $request, ShiftType $shiftType, SetShiftTypeActiveAction $setActive): JsonResponse

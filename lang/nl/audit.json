@@ -167,6 +167,7 @@
         "time.schedule.copied": "Uurrooster-week gekopieerd",
         "time.schedule.published": "Uurrooster gepubliceerd",
         "time.shift_type.saved": "Shifttype opgeslagen",
+        "time.shift_type.hours_applied": "Uren van shifttype doorgevoerd in uurrooster",
         "time.balance_checkpoint.saved": "Ijkpunt overuren opgeslagen",
         "time.balance_checkpoint.deleted": "Ijkpunt overuren gewist",
         "time.visit.started": "Werkbezoek gestart",

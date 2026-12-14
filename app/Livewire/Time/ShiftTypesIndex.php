@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Time;
 
+use App\Actions\Time\ApplyShiftTypeHoursToPlannedShiftsAction;
 use App\Actions\Time\CountPlannedShiftsForShiftTypeAction;
 use App\Actions\Time\ListPayrollCodesAction;
 use App\Actions\Time\ListShiftTypesAction;
@@ -15,9 +16,11 @@ use App\Exceptions\RosterValidationException;
 use App\Http\Requests\Time\SaveShiftTypeRequest;
 use App\Livewire\Concerns\ProvidesTimeNavAlarmCount;
 use App\Models\Location;
+use App\Models\PlannedShift;
 use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Support\Tenancy;
+use App\Support\Time\RosterHistoryLock;
 use App\Support\Time\TimeModuleAccess;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Carbon\Carbon;
@@ -94,6 +97,12 @@ class ShiftTypesIndex extends Component
     public string $tab = 'types';
 
     public bool $includeUnplanned = false;
+
+    /** Bij gewijzigde uren: ook de geplande diensten vanaf applyFrom aanpassen. */
+    public bool $applyToPlanned = false;
+
+    /** Y-m-d, minimum vandaag. */
+    public string $applyFrom = '';
 
     public function boot(): void
     {
@@ -257,6 +266,13 @@ class ShiftTypesIndex extends Component
 
         // Vóór het bewaren: daarna heeft het type al de nieuwe uren.
         $plannedNotice = $this->plannedHoursNotice();
+        $applyFrom = $plannedNotice !== null && $this->applyToPlanned ? $this->validatedApplyFrom() : null;
+        if ($plannedNotice !== null && $this->applyToPlanned && $applyFrom === null) {
+            return;
+        }
+        if ($applyFrom !== null) {
+            $this->authorize('update', PlannedShift::class);
+        }
 
         try {
             if ($this->editingTypeId) {
@@ -287,13 +303,147 @@ class ShiftTypesIndex extends Component
             return;
         }
 
-        $this->closeModal();
-        session()->flash('time_flash', ($shared ?? false)
+        $flash = ($shared ?? false)
             ? __('time.schedule.types.shared', ['code' => $saved->code])
-            : __('time.schedule.types.saved'));
-        if ($plannedNotice !== null) {
-            session()->flash('time_warning', $plannedNotice);
+            : __('time.schedule.types.saved');
+        $warning = $plannedNotice;
+
+        if ($applyFrom !== null && isset($type)) {
+            try {
+                $result = app(ApplyShiftTypeHoursToPlannedShiftsAction::class)->handle(
+                    Tenant::query()->findOrFail(Tenancy::id()),
+                    $type->fresh(),
+                    $applyFrom,
+                    auth()->id(),
+                    $this->actorLocationIds(),
+                );
+            } catch (RosterValidationException $e) {
+                $this->closeModal();
+                session()->flash('time_flash', $flash);
+                session()->flash('time_warning', __($e->getMessage()));
+
+                return;
+            }
+            $flash .= ' '.$this->applyResultMessage($result);
+            $warning = $this->applySkippedMessage($result['skipped']);
         }
+
+        $this->closeModal();
+        session()->flash('time_flash', $flash);
+        if ($warning !== null) {
+            session()->flash('time_warning', $warning);
+        }
+    }
+
+    public function updatedApplyToPlanned(bool $on): void
+    {
+        if ($on && $this->applyFrom === '') {
+            $this->applyFrom = RosterHistoryLock::today();
+        }
+        $this->resetErrorBag('applyFrom');
+    }
+
+    public function updatedApplyFrom(): void
+    {
+        $this->resetErrorBag('applyFrom');
+        $this->validatedApplyFrom();
+    }
+
+    private function validatedApplyFrom(): ?string
+    {
+        try {
+            $validated = $this->validate(
+                ['applyFrom' => ['required', ...SaveShiftTypeRequest::rulesFor()['apply_to_planned_from']]],
+                [],
+                ['applyFrom' => __('time.schedule.types.apply_from')],
+            );
+        } catch (ValidationException $e) {
+            $this->showOrgConfirm = false;
+            $this->setErrorBag($e->validator->errors());
+
+            return null;
+        }
+
+        return (string) $validated['applyFrom'];
+    }
+
+    /**
+     * @param  array{updated: int, days: int, workers: int, from: string}  $result
+     */
+    private function applyResultMessage(array $result): string
+    {
+        if ($result['updated'] === 0) {
+            return __('time.schedule.types.apply_none');
+        }
+
+        return trans_choice('time.schedule.types.apply_done', $result['updated'], [
+            'shifts' => trans_choice('time.schedule.types.planned_shifts', $result['updated'], ['count' => $result['updated']]),
+            'days' => trans_choice('time.schedule.types.planned_days', $result['days'], ['count' => $result['days']]),
+            'date' => Carbon::parse($result['from'])->format('d/m'),
+        ]);
+    }
+
+    /**
+     * @param  list<array{worker_id: int, worker: string, date: string}>  $skipped
+     */
+    private function applySkippedMessage(array $skipped): ?string
+    {
+        if ($skipped === []) {
+            return null;
+        }
+
+        $list = collect($skipped)
+            ->take(10)
+            ->map(fn (array $item) => trim($item['worker'].' '.Carbon::parse($item['date'])->format('d/m')))
+            ->implode(', ');
+        $more = count($skipped) - 10;
+        if ($more > 0) {
+            $list .= ' '.__('time.schedule.types.apply_skipped_more', ['count' => $more]);
+        }
+
+        return trans_choice('time.schedule.types.apply_skipped', count($skipped), [
+            'count' => count($skipped),
+            'list' => $list,
+        ]);
+    }
+
+    /**
+     * Live telling voor de gekozen datum in het venster.
+     */
+    private function applyCountText(): ?string
+    {
+        if (! $this->applyToPlanned || $this->editingTypeId === null || $this->getErrorBag()->has('applyFrom')) {
+            return null;
+        }
+
+        $type = ShiftType::query()->find($this->editingTypeId);
+        if ($type === null) {
+            return null;
+        }
+
+        $from = $this->applyFrom !== '' ? $this->applyFrom : RosterHistoryLock::today();
+        $from = max(RosterHistoryLock::today(), $from);
+        $count = app(CountPlannedShiftsForShiftTypeAction::class)->handle(
+            (int) Tenancy::id(),
+            (int) $type->id,
+            $this->actorLocationIds(),
+            $from,
+        );
+        $date = Carbon::parse($from)->format('d/m');
+        if ($count['shifts'] === 0) {
+            return __('time.schedule.types.apply_count_none', ['code' => $type->code, 'date' => $date]);
+        }
+
+        $start = $this->clock($this->typeStart) ?? $this->typeStart;
+        $end = $this->clock($this->typeEnd) ?? $this->typeEnd;
+
+        return trans_choice('time.schedule.types.apply_count', $count['shifts'], [
+            'date' => $date,
+            'shifts' => trans_choice('time.schedule.types.planned_shifts', $count['shifts'], ['count' => $count['shifts']]),
+            'days' => trans_choice('time.schedule.types.planned_days', $count['days'], ['count' => $count['days']]),
+            'workers' => trans_choice('time.schedule.types.planned_workers', $count['workers'], ['count' => $count['workers']]),
+            'hours' => $start.'–'.$end,
+        ]);
     }
 
     /**
@@ -316,7 +466,8 @@ class ShiftTypesIndex extends Component
         $oldEnd = ShiftType::formatTime($type->end_time);
         $unchanged = $this->clock($this->typeStart) === $oldStart
             && $this->clock($this->typeEnd) === $oldEnd
-            && (int) $this->typeBreak === (int) $type->break_minutes;
+            && (int) $this->typeBreak === (int) $type->break_minutes
+            && $this->formGlide() === $type->glideSnapshot();
         if ($unchanged) {
             return null;
         }
@@ -403,6 +554,7 @@ class ShiftTypesIndex extends Component
         $locations = $this->locationOptions();
         $filter = $this->locationFilter !== null && $this->locationFilter !== '' ? (int) $this->locationFilter : null;
         $scope = $filter !== null ? [$filter] : $this->actorLocationIds();
+        $plannedHoursNotice = $this->showModal || $this->showOrgConfirm ? $this->plannedHoursNotice() : null;
 
         return view('livewire.time.shift-types-index', [
             'shiftTypes' => $listTypes->handle((int) Tenancy::id(), false, $scope),
@@ -413,7 +565,9 @@ class ShiftTypesIndex extends Component
             'colors' => ShiftTypeColor::cases(),
             'kinds' => ShiftTypeKind::cases(),
             'alarmCount' => $this->timeNavAlarmCount(),
-            'plannedHoursNotice' => $this->showModal || $this->showOrgConfirm ? $this->plannedHoursNotice() : null,
+            'plannedHoursNotice' => $plannedHoursNotice,
+            'applyCount' => $plannedHoursNotice !== null ? $this->applyCountText() : null,
+            'applyMinDate' => RosterHistoryLock::today(),
             'payrollCodes' => $this->showModal && ShiftTypeKind::tryFrom($this->typeKind) !== null
                 ? $listPayrollCodes->handle(
                     (int) Tenancy::id(),
@@ -447,6 +601,8 @@ class ShiftTypesIndex extends Component
         $this->typeLocationIds = [];
         $this->typeDefaultPayrollCodeId = '';
         $this->shareWithCode = null;
+        $this->applyToPlanned = false;
+        $this->applyFrom = '';
         $this->resetErrorBag();
     }
 
@@ -623,6 +779,28 @@ class ShiftTypesIndex extends Component
         }
 
         return sprintf('%02d:%02d', $hour, $minute);
+    }
+
+    /**
+     * Glijvensters zoals het venster ze zou bewaren (vergelijkbaar met
+     * ShiftType::glideSnapshot()).
+     *
+     * @return array<string, ?string>
+     */
+    private function formGlide(): array
+    {
+        if (! $this->typeGlide) {
+            return ShiftType::emptyGlide();
+        }
+
+        return [
+            'glide_in_start' => $this->clock($this->typeGlideInStart),
+            'glide_in_end' => $this->clock($this->typeGlideInEnd),
+            'glide_break_start' => $this->clock($this->typeGlideBreakStart),
+            'glide_break_end' => $this->clock($this->typeGlideBreakEnd),
+            'glide_out_start' => $this->clock($this->typeGlideOutStart),
+            'glide_out_end' => $this->clock($this->typeGlideOutEnd),
+        ];
     }
 
     private function clearGlideFields(): void

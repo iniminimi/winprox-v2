@@ -919,7 +919,8 @@
                 "grid": "Dienstplan gespeichert",
                 "day": "Tag bearbeitet",
                 "copy": "Woche kopiert",
-                "restore": "Vorherige Wiederherstellung"
+                "restore": "Vorherige Wiederherstellung",
+                "shift_type": "Schichttyp geändert"
             },
             "effect": {
                 "remove": "{1} Wiederherstellen entfernt :count Dienst.|[2,*] Wiederherstellen entfernt :count Dienste.",
@@ -1031,6 +1032,16 @@
             "planned_hours_notice": ":code steht bereits an :days im Dienstplan (:range, :workers). Diese Dienste behalten ihre aktuellen Zeiten :hours. Passen Sie sie über Tag bearbeiten an und veröffentlichen Sie danach erneut.",
             "planned_days": "{1} :count Tag|[2,*] :count Tagen",
             "planned_workers": "{1} :count Mitarbeiter|[2,*] :count Mitarbeiter",
+            "planned_shifts": "{1} :count Dienst|[2,*] :count Dienste",
+            "apply_toggle": "Auch die geplanten Dienste anpassen",
+            "apply_from": "Ab",
+            "apply_hint": "Vergangene Tage bleiben unverändert. Lohnart und Notiz eines Dienstes bleiben erhalten. Angepasste Dienste werden zum Entwurf, bis Sie die Woche erneut veröffentlichen. Ein Dienst, der mit den neuen Zeiten einen anderen Block desselben Mitarbeiters berühren würde, wird übersprungen.",
+            "apply_count": "{1} Ab :date erhält :shifts an :days (:workers) die neuen Zeiten :hours.|[2,*] Ab :date erhalten :shifts an :days (:workers) die neuen Zeiten :hours.",
+            "apply_count_none": ":code steht ab :date nicht im Dienstplan.",
+            "apply_done": "{1} :shifts an :days hat die neuen Zeiten erhalten (ab :date). Veröffentlichen Sie die betroffenen Wochen erneut. Rückgängig machen geht über Wiederherstellen im Dienstplan.|[2,*] :shifts an :days haben die neuen Zeiten erhalten (ab :date). Veröffentlichen Sie die betroffenen Wochen erneut. Rückgängig machen geht über Wiederherstellen im Dienstplan.",
+            "apply_none": "Die geplanten Dienste hatten bereits die neuen Zeiten. Es wurde nichts geändert.",
+            "apply_skipped": "{1} :count Dienst wurde nicht angepasst, weil er mit den neuen Zeiten einen anderen Block desselben Mitarbeiters berühren würde: :list. Passen Sie ihn über Tag bearbeiten an.|[2,*] :count Dienste wurden nicht angepasst, weil sie mit den neuen Zeiten einen anderen Block desselben Mitarbeiters berühren würden: :list. Passen Sie sie über Tag bearbeiten an.",
+            "apply_skipped_more": "und :count weitere",
             "org_confirm_title": "Gesamte Organisation",
             "org_confirm_body": "Das gilt für die gesamte Organisation, alle Abteilungen.",
             "org_confirm_submit": "Bestätigen",

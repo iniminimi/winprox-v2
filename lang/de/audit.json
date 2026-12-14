@@ -167,6 +167,7 @@
         "time.schedule.copied": "Dienstplanwoche kopiert",
         "time.schedule.published": "Dienstplan veröffentlicht",
         "time.shift_type.saved": "Schichttyp gespeichert",
+        "time.shift_type.hours_applied": "Zeiten des Schichttyps in den Dienstplan übernommen",
         "time.balance_checkpoint.saved": "Überstunden-Stichtag gespeichert",
         "time.balance_checkpoint.deleted": "Überstunden-Stichtag gelöscht",
         "time.visit.started": "Arbeitsbesuch gestartet",

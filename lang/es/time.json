@@ -919,7 +919,8 @@
                 "grid": "Cuadrante guardado",
                 "day": "Día editado",
                 "copy": "Semana copiada",
-                "restore": "Restauración anterior"
+                "restore": "Restauración anterior",
+                "shift_type": "Tipo de turno modificado"
             },
             "effect": {
                 "remove": "{1} Restaurar quita :count turno.|[2,*] Restaurar quita :count turnos.",
@@ -1031,6 +1032,16 @@
             "planned_hours_notice": ":code ya figura en :days en el horario (:range, :workers). Esos turnos conservan sus horas actuales :hours. Ajústelos con Editar día y vuelva a publicar después.",
             "planned_days": "{1} :count día|[2,*] :count días",
             "planned_workers": "{1} :count operario|[2,*] :count operarios",
+            "planned_shifts": "{1} :count turno|[2,*] :count turnos",
+            "apply_toggle": "Ajustar también los turnos planificados",
+            "apply_from": "Desde",
+            "apply_hint": "Los días pasados no cambian. El código salarial y la nota de un turno se mantienen. Los turnos ajustados pasan a borrador hasta que vuelva a publicar la semana. Un turno que con las nuevas horas tocaría otro bloque del mismo operario se omite.",
+            "apply_count": "{1} Desde el :date, :shifts en :days (:workers) recibe las nuevas horas :hours.|[2,*] Desde el :date, :shifts en :days (:workers) reciben las nuevas horas :hours.",
+            "apply_count_none": ":code no figura en el horario desde el :date.",
+            "apply_done": "{1} :shifts en :days recibió las nuevas horas (desde el :date). Vuelva a publicar las semanas afectadas. Puede deshacerlo con Restaurar en el horario.|[2,*] :shifts en :days recibieron las nuevas horas (desde el :date). Vuelva a publicar las semanas afectadas. Puede deshacerlo con Restaurar en el horario.",
+            "apply_none": "Los turnos planificados ya tenían las nuevas horas. No se ha cambiado nada.",
+            "apply_skipped": "{1} :count turno no se ha ajustado porque con las nuevas horas tocaría otro bloque del mismo operario: :list. Ajústelo con Editar día.|[2,*] :count turnos no se han ajustado porque con las nuevas horas tocarían otro bloque del mismo operario: :list. Ajústelos con Editar día.",
+            "apply_skipped_more": "y :count más",
             "org_confirm_title": "Toda la organización",
             "org_confirm_body": "Esto afecta a toda la organización, todos los departamentos.",
             "org_confirm_submit": "Confirmar",

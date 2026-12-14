@@ -182,6 +182,23 @@
                 </div>
                 @if ($plannedHoursNotice)
                     <div class="wp-flash wp-flash--warning" role="status" data-wp-type-planned-notice>{{ $plannedHoursNotice }}</div>
+                    <div class="wp-stack-tight" data-wp-type-apply-planned>
+                        <label class="wp-check wp-check--boxed">
+                            <input type="checkbox" wire:model.live="applyToPlanned">
+                            <span>{{ __('time.schedule.types.apply_toggle') }}</span>
+                        </label>
+                        @if ($applyToPlanned)
+                            <div class="wp-field">
+                                <label class="wp-label" for="type-apply-from">{{ __('time.schedule.types.apply_from') }}</label>
+                                <input id="type-apply-from" type="date" class="wp-input" min="{{ $applyMinDate }}" wire:model.live="applyFrom">
+                                @error('applyFrom') <p class="wp-error">{{ $message }}</p> @enderror
+                            </div>
+                            @if ($applyCount)
+                                <p class="wp-hint" role="status" data-wp-type-apply-count>{{ $applyCount }}</p>
+                            @endif
+                            <p class="wp-hint">{{ __('time.schedule.types.apply_hint') }}</p>
+                        @endif
+                    </div>
                 @endif
                 <label class="wp-check wp-check--boxed">
                     <input type="checkbox" wire:model.live="typeGlide">
@@ -276,7 +293,11 @@
                         <div class="wp-flash wp-flash--warning">{{ __('time.schedule.types.org_confirm_body') }}</div>
                     @endif
                     @if ($plannedHoursNotice)
-                        <div class="wp-flash wp-flash--warning" data-wp-type-planned-notice>{{ $plannedHoursNotice }}</div>
+                        @if ($applyToPlanned && $applyCount)
+                            <div class="wp-flash wp-flash--warning" data-wp-type-apply-count>{{ $applyCount }}</div>
+                        @else
+                            <div class="wp-flash wp-flash--warning" data-wp-type-planned-notice>{{ $plannedHoursNotice }}</div>
+                        @endif
                     @endif
                 </div>
                 <div class="wp-modal-foot wp-row wp-row--gap-sm">

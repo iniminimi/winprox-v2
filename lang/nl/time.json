@@ -919,7 +919,8 @@
                 "grid": "Rooster opgeslagen",
                 "day": "Dag bewerkt",
                 "copy": "Week gekopieerd",
-                "restore": "Vorig herstel"
+                "restore": "Vorig herstel",
+                "shift_type": "Shifttype aangepast"
             },
             "effect": {
                 "remove": "{1} Herstellen verwijdert :count dienst.|[2,*] Herstellen verwijdert :count diensten.",
@@ -1031,6 +1032,16 @@
             "planned_hours_notice": ":code staat al op :days in het uurrooster (:range, :workers). Die diensten houden hun huidige uren :hours. Pas ze aan via Dag bewerken en publiceer daarna opnieuw.",
             "planned_days": "{1} :count dag|[2,*] :count dagen",
             "planned_workers": "{1} :count uitvoerder|[2,*] :count uitvoerders",
+            "planned_shifts": "{1} :count dienst|[2,*] :count diensten",
+            "apply_toggle": "Ook de geplande diensten aanpassen",
+            "apply_from": "Vanaf",
+            "apply_hint": "Dagen in het verleden blijven ongewijzigd. Looncode en notitie van een dienst blijven staan. Aangepaste diensten worden concept tot je de week opnieuw publiceert. Een dienst die met de nieuwe uren een ander blok van dezelfde uitvoerder raakt, wordt overgeslagen.",
+            "apply_count": "{1} Vanaf :date krijgt :shifts op :days (:workers) de nieuwe uren :hours.|[2,*] Vanaf :date krijgen :shifts op :days (:workers) de nieuwe uren :hours.",
+            "apply_count_none": "Vanaf :date staat :code niet in het uurrooster.",
+            "apply_done": "{1} :shifts op :days kreeg de nieuwe uren (vanaf :date). Publiceer de betrokken weken opnieuw. Terugzetten kan via Herstellen in het uurrooster.|[2,*] :shifts op :days kregen de nieuwe uren (vanaf :date). Publiceer de betrokken weken opnieuw. Terugzetten kan via Herstellen in het uurrooster.",
+            "apply_none": "De geplande diensten hadden de nieuwe uren al. Er is niets aangepast.",
+            "apply_skipped": "{1} :count dienst is niet aangepast, omdat ze met de nieuwe uren een ander blok van dezelfde uitvoerder raakt: :list. Pas ze aan via Dag bewerken.|[2,*] :count diensten zijn niet aangepast, omdat ze met de nieuwe uren een ander blok van dezelfde uitvoerder raken: :list. Pas ze aan via Dag bewerken.",
+            "apply_skipped_more": "en :count meer",
             "org_confirm_title": "Hele organisatie",
             "org_confirm_body": "Dit heeft betrekking op de hele organisatie, alle afdelingen.",
             "org_confirm_submit": "Bevestigen",

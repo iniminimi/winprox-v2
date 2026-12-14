@@ -1114,7 +1114,7 @@ productsector op `Tenant`.
 - Actions + jobs alleen; zie §4.5 regels. Webhooks:
   `time.presence.submitted` / `time.presence.failed` / `time.presence.skipped` (geen NISS in payload);
   `time.visit.started` / `time.visit.ended`;
-  `time.schedule.saved` / `time.schedule.copied` / `time.schedule.published` / `time.shift_type.saved`;
+  `time.schedule.saved` / `time.schedule.copied` / `time.schedule.published` / `time.shift_type.saved` / `time.shift_type.hours_applied`;
   `time.balance_checkpoint.saved` / `time.balance_checkpoint.deleted`;
   `time.payroll_code.saved` / `time.schedule.payroll_codes_set` (looncodes).
 - Billing: CIAO zit in de jaarprijs (op aanvraag); geen los CIAO-only-plan zonder Time.

@@ -8,4 +8,5 @@ enum RosterRestorePointSource: string
     case Day = 'day';
     case Copy = 'copy';
     case Restore = 'restore';
+    case ShiftType = 'shift_type';
 }

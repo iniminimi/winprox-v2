@@ -919,7 +919,8 @@
                 "grid": "Planning enregistré",
                 "day": "Jour modifié",
                 "copy": "Semaine copiée",
-                "restore": "Rétablissement précédent"
+                "restore": "Rétablissement précédent",
+                "shift_type": "Type de service modifié"
             },
             "effect": {
                 "remove": "{1} Le rétablissement retire :count service.|[2,*] Le rétablissement retire :count services.",
@@ -1031,6 +1032,16 @@
             "planned_hours_notice": ":code figure déjà sur :days dans le planning (:range, :workers). Ces services gardent leurs heures actuelles :hours. Ajustez-les via Modifier le jour, puis publiez à nouveau.",
             "planned_days": "{1} :count jour|[2,*] :count jours",
             "planned_workers": "{1} :count exécutant|[2,*] :count exécutants",
+            "planned_shifts": "{1} :count service|[2,*] :count services",
+            "apply_toggle": "Adapter aussi les services planifiés",
+            "apply_from": "À partir du",
+            "apply_hint": "Les jours passés restent inchangés. Le code salarial et la note d'un service sont conservés. Les services adaptés passent en brouillon jusqu'à ce que vous publiiez à nouveau la semaine. Un service qui toucherait un autre bloc du même exécutant avec les nouvelles heures est ignoré.",
+            "apply_count": "{1} À partir du :date, :shifts sur :days (:workers) reçoit les nouvelles heures :hours.|[2,*] À partir du :date, :shifts sur :days (:workers) reçoivent les nouvelles heures :hours.",
+            "apply_count_none": ":code ne figure pas dans le planning à partir du :date.",
+            "apply_done": "{1} :shifts sur :days a reçu les nouvelles heures (à partir du :date). Publiez à nouveau les semaines concernées. Vous pouvez annuler via Rétablir dans le planning.|[2,*] :shifts sur :days ont reçu les nouvelles heures (à partir du :date). Publiez à nouveau les semaines concernées. Vous pouvez annuler via Rétablir dans le planning.",
+            "apply_none": "Les services planifiés avaient déjà les nouvelles heures. Rien n'a été modifié.",
+            "apply_skipped": "{1} :count service n'a pas été adapté, car avec les nouvelles heures il toucherait un autre bloc du même exécutant : :list. Ajustez-le via Modifier le jour.|[2,*] :count services n'ont pas été adaptés, car avec les nouvelles heures ils toucheraient un autre bloc du même exécutant : :list. Ajustez-les via Modifier le jour.",
+            "apply_skipped_more": "et :count de plus",
             "org_confirm_title": "Toute l'organisation",
             "org_confirm_body": "Cela concerne toute l'organisation, tous les départements.",
             "org_confirm_submit": "Confirmer",
