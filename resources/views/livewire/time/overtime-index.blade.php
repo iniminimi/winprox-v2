@@ -61,7 +61,13 @@
                             </td>
                             <td class="wp-overtime-table__gap" aria-hidden="true"></td>
                             <td @class(['wp-overtime-table__negative' => $row['carry'] < 0])>
-                                {{ \App\Support\Time\WorkDurationFormatter::signed($row['carry']) }}
+                                @if ($canManage && $row['checkpoint'])
+                                    <button type="button" class="wp-overtime-table__month" wire:click="openBegin({{ $row['id'] }})" title="{{ __('time.overtime.begin.open') }}">
+                                        {{ \App\Support\Time\WorkDurationFormatter::signed($row['carry']) }}
+                                    </button>
+                                @else
+                                    {{ \App\Support\Time\WorkDurationFormatter::signed($row['carry']) }}
+                                @endif
                                 @if ($row['checkpoint'])
                                     {{-- Vanaf welke dag geteld wordt (laatste ijkpunt). --}}
                                     <span class="wp-overtime-table__since" title="{{ __('time.balance.reasons.'.$row['checkpoint']->reason->value) }}">
@@ -150,6 +156,33 @@
                     </table>
                 </div>
             </div>
+        </x-wp-modal>
+    @endif
+
+
+    @if ($beginRow && $beginRow['checkpoint'])
+        <x-wp-modal closeMethod="closeBegin">
+            <form wire:submit.prevent="saveBegin" class="wp-card wp-card-pad wp-stack wp-modal-card">
+                <div class="wp-modal-head">
+                    <h2 class="wp-h2">{{ __('time.overtime.begin.title', ['name' => $beginRow['name']]) }}</h2>
+                    <x-wp-modal-close wire:click="closeBegin" />
+                </div>
+                <p class="wp-muted">{{ __('time.overtime.begin.help', ['date' => $beginRow['checkpoint']->effective_date->format('d-m-Y'), 'reason' => __('time.balance.reasons.'.$beginRow['checkpoint']->reason->value)]) }}</p>
+                <div class="wp-field">
+                    <label class="wp-label" for="begin-amount">{{ __('time.overtime.begin.amount') }}</label>
+                    <input id="begin-amount" type="text" class="wp-input" wire:model="beginAmount" placeholder="0:00">
+                    @error('beginAmount') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
+                <div class="wp-field">
+                    <label class="wp-label" for="begin-description">{{ __('time.balance.description') }}</label>
+                    <input id="begin-description" type="text" class="wp-input" maxlength="{{ $descriptionMax }}" wire:model="beginDescription">
+                    @error('beginDescription') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
+                <div class="wp-cluster wp-cluster--wrap">
+                    <button type="submit" class="btn btn--primary">{{ __('common.button.save') }}</button>
+                    <button type="button" class="btn btn--ghost" wire:click="closeBegin">{{ __('common.button.cancel') }}</button>
+                </div>
+            </form>
         </x-wp-modal>
     @endif
 

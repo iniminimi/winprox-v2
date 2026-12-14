@@ -42,6 +42,12 @@
             "checkpoint": "Punto di riferimento :date (:reason)",
             "future": "ancora da venire",
             "empty": "Nessuna ora o recupero in questo mese."
+        },
+        "begin": {
+            "open": "Modifica saldo",
+            "title": "Modifica saldo — :name",
+            "help": "È il saldo del punto di riferimento del :date (:reason). Da quel giorno WinProx continua a contare con il nuovo numero. La modifica finisce nel registro di audit.",
+            "amount": "Saldo in ore (ad es. 12:30, -3:15 o 7,5)"
         }
     },
     "balance": {

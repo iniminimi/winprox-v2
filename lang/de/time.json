@@ -42,6 +42,12 @@
             "checkpoint": "Stichtag :date (:reason)",
             "future": "noch offen",
             "empty": "Keine Stunden oder Ausgleich in diesem Monat."
+        },
+        "begin": {
+            "open": "Saldo anpassen",
+            "title": "Saldo anpassen — :name",
+            "help": "Das ist das Saldo des Stichtags am :date (:reason). Ab diesem Tag zählt WinProx mit der neuen Zahl weiter. Die Änderung steht im Audit-Log.",
+            "amount": "Saldo in Stunden (z. B. 12:30, -3:15 oder 7,5)"
         }
     },
     "balance": {

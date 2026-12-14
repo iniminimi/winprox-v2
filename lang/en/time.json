@@ -42,6 +42,12 @@
             "checkpoint": "Checkpoint :date (:reason)",
             "future": "still to come",
             "empty": "No hours or time off in this month."
+        },
+        "begin": {
+            "open": "Adjust balance",
+            "title": "Adjust balance — :name",
+            "help": "This is the balance of the checkpoint on :date (:reason). From that day WinProx keeps counting with the new number. The change goes into the audit log.",
+            "amount": "Balance in hours (e.g. 12:30, -3:15 or 7.5)"
         }
     },
     "balance": {

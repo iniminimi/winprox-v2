@@ -357,3 +357,41 @@ it('toont per dag gewerkt, gepland, recup en het lopende saldo, ook recup die no
         ->getJson("/api/v1/time/workers/{$worker->id}/overtime-days?month=13")
         ->assertUnprocessable();
 });
+
+it('past het saldo van het ijkpunt aan via een klik op Begin', function () {
+    [$tenant, , $worker] = checkpointTenant('2026-12-15 10:00:00');
+    checkpointSave($tenant, $worker, '2026-12-14', BalanceCheckpointReason::Start, 0);
+    $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
+
+    Livewire::actingAs($employee)
+        ->test(OvertimeIndex::class)
+        ->assertSeeHtml('openBegin('.$worker->id.')')
+        ->call('openBegin', $worker->id)
+        ->assertSet('beginAmount', '0:00')
+        ->set('beginAmount', '12:30')
+        ->set('beginDescription', 'Saldo van papier')
+        ->call('saveBegin')
+        ->assertHasNoErrors()
+        ->assertSet('beginWorkerId', null)
+        ->call('openBegin', $worker->id)
+        ->set('beginAmount', 'veel')
+        ->call('saveBegin')
+        ->assertHasErrors('beginAmount');
+
+    $checkpoint = WorkerBalanceCheckpoint::query()->sole();
+    expect($checkpoint->balance_minutes)->toBe(750)
+        ->and($checkpoint->reason)->toBe(BalanceCheckpointReason::Start)
+        ->and($checkpoint->effective_date->toDateString())->toBe('2026-12-14')
+        ->and($checkpoint->description)->toBe('Saldo van papier')
+        ->and($checkpoint->created_by_user_id)->toBe($employee->id);
+});
+
+it('laat Begin niet aanklikken zonder ijkpunt', function () {
+    [, , $worker, $admin] = checkpointTenant();
+
+    Livewire::actingAs($admin)
+        ->test(OvertimeIndex::class)
+        ->assertDontSeeHtml('openBegin('.$worker->id.')')
+        ->call('openBegin', $worker->id)
+        ->assertNotFound();
+});

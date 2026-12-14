@@ -2,7 +2,10 @@
 
 namespace App\Livewire\Time;
 
+use App\Actions\Time\SaveWorkerBalanceCheckpointAction;
 use App\Actions\Time\WorkerRecupBalanceAction;
+use App\Data\Time\SaveBalanceCheckpointData;
+use App\Http\Requests\Time\SaveBalanceCheckpointRequest;
 use App\Http\Requests\Time\ShowOvertimeDaysRequest;
 use App\Livewire\Concerns\ProvidesTimeNavAlarmCount;
 use App\Models\ClockPoint;
@@ -13,10 +16,13 @@ use App\Models\Worker;
 use App\Models\WorkShift;
 use App\Support\Tenancy;
 use App\Support\Time\TimeModuleAccess;
+use App\Support\Time\WorkDurationFormatter;
+use App\Support\Validation\TextDescriptionLimits;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
@@ -40,6 +46,13 @@ class OvertimeIndex extends Component
     public ?int $dayWorkerId = null;
 
     public ?int $dayMonth = null;
+
+    /** Saldo van het actieve ijkpunt aanpassen (klik op Begin). */
+    public ?int $beginWorkerId = null;
+
+    public string $beginAmount = '';
+
+    public string $beginDescription = '';
 
     public function boot(): void
     {
@@ -70,6 +83,73 @@ class OvertimeIndex extends Component
     {
         $this->dayWorkerId = null;
         $this->dayMonth = null;
+    }
+
+    public function openBegin(int $workerId, WorkerRecupBalanceAction $overtime): void
+    {
+        $worker = $this->manageableWorker($workerId);
+        $checkpoint = $overtime->overview($this->tenant(), [(int) $worker->id])[(int) $worker->id]['checkpoint'];
+        abort_if($checkpoint === null, 404);
+
+        $this->resetErrorBag();
+        $this->beginWorkerId = (int) $worker->id;
+        $this->beginAmount = WorkDurationFormatter::input((int) $checkpoint->balance_minutes);
+        $this->beginDescription = (string) ($checkpoint->description ?? '');
+    }
+
+    public function closeBegin(): void
+    {
+        $this->beginWorkerId = null;
+        $this->resetErrorBag();
+    }
+
+    /** Zelfde dag en reden: SaveWorkerBalanceCheckpointAction werkt het ijkpunt bij (met audit). */
+    public function saveBegin(WorkerRecupBalanceAction $overtime, SaveWorkerBalanceCheckpointAction $save): void
+    {
+        if ($this->beginWorkerId === null) {
+            return;
+        }
+        $worker = $this->manageableWorker($this->beginWorkerId);
+        $tenant = $this->tenant();
+        $checkpoint = $overtime->overview($tenant, [(int) $worker->id])[(int) $worker->id]['checkpoint'];
+        abort_if($checkpoint === null, 404);
+
+        $this->resetErrorBag();
+        $minutes = WorkDurationFormatter::parseSigned($this->beginAmount);
+        if ($minutes === null) {
+            $this->addError('beginAmount', __('time.balance.errors.amount'));
+
+            return;
+        }
+
+        $input = [
+            'date' => $checkpoint->effective_date->toDateString(),
+            'reason' => $checkpoint->reason->value,
+            'balance_minutes' => $minutes,
+            'description' => $this->beginDescription,
+        ];
+        try {
+            Validator::make($input, SaveBalanceCheckpointRequest::rulesFor())->validate();
+            $save->handle(
+                $tenant,
+                new SaveBalanceCheckpointData(
+                    (int) $worker->id,
+                    $input['date'],
+                    $checkpoint->reason,
+                    $minutes,
+                    $input['description'],
+                ),
+                auth()->id(),
+            );
+        } catch (ValidationException $e) {
+            foreach ($e->errors() as $field => $messages) {
+                $this->addError($field === 'description' ? 'beginDescription' : 'beginAmount', (string) ($messages[0] ?? ''));
+            }
+
+            return;
+        }
+
+        $this->closeBegin();
     }
 
     public function render(WorkerRecupBalanceAction $overtime)
@@ -136,8 +216,16 @@ class OvertimeIndex extends Component
             $dayOverview = $overtime->days($tenant, $dayWorker, $this->dayMonth);
         }
 
+        $beginRow = $this->beginWorkerId !== null
+            ? collect($rows)->firstWhere('id', $this->beginWorkerId)
+            : null;
+        $canManage = $viewer instanceof User && $viewer->can('manageBalanceAny', Worker::class);
+
         return view('livewire.time.overtime-index', [
             'rows' => $rows,
+            'canManage' => $canManage,
+            'beginRow' => $beginRow,
+            'descriptionMax' => TextDescriptionLimits::MAX,
             'dayWorker' => $dayWorker,
             'dayOverview' => $dayOverview,
             'dayMonthLabel' => $this->dayMonth !== null
@@ -200,5 +288,18 @@ class OvertimeIndex extends Component
             ->where('tenant_id', (int) Tenancy::id())
             ->when($viewer instanceof User, fn ($query) => $query->visibleTo($viewer))
             ->findOrFail($workerId);
+    }
+
+    private function manageableWorker(int $workerId): Worker
+    {
+        $worker = $this->visibleWorker($workerId);
+        $this->authorize('manageBalance', $worker);
+
+        return $worker;
+    }
+
+    private function tenant(): Tenant
+    {
+        return Tenant::query()->findOrFail((int) Tenancy::id());
     }
 }

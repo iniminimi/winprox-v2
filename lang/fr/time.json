@@ -42,6 +42,12 @@
             "checkpoint": "Point de référence :date (:reason)",
             "future": "à venir",
             "empty": "Pas d’heures ni de récup ce mois-ci."
+        },
+        "begin": {
+            "open": "Modifier le solde",
+            "title": "Modifier le solde — :name",
+            "help": "C’est le solde du point de référence du :date (:reason). À partir de ce jour, WinProx continue avec le nouveau chiffre. La modification figure dans le journal d’audit.",
+            "amount": "Solde en heures (p. ex. 12:30, -3:15 ou 7,5)"
         }
     },
     "balance": {
