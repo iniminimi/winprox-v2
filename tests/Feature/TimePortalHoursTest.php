@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\Time\ListWorkerHoursAction;
+use App\Enums\ClockSource;
 use App\Enums\WorkShiftStatus;
 use App\Livewire\Public\TimePortal;
 use App\Models\ClockPoint;
@@ -267,4 +268,49 @@ it('isoleert eigen uren per tenant in de Action', function () {
     expect($hours->shifts)->toHaveCount(1)
         ->and($hours->shifts->first()->worker_id)->toBe($workerB->id)
         ->and($hours->shifts->first()->clock_in_at->format('H:i'))->toBe('10:00');
+});
+
+it('toont in Mijn uren dat de uitvoerder met de pincode op het klokscherm klokte', function () {
+    [$tenant, $team, $clockPoint, $worker] = hoursPortalTenant();
+    $pinDay = now()->startOfMonth()->addDays(2)->setTime(8, 0);
+    $phoneDay = now()->startOfMonth()->addDays(4)->setTime(8, 0);
+    WorkShift::factory()->closed()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clockPoint->id,
+        'clock_out_clock_point_id' => $clockPoint->id,
+        'clock_in_at' => $pinDay,
+        'clock_out_at' => $pinDay->copy()->setTime(16, 0),
+        'clock_in_source' => ClockSource::ClockPointQr,
+        'clock_out_source' => ClockSource::ClockDisplayPin,
+        'status' => WorkShiftStatus::Closed,
+    ]);
+    WorkShift::factory()->closed()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clockPoint->id,
+        'clock_out_clock_point_id' => $clockPoint->id,
+        'clock_in_at' => $phoneDay,
+        'clock_out_at' => $phoneDay->copy()->setTime(16, 0),
+        'clock_in_source' => ClockSource::ClockPointQr,
+        'clock_out_source' => ClockSource::ClockPointQr,
+        'status' => WorkShiftStatus::Closed,
+    ]);
+
+    $snapshot = app(ListWorkerHoursAction::class)->handle(
+        $worker,
+        (int) $tenant->id,
+        now()->startOfMonth(),
+        now()->endOfMonth(),
+    );
+    $byDate = $snapshot->days->keyBy('dateKey');
+
+    expect($byDate[$pinDay->toDateString()]->viaDisplayPin)->toBeTrue()
+        ->and($byDate[$phoneDay->toDateString()]->viaDisplayPin)->toBeFalse();
+
+    signInHoursWorker($clockPoint)
+        ->call('openHours')
+        ->assertSee(__('time.portal.hours.pin_badge'), false);
 });

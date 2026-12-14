@@ -524,7 +524,9 @@
             "step_power": "Allumez ensuite la nouvelle caméra dans le boîtier. L'écran lui donne automatiquement le wifi et un ticket.",
             "step_status": "Suivez le statut de la caméra sur cette page ou dans Plateforme > Appareils. Dès que la nouvelle caméra est enregistrée, vous y voyez quand elle a été vue pour la dernière fois.",
             "confirm": "Dissocier la caméra"
-        }
+        },
+        "pin_badge": "Code PIN écran",
+        "pin_badge_hint": "Pointage d’entrée ou de sortie avec le code PIN sur l’écran de pointage, sans smartphone."
     },
     "duration": {
         "hour_short": "h",
@@ -597,7 +599,8 @@
             "day_line": "In : :in - Out : :out - travaillé : :worked",
             "out_open": "—",
             "break_line": "Pause : :break",
-            "break_none": "aucune"
+            "break_none": "aucune",
+            "pin_badge": "Avec code PIN sur l’écran"
         },
         "clock_alert": {
             "absent": "Planifié, mais pas pointé",

@@ -128,7 +128,8 @@
             "day_line": "Intrare : :in - Ieșire : :out - lucrat : :worked",
             "out_open": "—",
             "break_line": "Pauză : :break",
-            "break_none": "niciuna"
+            "break_none": "niciuna",
+            "pin_badge": "Cu PIN pe ecranul de pontaj"
         },
         "clock_alert": {
             "absent": "Planificat, dar nepontat",

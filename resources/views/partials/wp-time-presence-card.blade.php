@@ -67,6 +67,9 @@
                 @if ($shift->isManuallyClockedIn())
                     <span class="wp-pill">{{ __('time.manual_clock_in.badge') }}</span>
                 @endif
+                @if ($shift->usedClockDisplayPin())
+                    @include('partials.wp-time-display-pin-pill')
+                @endif
                 @if ($isOnBreak)
                     <span class="wp-pill wp-pill--progress"><x-wp-icon name="coffee" />{{ __('time.presence.on_break') }}</span>
                 @endif

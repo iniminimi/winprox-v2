@@ -524,7 +524,9 @@
             "step_power": "Poi accendi la nuova fotocamera nella scatola. Lo schermo le dà automaticamente il wifi e un ticket.",
             "step_status": "Segui lo stato della fotocamera in questa pagina o in Piattaforma > Dispositivi. Appena la nuova fotocamera è registrata, vedi quando è stata vista l'ultima volta.",
             "confirm": "Scollega fotocamera"
-        }
+        },
+        "pin_badge": "PIN sul display",
+        "pin_badge_hint": "Timbratura di entrata o di uscita con il PIN sul display, senza smartphone."
     },
     "duration": {
         "hour_short": "h",
@@ -597,7 +599,8 @@
             "day_line": "In : :in - Out : :out - lavorato : :worked",
             "out_open": "—",
             "break_line": "Pausa : :break",
-            "break_none": "nessuna"
+            "break_none": "nessuna",
+            "pin_badge": "Con PIN sul display"
         },
         "clock_alert": {
             "absent": "Pianificato, ma non timbrato",

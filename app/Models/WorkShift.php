@@ -208,6 +208,13 @@ class WorkShift extends Model
         return $this->clock_in_source === ClockSource::Admin;
     }
 
+    /** In- of uitgeklokt met de pincode op het klokscherm (zonder gsm). */
+    public function usedClockDisplayPin(): bool
+    {
+        return $this->clock_in_source === ClockSource::ClockDisplayPin
+            || $this->clock_out_source === ClockSource::ClockDisplayPin;
+    }
+
     public function isOnBreak(): bool
     {
         if (! $this->status->isOpen()) {

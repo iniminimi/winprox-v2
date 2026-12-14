@@ -128,7 +128,8 @@
             "day_line": "Entrada : :in - Saída : :out - trabalhado : :worked",
             "out_open": "—",
             "break_line": "Pausa : :break",
-            "break_none": "nenhuma"
+            "break_none": "nenhuma",
+            "pin_badge": "Com PIN no ecrã de ponto"
         },
         "clock_alert": {
             "absent": "Planeado, mas sem entrada",

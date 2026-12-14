@@ -524,7 +524,9 @@
             "step_power": "Schalten Sie danach die neue Kamera in der Box ein. Der Bildschirm gibt ihr automatisch WLAN und ein Ticket.",
             "step_status": "Verfolgen Sie den Status bei der Kamera auf dieser Seite oder unter Plattform > Geräte. Sobald die neue Kamera angemeldet ist, steht dort, wann sie zuletzt gesehen wurde.",
             "confirm": "Kamera trennen"
-        }
+        },
+        "pin_badge": "PIN am Display",
+        "pin_badge_hint": "Mit der PIN am Stempeldisplay ein- oder ausgestempelt, ohne Handy."
     },
     "duration": {
         "hour_short": "h",
@@ -597,7 +599,8 @@
             "day_line": "In : :in - Aus : :out - gearbeitet : :worked",
             "out_open": "—",
             "break_line": "Pause : :break",
-            "break_none": "keine"
+            "break_none": "keine",
+            "pin_badge": "Mit PIN am Display"
         },
         "clock_alert": {
             "absent": "Geplant, aber nicht eingestempelt",

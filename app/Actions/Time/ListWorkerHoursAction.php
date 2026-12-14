@@ -97,6 +97,7 @@ class ListWorkerHoursAction
                     : __('time.portal.hours.break_none'),
             ]),
             clockAlerts: $clockAlerts,
+            viaDisplayPin: $sorted->contains(fn (WorkShift $shift) => $shift->usedClockDisplayPin()),
         );
     }
 

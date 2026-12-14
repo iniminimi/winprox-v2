@@ -97,6 +97,9 @@
                                 @if (! empty($block['manual']))
                                     <span class="wp-time-week__block-status">{{ __('time.manual_clock_in.badge') }}</span>
                                 @endif
+                                @if (! empty($block['displayPin']))
+                                    <span class="wp-time-week__block-status" title="{{ __('time.clock_displays.pin_badge_hint') }}">{{ __('time.clock_displays.pin_badge') }}</span>
+                                @endif
                                 @if (! empty($block['statusLabel']))
                                     <span class="wp-time-week__block-status">{{ $block['statusLabel'] }}</span>
                                 @endif

@@ -524,7 +524,9 @@
             "step_power": "Zet daarna de nieuwe camera aan in de doos. Het scherm geeft haar automatisch wifi en een ticket.",
             "step_status": "Volg de status bij de camera op deze pagina of in Platform > Toestellen. Zodra de nieuwe camera ingeschreven is, staat er wanneer ze laatst gezien is.",
             "confirm": "Camera loskoppelen"
-        }
+        },
+        "pin_badge": "Pincode klokscherm",
+        "pin_badge_hint": "In- of uitgeklokt met de pincode op het klokscherm, zonder gsm."
     },
     "duration": {
         "hour_short": "u",
@@ -597,7 +599,8 @@
             "day_line": "In : :in - Uit : :out - gewerkt : :worked",
             "out_open": "—",
             "break_line": "Pauze : :break",
-            "break_none": "geen"
+            "break_none": "geen",
+            "pin_badge": "Met pincode op het klokscherm"
         },
         "clock_alert": {
             "absent": "Ingepland, maar niet ingeklokt",

@@ -72,6 +72,9 @@
                                     @else
                                         {{ __('time.status.'.$shift->status->value) }}
                                     @endif
+                                    @if ($shift->usedClockDisplayPin())
+                                        <br>{{ __('time.clock_displays.pin_badge') }}
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

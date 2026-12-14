@@ -1607,3 +1607,53 @@ it('laat een medewerker geprikte uren corrigeren als de organisatie het toelaat,
         ->call('openCorrection', $otherShift->id)
         ->assertForbidden();
 });
+
+it('toont beheerder en medewerker een pil wanneer met de pincode op het klokscherm geklokt is', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $employee = User::factory()->create([
+        'tenant_id' => $tenant->id,
+        'role' => User::ROLE_EMPLOYEE,
+        'sees_all_locations' => true,
+    ]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $team->id,
+    ]);
+    $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
+    $this->travelTo(Carbon::parse('2026-10-13 09:00:00'));
+
+    $shift = app(ClockInAction::class)->handle($worker, $clockPoint, null, null, ClockSource::ClockDisplayPin);
+
+    expect($shift->usedClockDisplayPin())->toBeTrue();
+
+    foreach ([$admin, $employee] as $user) {
+        Livewire::actingAs($user)
+            ->test(ShiftsIndex::class)
+            ->assertSee(__('time.clock_displays.pin_badge'), false)
+            ->assertSee(__('time.clock_displays.pin_badge_hint'), false);
+
+        Livewire::actingAs($user)
+            ->test(PresenceIndex::class)
+            ->assertSee(__('time.clock_displays.pin_badge'), false);
+    }
+});
+
+it('toont geen pincode-pil bij inklokken met de gsm', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $team->id,
+    ]);
+    $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id]);
+    $this->travelTo(Carbon::parse('2026-10-13 09:00:00'));
+
+    $shift = app(ClockInAction::class)->handle($worker, $clockPoint);
+
+    expect($shift->usedClockDisplayPin())->toBeFalse();
+
+    Livewire::actingAs($admin)
+        ->test(ShiftsIndex::class)
+        ->assertDontSee(__('time.clock_displays.pin_badge_hint'), false);
+});

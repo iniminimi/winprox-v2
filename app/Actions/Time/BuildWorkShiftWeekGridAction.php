@@ -113,6 +113,7 @@ class BuildWorkShiftWeekGridAction
                     'workedMinutes' => $shift->netWorkMinutes(),
                     'statusLabel' => $this->statusLabel($shift),
                     'manual' => $shift->isManuallyClockedIn(),
+                    'displayPin' => $shift->usedClockDisplayPin(),
                     'topPct' => $this->pct($startMinute),
                     'heightPct' => $this->pct($endMinute - $startMinute),
                     'breaks' => $this->breakSegments($shift, $dayStart, $startMinute, $endMinute, $now),

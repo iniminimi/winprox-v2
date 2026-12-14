@@ -33,6 +33,9 @@
             @if ($shift->isManuallyClockedIn())
                 <span class="wp-pill">{{ __('time.manual_clock_in.badge') }}</span>
             @endif
+            @if ($shift->usedClockDisplayPin())
+                @include('partials.wp-time-display-pin-pill')
+            @endif
             @if ($showTeam)
                 <span class="wp-muted wp-text-sm">{{ $shift->team?->localizedName() }}</span>
             @endif

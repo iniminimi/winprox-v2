@@ -14,5 +14,7 @@ final class WorkerHoursDay
         public string $breakLine,
         /** @var list<PortalRosterClockAlert> */
         public array $clockAlerts = [],
+        /** Minstens één in- of uitklok die dag met de pincode op het klokscherm. */
+        public bool $viaDisplayPin = false,
     ) {}
 }

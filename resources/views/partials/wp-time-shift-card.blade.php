@@ -76,6 +76,9 @@
             @if ($shift->isManuallyClockedIn())
                 <span class="wp-pill wp-pill--progress">{{ __('time.manual_clock_in.badge') }}</span>
             @endif
+            @if ($shift->usedClockDisplayPin())
+                @include('partials.wp-time-display-pin-pill')
+            @endif
             <span class="wp-pill {{ $shift->status->isOpen() ? 'wp-pill--progress' : 'wp-pill--closed' }}">{{ $statusLabel }}</span>
             @if ($shift->status->isOpen())
                 <button type="button" class="btn btn--ghost btn--sm" wire:click="openForceClose({{ $shift->id }})">

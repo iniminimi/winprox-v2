@@ -524,7 +524,9 @@
             "step_power": "Then power on the new camera in the box. The display gives it Wi-Fi and a ticket automatically.",
             "step_status": "Follow the status at the camera on this page or in Platform > Devices. Once the new camera is enrolled, it shows when it was last seen.",
             "confirm": "Unlink camera"
-        }
+        },
+        "pin_badge": "Display PIN",
+        "pin_badge_hint": "Clocked in or out with the PIN on the clock display, without a phone."
     },
     "duration": {
         "hour_short": "h",
@@ -597,7 +599,8 @@
             "day_line": "In : :in - Out : :out - worked : :worked",
             "out_open": "—",
             "break_line": "Break : :break",
-            "break_none": "none"
+            "break_none": "none",
+            "pin_badge": "With PIN on the clock display"
         },
         "clock_alert": {
             "absent": "Scheduled, but not clocked in",
