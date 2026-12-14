@@ -10,6 +10,7 @@ use App\Actions\Settings\UpdateTenantEmployeesMayManageLocationsAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayViewOtherPresenceAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayManageScreensAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayCorrectRosterAction;
+use App\Actions\Settings\UpdateTenantEmployeesMayCorrectShiftsAction;
 use App\Actions\Settings\UpdateTenantEmployeesMayViewSenseAction;
 use App\Actions\Settings\UpdateTenantCameraPhotosStaffAction;
 use App\Actions\Settings\UpdateTenantPhotoAlbumAction;
@@ -26,6 +27,7 @@ use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageLocationsRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayViewOtherPresenceRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageScreensRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayCorrectRosterRequest;
+use App\Http\Requests\Settings\UpdateTenantEmployeesMayCorrectShiftsRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayViewSenseRequest;
 use App\Http\Requests\Team\UpdateTenantCustomersOnLocationRequest;
 use App\Actions\Time\RequestPresenceComplianceAction;
@@ -187,6 +189,8 @@ class Settings extends Component
 
     public bool $employeesMayCorrectRoster = false;
 
+    public bool $employeesMayCorrectShifts = false;
+
     public bool $timeRosterEnabled = true;
 
     public bool $timeAllowExternalWorkers = false;
@@ -239,6 +243,7 @@ class Settings extends Component
         $this->employeesMayViewSense = $tenant->employeesMayViewSense();
         $this->employeesMayManageScreens = $tenant->employeesMayManageScreens();
         $this->employeesMayCorrectRoster = (bool) $tenant->time_employee_roster_corrections;
+        $this->employeesMayCorrectShifts = (bool) $tenant->time_employee_shift_corrections;
 
         if ($this->canUpdateTenantBranding) {
             $this->fillOrganisationFromTenant($tenant);
@@ -1185,6 +1190,29 @@ class Settings extends Component
         );
 
         $this->employeesMayCorrectRoster = (bool) $updated->time_employee_roster_corrections;
+    }
+
+    public function updatedEmployeesMayCorrectShifts(bool $value, UpdateTenantEmployeesMayCorrectShiftsAction $update): void
+    {
+        $tenant = $this->resolveTenant();
+        if (! $tenant instanceof Tenant) {
+            return;
+        }
+
+        $this->authorize('manageOrganisation', $tenant);
+
+        $validated = Validator::make(
+            ['time_employee_shift_corrections' => $value],
+            UpdateTenantEmployeesMayCorrectShiftsRequest::ruleSet(),
+        )->validate();
+
+        $updated = $update->handle(
+            $tenant,
+            (bool) $validated['time_employee_shift_corrections'],
+            (int) auth()->id(),
+        );
+
+        $this->employeesMayCorrectShifts = (bool) $updated->time_employee_shift_corrections;
     }
 
     public function updatedEmployeesMayManageScreens(bool $value, UpdateTenantEmployeesMayManageScreensAction $update): void

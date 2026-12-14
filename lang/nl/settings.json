@@ -64,6 +64,8 @@
         "employees_view_other_presence_hint": "Standaard uit. Een medewerker ziet alleen wie aanwezig is op de Clock Points van haar locaties. Aan: ze ziet ook de aanwezigheid van de andere locaties.",
         "employees_correct_roster_label": "Medewerkers mogen het uurrooster in het verleden corrigeren",
         "employees_correct_roster_hint": "Standaard uit. Alleen een beheerder corrigeert een dag in het verleden in het uurrooster, met een reden. Aan: medewerkers mogen dat ook.",
+        "employees_correct_shifts_label": "Medewerkers mogen geprikte uren corrigeren",
+        "employees_correct_shifts_hint": "Standaard uit. Alleen een beheerder past in- en uitklokuren en pauzes van een afgesloten dienst aan. Aan: medewerkers mogen dat ook, voor uitvoerders van hun locaties. Elke correctie vraagt een reden en blijft zichtbaar in het logboek.",
         "employees_view_sense_label": "Medewerkers zien sensormetingen",
         "employees_view_sense_hint": "Standaard aan. Een medewerker ziet de Sense-metingen en alarmen van haar locaties op het beginscherm en in de meetlijst. Uit: alleen de beheerder.",
         "employees_manage_screens_label": "Medewerkers beheren schermen",

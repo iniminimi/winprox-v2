@@ -64,6 +64,8 @@
         "employees_view_other_presence_hint": "Off by default. A staff member only sees who is present at the Clock Points of her locations. On: she also sees presence at the other locations.",
         "employees_correct_roster_label": "Employees may correct the roster in the past",
         "employees_correct_roster_hint": "Off by default. Only an administrator corrects a past day in the roster, with a reason. On: employees may do this too.",
+        "employees_correct_shifts_label": "Employees may correct clocked hours",
+        "employees_correct_shifts_hint": "Off by default. Only an administrator changes the clock-in and clock-out times and breaks of a closed shift. On: employees may do this too, for workers at their locations. Every correction needs a reason and stays visible in the log.",
         "employees_view_sense_label": "Staff can view sensor readings",
         "employees_view_sense_hint": "On by default. A staff member sees the Sense readings and alarms of her locations on the home screen and in the readings list. Off: administrator only.",
         "employees_manage_screens_label": "Staff can manage screens",

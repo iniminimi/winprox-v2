@@ -35,12 +35,31 @@ class WorkShiftPolicy
             && ($user->isAdmin() || $user->isEmployee() || $user->is_superuser);
     }
 
+    /**
+     * Geprikte uren corrigeren: de beheerder altijd; een medewerker alleen als
+     * de tenant `time_employee_shift_corrections` aanzet (standaard uit), en
+     * dan enkel voor uitvoerders van de eigen locaties. Elke correctie vraagt
+     * een reden en komt in het auditlog (CorrectWorkShiftAction).
+     */
     public function correct(User $user, WorkShift $workShift): bool
     {
-        return $this->sameTenant($user, (int) $workShift->tenant_id)
-            && $this->moduleEnabledForUser($user)
-            && $user->isAdmin()
-            && ! $workShift->status->isOpen();
+        if (! $this->sameTenant($user, (int) $workShift->tenant_id)
+            || ! $this->moduleEnabledForUser($user)
+            || $workShift->status->isOpen()) {
+            return false;
+        }
+
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        if (! $user->isEmployee() || ! (bool) $this->resolveTenant($user)?->time_employee_shift_corrections) {
+            return false;
+        }
+
+        $worker = $workShift->worker;
+
+        return $worker !== null && $worker->isVisibleTo($user);
     }
 
     public function applyRequiredBreak(User $user, WorkShift $workShift): bool

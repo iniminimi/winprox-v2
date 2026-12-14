@@ -64,6 +64,8 @@
         "employees_view_other_presence_hint": "Disattivato per impostazione predefinita. Un dipendente vede solo chi è presente ai Clock Point delle sue sedi. Attivo: vede anche la presenza delle altre sedi.",
         "employees_correct_roster_label": "I collaboratori possono correggere i turni nel passato",
         "employees_correct_roster_hint": "Disattivato per impostazione predefinita. Solo un amministratore corregge un giorno passato nei turni, con un motivo. Attivo: anche i collaboratori possono farlo.",
+        "employees_correct_shifts_label": "I collaboratori possono correggere le ore timbrate",
+        "employees_correct_shifts_hint": "Disattivato per impostazione predefinita. Solo un amministratore modifica gli orari di entrata e uscita e le pause di un turno chiuso. Attivo: anche i collaboratori possono farlo, per gli operatori delle loro sedi. Ogni correzione richiede un motivo e resta visibile nel registro.",
         "employees_view_sense_label": "I dipendenti vedono le misurazioni dei sensori",
         "employees_view_sense_hint": "Attivo per impostazione predefinita. Un dipendente vede le misurazioni e gli allarmi Sense delle sue sedi nella schermata iniziale e nell'elenco delle misurazioni. Disattivato: solo l'amministratore.",
         "employees_manage_screens_label": "I dipendenti gestiscono gli schermi",

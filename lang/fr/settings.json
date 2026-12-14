@@ -64,6 +64,8 @@
         "employees_view_other_presence_hint": "Désactivé par défaut. Un collaborateur ne voit que qui est présent aux Clock Points de ses sites. Activé : il voit aussi la présence des autres sites.",
         "employees_correct_roster_label": "Les collaborateurs peuvent corriger l’horaire dans le passé",
         "employees_correct_roster_hint": "Désactivé par défaut. Seul un administrateur corrige un jour passé dans l’horaire, avec une raison. Activé : les collaborateurs le peuvent aussi.",
+        "employees_correct_shifts_label": "Les collaborateurs peuvent corriger les heures pointées",
+        "employees_correct_shifts_hint": "Désactivé par défaut. Seul un administrateur modifie les heures d’entrée et de sortie et les pauses d’un service clôturé. Activé : les collaborateurs le peuvent aussi, pour les exécutants de leurs sites. Chaque correction demande une raison et reste visible dans le journal.",
         "employees_view_sense_label": "Les collaborateurs voient les mesures des capteurs",
         "employees_view_sense_hint": "Activé par défaut. Un collaborateur voit les mesures et alarmes Sense de ses sites sur l'écran d'accueil et dans la liste des mesures. Désactivé : seulement l'administrateur.",
         "employees_manage_screens_label": "Les collaborateurs gèrent les écrans",

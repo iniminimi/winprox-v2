@@ -932,7 +932,9 @@ productsector op `Tenant`.
   moet lager zijn dan auto-close. Beheerder én medewerker mogen wijzigen. Checkmate
   blijft de globale `config/time.php`-waarden gebruiken.
 - **Shift corrigeren** (Time → Uren, admin): inklok, uitklok en pauze met verplichte
-  reden (`work_shift.corrected`). Uitklok **leeg** laten heropent de dienst (foutieve
+  reden (`work_shift.corrected`). Medewerkers ook als de tenant
+  `time_employee_shift_corrections` aanzet (Instellingen → Organisatie, standaard uit,
+  niet op Checkmate), en dan alleen voor uitvoerders die ze zien (`WorkShiftPolicy::correct`). Uitklok **leeg** laten heropent de dienst (foutieve
   uitklok). Geweigerd als die uitvoerder al een andere open dienst heeft. Geen extra
   CIAO IN/OUT.
 - **Weekweergave** (Time → Uren, knop **Lijst | Week**, `?view=week&week=YYYY-MM-DD`): alleen voor

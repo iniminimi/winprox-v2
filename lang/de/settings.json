@@ -64,6 +64,8 @@
         "employees_view_other_presence_hint": "Standardmäßig aus. Ein Mitarbeitender sieht nur, wer an den Clock Points seiner Standorte anwesend ist. Ein: er sieht auch die Anwesenheit der anderen Standorte.",
         "employees_correct_roster_label": "Mitarbeiter dürfen den Dienstplan in der Vergangenheit korrigieren",
         "employees_correct_roster_hint": "Standardmäßig aus. Nur ein Administrator korrigiert einen vergangenen Tag im Dienstplan, mit Begründung. An: auch Mitarbeiter dürfen das.",
+        "employees_correct_shifts_label": "Mitarbeiter dürfen gestempelte Stunden korrigieren",
+        "employees_correct_shifts_hint": "Standardmäßig aus. Nur ein Administrator ändert Ein- und Ausstempelzeiten und Pausen einer abgeschlossenen Schicht. An: auch Mitarbeiter dürfen das, für Ausführende ihrer Standorte. Jede Korrektur braucht eine Begründung und bleibt im Protokoll sichtbar.",
         "employees_view_sense_label": "Mitarbeitende sehen Sensormesswerte",
         "employees_view_sense_hint": "Standardmäßig an. Ein Mitarbeitender sieht die Sense-Messwerte und Alarme seiner Standorte auf der Startseite und in der Messliste. Aus: nur der Administrator.",
         "employees_manage_screens_label": "Mitarbeitende verwalten Bildschirme",

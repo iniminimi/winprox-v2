@@ -1528,3 +1528,82 @@ it('koppelt geen gsm bij ClockInAction met bron admin, ook als er een device mee
     expect($shift->clock_in_source)->toBe(ClockSource::Admin)
         ->and($shift->clock_in_device_id)->toBeNull();
 });
+
+it('laat een medewerker geprikte uren corrigeren als de organisatie het toelaat, alleen op eigen locaties', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $locationA = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $locationB = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $employee = User::factory()->employee()->create(['tenant_id' => $tenant->id]);
+    $employee->locations()->sync([$locationA->id]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $clockPoint = ClockPoint::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $locationA->id]);
+
+    $ownWorker = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id, 'field_icon_slug' => 'heart']);
+    $ownWorker->forceFill(['clocks_all_locations' => false])->save();
+    $ownWorker->locations()->sync([$locationA->id]);
+    $otherWorker = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id, 'field_icon_slug' => 'star']);
+    $otherWorker->forceFill(['clocks_all_locations' => false])->save();
+    $otherWorker->locations()->sync([$locationB->id]);
+
+    $makeShift = fn (Worker $worker) => WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clockPoint->id,
+        'status' => WorkShiftStatus::Closed,
+        'clock_in_at' => now()->subHours(8),
+        'clock_out_at' => now()->subHour(),
+        'total_break_minutes' => 0,
+    ]);
+    $ownShift = $makeShift($ownWorker);
+    $otherShift = $makeShift($otherWorker);
+
+    // Standaard uit: alleen de beheerder corrigeert.
+    expect((bool) $tenant->fresh()->time_employee_shift_corrections)->toBeFalse()
+        ->and($admin->can('correct', $ownShift))->toBeTrue()
+        ->and($employee->can('correct', $ownShift))->toBeFalse();
+
+    Livewire::actingAs($employee)
+        ->test(ShiftsIndex::class)
+        ->call('openCorrection', $ownShift->id)
+        ->assertForbidden();
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Pages\Settings::class)
+        ->assertSee(__('settings.org.employees_correct_shifts_label'))
+        ->set('employeesMayCorrectShifts', true)
+        ->assertHasNoErrors();
+
+    expect((bool) $tenant->fresh()->time_employee_shift_corrections)->toBeTrue()
+        ->and(DB::table('audit_logs')
+            ->where('action', 'tenant.employees_may_correct_shifts_updated')
+            ->where('tenant_id', $tenant->id)
+            ->exists())->toBeTrue();
+
+    $employee = $employee->fresh();
+    expect($employee->can('correct', $ownShift))->toBeTrue()
+        ->and($employee->can('correct', $otherShift))->toBeFalse();
+
+    $newClockIn = $ownShift->clock_in_at->copy()->addMinutes(15);
+
+    Livewire::actingAs($employee)
+        ->test(ShiftsIndex::class)
+        ->call('openCorrection', $ownShift->id)
+        ->set('correctionClockInDate', $newClockIn->format('Y-m-d'))
+        ->set('correctionClockInTime', $newClockIn->format('H:i'))
+        ->set('correctionReason', 'Te vroeg ingeklokt')
+        ->call('saveCorrection')
+        ->assertHasNoErrors();
+
+    expect($ownShift->fresh()->clock_in_at->format('Y-m-d H:i'))->toBe($newClockIn->format('Y-m-d H:i'))
+        ->and(DB::table('audit_logs')
+            ->where('action', 'work_shift.corrected')
+            ->where('model_id', $ownShift->id)
+            ->where('user_id', $employee->id)
+            ->exists())->toBeTrue();
+
+    Livewire::actingAs($employee)
+        ->test(ShiftsIndex::class)
+        ->call('openCorrection', $otherShift->id)
+        ->assertForbidden();
+});

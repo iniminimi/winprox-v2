@@ -141,6 +141,19 @@
                             </label>
                         </div>
                     @endif
+                    @if ($organisationTenant?->hasTimeModule() && ! $organisationTenant?->checkmateMode())
+                        <div class="wp-settings-subblock">
+                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_correct_shifts_label') }}</h3>
+                            <label class="wp-switch wp-check--boxed">
+                                <input type="checkbox" wire:model.live="employeesMayCorrectShifts">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>
+                                    {{ __('settings.org.employees_correct_shifts_label') }}
+                                    <br><span class="wp-hint">{{ __('settings.org.employees_correct_shifts_hint') }}</span>
+                                </span>
+                            </label>
+                        </div>
+                    @endif
                     @if ($organisationTenant?->timeRosterEnabled())
                         <div class="wp-settings-subblock">
                             <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_correct_roster_label') }}</h3>

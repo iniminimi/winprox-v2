@@ -64,6 +64,8 @@
         "employees_view_other_presence_hint": "Desactivado por defecto. Un empleado solo ve quién está presente en los Clock Points de sus sedes. Activado: también ve la presencia de las otras sedes.",
         "employees_correct_roster_label": "Los empleados pueden corregir el cuadrante en el pasado",
         "employees_correct_roster_hint": "Desactivado por defecto. Solo un administrador corrige un día pasado en el cuadrante, con un motivo. Activado: los empleados también pueden hacerlo.",
+        "employees_correct_shifts_label": "Los empleados pueden corregir las horas fichadas",
+        "employees_correct_shifts_hint": "Desactivado por defecto. Solo un administrador cambia las horas de entrada y salida y las pausas de un turno cerrado. Activado: los empleados también pueden hacerlo, para los operarios de sus ubicaciones. Cada corrección pide un motivo y queda visible en el registro.",
         "employees_view_sense_label": "El personal ve las mediciones de los sensores",
         "employees_view_sense_hint": "Activado por defecto. Un empleado ve las mediciones y alarmas Sense de sus sedes en la pantalla de inicio y en la lista de mediciones. Desactivado: solo el administrador.",
         "employees_manage_screens_label": "El personal gestiona las pantallas",
