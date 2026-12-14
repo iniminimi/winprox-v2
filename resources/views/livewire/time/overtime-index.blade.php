@@ -71,9 +71,14 @@
                             </td>
                             @foreach ($monthLabels as $month => $label)
                                 <td @class(['wp-overtime-table__negative' => $row['months'][$month] < 0])>
-                                    <button type="button" class="wp-overtime-table__month" wire:click="openDays({{ $row['id'] }}, {{ $month }})" title="{{ __('time.overtime.days.open') }}">
+                                    @if (isset($row['with_data'][$month]))
+                                        <button type="button" class="wp-overtime-table__month" wire:click="openDays({{ $row['id'] }}, {{ $month }})" title="{{ __('time.overtime.days.open') }}">
+                                            {{ \App\Support\Time\WorkDurationFormatter::signed($row['months'][$month]) }}
+                                        </button>
+                                    @else
+                                        {{-- Geen gegevens in die maand: niets om te openen. --}}
                                         {{ \App\Support\Time\WorkDurationFormatter::signed($row['months'][$month]) }}
-                                    </button>
+                                    @endif
                                 </td>
                             @endforeach
                         </tr>

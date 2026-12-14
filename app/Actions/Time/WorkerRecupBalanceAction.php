@@ -62,7 +62,7 @@ class WorkerRecupBalanceAction
      * als dat in dit jaar valt), `months` (1–12) en `total` = carry + maanden.
      *
      * @param  list<int>  $workerIds
-     * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint}>
+     * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint, with_data: array<int, true>}>
      */
     public function overview(Tenant $tenant, array $workerIds, ?CarbonImmutable $today = null): array
     {
@@ -166,7 +166,7 @@ class WorkerRecupBalanceAction
     /**
      * @param  list<int>  $workerIds
      * @param  array<int, array<string, array{worked: int, planned: int, recup: int}>>|null  $parts  per dag: gewerkt (+), gepland (−), recup (−)
-     * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint}>
+     * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint, with_data: array<int, true>}>
      */
     private function compute(Tenant $tenant, array $workerIds, ?CarbonImmutable $today, ?string $checkpointsBefore, ?array &$parts = null): array
     {
@@ -195,19 +195,24 @@ class WorkerRecupBalanceAction
             $checkpoint = $checkpoints[$workerId] ?? null;
             $carry = $checkpoint?->balance_minutes ?? 0;
             $months = array_fill(1, 12, 0);
+            $withData = [];
             foreach ($byDate[$workerId] ?? [] as $date => $minutes) {
                 if ($date < $yearStart) {
                     $carry += $minutes;
 
                     continue;
                 }
-                $months[(int) substr($date, 5, 2)] += $minutes;
+                $month = (int) substr($date, 5, 2);
+                $months[$month] += $minutes;
+                // Ook een maand die op 0 uitkomt (gewerkt = gepland) heeft gegevens.
+                $withData[$month] = true;
             }
             $result[$workerId] = [
                 'carry' => $carry,
                 'months' => $months,
                 'total' => $carry + array_sum($months),
                 'checkpoint' => $checkpoint,
+                'with_data' => $withData,
             ];
         }
 

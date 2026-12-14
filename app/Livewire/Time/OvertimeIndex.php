@@ -106,6 +106,7 @@ class OvertimeIndex extends Component
                 'carry' => $row['carry'] ?? 0,
                 'total' => $total,
                 'checkpoint' => $row['checkpoint'] ?? null,
+                'with_data' => $row['with_data'] ?? [],
             ];
         }
 

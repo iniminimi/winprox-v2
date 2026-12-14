@@ -336,6 +336,8 @@ it('toont per dag gewerkt, gepland, recup en het lopende saldo, ook recup die no
 
     Livewire::actingAs($admin)
         ->test(OvertimeIndex::class)
+        ->assertSeeHtml('openDays('.$worker->id.', 12)')
+        ->assertDontSeeHtml('openDays('.$worker->id.', 11)')
         ->call('openDays', $worker->id, 12)
         ->assertSee(__('time.overtime.days.recup'))
         ->assertSee(__('time.overtime.days.future'))
