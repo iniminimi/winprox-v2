@@ -70,6 +70,20 @@ it('toont het WinProx-icoon op elk clock point', function () {
         ->assertSee(__('time.portal.homescreen.title'), false);
 });
 
+it('toont de hulp-assistent op het clock point zolang de proef aan staat', function () {
+    [, , $clockPoint] = homescreenClockPointSetup();
+
+    $this->get('/time/'.$clockPoint->qr_token)
+        ->assertOk()
+        ->assertSee('id="wp-help-chat-panel"', false);
+
+    config(['portal.assistant_enabled' => false]);
+
+    $this->get('/time/'.$clockPoint->qr_token)
+        ->assertOk()
+        ->assertDontSee('id="wp-help-chat-panel"', false);
+});
+
 it('opent de startscherm-hulp op elk clock point', function () {
     [, , $clockPoint] = homescreenClockPointSetup();
 
