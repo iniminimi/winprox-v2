@@ -5,19 +5,21 @@ declare(strict_types=1);
 namespace App\Actions\Ota;
 
 use App\Enums\FirmwareReleaseStatus;
+use App\Enums\HardwareDeviceType;
 use App\Models\HardwareDevice;
 use App\Models\PlatformOtaSetting;
 use App\Support\Ota\OtaSchedule;
 use Illuminate\Support\Facades\URL;
 
 /**
- * OTA-velden voor het ping-antwoord van één prikklok.
+ * OTA-velden voor het ping-antwoord van één prikklok, of de statuscheck van één camera.
  * - ota_window: altijd. Nachtvenster (config ota.window), het eigen venster van de prikklok,
  *   het gekozen uur bij "Op een tijdstip", of de hele dag bij "Onmiddellijk" (OtaSchedule).
  * - update: alleen bij een actieve uitrol die al gestart is (goedgekeurd tijdstip voorbij),
  *   noodrem uit, juiste variant en een andere versie.
  *   De url is tijdelijk en ondertekend voor dit ene toestel; de download vraagt ook de sleutel.
  * - ota_texts: meldingen op het scherm (bezig / gelukt / niet gelukt) in de taal van de prikklok.
+ *   Een camera heeft geen scherm: geen teksten, en de download loopt via haar eigen route.
  * - ota_command rollback: alleen na een klik van de superuser, voor de versie die nu draait.
  */
 final class BuildOtaPingPayloadAction
@@ -34,8 +36,11 @@ final class BuildOtaPingPayloadAction
         if ($device === null || ! $device->otaCapable()) {
             return $payload;
         }
+        $camera = $device->type === HardwareDeviceType::Camera;
         // Teksten voor het scherm tijdens en na een update, in de taal van de prikklok.
-        $payload['ota_texts'] = self::texts($locale);
+        if (! $camera) {
+            $payload['ota_texts'] = self::texts($locale);
+        }
 
         if ($device->ota_rollback_requested_at !== null
             && $device->ota_rollback_from !== null
@@ -64,7 +69,7 @@ final class BuildOtaPingPayloadAction
             'sha256' => $release->sha256,
             'sig' => $release->signature,
             'url' => URL::temporarySignedRoute(
-                'api.v1.time.clock-displays.firmware',
+                $camera ? 'api.v1.cameras.firmware' : 'api.v1.time.clock-displays.firmware',
                 now()->addMinutes((int) config('ota.url_ttl_minutes')),
                 ['release' => $release->id, 'device' => $device->id],
             ),

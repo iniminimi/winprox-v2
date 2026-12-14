@@ -9,7 +9,8 @@ namespace App\Support\Ops;
  *
  * Staat er een flash.json naast firmware.bin, dan gelden die adressen, bv.
  * {"bootloader": "0x0", "partitions": "0x8000", "boot_app0": "0x10000", "firmware": "0x20000"}
- * (OTA-tabel). Zonder flash.json: de oude indeling (bootloader 0x0, partities
+ * (OTA-tabel). De camera met OTA zet er ook haar modellen in (human_face_feat, pedestrian_det,
+ * human_face_det): die staan in eigen partities en gaan alleen bij de USB-flash mee. Zonder flash.json: de oude indeling (bootloader 0x0, partities
  * 0x8000, firmware 0x10000). Staan bootloader.bin en partitions.bin naast
  * firmware.bin, dan gaan die mee, niet de algemene paden uit config: de D1
  * kreeg zo de OTA-tabel van de D1S met zijn programma op 0x10000 en bleef in
@@ -21,7 +22,7 @@ final class FlashLayout
     public const FILE = 'flash.json';
 
     /** @var list<string> */
-    private const NAMES = ['bootloader', 'partitions', 'boot_app0', 'firmware'];
+    private const NAMES = ['bootloader', 'partitions', 'boot_app0', 'firmware', 'human_face_feat', 'pedestrian_det', 'human_face_det'];
 
     /** @var list<string> */
     private const REQUIRED = ['bootloader', 'partitions', 'firmware'];

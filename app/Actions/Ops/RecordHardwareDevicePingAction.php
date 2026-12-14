@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Ping van een klokscherm in de inventaris: tijdstip, firmwareversie en geheugen.
+ * Ping van een klokscherm (of statuscheck van een camera) in de inventaris: tijdstip,
+ * firmwareversie en geheugen.
  * Zoekt op MAC; een scherm dat niet in de inventaris staat, wordt overgeslagen.
  * Oude firmware stuurt geen versie of geheugen: dan blijven die leeg.
  */
@@ -30,6 +31,7 @@ final class RecordHardwareDevicePingAction
         ?string $otaVariant = null,
         ?string $otaSlot = null,
         ?string $otaResult = null,
+        HardwareDeviceType $type = HardwareDeviceType::ClockDisplay,
     ): ?HardwareDevice {
         // Code vóór de migratie (deploy zonder migrate): niets doen in plaats van falen.
         if (! self::columnsReady()) {
@@ -42,7 +44,7 @@ final class RecordHardwareDevicePingAction
 
         $device = HardwareDevice::query()
             ->where('mac', $normalized)
-            ->where('type', HardwareDeviceType::ClockDisplay->value)
+            ->where('type', $type->value)
             ->first();
         if ($device === null) {
             return null;

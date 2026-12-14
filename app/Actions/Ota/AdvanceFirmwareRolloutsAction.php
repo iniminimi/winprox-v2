@@ -7,7 +7,6 @@ namespace App\Actions\Ota;
 use App\Actions\Audit\LogAuditAction;
 use App\Enums\FirmwareRolloutMode;
 use App\Enums\FirmwareRolloutStatus;
-use App\Enums\HardwareDeviceType;
 use App\Enums\OtaDeviceState;
 use App\Models\FirmwareRollout;
 use App\Models\HardwareDevice;
@@ -117,7 +116,7 @@ final class AdvanceFirmwareRolloutsAction
         $size = max(1, (int) ($rollout->batch_size ?? PlatformOtaSetting::batchSize()));
 
         $devices = HardwareDevice::query()
-            ->where('type', HardwareDeviceType::ClockDisplay->value)
+            ->whereIn('type', HardwareDevice::otaTypeValues())
             ->where('is_test_device', false)
             ->where('ota_variant', $release->variant->value)
             ->where('ota_slot', 'like', 'ota%')

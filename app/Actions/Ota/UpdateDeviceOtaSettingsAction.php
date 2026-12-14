@@ -6,7 +6,6 @@ namespace App\Actions\Ota;
 
 use App\Actions\Audit\LogAuditAction;
 use App\Data\Ota\DeviceOtaSettingsData;
-use App\Enums\HardwareDeviceType;
 use App\Models\HardwareDevice;
 use InvalidArgumentException;
 
@@ -20,7 +19,7 @@ final class UpdateDeviceOtaSettingsAction
 
     public function handle(HardwareDevice $device, DeviceOtaSettingsData $data, int $actorUserId): HardwareDevice
     {
-        if ($device->type !== HardwareDeviceType::ClockDisplay) {
+        if (! in_array($device->type, HardwareDevice::OTA_TYPES, true)) {
             throw new InvalidArgumentException('ota_device_invalid');
         }
 

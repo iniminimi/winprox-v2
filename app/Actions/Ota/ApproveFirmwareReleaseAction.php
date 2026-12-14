@@ -9,7 +9,6 @@ use App\Data\Ota\ApproveFirmwareReleaseData;
 use App\Enums\FirmwareReleaseStatus;
 use App\Enums\FirmwareRolloutMode;
 use App\Enums\FirmwareRolloutStatus;
-use App\Enums\HardwareDeviceType;
 use App\Enums\OtaDeviceState;
 use App\Models\FirmwareRelease;
 use App\Models\FirmwareRollout;
@@ -134,7 +133,7 @@ final class ApproveFirmwareReleaseAction
     private function testDevices(FirmwareRelease $release): Collection
     {
         return HardwareDevice::query()
-            ->where('type', HardwareDeviceType::ClockDisplay->value)
+            ->whereIn('type', HardwareDevice::otaTypeValues())
             ->where('is_test_device', true)
             ->where('ota_variant', $release->variant->value)
             ->where('ota_slot', 'like', 'ota%')

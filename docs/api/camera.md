@@ -118,6 +118,12 @@ The organisation must be active. Checkmate organisations are refused.
 
 Returns `{ "data": { "forwarding": true } }` or `false`. Call this before sending a photo. A successful call marks the camera as seen.
 
+A box camera with remote updates (OTA) sends `X-WinProx-Firmware`, `X-WinProx-Variant: camera`, `X-WinProx-Ota-Slot` and, when there is something to report, `X-WinProx-Ota-Result` (same values as the clock ping). The answer then also carries `ota_window` and, during an approved rollout, `update` (`version`, `variant`, `size`, `sha256`, `sig`, `url`) or `ota_command`. It never carries `ota_texts`: the camera has no screen. Errors in this part never break the status call.
+
+## `GET /api/v1/cameras/firmware/{release}/{device}`
+
+The `update.url` from the status call: temporary and signed for one device. Needs the camera key and `X-WinProx-Mac` of that camera; the device must be this camera and be in an active rollout of that release. `403 not_available` otherwise.
+
 ## `POST /api/v1/cameras/photos`
 
 Multipart field name: `photo`. JPEG, PNG or WebP. When forwarding is off, the photo is refused and nothing is stored.

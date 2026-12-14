@@ -132,10 +132,19 @@ class HardwareDevice extends Model
         return $this->ota_variant !== null && str_starts_with((string) $this->ota_slot, 'ota_');
     }
 
-    /** Prikklokken die firmware voor updates op afstand draaien (gekende variant). */
+    /** Soorten toestellen met updates op afstand: prikklokken en de camera in de doos. */
+    public const OTA_TYPES = [HardwareDeviceType::ClockDisplay, HardwareDeviceType::Camera];
+
+    /** @return list<string> */
+    public static function otaTypeValues(): array
+    {
+        return array_map(fn (HardwareDeviceType $type): string => $type->value, self::OTA_TYPES);
+    }
+
+    /** Toestellen die firmware voor updates op afstand draaien (gekende variant): prikklokken en camera's. */
     public function scopeOtaClocks(Builder $query): void
     {
-        $query->where('type', HardwareDeviceType::ClockDisplay->value)->whereNotNull('ota_variant');
+        $query->whereIn('type', self::otaTypeValues())->whereNotNull('ota_variant');
     }
 
     /**

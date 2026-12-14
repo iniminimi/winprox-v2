@@ -33,7 +33,7 @@ final class StoreFirmwareReleaseAction
         if (str_ends_with($data->version, '-dirty') || $data->version === 'onbekend') {
             throw new InvalidArgumentException('ota_version_dirty');
         }
-        if (strlen($firmwareBytes) !== $data->size || $data->size > (int) config('ota.max_size')) {
+        if (strlen($firmwareBytes) !== $data->size || $data->size > $data->variant->maxSize()) {
             throw new InvalidArgumentException('ota_size_mismatch');
         }
         if (! hash_equals($data->sha256, hash('sha256', $firmwareBytes))) {

@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Firmware-updates op afstand (OTA) voor prikklokken. Zie docs/ota.md in winprox-clock.
+ * Firmware-updates op afstand (OTA) voor prikklokken en de camera in de doos. Zie docs/ota.md
+ * in winprox-clock en AGENTS.md in winprox-camera.
  * De noodrem "Alle updates stoppen" staat in de database (platform_ota_settings), niet hier.
  */
 return [
@@ -27,4 +28,7 @@ return [
 
     // Grootste beeld: één app-plaats van partitions_ota.csv (0x3F0000).
     'max_size' => 0x3F0000,
+
+    // Camera (XIAO): één app-plaats van partitions.csv in winprox-camera (0x300000).
+    'max_size_camera' => 0x300000,
 ];

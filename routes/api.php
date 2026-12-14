@@ -68,6 +68,10 @@ Route::prefix('v1')->group(function () {
     Route::get('cameras/status', [CameraClaimController::class, 'status'])
         ->middleware(['camera.device', 'throttle:60,1'])
         ->name('api.v1.cameras.status');
+    // Update op afstand voor de camera in de doos: ondertekende url, camerasleutel en MAC.
+    Route::get('cameras/firmware/{release}/{device}', [CameraClaimController::class, 'firmware'])
+        ->middleware(['camera.device', 'signed', 'throttle:6,1,camera-firmware'])
+        ->name('api.v1.cameras.firmware');
     Route::post('cameras/photos', [CameraPhotoController::class, 'store'])
         ->middleware(['camera.device', 'throttle:30,1'])
         ->name('api.v1.cameras.photos.store');

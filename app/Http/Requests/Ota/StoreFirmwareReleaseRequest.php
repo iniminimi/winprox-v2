@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Ota;
 
+use App\Enums\FirmwareVariant;
 use App\Support\Validation\TextDescriptionLimits;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
@@ -64,7 +66,7 @@ class StoreFirmwareReleaseRequest extends FormRequest
     public static function manifestRules(): array
     {
         return [
-            'variant' => ['required', 'string', 'in:d1,d1s'],
+            'variant' => ['required', 'string', Rule::in(array_map(fn (FirmwareVariant $v): string => $v->value, FirmwareVariant::cases()))],
             'version' => ['required', 'string', 'regex:/^[A-Za-z0-9._]{1,24}$/'],
             'size' => ['required', 'integer', 'min:1', 'max:'.(int) config('ota.max_size')],
             'sha256' => ['required', 'string', 'regex:/^[0-9a-fA-F]{64}$/'],

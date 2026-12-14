@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Ota;
 
-use App\Enums\HardwareDeviceType;
+use App\Models\HardwareDevice;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,7 +26,7 @@ class UpdateDeviceFirmwareNowRequest extends FormRequest
     public static function ruleSet(): array
     {
         return [
-            'device_id' => ['required', 'integer', Rule::exists('hardware_devices', 'id')->where('type', HardwareDeviceType::ClockDisplay->value)],
+            'device_id' => ['required', 'integer', Rule::exists('hardware_devices', 'id')->whereIn('type', HardwareDevice::otaTypeValues())],
         ];
     }
 }
