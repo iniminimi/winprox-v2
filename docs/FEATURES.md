@@ -1918,7 +1918,7 @@ teammededeling (§6.2).
 - **Gsm-portaal:** tegel Berichten met teller → gesprekken → gesprek (`ManagesPortalMessages`).
   Push zonder de tekst (`portal.messages.push_*`, opent `?open=messages`). Gesprek vernieuwt
   elke 20 s.
-- **Beheer:** menu-item Berichten met teller (`MessagesNavLink`), pagina `/berichten`
+- **Beheer:** menu-item Berichten onder Personen, met teller (`MessagesNavLink`), pagina `/berichten`
   (`messages.index`). Geen push voor backoffice.
 - **Privé (hard):** alleen afzender en ontvanger. Geen meeleesscherm, ook niet voor de
   beheerder of de superuser in de supportweergave (`DirectMessagePolicy`). Tekst versleuteld

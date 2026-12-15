@@ -294,10 +294,6 @@
                         </div>
                     @endif
 
-                    @if (! $checkmateNav && ($authUser?->can('viewAny', \App\Models\DirectMessage::class) ?? false))
-                        <livewire:components.messages-nav-link />
-                    @endif
-
                     @if ($isPlatformOnlySuperuser)
                         <hr class="wp-nav-divider" role="presentation" aria-hidden="true">
 
@@ -500,7 +496,7 @@
                                 || ($showCustomersNav && request()->routeIs('customers.*'))
                                 || ($showPhotoAlbumNavItem && request()->routeIs('photo-album.*'));
 
-                            $peopleGroupActive = request()->routeIs('team.index', 'team.show') || request()->routeIs('workers.index');
+                            $peopleGroupActive = request()->routeIs('team.index', 'team.show') || request()->routeIs('workers.index') || request()->routeIs('messages.*');
                             $peopleSection = request()->routeIs('team.index') ? (string) request()->query('section', '') : '';
                             $backofficeNavActive = request()->routeIs('team.index') && $peopleSection === 'backoffice';
                             $teamsNavActive = request()->routeIs('team.show') || (request()->routeIs('team.index') && $peopleSection !== 'backoffice');
@@ -688,6 +684,9 @@
                                        @click="nav = false">
                                         <span>{{ __('common.nav.workers') }}</span>
                                     </a>
+                                    @can('viewAny', App\Models\DirectMessage::class)
+                                        <livewire:components.messages-nav-link />
+                                    @endcan
                                 </div>
                             </details>
 
