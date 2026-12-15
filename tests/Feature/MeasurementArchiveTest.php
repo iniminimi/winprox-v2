@@ -3,9 +3,11 @@
 use App\Actions\Retention\ArchiveDueMeasurementsAction;
 use App\Actions\Retention\ArchiveTenantMeasurementsAction;
 use App\Actions\Retention\PruneExpiredTimeArchivesAction;
+use App\Enums\MeasurementArchiveMailKind;
 use App\Enums\TenantTimeArchiveKind;
 use App\Livewire\Dashboard;
 use App\Livewire\Pages\Subscription;
+use App\Mail\MeasurementArchiveMail;
 use App\Models\AuditLog;
 use App\Models\EsgIndicator;
 use App\Models\EsgMeasurement;
@@ -21,6 +23,7 @@ use App\Models\User;
 use App\Support\Tenancy;
 use App\Support\Time\TimeArchiveCsv;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
@@ -278,4 +281,84 @@ it('toont de metingen-zip ook aan een Checkmate-klant, op het beginscherm en op 
     Livewire::actingAs($ctx['admin'])
         ->test(Subscription::class)
         ->assertSee(__('subscription.measurement_archives.label', ['from' => '10-01-2026', 'to' => '09-07-2026']));
+});
+
+function measurementDueAt(string $at, bool $dryRun = false): array
+{
+    return app(ArchiveDueMeasurementsAction::class)->handle($dryRun, Carbon::parse($at, 'Europe/Brussels'));
+}
+
+it('mailt de beheerders en de superuser één keer als de zip klaarstaat en één keer de laatste week', function () {
+    Storage::fake('local');
+    Mail::fake();
+    $ctx = measurementArchiveTenant();
+    measurementSense($ctx, '2026-01-10 10:00:00');
+    $secondAdmin = User::factory()->admin()->create(['tenant_id' => $ctx['tenant']->id, 'locale' => 'fr']);
+    $employee = User::factory()->employee()->create(['tenant_id' => $ctx['tenant']->id]);
+    $superuser = User::factory()->superuser()->create(['locale' => 'en']);
+    $other = Tenant::factory()->create();
+    $otherAdmin = User::factory()->admin()->create(['tenant_id' => $other->id]);
+
+    expect(measurementDueAt('2027-01-10 03:30:00', true)['mailed'])->toBe(0);
+    Mail::assertNothingSent();
+
+    expect(measurementDueAt('2027-01-10 03:30:00')['mailed'])->toBe(3);
+    Mail::assertSentCount(3);
+    foreach ([$ctx['admin'], $secondAdmin, $superuser] as $user) {
+        Mail::assertSent(MeasurementArchiveMail::class, fn (MeasurementArchiveMail $mail): bool => $mail->hasTo($user->email)
+            && $mail->kind === MeasurementArchiveMailKind::Ready
+            && $mail->periodFrom === '10-01-2026'
+            && $mail->periodTo === '09-07-2026'
+            && $mail->lastDay === '09-02-2027');
+    }
+    foreach ([$employee, $otherAdmin] as $user) {
+        Mail::assertNotSent(MeasurementArchiveMail::class, fn (MeasurementArchiveMail $mail): bool => $mail->hasTo($user->email));
+    }
+
+    $archive = TenantTimeArchive::query()->where('kind', TenantTimeArchiveKind::Measurements)->first();
+    expect($archive->ready_mailed_at)->not->toBeNull()
+        ->and($archive->warning_mailed_at)->toBeNull();
+
+    $mail = new MeasurementArchiveMail($superuser, MeasurementArchiveMailKind::Ready, (string) $ctx['tenant']->name, '10-01-2026', '09-07-2026', '09-02-2027');
+    $mail->assertHasSubject(__('mail.measurement_archive.ready_subject', ['tenant' => $ctx['tenant']->name], 'en'));
+    $mail->assertSeeInHtml(route('platform.tenants'));
+    $adminMail = new MeasurementArchiveMail($ctx['admin'], MeasurementArchiveMailKind::Ready, (string) $ctx['tenant']->name, '10-01-2026', '09-07-2026', '09-02-2027');
+    $adminMail->assertSeeInHtml(route('subscription.index'));
+    $adminMail->assertSeeInHtml('09-02-2027');
+
+    measurementDueAt('2027-01-20 03:30:00');
+    Mail::assertSentCount(3);
+
+    measurementDueAt('2027-02-02 03:30:00');
+    Mail::assertSentCount(3);
+
+    expect(measurementDueAt('2027-02-03 03:30:00')['mailed'])->toBe(3);
+    Mail::assertSentCount(6);
+    Mail::assertSent(MeasurementArchiveMail::class, fn (MeasurementArchiveMail $mail): bool => $mail->hasTo($superuser->email)
+        && $mail->kind === MeasurementArchiveMailKind::Warning);
+    expect($archive->fresh()->warning_mailed_at)->not->toBeNull();
+
+    measurementDueAt('2027-02-05 03:30:00');
+    Mail::assertSentCount(6);
+
+    expect(AuditLog::query()->withoutGlobalScopes()->where('tenant_id', $ctx['tenant']->id)->where('action', 'measurement_archive.mailed')->count())->toBe(2);
+});
+
+it('laat een mislukte mail het maken en wissen van de zip niet tegenhouden en probeert opnieuw', function () {
+    Storage::fake('local');
+    $ctx = measurementArchiveTenant();
+    $first = measurementSense($ctx, '2026-01-10 10:00:00');
+    Mail::shouldReceive('to')->andThrow(new RuntimeException('smtp down'));
+
+    $stats = measurementDueAt('2027-01-10 03:30:00');
+    $archive = TenantTimeArchive::query()->where('kind', TenantTimeArchiveKind::Measurements)->first();
+    expect($stats['archived'])->toBe(1)
+        ->and($stats['mailed'])->toBe(0)
+        ->and($archive)->not->toBeNull()
+        ->and($archive->ready_mailed_at)->toBeNull();
+
+    $stats = measurementDueAt('2027-02-10 03:30:00');
+    expect($stats['deleted'])->toBe(1)
+        ->and(SenseReading::query()->withoutGlobalScopes()->whereKey($first->id)->exists())->toBeFalse()
+        ->and(TenantTimeArchive::query()->whereKey($archive->id)->exists())->toBeFalse();
 });

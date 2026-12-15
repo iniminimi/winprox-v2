@@ -522,7 +522,7 @@
                     "I log tecnici degli errori restano solo sul server e sono conservati al massimo 14 giorni.",
                     "Turni, ore timbrate e richieste restano sullo schermo per l’anno in corso e quello precedente. Il 1° febbraio l’anno prima di quelli va in un file in fondo ad Abbonamento e ci resta tre anni.",
                     "Una foto con una richiesta di assenza è visibile solo all’operatore e a chi tratta la richiesta. WinProx la conserva 6 mesi con la richiesta. Poi resta un mese in un file in fondo ad Abbonamento. Da 5 mesi la schermata iniziale avvisa.",
-                    "Le misurazioni (Sense, misurazioni delle unità ed ESG) restano un anno in WinProx. Poi i 6 mesi più vecchi restano un mese in un file in fondo ad Abbonamento e vengono eliminati. La schermata iniziale lo segnala e avvisa una settimana prima. Così restano sempre online almeno 6 mesi di misurazioni.",
+                    "Le misurazioni (Sense, misurazioni delle unità ed ESG) restano un anno in WinProx. Poi i 6 mesi più vecchi restano un mese in un file in fondo ad Abbonamento e vengono eliminati. La schermata iniziale e un’e-mail all’amministratore lo segnalano, e avvisano una settimana prima. Così restano sempre online almeno 6 mesi di misurazioni.",
                     "Il riquadro File conservati è già in fondo ad Abbonamento, anche se non c'è ancora nessun file."
                 ],
                 "key": "privacy"

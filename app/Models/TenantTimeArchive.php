@@ -32,6 +32,8 @@ class TenantTimeArchive extends Model
         'kind' => TenantTimeArchiveKind::class,
         'bytes' => 'integer',
         'available_until' => 'datetime',
+        'ready_mailed_at' => 'datetime',
+        'warning_mailed_at' => 'datetime',
     ];
 
     public function storagePath(): string

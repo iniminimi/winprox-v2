@@ -299,5 +299,16 @@
         "stopped_next": "Un reloj de fichaje con un problema vuelve solo a la versión anterior. Consulte los detalles en Dispositivos.",
         "open_devices": "Ir a Dispositivos",
         "link_fallback": "Si el botón no funciona, copie este enlace:"
+    },
+    "measurement_archive": {
+        "ready_subject": ":tenant — Mediciones listas para descargar",
+        "warning_subject": ":tenant — La descarga de mediciones desaparece en una semana",
+        "ready_intro": "Las mediciones de :tenant del :from al :to están en un archivo zip en Suscripción. Puede descargarlo hasta el :date inclusive.",
+        "warning_intro": "El archivo zip con las mediciones de :tenant del :from al :to solo sigue disponible hasta el :date inclusive. Descárguelo ahora desde Suscripción.",
+        "deleted_after": "Después del :date se eliminan el archivo y esas mediciones. Así siempre quedan al menos seis meses de mediciones en WinProx.",
+        "superuser_note": "Recibe este correo como superusuario. Los administradores de :tenant recibieron el mismo correo.",
+        "open_subscription": "Ir a Suscripción",
+        "open_tenants": "Ir a Tenants",
+        "link_fallback": "Si el botón no funciona, copie este enlace:"
     }
 }

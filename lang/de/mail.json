@@ -299,5 +299,16 @@
         "stopped_next": "Eine Stempeluhr mit einem Problem kehrt von selbst zur vorherigen Version zurück. Details finden Sie unter Geräte.",
         "open_devices": "Zu Geräte",
         "link_fallback": "Wenn die Schaltfläche nicht funktioniert, kopieren Sie diesen Link:"
+    },
+    "measurement_archive": {
+        "ready_subject": ":tenant — Messungen bereit zum Herunterladen",
+        "warning_subject": ":tenant — Download der Messungen verschwindet innerhalb einer Woche",
+        "ready_intro": "Die Messungen von :tenant vom :from bis einschließlich :to liegen als ZIP-Datei unter Abonnement. Sie können sie bis einschließlich :date herunterladen.",
+        "warning_intro": "Die ZIP-Datei mit den Messungen von :tenant vom :from bis einschließlich :to bleibt nur noch bis einschließlich :date verfügbar. Laden Sie sie jetzt über Abonnement herunter.",
+        "deleted_after": "Nach dem :date werden die Datei und diese Messungen gelöscht. So bleiben immer mindestens sechs Monate Messungen in WinProx.",
+        "superuser_note": "Sie erhalten diese E-Mail als Superuser. Die Administratoren von :tenant haben dieselbe E-Mail erhalten.",
+        "open_subscription": "Zum Abonnement",
+        "open_tenants": "Zu Tenants",
+        "link_fallback": "Wenn die Schaltfläche nicht funktioniert, kopieren Sie diesen Link:"
     }
 }

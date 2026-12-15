@@ -299,5 +299,16 @@
         "stopped_next": "A time clock with a problem returns to the previous version by itself. See the details on Devices.",
         "open_devices": "Go to Devices",
         "link_fallback": "If the button does not work, copy this link:"
+    },
+    "measurement_archive": {
+        "ready_subject": ":tenant — Measurements ready to download",
+        "warning_subject": ":tenant — Measurement download disappears within a week",
+        "ready_intro": "The measurements of :tenant from :from to :to are in a zip file on Subscription. You can download it until :date.",
+        "warning_intro": "The zip file with the measurements of :tenant from :from to :to only stays available until :date. Download it now via Subscription.",
+        "deleted_after": "After :date the file and those measurements are deleted. This way at least six months of measurements always stay in WinProx.",
+        "superuser_note": "You receive this email as a superuser. The administrators of :tenant received the same email.",
+        "open_subscription": "Go to Subscription",
+        "open_tenants": "Go to Tenants",
+        "link_fallback": "If the button does not work, copy this link:"
     }
 }

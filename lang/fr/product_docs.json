@@ -522,7 +522,7 @@
                     "Les journaux d'erreurs techniques restent uniquement sur le serveur et sont conservés 14 jours au maximum.",
                     "Le planning, les heures pointées et les demandes restent à l’écran pour l’année en cours et l’année précédente. Le 1er février, l’année d’avant va dans un fichier en bas d'Abonnement et y reste trois ans.",
                     "Une photo jointe à une demande d’absence n’est visible que par l’intervenant et par qui traite la demande. WinProx la garde 6 mois avec la demande. Ensuite elle reste un mois dans un fichier en bas d'Abonnement. À partir de 5 mois, l’écran d’accueil prévient.",
-                    "Les mesures (Sense, mesures d’unité et ESG) restent un an dans WinProx. Ensuite, les 6 mois les plus anciens sont un mois dans un fichier en bas d’Abonnement, puis supprimés. L’écran d’accueil le signale et prévient une semaine avant. Ainsi, au moins 6 mois de mesures restent toujours en ligne.",
+                    "Les mesures (Sense, mesures d’unité et ESG) restent un an dans WinProx. Ensuite, les 6 mois les plus anciens sont un mois dans un fichier en bas d’Abonnement, puis supprimés. L’écran d’accueil et un e-mail à l’administrateur le signalent, et préviennent une semaine avant. Ainsi, au moins 6 mois de mesures restent toujours en ligne.",
                     "Le cadre Fichiers conservés est déjà en bas d'Abonnement, même s'il n'y a pas encore de fichier."
                 ],
                 "key": "privacy"

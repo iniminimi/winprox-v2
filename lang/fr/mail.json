@@ -299,5 +299,16 @@
         "stopped_next": "Une pointeuse qui a un problème revient d'elle-même à la version précédente. Consultez les détails sur Appareils.",
         "open_devices": "Vers Appareils",
         "link_fallback": "Si le bouton ne fonctionne pas, copiez ce lien :"
+    },
+    "measurement_archive": {
+        "ready_subject": ":tenant — Mesures prêtes à télécharger",
+        "warning_subject": ":tenant — Le téléchargement des mesures disparaît dans une semaine",
+        "ready_intro": "Les mesures de :tenant du :from au :to se trouvent dans un fichier zip sous Abonnement. Vous pouvez le télécharger jusqu'au :date inclus.",
+        "warning_intro": "Le fichier zip avec les mesures de :tenant du :from au :to reste disponible seulement jusqu'au :date inclus. Téléchargez-le maintenant via Abonnement.",
+        "deleted_after": "Après le :date, le fichier et ces mesures sont supprimés. Ainsi, au moins six mois de mesures restent toujours dans WinProx.",
+        "superuser_note": "Vous recevez cet e-mail en tant que superutilisateur. Les administrateurs de :tenant ont reçu le même e-mail.",
+        "open_subscription": "Vers Abonnement",
+        "open_tenants": "Vers Tenants",
+        "link_fallback": "Si le bouton ne fonctionne pas, copiez ce lien :"
     }
 }

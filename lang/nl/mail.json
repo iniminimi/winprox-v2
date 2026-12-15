@@ -299,5 +299,16 @@
         "stopped_next": "Een prikklok met een probleem keert vanzelf terug naar de vorige versie. Bekijk de details op Toestellen.",
         "open_devices": "Naar Toestellen",
         "link_fallback": "Als de knop niet werkt, kopieer dan deze link:"
+    },
+    "measurement_archive": {
+        "ready_subject": ":tenant — Metingen klaar om te downloaden",
+        "warning_subject": ":tenant — Download van metingen verdwijnt binnen een week",
+        "ready_intro": "De metingen van :tenant van :from tot en met :to staan in een zipbestand op Abonnement. Je kunt het downloaden tot en met :date.",
+        "warning_intro": "Het zipbestand met de metingen van :tenant van :from tot en met :to blijft nog maar staan tot en met :date. Download het nu via Abonnement.",
+        "deleted_after": "Na :date worden het bestand en die metingen verwijderd. Zo blijven er altijd minstens zes maanden metingen in WinProx.",
+        "superuser_note": "Je krijgt deze mail als superuser. De beheerders van :tenant kregen dezelfde mail.",
+        "open_subscription": "Naar Abonnement",
+        "open_tenants": "Naar Tenants",
+        "link_fallback": "Als de knop niet werkt, kopieer dan deze link:"
     }
 }

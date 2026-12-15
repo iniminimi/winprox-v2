@@ -116,13 +116,15 @@ class RetentionPruneCommand extends Command
 
         $measurements = $archiveMeasurements->handle($dryRun);
         $this->info(sprintf(
-            'Metingen: %d tenants, %d zip %s, %d verlopen zip met %d metingen %s, %d fouten',
+            'Metingen: %d tenants, %d zip %s, %d verlopen zip met %d metingen %s, %d mails %s, %d fouten',
             $measurements['tenants'],
             $measurements['archived'],
             $dryRun ? '(zou maken)' : 'gemaakt',
             $measurements['removed_files'],
             $measurements['deleted'],
             $dryRun ? '(zou verwijderen)' : 'verwijderd',
+            $measurements['mailed'],
+            $dryRun ? '(zou sturen)' : 'verstuurd',
             $measurements['errors'],
         ));
 
