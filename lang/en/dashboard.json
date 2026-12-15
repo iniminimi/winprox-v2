@@ -240,6 +240,13 @@
         "photos_body": "Photos with an absence have been removed. Download them via Subscription. The oldest file stays available until :date.",
         "photos_cta": "Go to Subscription"
     },
+    "measurement_archives": {
+        "ready_title": "Measurements ready to download",
+        "ready_body": "The measurements from :from to :to are in a zip file on Subscription. Download it by :date. After that, the file and those measurements are deleted.",
+        "expiring_title": "Measurement download disappears within a week",
+        "expiring_body": "The zip file with the measurements from :from to :to stays available until :date. After that, the file and those measurements are deleted. Download it now via Subscription.",
+        "cta": "Go to Subscription"
+    },
     "add_device": {
         "title": "Add a device",
         "body": "Link a time clock, a room screen or a camera.",

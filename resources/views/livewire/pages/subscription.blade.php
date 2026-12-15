@@ -539,19 +539,17 @@
         </section>
     @endif
 
-    @if (! $publicMode && ($canManage ?? false) && ($tenant?->hasTimeModule() || $tenant?->checkmateMode()))
+    @if (! $publicMode && ($showTimeArchives ?? false))
         <section class="wp-card wp-card-pad wp-stack wp-billing-page-width" wire:key="subscription-time-archives">
             <p class="wp-section-title">{{ __('subscription.time_archives.heading') }}</p>
             <p class="wp-muted">{{ __('subscription.time_archives.intro') }}</p>
             <div class="wp-stack-tight">
-                @forelse ($timeArchives ?? collect() as $archive)
+                @forelse ($timeArchives ?? collect() as $item)
                     <div class="wp-cluster wp-cluster--tight">
-                        <a href="{{ route('subscription.time-archives.download', $archive) }}" class="btn btn--ghost btn--sm">
-                            {{ $archive->kind === 'year'
-                                ? __('subscription.time_archives.year', ['year' => $archive->period_key])
-                                : __('subscription.time_archives.photos', ['period' => $archive->period_key]) }}
+                        <a href="{{ route('subscription.time-archives.download', $item->archive) }}" class="btn btn--ghost btn--sm">
+                            {{ $item->label }}
                         </a>
-                        <span class="wp-muted">{{ __('subscription.time_archives.until', ['date' => $archive->available_until->timezone('Europe/Brussels')->subDay()->format('d-m-Y')]) }}</span>
+                        <span class="wp-muted">{{ __('subscription.time_archives.until', ['date' => $item->lastDay]) }}</span>
                     </div>
                 @empty
                     <p class="wp-muted">{{ __('subscription.time_archives.empty') }}</p>

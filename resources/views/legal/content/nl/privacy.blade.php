@@ -222,12 +222,11 @@
     <li>gebruikersaccounts: actief + 24 maanden.</li>
     <li>meldingen en taken: contractperiode + 36 maanden.</li>
     <li>unit checks: dezelfde bewaartermijn als meldingen en taken (contractperiode + 36 maanden).</li>
-    <li>unitmetingen: dezelfde bewaartermijn als meldingen en taken (contractperiode + 36 maanden).</li>
     <li>onbevestigde QR-meldingen (e-mailhold): tot het verlopen van de bevestigingslink (standaard 60 minuten), daarna verwijdering inclusief foto’s; bevestigde hold-rijen tot 7 dagen (de melding zelf volgt de bewaartermijn voor meldingen).</li>
     <li>logs: 6 maanden.</li>
     <li>onboarding-events per gebruiker (voor onboarding-statistieken): 6 maanden; geaggregeerde onboardingcijfers zonder persoonsdata blijven langer bewaard.</li>
     <li>media (foto’s): 24 maanden na afsluiten van de betreffende melding of taak.</li>
-    <li>ESG-metingen: dezelfde bewaartermijn als meldingen en taken (contractperiode + 36 maanden).</li>
+    <li>metingen (Sense-binnenklimaat, unitmetingen en ESG-metingen): 12 maanden na de oudste meting staan de eerste 6 maanden één maand lang als zipbestand klaar onder Abonnement; daarna worden die metingen en het bestand verwijderd. Dit herhaalt zich, zodat er altijd minstens 6 maanden metingen beschikbaar blijven. Opvolgtaken bij een meting volgen de bewaartermijn van meldingen en taken.</li>
     <li>CIAO-/RSZ-inzendingen (doorstuurlog in WinProx): geslaagde inzendingen standaard 12 maanden (configureerbaar); mislukt/in wachtrij langer. De officiële registratie blijft bij de RSZ. Export via Time → CIAO.</li>
     <li>Herstelpunten van het uurrooster (vorige diensten van een roosterwijziging): 30 dagen, daarna automatisch verwijderd. Het rooster zelf volgt de bewaartermijn van Time.</li>
     <li>IoT-events, gateway- en sensormetadata: contractperiode + 36 maanden (of korter indien de onderliggende melding/taak eerder wordt verwijderd in het kader van organisatieverwijdering).</li>

@@ -220,12 +220,11 @@
     <li>comptes utilisateurs : actif + 24 mois.</li>
     <li>issues et tâches : durée du contrat + 36 mois.</li>
     <li>contrôles d’unité : même durée de conservation que les signalements et tâches (durée du contrat + 36 mois).</li>
-    <li>mesures d’unité : même durée de conservation que les signalements et tâches (durée du contrat + 36 mois).</li>
     <li>signalements QR non confirmés (retenue e-mail) : jusqu’à l’expiration du lien de confirmation (en général 60 minutes), puis suppression y compris les photos ; lignes de retenue confirmées jusqu’à 7 jours (le signalement lui-même suit la conservation des signalements).</li>
     <li>journaux : 6 mois.</li>
     <li>événements d’onboarding par utilisateur (statistiques d’onboarding) : 6 mois ; les chiffres agrégés sans données personnelles peuvent être conservés plus longtemps.</li>
     <li>médias (photos) : 24 mois après clôture du signalement ou de la tâche concerné(e).</li>
-    <li>mesures ESG : même durée de conservation que les signalements et tâches (durée du contrat + 36 mois).</li>
+    <li>mesures (climat intérieur Sense, mesures d’unité et mesures ESG) : 12 mois après la mesure la plus ancienne, les 6 premiers mois sont proposés pendant un mois sous forme de fichier zip dans Abonnement ; ensuite, ces mesures et le fichier sont supprimés. Cela se répète, de sorte qu’au moins 6 mois de mesures restent toujours disponibles. Les tâches de suivi d’une mesure suivent la durée de conservation des signalements et tâches.</li>
     <li>Envois CIAO/ONSS (journal de transmission dans WinProx) : envois réussis 12 mois par défaut (configurable) ; échoués/en file plus longtemps. L’enregistrement officiel reste chez l’ONSS. Export via Time → CIAO.</li>
     <li>Points de restauration du planning (services précédents d’une modification) : 30 jours, puis suppression automatique. Le planning lui-même suit la durée de Time.</li>
     <li>événements IoT, métadonnées de gateway et de capteur : durée du contrat + 36 mois (ou plus court si le signalement/la tâche sous-jacent est supprimé plus tôt lors d’une suppression d’organisation).</li>

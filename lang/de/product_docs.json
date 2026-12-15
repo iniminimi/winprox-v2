@@ -522,6 +522,7 @@
                     "Technische Fehlerprotokolle liegen nur auf dem Server und werden höchstens 14 Tage aufbewahrt.",
                     "Dienstplan, gestempelte Stunden und Anträge bleiben für das laufende und das vorige Jahr auf dem Bildschirm. Am 1. Februar geht das Jahr davor in eine Datei unten auf Abonnement und bleibt dort drei Jahre.",
                     "Ein Foto zu einem Abwesenheitsantrag sehen nur die Person und wer den Antrag behandelt. WinProx bewahrt es 6 Monate beim Antrag auf. Danach liegt es einen Monat in einer Datei unten auf Abonnement. Ab 5 Monaten warnt der Startbildschirm.",
+                    "Messungen (Sense, Unit-Messungen und ESG) bleiben ein Jahr in WinProx. Danach liegen die ältesten 6 Monate einen Monat lang in einer Datei unten unter Abonnement und werden dann gelöscht. Die Startseite meldet das und warnt eine Woche vorher. So bleiben immer mindestens 6 Monate Messungen online.",
                     "Der Rahmen Gespeicherte Dateien steht schon unten auf Abonnement, auch wenn noch keine Datei bereitliegt."
                 ],
                 "key": "privacy"

@@ -310,11 +310,46 @@
     },
     "time_archives": {
         "heading": "Archivos guardados",
-        "intro": "Aquí aparecerán los archivos del cuadrante, las horas fichadas y las solicitudes. El año en curso y el anterior siguen en pantalla. El 1 de febrero, el año anterior a esos aparece aquí, durante tres años. Las fotos de una solicitud siguen seis meses con la solicitud y después un mes más en un archivo aquí.",
+        "intro": "Aquí aparecerán los archivos del cuadrante, las horas fichadas y las solicitudes. El año en curso y el anterior siguen en pantalla. El 1 de febrero, el año anterior a esos aparece aquí, durante tres años. Las fotos de una solicitud siguen seis meses con la solicitud y después un mes más en un archivo aquí. Las mediciones (Sense, mediciones de unidad y ESG) permanecen un año en WinProx. Después, los seis meses más antiguos están aquí en un archivo durante un mes y luego se eliminan. Así siempre quedan al menos seis meses de mediciones en WinProx.",
         "year": "Año :year",
         "photos": "Fotos :period",
         "until": "hasta el :date",
         "empty": "Todavía no hay ningún archivo listo."
+    },
+    "measurement_archives": {
+        "label": "Mediciones :from – :to",
+        "columns": {
+            "sense": {
+                "location": "Lugar",
+                "unit": "Unit",
+                "recorded_at": "Momento",
+                "temperature": "Temperatura (°C)",
+                "humidity": "Humedad (%)",
+                "co2": "CO₂ (ppm)",
+                "voc": "COV"
+            },
+            "unit": {
+                "location": "Lugar",
+                "unit": "Unit",
+                "field": "Campo",
+                "value": "Valor",
+                "unit_of_measure": "Unidad de medida",
+                "source": "Origen",
+                "worker": "Ejecutor",
+                "user": "Usuario",
+                "recorded_at": "Momento"
+            },
+            "esg": {
+                "location": "Lugar",
+                "unit": "Unit",
+                "indicator": "Indicador",
+                "value": "Valor",
+                "unit_of_measure": "Unidad de medida",
+                "worker": "Ejecutor",
+                "corrects": "Corrección de",
+                "recorded_at": "Momento"
+            }
+        }
     },
     "public_demo_note": "¿No sabe qué fórmula le conviene? Se lo explicamos con gusto en persona.",
     "public_demo_cta": "Solicitar una demostración"

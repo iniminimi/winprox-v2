@@ -240,6 +240,13 @@
         "photos_body": "Las fotos de ausencia se han eliminado. Descárguelas en Suscripción. El archivo más antiguo sigue disponible hasta el :date.",
         "photos_cta": "Ir a Suscripción"
     },
+    "measurement_archives": {
+        "ready_title": "Mediciones listas para descargar",
+        "ready_body": "Las mediciones del :from al :to están en un archivo zip en Suscripción. Descárguelo antes del :date incluido. Después se eliminan el archivo y esas mediciones.",
+        "expiring_title": "La descarga de mediciones desaparece en una semana",
+        "expiring_body": "El archivo zip con las mediciones del :from al :to sigue disponible hasta el :date. Después se eliminan el archivo y esas mediciones. Descárguelo ahora en Suscripción.",
+        "cta": "Ir a Suscripción"
+    },
     "add_device": {
         "title": "Añadir un dispositivo",
         "body": "Vincule un reloj de fichar, una pantalla de local o una cámara.",

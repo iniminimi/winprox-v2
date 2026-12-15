@@ -122,7 +122,7 @@
     <li>avisos QR no confirmados (retención de correo): hasta que caduque el enlace de confirmación (normalmente 60 minutos), luego eliminación incluidas las fotos; filas de retención confirmadas hasta 7 días.</li>
     <li>registros: 6 meses.</li>
     <li>fotos: 24 meses tras el cierre.</li>
-    <li>mediciones ESG: mismo plazo que incidencias y tareas.</li>
+    <li>mediciones (clima interior Sense, mediciones de unidad y mediciones ESG): 12 meses después de la medición más antigua, los primeros 6 meses se ofrecen durante un mes como archivo zip en Suscripción; después se eliminan esas mediciones y el archivo. Esto se repite, de modo que siempre quedan disponibles al menos 6 meses de mediciones. Las tareas de seguimiento de una medición siguen el plazo de incidencias y tareas.</li>
     <li>eventos IoT y metadatos de pasarela/sensor: duración del contrato + 36 meses (salvo eliminación anterior del inquilino).</li>
     <li>copias de seguridad operativas de infraestructura (hosting/Cloud86): 7 días.</li>
     <li>instantánea SQL técnica tras la eliminación completa de la organización (sin multimedia): máx. 30 días.</li>

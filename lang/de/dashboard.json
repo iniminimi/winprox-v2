@@ -240,6 +240,13 @@
         "photos_body": "Fotos zur Abwesenheit wurden entfernt. Laden Sie sie über Abonnement herunter. Die älteste Datei bleibt verfügbar bis :date.",
         "photos_cta": "Zu Abonnement"
     },
+    "measurement_archives": {
+        "ready_title": "Messungen bereit zum Herunterladen",
+        "ready_body": "Die Messungen vom :from bis :to liegen als ZIP-Datei unter Abonnement. Laden Sie sie bis spätestens :date herunter. Danach werden die Datei und diese Messungen gelöscht.",
+        "expiring_title": "Download der Messungen verschwindet in einer Woche",
+        "expiring_body": "Die ZIP-Datei mit den Messungen vom :from bis :to bleibt bis :date verfügbar. Danach werden die Datei und diese Messungen gelöscht. Laden Sie sie jetzt über Abonnement herunter.",
+        "cta": "Zu Abonnement"
+    },
     "add_device": {
         "title": "Gerät hinzufügen",
         "body": "Verbinden Sie eine Stechuhr, einen Raumbildschirm oder eine Kamera.",

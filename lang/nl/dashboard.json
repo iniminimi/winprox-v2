@@ -240,6 +240,13 @@
         "photos_body": "Foto's bij afwezigheid zijn verwijderd. Download ze via Abonnement. Het oudste bestand blijft beschikbaar tot :date.",
         "photos_cta": "Naar Abonnement"
     },
+    "measurement_archives": {
+        "ready_title": "Metingen klaar om te downloaden",
+        "ready_body": "De metingen van :from tot en met :to staan in een zipbestand op Abonnement. Download het uiterlijk :date. Daarna worden het bestand en die metingen verwijderd.",
+        "expiring_title": "Download van metingen verdwijnt binnen een week",
+        "expiring_body": "Het zipbestand met de metingen van :from tot en met :to blijft staan tot en met :date. Daarna worden het bestand en die metingen verwijderd. Download het nu via Abonnement.",
+        "cta": "Naar Abonnement"
+    },
     "add_device": {
         "title": "Toestel toevoegen",
         "body": "Koppel een prikklok, een lokaalscherm of een camera.",

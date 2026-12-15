@@ -2060,6 +2060,8 @@ Config: `config/tenant_purge.php`. Actions onder `app/Actions/TenantPurge/`.
 ### 7.4a Bewaarde bestanden
 Onderaan Abonnement staat voor een Time- of Checkmate-beheerder het kader **Bewaarde bestanden**, ook als er nog geen bestand is. Het lopende jaar en het vorige jaar blijven in het scherm. Op 1 februari gaat het jaar daarvoor in een zip (uurrooster, geklokte uren, aanvragen; Checkmate alleen de geklokte uren), drie jaar beschikbaar. Foto's bij een aanvraag blijven zes maanden bij de aanvraag en daarna nog één maand in een maandbestand in hetzelfde kader. De publieke prijspagina toont het kader niet.
 
+**Metingen (Sense, unitmetingen, ESG), elke organisatie:** een jaar na de oudste meting die nog in WinProx staat, zet `winprox:retention-prune` de eerste 6 maanden in één zip in dit kader (`ArchiveTenantMeasurementsAction`, soort `measurements`). Het kader verschijnt dan ook voor een organisatie zonder Time. De zip blijft één maand (een late run: minstens een maand). Het beginscherm meldt het aan wie Abonnement mag beheren, en waarschuwt de laatste week. Daarna wist dezelfde job die metingen (alles vóór het einde van het blok) en de zip. Zonder zip wordt niets gewist. Zo staat er altijd minstens 6 maanden online. Opvolgtaken bij een ESG-meting blijven.
+
 ### 7.5 NIET overnemen
 `micro_hospitality`, hospitality-trialplan-split, demo/marketing-query-params, sector-subtitels,
 battery-PNG-widget als losse kaart (de vijf PNG's zitten in de compacte capsule).

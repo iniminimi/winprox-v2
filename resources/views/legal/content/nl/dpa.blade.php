@@ -119,11 +119,10 @@
     <li>gebruikersaccounts: actief + 24 maanden.</li>
     <li>meldingen en taken: contractperiode + 36 maanden.</li>
     <li>unit checks: dezelfde bewaartermijn als meldingen en taken.</li>
-    <li>unitmetingen: dezelfde bewaartermijn als meldingen en taken.</li>
     <li>onbevestigde QR-meldingen (e-mailhold): tot het verlopen van de bevestigingslink (standaard 60 minuten), daarna verwijdering inclusief foto’s; bevestigde hold-rijen tot 7 dagen.</li>
     <li>logs: 6 maanden.</li>
     <li>foto’s: 24 maanden na afsluiten.</li>
-    <li>ESG-metingen: dezelfde bewaartermijn als meldingen en taken.</li>
+    <li>metingen (Sense-binnenklimaat, unitmetingen en ESG-metingen): 12 maanden na de oudste meting staan de eerste 6 maanden één maand lang als zipbestand klaar onder Abonnement; daarna worden die metingen en het bestand verwijderd. Dit herhaalt zich, zodat er altijd minstens 6 maanden metingen beschikbaar blijven. Opvolgtaken bij een meting volgen de bewaartermijn van meldingen en taken.</li>
     <li>IoT-events en gateway-/sensormetadata: contractperiode + 36 maanden (behoudens eerdere tenant-verwijdering).</li>
     <li>operationele infrastructuurbackups (hosting/Cloud86): 7 dagen.</li>
     <li>technische SQL-snapshot na volledige organisatieverwijdering (zonder media): max. 30 dagen.</li>

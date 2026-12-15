@@ -2,6 +2,7 @@
 
 namespace App\Actions\Retention;
 
+use App\Enums\TenantTimeArchiveKind;
 use App\Enums\WorkShiftStatus;
 use App\Models\AbsenceRequest;
 use App\Models\AbsenceRequestPhoto;
@@ -515,7 +516,7 @@ final class ArchiveTenantTimeYearAction
     {
         $row = TenantTimeArchive::query()->withoutGlobalScopes()->firstOrNew([
             'tenant_id' => $tenant->id,
-            'kind' => TenantTimeArchive::KIND_YEAR,
+            'kind' => TenantTimeArchiveKind::Year,
             'period_key' => (string) $year,
         ]);
         $row->path = $path;

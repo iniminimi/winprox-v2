@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Enums\TenantTimeArchiveKind;
 use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Zipbestand met een afgesloten jaar of met foto's die 6 maanden oud zijn.
+ * Zipbestand met een afgesloten jaar, met foto's die 6 maanden oud zijn,
+ * of met een blok van 6 maanden metingen dat een jaar oud is.
  * Privé-disk. Download alleen via Abonnement.
  */
 class TenantTimeArchive extends Model
@@ -14,10 +16,6 @@ class TenantTimeArchive extends Model
     use BelongsToTenant;
 
     public const DISK = 'local';
-
-    public const KIND_YEAR = 'year';
-
-    public const KIND_PHOTOS = 'photos';
 
     public const DIRECTORY = 'time-archives';
 
@@ -31,14 +29,17 @@ class TenantTimeArchive extends Model
     ];
 
     protected $casts = [
+        'kind' => TenantTimeArchiveKind::class,
         'bytes' => 'integer',
         'available_until' => 'datetime',
     ];
 
     public function storagePath(): string
     {
-        return self::DIRECTORY.'/'.$this->tenant_id.'/'.($this->kind === self::KIND_YEAR
-            ? 'jaar-'.$this->period_key.'.zip'
-            : 'fotos-'.$this->period_key.'.zip');
+        return self::DIRECTORY.'/'.$this->tenant_id.'/'.match ($this->kind) {
+            TenantTimeArchiveKind::Year => 'jaar-'.$this->period_key.'.zip',
+            TenantTimeArchiveKind::Measurements => 'metingen-'.$this->period_key.'.zip',
+            TenantTimeArchiveKind::Photos => 'fotos-'.$this->period_key.'.zip',
+        };
     }
 }

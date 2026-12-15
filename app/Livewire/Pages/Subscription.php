@@ -3,11 +3,11 @@
 namespace App\Livewire\Pages;
 
 use App\Actions\Billing\ActivateSubscriptionPlanAction;
-use App\Actions\Retention\ListTenantTimeArchivesAction;
 use App\Actions\Billing\ApplyPlanEntitlementsAction;
 use App\Actions\Billing\FulfillStripeCheckoutSessionAction;
 use App\Actions\Billing\RealignSubscriptionPeriodAction;
 use App\Actions\Billing\UpdateBillingSeatsQtyAction;
+use App\Actions\Retention\ListTenantTimeArchivesAction;
 use App\Actions\TenantPurge\CancelTenantPurgeRequestAction;
 use App\Actions\TenantPurge\ExecuteTenantPurgeAction;
 use App\Actions\TenantPurge\StartTenantPurgeRequestAction;
@@ -17,9 +17,9 @@ use App\Http\Requests\Billing\ActivateSubscriptionPlanRequest;
 use App\Http\Requests\TenantPurge\StartTenantPurgeRequest;
 use App\Models\Tenant;
 use App\Models\TenantPurgeRequest;
+use App\Services\Billing\StripeCheckoutService;
 use App\Support\Billing\BillingCatalogViewData;
 use App\Support\Platform\SupportTenantContext;
-use App\Services\Billing\StripeCheckoutService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -468,6 +468,8 @@ class Subscription extends Component
 
         $purgeRequest = $this->openPurgeRequest($tenant);
         $user = auth()->user();
+        $canManage = $tenant instanceof Tenant && $user?->can('manageSubscription', $tenant);
+        $timeArchives = $canManage ? $listTimeArchives->handle($tenant) : collect();
 
         return view('livewire.pages.subscription', [
             ...BillingCatalogViewData::catalog(),
@@ -475,10 +477,9 @@ class Subscription extends Component
             'tenant' => $tenant,
             'billingStatus' => $billingStatus,
             'portalBatteryState' => $tenant?->portalDashboardBatteryState(),
-            'canManage' => $tenant && $user?->can('manageSubscription', $tenant),
-            'timeArchives' => $tenant && $user?->can('manageSubscription', $tenant) && ($tenant->hasTimeModule() || $tenant->checkmateMode())
-                ? $listTimeArchives->handle($tenant)
-                : collect(),
+            'canManage' => $canManage,
+            'timeArchives' => $timeArchives,
+            'showTimeArchives' => $canManage && ($tenant->hasTimeModule() || $tenant->checkmateMode() || $timeArchives->isNotEmpty()),
             'seatsQtyEditable' => $tenant instanceof Tenant && $tenant->planUsesSeatQuantity(),
             'selectedPlan' => $this->selectedPlan,
             'statusMessage' => $this->statusMessage,

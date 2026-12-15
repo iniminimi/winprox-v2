@@ -522,6 +522,7 @@
                     "Technical error logs are kept on the server only, for at most 14 days.",
                     "The roster, the clocked hours and the requests stay on screen for the current year and the previous year. On 1 February the year before that goes into a file at the bottom of Subscription and stays there for three years.",
                     "A photo with an absence request is visible only to the worker and to whoever handles the request. WinProx keeps it with the request for 6 months. After that it stays for one month in a file at the bottom of Subscription. From 5 months the home screen warns you.",
+                    "Measurements (Sense, unit measurements and ESG) stay in WinProx for one year. Then the oldest 6 months are in a file at the bottom of Subscription for one month and are then deleted. The dashboard says so and warns a week in advance. That way at least 6 months of measurements always stay online.",
                     "The Saved files card is already at the bottom of Subscription, even when no file is ready yet."
                 ],
                 "key": "privacy"

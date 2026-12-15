@@ -221,12 +221,11 @@
     <li>user accounts: active + 24 months</li>
     <li>issues and tasks: contract period + 36 months</li>
     <li>unit checks: same retention as issues and tasks (contract term + 36 months).</li>
-    <li>unit measurements: same retention as issues and tasks (contract term + 36 months).</li>
     <li>unverified QR reports (email hold): until the confirmation link expires (typically 60 minutes), then deletion including photos; confirmed hold rows up to 7 days (the issue itself follows issue retention).</li>
     <li>logs: 6 months</li>
     <li>onboarding events per user (for onboarding statistics): 6 months; aggregated onboarding figures without personal data may be retained longer</li>
     <li>media (photos): 24 months after closing the relevant issue or task</li>
-    <li>ESG measurements: same retention as issues and tasks (contract period + 36 months)</li>
+    <li>measurements (Sense indoor climate, unit measurements and ESG measurements): 12 months after the oldest measurement, the first 6 months are offered for one month as a zip file under Subscription; after that, those measurements and the file are deleted. This repeats, so at least 6 months of measurements always remain available. Follow-up tasks of a measurement follow the retention of issues and tasks.</li>
     <li>CIAO/NSSO submissions (relay log in WinProx): successful submissions default 12 months (configurable); failed/queued longer. The official record remains with the NSSO. Export via Time → CIAO.</li>
     <li>Roster restore points (previous shifts of a roster edit): 30 days, then deleted automatically. The roster itself follows the Time retention period.</li>
     <li>IoT events, gateway and sensor metadata: contract period + 36 months (or shorter if the underlying issue/task is removed earlier upon organisation deletion)</li>

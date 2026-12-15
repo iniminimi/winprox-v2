@@ -310,11 +310,46 @@
     },
     "time_archives": {
         "heading": "Saved files",
-        "intro": "This is where the files for the roster, clocked hours and requests will appear. The current year and the previous year stay on screen. On 1 February the year before that appears here, for three years. Photos with a request stay with the request for six months and then for one more month in a file here.",
+        "intro": "This is where the files for the roster, clocked hours and requests will appear. The current year and the previous year stay on screen. On 1 February the year before that appears here, for three years. Photos with a request stay with the request for six months and then for one more month in a file here. Measurements (Sense, unit measurements and ESG) stay in WinProx for one year. Then the oldest six months are here in a file for one month, and are then deleted. That way there are always at least six months of measurements in WinProx.",
         "year": "Year :year",
         "photos": "Photos :period",
         "until": "until :date",
         "empty": "No file is ready yet."
+    },
+    "measurement_archives": {
+        "label": "Measurements :from – :to",
+        "columns": {
+            "sense": {
+                "location": "Location",
+                "unit": "Unit",
+                "recorded_at": "Time",
+                "temperature": "Temperature (°C)",
+                "humidity": "Humidity (%)",
+                "co2": "CO₂ (ppm)",
+                "voc": "VOC"
+            },
+            "unit": {
+                "location": "Location",
+                "unit": "Unit",
+                "field": "Field",
+                "value": "Value",
+                "unit_of_measure": "Unit of measure",
+                "source": "Source",
+                "worker": "Worker",
+                "user": "User",
+                "recorded_at": "Time"
+            },
+            "esg": {
+                "location": "Location",
+                "unit": "Unit",
+                "indicator": "Indicator",
+                "value": "Value",
+                "unit_of_measure": "Unit of measure",
+                "worker": "Worker",
+                "corrects": "Correction of",
+                "recorded_at": "Time"
+            }
+        }
     },
     "public_demo_note": "Not sure which plan fits? We are happy to explain it personally.",
     "public_demo_cta": "Book a demo"

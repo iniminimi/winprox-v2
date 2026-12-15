@@ -90,6 +90,9 @@ Whitelist-schermen:
   rijksregisternummer; een naam opent die uitvoerder op het teamscherm.
   Laatste klantbezoeken. Een kader **Weggezette kaders** blijft in het raster,
   altijd rechts in de laatste rij.
+  Whitelisted meldingen boven de tegels: het jaarbestand en het fotobestand van Time, en
+  de **metingen-zip** (bewaartermijn metingen: een jaar na de oudste meting staan de eerste
+  6 maanden een maand als zip op Abonnement, de laatste week waarschuwt de kaart).
   Een tegel erop loslaten zet die weg voor die persoon. Een tik toont ze;
   vasthouden en loslaten op het raster zet er een terug. **Wat is er nieuw?**
   gaat er niet in. Tussen de tegels en laatste activiteit: de knop
@@ -111,7 +114,8 @@ Whitelist-schermen:
 - **Time** — aanwezigheid, uren, CIAO-inzendingen. **Clock Points:** precies één
   («Aanmelden») — geen extra aanmaken, niet deactiveren, geen locatie-koppeling
   (klantbezoek = GPS op klantlocatie). QR printen/mailen/vernieuwen mag wel.
-- **Instellingen / Abonnement** — KBO-nummer, bedrijfsgegevens, licenties, Clock Point-links.
+- **Instellingen / Abonnement** — KBO-nummer, bedrijfsgegevens, licenties, Clock Point-links,
+  zipbestanden (jaar, foto's, metingen) om te downloaden.
 
 Niet op de whitelist: Meldingen, Taken, Inspectierondes, Checklists, Kalender,
 Reserveringen, Unitmetingen, ESG, IoT, API.

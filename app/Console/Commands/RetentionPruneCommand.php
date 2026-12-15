@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Actions\Retention\ArchiveDueMeasurementsAction;
 use App\Actions\Retention\ArchiveDueTenantTimeYearsAction;
 use App\Actions\Retention\PruneAbsenceRequestPhotosAction;
 use App\Actions\Retention\PruneCameraPhotosAction;
@@ -17,7 +18,7 @@ class RetentionPruneCommand extends Command
 {
     protected $signature = 'winprox:retention-prune {--dry-run : Toon wat verwijderd zou worden zonder te wijzigen}';
 
-    protected $description = 'Prune closed issue photos, CIAO submissions, roster restore points, unit album photos, and inactive tenant facility data per retention policy';
+    protected $description = 'Prune closed issue photos, CIAO submissions, roster restore points, unit album photos, measurements older than a year, and inactive tenant facility data per retention policy';
 
     public function handle(
         PruneClosedIssueMediaAction $pruneMedia,
@@ -29,6 +30,7 @@ class RetentionPruneCommand extends Command
         PruneCameraPhotosAction $pruneCameraPhotos,
         ArchiveDueTenantTimeYearsAction $archiveTimeYears,
         PruneExpiredTimeArchivesAction $pruneTimeArchives,
+        ArchiveDueMeasurementsAction $archiveMeasurements,
     ): int {
         $dryRun = (bool) $this->option('dry-run');
 
@@ -112,6 +114,18 @@ class RetentionPruneCommand extends Command
             $dryRun ? '(zou verwijderen)' : 'verwijderd',
         ));
 
-        return $years['errors'] > 0 ? self::FAILURE : self::SUCCESS;
+        $measurements = $archiveMeasurements->handle($dryRun);
+        $this->info(sprintf(
+            'Metingen: %d tenants, %d zip %s, %d verlopen zip met %d metingen %s, %d fouten',
+            $measurements['tenants'],
+            $measurements['archived'],
+            $dryRun ? '(zou maken)' : 'gemaakt',
+            $measurements['removed_files'],
+            $measurements['deleted'],
+            $dryRun ? '(zou verwijderen)' : 'verwijderd',
+            $measurements['errors'],
+        ));
+
+        return $years['errors'] > 0 || $measurements['errors'] > 0 ? self::FAILURE : self::SUCCESS;
     }
 }

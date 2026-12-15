@@ -119,11 +119,10 @@
     <li>user accounts: active + 24 months.</li>
     <li>issues and tasks: contract period + 36 months.</li>
     <li>unit checks: same retention as issues and tasks.</li>
-    <li>unit measurements: same retention as issues and tasks.</li>
     <li>unverified QR reports (email hold): until the confirmation link expires (typically 60 minutes), then deletion including photos; confirmed hold rows up to 7 days.</li>
     <li>logs: 6 months.</li>
     <li>photos: 24 months after closing.</li>
-    <li>ESG measurements: same retention as issues and tasks.</li>
+    <li>measurements (Sense indoor climate, unit measurements and ESG measurements): 12 months after the oldest measurement, the first 6 months are offered for one month as a zip file under Subscription; after that, those measurements and the file are deleted. This repeats, so at least 6 months of measurements always remain available. Follow-up tasks of a measurement follow the retention of issues and tasks.</li>
     <li>IoT events and gateway/sensor metadata: contract period + 36 months (unless earlier tenant deletion).</li>
     <li>operational infrastructure backups (hosting/Cloud86): 7 days.</li>
     <li>technical SQL snapshot after full organisation deletion (without media): max. 30 days.</li>

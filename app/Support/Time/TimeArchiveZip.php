@@ -53,6 +53,46 @@ final class TimeArchiveZip
      */
     public static function add(string $path, array $entries): void
     {
+        self::write($path, static function (ZipArchive $zip) use ($entries): bool {
+            foreach ($entries as $name => $contents) {
+                if ($zip->locateName($name) !== false) {
+                    $zip->deleteName($name);
+                }
+                if ($zip->addFromString($name, $contents) !== true) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+    }
+
+    /**
+     * Grote inhoud: de bestanden staan al op schijf en gaan niet door het geheugen.
+     *
+     * @param  array<string, string>  $files  naam in de zip => absoluut pad van een tijdelijk bestand
+     */
+    public static function addFiles(string $path, array $files): void
+    {
+        self::write($path, static function (ZipArchive $zip) use ($files): bool {
+            foreach ($files as $name => $file) {
+                if ($zip->locateName($name) !== false) {
+                    $zip->deleteName($name);
+                }
+                if (! is_file($file) || $zip->addFile($file, $name) !== true) {
+                    return false;
+                }
+            }
+
+            return true;
+        });
+    }
+
+    /**
+     * @param  callable(ZipArchive): bool  $fill
+     */
+    private static function write(string $path, callable $fill): void
+    {
         $target = self::absolute($path);
         $directory = dirname($target);
         if (! is_dir($directory) && ! mkdir($directory, 0775, true) && ! is_dir($directory)) {
@@ -73,15 +113,10 @@ final class TimeArchiveZip
             throw new RuntimeException('archive_unreadable');
         }
 
-        foreach ($entries as $name => $contents) {
-            if ($zip->locateName($name) !== false) {
-                $zip->deleteName($name);
-            }
-            if ($zip->addFromString($name, $contents) !== true) {
-                $zip->close();
-                @unlink($tmp);
-                throw new RuntimeException('archive_unreadable');
-            }
+        if (! $fill($zip)) {
+            $zip->close();
+            @unlink($tmp);
+            throw new RuntimeException('archive_unreadable');
         }
 
         if ($zip->close() !== true || ! self::opens($tmp)) {

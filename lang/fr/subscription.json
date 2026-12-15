@@ -310,11 +310,46 @@
     },
     "time_archives": {
         "heading": "Fichiers conservés",
-        "intro": "Les fichiers du planning, des heures pointées et des demandes apparaîtront ici. L'année en cours et l'année précédente restent à l'écran. Le 1er février, l'année d'avant apparaît ici, pendant trois ans. Les photos d'une demande restent six mois avec la demande, puis encore un mois dans un fichier ici.",
+        "intro": "Les fichiers du planning, des heures pointées et des demandes apparaîtront ici. L'année en cours et l'année précédente restent à l'écran. Le 1er février, l'année d'avant apparaît ici, pendant trois ans. Les photos d'une demande restent six mois avec la demande, puis encore un mois dans un fichier ici. Les mesures (Sense, mesures d'unité et ESG) restent un an dans WinProx. Ensuite, les six mois les plus anciens sont ici dans un fichier pendant un mois, puis supprimés. Ainsi, il reste toujours au moins six mois de mesures dans WinProx.",
         "year": "Année :year",
         "photos": "Photos :period",
         "until": "jusqu'au :date",
         "empty": "Aucun fichier n'est encore prêt."
+    },
+    "measurement_archives": {
+        "label": "Mesures :from – :to",
+        "columns": {
+            "sense": {
+                "location": "Lieu",
+                "unit": "Unité",
+                "recorded_at": "Moment",
+                "temperature": "Température (°C)",
+                "humidity": "Humidité (%)",
+                "co2": "CO₂ (ppm)",
+                "voc": "COV"
+            },
+            "unit": {
+                "location": "Lieu",
+                "unit": "Unité",
+                "field": "Champ",
+                "value": "Valeur",
+                "unit_of_measure": "Unité de mesure",
+                "source": "Source",
+                "worker": "Exécutant",
+                "user": "Utilisateur",
+                "recorded_at": "Moment"
+            },
+            "esg": {
+                "location": "Lieu",
+                "unit": "Unité",
+                "indicator": "Indicateur",
+                "value": "Valeur",
+                "unit_of_measure": "Unité de mesure",
+                "worker": "Exécutant",
+                "corrects": "Correction de",
+                "recorded_at": "Moment"
+            }
+        }
     },
     "public_demo_note": "Vous hésitez sur la formule ? Nous vous l'expliquons volontiers en personne.",
     "public_demo_cta": "Planifier une démonstration"

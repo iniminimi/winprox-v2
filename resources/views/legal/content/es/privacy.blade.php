@@ -221,12 +221,11 @@
     <li>cuentas de usuario: activas + 24 meses</li>
     <li>incidencias y tareas: duración del contrato + 36 meses</li>
     <li>comprobaciones de unidad: mismo plazo que avisos y tareas (duración del contrato + 36 meses).</li>
-    <li>mediciones de unidad: mismo plazo de conservación que avisos y tareas (periodo contractual + 36 meses).</li>
     <li>avisos QR no confirmados (retención de correo): hasta que caduque el enlace de confirmación (normalmente 60 minutos), luego eliminación incluidas las fotos; filas de retención confirmadas hasta 7 días (el aviso en sí sigue el plazo de los avisos).</li>
     <li>registros: 6 meses</li>
     <li>eventos de incorporación por usuario (para estadísticas de incorporación): 6 meses; las cifras agregadas de incorporación sin datos personales pueden conservarse más tiempo</li>
     <li>medios (fotos): 24 meses tras cerrar la incidencia o tarea correspondiente</li>
-    <li>mediciones ESG: mismo plazo que incidencias y tareas (duración del contrato + 36 meses)</li>
+    <li>mediciones (clima interior Sense, mediciones de unidad y mediciones ESG): 12 meses después de la medición más antigua, los primeros 6 meses se ofrecen durante un mes como archivo zip en Suscripción; después se eliminan esas mediciones y el archivo. Esto se repite, de modo que siempre quedan disponibles al menos 6 meses de mediciones. Las tareas de seguimiento de una medición siguen el plazo de incidencias y tareas.</li>
     <li>Envíos CIAO/ONSS (registro de retransmisión en WinProx): envíos correctos 12 meses por defecto (configurable); fallidos/en cola más tiempo. El registro oficial permanece en la ONSS. Exportación vía Time → CIAO.</li>
     <li>Puntos de restauración del cuadrante (turnos anteriores de un cambio): 30 días y después se eliminan automáticamente. El cuadrante en sí sigue el plazo de Time.</li>
     <li>eventos IoT, metadatos de pasarela y sensor: duración del contrato + 36 meses (o menos si la incidencia/tarea subyacente se elimina antes al borrar la organización)</li>

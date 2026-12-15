@@ -119,11 +119,10 @@
     <li>Benutzerkonten: aktiv + 24 Monate.</li>
     <li>Issues und Aufgaben: Vertragslaufzeit + 36 Monate.</li>
     <li>Unit-Checks: gleiche Aufbewahrung wie Issues und Aufgaben.</li>
-    <li>Unit-Messungen: gleiche Aufbewahrungsfrist wie Meldungen und Aufgaben.</li>
     <li>unbestätigte QR-Meldungen (E-Mail-Hold): bis zum Ablauf des Bestätigungslinks (in der Regel 60 Minuten), danach Löschung inklusive Fotos; bestätigte Hold-Zeilen bis 7 Tage.</li>
     <li>Protokolle: 6 Monate.</li>
     <li>Fotos: 24 Monate nach Abschluss.</li>
-    <li>ESG-Messungen: gleiche Aufbewahrung wie Issues und Aufgaben.</li>
+    <li>Messungen (Sense-Raumklima, Unit-Messungen und ESG-Messungen): 12 Monate nach der ältesten Messung werden die ersten 6 Monate einen Monat lang als ZIP-Datei unter Abonnement bereitgestellt; danach werden diese Messungen und die Datei gelöscht. Das wiederholt sich, sodass immer mindestens 6 Monate Messungen verfügbar bleiben. Folgeaufgaben zu einer Messung folgen der Aufbewahrung von Meldungen und Aufgaben.</li>
     <li>IoT-Events und Gateway-/Sensor-Metadaten: Vertragslaufzeit + 36 Monate (sofern nicht früher durch Tenant-Löschung entfernt).</li>
     <li>betriebliche Infrastruktur-Backups (Hosting/Cloud86): 7 Tage.</li>
     <li>technischer SQL-Snapshot nach vollständiger Organisationslöschung (ohne Medien): max. 30 Tage.</li>

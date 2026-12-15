@@ -522,6 +522,7 @@
                     "Los registros técnicos de errores se guardan solo en el servidor y durante un máximo de 14 días.",
                     "El cuadrante, las horas fichadas y las solicitudes siguen en pantalla el año en curso y el anterior. El 1 de febrero, el año anterior a esos pasa a un archivo al final de Suscripción y permanece allí tres años.",
                     "Una foto con una solicitud de ausencia solo la ve el operario y quien trata la solicitud. WinProx la guarda 6 meses con la solicitud. Después queda un mes en un archivo al final de Suscripción. A partir de 5 meses, la pantalla de inicio avisa.",
+                    "Las mediciones (Sense, mediciones de unidad y ESG) permanecen un año en WinProx. Después, los 6 meses más antiguos están un mes en un archivo al final de Suscripción y luego se eliminan. La pantalla de inicio lo indica y avisa una semana antes. Así siempre quedan al menos 6 meses de mediciones en línea.",
                     "El recuadro Archivos guardados ya está al final de Suscripción, aunque todavía no haya ningún archivo."
                 ],
                 "key": "privacy"

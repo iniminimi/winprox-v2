@@ -2,6 +2,7 @@
 
 namespace App\Actions\Retention;
 
+use App\Enums\TenantTimeArchiveKind;
 use App\Models\TenantTimeArchive;
 use App\Support\Time\TimeArchiveWindow;
 use Carbon\CarbonInterface;
@@ -13,14 +14,14 @@ use Carbon\CarbonInterface;
 final class ListTimeArchiveNoticesAction
 {
     /**
-     * @return array{year: ?int, photo_until: ?CarbonInterface}
+     * @return array{year: ?int, photo_last_day: ?string}
      */
     public function handle(int $tenantId, ?CarbonInterface $now = null): array
     {
         $now = TimeArchiveWindow::brussels($now);
         $photo = TenantTimeArchive::query()
             ->where('tenant_id', $tenantId)
-            ->where('kind', TenantTimeArchive::KIND_PHOTOS)
+            ->where('kind', TenantTimeArchiveKind::Photos)
             ->where('available_until', '>', $now)
             ->orderBy('available_until')
             ->first();
@@ -30,7 +31,7 @@ final class ListTimeArchiveNoticesAction
             $key = (string) ($now->year - 2);
             $exists = TenantTimeArchive::query()
                 ->where('tenant_id', $tenantId)
-                ->where('kind', TenantTimeArchive::KIND_YEAR)
+                ->where('kind', TenantTimeArchiveKind::Year)
                 ->where('period_key', $key)
                 ->where('available_until', '>', $now)
                 ->exists();
@@ -41,7 +42,7 @@ final class ListTimeArchiveNoticesAction
 
         return [
             'year' => $year,
-            'photo_until' => $photo?->available_until,
+            'photo_last_day' => $photo?->available_until?->copy()->timezone(TimeArchiveWindow::TZ)->subDay()->format('d-m-Y'),
         ];
     }
 }

@@ -34,7 +34,7 @@ final class OpenTenantTimeArchiveAction
             modelType: TenantTimeArchive::class,
             modelId: (int) $archive->id,
             payload: [
-                'kind' => $archive->kind,
+                'kind' => $archive->kind->value,
                 'period_key' => $archive->period_key,
             ],
         );

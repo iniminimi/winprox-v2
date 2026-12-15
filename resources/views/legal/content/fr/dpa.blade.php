@@ -122,7 +122,7 @@
     <li>signalements QR non confirmés (retenue e-mail) : jusqu’à l’expiration du lien de confirmation (en général 60 minutes), puis suppression y compris les photos ; lignes de retenue confirmées jusqu’à 7 jours.</li>
     <li>journaux : 6 mois.</li>
     <li>photos : 24 mois après clôture.</li>
-    <li>mesures ESG : même durée de conservation que les issues et tâches.</li>
+    <li>mesures (climat intérieur Sense, mesures d’unité et mesures ESG) : 12 mois après la mesure la plus ancienne, les 6 premiers mois sont proposés pendant un mois sous forme de fichier zip dans Abonnement ; ensuite, ces mesures et le fichier sont supprimés. Cela se répète, de sorte qu’au moins 6 mois de mesures restent toujours disponibles. Les tâches de suivi d’une mesure suivent la durée de conservation des signalements et tâches.</li>
     <li>événements IoT et métadonnées gateway/capteur : durée du contrat + 36 mois (sauf suppression antérieure du tenant).</li>
     <li>sauvegardes opérationnelles d’infrastructure (hébergement/Cloud86) : 7 jours.</li>
     <li>instantané SQL technique après suppression complète de l’organisation (sans médias) : max. 30 jours.</li>

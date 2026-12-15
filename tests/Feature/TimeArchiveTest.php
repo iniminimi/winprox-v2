@@ -9,6 +9,7 @@ use App\Enums\PresenceComplianceScope;
 use App\Enums\PresenceSourceEvent;
 use App\Enums\PresenceSubmissionStatus;
 use App\Enums\PresenceType;
+use App\Enums\TenantTimeArchiveKind;
 use App\Livewire\Dashboard;
 use App\Livewire\Pages\Subscription;
 use App\Models\AbsenceRequest;
@@ -176,7 +177,7 @@ it('archiveert op 1 februari het jaar van twee jaar eerder en laat het vorige ja
         ->and(PresenceSubmission::query()->withoutGlobalScopes()->whereKey($ciao->id)->exists())->toBeTrue()
         ->and(PresenceSubmission::query()->withoutGlobalScopes()->whereKey($ciao->id)->value('work_shift_id'))->toBeNull();
 
-    $archive = TenantTimeArchive::query()->where('tenant_id', $tenant->id)->where('kind', 'year')->first();
+    $archive = TenantTimeArchive::query()->where('tenant_id', $tenant->id)->where('kind', TenantTimeArchiveKind::Year)->first();
     expect($archive)->not->toBeNull();
     $roster = timeArchiveCsv($archive->path, 'rooster.csv');
     $shifts = timeArchiveCsv($archive->path, 'uren.csv');
@@ -275,7 +276,7 @@ it('houdt een aanvraag met een foto tot de foto in het maandbestand zit', functi
         ->and(AbsenceRequest::query()->withoutGlobalScopes()->whereKey($request->id)->exists())->toBeTrue()
         ->and(Storage::disk('local')->exists($path))->toBeFalse();
 
-    $photoArchive = TenantTimeArchive::query()->where('kind', 'photos')->first();
+    $photoArchive = TenantTimeArchive::query()->where('kind', TenantTimeArchiveKind::Photos)->first();
     expect($photoArchive)->not->toBeNull();
     $zip = new ZipArchive;
     expect($zip->open(Storage::disk('local')->path($photoArchive->path)))->toBeTrue();
@@ -363,7 +364,7 @@ it('archiveert checkmate-uren en laat een tenant zonder time met rust', function
     expect($stats['errors'])->toBe(0)
         ->and(WorkShift::query()->withoutGlobalScopes()->whereKey($shift->id)->exists())->toBeFalse()
         ->and(PlannedShift::query()->withoutGlobalScopes()->whereKey($plainPlan->id)->exists())->toBeTrue()
-        ->and(TenantTimeArchive::query()->where('tenant_id', $checkmate->id)->where('kind', 'year')->exists())->toBeTrue()
+        ->and(TenantTimeArchive::query()->where('tenant_id', $checkmate->id)->where('kind', TenantTimeArchiveKind::Year)->exists())->toBeTrue()
         ->and(TenantTimeArchive::query()->where('tenant_id', $plain->id)->exists())->toBeFalse();
 
     Livewire::actingAs($cmAdmin)

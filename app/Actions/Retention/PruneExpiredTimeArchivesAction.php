@@ -2,6 +2,7 @@
 
 namespace App\Actions\Retention;
 
+use App\Enums\TenantTimeArchiveKind;
 use App\Models\TenantTimeArchive;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Storage;
@@ -9,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 /**
  * Verwijdert zipbestanden waarvan de downloadtermijn voorbij is.
  * Jaarbestanden na 3 jaar, fotobestanden na de maand erna.
+ * Metingen niet: die wist ArchiveTenantMeasurementsAction samen met de metingen zelf.
  */
 final class PruneExpiredTimeArchivesAction
 {
@@ -24,6 +26,7 @@ final class PruneExpiredTimeArchivesAction
         TenantTimeArchive::query()
             ->withoutGlobalScopes()
             ->where('available_until', '<=', $now)
+            ->where('kind', '!=', TenantTimeArchiveKind::Measurements)
             ->orderBy('id')
             ->chunkById(100, function ($rows) use ($dryRun, $disk, &$stats): void {
                 foreach ($rows as $row) {

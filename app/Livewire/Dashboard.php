@@ -12,22 +12,23 @@ use App\Actions\Dashboard\BuildDashboardStatsAction;
 use App\Actions\Dashboard\HideCheckmateDashboardTileAction;
 use App\Actions\Dashboard\HideDashboardIntentTileAction;
 use App\Actions\Dashboard\HideDashboardKpiAction;
+use App\Actions\Dashboard\ListDashboardRecentIssuesAction;
 use App\Actions\Dashboard\RestoreCheckmateDashboardTileAction;
 use App\Actions\Dashboard\RestoreDashboardIntentTileAction;
 use App\Actions\Dashboard\RestoreDashboardKpiAction;
 use App\Actions\Dashboard\SaveDashboardIntentOrderAction;
-use App\Actions\Dashboard\ListDashboardRecentIssuesAction;
 use App\Actions\Onboarding\ApplyTenantStarterPackAction;
 use App\Actions\Onboarding\DismissTenantStarterPackResultAction;
 use App\Actions\Onboarding\RemoveTenantStarterPackAction;
 use App\Actions\ReleaseNotes\ShouldShowWhatsNewCardAction;
-use App\Actions\Sense\ListSenseAttentionAction;
-use App\Data\Sense\SenseAttentionBoard;
+use App\Actions\Retention\ListMeasurementArchiveNoticesAction;
 use App\Actions\Retention\ListTimeArchiveNoticesAction;
+use App\Actions\Sense\ListSenseAttentionAction;
 use App\Actions\Time\CountExpiringAbsencePhotosAction;
 use App\Actions\Time\EnsureDefaultClockPointAction;
 use App\Actions\Time\SendClockPointQrMailAction;
 use App\Data\Onboarding\ApplyTenantStarterPackData;
+use App\Data\Sense\SenseAttentionBoard;
 use App\Data\Time\SendClockPointQrMailData;
 use App\Enums\TenantStarterPackSize;
 use App\Enums\TenantStarterPackType;
@@ -400,6 +401,7 @@ class Dashboard extends Component
         ShouldShowWhatsNewCardAction $shouldShowWhatsNew,
         CountExpiringAbsencePhotosAction $countExpiringAbsencePhotos,
         ListTimeArchiveNoticesAction $listTimeArchiveNotices,
+        ListMeasurementArchiveNoticesAction $listMeasurementArchiveNotices,
         ListSenseAttentionAction $listSenseAttention,
         ListSecurityAlertsAction $listSecurityAlerts,
     ) {
@@ -426,7 +428,8 @@ class Dashboard extends Component
         $checkmateTiles = $checkmateData?->partitionTiles(
             $user instanceof User ? ($user->dashboard_hidden_checkmate_tiles ?? []) : [],
         ) ?? ['quickTiles' => [], 'kpis' => [], 'hidden' => []];
-        $timeArchiveNotices = ['year' => null, 'photo_until' => null];
+        $timeArchiveNotices = ['year' => null, 'photo_last_day' => null];
+        $measurementArchiveNotice = null;
         if ($tenantId > 0) {
             $expiringAbsencePhotos = $countExpiringAbsencePhotos->handle(
                 $tenantId,
@@ -434,6 +437,9 @@ class Dashboard extends Component
             );
             if ($tenant?->hasTimeModule() || $tenant?->checkmateMode()) {
                 $timeArchiveNotices = $listTimeArchiveNotices->handle($tenantId);
+            }
+            if ($user instanceof User && $tenant !== null && $user->can('manageSubscription', $tenant)) {
+                $measurementArchiveNotice = $listMeasurementArchiveNotices->handle($tenantId);
             }
         }
         $canManageStarterPack = $user instanceof User
@@ -529,7 +535,8 @@ class Dashboard extends Component
             'hasTimeModule' => $hasTimeModule,
             'expiringAbsencePhotos' => $expiringAbsencePhotos,
             'timeArchiveYear' => $timeArchiveNotices['year'],
-            'timeArchivePhotoUntil' => $timeArchiveNotices['photo_until'],
+            'timeArchivePhotoLastDay' => $timeArchiveNotices['photo_last_day'],
+            'measurementArchiveNotice' => $measurementArchiveNotice,
             'canOpenSubscription' => $user instanceof User && $tenant !== null && $user->can('manageSubscription', $tenant),
             'canApplyStarterPack' => $canApplyStarterPack,
             'showStarterPackChooser' => $showStarterPackChooser,

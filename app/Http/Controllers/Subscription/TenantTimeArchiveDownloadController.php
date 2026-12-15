@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Subscription;
 
 use App\Actions\Retention\OpenTenantTimeArchiveAction;
+use App\Enums\TenantTimeArchiveKind;
 use App\Models\Tenant;
 use App\Models\TenantTimeArchive;
 use App\Models\User;
@@ -23,9 +24,11 @@ class TenantTimeArchiveDownloadController
         Gate::authorize('download', $archive);
 
         $path = $open->handle($tenant, $user, $archive);
-        $name = $archive->kind === TenantTimeArchive::KIND_YEAR
-            ? 'winprox-'.$archive->period_key.'.zip'
-            : 'winprox-fotos-'.$archive->period_key.'.zip';
+        $name = match ($archive->kind) {
+            TenantTimeArchiveKind::Year => 'winprox-'.$archive->period_key.'.zip',
+            TenantTimeArchiveKind::Measurements => 'winprox-metingen-'.$archive->period_key.'.zip',
+            TenantTimeArchiveKind::Photos => 'winprox-fotos-'.$archive->period_key.'.zip',
+        };
 
         return Storage::disk(TenantTimeArchive::DISK)->download($path, $name, [
             'Cache-Control' => 'private, no-store, max-age=0',

@@ -240,6 +240,13 @@
         "photos_body": "Les photos d'absence ont été retirées. Téléchargez-les via Abonnement. Le fichier le plus ancien reste disponible jusqu'au :date.",
         "photos_cta": "Vers Abonnement"
     },
+    "measurement_archives": {
+        "ready_title": "Mesures prêtes à télécharger",
+        "ready_body": "Les mesures du :from au :to sont dans un fichier zip sur Abonnement. Téléchargez-le au plus tard le :date. Ensuite, le fichier et ces mesures sont supprimés.",
+        "expiring_title": "Le téléchargement des mesures disparaît dans une semaine",
+        "expiring_body": "Le fichier zip avec les mesures du :from au :to reste disponible jusqu'au :date. Ensuite, le fichier et ces mesures sont supprimés. Téléchargez-le maintenant via Abonnement.",
+        "cta": "Vers Abonnement"
+    },
     "add_device": {
         "title": "Ajouter un appareil",
         "body": "Reliez une pointeuse, un écran de local ou une caméra.",

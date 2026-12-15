@@ -221,12 +221,11 @@
     <li>account utente: attivi + 24 mesi</li>
     <li>problematiche e attività: durata del contratto + 36 mesi</li>
     <li>controlli unità: stesso periodo di conservazione di segnalazioni e attività (durata del contratto + 36 mesi).</li>
-    <li>misurazioni unità: stesso periodo di conservazione di segnalazioni e task (periodo contrattuale + 36 mesi).</li>
     <li>segnalazioni QR non confermate (hold e-mail): fino alla scadenza del link di conferma (in genere 60 minuti), poi eliminazione comprese le foto; righe hold confermate fino a 7 giorni (la segnalazione segue la conservazione delle segnalazioni).</li>
     <li>registri: 6 mesi</li>
     <li>eventi di onboarding per utente (per statistiche di onboarding): 6 mesi; i dati aggregati di onboarding senza dati personali possono essere conservati più a lungo</li>
     <li>media (foto): 24 mesi dopo la chiusura della relativa problematica o attività</li>
-    <li>misurazioni ESG: stesso periodo di conservazione di problematiche e attività (durata del contratto + 36 mesi)</li>
+    <li>misurazioni (clima interno Sense, misurazioni unità e misurazioni ESG): 12 mesi dopo la misurazione più vecchia, i primi 6 mesi sono offerti per un mese come file zip in Abbonamento; poi quelle misurazioni e il file vengono eliminati. Questo si ripete, così restano sempre disponibili almeno 6 mesi di misurazioni. Le attività di follow-up di una misurazione seguono la conservazione di segnalazioni e attività.</li>
     <li>Invii CIAO/ONSS (log di trasmissione in WinProx): invii riusciti 12 mesi di default (configurabile); falliti/in coda più a lungo. La registrazione ufficiale resta presso l’ONSS. Esportazione via Time → CIAO.</li>
     <li>Punti di ripristino del turno (servizi precedenti di una modifica): 30 giorni, poi eliminati automaticamente. Il turno stesso segue la conservazione di Time.</li>
     <li>eventi IoT, metadati di gateway e sensore: durata del contratto + 36 mesi (o più breve se la problematica/attività sottostante viene rimossa prima con la cancellazione dell’organizzazione)</li>

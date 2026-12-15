@@ -240,6 +240,13 @@
         "photos_body": "Le foto di assenza sono state rimosse. Le scarichi da Abbonamento. Il file più vecchio resta disponibile fino al :date.",
         "photos_cta": "Vai ad Abbonamento"
     },
+    "measurement_archives": {
+        "ready_title": "Misurazioni pronte da scaricare",
+        "ready_body": "Le misurazioni dal :from al :to sono in un file zip in Abbonamento. Lo scarichi entro il :date. Dopo, il file e quelle misurazioni vengono eliminati.",
+        "expiring_title": "Il download delle misurazioni scompare entro una settimana",
+        "expiring_body": "Il file zip con le misurazioni dal :from al :to resta disponibile fino al :date. Dopo, il file e quelle misurazioni vengono eliminati. Lo scarichi ora da Abbonamento.",
+        "cta": "Vai ad Abbonamento"
+    },
     "add_device": {
         "title": "Aggiungi un dispositivo",
         "body": "Collegate una timbratrice, uno schermo di locale o una telecamera.",

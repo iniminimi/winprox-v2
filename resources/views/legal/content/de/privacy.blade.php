@@ -222,12 +222,11 @@
     <li>Benutzerkonten: aktiv + 24 Monate.</li>
     <li>Issues und Aufgaben: Vertragslaufzeit + 36 Monate.</li>
     <li>Unit-Checks: gleiche Aufbewahrung wie Meldungen und Aufgaben (Vertragslaufzeit + 36 Monate).</li>
-    <li>Unit-Messungen: gleiche Aufbewahrungsfrist wie Meldungen und Aufgaben (Vertragsdauer + 36 Monate).</li>
     <li>unbestätigte QR-Meldungen (E-Mail-Hold): bis zum Ablauf des Bestätigungslinks (in der Regel 60 Minuten), danach Löschung inklusive Fotos; bestätigte Hold-Zeilen bis 7 Tage (die Meldung selbst folgt der Aufbewahrung für Meldungen).</li>
     <li>Protokolle: 6 Monate.</li>
     <li>Onboarding-Ereignisse pro Benutzer (für Onboarding-Statistiken): 6 Monate; aggregierte Onboarding-Kennzahlen ohne Personendaten können länger aufbewahrt werden.</li>
     <li>Medien (Fotos): 24 Monate nach Abschluss der betreffenden Meldung oder Aufgabe.</li>
-    <li>ESG-Messungen: gleiche Aufbewahrung wie Meldungen und Aufgaben (Vertragslaufzeit + 36 Monate).</li>
+    <li>Messungen (Sense-Raumklima, Unit-Messungen und ESG-Messungen): 12 Monate nach der ältesten Messung werden die ersten 6 Monate einen Monat lang als ZIP-Datei unter Abonnement bereitgestellt; danach werden diese Messungen und die Datei gelöscht. Das wiederholt sich, sodass immer mindestens 6 Monate Messungen verfügbar bleiben. Folgeaufgaben zu einer Messung folgen der Aufbewahrung von Meldungen und Aufgaben.</li>
     <li>CIAO-/LSS-Einreichungen (Weiterleitungslog in WinProx): erfolgreiche Einreichungen standardmäßig 12 Monate (konfigurierbar); fehlgeschlagen/Warteschlange länger. Die offizielle Registrierung bleibt bei der LSS. Export über Time → CIAO.</li>
     <li>Wiederherstellungspunkte des Dienstplans (vorherige Dienste einer Änderung): 30 Tage, danach automatisch gelöscht. Der Plan selbst folgt der Aufbewahrung von Time.</li>
     <li>IoT-Events, Gateway- und Sensor-Metadaten: Vertragslaufzeit + 36 Monate (oder kürzer, wenn die zugrunde liegende Meldung/Aufgabe bei Organisationslöschung früher entfernt wird).</li>

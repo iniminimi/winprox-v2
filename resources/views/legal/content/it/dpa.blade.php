@@ -120,7 +120,7 @@
     <li>segnalazioni QR non confermate (hold e-mail): fino alla scadenza del link di conferma (in genere 60 minuti), poi eliminazione comprese le foto; righe hold confermate fino a 7 giorni.</li>
     <li>registri: 6 mesi.</li>
     <li>foto: 24 mesi dopo la chiusura.</li>
-    <li>misurazioni ESG: stesso periodo di conservazione di problematiche e attività.</li>
+    <li>misurazioni (clima interno Sense, misurazioni unità e misurazioni ESG): 12 mesi dopo la misurazione più vecchia, i primi 6 mesi sono offerti per un mese come file zip in Abbonamento; poi quelle misurazioni e il file vengono eliminati. Questo si ripete, così restano sempre disponibili almeno 6 mesi di misurazioni. Le attività di follow-up di una misurazione seguono la conservazione di segnalazioni e attività.</li>
     <li>eventi IoT e metadati gateway/sensore: durata del contratto + 36 mesi (salvo cancellazione precedente del tenant).</li>
     <li>backup operativi di infrastruttura (hosting/Cloud86): 7 giorni.</li>
     <li>snapshot SQL tecnico dopo la cancellazione completa dell'organizzazione (senza media): max. 30 giorni.</li>

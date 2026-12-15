@@ -310,11 +310,46 @@
     },
     "time_archives": {
         "heading": "Gespeicherte Dateien",
-        "intro": "Hier erscheinen die Dateien von Dienstplan, gestempelten Stunden und Anträgen. Das laufende Jahr und das Vorjahr bleiben auf dem Bildschirm. Am 1. Februar steht das Jahr davor hier, drei Jahre lang. Fotos zu einem Antrag bleiben sechs Monate beim Antrag und danach noch einen Monat in einer Datei hier.",
+        "intro": "Hier erscheinen die Dateien von Dienstplan, gestempelten Stunden und Anträgen. Das laufende Jahr und das Vorjahr bleiben auf dem Bildschirm. Am 1. Februar steht das Jahr davor hier, drei Jahre lang. Fotos zu einem Antrag bleiben sechs Monate beim Antrag und danach noch einen Monat in einer Datei hier. Messungen (Sense, Unit-Messungen und ESG) bleiben ein Jahr in WinProx. Danach stehen die ältesten sechs Monate einen Monat lang hier in einer Datei und werden dann gelöscht. So bleiben immer mindestens sechs Monate Messungen in WinProx.",
         "year": "Jahr :year",
         "photos": "Fotos :period",
         "until": "bis :date",
         "empty": "Es liegt noch keine Datei bereit."
+    },
+    "measurement_archives": {
+        "label": "Messungen :from – :to",
+        "columns": {
+            "sense": {
+                "location": "Ort",
+                "unit": "Unit",
+                "recorded_at": "Zeitpunkt",
+                "temperature": "Temperatur (°C)",
+                "humidity": "Luftfeuchtigkeit (%)",
+                "co2": "CO₂ (ppm)",
+                "voc": "VOC"
+            },
+            "unit": {
+                "location": "Ort",
+                "unit": "Unit",
+                "field": "Feld",
+                "value": "Wert",
+                "unit_of_measure": "Einheit",
+                "source": "Quelle",
+                "worker": "Ausführende",
+                "user": "Benutzer",
+                "recorded_at": "Zeitpunkt"
+            },
+            "esg": {
+                "location": "Ort",
+                "unit": "Unit",
+                "indicator": "Indikator",
+                "value": "Wert",
+                "unit_of_measure": "Einheit",
+                "worker": "Ausführende",
+                "corrects": "Korrektur von",
+                "recorded_at": "Zeitpunkt"
+            }
+        }
     },
     "public_demo_note": "Unsicher, welche Formel passt? Wir erklären es Ihnen gerne persönlich.",
     "public_demo_cta": "Demo vereinbaren"

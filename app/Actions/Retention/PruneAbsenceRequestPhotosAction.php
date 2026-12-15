@@ -2,8 +2,8 @@
 
 namespace App\Actions\Retention;
 
+use App\Enums\TenantTimeArchiveKind;
 use App\Models\AbsenceRequestPhoto;
-use App\Models\Tenant;
 use App\Models\TenantTimeArchive;
 use App\Models\User;
 use App\Support\AbsenceRequestPhotoStorage;
@@ -187,7 +187,7 @@ final class PruneAbsenceRequestPhotosAction
     {
         $row = TenantTimeArchive::query()->withoutGlobalScopes()->firstOrNew([
             'tenant_id' => $tenantId,
-            'kind' => TenantTimeArchive::KIND_PHOTOS,
+            'kind' => TenantTimeArchiveKind::Photos,
             'period_key' => $period,
         ]);
         $row->path = $path;

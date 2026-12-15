@@ -310,11 +310,46 @@
     },
     "time_archives": {
         "heading": "File conservati",
-        "intro": "Qui compariranno i file dei turni, delle ore timbrate e delle richieste. L'anno in corso e quello precedente restano sullo schermo. Il 1° febbraio l'anno precedente compare qui, per tre anni. Le foto di una richiesta restano sei mesi con la richiesta e poi ancora un mese in un file qui.",
+        "intro": "Qui compariranno i file dei turni, delle ore timbrate e delle richieste. L'anno in corso e quello precedente restano sullo schermo. Il 1° febbraio l'anno precedente compare qui, per tre anni. Le foto di una richiesta restano sei mesi con la richiesta e poi ancora un mese in un file qui. Le misurazioni (Sense, misurazioni delle unità ed ESG) restano un anno in WinProx. Poi i sei mesi più vecchi sono qui in un file per un mese e vengono eliminati. Così restano sempre almeno sei mesi di misurazioni in WinProx.",
         "year": "Anno :year",
         "photos": "Foto :period",
         "until": "fino al :date",
         "empty": "Non c'è ancora nessun file pronto."
+    },
+    "measurement_archives": {
+        "label": "Misurazioni :from – :to",
+        "columns": {
+            "sense": {
+                "location": "Luogo",
+                "unit": "Unit",
+                "recorded_at": "Momento",
+                "temperature": "Temperatura (°C)",
+                "humidity": "Umidità (%)",
+                "co2": "CO₂ (ppm)",
+                "voc": "COV"
+            },
+            "unit": {
+                "location": "Luogo",
+                "unit": "Unit",
+                "field": "Campo",
+                "value": "Valore",
+                "unit_of_measure": "Unità di misura",
+                "source": "Origine",
+                "worker": "Esecutore",
+                "user": "Utente",
+                "recorded_at": "Momento"
+            },
+            "esg": {
+                "location": "Luogo",
+                "unit": "Unit",
+                "indicator": "Indicatore",
+                "value": "Valore",
+                "unit_of_measure": "Unità di misura",
+                "worker": "Esecutore",
+                "corrects": "Correzione di",
+                "recorded_at": "Momento"
+            }
+        }
     },
     "public_demo_note": "Non sai quale formula fa per te? Te lo spieghiamo volentieri di persona.",
     "public_demo_cta": "Richiedi una demo"
