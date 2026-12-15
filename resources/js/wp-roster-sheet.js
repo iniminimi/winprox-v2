@@ -1558,7 +1558,11 @@ export function bind(root, wire) {
 
     const destroy = () => {
         if (worksheet) {
-            jspreadsheet.destroy(grid, true);
+            try {
+                jspreadsheet.destroy(grid, true);
+            } catch {
+                // Een half afgebroken blad mag de nieuwe opbouw niet tegenhouden.
+            }
             worksheet = null;
         }
         grid.querySelectorAll('.jss').forEach((node) => node.remove());
@@ -1578,11 +1582,15 @@ export function bind(root, wire) {
 
     let mountGeneration = 0;
 
-    const mount = async (fromServer = false) => {
+    const mount = async (fromServer = false, serverPayload = null) => {
         const generation = ++mountGeneration;
-        const nextPayload = fromServer
-            ? await wire.payload()
-            : (readEmbeddedPayload() ?? await wire.payload());
+        // De server stuurt de nieuwe payload mee in roster-week-changed. Een
+        // aparte wire.payload()-call wachtte achter de lopende update en de
+        // grid bleef dan op de oude filter staan tot je herlaadde.
+        const nextPayload = serverPayload
+            ?? (fromServer
+                ? await wire.payload()
+                : (readEmbeddedPayload() ?? await wire.payload()));
         if (generation !== mountGeneration || !nextPayload) {
             return;
         }
@@ -1955,10 +1963,11 @@ export function bind(root, wire) {
     });
 
     if (typeof wire.on === 'function') {
-        wire.on('roster-week-changed', () => {
+        wire.on('roster-week-changed', (event) => {
             showError('');
             setDirty(false);
-            mount(true);
+            const detail = Array.isArray(event) ? event[0] : event;
+            mount(true, detail?.payload ?? null);
         });
         wire.on('roster-save-failed', (event) => {
             showError(event.message || '');

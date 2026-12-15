@@ -109,6 +109,9 @@ class RosterIndex extends Component
 
     public bool $groupsReady = false;
 
+    /** Grid moet na deze request opnieuw opgebouwd worden (zie render()). */
+    private bool $gridChanged = false;
+
     public bool $showLegendModal = false;
 
     public bool $showUnsavedLeaveModal = false;
@@ -474,7 +477,7 @@ class RosterIndex extends Component
 
         $this->closeDayEditor();
         session()->flash('time_flash', __('time.schedule.saved'));
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
         $this->promptMissingCodes($result['planned_shift_ids']);
     }
 
@@ -567,7 +570,7 @@ class RosterIndex extends Component
 
         $this->laterMissingCodes();
         session()->flash('time_flash', __('time.payroll_codes.missing.saved'));
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function laterMissingCodes(): void
@@ -662,7 +665,7 @@ class RosterIndex extends Component
             $this->openDayEditor($workerId, $date, $load);
         }
         session()->flash('time_flash', __('time.schedule.replacement.done'));
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function openCorrection(int $shiftId): void
@@ -802,7 +805,7 @@ class RosterIndex extends Component
             $this->openDayEditor($workerId, $date, $load);
         }
         session()->flash('time_flash', __('time.schedule.correction.done'));
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
         $this->promptMissingCodes(array_column(
             array_filter($results, fn (array $result) => $result['type'] !== 'delete'),
             'planned_shift_id',
@@ -818,7 +821,7 @@ class RosterIndex extends Component
         $this->weekStart = $this->isMonth()
             ? now()->startOfMonth()->toDateString()
             : now()->startOfWeek(Carbon::MONDAY)->toDateString();
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function previousWeek(ResolveRosterPeriodAction $resolvePeriod): void
@@ -827,7 +830,7 @@ class RosterIndex extends Component
         $this->weekStart = $this->isMonth()
             ? $cursor->subMonthNoOverflow()->startOfMonth()->toDateString()
             : $resolvePeriod->handle($this->weekStart, 'week')[0]->subWeek()->toDateString();
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function nextWeek(ResolveRosterPeriodAction $resolvePeriod): void
@@ -836,7 +839,7 @@ class RosterIndex extends Component
         $this->weekStart = $this->isMonth()
             ? $cursor->addMonthNoOverflow()->startOfMonth()->toDateString()
             : $resolvePeriod->handle($this->weekStart, 'week')[0]->addWeek()->toDateString();
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function thisWeek(): void
@@ -844,14 +847,14 @@ class RosterIndex extends Component
         $this->weekStart = $this->isMonth()
             ? now()->startOfMonth()->toDateString()
             : now()->startOfWeek(Carbon::MONDAY)->toDateString();
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function updatedTeamFilter(mixed $value): void
     {
         $this->teamFilter = $value === '' || $value === null ? null : (int) $value;
         $this->rememberScope();
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function updatedLocationFilter(mixed $value): void
@@ -859,32 +862,32 @@ class RosterIndex extends Component
         $this->locationFilter = $value === '' || $value === null ? null : (int) $value;
         $this->rememberScope();
         $this->syncGroupFiltersFromLocation();
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function updatedShowWeekends(): void
     {
         $this->showWeekends = (bool) $this->showWeekends;
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function updatedShowStats(): void
     {
         $this->showStats = (bool) $this->showStats;
         Cookie::queue(self::STATS_COOKIE, $this->showStats ? '1' : '0', self::STATS_COOKIE_MINUTES);
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function updatedGroupUnitIds(): void
     {
         $this->groupUnitIds = array_values(array_map('intval', $this->groupUnitIds));
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function updatedShowUngrouped(): void
     {
         $this->showUngrouped = (bool) $this->showUngrouped;
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     private function syncGroupFiltersFromLocation(): void
@@ -1050,7 +1053,7 @@ class RosterIndex extends Component
         }
 
         session()->flash('time_flash', __('time.schedule.saved'));
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
         $this->promptMissingCodes(array_map(fn (PlannedShift $shift) => (int) $shift->id, $result['shifts']));
     }
 
@@ -1190,7 +1193,7 @@ class RosterIndex extends Component
             $this->staffingCandidates = [];
             $this->staffingReason = '';
         }
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function closeStaffingModal(): void
@@ -1349,7 +1352,7 @@ class RosterIndex extends Component
         $this->restoreUndoPointId = (int) $undo->id;
         $this->restoreError = '';
         $this->loadRestorePoints($list);
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function undoRestore(RestoreRosterPointAction $restore): void
@@ -1414,7 +1417,7 @@ class RosterIndex extends Component
             'message' => $week['message'] !== null ? __($week['message']) : null,
         ], $report['weeks']);
         $this->copyError = '';
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
     }
 
     public function publish(PublishWeekAction $publish): void
@@ -1445,7 +1448,17 @@ class RosterIndex extends Component
         }
 
         session()->flash('time_flash', __('time.schedule.published'));
-        $this->dispatch('roster-week-changed');
+        $this->refreshGrid();
+    }
+
+    /**
+     * Vraag de JS-grid om opnieuw op te bouwen. De payload gaat mee in het
+     * event vanuit render(), zodat de grid de nieuwe filter meteen toont,
+     * zonder tweede request die achter de lopende update kon blijven hangen.
+     */
+    private function refreshGrid(): void
+    {
+        $this->gridChanged = true;
     }
 
     public function render(
@@ -1453,6 +1466,11 @@ class RosterIndex extends Component
         ListRosterWeekAction $listWeek,
     ) {
         $snapshot = $this->snapshot($listWeek);
+        $gridPayload = $this->gridPayload($snapshot);
+        if ($this->gridChanged) {
+            $this->gridChanged = false;
+            $this->dispatch('roster-week-changed', payload: $gridPayload);
+        }
 
         return view('livewire.time.roster-index', [
             'legendTypes' => $listTypes->handle(
@@ -1465,7 +1483,7 @@ class RosterIndex extends Component
             'groupUnits' => $this->locationFilter !== null ? $snapshot->units : [],
             'weekLabel' => $this->periodLabel($snapshot),
             'snapshot' => $snapshot,
-            'gridPayload' => $this->gridPayload($snapshot),
+            'gridPayload' => $gridPayload,
             'hasUnpublished' => collect($snapshot->cells)->contains(
                 function (array $cell, string $key): bool {
                     $date = explode(':', $key, 2)[1] ?? '';
