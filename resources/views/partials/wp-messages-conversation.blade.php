@@ -1,8 +1,23 @@
 {{-- Berichten: één gesprek (gsm-portaal en beheer).
      Parameters: $conversation, $actor, $sendMethod, $model, $pollMethod. --}}
-<div class="wp-stack" wire:poll.visible.20s="{{ $pollMethod }}">
+{{-- Zoals een chat-app: bij openen staat het laatste bericht in beeld, net boven het
+     invoerveld. Bij een nieuw bericht (poll of verzenden) opnieuw; een poll zonder nieuw
+     bericht laat de scrollpositie met rust. --}}
+<div class="wp-stack" wire:poll.visible.20s="{{ $pollMethod }}"
+     x-data="{
+         count: -1,
+         toLatest() {
+             const log = this.$refs.log;
+             const n = log.querySelectorAll('.wp-help-chat-bubble').length;
+             if (n <= this.count) { this.count = n; return; }
+             this.count = n;
+             log.scrollTop = log.scrollHeight;
+             this.$root.lastElementChild?.scrollIntoView({ block: 'end' });
+         },
+     }"
+     x-init="$nextTick(() => toLatest()); new MutationObserver(() => toLatest()).observe($refs.log, { childList: true })">
     <div>
-        <div class="wp-help-chat-messages" role="log" aria-live="polite">
+        <div class="wp-help-chat-messages" role="log" aria-live="polite" x-ref="log">
             @forelse ($conversation['messages'] as $message)
                 @php $mine = $message->isSentBy($actor); @endphp
                 <div @class(['wp-help-chat-bubble', 'wp-help-chat-bubble--user' => $mine, 'wp-help-chat-bubble--assistant' => ! $mine]) wire:key="direct-message-{{ $message->id }}">
