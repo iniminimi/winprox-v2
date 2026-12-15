@@ -724,7 +724,7 @@ function attendanceTitle(payload, attendance) {
         return base;
     }
 
-    return `${base} — ${hint}`;
+    return `${base}\n${hint}`;
 }
 
 function isAttendanceMarkerClick(td, event) {

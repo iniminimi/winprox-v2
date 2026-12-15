@@ -266,7 +266,7 @@
                             ] as $marker)
                                 <div class="wp-roster-legend-modal__item">
                                     <span class="wp-roster-legend-modal__marker wp-roster-legend-modal__marker--{{ $marker->value }}" aria-hidden="true">{{ $marker === \App\Enums\RosterAttendanceStatus::Ok ? '✓' : '' }}</span>
-                                    <span>{{ __('time.schedule.attendance.'.$marker->value) }}</span>
+                                    <span><strong>{{ \Illuminate\Support\Str::before(__('time.schedule.attendance.'.$marker->value), '. ') }}.</strong> {{ \Illuminate\Support\Str::after(__('time.schedule.attendance.'.$marker->value), '. ') }}</span>
                                 </div>
                             @endforeach
                         </div>

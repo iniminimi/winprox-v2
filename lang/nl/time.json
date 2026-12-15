@@ -1114,13 +1114,13 @@
         "legend_absence": "Afwezigheid",
         "legend_markers": "Bolletjes in een cel",
         "attendance": {
-            "missing": "Gepland, niet geklokt",
-            "deviation": "Geklokt buiten het geplande venster",
-            "unplanned": "Geklokt zonder planning of tijdens een afwezigheid",
-            "draft": "Planning nog niet gepubliceerd. Publiceer het uurrooster om gepland en geklokt te vergelijken.",
-            "ok": "Komt overeen met de planning",
+            "missing": "Niet ingeklokt. Er zijn uren gepland, maar geen klokregistratie gevonden.",
+            "deviation": "Buiten de planning geklokt. Er is geklokt buiten de geplande werkuren.",
+            "unplanned": "Onverwachte klokregistratie. Er is geklokt zonder planning of tijdens een geregistreerde afwezigheid.",
+            "draft": "Uurrooster niet gepubliceerd. Publiceer het uurrooster om geplande en geklokte uren te vergelijken.",
+            "ok": "Planning gevolgd. De klokregistratie komt overeen met de geplande werkuren.",
             "open_hours": "Klik rechtsboven om de uren te bekijken.",
-            "gap": "Geklokte tijd tussen geplande blokken"
+            "gap": "Geklokt tussen geplande werkblokken. Er is een klokregistratie tussen twee geplande werkblokken."
         },
         "nav_prev": "Vorige",
         "nav_next": "Volgende",

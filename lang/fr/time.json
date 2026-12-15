@@ -1114,13 +1114,13 @@
         "legend_absence": "Absence",
         "legend_markers": "Points dans une cellule",
         "attendance": {
-            "missing": "Planifié, non pointé",
-            "deviation": "Pointé hors de la plage prévue",
-            "unplanned": "Pointé sans horaire prévu ou pendant une absence",
-            "draft": "Planning pas encore publié. Publiez le planning pour comparer les heures prévues et pointées.",
-            "ok": "Correspond au planning",
+            "missing": "Non pointé. Des heures sont prévues, mais aucun pointage n'a été trouvé.",
+            "deviation": "Pointé hors planning. Le pointage tombe en dehors des heures de travail prévues.",
+            "unplanned": "Pointage inattendu. Pointé sans planning ou pendant une absence enregistrée.",
+            "draft": "Planning non publié. Publiez le planning pour comparer les heures prévues et pointées.",
+            "ok": "Planning respecté. Le pointage correspond aux heures de travail prévues.",
             "open_hours": "Cliquez en haut à droite pour voir les heures.",
-            "gap": "Temps pointé entre les blocs planifiés"
+            "gap": "Pointé entre des blocs prévus. Il y a un pointage entre deux blocs de travail prévus."
         },
         "nav_prev": "Précédent",
         "nav_next": "Suivant",

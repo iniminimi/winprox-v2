@@ -1114,13 +1114,13 @@
         "legend_absence": "Assenza",
         "legend_markers": "Pallini in una cella",
         "attendance": {
-            "missing": "Pianificato, non timbrato",
-            "deviation": "Timbrato fuori dalla fascia prevista",
-            "unplanned": "Timbrato senza turno pianificato o durante un'assenza",
-            "draft": "Turni non ancora pubblicati. Pubblica i turni per confrontare le ore pianificate e timbrate.",
-            "ok": "Corrisponde alla pianificazione",
+            "missing": "Non timbrato. Ci sono ore pianificate, ma nessuna timbratura trovata.",
+            "deviation": "Timbrato fuori pianificazione. La timbratura è fuori dall'orario di lavoro pianificato.",
+            "unplanned": "Timbratura inattesa. Timbrato senza pianificazione o durante un'assenza registrata.",
+            "draft": "Turni non pubblicati. Pubblica i turni per confrontare le ore pianificate e timbrate.",
+            "ok": "Pianificazione rispettata. La timbratura corrisponde all'orario di lavoro pianificato.",
             "open_hours": "Fai clic in alto a destra per vedere le ore.",
-            "gap": "Tempo timbrato tra i blocchi pianificati"
+            "gap": "Timbrato tra blocchi pianificati. C'è una timbratura tra due blocchi di lavoro pianificati."
         },
         "nav_prev": "Precedente",
         "nav_next": "Successivo",

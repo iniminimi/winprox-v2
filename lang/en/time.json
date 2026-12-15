@@ -1114,13 +1114,13 @@
         "legend_absence": "Absence",
         "legend_markers": "Dots in a cell",
         "attendance": {
-            "missing": "Planned, not clocked",
-            "deviation": "Clocked outside the planned window",
-            "unplanned": "Clocked without a planned shift or during an absence",
-            "draft": "Schedule not published yet. Publish the roster to compare planned and clocked hours.",
-            "ok": "Matches the plan",
+            "missing": "Not clocked in. Hours are planned, but no clock registration was found.",
+            "deviation": "Clocked outside the plan. Clocked outside the planned working hours.",
+            "unplanned": "Unexpected clock registration. Clocked without a plan or during a registered absence.",
+            "draft": "Roster not published. Publish the roster to compare planned and clocked hours.",
+            "ok": "Plan followed. The clock registration matches the planned working hours.",
             "open_hours": "Click in the top right to view the hours.",
-            "gap": "Clocked time between planned blocks"
+            "gap": "Clocked between planned work blocks. There is a clock registration between two planned work blocks."
         },
         "nav_prev": "Previous",
         "nav_next": "Next",

@@ -1114,13 +1114,13 @@
         "legend_absence": "Ausencia",
         "legend_markers": "Puntos en una celda",
         "attendance": {
-            "missing": "Planificado, sin fichaje",
-            "deviation": "Fichado fuera de la franja prevista",
-            "unplanned": "Fichado sin turno planificado o durante una ausencia",
-            "draft": "Horario aún no publicado. Publique el horario para comparar las horas planificadas y fichadas.",
-            "ok": "Coincide con lo planificado",
+            "missing": "Sin fichar. Hay horas planificadas, pero no se encontró ningún fichaje.",
+            "deviation": "Fichado fuera de lo planificado. Se fichó fuera del horario de trabajo planificado.",
+            "unplanned": "Fichaje inesperado. Se fichó sin planificación o durante una ausencia registrada.",
+            "draft": "Horario no publicado. Publique el horario para comparar las horas planificadas y fichadas.",
+            "ok": "Planificación cumplida. El fichaje coincide con el horario de trabajo planificado.",
             "open_hours": "Haga clic arriba a la derecha para ver las horas.",
-            "gap": "Tiempo fichado entre bloques planificados"
+            "gap": "Fichado entre bloques planificados. Hay un fichaje entre dos bloques de trabajo planificados."
         },
         "nav_prev": "Anterior",
         "nav_next": "Siguiente",
