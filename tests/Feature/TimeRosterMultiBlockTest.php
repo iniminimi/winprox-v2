@@ -13,6 +13,7 @@ use App\Data\Time\SavePlannedDayData;
 use App\Data\Time\SavePlannedShiftsData;
 use App\Data\Time\SaveShiftTypeData;
 use App\Enums\PlannedShiftStatus;
+use App\Enums\RosterAttendanceStatus;
 use App\Enums\ShiftTypeColor;
 use App\Enums\ShiftTypeKind;
 use App\Enums\WorkerNotificationType;
@@ -442,7 +443,7 @@ it('markeert één te laat gestart blok als deviation terwijl het andere ok is',
         ->and($entry['status'])->toBe('deviation');
 });
 
-it('negeert draft-blokken in de attendance-vergelijking', function () {
+it('toont draft en vergelijkt geen concept-blokken', function () {
     [$tenant, $admin, $worker] = multiBlockTenant();
     $date = '2026-09-15';
     $now = Carbon::parse('2026-09-16 08:00:00');
@@ -451,7 +452,11 @@ it('negeert draft-blokken in de attendance-vergelijking', function () {
 
     $result = attendanceFor($tenant, new Collection([$draft]), $worker, $date, $now);
 
-    expect($result)->not->toHaveKey($worker->id.':'.$date);
+    $entry = $result[$worker->id.':'.$date];
+
+    expect($entry['status'])->toBe(RosterAttendanceStatus::Draft->value)
+        ->and($entry['blocks'])->toBe([])
+        ->and($entry['unplanned_sessions'])->toBe(0);
 });
 
 it('sla een notitie op bij een blok en behoudt hem bij update', function () {

@@ -235,6 +235,7 @@
         "worked": "Gewerkt: :duration",
         "worked_label": "Gewerkt",
         "planned_label": "Gepland",
+        "planned_draft": ":label (concept)",
         "punches_heading": "Registraties",
         "punch_in": ":time In",
         "punch_out": ":time Uit",
@@ -1111,10 +1112,12 @@
         "next_month": "Volgende maand",
         "publish_confirm_month": "Deze maand publiceren voor de zichtbare uitvoerders?",
         "legend_absence": "Afwezigheid",
+        "legend_markers": "Bolletjes in een cel",
         "attendance": {
             "missing": "Gepland, niet geklokt",
             "deviation": "Geklokt buiten het geplande venster",
-            "unplanned": "Geklokt zonder (of tijdens) afwezigheid",
+            "unplanned": "Geklokt zonder planning of tijdens een afwezigheid",
+            "draft": "Planning nog niet gepubliceerd. Publiceer het uurrooster om gepland en geklokt te vergelijken.",
             "ok": "Komt overeen met de planning",
             "open_hours": "Klik rechtsboven om de uren te bekijken.",
             "gap": "Geklokte tijd tussen geplande blokken"

@@ -370,6 +370,7 @@ class ListRosterWeekAction
                 RosterAttendanceStatus::Unplanned->value => __('time.schedule.attendance.unplanned'),
                 RosterAttendanceStatus::Ok->value => __('time.schedule.attendance.ok'),
                 RosterAttendanceStatus::Gap->value => __('time.schedule.attendance.gap'),
+                RosterAttendanceStatus::Draft->value => __('time.schedule.attendance.draft'),
             ],
             locations: $locations,
             units: $unitPayload,

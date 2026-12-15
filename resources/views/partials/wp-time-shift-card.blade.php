@@ -19,7 +19,9 @@
         $start = \App\Models\ShiftType::formatTime($planned->start_time);
         $end = \App\Models\ShiftType::formatTime($planned->end_time);
 
-        return $start !== '' && $end !== '' ? $label.' '.$start.'–'.$end : $label;
+        $label = $start !== '' && $end !== '' ? $label.' '.$start.'–'.$end : $label;
+
+        return $planned->status->isPublished() ? $label : __('time.shifts.planned_draft', ['label' => $label]);
     });
     $hasExtra = $shift->visits->isNotEmpty()
         || $shift->taskLogs->isNotEmpty()

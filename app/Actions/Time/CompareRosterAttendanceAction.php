@@ -25,6 +25,8 @@ class CompareRosterAttendanceAction
      *   tellen als `gap_minutes` ("extra tijd tussen blokken") op dag-niveau.
      * - Afwezigheidsblokken (omgezette rijen of verlof) doen niet mee: geen
      *   missing, geen overlap.
+     * - Staat er die dag een rij in concept, dan vergelijken we niets en is de
+     *   dag `draft`: een niet-gepubliceerde planning mag geen afwijking tonen.
      *
      * @param  Collection<int, PlannedShift>  $shifts
      * @param  list<int>  $workerIds
@@ -68,8 +70,20 @@ class CompareRosterAttendanceAction
                 }
 
                 $key = $workerId.':'.$date;
-                $dayShifts = collect($plannedByKey[$key] ?? [])
-                    ->filter(fn (PlannedShift $shift) => $shift->status->isPublished());
+                $planned = collect($plannedByKey[$key] ?? []);
+
+                if ($planned->contains(fn (PlannedShift $shift) => ! $shift->status->isPublished())) {
+                    $result[$key] = [
+                        'status' => RosterAttendanceStatus::Draft->value,
+                        'blocks' => [],
+                        'gap_minutes' => 0,
+                        'unplanned_sessions' => 0,
+                    ];
+
+                    continue;
+                }
+
+                $dayShifts = $planned;
                 $dayPunches = $punches->get($key, collect());
 
                 $entry = $this->dayAttendance($dayShifts, $dayPunches, $date, $now, $tolerance);

@@ -8225,6 +8225,38 @@ a.wp-worker-hours-link:focus-visible {
     font-size: 0.7rem !important;
 }
 
+/* Legende: dezelfde bolletjes als rechtsboven in een roostercel. */
+.wp-roster-legend-modal__marker {
+    flex: 0 0 0.75rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: 0.2rem;
+    border-radius: 999px;
+    background: var(--wp-warning, var(--wp-accent));
+}
+
+.wp-roster-legend-modal__marker--missing {
+    background: var(--wp-danger);
+}
+
+.wp-roster-legend-modal__marker--unplanned {
+    background: var(--wp-accent);
+}
+
+.wp-roster-legend-modal__marker--draft {
+    background: var(--wp-surface);
+    box-shadow: inset 0 0 0 2px var(--wp-warning, var(--wp-accent));
+}
+
+.wp-roster-legend-modal__marker--ok {
+    background: transparent;
+    color: var(--wp-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
 .wp-roster-legend-modal__item .wp-roster-color-preview {
     width: 1rem;
     height: 1rem;
@@ -8976,6 +9008,12 @@ a.wp-worker-hours-link:focus-visible {
 
 .wp-roster-sheet .jss_worksheet > tbody > tr > td.wp-roster-cell--unplanned.wp-roster-cell--attendance-link::after {
     background: var(--wp-accent);
+}
+
+/* Concept-planning: geen vergelijking, enkel een open gele ring "publiceer eerst". */
+.wp-roster-sheet .jss_worksheet > tbody > tr > td.wp-roster-cell--draft.wp-roster-cell--attendance-link::after {
+    background: var(--wp-surface);
+    box-shadow: inset 0 0 0 2px var(--wp-warning, var(--wp-accent));
 }
 
 .wp-roster-sheet .jss_worksheet > tbody > tr > td.wp-roster-cell--ok.wp-roster-cell--attendance-link::after {

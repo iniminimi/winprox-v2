@@ -235,6 +235,7 @@
         "worked": "Gearbeitet: :duration",
         "worked_label": "Gearbeitet",
         "planned_label": "Geplant",
+        "planned_draft": ":label (Entwurf)",
         "punches_heading": "Stempelungen",
         "punch_in": ":time Ein",
         "punch_out": ":time Aus",
@@ -1111,10 +1112,12 @@
         "next_month": "Nächster Monat",
         "publish_confirm_month": "Diesen Monat für die sichtbaren Ausführenden veröffentlichen?",
         "legend_absence": "Abwesenheit",
+        "legend_markers": "Punkte in einer Zelle",
         "attendance": {
             "missing": "Geplant, nicht gestempelt",
             "deviation": "Außerhalb des geplanten Fensters gestempelt",
-            "unplanned": "Gestempelt ohne Plan (oder während Abwesenheit)",
+            "unplanned": "Gestempelt ohne geplante Schicht oder während einer Abwesenheit",
+            "draft": "Dienstplan noch nicht veröffentlicht. Veröffentlichen Sie den Dienstplan, um geplante und gestempelte Stunden zu vergleichen.",
             "ok": "Stimmt mit der Planung überein",
             "open_hours": "Klicken Sie oben rechts, um die Stunden anzuzeigen.",
             "gap": "Gestampelte Zeit zwischen geplanten Blöcken"

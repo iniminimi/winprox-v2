@@ -235,6 +235,7 @@
         "worked": "Trabajado: :duration",
         "worked_label": "Trabajado",
         "planned_label": "Planificado",
+        "planned_draft": ":label (borrador)",
         "punches_heading": "Registros",
         "punch_in": ":time Entrada",
         "punch_out": ":time Salida",
@@ -1111,10 +1112,12 @@
         "next_month": "Mes siguiente",
         "publish_confirm_month": "¿Publicar este mes para los operarios visibles?",
         "legend_absence": "Ausencia",
+        "legend_markers": "Puntos en una celda",
         "attendance": {
             "missing": "Planificado, sin fichaje",
             "deviation": "Fichado fuera de la franja prevista",
-            "unplanned": "Fichado sin plan (o durante una ausencia)",
+            "unplanned": "Fichado sin turno planificado o durante una ausencia",
+            "draft": "Horario aún no publicado. Publique el horario para comparar las horas planificadas y fichadas.",
             "ok": "Coincide con lo planificado",
             "open_hours": "Haga clic arriba a la derecha para ver las horas.",
             "gap": "Tiempo fichado entre bloques planificados"

@@ -260,3 +260,54 @@ it('toont deviation als een dienst 15 minuten na het einde nog open is', functio
 
     expect($result[$worker->id.':'.$today]['status'] ?? null)->toBe(RosterAttendanceStatus::Deviation->value);
 });
+
+it('toont draft en vergelijkt niets zolang de dag een shift in concept heeft', function () {
+    [$tenant, $worker] = attendanceTenant();
+    $date = '2026-09-15';
+    $now = Carbon::parse('2026-09-16 10:00:00');
+    $planned = plannedWork($tenant, $worker, $date);
+    $planned->update(['status' => PlannedShiftStatus::Draft]);
+
+    WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $worker->internal_team_id,
+        'clock_in_at' => Carbon::parse('2026-09-15 09:00:00'),
+        'clock_out_at' => Carbon::parse('2026-09-15 17:00:00'),
+    ]);
+
+    $result = app(CompareRosterAttendanceAction::class)->handle(
+        (int) $tenant->id,
+        new Collection([$planned->fresh()]),
+        [(int) $worker->id],
+        [$date],
+        $now,
+    );
+
+    expect($result[$worker->id.':'.$date]['status'] ?? null)->toBe(RosterAttendanceStatus::Draft->value)
+        ->and($result[$worker->id.':'.$date]['unplanned_sessions'] ?? null)->toBe(0);
+});
+
+it('toont unplanned bij een prik op een dag zonder enige planning', function () {
+    [$tenant, $worker] = attendanceTenant();
+    $date = '2026-09-15';
+    $now = Carbon::parse('2026-09-16 10:00:00');
+
+    WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $worker->internal_team_id,
+        'clock_in_at' => Carbon::parse('2026-09-15 09:00:00'),
+        'clock_out_at' => Carbon::parse('2026-09-15 17:00:00'),
+    ]);
+
+    $result = app(CompareRosterAttendanceAction::class)->handle(
+        (int) $tenant->id,
+        new Collection(),
+        [(int) $worker->id],
+        [$date],
+        $now,
+    );
+
+    expect($result[$worker->id.':'.$date]['status'] ?? null)->toBe(RosterAttendanceStatus::Unplanned->value);
+});

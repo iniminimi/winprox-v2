@@ -253,6 +253,25 @@
                         </section>
                     @endif
 
+                    <section class="wp-roster-legend-modal__section">
+                        <h3 class="wp-roster-legend-modal__heading">{{ __('time.schedule.legend_markers') }}</h3>
+                        <div class="wp-stack-tight">
+                            @foreach ([
+                                \App\Enums\RosterAttendanceStatus::Draft,
+                                \App\Enums\RosterAttendanceStatus::Missing,
+                                \App\Enums\RosterAttendanceStatus::Deviation,
+                                \App\Enums\RosterAttendanceStatus::Gap,
+                                \App\Enums\RosterAttendanceStatus::Unplanned,
+                                \App\Enums\RosterAttendanceStatus::Ok,
+                            ] as $marker)
+                                <div class="wp-roster-legend-modal__item">
+                                    <span class="wp-roster-legend-modal__marker wp-roster-legend-modal__marker--{{ $marker->value }}" aria-hidden="true">{{ $marker === \App\Enums\RosterAttendanceStatus::Ok ? '✓' : '' }}</span>
+                                    <span>{{ __('time.schedule.attendance.'.$marker->value) }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+
                     @if ($unitLegend->isNotEmpty())
                         <section class="wp-roster-legend-modal__section">
                             <h3 class="wp-roster-legend-modal__heading">{{ __('time.schedule.legend_units') }}</h3>

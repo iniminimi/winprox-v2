@@ -10,12 +10,15 @@ enum RosterAttendanceStatus: string
     case Deviation = 'deviation';
     case Unplanned = 'unplanned';
     case Gap = 'gap';
+    /** Planning van die dag staat (deels) nog in concept: niets vergelijken. */
+    case Draft = 'draft';
 
     public function hasMarker(): bool
     {
         return $this === self::Missing
             || $this === self::Deviation
             || $this === self::Unplanned
-            || $this === self::Gap;
+            || $this === self::Gap
+            || $this === self::Draft;
     }
 }

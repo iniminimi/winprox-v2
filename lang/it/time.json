@@ -235,6 +235,7 @@
         "worked": "Lavorato: :duration",
         "worked_label": "Lavorato",
         "planned_label": "Pianificato",
+        "planned_draft": ":label (bozza)",
         "punches_heading": "Registrazioni",
         "punch_in": ":time Entrata",
         "punch_out": ":time Uscita",
@@ -1111,10 +1112,12 @@
         "next_month": "Mese successivo",
         "publish_confirm_month": "Pubblicare questo mese per gli esecutori visibili?",
         "legend_absence": "Assenza",
+        "legend_markers": "Pallini in una cella",
         "attendance": {
             "missing": "Pianificato, non timbrato",
             "deviation": "Timbrato fuori dalla fascia prevista",
-            "unplanned": "Timbrato senza piano (o durante un'assenza)",
+            "unplanned": "Timbrato senza turno pianificato o durante un'assenza",
+            "draft": "Turni non ancora pubblicati. Pubblica i turni per confrontare le ore pianificate e timbrate.",
             "ok": "Corrisponde alla pianificazione",
             "open_hours": "Fai clic in alto a destra per vedere le ore.",
             "gap": "Tempo timbrato tra i blocchi pianificati"

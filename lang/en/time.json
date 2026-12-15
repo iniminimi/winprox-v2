@@ -235,6 +235,7 @@
         "worked": "Worked: :duration",
         "worked_label": "Worked",
         "planned_label": "Planned",
+        "planned_draft": ":label (draft)",
         "punches_heading": "Registrations",
         "punch_in": ":time In",
         "punch_out": ":time Out",
@@ -1111,10 +1112,12 @@
         "next_month": "Next month",
         "publish_confirm_month": "Publish this month for the visible workers?",
         "legend_absence": "Absence",
+        "legend_markers": "Dots in a cell",
         "attendance": {
             "missing": "Planned, not clocked",
             "deviation": "Clocked outside the planned window",
-            "unplanned": "Clocked with no plan (or during absence)",
+            "unplanned": "Clocked without a planned shift or during an absence",
+            "draft": "Schedule not published yet. Publish the roster to compare planned and clocked hours.",
             "ok": "Matches the plan",
             "open_hours": "Click in the top right to view the hours.",
             "gap": "Clocked time between planned blocks"
