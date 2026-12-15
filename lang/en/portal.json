@@ -417,10 +417,10 @@
         "revised": "Changed"
     },
     "messages": {
-        "title": "Messages",
+        "title": "Conversations",
         "subtitle": "Private one-to-one messages with colleagues. Only you and the recipient can read them. They are deleted after 90 days.",
         "tile_sub": "Send a message to a colleague or the back office",
-        "new": "New message",
+        "new": "New conversation",
         "empty": "No conversations yet.",
         "contacts_title": "To whom?",
         "search": "Search",

@@ -417,10 +417,10 @@
         "revised": "Zmienione"
     },
     "messages": {
-        "title": "Wiadomości",
+        "title": "Rozmowy",
         "subtitle": "Prywatne wiadomości jeden na jeden ze współpracownikami. Czytasz je tylko ty i odbiorca. Są usuwane po 90 dniach.",
         "tile_sub": "Wyślij wiadomość współpracownikowi lub biuru",
-        "new": "Nowa wiadomość",
+        "new": "Nowa rozmowa",
         "empty": "Brak rozmów.",
         "contacts_title": "Do kogo?",
         "search": "Szukaj",

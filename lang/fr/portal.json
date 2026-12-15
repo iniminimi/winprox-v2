@@ -417,10 +417,10 @@
         "revised": "Modifié"
     },
     "messages": {
-        "title": "Messages",
+        "title": "Conversations",
         "subtitle": "Messages privés en tête-à-tête avec vos collègues. Seuls vous et le destinataire les lisez. Ils sont supprimés après 90 jours.",
         "tile_sub": "Envoyez un message à un collègue ou au back-office",
-        "new": "Nouveau message",
+        "new": "Nouvelle conversation",
         "empty": "Pas encore de conversations.",
         "contacts_title": "À qui ?",
         "search": "Rechercher",

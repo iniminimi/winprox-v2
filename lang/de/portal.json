@@ -417,10 +417,10 @@
         "revised": "Geändert"
     },
     "messages": {
-        "title": "Nachrichten",
+        "title": "Gespräche",
         "subtitle": "Private Einzelnachrichten mit Kollegen. Nur Sie und der Empfänger können sie lesen. Nach 90 Tagen werden sie gelöscht.",
         "tile_sub": "Senden Sie einem Kollegen oder dem Backoffice eine Nachricht",
-        "new": "Neue Nachricht",
+        "new": "Neues Gespräch",
         "empty": "Noch keine Gespräche.",
         "contacts_title": "An wen?",
         "search": "Suchen",

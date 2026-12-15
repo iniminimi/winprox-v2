@@ -417,10 +417,10 @@
         "revised": "Modificat"
     },
     "messages": {
-        "title": "Mesaje",
+        "title": "Conversații",
         "subtitle": "Mesaje private unu la unu cu colegii. Doar tu și destinatarul le citiți. Sunt șterse după 90 de zile.",
         "tile_sub": "Trimite un mesaj unui coleg sau biroului",
-        "new": "Mesaj nou",
+        "new": "Conversație nouă",
         "empty": "Încă nu există conversații.",
         "contacts_title": "Către cine?",
         "search": "Caută",

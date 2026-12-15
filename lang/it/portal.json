@@ -417,10 +417,10 @@
         "revised": "Modificato"
     },
     "messages": {
-        "title": "Messaggi",
+        "title": "Conversazioni",
         "subtitle": "Messaggi privati uno a uno con i colleghi. Solo tu e il destinatario li leggete. Vengono cancellati dopo 90 giorni.",
         "tile_sub": "Invia un messaggio a un collega o all'ufficio",
-        "new": "Nuovo messaggio",
+        "new": "Nuova conversazione",
         "empty": "Ancora nessuna conversazione.",
         "contacts_title": "A chi?",
         "search": "Cerca",

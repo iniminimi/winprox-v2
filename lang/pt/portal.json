@@ -417,10 +417,10 @@
         "revised": "Alterado"
     },
     "messages": {
-        "title": "Mensagens",
+        "title": "Conversas",
         "subtitle": "Mensagens privadas individuais com colegas. Só você e o destinatário as leem. São apagadas após 90 dias.",
         "tile_sub": "Envie uma mensagem a um colega ou ao escritório",
-        "new": "Nova mensagem",
+        "new": "Nova conversa",
         "empty": "Ainda não há conversas.",
         "contacts_title": "Para quem?",
         "search": "Pesquisar",

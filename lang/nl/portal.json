@@ -417,10 +417,10 @@
         "revised": "Gewijzigd"
     },
     "messages": {
-        "title": "Berichten",
+        "title": "Gesprekken",
         "subtitle": "Privéberichten van 1 op 1 met collega's. Alleen jij en de ontvanger lezen ze. Na 90 dagen worden ze gewist.",
         "tile_sub": "Stuur een collega of de backoffice een bericht",
-        "new": "Nieuw bericht",
+        "new": "Nieuw gesprek",
         "empty": "Nog geen gesprekken.",
         "contacts_title": "Naar wie?",
         "search": "Zoeken",

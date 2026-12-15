@@ -417,10 +417,10 @@
         "revised": "Modificado"
     },
     "messages": {
-        "title": "Mensajes",
+        "title": "Conversaciones",
         "subtitle": "Mensajes privados uno a uno con compañeros. Solo tú y el destinatario los leéis. Se eliminan a los 90 días.",
         "tile_sub": "Envía un mensaje a un compañero o a la oficina",
-        "new": "Nuevo mensaje",
+        "new": "Nueva conversación",
         "empty": "Aún no hay conversaciones.",
         "contacts_title": "¿A quién?",
         "search": "Buscar",
