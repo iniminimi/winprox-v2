@@ -8,6 +8,7 @@ use App\Models\ClockPoint;
 use App\Models\HelpChatUnansweredQuestion;
 use App\Models\User;
 use App\Support\Portal\PortalEntryToken;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 
@@ -140,4 +141,25 @@ it('stuurt een beantwoorde vraag door met het assistent-antwoord', function (): 
 
     expect(HelpChatUnansweredQuestion::query()->count())->toBe(1);
     expect(HelpChatUnansweredQuestion::query()->value('question'))->toBe($question);
+});
+
+it('volgt op het portaal de gekozen taal, ook Roemeens, Portugees en Pools', function (string $locale): void {
+    app()->setLocale($locale);
+    $send = __('help.send');
+    $title = __('help.panel_title');
+    app()->setLocale('nl');
+
+    Livewire::withCookies(['locale' => $locale])
+        ->test(HelpChat::class, ['portal' => true])
+        ->call('refreshLocale')
+        ->assertSee($send)
+        ->assertDispatched('wp-help-labels', fn (string $event, array $params): bool => $params['labels']['panel_title'] === $title);
+})->with(['ro', 'pt', 'pl', 'fr']);
+
+it('vertaalt de assistent in elke portaaltaal', function (): void {
+    foreach (config('locales.portal') as $locale) {
+        foreach (['panel_title', 'avatar_alt', 'open_fab', 'close_fab', 'welcome', 'input_label', 'input_placeholder', 'send', 'escalate', 'escalated', 'empty_message', 'no_match', 'rate_limited'] as $key) {
+            expect(Lang::has('help.'.$key, $locale, false))->toBeTrue("help.{$key} ontbreekt in {$locale}");
+        }
+    }
 });

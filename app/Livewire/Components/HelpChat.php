@@ -7,6 +7,8 @@ use App\Actions\HelpChat\ProcessHelpChatMessageAction;
 use App\Models\ClockPoint;
 use App\Models\Tenant;
 use App\Support\Portal\PortalEntryToken;
+use App\Support\ResolveAppLocale;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class HelpChat extends Component
@@ -38,6 +40,40 @@ class HelpChat extends Component
         if ($token !== '' && PortalEntryToken::clockPointId($token) !== null) {
             $this->portalToken = $token;
         }
+    }
+
+    /**
+     * Portaal: elke Livewire-request volgt de taal die op het portaal gekozen is
+     * (ook pt/ro/pl, die de gewone taalkeuze van het beheer niet kent).
+     */
+    public function hydrate(): void
+    {
+        if ($this->portal) {
+            app()->setLocale(ResolveAppLocale::resolve(request(), ResolveAppLocale::portalLocales()));
+        }
+    }
+
+    /** Het portaal koos een andere taal: formulier opnieuw tonen en de kop van het venster bijwerken. */
+    #[On('portal-locale-changed')]
+    public function refreshLocale(): void
+    {
+        $this->dispatch('wp-help-labels', labels: self::labels());
+    }
+
+    /**
+     * Teksten van het venster rond de chat, in de huidige taal.
+     *
+     * @return array{panel_title: string, avatar_alt: string, open_fab: string, close_fab: string, welcome: string}
+     */
+    public static function labels(): array
+    {
+        return [
+            'panel_title' => __('help.panel_title'),
+            'avatar_alt' => __('help.avatar_alt'),
+            'open_fab' => __('help.open_fab'),
+            'close_fab' => __('help.close_fab'),
+            'welcome' => __('help.welcome'),
+        ];
     }
 
     public function send(ProcessHelpChatMessageAction $process): void

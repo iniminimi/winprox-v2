@@ -5,6 +5,7 @@
     x-data="{
         help: false,
         helpFabShowQuestion: false,
+        labels: @js(\App\Livewire\Components\HelpChat::labels()),
         helpVideoUrl: @js(asset('video/assistant_small.mp4')),
         helpVideoReady: false,
         init() {
@@ -56,6 +57,7 @@
             this.restartHelpVideo();
         },
     }"
+    @wp-help-labels.window="labels = $event.detail.labels"
 >
     <div class="wp-help-panel" x-show="help" x-cloak x-transition id="wp-help-chat-panel" role="dialog" aria-modal="true" aria-labelledby="wp-help-chat-title">
         <div class="wp-help-panel-header">
@@ -71,13 +73,13 @@
                         loop
                         playsinline
                         preload="auto"
-                        aria-label="{{ __('help.avatar_alt') }}"
+                        :aria-label="labels.avatar_alt"
                     ></video>
                 </div>
                 <div class="wp-help-panel-title-wrap">
-                    <h3 id="wp-help-chat-title" class="wp-help-panel-title">{{ __('help.panel_title') }}</h3>
+                    <h3 id="wp-help-chat-title" class="wp-help-panel-title" x-text="labels.panel_title">{{ __('help.panel_title') }}</h3>
                     <p class="wp-help-panel-subtitle">
-                        {{ __('help.welcome') }}
+                        <span x-text="labels.welcome">{{ __('help.welcome') }}</span>
                         @if (! $portal && __('help.helpline_number') !== '')
                             <br>
                             {{ __('help.helpline_label') }} {{ __('help.helpline_number') }}
@@ -85,7 +87,7 @@
                     </p>
                 </div>
             </div>
-            <button type="button" class="wp-help-panel-close" @click="help = false" aria-label="{{ __('help.close_fab') }}">&times;</button>
+            <button type="button" class="wp-help-panel-close" @click="help = false" :aria-label="labels.close_fab">&times;</button>
         </div>
         <div class="wp-help-panel-body">
             <div class="wp-help-panel-chat">
@@ -101,7 +103,7 @@
         @focus="preloadHelpVideo()"
         :aria-expanded="help ? 'true' : 'false'"
         aria-controls="wp-help-chat-panel"
-        :aria-label="help ? @js(__('help.close_fab')) : @js(__('help.open_fab'))"
+        :aria-label="help ? labels.close_fab : labels.open_fab"
     >
         <span class="wp-help-button-avatar" x-show="!help" x-cloak aria-hidden="true">
             <template x-if="!helpFabShowQuestion">
