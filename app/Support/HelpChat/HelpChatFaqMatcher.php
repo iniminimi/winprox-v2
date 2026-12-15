@@ -56,7 +56,10 @@ class HelpChatFaqMatcher
 
     protected function matchKnowledgeBase(string $normalized, string $locale): ?string
     {
-        $locale = LocaleSupport::normalize($locale);
+        // Portaaltaal zonder kennisbank (bv. ro, pt, pl): Engels, zoals de rest van de app.
+        $locale = in_array($locale, (array) config('locales.supported', []), true)
+            ? $locale
+            : LocaleSupport::normalize((string) config('app.fallback_locale', 'en'));
 
         $bestAnswer = null;
         $bestScore = 0;
