@@ -17,7 +17,14 @@
         && (int) $openShift->clock_in_clock_point_id !== (int) ($presencePoint?->id ?? 0);
 @endphp
 <div class="wp-card wp-card-pad wp-stack-tight">
-    <strong class="wp-text-body">{{ $workerName }}</strong>
+    @if (filled($verifiedWorker?->photoPublicUrl()))
+        <div class="wp-cluster">
+            <x-wp-worker-avatar :worker="$verifiedWorker" size="lg" />
+            <strong class="wp-text-body">{{ $workerName }}</strong>
+        </div>
+    @else
+        <strong class="wp-text-body">{{ $workerName }}</strong>
+    @endif
 
     <div class="wp-portal-status">
         <p>{{ __('time.portal.clock.signed_in_at', ['time' => $signedInTime ?? '—']) }}</p>

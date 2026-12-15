@@ -82,13 +82,20 @@
     'wp-portal-now--break' => $cardState === 'break',
     'wp-portal-now--absence' => $cardState === 'absence',
 ]) x-data="{ open: false }">
-    <p class="wp-portal-now__kicker">
-        <x-wp-icon :name="$statusIcon" class="wp-portal-now__status-icon" data-clock-state="{{ $openShift === null ? 'out' : 'in' }}" />
-        <span>{{ $statusLine }}</span>
-    </p>
-    @if ($placeLine !== '')
-        <p class="wp-portal-now__place">{{ $placeLine }}</p>
-    @endif
+    <div class="wp-portal-now__top">
+        <div class="wp-portal-now__top-text">
+            <p class="wp-portal-now__kicker">
+                <x-wp-icon :name="$statusIcon" class="wp-portal-now__status-icon" data-clock-state="{{ $openShift === null ? 'out' : 'in' }}" />
+                <span>{{ $statusLine }}</span>
+            </p>
+            @if ($placeLine !== '')
+                <p class="wp-portal-now__place">{{ $placeLine }}</p>
+            @endif
+        </div>
+        @if (filled($verifiedWorker?->photoPublicUrl()))
+            <x-wp-worker-avatar :worker="$verifiedWorker" size="lg" class="wp-portal-now__avatar" />
+        @endif
+    </div>
     <div class="wp-portal-now__head">
         <button
             type="button"
