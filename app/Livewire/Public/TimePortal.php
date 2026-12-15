@@ -69,6 +69,7 @@ use App\Http\Requests\Time\RequestAbsenceRequest;
 use App\Http\Requests\Time\SetWorkerClockRemindersRequest;
 use App\Http\Requests\Time\WorkerClockPinRequest;
 use App\Http\Requests\Units\RecordUnitCheckRequest;
+use App\Livewire\Components\HelpChat;
 use App\Livewire\Concerns\ManagesPortalUnitAlbum;
 use App\Livewire\Concerns\PortalTeamleaderManageWorkers;
 use App\Livewire\Concerns\PortalTeamleaderRelease;
@@ -430,6 +431,7 @@ class TimePortal extends Component
         $this->locale = $locale;
         app()->setLocale($this->locale);
         $this->refreshPortalFlash();
+        $this->dispatch('portal-locale-changed')->to(HelpChat::class);
     }
 
     public function identifyWorker(): void

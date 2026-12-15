@@ -30,6 +30,28 @@ it('laat een kennisbankzin voorgaan op de handleiding bij het lange woord', func
         ->and($matcher->match('ik weet niet', 'nl'))->not->toBe($answer);
 });
 
+it('antwoordt in het Engels uit de kennisbank als de portaaltaal er geen heeft', function (): void {
+    HelpChatKnowledgeBaseEntry::query()->create([
+        'original_language' => 'nl',
+        'match_key' => 'pauze_nemen',
+        'patterns' => ['pauze'],
+        'answer' => 'Tik op Pauze starten.',
+        'is_active' => true,
+    ]);
+    HelpChatKnowledgeBaseEntry::query()->create([
+        'original_language' => 'en',
+        'match_key' => 'take_break',
+        'patterns' => ['pauza'],
+        'answer' => 'Tap Start break.',
+        'is_active' => true,
+    ]);
+
+    $matcher = app(HelpChatFaqMatcher::class);
+
+    expect($matcher->match('pauza', 'ro'))->toBe('Tap Start break.')
+        ->and($matcher->match('pauze', 'ro'))->not->toBe('Tik op Pauze starten.');
+});
+
 it('vindt een kennisbankvraag via één zoekwoord uit die vraag', function (): void {
     HelpChatKnowledgeBaseEntry::query()->create([
         'original_language' => 'nl',

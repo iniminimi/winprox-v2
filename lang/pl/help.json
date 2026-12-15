@@ -1,0 +1,15 @@
+{
+    "panel_title": "Asystent WinProx",
+    "avatar_alt": "Asystent WinProx",
+    "open_fab": "Otwórz asystenta",
+    "close_fab": "Zamknij asystenta",
+    "welcome": "Zapytaj o zgłoszenia, zadania, pomiary jednostek lub swoją organizację.",
+    "input_label": "Twoje pytanie",
+    "input_placeholder": "Np. Jak przypisać zadanie do zespołu?",
+    "send": "Wyślij",
+    "escalate": "Prześlij do helpdesku",
+    "escalated": "Twoje pytanie zostało przesłane do helpdesku.",
+    "empty_message": "Wpisz pytanie, aby zacząć.",
+    "no_match": "Nie znalazłem pasującej odpowiedzi. Możesz przesłać to pytanie do helpdesku.",
+    "rate_limited": "Poczekaj chwilę i spróbuj ponownie za minutę."
+}

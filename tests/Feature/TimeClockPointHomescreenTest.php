@@ -84,6 +84,14 @@ it('toont de hulp-assistent op het clock point zolang de proef aan staat', funct
         ->assertDontSee('id="wp-help-chat-panel"', false);
 });
 
+it('laat de hulp-assistent de nieuwe taal volgen als je op het portaal een andere taal kiest', function () {
+    [, , $clockPoint] = homescreenClockPointSetup();
+
+    Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])
+        ->call('switchLocale', 'ro')
+        ->assertDispatched('portal-locale-changed');
+});
+
 it('opent de startscherm-hulp op elk clock point', function () {
     [, , $clockPoint] = homescreenClockPointSetup();
 

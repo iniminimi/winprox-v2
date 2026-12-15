@@ -1,0 +1,15 @@
+{
+    "panel_title": "Asistent WinProx",
+    "avatar_alt": "Asistent WinProx",
+    "open_fab": "Deschide asistentul",
+    "close_fab": "Închide asistentul",
+    "welcome": "Pune o întrebare despre sesizări, sarcini, măsurători ale unităților sau organizația ta.",
+    "input_label": "Întrebarea ta",
+    "input_placeholder": "De ex.: Cum atribui o sarcină unei echipe?",
+    "send": "Trimite",
+    "escalate": "Trimite la helpdesk",
+    "escalated": "Întrebarea ta a fost trimisă la helpdesk.",
+    "empty_message": "Scrie o întrebare pentru a începe.",
+    "no_match": "Nu am găsit un răspuns potrivit. Poți trimite această întrebare la helpdesk.",
+    "rate_limited": "Așteaptă puțin și încearcă din nou peste un minut."
+}

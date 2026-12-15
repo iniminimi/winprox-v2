@@ -1,0 +1,15 @@
+{
+    "panel_title": "Assistente WinProx",
+    "avatar_alt": "Assistente WinProx",
+    "open_fab": "Abrir assistente",
+    "close_fab": "Fechar assistente",
+    "welcome": "Faça uma pergunta sobre ocorrências, tarefas, medições de unidades ou a sua organização.",
+    "input_label": "A sua pergunta",
+    "input_placeholder": "Ex.: Como atribuo uma tarefa a uma equipa?",
+    "send": "Enviar",
+    "escalate": "Encaminhar para o helpdesk",
+    "escalated": "A sua pergunta foi encaminhada para o helpdesk.",
+    "empty_message": "Escreva uma pergunta para começar.",
+    "no_match": "Não encontrei uma resposta adequada. Pode encaminhar esta pergunta para o helpdesk.",
+    "rate_limited": "Aguarde um momento e tente novamente dentro de um minuto."
+}
