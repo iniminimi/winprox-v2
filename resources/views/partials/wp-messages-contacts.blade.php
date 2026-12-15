@@ -7,7 +7,7 @@
         ->sortBy(fn ($p) => mb_strtolower($p['name']))
         ->values();
 @endphp
-<div class="wp-stack" x-data="{ q: '' }">
+<div class="wp-stack" wire:key="messages-contacts" x-data="{ q: '' }">
     <label class="wp-field">
         <span class="wp-label">{{ __('portal.messages.search') }}</span>
         <input type="search" class="wp-input" x-model="q" autocomplete="off">

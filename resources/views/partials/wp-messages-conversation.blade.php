@@ -2,8 +2,9 @@
      Parameters: $conversation, $actor, $sendMethod, $model, $pollMethod. --}}
 {{-- Zoals een chat-app: bij openen staat het laatste bericht in beeld, net boven het
      invoerveld. Bij een nieuw bericht (poll of verzenden) opnieuw; een poll zonder nieuw
-     bericht laat de scrollpositie met rust. --}}
-<div class="wp-stack" wire:poll.visible.20s="{{ $pollMethod }}"
+     bericht laat de scrollpositie met rust. De wire:key per partner zorgt dat Livewire dit
+     blok vers opbouwt in plaats van de lijst ervoor om te vormen; anders start Alpine niet. --}}
+<div class="wp-stack" wire:key="messages-conversation-{{ $conversation['partner']->key() }}" wire:poll.visible.20s="{{ $pollMethod }}"
      x-data="{
          count: -1,
          toLatest() {
@@ -11,8 +12,12 @@
              const n = log.querySelectorAll('.wp-help-chat-bubble').length;
              if (n <= this.count) { this.count = n; return; }
              this.count = n;
-             log.scrollTop = log.scrollHeight;
-             this.$root.lastElementChild?.scrollIntoView({ block: 'end' });
+             const go = () => {
+                 log.scrollTop = log.scrollHeight;
+                 this.$root.lastElementChild?.scrollIntoView({ block: 'end' });
+             };
+             requestAnimationFrame(go);
+             setTimeout(go, 150);
          },
      }"
      x-init="$nextTick(() => toLatest()); new MutationObserver(() => toLatest()).observe($refs.log, { childList: true })">
