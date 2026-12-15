@@ -294,6 +294,10 @@
                         </div>
                     @endif
 
+                    @if (! $checkmateNav && ($authUser?->can('viewAny', \App\Models\DirectMessage::class) ?? false))
+                        <livewire:components.messages-nav-link />
+                    @endif
+
                     @if ($isPlatformOnlySuperuser)
                         <hr class="wp-nav-divider" role="presentation" aria-hidden="true">
 

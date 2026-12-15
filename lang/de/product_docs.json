@@ -156,6 +156,14 @@
                 ]
             },
             {
+                "title": "Nachrichten (optional)",
+                "items": [
+                    "Mitarbeiter und Backoffice senden sich kurze Einzelnachrichten: im Handy-Portal über die Kachel Nachrichten, in der Verwaltung über das Menü.",
+                    "Nachrichten sind privat: Nur Absender und Empfänger lesen sie, auch kein Administrator. Nach 90 Tagen werden sie gelöscht.",
+                    "Die Organisation schaltet Nachrichten selbst ein und wählt, wem man schreiben kann: allen am selben Standort (Standard) oder allen in der Organisation. Für mehrere Personen gleichzeitig gibt es die Mitteilung."
+                ]
+            },
+            {
                 "title": "Meldungen",
                 "body": "WinProx hilft, ein Problem an einem Standort zu melden, zuzuweisen und nachzuverfolgen.",
                 "items": [
@@ -523,7 +531,8 @@
                     "Dienstplan, gestempelte Stunden und Anträge bleiben für das laufende und das vorige Jahr auf dem Bildschirm. Am 1. Februar geht das Jahr davor in eine Datei unten auf Abonnement und bleibt dort drei Jahre.",
                     "Ein Foto zu einem Abwesenheitsantrag sehen nur die Person und wer den Antrag behandelt. WinProx bewahrt es 6 Monate beim Antrag auf. Danach liegt es einen Monat in einer Datei unten auf Abonnement. Ab 5 Monaten warnt der Startbildschirm.",
                     "Messungen (Sense, Unit-Messungen und ESG) bleiben ein Jahr in WinProx. Danach liegen die ältesten 6 Monate einen Monat lang in einer Datei unten unter Abonnement und werden dann gelöscht. Die Startseite und eine E-Mail an den Administrator melden das und warnen eine Woche vorher. So bleiben immer mindestens 6 Monate Messungen online.",
-                    "Der Rahmen Gespeicherte Dateien steht schon unten auf Abonnement, auch wenn noch keine Datei bereitliegt."
+                    "Der Rahmen Gespeicherte Dateien steht schon unten auf Abonnement, auch wenn noch keine Datei bereitliegt.",
+                    "Optionale Nachrichten zwischen Mitarbeitern: Der Text wird verschlüsselt gespeichert und nur Absender und Empfänger können ihn lesen, weder ein Administrator noch der WinProx-Support. Nachrichten werden nach begrenzter Zeit gelöscht, und sofort, wenn eine der beiden Personen gelöscht wird."
                 ],
                 "key": "privacy"
             },

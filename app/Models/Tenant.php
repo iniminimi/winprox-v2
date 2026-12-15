@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MessageContactScope;
 use App\Support\Qr\QrCenterLogo;
 use App\Support\Qr\QrStickerSheetTemplate;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -36,6 +37,8 @@ class Tenant extends Model
         'billing_seats_qty',
         'checkmate_mode',
         'customers_on_location',
+        'messages_enabled',
+        'messages_contact_scope',
         'is_active',
         'stripe_customer_id',
         'allow_trial_api',
@@ -102,6 +105,7 @@ class Tenant extends Model
             'has_iot_module' => 'boolean',
             'checkmate_mode' => 'boolean',
             'customers_on_location' => 'boolean',
+            'messages_enabled' => 'boolean',
             'billing_seats_qty' => 'integer',
             'has_time_module' => 'boolean',
             'time_require_worker_pin' => 'boolean',
@@ -431,6 +435,17 @@ class Tenant extends Model
     public function customersOnLocation(): bool
     {
         return (bool) $this->customers_on_location;
+    }
+
+    /** Berichten (1-op-1): opt-in per organisatie, nooit voor Checkmate. */
+    public function messagesEnabled(): bool
+    {
+        return (bool) $this->messages_enabled && ! $this->checkmateMode();
+    }
+
+    public function messagesContactScope(): MessageContactScope
+    {
+        return MessageContactScope::tryFrom((string) $this->messages_contact_scope) ?? MessageContactScope::Location;
     }
 
     public function requiresWorkerPin(): bool

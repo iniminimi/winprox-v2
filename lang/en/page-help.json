@@ -3012,6 +3012,23 @@
                     "text": "Bovenaan zie je hoeveel camerafoto’s elke organisatie op de server heeft en hoeveel ruimte dat inneemt."
                 }
             ]
+        },
+        "messages": {
+            "title": "Help — Messages",
+            "actions": [
+                {
+                    "label": "Conversations",
+                    "text": "Your own conversations, newest first. A green number shows how many messages you have not read yet. Tap a conversation to open it and reply."
+                },
+                {
+                    "label": "New message",
+                    "text": "Choose New message and then the person. You see the workers and back office staff you may write to. To reach several people at once, use a team announcement."
+                },
+                {
+                    "label": "Private",
+                    "text": "Only the sender and the recipient read a message, not even an administrator. Messages are deleted after 90 days, and also when either person is deleted."
+                }
+            ]
         }
     }
 }

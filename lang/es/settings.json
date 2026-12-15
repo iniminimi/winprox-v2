@@ -337,5 +337,17 @@
         "remove_confirm": "¿Eliminar esta llave de acceso? En ese dispositivo volverá a iniciar sesión con su contraseña o Microsoft.",
         "add": "Añadir este dispositivo",
         "disabled": "Su organización no ha activado el inicio de sesión con Windows Hello o Touch ID."
+    },
+    "messages": {
+        "title": "Mensajes",
+        "lead": "Los operarios y el personal de oficina se envían mensajes cortos uno a uno, en el portal móvil y aquí en la gestión. Los mensajes son privados: solo el remitente y el destinatario los leen, tampoco un administrador. Se eliminan a los 90 días.",
+        "label": "Activar mensajes",
+        "hint": "Los operarios verán el mosaico Mensajes en el portal móvil, y Mensajes aparecerá en el menú. Para varias personas a la vez, usa un aviso.",
+        "scope_label": "¿A quién se puede enviar un mensaje?",
+        "scope_location": "A todos de la misma ubicación, más los compañeros de su equipo",
+        "scope_tenant": "A todos en la organización",
+        "save": "Guardar",
+        "saved": "Mensajes guardados.",
+        "checkmate_locked": "Los mensajes no existen en Checkmate."
     }
 }

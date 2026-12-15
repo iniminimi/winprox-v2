@@ -70,6 +70,7 @@ use App\Http\Requests\Time\SetWorkerClockRemindersRequest;
 use App\Http\Requests\Time\WorkerClockPinRequest;
 use App\Http\Requests\Units\RecordUnitCheckRequest;
 use App\Livewire\Components\HelpChat;
+use App\Livewire\Concerns\ManagesPortalMessages;
 use App\Livewire\Concerns\ManagesPortalUnitAlbum;
 use App\Livewire\Concerns\PortalTeamleaderManageWorkers;
 use App\Livewire\Concerns\PortalTeamleaderRelease;
@@ -130,6 +131,7 @@ use Livewire\WithFileUploads;
 #[Title('WinProx')]
 class TimePortal extends Component
 {
+    use ManagesPortalMessages;
     use ManagesPortalUnitAlbum;
     use PortalTeamleaderManageWorkers;
     use PortalTeamleaderRelease;
@@ -611,7 +613,7 @@ class TimePortal extends Component
     private function forgetPortalSignInState(): void
     {
         $this->taskBaselineSyncedThisVisit = false;
-        $this->reset(['first_name', 'last_name', 'sign_in_icon_slug', 'selected_icon_slug', 'showRegisterForm', 'pin_code', 'pin_code_confirm', 'ownDeviceReleaseOffered', 'rosterAckOpen', 'rosterListOpen', 'hoursListOpen', 'hoursMonth', 'rosterAcknowledged', 'scheduleListOpen', 'scheduleMonth', 'scheduleChangedDates', 'schedulePublishedFrom', 'teamScheduleOpen', 'teamScheduleWeek', 'teamPdfLocationId', 'absenceListOpen', 'absenceKind', 'absenceShiftTypeId', 'absenceDateFrom', 'absenceDateTo', 'absenceHalfDay', 'absenceDescription', 'completingTaskId', 'checkingUnitId', 'skipRoundTaskId', 'flashMessage', 'flashMessageKey', 'flashMessageReplace', 'homescreenHelpOpen', 'teamleaderOpen', 'teamDocumentsOpen', 'teamAnnouncementsOpen', 'openScreen']);
+        $this->reset(['first_name', 'last_name', 'sign_in_icon_slug', 'selected_icon_slug', 'showRegisterForm', 'pin_code', 'pin_code_confirm', 'ownDeviceReleaseOffered', 'rosterAckOpen', 'rosterListOpen', 'hoursListOpen', 'hoursMonth', 'rosterAcknowledged', 'scheduleListOpen', 'scheduleMonth', 'scheduleChangedDates', 'schedulePublishedFrom', 'teamScheduleOpen', 'teamScheduleWeek', 'teamPdfLocationId', 'absenceListOpen', 'absenceKind', 'absenceShiftTypeId', 'absenceDateFrom', 'absenceDateTo', 'absenceHalfDay', 'absenceDescription', 'completingTaskId', 'checkingUnitId', 'skipRoundTaskId', 'flashMessage', 'flashMessageKey', 'flashMessageReplace', 'homescreenHelpOpen', 'teamleaderOpen', 'teamDocumentsOpen', 'teamAnnouncementsOpen', 'openScreen', 'messagesOpen', 'messagesWith', 'messagesContactsOpen', 'messageDescription']);
         $this->resetErrorBag(['identify', 'sign_in_icon_slug', 'selected_icon_slug', 'pin_code', 'pin_code_confirm', 'rosterAcknowledged']);
     }
 
@@ -1723,6 +1725,7 @@ class TimePortal extends Component
             WorkerPushScreen::DOCUMENTS => $this->openTeamDocuments(),
             WorkerPushScreen::ANNOUNCEMENTS => $this->openTeamAnnouncements(app(MarkTeamLibraryOpenedAction::class)),
             WorkerPushScreen::ABSENCE => $rosterEnabled ? $this->openAbsence() : null,
+            WorkerPushScreen::MESSAGES => $this->openMessages(),
             default => null,
         };
     }
@@ -2702,6 +2705,7 @@ class TimePortal extends Component
                 : null,
             'isTimePortal' => true,
             'isTeamPortal' => false,
+            ...($canAct ? $this->portalMessagesView() : ['messagesAvailable' => false, 'messagesUnreadCount' => 0]),
         ]);
     }
 
@@ -3180,6 +3184,11 @@ class TimePortal extends Component
     }
 
     protected function portalAlbumWorker(): ?Worker
+    {
+        return $this->authorizedWorker();
+    }
+
+    protected function portalMessagesWorker(): ?Worker
     {
         return $this->authorizedWorker();
     }

@@ -3027,6 +3027,23 @@
                     "text": "Bovenaan zie je hoeveel camerafoto’s elke organisatie op de server heeft en hoeveel ruimte dat inneemt."
                 }
             ]
+        },
+        "messages": {
+            "title": "Hulp — Berichten",
+            "actions": [
+                {
+                    "label": "Gesprekken",
+                    "text": "Hier staan je eigen gesprekken, het nieuwste bovenaan. Een groen getal toont hoeveel berichten je nog niet las. Tik op een gesprek om het te openen en te antwoorden."
+                },
+                {
+                    "label": "Nieuw bericht",
+                    "text": "Kies Nieuw bericht en daarna de persoon. Je ziet de uitvoerders en backofficemedewerkers die je mag aanschrijven. Voor meerdere mensen tegelijk gebruik je een mededeling bij het team."
+                },
+                {
+                    "label": "Privé",
+                    "text": "Alleen de afzender en de ontvanger lezen een bericht, ook een beheerder niet. Berichten worden na 90 dagen gewist, en ook als een van beiden verwijderd wordt."
+                }
+            ]
         }
     }
 }

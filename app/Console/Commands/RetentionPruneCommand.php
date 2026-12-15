@@ -7,6 +7,7 @@ use App\Actions\Retention\ArchiveDueTenantTimeYearsAction;
 use App\Actions\Retention\PruneAbsenceRequestPhotosAction;
 use App\Actions\Retention\PruneCameraPhotosAction;
 use App\Actions\Retention\PruneClosedIssueMediaAction;
+use App\Actions\Retention\PruneDirectMessagesAction;
 use App\Actions\Retention\PruneExpiredTimeArchivesAction;
 use App\Actions\Retention\PruneInactiveTenantFacilityDataAction;
 use App\Actions\Retention\PrunePresenceSubmissionsAction;
@@ -18,7 +19,7 @@ class RetentionPruneCommand extends Command
 {
     protected $signature = 'winprox:retention-prune {--dry-run : Toon wat verwijderd zou worden zonder te wijzigen}';
 
-    protected $description = 'Prune closed issue photos, CIAO submissions, roster restore points, unit album photos, measurements older than a year, and inactive tenant facility data per retention policy';
+    protected $description = 'Prune closed issue photos, CIAO submissions, roster restore points, unit album photos, direct messages, measurements older than a year, and inactive tenant facility data per retention policy';
 
     public function handle(
         PruneClosedIssueMediaAction $pruneMedia,
@@ -28,6 +29,7 @@ class RetentionPruneCommand extends Command
         PruneUnitAlbumPhotosAction $pruneUnitAlbumPhotos,
         PruneAbsenceRequestPhotosAction $pruneAbsencePhotos,
         PruneCameraPhotosAction $pruneCameraPhotos,
+        PruneDirectMessagesAction $pruneDirectMessages,
         ArchiveDueTenantTimeYearsAction $archiveTimeYears,
         PruneExpiredTimeArchivesAction $pruneTimeArchives,
         ArchiveDueMeasurementsAction $archiveMeasurements,
@@ -83,6 +85,14 @@ class RetentionPruneCommand extends Command
             'Fotoalbum: %d gescand, %d %s',
             $albumPhotos['scanned'],
             $albumPhotos['removed'],
+            $dryRun ? '(zou verwijderen)' : 'verwijderd',
+        ));
+
+        $directMessages = $pruneDirectMessages->handle($dryRun);
+        $this->info(sprintf(
+            'Berichten: %d gescand, %d %s',
+            $directMessages['scanned'],
+            $directMessages['removed'],
             $dryRun ? '(zou verwijderen)' : 'verwijderd',
         ));
 

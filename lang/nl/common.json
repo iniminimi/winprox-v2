@@ -46,7 +46,8 @@
         "checklists": "Checklists",
         "workers": "Uitvoerders",
         "activity": "Activiteit",
-        "photo_album": "Fotoalbum"
+        "photo_album": "Fotoalbum",
+        "messages": "Berichten"
     },
     "status": {
         "new": "Open",

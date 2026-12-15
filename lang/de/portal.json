@@ -38,7 +38,8 @@
         "unit_check": "Unit-Check",
         "unit_check_sub": "Bestätigen, dass diese Unit OK ist",
         "measurements": "Messungen",
-        "reservations": "Reservierungen"
+        "reservations": "Reservierungen",
+        "messages": "Nachrichten"
     },
     "album": {
         "tile": "Fotoalbum",
@@ -414,5 +415,28 @@
     "library": {
         "new": "Neu",
         "revised": "Geändert"
+    },
+    "messages": {
+        "title": "Nachrichten",
+        "subtitle": "Private Einzelnachrichten mit Kollegen. Nur Sie und der Empfänger können sie lesen. Nach 90 Tagen werden sie gelöscht.",
+        "tile_sub": "Senden Sie einem Kollegen oder dem Backoffice eine Nachricht",
+        "new": "Neue Nachricht",
+        "empty": "Noch keine Gespräche.",
+        "contacts_title": "An wen?",
+        "search": "Suchen",
+        "colleagues": "Mitarbeiter",
+        "backoffice": "Backoffice",
+        "no_contacts": "Es gibt niemanden, dem Sie eine Nachricht senden können.",
+        "conversation_empty": "Noch keine Nachrichten. Schreiben Sie die erste.",
+        "placeholder": "Ihre Nachricht",
+        "send": "Senden",
+        "read_only": "Sie können dieser Person keine Nachricht mehr senden.",
+        "push_title": "Neue Nachricht von :name",
+        "push_body": "Öffnen Sie Nachrichten, um sie zu lesen.",
+        "errors": {
+            "not_allowed": "Sie können dieser Person keine Nachricht senden.",
+            "disabled": "Nachrichten sind ausgeschaltet.",
+            "generic": "Senden fehlgeschlagen. Bitte erneut versuchen."
+        }
     }
 }

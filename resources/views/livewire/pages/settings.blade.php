@@ -388,6 +388,36 @@
         </x-wp-settings-section>
     @endif
 
+    @if ($canManageOrganisation && ! ($checkmateMode ?? false))
+        <x-wp-settings-section :title="__('settings.messages.title')" titleId="settings-messages">
+            <p class="wp-muted wp-text-sm">{{ __('settings.messages.lead') }}</p>
+            <form wire:submit="saveMessagesSettings" class="wp-stack">
+                <label class="wp-switch">
+                    <input type="checkbox" wire:model.live="messagesEnabled">
+                    <span class="wp-switch__track" aria-hidden="true"></span>
+                    <span>{{ __('settings.messages.label') }}</span>
+                </label>
+                <p class="wp-hint">{{ __('settings.messages.hint') }}</p>
+                @if ($messagesEnabled)
+                    <fieldset class="wp-stack-tight">
+                        <legend class="wp-label">{{ __('settings.messages.scope_label') }}</legend>
+                        <label class="wp-check">
+                            <input type="radio" wire:model="messagesContactScope" value="location">
+                            <span>{{ __('settings.messages.scope_location') }}</span>
+                        </label>
+                        <label class="wp-check">
+                            <input type="radio" wire:model="messagesContactScope" value="tenant">
+                            <span>{{ __('settings.messages.scope_tenant') }}</span>
+                        </label>
+                    </fieldset>
+                @endif
+                @error('messagesEnabled') <p class="wp-error">{{ $message }}</p> @enderror
+                @error('messagesContactScope') <p class="wp-error">{{ $message }}</p> @enderror
+                <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.messages.save') }}</button>
+            </form>
+        </x-wp-settings-section>
+    @endif
+
     @if ($canManageOrganisation && ($hasTimeModule || ($checkmateMode ?? false)))
         <x-wp-settings-section :title="__('settings.time_clock.title')">
             <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.lead') }}</p>

@@ -337,5 +337,17 @@
         "remove_confirm": "Remove this passkey? On that device you will sign in with your password or Microsoft again.",
         "add": "Add this device",
         "disabled": "Your organisation has not turned on sign-in with Windows Hello or Touch ID."
+    },
+    "messages": {
+        "title": "Messages",
+        "lead": "Workers and back office staff send each other short one-to-one messages, on the phone portal and here in the back office. Messages are private: only the sender and the recipient can read them, not even an administrator. They are deleted after 90 days.",
+        "label": "Turn on Messages",
+        "hint": "Workers then see the Messages tile on the phone portal, and Messages appears in the menu. To reach several people at once, use an announcement.",
+        "scope_label": "Who can you send a message to?",
+        "scope_location": "Everyone at the same location, plus their own team members",
+        "scope_tenant": "Everyone in the organisation",
+        "save": "Save",
+        "saved": "Messages saved.",
+        "checkmate_locked": "Messages is not available in Checkmate."
     }
 }

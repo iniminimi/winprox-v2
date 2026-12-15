@@ -38,7 +38,8 @@
         "unit_check": "Controllo unit",
         "unit_check_sub": "Conferma che questa unit è OK",
         "measurements": "Misurazioni",
-        "reservations": "Prenotazioni"
+        "reservations": "Prenotazioni",
+        "messages": "Messaggi"
     },
     "album": {
         "tile": "Album fotografico",
@@ -414,5 +415,28 @@
     "library": {
         "new": "Nuovo",
         "revised": "Modificato"
+    },
+    "messages": {
+        "title": "Messaggi",
+        "subtitle": "Messaggi privati uno a uno con i colleghi. Solo tu e il destinatario li leggete. Vengono cancellati dopo 90 giorni.",
+        "tile_sub": "Invia un messaggio a un collega o all'ufficio",
+        "new": "Nuovo messaggio",
+        "empty": "Ancora nessuna conversazione.",
+        "contacts_title": "A chi?",
+        "search": "Cerca",
+        "colleagues": "Operatori",
+        "backoffice": "Ufficio",
+        "no_contacts": "Non c’è nessuno a cui puoi inviare un messaggio.",
+        "conversation_empty": "Ancora nessun messaggio. Scrivi il primo.",
+        "placeholder": "Il tuo messaggio",
+        "send": "Invia",
+        "read_only": "Non puoi più inviare messaggi a questa persona.",
+        "push_title": "Nuovo messaggio da :name",
+        "push_body": "Apri Messaggi per leggerlo.",
+        "errors": {
+            "not_allowed": "Non puoi inviare messaggi a questa persona.",
+            "disabled": "I messaggi sono disattivati.",
+            "generic": "Invio non riuscito. Riprova."
+        }
     }
 }

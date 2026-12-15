@@ -337,5 +337,17 @@
         "remove_confirm": "Diesen Passkey entfernen? Auf diesem Gerät melden Sie sich dann wieder mit Ihrem Passwort oder Microsoft an.",
         "add": "Dieses Gerät hinzufügen",
         "disabled": "Ihre Organisation hat die Anmeldung mit Windows Hello oder Touch ID nicht aktiviert."
+    },
+    "messages": {
+        "title": "Nachrichten",
+        "lead": "Mitarbeiter und Backoffice senden sich kurze Einzelnachrichten, im Handy-Portal und hier in der Verwaltung. Nachrichten sind privat: Nur Absender und Empfänger können sie lesen, auch kein Administrator. Nach 90 Tagen werden sie gelöscht.",
+        "label": "Nachrichten einschalten",
+        "hint": "Mitarbeiter sehen dann die Kachel Nachrichten im Handy-Portal, und Nachrichten steht im Menü. Für mehrere Personen gleichzeitig verwenden Sie eine Mitteilung.",
+        "scope_label": "Wem kann man eine Nachricht senden?",
+        "scope_location": "Allen am selben Standort, plus den eigenen Teamkollegen",
+        "scope_tenant": "Allen in der Organisation",
+        "save": "Speichern",
+        "saved": "Nachrichten gespeichert.",
+        "checkmate_locked": "Nachrichten gibt es in Checkmate nicht."
     }
 }

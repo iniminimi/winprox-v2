@@ -3012,6 +3012,23 @@
                     "text": "Bovenaan zie je hoeveel camerafoto’s elke organisatie op de server heeft en hoeveel ruimte dat inneemt."
                 }
             ]
+        },
+        "messages": {
+            "title": "Hilfe — Nachrichten",
+            "actions": [
+                {
+                    "label": "Gespräche",
+                    "text": "Ihre eigenen Gespräche, das neueste oben. Eine grüne Zahl zeigt ungelesene Nachrichten. Tippen Sie auf ein Gespräch, um es zu öffnen und zu antworten."
+                },
+                {
+                    "label": "Neue Nachricht",
+                    "text": "Wählen Sie Neue Nachricht und dann die Person. Sie sehen die Mitarbeiter und das Backoffice, denen Sie schreiben dürfen. Für mehrere Personen gleichzeitig verwenden Sie eine Teammitteilung."
+                },
+                {
+                    "label": "Privat",
+                    "text": "Nur Absender und Empfänger lesen eine Nachricht, auch kein Administrator. Nachrichten werden nach 90 Tagen gelöscht, und auch wenn eine der beiden Personen gelöscht wird."
+                }
+            ]
         }
     }
 }

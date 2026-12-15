@@ -23,6 +23,7 @@ use App\Actions\Team\UpdateOrganisationLogoAction;
 use App\Actions\Team\UpdateOrganisationPortalBackgroundAction;
 use App\Actions\Team\UpdateTenantCustomersOnLocationAction;
 use App\Actions\Team\UpdateTenantWorkMenuAction;
+use App\Actions\Settings\UpdateTenantMessagesSettingsAction;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageLocationsRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayViewOtherPresenceRequest;
 use App\Http\Requests\Settings\UpdateTenantEmployeesMayManageScreensRequest;
@@ -62,6 +63,8 @@ use App\Support\Qr\QrStickerSheetTemplate;
 use App\Support\TenantPortalBackground;
 use App\Http\Requests\Team\UpdateOrganisationRequest;
 use App\Http\Requests\Team\UpdateTenantWorkMenuRequest;
+use App\Http\Requests\Settings\UpdateTenantMessagesSettingsRequest;
+use App\Enums\MessageContactScope;
 use App\Models\Location;
 use App\Models\Tenant;
 use App\Models\User;
@@ -162,6 +165,10 @@ class Settings extends Component
 
     public bool $workMenuUnitMeasurementsEnabled = true;
 
+    public bool $messagesEnabled = false;
+
+    public string $messagesContactScope = 'location';
+
     #[Locked]
     public bool $presenceComplianceEnabled = false;
 
@@ -252,6 +259,8 @@ class Settings extends Component
         if ($this->canManageOrganisation) {
             $this->fillWorkMenuFromTenant($tenant);
             $this->customersOnLocation = $tenant->customersOnLocation();
+            $this->messagesEnabled = (bool) $tenant->messages_enabled;
+            $this->messagesContactScope = $tenant->messagesContactScope()->value;
         }
     }
 
@@ -290,6 +299,50 @@ class Settings extends Component
         $this->customersOnLocation = $updated->customersOnLocation();
         $this->dispatch('saved');
         session()->flash('success', __('settings.customers_on_location.saved'));
+    }
+
+    public function saveMessagesSettings(UpdateTenantMessagesSettingsAction $update): void
+    {
+        $tenant = $this->resolveTenant();
+        if (! $tenant instanceof Tenant) {
+            return;
+        }
+
+        $this->authorize('manageOrganisation', $tenant);
+
+        $validated = Validator::make(
+            [
+                'messages_enabled' => $this->messagesEnabled,
+                'messages_contact_scope' => $this->messagesContactScope,
+            ],
+            UpdateTenantMessagesSettingsRequest::ruleSet(),
+        )->validate();
+
+        try {
+            $updated = $update->handle(
+                $tenant,
+                (int) $tenant->id,
+                (bool) $validated['messages_enabled'],
+                MessageContactScope::from((string) $validated['messages_contact_scope']),
+                (int) auth()->id(),
+            );
+        } catch (\InvalidArgumentException $e) {
+            if ($e->getMessage() === 'checkmate_messages_unavailable') {
+                $this->messagesEnabled = false;
+                $this->addError('messagesEnabled', __('settings.messages.checkmate_locked'));
+
+                return;
+            }
+
+            throw $e;
+        }
+
+        $this->messagesEnabled = (bool) $updated->messages_enabled;
+        $this->messagesContactScope = $updated->messagesContactScope()->value;
+        $this->dispatch('saved');
+        session()->flash('success', __('settings.messages.saved'));
+        // Het menu-item Berichten verschijnt of verdwijnt meteen.
+        $this->redirect(route('settings.index'), navigate: false);
     }
 
     public function saveWorkMenuSettings(): void

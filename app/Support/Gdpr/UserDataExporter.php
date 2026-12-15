@@ -2,7 +2,9 @@
 
 namespace App\Support\Gdpr;
 
+use App\Data\Messages\MessageParticipant;
 use App\Models\AuditLog;
+use App\Models\DirectMessage;
 use App\Models\Issue;
 use App\Models\IssueUpdate;
 use App\Models\User;
@@ -31,6 +33,7 @@ final class UserDataExporter
             'issue_updates' => $this->issueUpdatesPayload($user),
             'audit_log' => $this->auditLogPayload($user),
             'api_tokens' => $this->apiTokensPayload($user),
+            'direct_messages' => $this->directMessagesPayload($user),
         ];
     }
 
@@ -169,6 +172,43 @@ final class UserDataExporter
                 'created_at' => $token->created_at?->toIso8601String(),
                 'expires_at' => $token->expires_at?->toIso8601String(),
             ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Eigen berichten (verstuurd en ontvangen), zonder namen van anderen.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function directMessagesPayload(User $user): array
+    {
+        if ($user->tenant_id === null) {
+            return [];
+        }
+
+        $me = MessageParticipant::user($user);
+
+        return DirectMessage::query()
+            ->withoutGlobalScopes()
+            ->where('tenant_id', (int) $user->tenant_id)
+            ->involving($me)
+            ->orderBy('id')
+            ->get()
+            ->map(function (DirectMessage $message) use ($me) {
+                $sent = $message->isSentBy($me);
+                $partner = $sent ? $message->recipient() : $message->sender();
+
+                return [
+                    'id' => $message->id,
+                    'direction' => $sent ? 'sent' : 'received',
+                    'partner_type' => $partner->type->value,
+                    'partner_id' => $partner->id,
+                    'description' => $message->description,
+                    'read_at' => $message->read_at?->toIso8601String(),
+                    'created_at' => $message->created_at?->toIso8601String(),
+                ];
+            })
             ->values()
             ->all();
     }

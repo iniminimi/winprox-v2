@@ -156,6 +156,14 @@
                 ]
             },
             {
+                "title": "Messages (en option)",
+                "items": [
+                    "Les exécutants et le personnel du back-office s'envoient de courts messages en tête-à-tête : sur le portail mobile via la tuile Messages, dans la gestion via le menu.",
+                    "Les messages sont privés : seuls l'expéditeur et le destinataire les lisent, même pas un administrateur. Ils sont supprimés après 90 jours.",
+                    "L'organisation active elle-même les messages et choisit à qui l'on peut écrire : tout le monde du même site (par défaut) ou toute l'organisation. Pour plusieurs personnes à la fois, il reste l'annonce."
+                ]
+            },
+            {
                 "title": "Signalements",
                 "body": "WinProx aide à signaler un problème sur un site, à l’attribuer et à le suivre.",
                 "items": [
@@ -523,7 +531,8 @@
                     "Le planning, les heures pointées et les demandes restent à l’écran pour l’année en cours et l’année précédente. Le 1er février, l’année d’avant va dans un fichier en bas d'Abonnement et y reste trois ans.",
                     "Une photo jointe à une demande d’absence n’est visible que par l’intervenant et par qui traite la demande. WinProx la garde 6 mois avec la demande. Ensuite elle reste un mois dans un fichier en bas d'Abonnement. À partir de 5 mois, l’écran d’accueil prévient.",
                     "Les mesures (Sense, mesures d’unité et ESG) restent un an dans WinProx. Ensuite, les 6 mois les plus anciens sont un mois dans un fichier en bas d’Abonnement, puis supprimés. L’écran d’accueil et un e-mail à l’administrateur le signalent, et préviennent une semaine avant. Ainsi, au moins 6 mois de mesures restent toujours en ligne.",
-                    "Le cadre Fichiers conservés est déjà en bas d'Abonnement, même s'il n'y a pas encore de fichier."
+                    "Le cadre Fichiers conservés est déjà en bas d'Abonnement, même s'il n'y a pas encore de fichier.",
+                    "Messages optionnels entre collaborateurs : le texte est stocké chiffré et seuls l'expéditeur et le destinataire le lisent, ni un administrateur ni le support WinProx. Les messages sont supprimés après une durée limitée, et immédiatement quand l'une des deux personnes est supprimée."
                 ],
                 "key": "privacy"
             },

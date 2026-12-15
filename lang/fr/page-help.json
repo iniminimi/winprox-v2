@@ -3016,6 +3016,23 @@
                     "text": "Bovenaan zie je hoeveel camerafoto’s elke organisatie op de server heeft en hoeveel ruimte dat inneemt."
                 }
             ]
+        },
+        "messages": {
+            "title": "Aide — Messages",
+            "actions": [
+                {
+                    "label": "Conversations",
+                    "text": "Vos propres conversations, la plus récente en haut. Un chiffre vert indique les messages non lus. Touchez une conversation pour l’ouvrir et répondre."
+                },
+                {
+                    "label": "Nouveau message",
+                    "text": "Choisissez Nouveau message puis la personne. Vous voyez les exécutants et le personnel du back-office à qui vous pouvez écrire. Pour plusieurs personnes à la fois, utilisez une annonce d’équipe."
+                },
+                {
+                    "label": "Privé",
+                    "text": "Seuls l’expéditeur et le destinataire lisent un message, même pas un administrateur. Les messages sont supprimés après 90 jours, et aussi quand l’une des deux personnes est supprimée."
+                }
+            ]
         }
     }
 }

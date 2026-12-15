@@ -120,6 +120,7 @@ use App\Livewire\Pages\TeamleaderManualIndex;
 use App\Livewire\Pages\UnitChecksIndex;
 use App\Livewire\Pages\CamerasIndex;
 use App\Livewire\Pages\UnitsIndex;
+use App\Livewire\Pages\Messages;
 use App\Livewire\Pages\WhatsNew;
 use App\Livewire\Pages\WorkerManualIndex;
 use App\Livewire\Pages\WorkersIndex;
@@ -643,6 +644,7 @@ Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
         Route::get('/team', Team::class)->name('team.index');
         Route::get('/team/{internalTeam}', Team::class)->name('team.show');
         Route::get('/workers', WorkersIndex::class)->name('workers.index');
+        Route::get('/berichten', Messages::class)->name('messages.index');
         Route::get('/settings', Settings::class)->name('settings.index');
         Route::get('/settings/api', ApiSettings::class)->name('settings.api');
         Route::get('/settings/api/docs', ApiDocumentation::class)->name('settings.api.docs');

@@ -658,6 +658,31 @@
                             <div class="wp-card wp-card-pad"><p class="wp-muted">{{ __('portal.announcements.empty') }}</p></div>
                         @endforelse
                     </div>
+                @elseif ($messagesOpen && ($messagesAvailable ?? false))
+                    <x-wp-portal-back wire:click="closeMessages" />
+                    @if ($messagesConversation ?? null)
+                        <x-wp-page-head-title variant="portal" icon="chat-bubble" :title="$messagesConversation['name']" />
+                        @include('partials.wp-messages-conversation', [
+                            'conversation' => $messagesConversation,
+                            'actor' => $messagesActor,
+                            'sendMethod' => 'sendPortalMessage',
+                            'model' => 'messageDescription',
+                            'pollMethod' => 'refreshMessageConversation',
+                        ])
+                    @elseif ($messagesContacts ?? null)
+                        <x-wp-page-head-title variant="portal" icon="chat-bubble" :title="__('portal.messages.contacts_title')" />
+                        @include('partials.wp-messages-contacts', [
+                            'contacts' => $messagesContacts,
+                            'openMethod' => 'openMessageConversation',
+                        ])
+                    @else
+                        <x-wp-page-head-title variant="portal" icon="chat-bubble" :title="__('portal.messages.title')" />
+                        @include('partials.wp-messages-conversations', [
+                            'conversations' => $messagesConversations ?? collect(),
+                            'openMethod' => 'openMessageConversation',
+                            'newMethod' => 'openMessageContacts',
+                        ])
+                    @endif
                 @elseif ($teamleaderOpen)
                     <x-wp-portal-back wire:click="closeTeamleader" />
                     <x-wp-page-head-title variant="portal" icon="star" :title="__('portal.teamleader.page_title')">
@@ -1154,6 +1179,21 @@
                         'documentUnreadCount' => 0,
                         'announcementUnreadCount' => 0,
                     ])
+
+                    @if ($messagesAvailable ?? false)
+                        <div class="wp-tiles">
+                            <button type="button" class="wp-tile" wire:click="openMessages">
+                                <span class="wp-cluster">
+                                    <x-wp-icon name="chat-bubble" class="wp-tile-icon" />
+                                    <span class="wp-tile-title">{{ __('portal.tiles.messages') }}</span>
+                                    @if (($messagesUnreadCount ?? 0) > 0)
+                                        <span class="wp-pill wp-pill--new">{{ $messagesUnreadCount }}</span>
+                                    @endif
+                                </span>
+                                <span class="wp-tile-sub">{{ __('portal.messages.tile_sub') }}</span>
+                            </button>
+                        </div>
+                    @endif
 
                     @if ($verifiedWorker?->is_teamleader)
                         <div class="wp-tiles">

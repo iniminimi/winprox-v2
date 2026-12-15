@@ -156,6 +156,14 @@
                 ]
             },
             {
+                "title": "Mensajes (opcional)",
+                "items": [
+                    "Los operarios y el personal de oficina se envían mensajes cortos uno a uno: en el portal móvil con el mosaico Mensajes, en la gestión desde el menú.",
+                    "Los mensajes son privados: solo el remitente y el destinatario los leen, tampoco un administrador. Se eliminan a los 90 días.",
+                    "La organización activa los mensajes y elige a quién se puede escribir: a todos de la misma ubicación (por defecto) o a toda la organización. Para varias personas a la vez sigue estando el aviso."
+                ]
+            },
+            {
                 "title": "Avisos",
                 "body": "WinProx ayuda a avisar de un problema en una sede, asignarlo y seguirlo.",
                 "items": [
@@ -523,7 +531,8 @@
                     "El cuadrante, las horas fichadas y las solicitudes siguen en pantalla el año en curso y el anterior. El 1 de febrero, el año anterior a esos pasa a un archivo al final de Suscripción y permanece allí tres años.",
                     "Una foto con una solicitud de ausencia solo la ve el operario y quien trata la solicitud. WinProx la guarda 6 meses con la solicitud. Después queda un mes en un archivo al final de Suscripción. A partir de 5 meses, la pantalla de inicio avisa.",
                     "Las mediciones (Sense, mediciones de unidad y ESG) permanecen un año en WinProx. Después, los 6 meses más antiguos están un mes en un archivo al final de Suscripción y luego se eliminan. La pantalla de inicio y un correo al administrador lo indican, y avisan una semana antes. Así siempre quedan al menos 6 meses de mediciones en línea.",
-                    "El recuadro Archivos guardados ya está al final de Suscripción, aunque todavía no haya ningún archivo."
+                    "El recuadro Archivos guardados ya está al final de Suscripción, aunque todavía no haya ningún archivo.",
+                    "Mensajes opcionales entre empleados: el texto se guarda cifrado y solo el remitente y el destinatario lo leen, ni un administrador ni el soporte de WinProx. Los mensajes se eliminan tras un plazo limitado, y de inmediato cuando se elimina a una de las dos personas."
                 ],
                 "key": "privacy"
             },

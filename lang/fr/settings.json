@@ -337,5 +337,17 @@
         "remove_confirm": "Supprimer cette clé d'accès ? Sur cet appareil, vous vous connecterez à nouveau avec votre mot de passe ou Microsoft.",
         "add": "Ajouter cet appareil",
         "disabled": "Votre organisation n'a pas activé la connexion avec Windows Hello ou Touch ID."
+    },
+    "messages": {
+        "title": "Messages",
+        "lead": "Les exécutants et le personnel du back-office s'envoient de courts messages en tête-à-tête, sur le portail mobile et ici dans la gestion. Les messages sont privés : seuls l'expéditeur et le destinataire les lisent, même pas un administrateur. Ils sont supprimés après 90 jours.",
+        "label": "Activer les messages",
+        "hint": "Les exécutants voient alors la tuile Messages sur le portail mobile, et Messages apparaît dans le menu. Pour plusieurs personnes à la fois, utilisez une annonce.",
+        "scope_label": "À qui peut-on envoyer un message ?",
+        "scope_location": "Tout le monde du même site, plus les membres de sa propre équipe",
+        "scope_tenant": "Tout le monde dans l'organisation",
+        "save": "Enregistrer",
+        "saved": "Messages enregistrés.",
+        "checkmate_locked": "Les messages n'existent pas dans Checkmate."
     }
 }

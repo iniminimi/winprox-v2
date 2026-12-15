@@ -156,6 +156,14 @@
                 ]
             },
             {
+                "title": "Berichten (optioneel)",
+                "items": [
+                    "Uitvoerders en backofficemedewerkers sturen elkaar korte berichten van 1 op 1: op het gsm-portaal via de tegel Berichten, in het beheer via het menu.",
+                    "Berichten zijn privé: alleen de afzender en de ontvanger lezen ze, ook een beheerder niet. Na 90 dagen worden ze gewist.",
+                    "De organisatie zet Berichten zelf aan en kiest wie je kunt aanschrijven: iedereen van dezelfde locatie (standaard) of iedereen van de organisatie. Voor meerdere mensen tegelijk blijft er de mededeling."
+                ]
+            },
+            {
                 "title": "Meldingen",
                 "body": "WinProx helpt om een probleem op een locatie te melden, toe te wijzen en op te volgen.",
                 "items": [
@@ -523,7 +531,8 @@
                     "Het uurrooster, de geklokte uren en de aanvragen blijven het lopende jaar en het vorige jaar in het scherm. Op 1 februari gaat het jaar daarvoor in een bestand onderaan Abonnement en blijft daar drie jaar.",
                     "Een foto bij een afwezigheidsaanvraag is alleen zichtbaar voor de uitvoerder en voor wie de aanvraag behandelt. WinProx bewaart ze 6 maanden bij de aanvraag. Daarna staat ze één maand in een bestand onderaan Abonnement. Vanaf 5 maanden waarschuwt het beginscherm.",
                     "Metingen (Sense, unitmetingen en ESG) blijven een jaar in WinProx. Daarna staan de oudste 6 maanden één maand in een bestand onderaan Abonnement en worden ze verwijderd. Het beginscherm en een e-mail aan de beheerder melden dat, en waarschuwen een week vooraf. Zo blijven er altijd minstens 6 maanden metingen online.",
-                    "Onderaan Abonnement staat het kader Bewaarde bestanden al, ook als er nog geen bestand klaarstaat."
+                    "Onderaan Abonnement staat het kader Bewaarde bestanden al, ook als er nog geen bestand klaarstaat.",
+                    "Optionele Berichten tussen medewerkers: de tekst wordt versleuteld bewaard en alleen de afzender en de ontvanger lezen hem, ook geen beheerder of support van WinProx. Berichten worden na een beperkte termijn verwijderd, en meteen als een van beiden verwijderd wordt."
                 ],
                 "key": "privacy"
             },

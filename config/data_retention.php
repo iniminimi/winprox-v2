@@ -37,4 +37,9 @@ return [
     */
     'absence_photos_months' => (int) env('RETENTION_ABSENCE_PHOTOS_MONTHS', 6),
     'absence_photos_warn_months' => (int) env('RETENTION_ABSENCE_PHOTOS_WARN_MONTHS', 5),
+
+    /*
+    | Berichten (1-op-1 tussen uitvoerders en backoffice) ouder dan X dagen.
+    */
+    'direct_messages_days' => (int) env('RETENTION_DIRECT_MESSAGES_DAYS', 90),
 ];

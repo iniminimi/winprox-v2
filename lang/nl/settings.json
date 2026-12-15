@@ -337,5 +337,17 @@
         "remove_confirm": "Deze passkey verwijderen? Op dat toestel meld je dan weer aan met je wachtwoord of Microsoft.",
         "add": "Dit toestel toevoegen",
         "disabled": "Je organisatie heeft aanmelden met Windows Hello of Touch ID niet aangezet."
+    },
+    "messages": {
+        "title": "Berichten",
+        "lead": "Uitvoerders en backofficemedewerkers sturen elkaar korte berichten van 1 op 1, op het gsm-portaal en hier in het beheer. Berichten zijn privé: alleen de afzender en de ontvanger lezen ze, ook een beheerder niet. Na 90 dagen worden ze gewist.",
+        "label": "Berichten aanzetten",
+        "hint": "Uitvoerders zien dan de tegel Berichten op het gsm-portaal, en in het menu staat Berichten. Voor een bericht aan meerdere mensen tegelijk gebruik je een mededeling.",
+        "scope_label": "Wie kan je een bericht sturen?",
+        "scope_location": "Iedereen van dezelfde locatie, plus de eigen teamgenoten",
+        "scope_tenant": "Iedereen van de organisatie",
+        "save": "Opslaan",
+        "saved": "Berichten opgeslagen.",
+        "checkmate_locked": "Berichten bestaat niet in Checkmate."
     }
 }

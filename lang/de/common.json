@@ -46,7 +46,8 @@
         "checklists": "Checklisten",
         "workers": "Mitarbeiter",
         "activity": "Aktivität",
-        "photo_album": "Fotoalbum"
+        "photo_album": "Fotoalbum",
+        "messages": "Nachrichten"
     },
     "status": {
         "new": "Offen",

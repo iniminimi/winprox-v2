@@ -12,6 +12,8 @@ final class WorkerPushScreen
 
     public const ABSENCE = 'absence';
 
+    public const MESSAGES = 'messages';
+
     public static function isOpen(string $screen): bool
     {
         return in_array($screen, [
@@ -19,6 +21,7 @@ final class WorkerPushScreen
             self::DOCUMENTS,
             self::ANNOUNCEMENTS,
             self::ABSENCE,
+            self::MESSAGES,
         ], true);
     }
 }

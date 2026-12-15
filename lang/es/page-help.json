@@ -3012,6 +3012,23 @@
                     "text": "Bovenaan zie je hoeveel camerafoto’s elke organisatie op de server heeft en hoeveel ruimte dat inneemt."
                 }
             ]
+        },
+        "messages": {
+            "title": "Ayuda — Mensajes",
+            "actions": [
+                {
+                    "label": "Conversaciones",
+                    "text": "Tus propias conversaciones, la más reciente arriba. Un número verde indica los mensajes sin leer. Toca una conversación para abrirla y responder."
+                },
+                {
+                    "label": "Nuevo mensaje",
+                    "text": "Elige Nuevo mensaje y luego la persona. Ves los operarios y el personal de oficina a quienes puedes escribir. Para varias personas a la vez, usa un aviso del equipo."
+                },
+                {
+                    "label": "Privado",
+                    "text": "Solo el remitente y el destinatario leen un mensaje, tampoco un administrador. Los mensajes se eliminan a los 90 días, y también cuando se elimina a una de las dos personas."
+                }
+            ]
         }
     }
 }

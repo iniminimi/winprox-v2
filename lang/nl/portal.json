@@ -38,7 +38,8 @@
         "unit_check": "Unit check",
         "unit_check_sub": "Bevestig dat deze unit OK is",
         "measurements": "Metingen",
-        "reservations": "Reserveringen"
+        "reservations": "Reserveringen",
+        "messages": "Berichten"
     },
     "album": {
         "tile": "Fotoalbum",
@@ -414,5 +415,28 @@
     "library": {
         "new": "Nieuw",
         "revised": "Gewijzigd"
+    },
+    "messages": {
+        "title": "Berichten",
+        "subtitle": "Privéberichten van 1 op 1 met collega's. Alleen jij en de ontvanger lezen ze. Na 90 dagen worden ze gewist.",
+        "tile_sub": "Stuur een collega of de backoffice een bericht",
+        "new": "Nieuw bericht",
+        "empty": "Nog geen gesprekken.",
+        "contacts_title": "Naar wie?",
+        "search": "Zoeken",
+        "colleagues": "Uitvoerders",
+        "backoffice": "Backoffice",
+        "no_contacts": "Er is niemand aan wie je een bericht kunt sturen.",
+        "conversation_empty": "Nog geen berichten. Schrijf het eerste bericht.",
+        "placeholder": "Je bericht",
+        "send": "Versturen",
+        "read_only": "Je kunt deze persoon geen bericht meer sturen.",
+        "push_title": "Nieuw bericht van :name",
+        "push_body": "Open Berichten om het te lezen.",
+        "errors": {
+            "not_allowed": "Je kunt deze persoon geen bericht sturen.",
+            "disabled": "Berichten staat uit.",
+            "generic": "Versturen lukte niet. Probeer het opnieuw."
+        }
     }
 }

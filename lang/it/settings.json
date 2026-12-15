@@ -337,5 +337,17 @@
         "remove_confirm": "Rimuovere questa passkey? Su quel dispositivo accederai di nuovo con la password o Microsoft.",
         "add": "Aggiungi questo dispositivo",
         "disabled": "La tua organizzazione non ha attivato l'accesso con Windows Hello o Touch ID."
+    },
+    "messages": {
+        "title": "Messaggi",
+        "lead": "Operatori e personale d'ufficio si inviano brevi messaggi uno a uno, sul portale mobile e qui nella gestione. I messaggi sono privati: solo il mittente e il destinatario li leggono, nemmeno un amministratore. Vengono cancellati dopo 90 giorni.",
+        "label": "Attiva i messaggi",
+        "hint": "Gli operatori vedono il riquadro Messaggi sul portale mobile, e Messaggi compare nel menu. Per più persone insieme usa un avviso.",
+        "scope_label": "A chi si può inviare un messaggio?",
+        "scope_location": "A tutti della stessa sede, più i membri della propria squadra",
+        "scope_tenant": "A tutti nell'organizzazione",
+        "save": "Salva",
+        "saved": "Messaggi salvati.",
+        "checkmate_locked": "I messaggi non esistono in Checkmate."
     }
 }

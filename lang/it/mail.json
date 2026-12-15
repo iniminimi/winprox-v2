@@ -225,7 +225,8 @@
                 "camera_claims": "Abbinamenti telecamera: :count",
                 "camera_enrollment_tickets": "Ticket di registrazione telecamera: :count",
                 "camera_photos": "Foto telecamera: :count",
-                "payroll_codes": "Codici paga: :count"
+                "payroll_codes": "Codici paga: :count",
+                "direct_messages": "Messaggi tra colleghi: :count"
             }
         },
         "link_fallback": "Se il pulsante non funziona, copia questo link:",

@@ -38,7 +38,8 @@
         "unit_check": "Control unitate",
         "unit_check_sub": "Confirmați că această unitate este în regulă",
         "measurements": "Măsurători",
-        "reservations": "Rezervări"
+        "reservations": "Rezervări",
+        "messages": "Mesaje"
     },
     "album": {
         "tile": "Album foto",
@@ -414,5 +415,28 @@
     "library": {
         "new": "Nou",
         "revised": "Modificat"
+    },
+    "messages": {
+        "title": "Mesaje",
+        "subtitle": "Mesaje private unu la unu cu colegii. Doar tu și destinatarul le citiți. Sunt șterse după 90 de zile.",
+        "tile_sub": "Trimite un mesaj unui coleg sau biroului",
+        "new": "Mesaj nou",
+        "empty": "Încă nu există conversații.",
+        "contacts_title": "Către cine?",
+        "search": "Caută",
+        "colleagues": "Lucrători",
+        "backoffice": "Birou",
+        "no_contacts": "Nu există nimeni căruia să-i poți trimite un mesaj.",
+        "conversation_empty": "Încă nu există mesaje. Scrie primul mesaj.",
+        "placeholder": "Mesajul tău",
+        "send": "Trimite",
+        "read_only": "Nu mai poți trimite mesaje acestei persoane.",
+        "push_title": "Mesaj nou de la :name",
+        "push_body": "Deschide Mesaje pentru a-l citi.",
+        "errors": {
+            "not_allowed": "Nu poți trimite mesaje acestei persoane.",
+            "disabled": "Mesajele sunt dezactivate.",
+            "generic": "Trimiterea a eșuat. Încearcă din nou."
+        }
     }
 }

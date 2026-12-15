@@ -82,6 +82,7 @@ final class CollectTenantPurgeCountsAction
         'worker_weekday_minutes',
         'team_documents',
         'team_announcements',
+        'direct_messages',
         'hardware_device_events',
         'hardware_devices',
         'screen_claims',

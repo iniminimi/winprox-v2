@@ -156,6 +156,14 @@
                 ]
             },
             {
+                "title": "Messaggi (opzionale)",
+                "items": [
+                    "Operatori e personale d'ufficio si inviano brevi messaggi uno a uno: sul portale mobile con il riquadro Messaggi, nella gestione dal menu.",
+                    "I messaggi sono privati: solo il mittente e il destinatario li leggono, nemmeno un amministratore. Vengono cancellati dopo 90 giorni.",
+                    "L'organizzazione attiva i messaggi e sceglie a chi si può scrivere: a tutti della stessa sede (predefinito) o a tutta l'organizzazione. Per più persone insieme resta l'avviso."
+                ]
+            },
+            {
                 "title": "Segnalazioni",
                 "body": "WinProx aiuta a segnalare un problema in una sede, assegnarlo e seguirlo.",
                 "items": [
@@ -523,7 +531,8 @@
                     "Turni, ore timbrate e richieste restano sullo schermo per l’anno in corso e quello precedente. Il 1° febbraio l’anno prima di quelli va in un file in fondo ad Abbonamento e ci resta tre anni.",
                     "Una foto con una richiesta di assenza è visibile solo all’operatore e a chi tratta la richiesta. WinProx la conserva 6 mesi con la richiesta. Poi resta un mese in un file in fondo ad Abbonamento. Da 5 mesi la schermata iniziale avvisa.",
                     "Le misurazioni (Sense, misurazioni delle unità ed ESG) restano un anno in WinProx. Poi i 6 mesi più vecchi restano un mese in un file in fondo ad Abbonamento e vengono eliminati. La schermata iniziale e un’e-mail all’amministratore lo segnalano, e avvisano una settimana prima. Così restano sempre online almeno 6 mesi di misurazioni.",
-                    "Il riquadro File conservati è già in fondo ad Abbonamento, anche se non c'è ancora nessun file."
+                    "Il riquadro File conservati è già in fondo ad Abbonamento, anche se non c'è ancora nessun file.",
+                    "Messaggi opzionali tra collaboratori: il testo è salvato cifrato e solo il mittente e il destinatario possono leggerlo, né un amministratore né il supporto WinProx. I messaggi vengono cancellati dopo un periodo limitato, e subito quando una delle due persone viene eliminata."
                 ],
                 "key": "privacy"
             },

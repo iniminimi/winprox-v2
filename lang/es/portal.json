@@ -38,7 +38,8 @@
         "unit_check": "Chequeo de unit",
         "unit_check_sub": "Confirmar que esta unit está OK",
         "measurements": "Mediciones",
-        "reservations": "Reservas"
+        "reservations": "Reservas",
+        "messages": "Mensajes"
     },
     "album": {
         "tile": "Álbum de fotos",
@@ -414,5 +415,28 @@
     "library": {
         "new": "Nuevo",
         "revised": "Modificado"
+    },
+    "messages": {
+        "title": "Mensajes",
+        "subtitle": "Mensajes privados uno a uno con compañeros. Solo tú y el destinatario los leéis. Se eliminan a los 90 días.",
+        "tile_sub": "Envía un mensaje a un compañero o a la oficina",
+        "new": "Nuevo mensaje",
+        "empty": "Aún no hay conversaciones.",
+        "contacts_title": "¿A quién?",
+        "search": "Buscar",
+        "colleagues": "Operarios",
+        "backoffice": "Oficina",
+        "no_contacts": "No hay nadie a quien puedas enviar un mensaje.",
+        "conversation_empty": "Aún no hay mensajes. Escribe el primero.",
+        "placeholder": "Tu mensaje",
+        "send": "Enviar",
+        "read_only": "Ya no puedes enviar mensajes a esta persona.",
+        "push_title": "Nuevo mensaje de :name",
+        "push_body": "Abre Mensajes para leerlo.",
+        "errors": {
+            "not_allowed": "No puedes enviar mensajes a esta persona.",
+            "disabled": "Los mensajes están desactivados.",
+            "generic": "No se pudo enviar. Inténtalo de nuevo."
+        }
     }
 }

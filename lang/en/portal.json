@@ -38,7 +38,8 @@
         "unit_check": "Unit check",
         "unit_check_sub": "Confirm this unit is OK",
         "measurements": "Measurements",
-        "reservations": "Reservations"
+        "reservations": "Reservations",
+        "messages": "Messages"
     },
     "album": {
         "tile": "Photo album",
@@ -414,5 +415,28 @@
     "library": {
         "new": "New",
         "revised": "Changed"
+    },
+    "messages": {
+        "title": "Messages",
+        "subtitle": "Private one-to-one messages with colleagues. Only you and the recipient can read them. They are deleted after 90 days.",
+        "tile_sub": "Send a message to a colleague or the back office",
+        "new": "New message",
+        "empty": "No conversations yet.",
+        "contacts_title": "To whom?",
+        "search": "Search",
+        "colleagues": "Workers",
+        "backoffice": "Back office",
+        "no_contacts": "There is no one you can send a message to.",
+        "conversation_empty": "No messages yet. Write the first one.",
+        "placeholder": "Your message",
+        "send": "Send",
+        "read_only": "You can no longer send this person a message.",
+        "push_title": "New message from :name",
+        "push_body": "Open Messages to read it.",
+        "errors": {
+            "not_allowed": "You cannot send this person a message.",
+            "disabled": "Messages is turned off.",
+            "generic": "Sending failed. Please try again."
+        }
     }
 }

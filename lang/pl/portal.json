@@ -38,7 +38,8 @@
         "unit_check": "Kontrola jednostki",
         "unit_check_sub": "Potwierdź, że ta jednostka jest w porządku",
         "measurements": "Pomiary",
-        "reservations": "Rezerwacje"
+        "reservations": "Rezerwacje",
+        "messages": "Wiadomości"
     },
     "album": {
         "tile": "Album zdjęć",
@@ -414,5 +415,28 @@
     "library": {
         "new": "Nowe",
         "revised": "Zmienione"
+    },
+    "messages": {
+        "title": "Wiadomości",
+        "subtitle": "Prywatne wiadomości jeden na jeden ze współpracownikami. Czytasz je tylko ty i odbiorca. Są usuwane po 90 dniach.",
+        "tile_sub": "Wyślij wiadomość współpracownikowi lub biuru",
+        "new": "Nowa wiadomość",
+        "empty": "Brak rozmów.",
+        "contacts_title": "Do kogo?",
+        "search": "Szukaj",
+        "colleagues": "Pracownicy",
+        "backoffice": "Biuro",
+        "no_contacts": "Nie ma nikogo, do kogo możesz wysłać wiadomość.",
+        "conversation_empty": "Brak wiadomości. Napisz pierwszą.",
+        "placeholder": "Twoja wiadomość",
+        "send": "Wyślij",
+        "read_only": "Nie możesz już wysyłać wiadomości do tej osoby.",
+        "push_title": "Nowa wiadomość od :name",
+        "push_body": "Otwórz Wiadomości, aby ją przeczytać.",
+        "errors": {
+            "not_allowed": "Nie możesz wysłać wiadomości do tej osoby.",
+            "disabled": "Wiadomości są wyłączone.",
+            "generic": "Wysyłanie nie powiodło się. Spróbuj ponownie."
+        }
     }
 }

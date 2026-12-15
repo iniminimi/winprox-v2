@@ -1904,6 +1904,35 @@ deze repo; Azure CLI ontbreekt lokaal):
 **Niet in v1:** wachtwoordlogin uitzetten, automatische user-provisioning, per-klant SAML,
 SSO voor uitvoerders.
 
+### 6.4a Berichten (1-op-1, opt-in)
+Licht berichtensysteem (v1, beslist 15 dec 2026). Een uitvoerder of backofficemedewerker
+stuurt een ander één bericht van max. 500 tekens. Voor meerdere mensen tegelijk blijft de
+teammededeling (§6.2).
+- **Aan/uit:** Instellingen → Berichten (`tenants.messages_enabled`, standaard uit). Checkmate:
+  nooit (`Tenant::messagesEnabled()`, de route staat niet op de Checkmate-whitelist).
+- **Bereik** (`messages_contact_scope`, `MessageContactScope`): `location` (standaard) = wie
+  minstens één vestiging deelt, met dezelfde regels als de rest (overal inklokken, alle
+  locaties, beheerder = alle), plus teamgenoten van een uitvoerder; `tenant` = iedereen.
+  Symmetrisch, dus antwoorden lukt altijd zolang beiden bereikbaar zijn. Nooit de
+  superuser, nooit gedeactiveerden (`ListMessageContactsAction`).
+- **Gsm-portaal:** tegel Berichten met teller → gesprekken → gesprek (`ManagesPortalMessages`).
+  Push zonder de tekst (`portal.messages.push_*`, opent `?open=messages`). Gesprek vernieuwt
+  elke 20 s.
+- **Beheer:** menu-item Berichten met teller (`MessagesNavLink`), pagina `/berichten`
+  (`messages.index`). Geen push voor backoffice.
+- **Privé (hard):** alleen afzender en ontvanger. Geen meeleesscherm, ook niet voor de
+  beheerder of de superuser in de supportweergave (`DirectMessagePolicy`). Tekst versleuteld
+  in de database (`encrypted` cast, kolom TEXT). Audit `direct_message.sent` met alleen ids.
+- **Bewust geen API en geen webhook:** een API-sleutel hangt aan de oudste beheerder
+  (`CreateApiTokenAction`); via de API zou een andere beheerder diens berichten lezen. Een
+  webhook zou de tekst naar buiten sturen.
+- **Wissen:** na 90 dagen (`data_retention.direct_messages_days`, `PruneDirectMessagesAction`
+  in `winprox:retention-prune`). Uitvoerder of medewerker verwijderd → het hele gesprek weg
+  (FK-cascade op beide kanten). Tenant verwijderd → alles weg. Eigen berichten zitten in de
+  GDPR-export van een medewerker.
+- **Niet in v1:** groepen, foto's, koppelen aan taken, vertaling, bewerken of wissen,
+  leesbevestiging bij de afzender. Pas bouwen als klanten erom vragen.
+
 ### 6.5 NIET overnemen
 Hospitality `InternalTeams`-component, `category_slug`, triage-categorieën, `SectorUiCopy`/JSON
 sector-suffixes, marketing-query-params. Property→Location.
