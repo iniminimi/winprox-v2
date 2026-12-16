@@ -6,6 +6,7 @@ use App\Actions\Customers\CreateCustomerWithLocationAction;
 use App\Actions\Customers\SuggestCustomerNameMatchesAction;
 use App\Actions\Notifications\ListWorkerNotificationsAction;
 use App\Actions\Notifications\MarkWorkerNotificationsReadAction;
+use App\Actions\PhotoAlbum\ResolveWorkerClockPointAlbumUnitAction;
 use App\Actions\Portal\ConfirmWorkerIconAction;
 use App\Actions\Portal\FindWorkerPhoneReleaseNoticeAction;
 use App\Actions\Portal\SyncWorkerOpenTaskBaselineAction;
@@ -3180,7 +3181,8 @@ class TimePortal extends Component
             return null;
         }
 
-        return $this->activeClockPoint()?->albumUnit();
+        return app(ResolveWorkerClockPointAlbumUnitAction::class)
+            ->handle($this->authorizedWorker(), $this->activeClockPoint());
     }
 
     protected function portalAlbumWorker(): ?Worker

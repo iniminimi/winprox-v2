@@ -124,6 +124,30 @@ it('laat na scan van een Clock Point foto\'s nemen voor het album van het lokaal
     expect(UnitAlbumPhoto::query()->count())->toBe(0);
 });
 
+it('toont het album van de klok waar ze inklokte, ook op de pagina van een andere Clock Point', function () {
+    [$tenant, $clockPoint, $unit, $worker] = clockPointAlbumContext();
+    // Zoals het icoon op het startscherm: dat opent de eerste Clock Point, zonder unit.
+    $home = ClockPoint::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => null,
+        'unit_id' => null,
+        'name' => 'Startscherm',
+        'qr_token' => 'album-home-'.$tenant->id,
+    ]);
+
+    signInAlbumWorker($clockPoint)->call('clockIn');
+
+    signInAlbumWorker($home)
+        ->assertSeeHtml('wire:click="openAlbum"')
+        ->call('openAlbum')
+        ->assertSet('albumOpen', true)
+        ->set('albumPhotos', [UploadedFile::fake()->image('klas.jpg', 200, 150)])
+        ->call('saveAlbumPhotos')
+        ->assertHasNoErrors();
+
+    expect((int) UnitAlbumPhoto::query()->sole()->unit_id)->toBe((int) $unit->id);
+});
+
 it('toont geen albumknop als de instelling uit staat', function () {
     [, $clockPoint] = clockPointAlbumContext(clockPointAttrs: ['album_photos_enabled' => false]);
 

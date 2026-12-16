@@ -47,7 +47,7 @@
         "tile_sub_clock_point": "Fotos de hoy para :unit",
         "title": "Álbum de fotos",
         "subtitle": "Estas fotos son de la unidad de este código QR.",
-        "subtitle_clock_point": "Estas fotos pertenecen a la sala donde está este Clock Point.",
+        "subtitle_clock_point": "Estas fotos pertenecen a la unidad del Clock Point donde ha fichado.",
         "counter": "Hoy: :count de :max fotos",
         "add": "Tomar foto",
         "hint": "Las fotos se reducen en tu móvil y se eliminan tras unos días.",
