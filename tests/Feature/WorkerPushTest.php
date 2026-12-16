@@ -377,6 +377,27 @@ it('bewaart het abonnement alleen op de gekoppelde gsm', function () {
     expect($response->status())->toBe(204);
 });
 
+it('aanvaardt push-sleutels met opvulling of gewone base64', function () {
+    [, , , $device] = pushWorker('https://push.example.test/browser-keys');
+    Tenancy::forget();
+
+    $this->withHeaders([
+        'Accept' => 'application/json',
+        'X-Requested-With' => 'XMLHttpRequest',
+    ])->withCookie(WorkerDeviceSession::DEVICE_TOKEN_COOKIE, $device->device_token)
+        ->post(route('public.time-portal.push-subscription'), [
+            'endpoint' => 'https://push.example.test/browser-keys',
+            'public_key' => 'abc+def/ghi=',
+            'auth_token' => 'ab+c/def==',
+            'locale' => 'nl',
+        ])
+        ->assertNoContent();
+
+    $fresh = $device->fresh();
+    expect($fresh->push_public_key)->toBe('abc-def_ghi')
+        ->and($fresh->push_auth_token)->toBe('ab-c_def');
+});
+
 it('geeft de open-parameter door naar het portaal', function () {
     $tenant = Tenant::factory()->create();
     $clock = ClockPoint::factory()->create([

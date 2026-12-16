@@ -12,6 +12,24 @@ class SaveWorkerPushSubscriptionRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        // Chrome stuurt base64url, sommige Android-browsers gewone base64 mét opvulling.
+        $this->merge([
+            'public_key' => $this->browserPushKey($this->input('public_key')),
+            'auth_token' => $this->browserPushKey($this->input('auth_token')),
+        ]);
+    }
+
+    private function browserPushKey(mixed $value): mixed
+    {
+        if (! is_string($value)) {
+            return $value;
+        }
+
+        return rtrim(strtr(trim($value), '+/', '-_'), '=');
+    }
+
     /**
      * @return array<string, mixed>
      */

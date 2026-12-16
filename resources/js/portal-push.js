@@ -9,6 +9,7 @@ const DECLINED_KEY = 'wp-push-declined';
 
 let synced = false;
 let subscribeError = false;
+let subscribeAttempt = 0;
 
 function pushRoot() {
     return document.querySelector('[data-wp-push]');
@@ -115,8 +116,8 @@ function syncPushUi() {
     const permission = Notification.permission;
     if (permission === 'granted') {
         closeBlockedHelp();
-        // Na een mislukte aanmelding blijft de foutmelding staan (poll/morph wist ze niet).
-        setPushState(subscribeError ? 'offer' : 'ready');
+        // Fout of "Geen Pushmeldingen": de kaart blijft het aanbod, geen stille ready.
+        setPushState((subscribeError || readDeclined()) ? 'offer' : 'ready');
         return;
     }
     if (permission === 'denied') {
@@ -137,9 +138,24 @@ function urlBase64ToUint8Array(value) {
     return output;
 }
 
+function encodePushKey(buffer) {
+    if (!buffer) {
+        return '';
+    }
+    const bytes = new Uint8Array(buffer);
+    let binary = '';
+    for (let index = 0; index < bytes.length; index += 1) {
+        binary += String.fromCharCode(bytes[index]);
+    }
+
+    return window.btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function stillCurrent(attempt) {
+    return attempt === subscribeAttempt && !readDeclined();
+}
+
 async function storeSubscription(root, subscription) {
-    const json = subscription.toJSON();
-    const keys = json.keys || {};
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
     const response = await fetch(root.dataset.url, {
         method: 'POST',
@@ -148,11 +164,12 @@ async function storeSubscription(root, subscription) {
             'Content-Type': 'application/json',
             Accept: 'application/json',
             'X-CSRF-TOKEN': token,
+            'X-Requested-With': 'XMLHttpRequest',
         },
         body: JSON.stringify({
             endpoint: subscription.endpoint,
-            public_key: keys.p256dh || '',
-            auth_token: keys.auth || '',
+            public_key: encodePushKey(subscription.getKey('p256dh')),
+            auth_token: encodePushKey(subscription.getKey('auth')),
             locale: (root.dataset.locale || 'nl').slice(0, 2).toLowerCase(),
         }),
     });
@@ -161,35 +178,79 @@ async function storeSubscription(root, subscription) {
     }
 }
 
-async function subscribe(root) {
-    const registration = await navigator.serviceWorker.ready;
-    let subscription = await registration.pushManager.getSubscription();
-    if (!subscription) {
-        subscription = await registration.pushManager.subscribe({
+async function subscribeWithKey(registration, applicationServerKey) {
+    try {
+        return await registration.pushManager.subscribe({
             userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(root.dataset.publicKey || ''),
+            applicationServerKey,
+        });
+    } catch (error) {
+        if (error?.name !== 'InvalidStateError') {
+            throw error;
+        }
+        const existing = await registration.pushManager.getSubscription();
+        if (existing) {
+            await existing.unsubscribe();
+        }
+
+        return registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey,
         });
     }
+}
+
+async function subscribe(root, attempt) {
+    const registration = await navigator.serviceWorker.ready;
+    if (!stillCurrent(attempt)) {
+        return;
+    }
+    const applicationServerKey = urlBase64ToUint8Array(root.dataset.publicKey || '');
+    let subscription = await registration.pushManager.getSubscription();
+    if (!subscription || !subscription.getKey('p256dh') || !subscription.getKey('auth')) {
+        if (subscription) {
+            await subscription.unsubscribe();
+        }
+        subscription = await subscribeWithKey(registration, applicationServerKey);
+    }
+    if (!stillCurrent(attempt)) {
+        return;
+    }
     await storeSubscription(root, subscription);
+    if (!stillCurrent(attempt)) {
+        return;
+    }
     subscribeError = false;
     writeDeclined(false);
     setPushState('ready');
     closeBlockedHelp();
 }
 
-function subscribeFailed(error) {
-    // synced blijft true: geen automatische herhaling bij elke poll; focus of de knop probeert opnieuw.
+function subscribeFailed(error, attempt) {
+    if (!stillCurrent(attempt)) {
+        return;
+    }
+    // Geen automatische herhaling: die maakte "Geen Pushmeldingen" weer ongedaan.
     subscribeError = true;
     console.error('WinProx: abonneren op meldingen mislukt', error);
     closeBlockedHelp();
-    writeDeclined(false);
     setPushState('offer');
     showElement('[data-wp-push-error]', true);
 }
 
 function startSubscribe(root) {
     synced = true;
-    subscribe(root).catch(subscribeFailed);
+    const attempt = subscribeAttempt;
+    subscribe(root, attempt).catch((error) => subscribeFailed(error, attempt));
+}
+
+function beginSubscribe(root) {
+    subscribeAttempt += 1;
+    subscribeError = false;
+    writeDeclined(false);
+    showElement('[data-wp-push-error]', false);
+    setPushState('ready');
+    startSubscribe(root);
 }
 
 /** "Opnieuw controleren": lees de toestemming opnieuw en geef altijd zichtbare feedback. */
@@ -203,8 +264,7 @@ function retryPermission() {
     const permission = Notification.permission;
     if (permission === 'granted') {
         closeBlockedHelp();
-        setPushState('ready');
-        startSubscribe(root);
+        beginSubscribe(root);
         return;
     }
     if (permission === 'default') {
@@ -221,7 +281,7 @@ function retryPermission() {
 function refreshPush() {
     syncPushUi();
     const root = pushRoot();
-    if (synced || !root || !canAsk() || Notification.permission !== 'granted') {
+    if (synced || subscribeError || readDeclined() || !root || !canAsk() || Notification.permission !== 'granted') {
         return;
     }
     startSubscribe(root);
@@ -244,8 +304,12 @@ document.addEventListener('click', (event) => {
     }
 
     if (target.closest('[data-wp-push-decline]')) {
+        subscribeAttempt += 1;
+        subscribeError = false;
         writeDeclined(true);
         closeBlockedHelp();
+        showElement('[data-wp-push-error]', false);
+        setPushState('offer');
         return;
     }
 
@@ -265,16 +329,14 @@ document.addEventListener('click', (event) => {
         return;
     }
     if (Notification.permission === 'granted') {
-        setPushState('ready');
-        startSubscribe(root);
+        beginSubscribe(root);
         return;
     }
 
     setPushState('asking');
     Notification.requestPermission().then((permission) => {
         if (permission === 'granted') {
-            setPushState('ready');
-            startSubscribe(root);
+            beginSubscribe(root);
             return;
         }
         if (permission === 'denied') {

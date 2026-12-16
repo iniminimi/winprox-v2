@@ -182,7 +182,9 @@ it('geeft bij Opnieuw controleren altijd zichtbare feedback', function () {
         ->toContain('function retryPermission()')
         ->toContain("showElement('[data-wp-push-still]', true)")
         ->toContain("showElement('[data-wp-push-error]', true)")
-        ->toContain('console.error(');
+        ->toContain('console.error(')
+        ->toContain('function stillCurrent(attempt)')
+        ->toContain('subscribeError || readDeclined()');
 });
 
 it('vertaalt de nieuwe meldingshulp in elke portaaltaal', function (string $locale) {
