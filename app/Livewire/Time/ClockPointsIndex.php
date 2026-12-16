@@ -94,10 +94,18 @@ class ClockPointsIndex extends Component
             ? UpdateClockPointRequest::rulesFor()
             : StoreClockPointRequest::rulesFor();
 
+        // Buiten Checkmate hangt elke Clock Point aan een locatie én een unit.
+        // Heeft de locatie nog geen units, dan maakt de Action de locatie-unit aan.
+        $checkmate = $tenant->checkmateMode();
+        $locationRules = $checkmate ? $rules['location_id'] : self::required($rules['location_id']);
+        $unitRules = $checkmate || $this->locationId === null || $this->unitsForLocation()->isEmpty()
+            ? $rules['unit_id']
+            : self::required($rules['unit_id']);
+
         $validated = $this->validate([
             'name' => $rules['name'],
-            'locationId' => $rules['location_id'],
-            'unitId' => $rules['unit_id'],
+            'locationId' => $locationRules,
+            'unitId' => $unitRules,
             'sortOrder' => $rules['sort_order'] ?? ['nullable', 'integer', 'min:0', 'max:9999'],
             'albumPhotosEnabled' => $rules['album_photos_enabled'],
         ], [], [
@@ -108,7 +116,6 @@ class ClockPointsIndex extends Component
             'albumPhotosEnabled' => __('time.clock_points.fields.album_photos'),
         ]);
 
-        $checkmate = $tenant->checkmateMode();
         $locationId = $checkmate ? null : ($validated['locationId'] ?: null);
         $viewer = auth()->user();
         if (! $checkmate && $viewer instanceof User && $viewer->accessibleLocationIds() !== null) {
@@ -339,6 +346,15 @@ class ClockPointsIndex extends Component
         $this->resetErrorBag();
     }
 
+    /**
+     * @param  list<mixed>  $rules
+     * @return list<mixed>
+     */
+    private static function required(array $rules): array
+    {
+        return ['required', ...array_values(array_filter($rules, fn ($rule) => $rule !== 'nullable'))];
+    }
+
     /** @return \Illuminate\Support\Collection<int, Unit> */
     private function unitsForLocation()
     {
@@ -349,13 +365,12 @@ class ClockPointsIndex extends Component
         return Unit::query()
             ->where('location_id', $this->locationId)
             ->where(function ($query): void {
-                $query->where(function ($rooms): void {
-                    $rooms->where('is_active', true)->where('is_site_unit', false);
-                });
+                $query->where('is_active', true);
                 if ($this->unitId !== null) {
                     $query->orWhere('id', $this->unitId);
                 }
             })
+            ->orderByDesc('is_site_unit')
             ->orderBy('name')
             ->get();
     }

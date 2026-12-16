@@ -833,15 +833,142 @@ it('blokkeert het time-portaal bij inactieve tenant', function () {
 
 it('laat een admin een clock point aanmaken', function () {
     [$tenant, $admin] = timeTenantWithAdmin();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Kantoor']);
 
     Livewire::actingAs($admin)
         ->test(ClockPointsIndex::class)
         ->call('openCreate')
         ->set('name', 'Hoofdingang')
+        ->set('locationId', $location->id)
+        ->assertSee(__('time.clock_points.fields.no_units_hint'))
         ->call('save')
         ->assertHasNoErrors();
 
-    expect(ClockPoint::where('name', 'Hoofdingang')->exists())->toBeTrue();
+    // Locatie zonder units: de Clock Point krijgt de nieuwe locatie-unit.
+    $point = ClockPoint::query()->where('name', 'Hoofdingang')->first();
+    $siteUnit = Unit::query()->where('location_id', $location->id)->first();
+    expect($point)->not->toBeNull()
+        ->and($siteUnit?->is_site_unit)->toBeTrue()
+        ->and($point->unit_id)->toBe($siteUnit?->id);
+});
+
+it('eist een locatie voor een nieuwe clock point', function () {
+    [, $admin] = timeTenantWithAdmin();
+
+    Livewire::actingAs($admin)
+        ->test(ClockPointsIndex::class)
+        ->call('openCreate')
+        ->set('name', 'Zonder locatie')
+        ->call('save')
+        ->assertHasErrors(['locationId' => 'required']);
+
+    expect(ClockPoint::query()->where('name', 'Zonder locatie')->exists())->toBeFalse();
+});
+
+it('eist een unit als de locatie units heeft', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Refter',
+        'is_site_unit' => false,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(ClockPointsIndex::class)
+        ->call('openCreate')
+        ->set('name', 'Zonder unit')
+        ->set('locationId', $location->id)
+        ->assertSee(__('time.clock_points.fields.choose_unit'))
+        ->call('save')
+        ->assertHasErrors(['unitId' => 'required']);
+
+    expect(ClockPoint::query()->where('name', 'Zonder unit')->exists())->toBeFalse();
+});
+
+it('laat de locatie-unit kiezen voor een clock point', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $site = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Hele locatie',
+        'is_site_unit' => true,
+    ]);
+    Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Refter',
+        'is_site_unit' => false,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(ClockPointsIndex::class)
+        ->call('openCreate')
+        ->set('name', 'Klok site')
+        ->set('locationId', $location->id)
+        ->assertSee('Refter')
+        ->set('unitId', $site->id)
+        ->call('save')
+        ->assertHasNoErrors();
+
+    expect(ClockPoint::query()->where('name', 'Klok site')->value('unit_id'))->toBe($site->id);
+});
+
+it('vraagt bij bewerken een unit voor een oude clock point zonder unit', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $unit = Unit::factory()->create([
+        'tenant_id' => $tenant->id,
+        'location_id' => $location->id,
+        'name' => 'Refter',
+        'is_site_unit' => false,
+    ]);
+    $clock = ClockPoint::factory()->forLocation($location)->create(['unit_id' => null]);
+
+    Livewire::actingAs($admin)
+        ->test(ClockPointsIndex::class)
+        ->call('openEdit', $clock->id)
+        ->call('save')
+        ->assertHasErrors(['unitId' => 'required'])
+        ->set('unitId', $unit->id)
+        ->call('save')
+        ->assertHasNoErrors();
+
+    expect($clock->fresh()->unit_id)->toBe($unit->id);
+});
+
+it('geeft een clock point zonder gekozen unit de locatie-unit, anders de eerste actieve unit', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $withSite = Location::factory()->create(['tenant_id' => $tenant->id]);
+    Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $withSite->id, 'name' => 'Atelier', 'is_site_unit' => false]);
+    $site = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $withSite->id, 'name' => 'Hele locatie', 'is_site_unit' => true]);
+    $rooms = Location::factory()->create(['tenant_id' => $tenant->id]);
+    Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $rooms->id, 'name' => 'Oud', 'is_site_unit' => false, 'is_active' => false]);
+    $first = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $rooms->id, 'name' => 'Bureau', 'is_site_unit' => false]);
+    Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $rooms->id, 'name' => 'Magazijn', 'is_site_unit' => false]);
+
+    $a = app(CreateClockPointAction::class)->handle($tenant, ['name' => 'A', 'location_id' => $withSite->id], $admin->id);
+    $b = app(CreateClockPointAction::class)->handle($tenant, ['name' => 'B', 'location_id' => $rooms->id], $admin->id);
+    $auto = app(\App\Actions\Time\EnsureClockPointForLocationAction::class)->handle($tenant, $rooms->fresh(), $admin->id);
+
+    expect($a->unit_id)->toBe($site->id)
+        ->and($b->unit_id)->toBe($first->id)
+        ->and($auto->unit_id)->not->toBeNull();
+});
+
+it('kiest een nieuwe unit als de locatie van een clock point wijzigt zonder unit', function () {
+    [$tenant, $admin] = timeTenantWithAdmin();
+    $old = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $oldUnit = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $old->id, 'is_site_unit' => false]);
+    $new = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $newUnit = Unit::factory()->create(['tenant_id' => $tenant->id, 'location_id' => $new->id, 'is_site_unit' => false]);
+    $clock = ClockPoint::factory()->forLocation($old)->create(['unit_id' => $oldUnit->id]);
+
+    $updated = app(UpdateClockPointAction::class)->handle($clock, ['location_id' => $new->id], $admin->id);
+
+    expect($updated->unit_id)->toBe($newUnit->id);
 });
 
 it('koppelt een clock point aan een lokaal van de locatie', function () {

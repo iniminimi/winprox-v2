@@ -341,11 +341,12 @@
         "fields": {
             "name": "Nombre",
             "location": "Ubicación",
-            "no_location": "Sin ubicación vinculada",
-            "unit": "Sala",
-            "no_unit": "Sin sala",
+            "choose_location": "Elija una ubicación",
+            "unit": "Unidad",
+            "choose_unit": "Elija una unidad",
+            "no_units_hint": "Esta ubicación aún no tiene unidades. Al guardar, WinProx crea una unidad para toda la ubicación.",
             "album_photos": "Fotos del álbum tras el escaneo",
-            "album_photos_hint": "Tras identificarse en este Clock Point, un operario puede hacer fotos para el álbum de la sala. Solo funciona si el Clock Point está vinculado a una sala y el álbum de fotos está activado.",
+            "album_photos_hint": "Tras identificarse en este Clock Point, un operario puede hacer fotos para el álbum de la unidad. Solo funciona si el álbum de fotos está activado.",
             "sort_order": "Orden"
         },
         "qr": {
@@ -390,7 +391,7 @@
         "errors": {
             "checkmate_single": "Checkmate tiene un Clock Point (Iniciar sesión). No se pueden crear más.",
             "checkmate_cannot_deactivate": "El Clock Point de Checkmate (Iniciar sesión) no se puede desactivar.",
-            "unit_location": "Esta sala no pertenece a esta ubicación.",
+            "unit_location": "Esta unidad no pertenece a esta ubicación.",
             "generic": "No se pudo actualizar el Clock Point."
         }
     },

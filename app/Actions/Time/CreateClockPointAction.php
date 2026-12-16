@@ -5,7 +5,6 @@ namespace App\Actions\Time;
 use App\Models\ClockPoint;
 use App\Models\Location;
 use App\Models\Tenant;
-use App\Models\Unit;
 use App\Support\Audit\AuditRecorder;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -15,6 +14,7 @@ class CreateClockPointAction
     public function __construct(
         private ScheduleClockPointQrRecommendationAction $scheduleRecommendation,
         private AuditRecorder $audit,
+        private ResolveClockPointUnitAction $resolveUnit,
     ) {}
 
     public function handle(Tenant $tenant, array $data, ?int $actorUserId): ClockPoint
@@ -37,7 +37,12 @@ class CreateClockPointAction
         $clockPoint = ClockPoint::create([
             'tenant_id' => $tenant->id,
             'location_id' => $locationId,
-            'unit_id' => $this->unitIdFor((int) $tenant->id, $locationId, $data['unit_id'] ?? null),
+            'unit_id' => $this->resolveUnit->handle(
+                (int) $tenant->id,
+                $locationId !== null ? (int) $locationId : null,
+                $data['unit_id'] ?? null,
+                $actorUserId,
+            ),
             'name' => trim((string) $data['name']),
             'qr_token' => Str::lower(Str::random(40)),
             'qr_renewed_at' => now(),
@@ -64,29 +69,5 @@ class CreateClockPointAction
         );
 
         return $clockPoint->fresh(['location', 'unit']);
-    }
-
-    private function unitIdFor(int $tenantId, ?int $locationId, mixed $unitId): ?int
-    {
-        if ($locationId === null || $unitId === null || $unitId === '') {
-            return null;
-        }
-
-        $unitId = (int) $unitId;
-        if ($unitId <= 0) {
-            return null;
-        }
-
-        $belongs = Unit::query()
-            ->where('tenant_id', $tenantId)
-            ->whereKey($unitId)
-            ->where('location_id', $locationId)
-            ->exists();
-
-        if (! $belongs) {
-            throw new InvalidArgumentException('unit_location_mismatch');
-        }
-
-        return $unitId;
     }
 }

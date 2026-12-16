@@ -341,11 +341,12 @@
         "fields": {
             "name": "Nom",
             "location": "Site",
-            "no_location": "Aucun site lié",
-            "unit": "Local",
-            "no_unit": "Aucun local",
+            "choose_location": "Choisissez un site",
+            "unit": "Unité",
+            "choose_unit": "Choisissez une unité",
+            "no_units_hint": "Ce site n’a pas encore d’unités. À l’enregistrement, WinProx crée une unité pour tout le site.",
             "album_photos": "Photos d'album après le scan",
-            "album_photos_hint": "Après s'être identifié à ce Clock Point, un exécutant peut prendre des photos pour l'album du local. Fonctionne uniquement si le Clock Point est lié à un local et si l'album photo est activé.",
+            "album_photos_hint": "Après s'être identifié à ce Clock Point, un exécutant peut prendre des photos pour l'album de l'unité. Fonctionne uniquement si l'album photo est activé.",
             "sort_order": "Ordre de tri"
         },
         "qr": {
@@ -390,7 +391,7 @@
         "errors": {
             "checkmate_single": "Checkmate a un seul Clock Point (Connexion). Impossible d’en créer d’autres.",
             "checkmate_cannot_deactivate": "Le Clock Point Checkmate (Connexion) ne peut pas être désactivé.",
-            "unit_location": "Ce local n’appartient pas à ce site.",
+            "unit_location": "Cette unité n’appartient pas à ce site.",
             "generic": "Le Clock Point n’a pas pu être mis à jour."
         }
     },

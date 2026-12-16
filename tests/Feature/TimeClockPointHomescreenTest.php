@@ -36,12 +36,14 @@ function homescreenClockPointSetup(array $clockPointAttrs = []): array
 }
 
 it('laat een nieuw clock point aanmaken', function () {
-    [, $admin] = homescreenClockPointSetup();
+    [$tenant, $admin] = homescreenClockPointSetup();
+    $location = \App\Models\Location::factory()->create(['tenant_id' => $tenant->id]);
 
     Livewire::actingAs($admin)
         ->test(ClockPointsIndex::class)
         ->call('openCreate')
         ->set('name', 'Thuisstart')
+        ->set('locationId', $location->id)
         ->call('save')
         ->assertHasNoErrors();
 

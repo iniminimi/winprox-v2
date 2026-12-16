@@ -163,7 +163,7 @@
                     <div class="wp-field">
                         <label class="wp-label" for="cp-location">{{ __('time.clock_points.fields.location') }}</label>
                         <select id="cp-location" class="wp-select" wire:model.live="locationId">
-                            <option value="">{{ __('time.clock_points.fields.no_location') }}</option>
+                            <option value="">{{ __('time.clock_points.fields.choose_location') }}</option>
                             @foreach ($locations as $location)
                                 <option value="{{ $location->id }}">{{ $location->localizedName() }}</option>
                             @endforeach
@@ -173,12 +173,16 @@
                     @if ($locationId)
                         <div class="wp-field">
                             <label class="wp-label" for="cp-unit">{{ __('time.clock_points.fields.unit') }}</label>
-                            <select id="cp-unit" class="wp-select" wire:model="unitId">
-                                <option value="">{{ __('time.clock_points.fields.no_unit') }}</option>
-                                @foreach ($units as $unit)
-                                    <option value="{{ $unit->id }}">{{ $unit->localizedName() }}</option>
-                                @endforeach
-                            </select>
+                            @if ($units->isEmpty())
+                                <p class="wp-hint">{{ __('time.clock_points.fields.no_units_hint') }}</p>
+                            @else
+                                <select id="cp-unit" class="wp-select" wire:model="unitId">
+                                    <option value="">{{ __('time.clock_points.fields.choose_unit') }}</option>
+                                    @foreach ($units as $unit)
+                                        <option value="{{ $unit->id }}">{{ $unit->localizedName() }}</option>
+                                    @endforeach
+                                </select>
+                            @endif
                             @error('unitId') <p class="wp-error">{{ $message }}</p> @enderror
                         </div>
                         <label class="wp-switch wp-check--boxed" for="cp-album-photos">
