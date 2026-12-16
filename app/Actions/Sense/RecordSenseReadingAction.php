@@ -16,6 +16,10 @@ class RecordSenseReadingAction
      */
     public function handle(SensePoint $point, RecordSenseReadingData $data): array
     {
+        // De prikklok stuurt UTC. De kolom wordt als Belgische tijd gelezen,
+        // dus hetzelfde ogenblik hier eerst naar de app-tijdzone zetten.
+        $data = $this->atLocalTime($data);
+
         $existing = $this->findExisting($point, $data);
         if ($existing instanceof SenseReading) {
             return ['reading' => $existing, 'created' => false];
@@ -49,6 +53,17 @@ class RecordSenseReadingAction
         }
 
         return ['reading' => $reading, 'created' => true];
+    }
+
+    private function atLocalTime(RecordSenseReadingData $data): RecordSenseReadingData
+    {
+        return new RecordSenseReadingData(
+            temperature: $data->temperature,
+            humidity: $data->humidity,
+            co2: $data->co2,
+            voc: $data->voc,
+            recordedAt: $data->recordedAt->timezone((string) config('app.timezone')),
+        );
     }
 
     private function findExisting(SensePoint $point, RecordSenseReadingData $data): ?SenseReading

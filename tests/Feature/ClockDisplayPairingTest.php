@@ -881,12 +881,30 @@ it('bewaart geen Sense-meting buiten de schermuren van het klokscherm', function
         ['X-WinProx-Clock-Key' => $token])
         ->assertCreated();
     expect(\App\Models\SenseReading::query()->count())->toBe(1);
+    $stored = \App\Models\SenseReading::query()->first();
+    expect($stored)->not->toBeNull()
+        ->and($stored->recorded_at->format('Y-m-d H:i'))->toBe('2026-11-28 07:00')
+        ->and(\App\Support\Sense\SenseReadingLine::text($stored))->toContain('28-11-2026 07:00');
+
+    $this->postJson('/api/v1/time/clock-displays/sense', $reading('2026-11-28T06:00:00Z'),
+        ['X-WinProx-Clock-Key' => $token])
+        ->assertOk()
+        ->assertJsonPath('created', false);
+    expect(\App\Models\SenseReading::query()->count())->toBe(1);
 
     // Zonder schermuren (altijd aan) blijft alles bewaard, ook 's nachts.
     $point->forceFill(['display_on_from' => null, 'display_on_until' => null])->save();
     $this->postJson('/api/v1/time/clock-displays/sense', $reading('2026-11-28T01:00:00Z'),
         ['X-WinProx-Clock-Key' => $token])
         ->assertCreated();
+
+    // Zomer: 10:04 UTC is 12:04 in Brussel, niet het kale UTC-uur.
+    $this->postJson('/api/v1/time/clock-displays/sense', $reading('2026-07-01T10:04:00Z'),
+        ['X-WinProx-Clock-Key' => $token])
+        ->assertCreated();
+    $summer = \App\Models\SenseReading::query()->orderByDesc('id')->first();
+    expect($summer)->not->toBeNull()
+        ->and($summer->recorded_at->format('Y-m-d H:i'))->toBe('2026-07-01 12:04');
 });
 
 it('bladert bovenaan tussen de scherminstellingen van clock points', function () {
