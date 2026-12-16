@@ -1121,7 +1121,7 @@
             "draft": "Roster not published. Publish the roster to compare planned and clocked hours.",
             "ok": "Plan followed. The clock registration matches the planned working hours.",
             "open_hours": "Click in the top right to view the hours.",
-            "gap": "Clocked between planned work blocks. There is a clock registration between two planned work blocks."
+            "gap": "Worked between two work blocks. The employee stayed clocked in between two planned work blocks without registering that time as a break."
         },
         "nav_prev": "Previous",
         "nav_next": "Next",

@@ -1121,7 +1121,7 @@
             "draft": "Planning non publié. Publiez le planning pour comparer les heures prévues et pointées.",
             "ok": "Planning respecté. Le pointage correspond aux heures de travail prévues.",
             "open_hours": "Cliquez en haut à droite pour voir les heures.",
-            "gap": "Pointé entre des blocs prévus. Il y a un pointage entre deux blocs de travail prévus."
+            "gap": "Travaillé entre deux blocs de travail. Le collaborateur est resté pointé entre deux blocs de travail prévus, sans enregistrer ce temps comme pause."
         },
         "nav_prev": "Précédent",
         "nav_next": "Suivant",

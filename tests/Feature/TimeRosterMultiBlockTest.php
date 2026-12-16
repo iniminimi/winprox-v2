@@ -12,6 +12,7 @@ use App\Actions\Time\SetShiftTypeActiveAction;
 use App\Data\Time\SavePlannedDayData;
 use App\Data\Time\SavePlannedShiftsData;
 use App\Data\Time\SaveShiftTypeData;
+use App\Enums\BreakType;
 use App\Enums\PlannedShiftStatus;
 use App\Enums\RosterAttendanceStatus;
 use App\Enums\ShiftTypeColor;
@@ -323,6 +324,42 @@ it('laat beide blokken ok bij één lange sessie over het gat en meldt gap', fun
     expect($entry['blocks'][(int) $morning->id])->toBe('ok')
         ->and($entry['blocks'][(int) $evening->id])->toBe('ok')
         ->and($entry['gap_minutes'])->toBe(480)
+        ->and($entry['status'])->toBe('gap');
+});
+
+it('telt een geregistreerde pauze in het gat tussen blokken niet als gap', function () {
+    [$tenant, $admin, $worker] = multiBlockTenant();
+    $date = '2026-09-15';
+    $now = Carbon::parse('2026-09-16 08:00:00');
+
+    $morning = plannedBlock($tenant, $worker, $date, '08:30', '12:00');
+    $afternoon = plannedBlock($tenant, $worker, $date, '13:00', '17:30');
+    $shift = clockSession($worker, '2026-09-15 08:21:00', '2026-09-15 17:38:00');
+    $shift->breaks()->create([
+        'tenant_id' => $tenant->id,
+        'started_at' => Carbon::parse('2026-09-15 12:00:00'),
+        'ended_at' => Carbon::parse('2026-09-15 13:00:00'),
+        'break_type' => BreakType::Break,
+    ]);
+
+    $entry = attendanceFor($tenant, new Collection([$morning, $afternoon]), $worker, $date, $now)[$worker->id.':'.$date];
+
+    expect($entry['gap_minutes'])->toBe(0)
+        ->and($entry['status'])->toBe('ok');
+});
+
+it('meldt gap als er zonder pauze doorgeklokt is tussen blokken, maar niet voor vroeg in en laat uit', function () {
+    [$tenant, $admin, $worker] = multiBlockTenant();
+    $date = '2026-09-15';
+    $now = Carbon::parse('2026-09-16 08:00:00');
+
+    $morning = plannedBlock($tenant, $worker, $date, '08:30', '12:00');
+    $afternoon = plannedBlock($tenant, $worker, $date, '13:00', '17:30');
+    clockSession($worker, '2026-09-15 08:21:00', '2026-09-15 17:38:00');
+
+    $entry = attendanceFor($tenant, new Collection([$morning, $afternoon]), $worker, $date, $now)[$worker->id.':'.$date];
+
+    expect($entry['gap_minutes'])->toBe(60)
         ->and($entry['status'])->toBe('gap');
 });
 

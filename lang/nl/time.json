@@ -1121,7 +1121,7 @@
             "draft": "Uurrooster niet gepubliceerd. Publiceer het uurrooster om geplande en geklokte uren te vergelijken.",
             "ok": "Planning gevolgd. De klokregistratie komt overeen met de geplande werkuren.",
             "open_hours": "Klik rechtsboven om de uren te bekijken.",
-            "gap": "Geklokt tussen geplande werkblokken. Er is een klokregistratie tussen twee geplande werkblokken."
+            "gap": "Doorgewerkt tussen twee werkblokken. De medewerker bleef ingeklokt in de tijd tussen twee geplande werkblokken, zonder die tijd als pauze te registreren."
         },
         "nav_prev": "Vorige",
         "nav_next": "Volgende",

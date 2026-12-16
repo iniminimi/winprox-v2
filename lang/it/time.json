@@ -1121,7 +1121,7 @@
             "draft": "Turni non pubblicati. Pubblica i turni per confrontare le ore pianificate e timbrate.",
             "ok": "Pianificazione rispettata. La timbratura corrisponde all'orario di lavoro pianificato.",
             "open_hours": "Fai clic in alto a destra per vedere le ore.",
-            "gap": "Timbrato tra blocchi pianificati. C'è una timbratura tra due blocchi di lavoro pianificati."
+            "gap": "Ha lavorato tra due blocchi di lavoro. Il dipendente è rimasto timbrato tra due blocchi di lavoro pianificati, senza registrare quel tempo come pausa."
         },
         "nav_prev": "Precedente",
         "nav_next": "Successivo",

@@ -1121,7 +1121,7 @@
             "draft": "Dienstplan nicht veröffentlicht. Veröffentlichen Sie den Dienstplan, um geplante und gestempelte Stunden zu vergleichen.",
             "ok": "Planung eingehalten. Die Stempelung stimmt mit der geplanten Arbeitszeit überein.",
             "open_hours": "Klicken Sie oben rechts, um die Stunden anzuzeigen.",
-            "gap": "Zwischen geplanten Arbeitsblöcken gestempelt. Es gibt eine Stempelung zwischen zwei geplanten Arbeitsblöcken."
+            "gap": "Zwischen zwei Arbeitsblöcken weitergearbeitet. Der Mitarbeiter blieb zwischen zwei geplanten Arbeitsblöcken eingestempelt, ohne diese Zeit als Pause zu erfassen."
         },
         "nav_prev": "Zurück",
         "nav_next": "Weiter",

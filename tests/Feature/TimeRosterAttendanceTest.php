@@ -3,14 +3,15 @@
 declare(strict_types=1);
 
 use App\Actions\Time\CompareRosterAttendanceAction;
+use App\Enums\BreakType;
 use App\Enums\PlannedShiftStatus;
 use App\Enums\RosterAttendanceStatus;
 use App\Enums\ShiftTypeKind;
 use App\Models\InternalTeam;
 use App\Models\PlannedShift;
 use App\Models\Tenant;
-use App\Models\WorkShift;
 use App\Models\Worker;
+use App\Models\WorkShift;
 use App\Support\Tenancy;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -303,11 +304,44 @@ it('toont unplanned bij een prik op een dag zonder enige planning', function () 
 
     $result = app(CompareRosterAttendanceAction::class)->handle(
         (int) $tenant->id,
-        new Collection(),
+        new Collection,
         [(int) $worker->id],
         [$date],
         $now,
     );
 
     expect($result[$worker->id.':'.$date]['status'] ?? null)->toBe(RosterAttendanceStatus::Unplanned->value);
+});
+
+it('toont geen gap bij vroeg inklokken en laat uitklokken binnen de marge op één blok', function () {
+    [$tenant, $worker] = attendanceTenant();
+    $date = '2026-12-15';
+    $now = Carbon::parse('2026-12-16 10:00:00');
+    $planned = plannedWork($tenant, $worker, $date);
+    $planned->update(['start_time' => '08:30', 'end_time' => '17:30']);
+
+    $shift = WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $worker->internal_team_id,
+        'clock_in_at' => Carbon::parse($date.' 08:21:00'),
+        'clock_out_at' => Carbon::parse($date.' 17:38:00'),
+    ]);
+    $shift->breaks()->create([
+        'tenant_id' => $tenant->id,
+        'started_at' => Carbon::parse($date.' 12:05:00'),
+        'ended_at' => Carbon::parse($date.' 13:01:00'),
+        'break_type' => BreakType::Break,
+    ]);
+
+    $entry = app(CompareRosterAttendanceAction::class)->handle(
+        (int) $tenant->id,
+        new Collection([$planned->fresh()]),
+        [(int) $worker->id],
+        [$date],
+        $now,
+    )[$worker->id.':'.$date];
+
+    expect($entry['gap_minutes'])->toBe(0)
+        ->and($entry['status'])->toBe(RosterAttendanceStatus::Ok->value);
 });

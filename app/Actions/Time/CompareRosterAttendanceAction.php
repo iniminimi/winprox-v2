@@ -21,8 +21,10 @@ class CompareRosterAttendanceAction
      *   effectieve start, laatste uitklok het effectieve einde. Gaten binnen
      *   het blok (pauze / uit- en weer inklokken) zijn géén afwijking.
      * - Een sessie die geen enkel werkblok raakt is `unplanned`.
-     * - Sessie-minuten buiten alle blokken terwijl de sessie wél blokken raakt
-     *   tellen als `gap_minutes` ("extra tijd tussen blokken") op dag-niveau.
+     * - Sessie-minuten in het gat TUSSEN twee werkblokken (doorgeklokt, niet als
+     *   pauze geregistreerd) tellen als `gap_minutes` op dag-niveau. Vroeger
+     *   inklokken vóór het eerste blok of later uitklokken na het laatste blok
+     *   telt hier niet mee: dat beoordeelt de 15-minutenmarge per blok al.
      * - Afwezigheidsblokken (omgezette rijen of verlof) doen niet mee: geen
      *   missing, geen overlap.
      * - Staat er die dag een rij in concept, dan vergelijken we niets en is de
@@ -141,7 +143,9 @@ class CompareRosterAttendanceAction
 
         $unplanned = 0;
         $gapMinutes = 0;
-        foreach ($sessions as $session) {
+        $day = Carbon::parse($date)->startOfDay();
+        $punchList = $dayPunches->values();
+        foreach ($sessions as $index => $session) {
             $touchesBlock = false;
             foreach ($blockWindows as [$start, $end]) {
                 if ($session[0] < $end && $start < $session[1]) {
@@ -154,7 +158,7 @@ class CompareRosterAttendanceAction
             } elseif (! $session[2]) {
                 // Alleen gesloten sessies leveren meetbare "extra tijd" op;
                 // een open sessie loopt nog en heeft geen definitief einde.
-                $gapMinutes += $this->uncoveredMinutes($session, $blockWindows);
+                $gapMinutes += $this->minutesBetweenBlocks($session, $blockWindows, $punchList->get($index), $day);
             }
         }
 
@@ -308,25 +312,42 @@ class CompareRosterAttendanceAction
     }
 
     /**
-     * Session-minuten die buiten alle blokvensters vallen.
+     * Doorgeklokte minuten in de gaten tussen opeenvolgende werkblokken,
+     * min de geregistreerde pauzes in die gaten.
      *
      * @param  array{0: int, 1: int}  $session
      * @param  list<array{0: int, 1: int}>  $blockWindows
      */
-    private function uncoveredMinutes(array $session, array $blockWindows): int
+    private function minutesBetweenBlocks(array $session, array $blockWindows, ?WorkShift $punch, Carbon $day): int
     {
-        // Blokvensters overlappen elkaar nooit (save-time validatie),
-        // dus intersecties mogen gewoon opgeteld worden.
+        // Blokvensters overlappen elkaar nooit (save-time validatie).
+        usort($blockWindows, fn (array $a, array $b) => $a[0] <=> $b[0]);
         $sessionEnd = min($session[1], 24 * 60);
-        $covered = 0;
-        foreach ($blockWindows as [$start, $end]) {
-            $overlap = min($sessionEnd, $end) - max($session[0], $start);
-            if ($overlap > 0) {
-                $covered += $overlap;
+
+        $breaks = [];
+        foreach ($punch?->breaks ?? [] as $break) {
+            if (! $break instanceof WorkBreak || $break->started_at === null || $break->ended_at === null) {
+                continue;
             }
+            $breaks[] = [$this->minuteOnDay($break->started_at, $day), $this->minuteOnDay($break->ended_at, $day)];
         }
 
-        return max(0, $sessionEnd - $session[0] - $covered);
+        $minutes = 0;
+        for ($i = 1, $count = count($blockWindows); $i < $count; $i++) {
+            $gapStart = max($session[0], $blockWindows[$i - 1][1]);
+            $gapEnd = min($sessionEnd, $blockWindows[$i][0]);
+            if ($gapEnd <= $gapStart) {
+                continue;
+            }
+
+            $inGap = $gapEnd - $gapStart;
+            foreach ($breaks as [$breakStart, $breakEnd]) {
+                $inGap -= max(0, min($gapEnd, $breakEnd) - max($gapStart, $breakStart));
+            }
+            $minutes += max(0, $inGap);
+        }
+
+        return $minutes;
     }
 
     /**
