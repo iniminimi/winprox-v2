@@ -171,12 +171,14 @@
                         >{{ __('common.button.print') }}</a>
                     </div>
                     <div class="wp-toolbar-group wp-toolbar-group--action" role="group" aria-label="{{ __('time.schedule.faults_toggle') }}">
-                        <label class="wp-switch" for="schedule-faults" title="{{ __('time.schedule.faults_toggle_hint') }}">
-                            <input id="schedule-faults" type="checkbox" wire:model.live="showFaults">
-                            <span class="wp-switch__track" aria-hidden="true"></span>
-                            <span>{{ __('time.schedule.faults_toggle') }}</span>
-                            <span @class(['wp-pill', 'wp-pill--count', 'wp-pill--progress' => $faultCount > 0, 'wp-pill--closed' => $faultCount === 0])>{{ $faultCount }}</span>
-                        </label>
+                        <x-wp-tooltip :text="__('time.schedule.faults_toggle_hint')" wrap class="wp-tooltip--end">
+                            <label class="wp-switch" for="schedule-faults">
+                                <input id="schedule-faults" type="checkbox" wire:model.live="showFaults">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('time.schedule.faults_toggle') }}</span>
+                                <span @class(['wp-pill', 'wp-pill--count', 'wp-pill--progress' => $faultCount > 0, 'wp-pill--closed' => $faultCount === 0])>{{ $faultCount }}</span>
+                            </label>
+                        </x-wp-tooltip>
                     </div>
                 </div>
             </div>
