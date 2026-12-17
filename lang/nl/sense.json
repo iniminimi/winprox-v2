@@ -69,5 +69,42 @@
         "excel": "Excel",
         "alarms": "Alarmen",
         "empty_alarms": "Geen alarmen in deze periode."
+    },
+    "overview": {
+        "status": {
+            "within": "Normaal",
+            "warning": "Let op",
+            "outside": "Buiten de grens"
+        },
+        "cards": {
+            "range": "Min :min · max :max",
+            "within": "binnen de grens"
+        },
+        "course": {
+            "title": "Verloop",
+            "metric": "Meetwaarde",
+            "limit": "Grens :value",
+            "peak": "Piek :value, :when",
+            "aria": "Verloop van :metric met de grens"
+        },
+        "within": {
+            "title": "Tijd binnen de limieten",
+            "hint": "Deel van de metingen in deze periode dat binnen de grenzen van het lokaal bleef."
+        },
+        "heatmap": {
+            "title": "Warmtekaart",
+            "hint": ":metric, gemiddelde per weekdag en uur.",
+            "day": "Dag"
+        },
+        "deviations": {
+            "title": "Recente afwijkingen",
+            "empty": "Geen afwijkingen in deze periode.",
+            "above": "Boven :limit, hoogste :value",
+            "below": "Onder :limit, laagste :value",
+            "short": "kort",
+            "minutes": ":count min",
+            "hours": ":hours u :minutes min"
+        },
+        "list_title": "Alle metingen"
     }
 }

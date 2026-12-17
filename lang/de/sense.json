@@ -69,5 +69,42 @@
         "excel": "Excel",
         "alarms": "Alarme",
         "empty_alarms": "Keine Alarme in diesem Zeitraum."
+    },
+    "overview": {
+        "status": {
+            "within": "Normal",
+            "warning": "Achtung",
+            "outside": "Außerhalb der Grenze"
+        },
+        "cards": {
+            "range": "Min :min · max :max",
+            "within": "innerhalb der Grenze"
+        },
+        "course": {
+            "title": "Verlauf",
+            "metric": "Messwert",
+            "limit": "Grenze :value",
+            "peak": "Spitze :value, :when",
+            "aria": "Verlauf von :metric mit der Grenze"
+        },
+        "within": {
+            "title": "Zeit innerhalb der Grenzen",
+            "hint": "Anteil der Messungen in diesem Zeitraum, die innerhalb der Grenzen des Raums blieben."
+        },
+        "heatmap": {
+            "title": "Heatmap",
+            "hint": ":metric, Durchschnitt pro Wochentag und Stunde.",
+            "day": "Tag"
+        },
+        "deviations": {
+            "title": "Letzte Abweichungen",
+            "empty": "Keine Abweichungen in diesem Zeitraum.",
+            "above": "Über :limit, höchster Wert :value",
+            "below": "Unter :limit, niedrigster Wert :value",
+            "short": "kurz",
+            "minutes": ":count Min.",
+            "hours": ":hours Std. :minutes Min."
+        },
+        "list_title": "Alle Messungen"
     }
 }

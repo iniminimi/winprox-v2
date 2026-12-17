@@ -1945,6 +1945,10 @@
                     "text": "Ici se trouvent les valeurs de climat que cet écran a déjà envoyées à WinProx : température, humidité, CO₂ et COV. Vous choisissez une période de 31 jours au plus. Un chiffre hors des limites est en gras et en rouge. Alarmes n’affiche que ces lignes."
                 },
                 {
+                    "label": "Aperçu",
+                    "text": "En haut, vous voyez pour chaque mesure la dernière valeur, la plus basse et la plus haute, et la part du temps passée dans les limites. En dessous : l'évolution avec la limite, une carte de chaleur par jour et par heure, et les écarts récents. L'ambre signifie proche de la limite, le rouge en dehors. Le COV ne compte comme écart qu'après une demi-heure au-dessus de la limite. L'aperçu utilise les limites actuelles."
+                },
+                {
                     "label": "Télécharger",
                     "text": "<strong>Télécharger le rapport</strong> fait un fichier Excel ou une impression de cette période. Un téléchargement contient au plus 5 000 lignes, les plus récentes d’abord."
                 }

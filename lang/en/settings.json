@@ -231,6 +231,7 @@
         "ability_all": "Full access",
         "ability_reservations_read": "Read reservations",
         "ability_reservations_write": "Write reservations",
+        "ability_sense_read": "Read Sense readings",
         "ability_locations_create": "Create locations"
     },
     "config_overview": {

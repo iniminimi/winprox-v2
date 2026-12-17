@@ -69,5 +69,42 @@
         "excel": "Excel",
         "alarms": "Alarmas",
         "empty_alarms": "No hay alarmas en este periodo."
+    },
+    "overview": {
+        "status": {
+            "within": "Normal",
+            "warning": "Atención",
+            "outside": "Fuera del límite"
+        },
+        "cards": {
+            "range": "Mín :min · máx :max",
+            "within": "dentro del límite"
+        },
+        "course": {
+            "title": "Evolución",
+            "metric": "Medición",
+            "limit": "Límite :value",
+            "peak": "Pico :value, :when",
+            "aria": "Evolución de :metric con el límite"
+        },
+        "within": {
+            "title": "Tiempo dentro de los límites",
+            "hint": "Parte de las mediciones de este periodo que se mantuvo dentro de los límites del local."
+        },
+        "heatmap": {
+            "title": "Mapa de calor",
+            "hint": ":metric, media por día de la semana y hora.",
+            "day": "Día"
+        },
+        "deviations": {
+            "title": "Desviaciones recientes",
+            "empty": "Sin desviaciones en este periodo.",
+            "above": "Por encima de :limit, máximo :value",
+            "below": "Por debajo de :limit, mínimo :value",
+            "short": "breve",
+            "minutes": ":count min",
+            "hours": ":hours h :minutes min"
+        },
+        "list_title": "Todas las mediciones"
     }
 }

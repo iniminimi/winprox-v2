@@ -231,6 +231,7 @@
         "ability_all": "Vollzugriff",
         "ability_reservations_read": "Reservierungen lesen",
         "ability_reservations_write": "Reservierungen schreiben",
+        "ability_sense_read": "Sense-Messungen lesen",
         "ability_locations_create": "Standorte anlegen"
     },
     "config_overview": {

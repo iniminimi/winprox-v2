@@ -717,6 +717,10 @@
                             "Fichar entrada/salida, turnos (el fichaje API no vincula un móvil); liberar dispositivo vinculado; fichaje manual (POST /api/v1/time/manual-clock-in, origen admin, no vincula teléfono); aplicar pausa mínima (POST /api/v1/time/work-shifts/{id}/apply-required-break); los equipos exponen required_break_minutes; visitas GPS POST /api/v1/time/work-visits/start (unit_id o location_id) y .../end (time:write); webhooks time.visit.started / time.visit.ended. La planificación (GET/PUT /api/v1/time/schedule y shift-types) responde 403 si el cuadrante está apagado; el fichaje sigue. Un tipo de trabajo puede enviar franjas flexibles; no cambian el fichaje. Los shift-types llevan all_locations y location_ids (filtro ?location_id=); el mismo código puede tener otro horario por ubicación Códigos de nómina: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from y POST /api/v1/time/schedule/payroll-codes (código en días del cuadrante, también a posteriori); webhooks time.payroll_code.saved y time.schedule.payroll_codes_set. Modificar shift-types (PATCH /api/v1/time/shift-types/{id}) admite apply_to_planned_from (fecha, hoy o posterior): el nuevo horario, la pausa y las franjas flexibles pasan a todos los turnos planificados de ese tipo desde esa fecha (pasado intacto, borrador, punto de restauración antes); webhook time.shift_type.hours_applied."
                         ],
                         [
+                            "Sense",
+                            "Obtener el resumen climático de una pantalla: últimos valores, tiempo dentro de los límites, evolución, mapa de calor y desviaciones (GET /api/v1/sense/points/{id}/overview, sense:read)."
+                        ],
+                        [
                             "ESG",
                             "Registrar mediciones"
                         ],

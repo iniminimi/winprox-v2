@@ -1941,6 +1941,10 @@
                     "text": "Qui ci sono i valori di clima che questo schermo ha già inviato a WinProx: temperatura, umidità, CO₂ e VOC. Scelga un periodo di al massimo 31 giorni. Una cifra fuori dai limiti è in grassetto e in rosso. Allarmi mostra solo quelle righe."
                 },
                 {
+                    "label": "Panoramica",
+                    "text": "In alto vede, per ogni misura, l'ultimo valore, il più basso e il più alto, e per quanto tempo è rimasta entro i limiti. Sotto, l'andamento con il limite, una mappa di calore per giorno e ora e gli scostamenti recenti. Ambra significa vicino al limite, rosso fuori. Il VOC conta come scostamento solo dopo mezz'ora sopra il limite. La panoramica usa i limiti attuali."
+                },
+                {
                     "label": "Scarica",
                     "text": "<strong>Scarica rapporto</strong> fa un file Excel o una stampa di quel periodo. Un download contiene al massimo 5.000 righe, le più recenti prima."
                 }

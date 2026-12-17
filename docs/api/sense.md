@@ -33,3 +33,19 @@ All four values are required. The same `recorded_at` for the same room is stored
 Send about every five minutes. A value outside its band is attention in WinProx while that reading is younger than 12 hours, also when it is older than 15 minutes. After 12 hours, and when the last reading is inside the band and older than 15 minutes, the room is shown as no measurement.
 
 Stored readings are listed in the admin, on the screen’s Sense card (Metingen). This endpoint does not return them.
+
+## `GET /api/v1/sense/points/{id}/overview`
+
+Sanctum token with ability `sense:read` (or `*`). The same overview as the Metingen page. The user needs access to Sense and to the screen’s location; another organisation’s screen is 404.
+
+Query: `from` and `until` (`Y-m-d`, at most 31 days, `until` ≥ `from`, same rule as the list; more than 31 days is 422), optional `metric` (`temperature`, `humidity`, `co2` default, `voc`) for `course` and `heatmap`.
+
+`data`:
+
+- `readings`: number of readings in the period.
+- `metrics[]` (temperature, humidity, co2, voc): `latest`, `min`, `max`, `within_percent` (share of readings inside the limits), `status` of the latest value (`within`, `warning`, `outside`), `low` (null for CO₂ and VOC), `high`, `series` (average per time slot, null = no reading).
+- `course`: `bucket_minutes` (15 for one day, 60 up to 7 days, else 240), `points[]` with `at` and `value`, `low`, `high`, `peak` (`value`, `at`; highest reading).
+- `heatmap`: `hours` (6–20), `rows[]` per weekday (1 = Monday) with `cells[]` `hour`, `value` (average), `status`.
+- `deviations[]`: up to 5 latest, newest first: `metric`, `direction` (`above`, `below`), `started_at`, `ended_at`, `duration_minutes`, `extreme`, `limit`, `readings`. Consecutive readings outside the limit form one deviation; a reading inside the limit or more than 15 minutes without a reading ends it. VOC counts only after 30 minutes above its limit.
+
+Status: `warning` is from 90 % of the upper limit for CO₂ and VOC, and within 10 % of the band near the lower or upper limit for temperature and humidity. A VOC value above the limit for less than 30 minutes is `warning`. The overview uses the room’s current limits, also for days before a season change.

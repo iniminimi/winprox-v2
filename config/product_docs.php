@@ -6,7 +6,7 @@
  */
 return [
 
-    'documents_last_updated' => env('PRODUCT_DOCS_LAST_UPDATED', '2026-12-16'),
+    'documents_last_updated' => env('PRODUCT_DOCS_LAST_UPDATED', '2026-12-17'),
 
     'documents' => [
         'features' => [

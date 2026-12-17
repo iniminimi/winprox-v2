@@ -718,6 +718,10 @@
                             "Clock in/out, shifts (API clock-in does not bind a phone); release bound device; manual clock-in (POST /api/v1/time/manual-clock-in, admin source, does not bind a phone); apply minimum break (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams expose required_break_minutes; GPS work visits POST /api/v1/time/work-visits/start (unit_id or location_id) and .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule and shift-types) returns 403 when the roster is off; clock-in stays. A work type can include glide windows; they do not change the punch. Shift types carry all_locations and location_ids (filter ?location_id=); the same code may have other hours per location Payroll codes: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from and POST /api/v1/time/schedule/payroll-codes (code on roster days, also afterwards); webhooks time.payroll_code.saved and time.schedule.payroll_codes_set. Updating shift types (PATCH /api/v1/time/shift-types/{id}) accepts apply_to_planned_from (date, today or later): the new hours, break and glide windows then go to all planned shifts of that type from that date (past untouched, draft, restore point first); webhook time.shift_type.hours_applied."
                         ],
                         [
+                            "Sense",
+                            "Get the climate overview of one screen: latest values, time within the limits, trend, heat map and deviations (GET /api/v1/sense/points/{id}/overview, sense:read)."
+                        ],
+                        [
                             "ESG",
                             "Record measurements"
                         ],

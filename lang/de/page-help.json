@@ -1941,6 +1941,10 @@
                     "text": "Hier stehen die Klimawerte, die dieses Display schon an WinProx gesendet hat: Temperatur, Feuchte, CO₂ und VOC. Sie wählen einen Zeitraum von höchstens 31 Tagen. Eine Zahl außerhalb der Grenzen ist fett und rot. Alarme zeigt nur diese Zeilen."
                 },
                 {
+                    "label": "Übersicht",
+                    "text": "Oben sehen Sie pro Messwert den letzten Wert, den niedrigsten und höchsten, und wie viel der Zeit er innerhalb der Grenzen blieb. Darunter den Verlauf mit der Grenze, eine Heatmap pro Wochentag und Stunde und die letzten Abweichungen. Bernstein heißt nahe an der Grenze, Rot außerhalb. VOC zählt erst nach einer halben Stunde über der Grenze als Abweichung. Die Übersicht rechnet mit den aktuellen Grenzen."
+                },
+                {
                     "label": "Download",
                     "text": "<strong>Bericht herunterladen</strong> macht eine Excel-Datei oder einen Druck dieses Zeitraums. Ein Download enthält höchstens 5.000 Zeilen, die neuesten zuerst."
                 }

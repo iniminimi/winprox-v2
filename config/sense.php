@@ -39,6 +39,16 @@ return [
         'zones' => [100, 150, 250],
     ],
 
+    // Overzicht op de pagina Metingen. Let op = binnen de grens, maar dichtbij:
+    // CO₂ en VOC vanaf 90 % van de bovengrens, temperatuur en vocht binnen
+    // 10 % van de bandbreedte bij de onder- of bovengrens.
+    'overview' => [
+        'warning_ratio' => 0.9,
+        'band_margin' => 0.1,
+        'heatmap_hours' => [6, 20],
+        'deviations' => 5,
+    ],
+
     'ranges' => [
         'temperature' => ['min' => 12, 'max' => 34, 'step' => 0.5],
         'humidity' => ['min' => 30, 'max' => 80, 'step' => 1],

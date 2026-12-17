@@ -717,6 +717,10 @@
                             "Ein-/Ausstempeln, Schichten (API-Einstempeln bindet kein Handy); gebundenes Gerät freigeben; manuelles Einstempeln (POST /api/v1/time/manual-clock-in, Quelle admin, bindet kein Handy); Mindestpause anwenden (POST /api/v1/time/work-shifts/{id}/apply-required-break); Teams liefern required_break_minutes; GPS-Arbeitsbesuche POST /api/v1/time/work-visits/start (unit_id oder location_id) und .../end (time:write); Webhooks time.visit.started / time.visit.ended. Planung (GET/PUT /api/v1/time/schedule und shift-types) antwortet 403, wenn der Dienstplan aus ist; Stempeln bleibt. Ein Arbeitstyp kann Gleitfenster mitsenden; sie ändern den Stempel nicht. Shift-types haben all_locations und location_ids (Filter ?location_id=); derselbe Code darf pro Standort andere Zeiten haben Lohncodes: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from und POST /api/v1/time/schedule/payroll-codes (Code auf Dienstplantagen, auch nachträglich); Webhooks time.payroll_code.saved und time.schedule.payroll_codes_set. Das Ändern von Shift-types (PATCH /api/v1/time/shift-types/{id}) akzeptiert apply_to_planned_from (Datum, heute oder später): neue Zeiten, Pause und Gleitfenster gehen dann auf alle geplanten Dienste dieses Typs ab diesem Datum (Vergangenheit unverändert, Entwurf, vorher Wiederherstellungspunkt); Webhook time.shift_type.hours_applied."
                         ],
                         [
+                            "Sense",
+                            "Die Klimaübersicht eines Bildschirms abrufen: letzte Werte, Zeit innerhalb der Grenzen, Verlauf, Heatmap und Abweichungen (GET /api/v1/sense/points/{id}/overview, sense:read)."
+                        ],
+                        [
                             "ESG",
                             "Messwerte erfassen"
                         ],

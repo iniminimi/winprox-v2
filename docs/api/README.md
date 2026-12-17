@@ -45,6 +45,7 @@ API tokens can be created with specific abilities to follow the principle of lea
 | `time:read` | Read work shifts |
 | `time:write` | Clock in/out; release a worker’s bound phone |
 | `esg:create` | Record ESG measurements |
+| `sense:read` | Read the Sense overview of a screen |
 | `webhooks:manage` | Manage webhook endpoints |
 | `*` | Full access (all abilities) |
 

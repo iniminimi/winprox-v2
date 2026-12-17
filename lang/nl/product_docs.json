@@ -719,6 +719,10 @@
                             "In-/uitklokken, shifts (API-inkloken bindt geen gsm); gekoppeld toestel vrijgeven; manueel inklokken (POST /api/v1/time/manual-clock-in, bron admin, bindt geen gsm); minimumpauze toepassen (POST /api/v1/time/work-shifts/{id}/apply-required-break); teams tonen required_break_minutes; GPS-werkbezoeken POST /api/v1/time/work-visits/start (unit_id of location_id) en .../end (time:write); webhooks time.visit.started / time.visit.ended. Planning (GET/PUT /api/v1/time/schedule en shift-types) antwoordt 403 als het uurrooster uit staat; inklokken blijft. Een werktype kan glijvensters meesturen; die wijzigen de prik niet. Shift-types hebben all_locations en location_ids (filter ?location_id=); dezelfde code mag per locatie andere uren hebben Looncodes: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from en POST /api/v1/time/schedule/payroll-codes (code op roosterdagen, ook achteraf); webhooks time.payroll_code.saved en time.schedule.payroll_codes_set. Shift-types wijzigen (PATCH /api/v1/time/shift-types/{id}) kan met apply_to_planned_from (datum, vandaag of later): de nieuwe uren, pauze en glijvensters gaan dan naar alle geplande diensten van dat type vanaf die datum (verleden ongemoeid, concept, herstelpunt vooraf); webhook time.shift_type.hours_applied."
                         ],
                         [
+                            "Sense",
+                            "Overzicht van de klimaatmetingen van één scherm opvragen: laatste waarden, tijd binnen de grenzen, verloop, warmtekaart en afwijkingen (GET /api/v1/sense/points/{id}/overview, sense:read)."
+                        ],
+                        [
                             "ESG",
                             "Metingen registreren"
                         ],

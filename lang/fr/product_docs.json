@@ -717,6 +717,10 @@
                             "Pointage entrée/sortie, shifts (le pointage API ne lie pas de téléphone) ; libérer l’appareil lié; pointage manuel (POST /api/v1/time/manual-clock-in, source admin, ne lie pas de téléphone) ; appliquer la pause minimale (POST /api/v1/time/work-shifts/{id}/apply-required-break) ; les équipes exposent required_break_minutes; visites GPS POST /api/v1/time/work-visits/start (unit_id ou location_id) et .../end (time:write) ; webhooks time.visit.started / time.visit.ended. La planification (GET/PUT /api/v1/time/schedule et shift-types) répond 403 si le planning est désactivé ; le pointage reste. Un type de travail peut envoyer des plages glissantes ; elles ne modifient pas le pointage. Les shift-types ont all_locations et location_ids (filtre ?location_id=) ; le même code peut avoir d'autres heures par site Codes de paie : GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from et POST /api/v1/time/schedule/payroll-codes (code sur des jours du planning, aussi après coup) ; webhooks time.payroll_code.saved et time.schedule.payroll_codes_set. La modification des shift-types (PATCH /api/v1/time/shift-types/{id}) accepte apply_to_planned_from (date, aujourd’hui ou plus tard) : les nouvelles heures, la pause et les plages glissantes passent alors à tous les services planifiés de ce type à partir de cette date (passé intact, brouillon, point de restauration d’abord) ; webhook time.shift_type.hours_applied."
                         ],
                         [
+                            "Sense",
+                            "Obtenir l'aperçu climatique d'un écran : dernières valeurs, temps dans les limites, évolution, carte de chaleur et écarts (GET /api/v1/sense/points/{id}/overview, sense:read)."
+                        ],
+                        [
                             "ESG",
                             "Enregistrer des mesures"
                         ],

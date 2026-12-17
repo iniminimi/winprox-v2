@@ -84,7 +84,8 @@ it('toont de metingen van een scherm en downloadt ze', function () {
         ]))
         ->assertOk()
         ->assertSee('>980<', false)
-        ->assertDontSee('700');
+        // Alarmen filtert de lijst; het overzicht bovenaan toont de hele periode.
+        ->assertDontSee('28-11-2026 11:00 :', false);
 
     $export = $this->actingAs($admin)->get(route('screens.sense.export', [
         'unit' => $unit,

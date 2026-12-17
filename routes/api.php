@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\V1\PayrollCodeController;
 use App\Http\Controllers\Api\V1\PromoCampaignController;
 use App\Http\Controllers\Api\V1\ReservationController;
 use App\Http\Controllers\Api\V1\ScreenClaimController;
+use App\Http\Controllers\Api\V1\SenseOverviewController;
 use App\Http\Controllers\Api\V1\SenseReadingController;
 use App\Http\Controllers\Api\V1\TaskController;
 use App\Http\Controllers\Api\V1\TeamController;
@@ -198,6 +199,10 @@ Route::prefix('v1')->group(function () {
         Route::get('announcements/{announcement}', [AnnouncementController::class, 'show'])
             ->middleware([CheckTokenAbilities::class.':locations:read'])
             ->name('api.v1.announcements.show');
+        Route::get('sense/points/{sensePoint}/overview', [SenseOverviewController::class, 'show'])
+            ->middleware([CheckTokenAbilities::class.':sense:read'])
+            ->whereNumber('sensePoint')
+            ->name('api.v1.sense.overview');
 
         // Write endpoints (idempotency middleware)
         Route::middleware('idempotency')->group(function () {

@@ -87,6 +87,13 @@ a.wp-pill:hover {
     color: var(--wp-text-muted);
 }
 
+/* Buiten de grens (bv. Sense-metingen). */
+.wp-pill--danger {
+    background-color: var(--wp-danger-soft);
+    border-color: var(--wp-danger-border);
+    color: var(--wp-danger-text);
+}
+
 /* Compacte teller-pil (aantal naast een label of schakelaar). */
 .wp-pill--count {
     justify-content: center;
@@ -9888,6 +9895,264 @@ html.wp-pwa-open-app .wp-pwa-open-screen {
 .wp-sense-reading--alarm {
     font-weight: 700;
     color: var(--wp-danger);
+}
+
+/* Sense — visueel overzicht op Metingen. Emerald als accent; amber = let op, rood = buiten. */
+.wp-sense-overview-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+}
+
+.wp-sense-overview-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+@media (min-width: 75rem) {
+    .wp-sense-overview-row {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+
+.wp-sense-metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.wp-sense-metric-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.wp-sense-metric-card__title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--wp-text);
+}
+
+.wp-sense-metric-card__body {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.wp-sense-metric-card__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--wp-text);
+}
+
+.wp-sense-metric-card__ring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+}
+
+.wp-sense-spark {
+    display: block;
+    width: 100%;
+    height: 2.25rem;
+}
+
+.wp-sense-spark__line,
+.wp-sense-course__line {
+    stroke: var(--wp-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wp-sense-course__line {
+    stroke-width: 2.5;
+}
+
+.wp-sense-overview-head {
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.wp-sense-course__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.wp-sense-course__axis {
+    stroke: var(--wp-border);
+    stroke-width: 1;
+}
+
+.wp-sense-course__tick,
+.wp-sense-course__limit-label {
+    font-size: 11px;
+    fill: var(--wp-text-muted);
+}
+
+.wp-sense-course__limit {
+    stroke: var(--wp-danger);
+    stroke-width: 1.25;
+    stroke-dasharray: 6 5;
+}
+
+.wp-sense-course__limit-label {
+    fill: var(--wp-danger-text);
+}
+
+.wp-sense-course__peak {
+    fill: var(--wp-accent);
+    stroke: var(--wp-surface);
+    stroke-width: 2;
+}
+
+.wp-sense-course__peak-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--wp-text);
+}
+
+.wp-sense-course__labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-left: 8.75%;
+    font-size: 0.75rem;
+    color: var(--wp-text-muted);
+}
+
+.wp-sense-within {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.wp-sense-within__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+}
+
+.wp-sense-within__label {
+    font-size: 0.875rem;
+    color: var(--wp-text-body);
+}
+
+.wp-sense-within__value {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--wp-text);
+}
+
+.wp-sense-bar {
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+}
+
+.wp-sense-bar__track {
+    fill: var(--wp-surface-2);
+}
+
+.wp-sense-bar__fill {
+    fill: var(--wp-accent);
+}
+
+.wp-sense-heatmap {
+    overflow-x: auto;
+}
+
+.wp-sense-heatmap__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 3px;
+    table-layout: fixed;
+    min-width: 32rem;
+}
+
+.wp-sense-heatmap__hour,
+.wp-sense-heatmap__day {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--wp-text-muted);
+    text-align: center;
+}
+
+.wp-sense-heatmap__day {
+    width: 2.25rem;
+    text-align: left;
+}
+
+.wp-sense-heatmap__cell {
+    height: 1.5rem;
+    border-radius: 0.3rem;
+}
+
+.wp-sense-heatmap__swatch {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 0.25rem;
+}
+
+.wp-sense-heatmap__cell--within {
+    background-color: var(--wp-accent-soft);
+    box-shadow: inset 0 0 0 1px var(--wp-accent-border);
+}
+
+.wp-sense-heatmap__cell--warning {
+    background-color: var(--wp-warning);
+}
+
+.wp-sense-heatmap__cell--outside {
+    background-color: var(--wp-danger);
+}
+
+.wp-sense-heatmap__cell--empty {
+    background-color: var(--wp-surface-2);
+}
+
+.wp-sense-legend {
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--wp-text-muted);
+}
+
+.wp-sense-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.wp-sense-deviations {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wp-sense-deviations__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--wp-border);
+}
+
+.wp-sense-deviations__item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
 }
 
 .wp-sense-room {

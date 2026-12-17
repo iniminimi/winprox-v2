@@ -4,13 +4,18 @@ declare(strict_types=1);
 
 namespace App\Livewire\Sense;
 
+use App\Actions\Sense\BuildSenseReadingsOverviewAction;
 use App\Actions\Sense\ListSenseReadingScreensAction;
 use App\Actions\Sense\ListSenseReadingsAction;
 use App\Data\Sense\SenseReadingCatalog;
 use App\Data\Sense\SenseReadingScreenChoice;
+use App\Data\Sense\SenseReadingsOverview;
+use App\Enums\SenseMetric;
 use App\Http\Requests\Sense\ListSenseReadingsRequest;
+use App\Http\Requests\Sense\ShowSenseReadingsOverviewRequest;
 use App\Models\SensePoint;
 use App\Support\Tenancy;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Validation\ValidationException;
@@ -40,6 +45,9 @@ class Readings extends Component
 
     #[Url(as: 'alarms')]
     public bool $alarmsOnly = false;
+
+    #[Url]
+    public string $metric = 'co2';
 
     public string $place = '';
 
@@ -92,7 +100,7 @@ class Readings extends Component
         $this->resetPage();
     }
 
-    public function render(ListSenseReadingScreensAction $screens, ListSenseReadingsAction $list): View
+    public function render(ListSenseReadingScreensAction $screens, ListSenseReadingsAction $list, BuildSenseReadingsOverviewAction $overviews): View
     {
         $catalog = $screens->handle((int) Tenancy::id(), auth()->user()?->accessibleLocationIds());
         $choice = $this->select($catalog, false);
@@ -102,7 +110,10 @@ class Readings extends Component
         ));
 
         $readings = null;
+        $overview = null;
         $periodError = null;
+        $metric = ShowSenseReadingsOverviewRequest::metric($this->metric);
+        $this->metric = $metric->value;
 
         if ($choice !== null) {
             try {
@@ -115,6 +126,7 @@ class Readings extends Component
                     (int) $this->getPage(),
                     $this->alarmsOnly,
                 );
+                $overview = $overviews->handle((int) Tenancy::id(), $choice->sensePointId, $from, $until, $metric);
             } catch (ValidationException $exception) {
                 $periodError = collect($exception->errors())->flatten()->first();
             }
@@ -124,6 +136,10 @@ class Readings extends Component
             'locations' => $catalog->locations,
             'screensHere' => $screensHere,
             'readings' => $readings,
+            'overview' => $overview,
+            'metrics' => array_map(fn (string $value): SenseMetric => SenseMetric::from($value), ShowSenseReadingsOverviewRequest::metricValues()),
+            'weekdays' => $this->weekdayLabels(),
+            'courseLabels' => $overview instanceof SenseReadingsOverview ? $this->courseLabels($overview) : [],
             'periodError' => is_string($periodError) ? $periodError : null,
             'alarmsOnly' => $this->alarmsOnly,
             'backUrl' => $this->backUrl(),
@@ -170,6 +186,42 @@ class Readings extends Component
         }
 
         return $choice;
+    }
+
+    /** @return array<int, string> 1 = maandag */
+    private function weekdayLabels(): array
+    {
+        $monday = CarbonImmutable::parse('2026-12-14')->locale(app()->getLocale());
+        $labels = [];
+        for ($day = 1; $day <= 7; $day++) {
+            $labels[$day] = $monday->addDays($day - 1)->isoFormat('dd');
+        }
+
+        return $labels;
+    }
+
+    /** @return list<string> vijf tijdstippen onder het verloop */
+    private function courseLabels(SenseReadingsOverview $overview): array
+    {
+        $points = $overview->course->points;
+        $count = count($points);
+        if ($count === 0) {
+            return [];
+        }
+
+        $days = (int) $overview->from->startOfDay()->diffInDays($overview->until->startOfDay()) + 1;
+        $format = match (true) {
+            $days <= 1 => 'H:i',
+            $days <= 3 => 'd-m H:i',
+            default => 'd-m',
+        };
+
+        $labels = [];
+        foreach ([0, 1, 2, 3, 4] as $step) {
+            $labels[] = $points[(int) round($step * ($count - 1) / 4)]['at']->format($format);
+        }
+
+        return array_values(array_unique($labels));
     }
 
     private function backUrl(): ?string

@@ -717,6 +717,10 @@
                             "Timbratura ingresso/uscita, turni (la timbratura API non associa un telefono); svincolare dispositivo; timbratura manuale (POST /api/v1/time/manual-clock-in, origine admin, non collega un telefono); applica pausa minima (POST /api/v1/time/work-shifts/{id}/apply-required-break); i team espongono required_break_minutes; visite GPS POST /api/v1/time/work-visits/start (unit_id o location_id) e .../end (time:write); webhook time.visit.started / time.visit.ended. La pianificazione (GET/PUT /api/v1/time/schedule e shift-types) risponde 403 se i turni sono spenti; la timbratura resta. Un tipo di lavoro può inviare fasce flessibili; non cambiano la timbratura. Gli shift-types hanno all_locations e location_ids (filtro ?location_id=); lo stesso codice può avere orari diversi per sede Codici paga: GET/POST /api/v1/time/payroll-codes, PATCH …/{id}, POST …/{id}/active, PUT …/required-from e POST /api/v1/time/schedule/payroll-codes (codice sui giorni del turno, anche dopo); webhook time.payroll_code.saved e time.schedule.payroll_codes_set. La modifica degli shift-types (PATCH /api/v1/time/shift-types/{id}) accetta apply_to_planned_from (data, oggi o successiva): i nuovi orari, la pausa e le fasce flessibili passano a tutti i turni pianificati di quel tipo da quella data (passato intatto, bozza, punto di ripristino prima); webhook time.shift_type.hours_applied."
                         ],
                         [
+                            "Sense",
+                            "Ottenere la panoramica climatica di uno schermo: ultimi valori, tempo entro i limiti, andamento, mappa di calore e scostamenti (GET /api/v1/sense/points/{id}/overview, sense:read)."
+                        ],
+                        [
                             "ESG",
                             "Registrare misurazioni"
                         ],
