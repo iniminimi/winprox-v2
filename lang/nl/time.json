@@ -55,7 +55,9 @@
         "until_today": {
             "open": "Hoe komt dit saldo tot stand?",
             "title": ":name — saldo tot en met vandaag",
-            "help": "Het beginsaldo, dan per voorbije maand van dit jaar en per dag van deze maand: gewerkt (geklokt), gepland (gepubliceerd rooster) en recup, tot en met vandaag. Recup na vandaag staat eronder ter info: die zit wel in Totaal, niet in Vandaag.",
+            "help": "Dit overzicht toont hoe je urensaldo is opgebouwd vanaf het ingestelde ijkpunt. Je ziet je gewerkte en geplande uren en de opgenomen recup.",
+            "help_period": "Voor de voorbije maanden krijg je een maandoverzicht. Voor deze maand zie je de gegevens per dag, tot en met vandaag.",
+            "help_future": "Geplande recup na vandaag wordt apart vermeld en is al verrekend in het totaalsaldo.",
             "period": "Maand of dag",
             "start": "Saldo bij de start van :year",
             "future": "Nog te komen recup",

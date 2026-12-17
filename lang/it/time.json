@@ -55,7 +55,9 @@
         "until_today": {
             "open": "Come si ottiene questo saldo?",
             "title": ":name — saldo fino a oggi incluso",
-            "help": "Il saldo iniziale, poi ogni mese passato di quest'anno e ogni giorno di questo mese: lavorato (timbrato), pianificato (turni pubblicati) e recupero, fino a oggi incluso. Il recupero dopo oggi è indicato sotto a titolo informativo: è nel Totale, non in Oggi.",
+            "help": "Questa panoramica mostra come si è formato il vostro saldo ore dal punto di riferimento impostato. Vedete le ore lavorate e pianificate e il recupero goduto.",
+            "help_period": "Per i mesi passati ottenete una panoramica mensile. Per questo mese vedete i dati per giorno, fino a oggi incluso.",
+            "help_future": "Il recupero pianificato dopo oggi è indicato a parte ed è già detratto nel saldo totale.",
             "period": "Mese o giorno",
             "start": "Saldo all'inizio del :year",
             "future": "Recupero ancora da venire",

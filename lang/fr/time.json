@@ -55,7 +55,9 @@
         "until_today": {
             "open": "Comment ce solde est-il obtenu ?",
             "title": ":name — solde jusqu'à aujourd'hui inclus",
-            "help": "Le solde de départ, puis chaque mois passé de cette année et chaque jour de ce mois : travaillé (pointé), planifié (planning publié) et récup, jusqu'à aujourd'hui inclus. La récup après aujourd'hui figure en dessous pour information : elle est dans Total, pas dans Aujourd'hui.",
+            "help": "Cet aperçu montre comment votre solde d'heures s'est constitué depuis le point de référence défini. Vous voyez vos heures travaillées et planifiées et la récup prise.",
+            "help_period": "Pour les mois passés, vous obtenez un aperçu par mois. Pour ce mois-ci, vous voyez les données par jour, jusqu'à aujourd'hui inclus.",
+            "help_future": "La récup planifiée après aujourd'hui est indiquée à part et est déjà déduite du solde total.",
             "period": "Mois ou jour",
             "start": "Solde au début de :year",
             "future": "Récup encore à venir",

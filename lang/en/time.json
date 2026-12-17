@@ -55,7 +55,9 @@
         "until_today": {
             "open": "How is this balance made up?",
             "title": ":name — balance up to and including today",
-            "help": "The opening balance, then each past month of this year and each day of this month: worked (clocked), planned (published roster) and time off in lieu, up to and including today. Time off in lieu after today is shown below for information: it is in Total, not in Today.",
+            "help": "This overview shows how your hours balance has built up since the set checkpoint. You see your worked and planned hours and the time off in lieu taken.",
+            "help_period": "For past months you get a monthly overview. For this month you see the figures per day, up to and including today.",
+            "help_future": "Planned time off in lieu after today is listed separately and is already deducted in the total balance.",
             "period": "Month or day",
             "start": "Balance at the start of :year",
             "future": "Time off in lieu still to come",

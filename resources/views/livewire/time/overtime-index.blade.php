@@ -172,6 +172,8 @@
                     <x-wp-modal-close wire:click="closeToday" />
                 </div>
                 <p class="wp-muted">{{ __('time.overtime.until_today.help') }}</p>
+                <p class="wp-muted">{{ __('time.overtime.until_today.help_period') }}</p>
+                <p class="wp-muted">{{ __('time.overtime.until_today.help_future') }}</p>
 
                 <div class="wp-overtime-table-wrap">
                     <table class="wp-overtime-table">

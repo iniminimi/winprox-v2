@@ -55,7 +55,9 @@
         "until_today": {
             "open": "¿Cómo se obtiene este saldo?",
             "title": ":name — saldo hasta hoy incluido",
-            "help": "El saldo inicial, luego cada mes pasado de este año y cada día de este mes: trabajado (fichado), planificado (cuadrante publicado) y compensación, hasta hoy incluido. La compensación después de hoy aparece debajo a título informativo: está en Total, no en Hoy.",
+            "help": "Este resumen muestra cómo se ha formado su saldo de horas desde el punto de control fijado. Ve sus horas trabajadas y planificadas y la compensación disfrutada.",
+            "help_period": "Para los meses pasados obtiene un resumen mensual. Para este mes ve los datos por día, hasta hoy incluido.",
+            "help_future": "La compensación planificada después de hoy se indica por separado y ya está descontada en el saldo total.",
             "period": "Mes o día",
             "start": "Saldo al comienzo de :year",
             "future": "Compensación por venir",

@@ -55,7 +55,9 @@
         "until_today": {
             "open": "Wie kommt dieses Saldo zustande?",
             "title": ":name — Saldo bis einschließlich heute",
-            "help": "Das Anfangssaldo, dann jeder vergangene Monat dieses Jahres und jeder Tag dieses Monats: gearbeitet (gestempelt), geplant (veröffentlichter Dienstplan) und Ausgleich, bis einschließlich heute. Ausgleich nach heute steht zur Information darunter: er ist in der Summe enthalten, nicht in Heute.",
+            "help": "Diese Übersicht zeigt, wie sich Ihr Stundensaldo seit dem festgelegten Stichtag aufgebaut hat. Sie sehen Ihre gearbeiteten und geplanten Stunden und den genommenen Ausgleich.",
+            "help_period": "Für die vergangenen Monate erhalten Sie eine Monatsübersicht. Für diesen Monat sehen Sie die Angaben pro Tag, bis einschließlich heute.",
+            "help_future": "Geplanter Ausgleich nach heute wird gesondert aufgeführt und ist in der Summe bereits verrechnet.",
             "period": "Monat oder Tag",
             "start": "Saldo zu Beginn von :year",
             "future": "Noch offener Ausgleich",
