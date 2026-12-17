@@ -138,8 +138,8 @@
             <div class="wp-card wp-card-pad wp-stack-tight">
                 <div class="wp-sense-overview-head">
                     <div class="wp-stack-tight wp-grow">
-                        <h2 class="wp-subhead">{{ __('sense.overview.heatmap.title') }}</h2>
-                        <p class="wp-muted">{{ __('sense.overview.heatmap.hint', ['metric' => __($overview->heatmap->metric->labelKey())]) }}</p>
+                        <h2 class="wp-subhead">{{ __('sense.overview.heatmap.title', ['metric' => __($overview->heatmap->metric->labelKey())]) }}</h2>
+                        <p class="wp-muted">{{ __('sense.overview.heatmap.hint') }}</p>
                     </div>
                     <div class="wp-sense-legend">
                         @foreach (\App\Enums\SenseLimitStatus::scaleFor($overview->heatmap->metric) as $legend)

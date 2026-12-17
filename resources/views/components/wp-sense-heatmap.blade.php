@@ -29,6 +29,7 @@
                         >
                             @if ($cellLabel)
                                 <span class="sr-only">{{ $cellLabel }}</span>
+                                <span class="wp-sense-heatmap__value wp-tabular" aria-hidden="true">{{ \App\Support\Sense\SenseNumber::format($cell['value'], $heatmap->metric->isCeiling() ? 0 : 1) }}</span>
                             @endif
                         </td>
                     @endforeach

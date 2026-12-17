@@ -94,8 +94,8 @@
             "hint": "Anteil der Messungen in diesem Zeitraum, die innerhalb der Grenzen des Raums blieben."
         },
         "heatmap": {
-            "title": "Heatmap",
-            "hint": ":metric, Durchschnitt pro Wochentag und Stunde.",
+            "title": ":metric – Heatmap",
+            "hint": "Durchschnitt pro Wochentag und Stunde.",
             "day": "Tag"
         },
         "deviations": {

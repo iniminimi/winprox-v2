@@ -94,8 +94,8 @@
             "hint": "Part des mesures de cette période restées dans les limites du local."
         },
         "heatmap": {
-            "title": "Carte de chaleur",
-            "hint": ":metric, moyenne par jour de la semaine et par heure.",
+            "title": ":metric – carte de chaleur",
+            "hint": "Moyenne par jour de la semaine et par heure.",
             "day": "Jour"
         },
         "deviations": {

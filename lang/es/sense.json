@@ -94,8 +94,8 @@
             "hint": "Parte de las mediciones de este periodo que se mantuvo dentro de los límites del local."
         },
         "heatmap": {
-            "title": "Mapa de calor",
-            "hint": ":metric, media por día de la semana y hora.",
+            "title": ":metric – mapa de calor",
+            "hint": "Media por día de la semana y hora.",
             "day": "Día"
         },
         "deviations": {

@@ -111,11 +111,12 @@ it('vat de metingen van een dag samen per meetwaarde', function () {
         ->and($overview->course->peakValue)->toBe(1100.0)
         ->and($overview->course->peakAt->format('H:i'))->toBe('10:15');
 
-    // 9 december 2026 is een woensdag (3), uur 10: gemiddelde 850 = vanaf 90 % van 900 = let op.
+    // De warmtekaart toont altijd de temperatuur. 9 december 2026 is een woensdag (3), uur 10: 22 °C = normaal.
     $wednesday = collect($overview->heatmap->rows)->firstWhere('weekday', 3);
     $cell = collect($wednesday['cells'])->firstWhere('hour', 10);
-    expect($cell['value'])->toBe(850.0)
-        ->and($cell['status'])->toBe(SenseLimitStatus::Warning);
+    expect($overview->heatmap->metric)->toBe(SenseMetric::Temperature)
+        ->and($cell['value'])->toBe(22.0)
+        ->and($cell['status'])->toBe(SenseLimitStatus::Within);
 
     expect($overview->deviations)->toHaveCount(1);
     $deviation = $overview->deviations[0];
@@ -221,7 +222,6 @@ it('toont het overzicht op de pagina Metingen', function () {
         ->get(route('screens.sense', ['unit' => $unit, 'from' => '2026-12-09', 'until' => '2026-12-09']))
         ->assertOk()
         ->assertSee('Tijd binnen de limieten')
-        ->assertSee('Warmtekaart')
         ->assertSee('Recente afwijkingen')
         ->assertSee('CO₂ – verloop doorheen de dag')
         ->assertSee('Grens (900 ppm)')
@@ -232,7 +232,8 @@ it('toont het overzicht op de pagina Metingen', function () {
         ->assertSee('Alle metingen')
         ->assertSee('wp-sense-course__limit', false)
         ->assertSee('wp-sense-course__card', false)
-        ->assertSee('wp-sense-level--hot', false);
+        ->assertSee('Temperatuur – warmtekaart')
+        ->assertSee('wp-sense-level--ok', false);
 });
 
 it('kleurt te koud blauw en te warm rood, te droog oranje en te vochtig blauw', function () {

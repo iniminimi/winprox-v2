@@ -10199,8 +10199,15 @@ html.wp-pwa-open-app .wp-pwa-open-screen {
 }
 
 .wp-sense-heatmap__cell {
-    height: 1.5rem;
+    height: 1.75rem;
     border-radius: 0.3rem;
+    text-align: center;
+}
+
+.wp-sense-heatmap__value {
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--wp-text);
 }
 
 .wp-sense-heatmap__swatch {

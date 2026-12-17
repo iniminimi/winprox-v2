@@ -1942,7 +1942,7 @@
                 },
                 {
                     "label": "Panoramica",
-                    "text": "In alto vede, per ogni misura, l'ultimo valore, gli estremi, le ultime 24 ore e per quanto tempo è rimasta entro i limiti. Sotto, l'andamento nella giornata con il limite, una mappa di calore per giorno e ora e gli scostamenti recenti. Verde è normale. Ambra e rosso: troppo alto o troppo caldo. Blu: troppo freddo o troppo umido. Arancione: troppo secco. Il VOC conta come scostamento solo dopo mezz'ora sopra il limite. La panoramica usa i limiti attuali."
+                    "text": "In alto vede, per ogni misura, l'ultimo valore, gli estremi, le ultime 24 ore e per quanto tempo è rimasta entro i limiti. Sotto, l'andamento nella giornata con il limite, una mappa di calore della temperatura per giorno e ora e gli scostamenti recenti. Verde è normale. Ambra e rosso: troppo alto o troppo caldo. Blu: troppo freddo o troppo umido. Arancione: troppo secco. Il VOC conta come scostamento solo dopo mezz'ora sopra il limite. La panoramica usa i limiti attuali."
                 },
                 {
                     "label": "Scarica",

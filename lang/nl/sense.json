@@ -94,8 +94,8 @@
             "hint": "Deel van de metingen in deze periode dat binnen de grenzen van het lokaal bleef."
         },
         "heatmap": {
-            "title": "Warmtekaart",
-            "hint": ":metric, gemiddelde per weekdag en uur.",
+            "title": ":metric – warmtekaart",
+            "hint": "Gemiddelde per weekdag en uur.",
             "day": "Dag"
         },
         "deviations": {

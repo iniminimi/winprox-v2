@@ -1942,7 +1942,7 @@
                 },
                 {
                     "label": "Overzicht",
-                    "text": "Bovenaan ziet u per meetwaarde de laatste waarde, de uitersten, het verloop van de laatste 24 uur en hoeveel van de tijd ze binnen de grenzen bleef. Daaronder het verloop doorheen de dag met de grens, een warmtekaart per weekdag en uur, en de recente afwijkingen. Groen is normaal. Amber en rood: te hoog of te warm. Blauw: te koud of te vochtig. Oranje: te droog. VOC telt pas als afwijking na een half uur boven de grens. Het overzicht rekent met de grenzen van nu."
+                    "text": "Bovenaan ziet u per meetwaarde de laatste waarde, de uitersten, het verloop van de laatste 24 uur en hoeveel van de tijd ze binnen de grenzen bleef. Daaronder het verloop doorheen de dag met de grens, een warmtekaart van de temperatuur per weekdag en uur, en de recente afwijkingen. Groen is normaal. Amber en rood: te hoog of te warm. Blauw: te koud of te vochtig. Oranje: te droog. VOC telt pas als afwijking na een half uur boven de grens. Het overzicht rekent met de grenzen van nu."
                 },
                 {
                     "label": "Download",

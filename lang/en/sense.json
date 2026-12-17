@@ -94,8 +94,8 @@
             "hint": "Share of the readings in this period that stayed within the room's limits."
         },
         "heatmap": {
-            "title": "Heat map",
-            "hint": ":metric, average per weekday and hour.",
+            "title": ":metric – heat map",
+            "hint": "Average per weekday and hour.",
             "day": "Day"
         },
         "deviations": {

@@ -1946,7 +1946,7 @@
                 },
                 {
                     "label": "Aperçu",
-                    "text": "En haut, vous voyez pour chaque mesure la dernière valeur, les extrêmes, les dernières 24 heures et la part du temps passée dans les limites. En dessous : l'évolution sur la journée avec la limite, une carte de chaleur par jour et par heure, et les écarts récents. Vert est normal. Ambre et rouge : trop élevé ou trop chaud. Bleu : trop froid ou trop humide. Orange : trop sec. Le COV ne compte comme écart qu'après une demi-heure au-dessus de la limite. L'aperçu utilise les limites actuelles."
+                    "text": "En haut, vous voyez pour chaque mesure la dernière valeur, les extrêmes, les dernières 24 heures et la part du temps passée dans les limites. En dessous : l'évolution sur la journée avec la limite, une carte de chaleur de la température par jour et par heure, et les écarts récents. Vert est normal. Ambre et rouge : trop élevé ou trop chaud. Bleu : trop froid ou trop humide. Orange : trop sec. Le COV ne compte comme écart qu'après une demi-heure au-dessus de la limite. L'aperçu utilise les limites actuelles."
                 },
                 {
                     "label": "Télécharger",

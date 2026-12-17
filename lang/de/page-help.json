@@ -1942,7 +1942,7 @@
                 },
                 {
                     "label": "Übersicht",
-                    "text": "Oben sehen Sie pro Messwert den letzten Wert, die Extremwerte, die letzten 24 Stunden und wie viel der Zeit er innerhalb der Grenzen blieb. Darunter den Verlauf über den Tag mit der Grenze, eine Heatmap pro Wochentag und Stunde und die letzten Abweichungen. Grün ist normal. Bernstein und Rot: zu hoch oder zu warm. Blau: zu kalt oder zu feucht. Orange: zu trocken. VOC zählt erst nach einer halben Stunde über der Grenze als Abweichung. Die Übersicht rechnet mit den aktuellen Grenzen."
+                    "text": "Oben sehen Sie pro Messwert den letzten Wert, die Extremwerte, die letzten 24 Stunden und wie viel der Zeit er innerhalb der Grenzen blieb. Darunter den Verlauf über den Tag mit der Grenze, eine Temperatur-Heatmap pro Wochentag und Stunde und die letzten Abweichungen. Grün ist normal. Bernstein und Rot: zu hoch oder zu warm. Blau: zu kalt oder zu feucht. Orange: zu trocken. VOC zählt erst nach einer halben Stunde über der Grenze als Abweichung. Die Übersicht rechnet mit den aktuellen Grenzen."
                 },
                 {
                     "label": "Download",

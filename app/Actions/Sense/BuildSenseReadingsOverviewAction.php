@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 /**
  * Visueel overzicht van één Sense-scherm: kaarten per meetwaarde (laatste 24 uur), verloop doorheen de dag met grens,
- * tijd binnen de grenzen, warmtekaart (weekdag × uur) en recente afwijkingen.
+ * tijd binnen de grenzen, warmtekaart van de temperatuur (weekdag × uur) en recente afwijkingen.
  * Alles wordt in SQL samengevat; alleen de metingen buiten de grens worden overlopen.
  * De grenzen zijn die van nu (na een seizoenswissel rekent het overzicht met de nieuwe).
  */
@@ -102,7 +102,8 @@ class BuildSenseReadingsOverviewAction
             readings: $total,
             metrics: $summaries,
             course: $course,
-            heatmap: $this->heatmap($tenantId, $point, $from, $until, $metric),
+            // De warmtekaart toont altijd de temperatuur; de meetwaardekeuze geldt voor het verloop.
+            heatmap: $this->heatmap($tenantId, $point, $from, $until, SenseMetric::Temperature),
             deviations: array_slice($allDeviations, 0, max(1, (int) config('sense.overview.deviations', 5))),
         );
     }
