@@ -96,7 +96,7 @@
 
     @if ($showCheckListModal)
         <x-wp-modal closeMethod="closeCheckListModal">
-            <form wire:submit="saveCheckList" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="saveCheckList" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-section-title">
                         {{ $editingCheckListId ? __('unit_checks.lists.edit_title') : __('unit_checks.lists.create_title') }}

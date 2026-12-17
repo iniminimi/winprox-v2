@@ -95,7 +95,7 @@
 
     @if ($showCorrectionModal)
         <x-wp-modal closeMethod="closeCorrection" aria-labelledby="shift-correction-title">
-            <form wire:submit="saveCorrection" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="saveCorrection" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="shift-correction-title" class="wp-h2">{{ __('time.corrections.title') }}</h2>
                     <x-wp-modal-close wire:click="closeCorrection" />

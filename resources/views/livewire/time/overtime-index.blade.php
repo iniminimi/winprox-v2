@@ -258,7 +258,7 @@
 
     @if ($beginRow && $beginRow['checkpoint'])
         <x-wp-modal closeMethod="closeBegin">
-            <form wire:submit.prevent="saveBegin" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit.prevent="saveBegin" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-h2">{{ __('time.overtime.begin.title', ['name' => $beginRow['name']]) }}</h2>
                     <x-wp-modal-close wire:click="closeBegin" />

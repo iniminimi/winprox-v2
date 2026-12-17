@@ -155,7 +155,7 @@
 
     @if ($deciding instanceof \App\Models\AbsenceRequest)
         <x-wp-modal closeMethod="closeDecide">
-            <form wire:submit.prevent class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit.prevent class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-h2">{{ __('time.absence.decide_title') }}</h2>
                     <x-wp-modal-close wire:click="closeDecide" />

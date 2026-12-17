@@ -83,7 +83,7 @@
 
     @if ($showCreateModal)
         <x-wp-modal closeMethod="closeCreateModal" aria-labelledby="team-announcement-create-title">
-            <form wire:submit="createAnnouncement" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="createAnnouncement" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="team-announcement-create-title" class="wp-section-title">{{ __('team.library.add_announcement') }}</h2>
                     <x-wp-modal-close wire:click="closeCreateModal" />
@@ -113,7 +113,7 @@
 
     @if ($showEditModal)
         <x-wp-modal closeMethod="closeEditModal" aria-labelledby="team-announcement-edit-title">
-            <form wire:submit="updateAnnouncement" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="updateAnnouncement" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="team-announcement-edit-title" class="wp-section-title">{{ __('common.button.edit') }}</h2>
                     <x-wp-modal-close wire:click="closeEditModal" />

@@ -1,6 +1,6 @@
 @if ($rows !== null)
     <x-wp-modal closeMethod="closeOpens" aria-labelledby="team-library-opens-title">
-        <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+        <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
             <div class="wp-modal-head">
                 <h2 id="team-library-opens-title" class="wp-section-title">{{ __('team.library.opens_title') }}</h2>
                 <x-wp-modal-close wire:click="closeOpens" />

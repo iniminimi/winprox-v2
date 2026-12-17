@@ -1,6 +1,6 @@
 @if ($showForceCloseModal)
     <x-wp-modal closeMethod="closeForceClose" aria-labelledby="force-close-title">
-        <form wire:submit="confirmForceClose" class="wp-card wp-card-pad wp-stack wp-modal-card">
+        <form wire:submit="confirmForceClose" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
             <div class="wp-modal-head">
                 <h2 id="force-close-title" class="wp-h2">{{ __('time.force_close.title') }}</h2>
                 <x-wp-modal-close wire:click="closeForceClose" />

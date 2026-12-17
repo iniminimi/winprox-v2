@@ -52,7 +52,7 @@
 
     @if ($showModal)
         <x-wp-modal closeMethod="closeModal">
-            <form wire:submit="save" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="save" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-h2">{{ $editingId ? __('time.payroll_codes.edit') : __('time.payroll_codes.add') }}</h2>
                     <x-wp-modal-close wire:click="closeModal" />

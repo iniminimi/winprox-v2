@@ -32,7 +32,7 @@
 
     @if ($contacts !== null)
         <x-wp-modal closeMethod="closeContacts" aria-labelledby="messages-contacts-title">
-            <div class="wp-card wp-modal-card">
+            <div class="wp-card wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head wp-modal-head--bordered">
                     <h2 id="messages-contacts-title" class="wp-section-title">{{ __('portal.messages.contacts_title') }}</h2>
                     <x-wp-modal-close wire:click="closeContacts" />

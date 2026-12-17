@@ -523,7 +523,7 @@
             $correctionIsAbsence = in_array((int) ($correctionBlock['shift_type_id'] ?? 0), $correctionAbsenceTypeIds, true);
         @endphp
         <x-wp-modal closeMethod="closeCorrection" aria-labelledby="roster-correction-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="roster-correction-title" class="wp-section-title">
                         {{ __('time.schedule.correction.title', [
@@ -725,7 +725,7 @@
 
     @if ($showReplacementModal)
         <x-wp-modal closeMethod="closeReplacement" aria-labelledby="roster-replacement-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="roster-replacement-title" class="wp-section-title">
                         {{ __('time.schedule.replacement.title', [
@@ -915,7 +915,7 @@
 
     @if ($showStaffingModal)
         <x-wp-modal closeMethod="closeStaffingModal" aria-labelledby="roster-staffing-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="roster-staffing-title" class="wp-section-title">
                         {{ __('time.schedule.fill.title', ['date' => \Carbon\Carbon::parse($staffingDate)->translatedFormat('l j F')]) }}
@@ -997,7 +997,7 @@
 
     @if ($showCopyModal)
         <x-wp-modal closeMethod="closeCopyModal" aria-labelledby="roster-copy-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="roster-copy-title" class="wp-section-title">{{ __('time.schedule.copy.title') }}</h2>
                     <x-wp-modal-close wire:click="closeCopyModal" />

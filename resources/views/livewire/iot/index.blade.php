@@ -187,7 +187,7 @@
 
     @if ($showGatewayModal)
         <x-wp-modal closeMethod="closeGatewayModal">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-section-title">
                         {{ $editingGatewayId ? __('iot.gateways.edit_title') : __('iot.gateways.create_title') }}
@@ -222,7 +222,7 @@
 
     @if ($showSensorModal)
         <x-wp-modal closeMethod="closeSensorModal">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-section-title">
                         {{ $editingSensorId ? __('iot.sensors.edit_title') : __('iot.sensors.create_title') }}
@@ -279,7 +279,7 @@
 
     @if ($showRuleModal)
         <x-wp-modal closeMethod="closeRuleModal">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-section-title">
                         {{ $editingRuleId ? __('iot.rules.edit_title') : __('iot.rules.create_title') }}

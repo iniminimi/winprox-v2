@@ -60,7 +60,7 @@
 
     @if ($showCreateModal)
         <x-wp-modal closeMethod="closeCreateModal" aria-labelledby="document-create-title">
-            <form wire:submit="createDocument" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="createDocument" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="document-create-title" class="wp-section-title">{{ __('locations.documents.add') }}</h2>
                     <x-wp-modal-close wire:click="closeCreateModal" />
@@ -117,7 +117,7 @@
 
     @if ($showEditModal)
         <x-wp-modal closeMethod="closeEditModal" aria-labelledby="document-edit-title">
-            <form wire:submit="updateDocument" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="updateDocument" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="document-edit-title" class="wp-section-title">{{ __('locations.documents.edit') }}</h2>
                     <x-wp-modal-close wire:click="closeEditModal" />

@@ -143,7 +143,7 @@
             </div>
         </form>
     @else
-        <form wire:submit="saveCreateStepTwo" class="wp-card wp-card-pad wp-stack wp-modal-card">
+        <form wire:submit="saveCreateStepTwo" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
             <div class="wp-modal-head">
                 <div class="wp-stack-tight">
                     <h2 id="issue-create-title" class="wp-section-title">{{ __('issues.create.title') }}</h2>

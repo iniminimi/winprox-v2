@@ -41,7 +41,7 @@
 
     @if ($openPhoto)
         <x-wp-modal closeMethod="closePhoto" aria-labelledby="camera-image-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="camera-image-title" class="wp-h2">{{ $openPhoto->created_at?->timezone(config('app.timezone'))->format('d/m/Y H:i') }}</h2>
                     <x-wp-modal-close wire:click="closePhoto" />

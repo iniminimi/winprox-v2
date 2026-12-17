@@ -783,7 +783,7 @@
     {{-- Modal: worker CSV / Excel import ------------------------------------}}
     @if ($showWorkerImportModal)
         <x-wp-modal closeMethod="closeWorkerImportModal">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-section-title">{{ __('team.workers.import_title') }}</h2>
                     <x-wp-modal-close wire:click="closeWorkerImportModal" />

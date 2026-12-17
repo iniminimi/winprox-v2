@@ -220,7 +220,7 @@
 
     @if ($showModal)
         <x-wp-modal closeMethod="closeModal" aria-labelledby="customer-modal-title">
-            <form wire:submit="saveCustomer" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="saveCustomer" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="customer-modal-title" class="wp-h2">
                         {{ $editingCustomerId ? __('customers.edit_title') : __('customers.create_title') }}

@@ -303,7 +303,7 @@
                 x-data
                 x-init="queueMicrotask(() => window.wpRefreshAllPhotoUploadAreas?.())"
                 x-on:submit.prevent="(async () => { await window.wpAwaitPhotoUploads?.($el); await $wire.saveUnit(); })()"
-                class="wp-card wp-card-pad wp-stack wp-modal-card"
+                class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide"
             >
                 <div class="wp-modal-head">
                     <h2 class="wp-section-title">{{ $editingUnitId ? __('locations.units.edit_title') : __('locations.units.create_title') }}</h2>
@@ -644,7 +644,7 @@
     @if ($showBulkModal)
         <x-wp-modal closeMethod="closeBulkModal">
             <form
-                class="wp-card wp-card-pad wp-stack wp-modal-card"
+                class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide"
                 x-data
                 @submit.prevent="$dispatch('wp-bulk-submit')"
             >
@@ -958,7 +958,7 @@
 
     @if ($showQrPackModal)
         <x-wp-modal closeMethod="closeQrPackModal" aria-labelledby="qr-pack-modal-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="qr-pack-modal-title" class="wp-section-title">{{ __('locations.qr_pack.modal_title') }}</h2>
                     <x-wp-modal-close wire:click="closeQrPackModal" />
@@ -1053,7 +1053,7 @@
 
     @if ($showUnitQrPackModal && $unitQrPackUnit)
         <x-wp-modal closeMethod="closeUnitQrPackModal" aria-labelledby="unit-qr-pack-modal-title">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="unit-qr-pack-modal-title" class="wp-section-title">{{ __('locations.unit_qr_pack.modal_title') }}</h2>
                     <x-wp-modal-close wire:click="closeUnitQrPackModal" />

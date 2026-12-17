@@ -147,7 +147,7 @@
 
     @if ($showModal)
         <x-wp-modal closeMethod="closeModal" aria-labelledby="clock-point-modal-title">
-            <form wire:submit="save" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="save" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 id="clock-point-modal-title" class="wp-h2">
                         {{ $editingClockPointId ? __('time.clock_points.edit_title') : __('time.clock_points.create_title') }}

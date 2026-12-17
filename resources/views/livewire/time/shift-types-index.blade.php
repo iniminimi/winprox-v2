@@ -102,7 +102,7 @@
 
     @if ($showModal && ! $showOrgConfirm)
         <x-wp-modal closeMethod="closeModal">
-            <form wire:submit="save" class="wp-card wp-card-pad wp-stack wp-modal-card">
+            <form wire:submit="save" class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
                 <div class="wp-modal-head">
                     <h2 class="wp-h2">{{ $editingTypeId ? __('time.schedule.types.edit') : __('time.schedule.types.add') }}</h2>
                     <x-wp-modal-close wire:click="closeModal" />
@@ -277,7 +277,7 @@
 
     @if ($showOrgConfirm)
         <x-wp-modal closeMethod="dismissOrgConfirm">
-            <div class="wp-card wp-card-pad wp-stack wp-modal-card" role="alertdialog" aria-labelledby="shift-type-org-confirm-title">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide" role="alertdialog" aria-labelledby="shift-type-org-confirm-title">
                 <div class="wp-modal-head">
                     <h2 id="shift-type-org-confirm-title" class="wp-section-title">
                         {{ $showLocations && $typeKind === \App\Enums\ShiftTypeKind::Work->value && ! $typeAllLocations ? __('time.schedule.types.locations_confirm_title') : __('time.schedule.types.org_confirm_title') }}
