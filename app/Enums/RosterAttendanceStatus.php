@@ -21,4 +21,16 @@ enum RosterAttendanceStatus: string
             || $this === self::Gap
             || $this === self::Draft;
     }
+
+    /**
+     * Foutief inprikmoment (gekleurd bolletje in het uurrooster). Ok en
+     * concept (niet vergeleken) tellen niet als fout.
+     */
+    public function isFault(): bool
+    {
+        return $this === self::Missing
+            || $this === self::Deviation
+            || $this === self::Unplanned
+            || $this === self::Gap;
+    }
 }

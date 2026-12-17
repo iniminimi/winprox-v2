@@ -169,6 +169,12 @@
                             rel="noopener noreferrer"
                             class="btn btn--ghost btn--sm"
                         >{{ __('common.button.print') }}</a>
+                        <label class="wp-switch" for="schedule-faults" title="{{ __('time.schedule.faults_toggle_hint') }}">
+                            <input id="schedule-faults" type="checkbox" wire:model.live="showFaults">
+                            <span class="wp-switch__track" aria-hidden="true"></span>
+                            <span>{{ __('time.schedule.faults_toggle') }}</span>
+                            <span @class(['wp-pill', 'wp-pill--count', 'wp-pill--progress' => $faultCount > 0, 'wp-pill--closed' => $faultCount === 0])>{{ $faultCount }}</span>
+                        </label>
                     </div>
                 </div>
             </div>

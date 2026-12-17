@@ -2,6 +2,7 @@
 
 namespace App\Data\Time;
 
+use App\Enums\RosterAttendanceStatus;
 use App\Enums\ShiftTypeColor;
 
 final class RosterWeekSnapshot
@@ -51,6 +52,38 @@ final class RosterWeekSnapshot
         public array $pendingAbsenceMessages = [],
         public array $replacedAbsenceOrigins = [],
     ) {}
+
+    /**
+     * Aantal worker×dag-cellen met een foutief inprikmoment in deze weergave.
+     */
+    public function attendanceFaultCount(): int
+    {
+        return count(array_filter(
+            $this->attendance,
+            fn (mixed $entry) => self::isAttendanceFault($entry),
+        ));
+    }
+
+    /**
+     * Zelfde snapshot zonder foutieve inprikmomenten (ok en concept blijven).
+     */
+    public function withoutAttendanceFaults(): self
+    {
+        $copy = clone $this;
+        $copy->attendance = array_filter(
+            $this->attendance,
+            fn (mixed $entry) => ! self::isAttendanceFault($entry),
+        );
+
+        return $copy;
+    }
+
+    private static function isAttendanceFault(mixed $entry): bool
+    {
+        $status = is_array($entry) ? ($entry['status'] ?? '') : $entry;
+
+        return RosterAttendanceStatus::tryFrom((string) $status)?->isFault() ?? false;
+    }
 
     /**
      * @return array<string, mixed>

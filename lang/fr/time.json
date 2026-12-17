@@ -1129,6 +1129,8 @@
         "week_numbered": "Semaine (:number)",
         "weekends": "Week-ends",
         "stats_toggle": "Statistiques",
+        "faults_toggle": "Anomalies",
+        "faults_toggle_hint": "Afficher ou masquer les points de couleur des pointages incorrects. Le nombre compte tous les pointages incorrects de cet affichage.",
         "legend_units": "Groupes",
         "legend_button": "Légende",
         "legend_title": "Légende du planning",

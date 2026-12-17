@@ -1129,6 +1129,8 @@
         "week_numbered": "Week (:number)",
         "weekends": "Weekends",
         "stats_toggle": "Statistics",
+        "faults_toggle": "Errors",
+        "faults_toggle_hint": "Show or hide the coloured dots for incorrect clock-ins. The number counts all incorrect clock-ins in this view.",
         "legend_units": "Groups",
         "legend_button": "Legend",
         "legend_title": "Roster legend",

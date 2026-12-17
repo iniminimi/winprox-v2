@@ -1129,6 +1129,8 @@
         "week_numbered": "Woche (:number)",
         "weekends": "Wochenenden",
         "stats_toggle": "Statistiken",
+        "faults_toggle": "Fehlermeldungen",
+        "faults_toggle_hint": "Farbige Punkte für fehlerhafte Stempelungen ein- oder ausblenden. Die Zahl zählt alle fehlerhaften Stempelungen in dieser Ansicht.",
         "legend_units": "Gruppen",
         "legend_button": "Legende",
         "legend_title": "Dienstplan-Legende",

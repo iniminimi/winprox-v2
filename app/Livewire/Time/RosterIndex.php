@@ -84,6 +84,10 @@ class RosterIndex extends Component
 
     private const STATS_COOKIE_MINUTES = 60 * 24 * 365;
 
+    private const FAULTS_COOKIE = 'roster_faults';
+
+    private const FAULTS_COOKIE_MINUTES = 60 * 24 * 365;
+
     #[Url(as: 'week')]
     public string $weekStart = '';
 
@@ -101,6 +105,10 @@ class RosterIndex extends Component
 
     #[Url(as: 'stats')]
     public bool $showStats = true;
+
+    /** Foutmeldingen: gekleurde bolletjes voor foutieve inprikmomenten tonen. */
+    #[Url(as: 'faults')]
+    public bool $showFaults = true;
 
     /** @var list<int> */
     public array $groupUnitIds = [];
@@ -253,6 +261,7 @@ class RosterIndex extends Component
         $this->restoreRememberedView();
         $this->restoreRememberedScope();
         $this->restoreRememberedStats();
+        $this->restoreRememberedFaults();
 
         if ($this->weekStart === '') {
             $this->weekStart = $this->isMonth()
@@ -878,6 +887,13 @@ class RosterIndex extends Component
         $this->refreshGrid();
     }
 
+    public function updatedShowFaults(): void
+    {
+        $this->showFaults = (bool) $this->showFaults;
+        Cookie::queue(self::FAULTS_COOKIE, $this->showFaults ? '1' : '0', self::FAULTS_COOKIE_MINUTES);
+        $this->refreshGrid();
+    }
+
     public function updatedGroupUnitIds(): void
     {
         $this->groupUnitIds = array_values(array_map('intval', $this->groupUnitIds));
@@ -943,7 +959,7 @@ class RosterIndex extends Component
 
     private function gridPayload(RosterWeekSnapshot $snapshot): array
     {
-        $array = $snapshot->toArray();
+        $array = ($this->showFaults ? $snapshot : $snapshot->withoutAttendanceFaults())->toArray();
         $array['invalid_message'] = __('time.schedule.errors.invalid_cells');
         $array['unsaved_message'] = __('time.schedule.unsaved.save_first');
         $array['name_column'] = __('time.schedule.column_name');
@@ -1497,6 +1513,7 @@ class RosterIndex extends Component
                 },
             ),
             'hasScope' => $this->teamFilter !== null || $this->locationFilter !== null,
+            'faultCount' => $snapshot->attendanceFaultCount(),
             // Teller naast Publiceren: afwezigheidsdagen zonder looncode in
             // deze periode. Publiceren blokkeert nooit en opent geen venster.
             'missingCodeCount' => collect($snapshot->cells)->sum(
@@ -1605,6 +1622,18 @@ class RosterIndex extends Component
         $remembered = request()->cookie(self::STATS_COOKIE);
         if (in_array($remembered, ['0', '1'], true)) {
             $this->showStats = $remembered === '1';
+        }
+    }
+
+    private function restoreRememberedFaults(): void
+    {
+        if (request()->query->has('faults')) {
+            return;
+        }
+
+        $remembered = request()->cookie(self::FAULTS_COOKIE);
+        if (in_array($remembered, ['0', '1'], true)) {
+            $this->showFaults = $remembered === '1';
         }
     }
 
