@@ -172,7 +172,6 @@ class ApiSettings extends Component
                 'time:write' => __('settings.api.ability_time_write'),
                 'reservations:read' => __('settings.api.ability_reservations_read'),
                 'reservations:write' => __('settings.api.ability_reservations_write'),
-                'sense:read' => __('settings.api.ability_sense_read'),
                 'webhooks:manage' => __('settings.api.ability_webhooks_manage'),
                 '*' => __('settings.api.ability_all'),
             ],
