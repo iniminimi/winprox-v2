@@ -30,5 +30,7 @@ final class SaveShiftTypeData
         public ?array $locationIds = null,
         // Standaard-looncode van dezelfde soort; null = geen standaardcode.
         public ?int $defaultPayrollCodeId = null,
+        // Te presteren netto minuten van een glijdienst (zonder pauze).
+        public ?int $plannedMinutes = null,
     ) {}
 }

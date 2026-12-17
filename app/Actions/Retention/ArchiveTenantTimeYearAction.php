@@ -2,6 +2,7 @@
 
 namespace App\Actions\Retention;
 
+use App\Actions\Time\ResolvePlannedShiftMinutesAction;
 use App\Enums\TenantTimeArchiveKind;
 use App\Enums\WorkShiftStatus;
 use App\Models\AbsenceRequest;
@@ -30,6 +31,8 @@ use RuntimeException;
  */
 final class ArchiveTenantTimeYearAction
 {
+    public function __construct(private ResolvePlannedShiftMinutesAction $plannedMinutes) {}
+
     /**
      * @return array{skipped: bool, reason: ?string, deleted: array{planned: int, shifts: int, requests: int}}
      */
@@ -89,7 +92,7 @@ final class ArchiveTenantTimeYearAction
 
         $entries = [
             'rooster.csv' => TimeArchiveCsv::encode($this->header($locale, 'roster', [
-                'worker', 'date', 'kind', 'code', 'label', 'start', 'end', 'break', 'portion', 'unit_code', 'unit', 'location', 'note', 'status',
+                'worker', 'date', 'kind', 'code', 'label', 'start', 'end', 'break', 'portion', 'unit_code', 'unit', 'location', 'note', 'status', 'planned',
             ]), $merged['rooster.csv']),
             'uren.csv' => TimeArchiveCsv::encode($this->header($locale, 'shifts', [
                 'worker', 'team', 'clock_in', 'clock_out', 'break', 'clock_in_point', 'clock_out_point', 'source_in', 'source_out', 'latitude', 'longitude', 'hops', 'status',
@@ -317,8 +320,9 @@ final class ArchiveTenantTimeYearAction
             ->where('work_date', '<=', sprintf('%04d-12-31', $year))
             ->with(['worker', 'shiftType', 'location'])
             ->orderBy('id')
-            ->chunkById(200, function ($shifts) use (&$rows): void {
-                foreach ($shifts as $shift) {
+            ->chunkById(200, function ($shifts) use (&$rows, $tenant): void {
+                $planned = $this->plannedMinutes->handle((int) $tenant->id, $shifts);
+                foreach ($shifts as $index => $shift) {
                     $rows[] = [
                         (string) $shift->id,
                         $this->cell($shift->worker?->displayName()),
@@ -335,6 +339,7 @@ final class ArchiveTenantTimeYearAction
                         $this->cell($shift->location?->name),
                         $this->cell($shift->description),
                         $this->cell($shift->status?->value),
+                        $planned[$index] === null ? '' : (string) $planned[$index],
                     ];
                 }
             });

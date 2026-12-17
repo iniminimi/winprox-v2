@@ -45,10 +45,12 @@ class ShiftType extends Model
         'glide_break_end',
         'glide_out_start',
         'glide_out_end',
+        'planned_minutes',
     ];
 
     protected $casts = [
         'break_minutes' => 'integer',
+        'planned_minutes' => 'integer',
         'is_active' => 'boolean',
         'is_replacement_pool' => 'boolean',
         'all_locations' => 'boolean',
@@ -157,11 +159,13 @@ class ShiftType extends Model
     }
 
     /**
+     * Glijvensters plus de te presteren minuten, allemaal leeg.
+     *
      * @return array<string, null>
      */
     public static function emptyGlide(): array
     {
-        return array_fill_keys(self::GLIDE_FIELDS, null);
+        return [...array_fill_keys(self::GLIDE_FIELDS, null), 'planned_minutes' => null];
     }
 
     public function hasGlide(): bool
@@ -176,7 +180,10 @@ class ShiftType extends Model
     }
 
     /**
-     * @return array<string, ?string>
+     * Glijvensters en te presteren netto minuten, zoals een geplande dienst
+     * ze overneemt. Zonder glijvensters: alles leeg.
+     *
+     * @return array<string, string|int|null>
      */
     public function glideSnapshot(): array
     {
@@ -188,6 +195,7 @@ class ShiftType extends Model
         foreach (self::GLIDE_FIELDS as $field) {
             $snapshot[$field] = self::formatTime($this->{$field});
         }
+        $snapshot['planned_minutes'] = $this->planned_minutes !== null ? (int) $this->planned_minutes : null;
 
         return $snapshot;
     }

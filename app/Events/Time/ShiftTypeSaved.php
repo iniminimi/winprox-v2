@@ -34,6 +34,7 @@ class ShiftTypeSaved implements WebhookEvent
             'glide_break_end' => $this->shiftType->glide_break_end,
             'glide_out_start' => $this->shiftType->glide_out_start,
             'glide_out_end' => $this->shiftType->glide_out_end,
+            'planned_minutes' => $this->shiftType->planned_minutes,
             'color' => $this->shiftType->color->value,
             'is_active' => $this->shiftType->is_active,
             'is_replacement_pool' => $this->shiftType->is_replacement_pool,

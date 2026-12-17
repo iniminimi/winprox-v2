@@ -1044,6 +1044,8 @@
             "glide_start_outside": "L'ora di inizio deve cadere tra :from e :until.",
             "glide_end_outside": "L'ora di fine deve cadere tra :from e :until.",
             "glide_one_block": "Un giorno con fasce flessibili ha un solo blocco di lavoro.",
+            "glide_planned_required": "Indicate le ore da prestare (es. 7:36).",
+            "glide_planned_too_long": "Le ore da prestare superano la fascia meno la pausa (al massimo :max).",
             "ambiguous_code": "Questo codice esiste in più sedi di questo operatore. Aggiungi un gruppo o scegli un filtro sede.",
             "code_not_at_location": "Questo codice non vale in questa sede.",
             "code_taken_location": "Questo codice esiste già in una di queste sedi.",
@@ -1061,6 +1063,9 @@
             "break": "Pausa (minuti)",
             "glide_toggle": "Orario flessibile",
             "glide_hint": "Inizio e fine seguono l'inizio dell'entrata e la fine dell'uscita. Modificate le fasce se volete.",
+            "planned_hours": "Ore da prestare",
+            "planned_hours_hint": "Nette, senza pausa (es. 7:36). Contano come previste nelle ore e nel saldo degli straordinari, non l’intera fascia.",
+            "planned_hours_missing": "mancano le ore da prestare, conta la norma del giorno",
             "glide_in": "Entrata dalle",
             "glide_break": "Pausa dalle",
             "glide_out": "Uscita dalle",
@@ -1468,7 +1473,8 @@
                 "unit": "Unit",
                 "location": "Luogo",
                 "note": "Nota",
-                "status": "Stato"
+                "status": "Stato",
+                "planned": "Previsto netto (min)"
             },
             "shifts": {
                 "worker": "Esecutore",

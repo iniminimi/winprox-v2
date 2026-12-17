@@ -295,6 +295,7 @@ class RestoreRosterPointAction
             'glide_break_end' => $row['glide_break_end'] ?? null,
             'glide_out_start' => $row['glide_out_start'] ?? null,
             'glide_out_end' => $row['glide_out_end'] ?? null,
+            'planned_minutes' => isset($row['planned_minutes']) ? (int) $row['planned_minutes'] : null,
             'description' => $row['description'] ?? null,
             'status' => (string) $row['status'],
         ];

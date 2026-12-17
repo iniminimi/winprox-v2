@@ -283,6 +283,9 @@ class SaveShiftTypeAction
                 return false;
             }
         }
+        if ($type->planned_minutes !== ($definition['planned_minutes'] ?? null)) {
+            return false;
+        }
 
         return (int) $type->break_minutes === (int) $definition['break_minutes'];
     }
@@ -306,9 +309,11 @@ class SaveShiftTypeAction
 
     /**
      * Lege vensters = vaste uren. Drie volledige vensters = glijdag.
-     * De ingegeven begin-, eind- en pauzeminuten blijven de geplande duur.
+     * Bij een glijdag volgen start en einde het venster; de geplande duur is
+     * dan het verplichte aantal te presteren netto minuten (planned_minutes),
+     * groter dan 0 en niet langer dan het venster min de pauze.
      *
-     * @return array<string, ?string>
+     * @return array<string, string|int|null>
      */
     private function normalizedGlide(SaveShiftTypeData $data, ?string $startTime, ?string $endTime, int $breakMinutes): array
     {
@@ -371,6 +376,15 @@ class SaveShiftTypeAction
         if ($nominalEnd < $outStart || $nominalEnd > $outEnd) {
             throw new RosterValidationException('time.schedule.errors.glide_end_outside');
         }
+
+        $plannedMinutes = $data->plannedMinutes;
+        if ($plannedMinutes === null || $plannedMinutes < 1) {
+            throw new RosterValidationException('time.schedule.errors.glide_planned_required');
+        }
+        if ($plannedMinutes > max(0, $outEnd - $inStart - $breakMinutes)) {
+            throw new RosterValidationException('time.schedule.errors.glide_planned_too_long');
+        }
+        $windows['planned_minutes'] = $plannedMinutes;
 
         return $windows;
     }

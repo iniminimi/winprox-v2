@@ -177,7 +177,7 @@ class ReplacePlannedShiftAction
                 $block->unit_id = null;
                 $block->unit_code = null;
                 $block->unit_name = null;
-                foreach (ShiftType::GLIDE_FIELDS as $field) {
+                foreach (array_keys(ShiftType::emptyGlide()) as $field) {
                     $block->{$field} = null;
                 }
                 $block->save();

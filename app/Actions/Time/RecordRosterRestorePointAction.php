@@ -153,6 +153,7 @@ class RecordRosterRestorePointAction
             'glide_break_end' => $this->time($shift->glide_break_end),
             'glide_out_start' => $this->time($shift->glide_out_start),
             'glide_out_end' => $this->time($shift->glide_out_end),
+            'planned_minutes' => $shift->planned_minutes !== null ? (int) $shift->planned_minutes : null,
             'description' => $shift->description,
             'status' => $shift->status->value,
         ];

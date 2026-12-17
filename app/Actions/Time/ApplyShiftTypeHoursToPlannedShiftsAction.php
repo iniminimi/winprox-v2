@@ -210,8 +210,8 @@ class ApplyShiftTypeHoursToPlannedShiftsAction
     private function differs(PlannedShift $shift, array $target): bool
     {
         foreach ($target as $field => $value) {
-            $current = $field === 'break_minutes'
-                ? (int) $shift->break_minutes
+            $current = in_array($field, ['break_minutes', 'planned_minutes'], true)
+                ? ($shift->{$field} !== null ? (int) $shift->{$field} : ($field === 'break_minutes' ? 0 : null))
                 : ($shift->{$field} !== null && $shift->{$field} !== '' ? ShiftType::formatTime($shift->{$field}) : null);
             if ($current !== $value) {
                 return true;

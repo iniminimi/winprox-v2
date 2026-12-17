@@ -28,6 +28,7 @@ final class RosterCellData
         public ?string $glideBreakEnd = null,
         public ?string $glideOutStart = null,
         public ?string $glideOutEnd = null,
+        public ?int $plannedMinutes = null,
     ) {}
 
     public function hasGlide(): bool
@@ -41,11 +42,12 @@ final class RosterCellData
     }
 
     /**
-     * @return array<string, ?string>
+     * @return array<string, string|int|null>
      */
     public function glideAttributes(): array
     {
         return [
+            'planned_minutes' => $this->hasGlide() ? $this->plannedMinutes : null,
             'glide_in_start' => $this->glideInStart,
             'glide_in_end' => $this->glideInEnd,
             'glide_break_start' => $this->glideBreakStart,

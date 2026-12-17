@@ -517,6 +517,7 @@ class SavePlannedShiftsAction
             (string) $row->glide_break_end,
             (string) $row->glide_out_start,
             (string) $row->glide_out_end,
+            (string) $row->planned_minutes,
             (string) $row->description,
             $row->status->value,
         ]);

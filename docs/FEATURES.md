@@ -1300,8 +1300,13 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   Op het formulier zet u Glijdende uren aan; de zes tijden staan dan op 07:30–09:00, 11:30–14:00 en 16:00–18:00.
   Start en einde worden dan het begin van inklokken en het einde van uitklokken, en lopen mee als u die twee wijzigt.
   Leeg = vaste uren, met de marge van 15 minuten. Gevuld: een prik is in orde op elke minuut
-  binnen het venster, erbuiten een afwijking, zonder die marge erbovenop. Begin, einde en
-  pauze blijven de geplande minuten. De geklokte minuten en het overurensaldo blijven de
+  binnen het venster, erbuiten een afwijking, zonder die marge erbovenop. Begin en einde zijn
+  dan het venster, geen duur: een glijtype heeft verplicht **Te presteren uren** (`planned_minutes`,
+  netto, groter dan 0 en niet langer dan venster min pauze), mee gekopieerd op de geplande dienst.
+  Eén regel (`ResolvePlannedShiftMinutesAction`) voor overurensaldo, week- en maanduren, het
+  roostervoorstel en het jaararchief: vaste dienst = einde − start − pauze; glijdienst =
+  `planned_minutes`, zonder waarde de dagnorm (weekpatroon, anders contract, anders onbekend),
+  min een getimede afwezigheid op dezelfde dag (minimum 0); nooit het venster. De geklokte minuten en het overurensaldo blijven de
   echte prikken; een afwijking wordt niet naar het venster of het ingegeven uur geschoven.
   CIAO krijgt die prikken ongewijzigd. De vensters worden op de geplande dienst gekopieerd
   op het moment dat de code in het raster komt. Het type later wijzigen laat bestaande

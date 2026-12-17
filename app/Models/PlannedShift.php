@@ -35,6 +35,7 @@ class PlannedShift extends Model
         'glide_break_end',
         'glide_out_start',
         'glide_out_end',
+        'planned_minutes',
         'description',
         'status',
     ];
@@ -43,6 +44,7 @@ class PlannedShift extends Model
         'work_date' => 'date',
         'kind' => ShiftTypeKind::class,
         'break_minutes' => 'integer',
+        'planned_minutes' => 'integer',
         'status' => PlannedShiftStatus::class,
     ];
 
@@ -135,7 +137,9 @@ class PlannedShift extends Model
     }
 
     /**
-     * @return array<string, ?string>
+     * Glijvensters en te presteren netto minuten, om een blok te kopiëren.
+     *
+     * @return array<string, string|int|null>
      */
     public function glideAttributes(): array
     {
@@ -146,6 +150,7 @@ class PlannedShift extends Model
                 ? ShiftType::formatTime($value)
                 : null;
         }
+        $attributes['planned_minutes'] = $this->planned_minutes !== null ? (int) $this->planned_minutes : null;
 
         return $attributes;
     }

@@ -206,6 +206,12 @@
                 </label>
                 @if ($typeGlide)
                 <p class="wp-hint">{{ __('time.schedule.types.glide_hint') }}</p>
+                <div class="wp-field" data-wp-type-planned-hours>
+                    <label class="wp-label" for="type-planned-hours">{{ __('time.schedule.types.planned_hours') }}</label>
+                    <input id="type-planned-hours" class="wp-input wp-input--time" wire:model.blur="typePlannedHours" placeholder="7:36" required>
+                    <p class="wp-hint">{{ __('time.schedule.types.planned_hours_hint') }}</p>
+                    @error('typePlannedHours') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
                 <div class="wp-half-hour-range">
                     <div class="wp-field">
                         <label class="wp-label" for="type-glide-in-start">{{ __('time.schedule.types.glide_in') }}</label>

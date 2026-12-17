@@ -37,6 +37,8 @@ class SaveShiftTypeRequest extends FormRequest
             'glide_break_end' => ['nullable', 'string', 'max:5'],
             'glide_out_start' => ['nullable', 'string', 'max:5'],
             'glide_out_end' => ['nullable', 'string', 'max:5'],
+            // Te presteren netto minuten bij glijdende uren; verplicht zodra er glijvensters zijn.
+            'planned_minutes' => ['nullable', 'integer', 'min:1', 'max:1440'],
             'color' => ['required', Rule::enum(ShiftTypeColor::class)],
             'is_active' => ['sometimes', 'boolean'],
             'is_replacement_pool' => ['sometimes', 'boolean'],
@@ -47,5 +49,16 @@ class SaveShiftTypeRequest extends FormRequest
             // Ook de geplande diensten vanaf deze dag de nieuwe uren geven (verleden blijft vergrendeld).
             'apply_to_planned_from' => ['sometimes', 'nullable', 'date_format:Y-m-d', 'after_or_equal:today'],
         ];
+    }
+
+    /**
+     * Te presteren uren zoals het venster ze vraagt (7:36, 7u36 of 7,6),
+     * vóór de omzetting naar planned_minutes.
+     *
+     * @return list<string>
+     */
+    public static function plannedHoursRules(): array
+    {
+        return ['required', 'string', 'max:8', 'regex:/^\d{1,2}(?:[:u]\d{2}|[.,]\d{1,2})?u?$/'];
     }
 }

@@ -6,6 +6,7 @@ use App\Enums\PlannedShiftStatus;
 use App\Enums\ShiftTypeKind;
 use App\Models\AbsenceRequest;
 use App\Models\PlannedShift;
+use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Support\Time\TimeModuleAccess;
 use Illuminate\Support\Facades\DB;
@@ -51,6 +52,11 @@ class RestoreAbsenceDaysToRosterAction
                     'start_time' => $row['start'] ?? null,
                     'end_time' => $row['end'] ?? null,
                     'break_minutes' => (int) ($row['break_minutes'] ?? 0),
+                    // Oudere snapshots hebben geen glijvelden: dan een vaste dienst.
+                    ...array_map(
+                        fn ($value) => $value === '' ? null : $value,
+                        array_intersect_key($row, ShiftType::emptyGlide()) + ShiftType::emptyGlide(),
+                    ),
                     'description' => $row['description'] ?? null,
                     'status' => $status,
                 ]);

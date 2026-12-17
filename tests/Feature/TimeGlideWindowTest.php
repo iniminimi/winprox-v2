@@ -50,6 +50,7 @@ function glideTypeData(array $windows = []): SaveShiftTypeData
         glideBreakEnd: $value('break_end', '14:00'),
         glideOutStart: $value('out_start', '16:00'),
         glideOutEnd: $value('out_end', '18:00'),
+        plannedMinutes: 480,
     );
 }
 
@@ -216,6 +217,7 @@ it('laat het overurensaldo het verschil tussen geklokt en gepland zien', functio
         'glide_break_end' => '14:00',
         'glide_out_start' => '16:00',
         'glide_out_end' => '18:00',
+        'planned_minutes' => 480,
     ]);
     WorkShift::factory()->closed()->create([
         'tenant_id' => $tenant->id,
@@ -280,6 +282,7 @@ it('vult de glijvensters zodra Glijdende uren aanstaat', function () {
         ->set('typeStart', '08:00')
         ->set('typeEnd', '16:30')
         ->set('typeBreak', 30)
+        ->set('typePlannedHours', '8:00')
         ->call('save')
         ->call('confirmSave')
         ->assertHasNoErrors();

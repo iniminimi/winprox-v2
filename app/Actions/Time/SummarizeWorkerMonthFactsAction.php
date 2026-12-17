@@ -5,7 +5,6 @@ namespace App\Actions\Time;
 use App\Data\Time\WorkerMonthFacts;
 use App\Enums\ShiftTypeKind;
 use App\Models\PlannedShift;
-use App\Models\ShiftType;
 use App\Models\Worker;
 use App\Models\WorkShift;
 use App\Support\Time\TimeModuleAccess;
@@ -17,6 +16,8 @@ use Carbon\Carbon;
  */
 class SummarizeWorkerMonthFactsAction
 {
+    public function __construct(private ResolvePlannedShiftMinutesAction $plannedMinutes) {}
+
     /**
      * @param  list<int>  $workerIds
      * @return array<int, WorkerMonthFacts>
@@ -61,14 +62,15 @@ class SummarizeWorkerMonthFactsAction
             ->where('tenant_id', $tenantId)
             ->whereIn('worker_id', $ownedIds)
             ->whereBetween('work_date', [$monthStart, $monthEnd])
-            ->get(['worker_id', 'work_date', 'kind', 'start_time', 'end_time', 'break_minutes']);
+            ->get(ResolvePlannedShiftMinutesAction::COLUMNS);
+        $resolved = $this->plannedMinutes->handle($tenantId, $planned);
 
-        foreach ($planned as $shift) {
+        foreach ($planned as $index => $shift) {
             $workerId = (int) $shift->worker_id;
             if (! isset($buckets[$workerId])) {
                 continue;
             }
-            $this->accumulatePlanned($buckets[$workerId], $shift);
+            $this->accumulatePlanned($buckets[$workerId], $shift, $resolved[$index]);
         }
 
         $closed = WorkShift::query()
@@ -139,16 +141,13 @@ class SummarizeWorkerMonthFactsAction
     /**
      * @param  array{planned: int, incomplete: int, full: array<string, array<string, true>>, timed: array<string, array<string, int>>}  $bucket
      */
-    private function accumulatePlanned(array &$bucket, PlannedShift $shift): void
+    private function accumulatePlanned(array &$bucket, PlannedShift $shift, ?int $minutes): void
     {
         $date = $shift->work_date->toDateString();
         $hasStart = $this->hasTime($shift->start_time);
         $hasEnd = $this->hasTime($shift->end_time);
 
         if ($shift->kind->isWork()) {
-            $minutes = ($hasStart && $hasEnd)
-                ? $this->exactMinutes((string) $shift->start_time, (string) $shift->end_time, (int) $shift->break_minutes)
-                : null;
             if ($minutes === null) {
                 $bucket['incomplete']++;
 
@@ -171,7 +170,6 @@ class SummarizeWorkerMonthFactsAction
         }
 
         if ($hasStart && $hasEnd) {
-            $minutes = $this->exactMinutes((string) $shift->start_time, (string) $shift->end_time, (int) $shift->break_minutes);
             if ($minutes === null) {
                 $bucket['incomplete']++;
 
@@ -188,21 +186,5 @@ class SummarizeWorkerMonthFactsAction
     private function hasTime(mixed $time): bool
     {
         return is_string($time) && trim($time) !== '';
-    }
-
-    private function exactMinutes(string $start, string $end, int $breakMinutes): ?int
-    {
-        $startMinutes = ShiftType::timeToMinutes($start);
-        $endMinutes = ShiftType::timeToMinutes($end);
-        if ($endMinutes <= $startMinutes) {
-            return null;
-        }
-
-        $span = $endMinutes - $startMinutes;
-        if ($breakMinutes > $span) {
-            return null;
-        }
-
-        return $span - $breakMinutes;
     }
 }

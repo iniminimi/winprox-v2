@@ -207,6 +207,7 @@ class ParseRosterCellAction
             glideBreakEnd: $glide['glide_break_end'],
             glideOutStart: $glide['glide_out_start'],
             glideOutEnd: $glide['glide_out_end'],
+            plannedMinutes: $glide['planned_minutes'],
         );
     }
 

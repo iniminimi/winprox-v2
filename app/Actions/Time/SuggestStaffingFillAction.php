@@ -35,6 +35,8 @@ use Illuminate\Support\Collection;
  */
 class SuggestStaffingFillAction
 {
+    public function __construct(private ResolvePlannedShiftMinutesAction $plannedMinutes) {}
+
     /**
      * @param  list<int>  $scopeWorkerIds
      * @param  list<int>|null  $actorLocationIds  null = alle locaties
@@ -241,22 +243,20 @@ class SuggestStaffingFillAction
 
         $planned = [];
         $absentDays = [];
-        foreach (PlannedShift::query()
+        $shifts = PlannedShift::query()
             ->where('tenant_id', $tenantId)
             ->whereIn('worker_id', $ids ?: [0])
             ->whereBetween('work_date', [$from, $to])
-            ->get(['worker_id', 'work_date', 'kind', 'start_time', 'end_time', 'break_minutes']) as $shift) {
+            ->get(ResolvePlannedShiftMinutesAction::COLUMNS);
+        $resolved = $this->plannedMinutes->handle($tenantId, $shifts);
+        foreach ($shifts as $index => $shift) {
             $id = (int) $shift->worker_id;
             if ($shift->kind->isAbsence()) {
                 $absentDays[$id][(int) $shift->work_date->dayOfWeekIso] = true;
 
                 continue;
             }
-            if ($shift->start_time === null || $shift->end_time === null) {
-                continue;
-            }
-            $span = ShiftType::timeToMinutes((string) $shift->end_time) - ShiftType::timeToMinutes((string) $shift->start_time);
-            $planned[$id] = ($planned[$id] ?? 0) + max(0, $span - (int) $shift->break_minutes);
+            $planned[$id] = ($planned[$id] ?? 0) + ($resolved[$index] ?? 0);
         }
 
         $remaining = [];

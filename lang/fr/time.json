@@ -1044,6 +1044,8 @@
             "glide_start_outside": "L'heure de début doit se situer entre :from et :until.",
             "glide_end_outside": "L'heure de fin doit se situer entre :from et :until.",
             "glide_one_block": "Un jour avec plages glissantes a un seul bloc de travail.",
+            "glide_planned_required": "Indiquez les heures à prester (p. ex. 7:36).",
+            "glide_planned_too_long": "Les heures à prester dépassent la plage moins la pause (au maximum :max).",
             "ambiguous_code": "Ce code existe sur plusieurs sites de cet exécutant. Ajoutez un groupe ou choisissez un filtre de site.",
             "code_not_at_location": "Ce code ne s'applique pas à ce site.",
             "code_taken_location": "Ce code existe déjà sur l'un de ces sites.",
@@ -1061,6 +1063,9 @@
             "break": "Pause (minutes)",
             "glide_toggle": "Heures glissantes",
             "glide_hint": "Le début et la fin suivent le début de l'entrée et la fin de la sortie. Adaptez les plages si vous voulez.",
+            "planned_hours": "Heures à prester",
+            "planned_hours_hint": "Net, sans pause (p. ex. 7:36). Cela compte comme prévu dans les heures et le solde d’heures supplémentaires, pas toute la plage.",
+            "planned_hours_missing": "heures à prester manquantes, la norme du jour compte",
             "glide_in": "Entrée de",
             "glide_break": "Pause de",
             "glide_out": "Sortie de",
@@ -1468,7 +1473,8 @@
                 "unit": "Unité",
                 "location": "Lieu",
                 "note": "Note",
-                "status": "Statut"
+                "status": "Statut",
+                "planned": "Prévu net (min)"
             },
             "shifts": {
                 "worker": "Exécutant",

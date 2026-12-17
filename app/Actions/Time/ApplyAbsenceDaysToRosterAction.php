@@ -30,6 +30,13 @@ class ApplyAbsenceDaysToRosterAction
      *     unit_name: ?string,
      *     location_id: ?int,
      *     break_minutes: int,
+     *     glide_in_start?: ?string,
+     *     glide_in_end?: ?string,
+     *     glide_break_start?: ?string,
+     *     glide_break_end?: ?string,
+     *     glide_out_start?: ?string,
+     *     glide_out_end?: ?string,
+     *     planned_minutes?: ?int,
      *     description: ?string,
      *     status: string
      * }>
@@ -79,6 +86,7 @@ class ApplyAbsenceDaysToRosterAction
                     'unit_name' => $shift->unit_name,
                     'location_id' => $shift->location_id !== null ? (int) $shift->location_id : null,
                     'break_minutes' => (int) $shift->break_minutes,
+                    ...$shift->glideAttributes(),
                     'description' => $shift->description,
                     'status' => $shift->status->value,
                 ];

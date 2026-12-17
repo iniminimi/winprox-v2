@@ -22,6 +22,7 @@ use App\Models\Tenant;
 use App\Support\Tenancy;
 use App\Support\Time\RosterHistoryLock;
 use App\Support\Time\TimeModuleAccess;
+use App\Support\Time\WorkDurationFormatter;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -68,6 +69,9 @@ class ShiftTypesIndex extends Component
     public string $typeGlideOutEnd = '';
 
     public bool $typeGlide = false;
+
+    /** Te presteren netto uren van een glijdienst (u:mm, zonder pauze). */
+    public string $typePlannedHours = '';
 
     public ?string $typeStartBeforeGlide = null;
 
@@ -157,6 +161,7 @@ class ShiftTypesIndex extends Component
         $this->typeGlideOutStart = ShiftType::formatTime($type->glide_out_start);
         $this->typeGlideOutEnd = ShiftType::formatTime($type->glide_out_end);
         $this->typeGlide = $type->hasGlide();
+        $this->typePlannedHours = $type->planned_minutes !== null ? WorkDurationFormatter::input((int) $type->planned_minutes) : '';
         $this->typeColor = $type->color->value;
         $this->typeKind = $type->kind->value;
         $this->typeReplacementPool = (bool) $type->is_replacement_pool;
@@ -510,6 +515,7 @@ class ShiftTypesIndex extends Component
             $fieldRules['typeEnd'] = $rules['end_time'];
             $fieldRules['typeBreak'] = $rules['break_minutes'];
             if ($this->typeGlide) {
+                $fieldRules['typePlannedHours'] = SaveShiftTypeRequest::plannedHoursRules();
                 $fieldRules['typeGlideInStart'] = $rules['glide_in_start'];
                 $fieldRules['typeGlideInEnd'] = $rules['glide_in_end'];
                 $fieldRules['typeGlideBreakStart'] = $rules['glide_break_start'];
@@ -533,6 +539,7 @@ class ShiftTypesIndex extends Component
                 'typeGlideBreakEnd' => __('time.schedule.types.glide_until'),
                 'typeGlideOutStart' => __('time.schedule.types.glide_out'),
                 'typeGlideOutEnd' => __('time.schedule.types.glide_until'),
+                'typePlannedHours' => __('time.schedule.types.planned_hours'),
                 'typeColor' => __('time.schedule.types.color'),
             ]);
         } catch (ValidationException $e) {
@@ -639,6 +646,7 @@ class ShiftTypesIndex extends Component
                 ? array_values(array_map('intval', $this->typeLocationIds))
                 : [],
             defaultPayrollCodeId: $this->typeDefaultPayrollCodeId !== '' ? (int) $this->typeDefaultPayrollCodeId : null,
+            plannedMinutes: $glide ? $this->formPlannedMinutes() : null,
         );
     }
 
@@ -716,6 +724,8 @@ class ShiftTypesIndex extends Component
             'time.schedule.errors.glide_start_outside' => 'typeStart',
             'time.schedule.errors.glide_end_outside' => 'typeEnd',
             'time.schedule.errors.glide_break_short' => 'typeBreak',
+            'time.schedule.errors.glide_planned_required',
+            'time.schedule.errors.glide_planned_too_long' => 'typePlannedHours',
             default => str_starts_with($key, 'time.schedule.errors.glide_') ? 'typeGlideInStart' : 'typeCode',
         };
         $message = match ($key) {
@@ -726,6 +736,9 @@ class ShiftTypesIndex extends Component
             'time.schedule.errors.glide_end_outside' => __($key, [
                 'from' => $this->typeGlideOutStart,
                 'until' => $this->typeGlideOutEnd,
+            ]),
+            'time.schedule.errors.glide_planned_too_long' => __($key, [
+                'max' => WorkDurationFormatter::input($this->glideWindowMinutes()),
             ]),
             default => __($key),
         };
@@ -800,7 +813,28 @@ class ShiftTypesIndex extends Component
             'glide_break_end' => $this->clock($this->typeGlideBreakEnd),
             'glide_out_start' => $this->clock($this->typeGlideOutStart),
             'glide_out_end' => $this->clock($this->typeGlideOutEnd),
+            'planned_minutes' => $this->formPlannedMinutes(),
         ];
+    }
+
+    /** Te presteren uren uit het veld; null als ze leeg of onleesbaar zijn. */
+    private function formPlannedMinutes(): ?int
+    {
+        $minutes = WorkDurationFormatter::parseSigned($this->typePlannedHours);
+
+        return $minutes !== null && $minutes > 0 ? $minutes : null;
+    }
+
+    /** Venster min pauze: de langste te presteren duur (voor de foutmelding). */
+    private function glideWindowMinutes(): int
+    {
+        $start = $this->clock($this->typeGlideInStart);
+        $end = $this->clock($this->typeGlideOutEnd);
+        if ($start === null || $end === null) {
+            return 0;
+        }
+
+        return max(0, ShiftType::timeToMinutes($end) - ShiftType::timeToMinutes($start) - (int) $this->typeBreak);
     }
 
     private function clearGlideFields(): void
@@ -811,5 +845,6 @@ class ShiftTypesIndex extends Component
         $this->typeGlideBreakEnd = '';
         $this->typeGlideOutStart = '';
         $this->typeGlideOutEnd = '';
+        $this->typePlannedHours = '';
     }
 }

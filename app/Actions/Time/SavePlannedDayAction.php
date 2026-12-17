@@ -164,6 +164,7 @@ class SavePlannedDayAction
                         'glide_break_end' => $block['glide_break_end'],
                         'glide_out_start' => $block['glide_out_start'],
                         'glide_out_end' => $block['glide_out_end'],
+                        'planned_minutes' => $block['planned_minutes'],
                     ]);
                     if (array_key_exists('payroll_code_id', $block)) {
                         $row->payroll_code_id = $block['payroll_code_id'];
@@ -209,6 +210,7 @@ class SavePlannedDayAction
                     'glide_break_end' => $block['glide_break_end'],
                     'glide_out_start' => $block['glide_out_start'],
                     'glide_out_end' => $block['glide_out_end'],
+                    'planned_minutes' => $block['planned_minutes'],
                 ]);
                 $created++;
                 $touchedIds[] = (int) $createdShift->id;

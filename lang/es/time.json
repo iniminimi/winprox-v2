@@ -1044,6 +1044,8 @@
             "glide_start_outside": "La hora de inicio debe quedar entre :from y :until.",
             "glide_end_outside": "La hora de fin debe quedar entre :from y :until.",
             "glide_one_block": "Un día con franjas flexibles tiene un solo bloque de trabajo.",
+            "glide_planned_required": "Indique las horas a realizar (p. ej. 7:36).",
+            "glide_planned_too_long": "Las horas a realizar superan la franja menos la pausa (como máximo :max).",
             "ambiguous_code": "Este código existe en varias ubicaciones de este operario. Añade un grupo o elige un filtro de ubicación.",
             "code_not_at_location": "Este código no se aplica en esta ubicación.",
             "code_taken_location": "Este código ya existe en una de estas ubicaciones.",
@@ -1061,6 +1063,9 @@
             "break": "Pausa (minutos)",
             "glide_toggle": "Horario flexible",
             "glide_hint": "El inicio y el fin siguen el comienzo de la entrada y el final de la salida. Cambie las franjas si quiere.",
+            "planned_hours": "Horas a realizar",
+            "planned_hours_hint": "Neto, sin pausa (p. ej. 7:36). Esto cuenta como previsto en las horas y en el saldo de horas extra, no toda la franja.",
+            "planned_hours_missing": "faltan las horas a realizar, cuenta la norma del día",
             "glide_in": "Entrada desde",
             "glide_break": "Pausa desde",
             "glide_out": "Salida desde",
@@ -1468,7 +1473,8 @@
                 "unit": "Unit",
                 "location": "Lugar",
                 "note": "Nota",
-                "status": "Estado"
+                "status": "Estado",
+                "planned": "Previsto neto (min)"
             },
             "shifts": {
                 "worker": "Ejecutor",

@@ -8,7 +8,6 @@ use App\Enums\PlannedShiftStatus;
 use App\Enums\ShiftTypeKind;
 use App\Models\AbsenceRequest;
 use App\Models\PlannedShift;
-use App\Models\ShiftType;
 use App\Models\Tenant;
 use App\Models\Worker;
 use App\Models\WorkerBalanceCheckpoint;
@@ -24,6 +23,8 @@ use InvalidArgumentException;
  * min gepubliceerde recup en open recupaanvragen (tot het einde van dit jaar) op dagen
  * die nog niet als recup gepland zijn. Een hele recupdag volgt het weekpatroon, of de
  * standaardverdeling van het contract. Zonder patroon en zonder contract telt die dag 0.
+ * Geplande werkminuten komen uit ResolvePlannedShiftMinutesAction: een glijdienst telt
+ * zijn te presteren minuten (anders de dagnorm), nooit het hele glijvenster.
  *
  * Ijkpunten: het laatste ijkpunt tot vandaag (anders het eerste, bv. een start in de
  * toekomst) geeft het saldo op die dag; WinProx telt vanaf die dag zelf verder. Wat
@@ -36,7 +37,10 @@ use InvalidArgumentException;
  */
 class WorkerRecupBalanceAction
 {
-    public function __construct(private ResolveAbsenceDayMinutesAction $dayMinutes) {}
+    public function __construct(
+        private ResolveAbsenceDayMinutesAction $dayMinutes,
+        private ResolvePlannedShiftMinutesAction $plannedMinutes,
+    ) {}
 
     public function handle(Tenant $tenant, Worker $worker, ?CarbonImmutable $today = null): int
     {
@@ -386,16 +390,17 @@ class WorkerRecupBalanceAction
             ->where('status', PlannedShiftStatus::Published)
             ->when($lowest !== null, fn ($query) => $query->whereDate('work_date', '>=', $lowest))
             ->whereDate('work_date', '<=', $yearEnd)
-            ->get(['worker_id', 'work_date', 'kind', 'start_time', 'end_time', 'break_minutes']);
+            ->get(ResolvePlannedShiftMinutesAction::COLUMNS);
+        $resolved = $this->plannedMinutes->handle((int) $tenant->id, $planned);
 
-        foreach ($planned as $shift) {
+        foreach ($planned as $index => $shift) {
             $workerId = (int) $shift->worker_id;
             $date = $shift->work_date->toDateString();
             if ($shift->kind->isWork()) {
                 if ($date > $todayDate) {
                     continue;
                 }
-                $minutes = $this->exactMinutes($shift->start_time, $shift->end_time, (int) $shift->break_minutes);
+                $minutes = $resolved[$index];
                 if ($minutes !== null) {
                     $add($workerId, $date, -$minutes, 'planned');
                 }
@@ -413,7 +418,7 @@ class WorkerRecupBalanceAction
                 continue;
             }
 
-            $minutes = $this->exactMinutes($shift->start_time, $shift->end_time, (int) $shift->break_minutes);
+            $minutes = $resolved[$index];
             if ($minutes === null) {
                 continue;
             }
@@ -496,25 +501,5 @@ class WorkerRecupBalanceAction
     private function hasTime(mixed $time): bool
     {
         return is_string($time) && trim($time) !== '';
-    }
-
-    private function exactMinutes(mixed $start, mixed $end, int $breakMinutes): ?int
-    {
-        if (! $this->hasTime($start) || ! $this->hasTime($end)) {
-            return null;
-        }
-
-        $startMinutes = ShiftType::timeToMinutes((string) $start);
-        $endMinutes = ShiftType::timeToMinutes((string) $end);
-        if ($endMinutes <= $startMinutes) {
-            return null;
-        }
-
-        $span = $endMinutes - $startMinutes;
-        if ($breakMinutes > $span) {
-            return null;
-        }
-
-        return $span - $breakMinutes;
     }
 }

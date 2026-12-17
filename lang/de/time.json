@@ -1044,6 +1044,8 @@
             "glide_start_outside": "Die Startzeit muss zwischen :from und :until liegen.",
             "glide_end_outside": "Die Endzeit muss zwischen :from und :until liegen.",
             "glide_one_block": "Ein Tag mit Gleitfenstern hat einen Arbeitsblock.",
+            "glide_planned_required": "Geben Sie die zu leistenden Stunden ein (z. B. 7:36).",
+            "glide_planned_too_long": "Die zu leistenden Stunden sind länger als das Fenster minus Pause (höchstens :max).",
             "ambiguous_code": "Dieser Code existiert an mehreren Standorten dieses Mitarbeiters. Ergänzen Sie eine Gruppe oder wählen Sie einen Standortfilter.",
             "code_not_at_location": "Dieser Code gilt an diesem Standort nicht.",
             "code_taken_location": "Dieser Code existiert bereits an einem dieser Standorte.",
@@ -1061,6 +1063,9 @@
             "break": "Pause (Minuten)",
             "glide_toggle": "Gleitzeit",
             "glide_hint": "Beginn und Ende folgen dem Anfang von Kommen und dem Ende von Gehen. Passen Sie die Fenster an, wenn Sie wollen.",
+            "planned_hours": "Zu leistende Stunden",
+            "planned_hours_hint": "Netto, ohne Pause (z. B. 7:36). Das zählt als geplant in den Stunden und im Überstundensaldo, nicht das ganze Fenster.",
+            "planned_hours_missing": "zu leistende Stunden fehlen, die Tagesnorm zählt",
             "glide_in": "Kommen von",
             "glide_break": "Pause von",
             "glide_out": "Gehen von",
@@ -1468,7 +1473,8 @@
                 "unit": "Unit",
                 "location": "Ort",
                 "note": "Notiz",
-                "status": "Status"
+                "status": "Status",
+                "planned": "Geplant netto (Min.)"
             },
             "shifts": {
                 "worker": "Ausführende",

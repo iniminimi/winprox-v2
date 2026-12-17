@@ -240,6 +240,7 @@ class TimeScheduleController extends Controller
             'glide_break_end' => $type->glide_break_end,
             'glide_out_start' => $type->glide_out_start,
             'glide_out_end' => $type->glide_out_end,
+            'planned_minutes' => $type->planned_minutes,
             'color' => $type->color->value,
             'is_active' => $type->is_active,
             'is_replacement_pool' => $type->is_replacement_pool,
@@ -347,6 +348,9 @@ class TimeScheduleController extends Controller
                     array_key_exists('default_payroll_code_id', $validated)
                         ? ($validated['default_payroll_code_id'] !== null ? (int) $validated['default_payroll_code_id'] : null)
                         : ($existing?->default_payroll_code_id !== null ? (int) $existing->default_payroll_code_id : null),
+                    plannedMinutes: array_key_exists('planned_minutes', $validated)
+                        ? ($validated['planned_minutes'] !== null ? (int) $validated['planned_minutes'] : null)
+                        : ($existing?->planned_minutes !== null ? (int) $existing->planned_minutes : null),
                 ),
                 $request->user()?->id,
                 $shiftTypeId,

@@ -1044,6 +1044,8 @@
             "glide_start_outside": "Het startuur moet tussen :from en :until liggen.",
             "glide_end_outside": "Het einduur moet tussen :from en :until liggen.",
             "glide_one_block": "Op een dag met glijvensters staat één werkblok.",
+            "glide_planned_required": "Vul de te presteren uren in (bv. 7:36).",
+            "glide_planned_too_long": "De te presteren uren zijn langer dan het venster min de pauze (maximaal :max).",
             "ambiguous_code": "Deze code bestaat op meerdere locaties van deze uitvoerder. Zet er een groep bij of kies een locatiefilter.",
             "code_not_at_location": "Deze code geldt niet op deze locatie.",
             "code_taken_location": "Deze code bestaat al op een van deze locaties.",
@@ -1061,6 +1063,9 @@
             "break": "Pauze (minuten)",
             "glide_toggle": "Glijdende uren",
             "glide_hint": "Start en einde volgen het begin van inklokken en het einde van uitklokken. Pas de vensters aan als u wilt.",
+            "planned_hours": "Te presteren uren",
+            "planned_hours_hint": "Netto, zonder pauze (bv. 7:36). Dit telt als gepland in de uren en het overurensaldo, niet het hele venster.",
+            "planned_hours_missing": "te presteren uren ontbreken, telt de dagnorm",
             "glide_in": "Inklokken van",
             "glide_break": "Pauze van",
             "glide_out": "Uitklokken van",
@@ -1468,7 +1473,8 @@
                 "unit": "Unit",
                 "location": "Locatie",
                 "note": "Notitie",
-                "status": "Status"
+                "status": "Status",
+                "planned": "Gepland netto (min)"
             },
             "shifts": {
                 "worker": "Uitvoerder",
