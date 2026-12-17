@@ -71,21 +71,23 @@
         "empty_alarms": "Geen alarmen in deze periode."
     },
     "overview": {
-        "status": {
-            "within": "Normaal",
-            "warning": "Let op",
-            "outside": "Buiten de grens"
-        },
         "cards": {
-            "range": "Min :min · max :max",
-            "within": "binnen de grens"
+            "range": "Min. :min · Max. :max",
+            "max": "Max. :max",
+            "within": "Binnen limiet"
         },
         "course": {
-            "title": "Verloop",
+            "title": ":metric – verloop doorheen de dag",
+            "day": ":day, gemiddelde per kwartier",
+            "today": "Vandaag",
+            "yesterday": "Gisteren",
             "metric": "Meetwaarde",
-            "limit": "Grens :value",
-            "peak": "Piek :value, :when",
-            "aria": "Verloop van :metric met de grens"
+            "legend_readings": "Metingen",
+            "legend_limit": "Grens (:value)",
+            "legend_band": "Grenzen (:low – :high)",
+            "at": "om :time",
+            "hour": ":houru",
+            "aria": "Verloop van :metric doorheen de dag, met de grens"
         },
         "within": {
             "title": "Tijd binnen de limieten",
@@ -99,12 +101,39 @@
         "deviations": {
             "title": "Recente afwijkingen",
             "empty": "Geen afwijkingen in deze periode.",
-            "above": "Boven :limit, hoogste :value",
-            "below": "Onder :limit, laagste :value",
-            "short": "kort",
+            "all": "Toon alle",
+            "date": "Datum",
+            "metric": "Meetwaarde",
+            "duration": "Duur",
+            "maximum": "Maximum",
+            "under_five": "< 5 min",
             "minutes": ":count min",
-            "hours": ":hours u :minutes min"
+            "hours": ":hours u :minutes min",
+            "hours_only": ":hours u",
+            "lowest": "laagste :value",
+            "hint": "Een afwijking is een aaneengesloten periode buiten de grens van het lokaal. VOC telt pas na een half uur."
         },
-        "list_title": "Alle metingen"
+        "list_title": "Alle metingen",
+        "level": {
+            "temperature": {
+                "below": "Te koud",
+                "low_warning": "Koel",
+                "within": "Normaal",
+                "warning": "Warm",
+                "outside": "Te warm"
+            },
+            "humidity": {
+                "below": "Te droog",
+                "low_warning": "Droog",
+                "within": "Normaal",
+                "warning": "Vochtig",
+                "outside": "Te vochtig"
+            },
+            "ceiling": {
+                "within": "Normaal",
+                "warning": "Let op",
+                "outside": "Te hoog"
+            }
+        }
     }
 }

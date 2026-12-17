@@ -94,6 +94,13 @@ class Readings extends Component
         $this->resetPage();
     }
 
+    /** Toon alle afwijkingen: de lijst onderaan op Alarmen zetten. */
+    public function showAlarms(): void
+    {
+        $this->alarmsOnly = true;
+        $this->resetPage();
+    }
+
     public function toggleAlarms(): void
     {
         $this->alarmsOnly = ! $this->alarmsOnly;
@@ -139,7 +146,7 @@ class Readings extends Component
             'overview' => $overview,
             'metrics' => array_map(fn (string $value): SenseMetric => SenseMetric::from($value), ShowSenseReadingsOverviewRequest::metricValues()),
             'weekdays' => $this->weekdayLabels(),
-            'courseLabels' => $overview instanceof SenseReadingsOverview ? $this->courseLabels($overview) : [],
+            'courseDay' => $overview instanceof SenseReadingsOverview ? $this->dayLabel($overview->course->day) : '',
             'periodError' => is_string($periodError) ? $periodError : null,
             'alarmsOnly' => $this->alarmsOnly,
             'backUrl' => $this->backUrl(),
@@ -200,28 +207,17 @@ class Readings extends Component
         return $labels;
     }
 
-    /** @return list<string> vijf tijdstippen onder het verloop */
-    private function courseLabels(SenseReadingsOverview $overview): array
+    private function dayLabel(CarbonImmutable $day): string
     {
-        $points = $overview->course->points;
-        $count = count($points);
-        if ($count === 0) {
-            return [];
+        if ($day->isToday()) {
+            return __('sense.overview.course.today');
         }
 
-        $days = (int) $overview->from->startOfDay()->diffInDays($overview->until->startOfDay()) + 1;
-        $format = match (true) {
-            $days <= 1 => 'H:i',
-            $days <= 3 => 'd-m H:i',
-            default => 'd-m',
-        };
-
-        $labels = [];
-        foreach ([0, 1, 2, 3, 4] as $step) {
-            $labels[] = $points[(int) round($step * ($count - 1) / 4)]['at']->format($format);
+        if ($day->isYesterday()) {
+            return __('sense.overview.course.yesterday');
         }
 
-        return array_values(array_unique($labels));
+        return ucfirst($day->locale(app()->getLocale())->isoFormat('dd')).' '.$day->format('d/m/Y');
     }
 
     private function backUrl(): ?string

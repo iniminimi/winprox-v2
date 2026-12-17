@@ -38,6 +38,9 @@
     --wp-danger-soft: #fef2f2;
     --wp-danger-border: #fecaca;
     --wp-danger-text: #b91c1c;
+    /* Sense: te koud / te vochtig (azuurblauw) en te droog (oranje), zoals het D1S-scherm. */
+    --wp-sense-cold: #0284c7;
+    --wp-sense-dry: #ea580c;
 
     --wp-info: #2563eb;
     --wp-info-soft: #eff6ff;

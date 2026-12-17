@@ -71,21 +71,23 @@
         "empty_alarms": "No hay alarmas en este periodo."
     },
     "overview": {
-        "status": {
-            "within": "Normal",
-            "warning": "Atención",
-            "outside": "Fuera del límite"
-        },
         "cards": {
-            "range": "Mín :min · máx :max",
-            "within": "dentro del límite"
+            "range": "Mín. :min · Máx. :max",
+            "max": "Máx. :max",
+            "within": "Dentro del límite"
         },
         "course": {
-            "title": "Evolución",
+            "title": ":metric – evolución durante el día",
+            "day": ":day, media por cuarto de hora",
+            "today": "Hoy",
+            "yesterday": "Ayer",
             "metric": "Medición",
-            "limit": "Límite :value",
-            "peak": "Pico :value, :when",
-            "aria": "Evolución de :metric con el límite"
+            "legend_readings": "Mediciones",
+            "legend_limit": "Límite (:value)",
+            "legend_band": "Límites (:low – :high)",
+            "at": "a las :time",
+            "hour": ":hour h",
+            "aria": "Evolución de :metric durante el día, con el límite"
         },
         "within": {
             "title": "Tiempo dentro de los límites",
@@ -99,12 +101,39 @@
         "deviations": {
             "title": "Desviaciones recientes",
             "empty": "Sin desviaciones en este periodo.",
-            "above": "Por encima de :limit, máximo :value",
-            "below": "Por debajo de :limit, mínimo :value",
-            "short": "breve",
+            "all": "Ver todas",
+            "date": "Fecha",
+            "metric": "Medición",
+            "duration": "Duración",
+            "maximum": "Máximo",
+            "under_five": "< 5 min",
             "minutes": ":count min",
-            "hours": ":hours h :minutes min"
+            "hours": ":hours h :minutes min",
+            "hours_only": ":hours h",
+            "lowest": "mínimo :value",
+            "hint": "Una desviación es un periodo continuo fuera del límite del local. El VOC solo cuenta tras media hora."
         },
-        "list_title": "Todas las mediciones"
+        "list_title": "Todas las mediciones",
+        "level": {
+            "temperature": {
+                "below": "Demasiado frío",
+                "low_warning": "Fresco",
+                "within": "Normal",
+                "warning": "Cálido",
+                "outside": "Demasiado calor"
+            },
+            "humidity": {
+                "below": "Demasiado seco",
+                "low_warning": "Seco",
+                "within": "Normal",
+                "warning": "Húmedo",
+                "outside": "Demasiado húmedo"
+            },
+            "ceiling": {
+                "within": "Normal",
+                "warning": "Atención",
+                "outside": "Demasiado alto"
+            }
+        }
     }
 }

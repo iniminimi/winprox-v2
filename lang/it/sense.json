@@ -71,21 +71,23 @@
         "empty_alarms": "Nessun allarme in questo periodo."
     },
     "overview": {
-        "status": {
-            "within": "Normale",
-            "warning": "Attenzione",
-            "outside": "Fuori limite"
-        },
         "cards": {
-            "range": "Min :min · max :max",
-            "within": "entro il limite"
+            "range": "Min. :min · Max. :max",
+            "max": "Max. :max",
+            "within": "Entro il limite"
         },
         "course": {
-            "title": "Andamento",
+            "title": ":metric – andamento nella giornata",
+            "day": ":day, media per quarto d'ora",
+            "today": "Oggi",
+            "yesterday": "Ieri",
             "metric": "Misura",
-            "limit": "Limite :value",
-            "peak": "Picco :value, :when",
-            "aria": "Andamento di :metric con il limite"
+            "legend_readings": "Misurazioni",
+            "legend_limit": "Limite (:value)",
+            "legend_band": "Limiti (:low – :high)",
+            "at": "alle :time",
+            "hour": ":hour:00",
+            "aria": "Andamento di :metric nella giornata, con il limite"
         },
         "within": {
             "title": "Tempo entro i limiti",
@@ -99,12 +101,39 @@
         "deviations": {
             "title": "Scostamenti recenti",
             "empty": "Nessuno scostamento in questo periodo.",
-            "above": "Sopra :limit, massimo :value",
-            "below": "Sotto :limit, minimo :value",
-            "short": "breve",
+            "all": "Mostra tutti",
+            "date": "Data",
+            "metric": "Misura",
+            "duration": "Durata",
+            "maximum": "Massimo",
+            "under_five": "< 5 min",
             "minutes": ":count min",
-            "hours": ":hours h :minutes min"
+            "hours": ":hours h :minutes min",
+            "hours_only": ":hours h",
+            "lowest": "minimo :value",
+            "hint": "Uno scostamento è un periodo continuo fuori dal limite del locale. Il VOC conta solo dopo mezz'ora."
         },
-        "list_title": "Tutte le misurazioni"
+        "list_title": "Tutte le misurazioni",
+        "level": {
+            "temperature": {
+                "below": "Troppo freddo",
+                "low_warning": "Fresco",
+                "within": "Normale",
+                "warning": "Caldo",
+                "outside": "Troppo caldo"
+            },
+            "humidity": {
+                "below": "Troppo secco",
+                "low_warning": "Secco",
+                "within": "Normale",
+                "warning": "Umido",
+                "outside": "Troppo umido"
+            },
+            "ceiling": {
+                "within": "Normale",
+                "warning": "Attenzione",
+                "outside": "Troppo alto"
+            }
+        }
     }
 }

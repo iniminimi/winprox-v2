@@ -39,6 +39,9 @@
     --wp-danger-soft: rgba(248, 113, 113, 0.18);
     --wp-danger-border: rgba(220, 38, 38, 0.3);
     --wp-danger-text: #b91c1c;
+    /* Sense: te koud / te vochtig (azuurblauw) en te droog (oranje), zoals het D1S-scherm. */
+    --wp-sense-cold: #0284c7;
+    --wp-sense-dry: #ea580c;
 
     --wp-info: #2563eb;
     --wp-info-soft: rgba(37, 99, 235, 0.14);

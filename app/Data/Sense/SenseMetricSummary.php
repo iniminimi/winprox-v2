@@ -11,7 +11,7 @@ use App\Enums\SenseMetric;
 final class SenseMetricSummary
 {
     /**
-     * @param  list<float|null>  $series  gemiddelde per tijdvak, null = geen meting
+     * @param  list<float|null>  $series  uurgemiddelden over de laatste 24 uur tot de laatste meting, null = geen meting
      */
     public function __construct(
         public SenseMetric $metric,

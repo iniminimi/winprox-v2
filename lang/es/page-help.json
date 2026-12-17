@@ -1942,7 +1942,7 @@
                 },
                 {
                     "label": "Resumen",
-                    "text": "Arriba ve, por medición, el último valor, el más bajo y el más alto, y cuánto tiempo se mantuvo dentro de los límites. Debajo, la evolución con el límite, un mapa de calor por día y hora, y las desviaciones recientes. Ámbar significa cerca del límite, rojo fuera de él. El VOC solo cuenta como desviación tras media hora por encima del límite. El resumen usa los límites actuales."
+                    "text": "Arriba ve, por medición, el último valor, los extremos, las últimas 24 horas y cuánto tiempo se mantuvo dentro de los límites. Debajo, la evolución durante el día con el límite, un mapa de calor por día y hora, y las desviaciones recientes. Verde es normal. Ámbar y rojo: demasiado alto o caluroso. Azul: demasiado frío o húmedo. Naranja: demasiado seco. El VOC solo cuenta como desviación tras media hora por encima del límite. El resumen usa los límites actuales."
                 },
                 {
                     "label": "Descargar",

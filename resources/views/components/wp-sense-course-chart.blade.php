@@ -1,39 +1,59 @@
 @props([
     'course',
-    'labels' => [],
 ])
 
 @php
+    $chart = \App\Support\Sense\SenseChart::class;
+    $number = \App\Support\Sense\SenseNumber::class;
     $values = array_map(fn (array $point): ?float => $point['value'], $course->points);
     $count = count($values);
-    $width = 640;
-    $height = 240;
-    $left = 56;
-    $top = 28;
-    $plotWidth = $width - $left - 16;
-    $plotHeight = $height - $top - 20;
-    [$min, $max] = \App\Support\Sense\SenseChart::range($values, [$course->low, $course->high, $course->peakValue]);
-    $path = \App\Support\Sense\SenseChart::path($values, $left, $top, $plotWidth, $plotHeight, $min, $max);
-    $limits = array_values(array_filter([$course->low, $course->high], fn (?float $limit): bool => $limit !== null));
+    $width = 720;
+    $height = 270;
+    $left = 48;
+    $top = 16;
+    $plotWidth = $width - $left - 12;
+    $plotHeight = $height - $top - 30;
+    $bottom = $top + $plotHeight;
+    $decimals = $course->metric->isCeiling() ? 0 : 1;
+    $scale = $chart::scale($values, [$course->low, $course->high, $course->peakValue], $course->metric->isCeiling());
+    $curves = $chart::curves($chart::smooth($values), $left, $top, $plotWidth, $plotHeight, $scale['min'], $scale['max'], false, true);
+    $highY = $chart::y($course->high, $scale['min'], $scale['max'], $top, $plotHeight);
+    $highTone = \App\Enums\SenseLimitStatus::Outside->tone($course->metric);
+    $lowTone = \App\Enums\SenseLimitStatus::Below->tone($course->metric);
+    $lowY = $course->low !== null ? $chart::y($course->low, $scale['min'], $scale['max'], $top, $plotHeight) : null;
 
-    $peakX = null;
-    $peakY = null;
-    if ($course->peakValue !== null && $course->peakAt !== null && $count > 0) {
-        $first = $course->points[0]['at'];
-        $index = (int) floor($first->diffInMinutes($course->peakAt) / max(1, $course->bucketMinutes));
-        $peakX = \App\Support\Sense\SenseChart::x(min(max($index, 0), $count - 1), $count, $left, $plotWidth);
-        $peakY = \App\Support\Sense\SenseChart::y($course->peakValue, $min, $max, $top, $plotHeight);
+    $peak = null;
+    if ($course->peakValue !== null && $course->peakAt !== null) {
+        $minute = ((int) $course->peakAt->format('G')) * 60 + (int) $course->peakAt->format('i');
+        $peakX = round($left + ($minute / 1440) * $plotWidth, 1);
+        $peakY = $chart::y($course->peakValue, $scale['min'], $scale['max'], $top, $plotHeight);
+        $cardWidth = 104;
+        $cardHeight = 40;
+        $cardX = min(max($peakX - ($cardWidth / 2), $left + 4), $left + $plotWidth - $cardWidth - 4);
+        $cardY = $peakY - 12 - $cardHeight;
+        // Niet over de grenslijn: bij een piek onder de grens komt het kaartje eronder.
+        $crossesLimit = $cardY < $highY && $cardY + $cardHeight > $highY - 6;
+        if ($cardY < $top || ($crossesLimit && $peakY > $highY)) {
+            $cardY = $peakY + 12;
+        }
+        $cardY = min(max($cardY, $top), $bottom - $cardHeight - 4);
+        $peak = [
+            'x' => $peakX,
+            'y' => $peakY,
+            'card_x' => round($cardX, 1),
+            'card_y' => round($cardY, 1),
+            'width' => $cardWidth,
+            'height' => $cardHeight,
+            'outside' => $course->peakValue > $course->high || ($course->low !== null && $course->peakValue < $course->low),
+            'tone' => $course->low !== null && $course->peakValue < $course->low ? $lowTone : $highTone,
+            'value' => $number::withUnit($course->metric, $course->peakValue),
+            'time' => __('sense.overview.course.at', ['time' => $course->peakAt->format('H:i')]),
+        ];
     }
-    $peakLabel = $course->peakValue !== null && $course->peakAt !== null
-        ? __('sense.overview.course.peak', [
-            'value' => \App\Support\Sense\SenseNumber::withUnit($course->metric, $course->peakValue),
-            'when' => \App\Support\Sense\SenseBands::whenLabel($course->peakAt),
-        ])
-        : null;
 @endphp
 
 <div class="wp-sense-course">
-    @if ($path === '')
+    @if ($curves === [])
         <p class="wp-muted">{{ __('sense.readings.empty') }}</p>
     @else
         <svg
@@ -42,31 +62,44 @@
             role="img"
             aria-label="{{ __('sense.overview.course.aria', ['metric' => __($course->metric->labelKey())]) }}"
         >
-            <line class="wp-sense-course__axis" x1="{{ $left }}" y1="{{ $top + $plotHeight }}" x2="{{ $left + $plotWidth }}" y2="{{ $top + $plotHeight }}" />
-            <text class="wp-sense-course__tick" x="{{ $left - 8 }}" y="{{ $top + 4 }}" text-anchor="end">{{ \App\Support\Sense\SenseNumber::format($max, $course->metric->isCeiling() ? 0 : 1) }}</text>
-            <text class="wp-sense-course__tick" x="{{ $left - 8 }}" y="{{ $top + $plotHeight }}" text-anchor="end">{{ \App\Support\Sense\SenseNumber::format($min, $course->metric->isCeiling() ? 0 : 1) }}</text>
-            @foreach ($limits as $limit)
-                @php($limitY = \App\Support\Sense\SenseChart::y($limit, $min, $max, $top, $plotHeight))
-                <line class="wp-sense-course__limit" x1="{{ $left }}" y1="{{ $limitY }}" x2="{{ $left + $plotWidth }}" y2="{{ $limitY }}" />
-                <text class="wp-sense-course__limit-label" x="{{ $left + $plotWidth }}" y="{{ $limitY - 5 }}" text-anchor="end">{{ __('sense.overview.course.limit', ['value' => \App\Support\Sense\SenseNumber::withUnit($course->metric, $limit)]) }}</text>
+            <rect class="wp-sense-course__zone wp-sense-zone--{{ $highTone }}" x="{{ $left }}" y="{{ $top }}" width="{{ $plotWidth }}" height="{{ max(0, $highY - $top) }}" />
+            @if ($lowY !== null)
+                <rect class="wp-sense-course__zone wp-sense-zone--{{ $lowTone }}" x="{{ $left }}" y="{{ $lowY }}" width="{{ $plotWidth }}" height="{{ max(0, $bottom - $lowY) }}" />
+            @endif
+            @foreach ($scale['ticks'] as $tick)
+                @php($tickY = $chart::y($tick, $scale['min'], $scale['max'], $top, $plotHeight))
+                <line class="wp-sense-course__grid" x1="{{ $left }}" y1="{{ $tickY }}" x2="{{ $left + $plotWidth }}" y2="{{ $tickY }}" />
+                <text class="wp-sense-course__tick" x="{{ $left - 8 }}" y="{{ $tickY + 4 }}" text-anchor="end">{{ $number::format($tick, $tick == floor($tick) ? 0 : $decimals) }}</text>
             @endforeach
-            <path class="wp-sense-course__line" d="{{ $path }}" fill="none" />
-            @if ($peakX !== null && $peakY !== null)
-                <circle class="wp-sense-course__peak" cx="{{ $peakX }}" cy="{{ $peakY }}" r="5">
-                    <title>{{ $peakLabel }}</title>
-                </circle>
+            @foreach ([0, 4, 8, 12, 16, 20, 24] as $hour)
                 <text
-                    class="wp-sense-course__peak-label"
-                    x="{{ $peakX }}"
-                    y="{{ max($peakY - 10, 12) }}"
-                    text-anchor="{{ $peakX > $left + ($plotWidth * 0.75) ? 'end' : ($peakX < $left + ($plotWidth * 0.25) ? 'start' : 'middle') }}"
-                >{{ $peakLabel }}</text>
+                    class="wp-sense-course__tick"
+                    x="{{ round($left + ($hour / 24) * $plotWidth, 1) }}"
+                    y="{{ $bottom + 20 }}"
+                    text-anchor="{{ $hour === 0 ? 'start' : ($hour === 24 ? 'end' : 'middle') }}"
+                >{{ __('sense.overview.course.hour', ['hour' => str_pad((string) $hour, 2, '0', STR_PAD_LEFT)]) }}</text>
+            @endforeach
+            @foreach ($curves as $curve)
+                @if ($curve['dot'] !== null)
+                    <circle class="wp-sense-course__dot" cx="{{ $curve['dot'][0] }}" cy="{{ $curve['dot'][1] }}" r="3" />
+                @else
+                    <path class="wp-sense-course__area" d="{{ $curve['area'] }}" />
+                    <path class="wp-sense-course__line" d="{{ $curve['line'] }}" fill="none" />
+                @endif
+            @endforeach
+            <line class="wp-sense-course__limit wp-sense-stroke--{{ $highTone }}" x1="{{ $left }}" y1="{{ $highY }}" x2="{{ $left + $plotWidth }}" y2="{{ $highY }}" />
+            @if ($lowY !== null)
+                <line class="wp-sense-course__limit wp-sense-stroke--{{ $lowTone }}" x1="{{ $left }}" y1="{{ $lowY }}" x2="{{ $left + $plotWidth }}" y2="{{ $lowY }}" />
+            @endif
+            @if ($peak !== null)
+                <line class="wp-sense-course__peak-drop" x1="{{ $peak['x'] }}" y1="{{ $peak['y'] }}" x2="{{ $peak['x'] }}" y2="{{ $bottom }}" />
+                <circle @class(['wp-sense-course__peak', 'wp-sense-fill--'.$peak['tone'] => $peak['outside']]) cx="{{ $peak['x'] }}" cy="{{ $peak['y'] }}" r="5" />
+                <g class="wp-sense-course__card">
+                    <rect x="{{ $peak['card_x'] }}" y="{{ $peak['card_y'] }}" width="{{ $peak['width'] }}" height="{{ $peak['height'] }}" rx="8" />
+                    <text @class(['wp-sense-course__card-value', 'wp-sense-fill--'.$peak['tone'] => $peak['outside']]) x="{{ $peak['card_x'] + 10 }}" y="{{ $peak['card_y'] + 17 }}">{{ $peak['outside'] ? '⚠ ' : '' }}{{ $peak['value'] }}</text>
+                    <text class="wp-sense-course__card-time" x="{{ $peak['card_x'] + 10 }}" y="{{ $peak['card_y'] + 32 }}">{{ $peak['time'] }}</text>
+                </g>
             @endif
         </svg>
-        <div class="wp-sense-course__labels">
-            @foreach ($labels as $label)
-                <span>{{ $label }}</span>
-            @endforeach
-        </div>
     @endif
 </div>

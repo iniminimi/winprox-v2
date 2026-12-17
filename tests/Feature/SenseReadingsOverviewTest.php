@@ -92,12 +92,17 @@ it('vat de metingen van een dag samen per meetwaarde', function () {
         ->and($co2->max)->toBe(1100.0)
         ->and($co2->withinPercent)->toBe(60.0)
         ->and($co2->status)->toBe(SenseLimitStatus::Within)
-        ->and($co2->series)->toHaveCount(96);
+        ->and($co2->series)->toHaveCount(24)
+        // Laatste 24 uur per uur tot de laatste meting (10:20): het laatste uur is 10:00–11:00.
+        ->and($co2->series[23])->toBe(850.0)
+        ->and($co2->series[0])->toBeNull();
 
     expect($overview->summary(SenseMetric::Temperature)->withinPercent)->toBe(100.0);
 
     // Per kwartier: 10:00–10:15 = (700 + 850 + 1000) / 3, 10:15–10:30 = (1100 + 600) / 2.
     expect($overview->course->bucketMinutes)->toBe(15)
+        ->and($overview->course->day->toDateString())->toBe('2026-12-09')
+        ->and($overview->course->points)->toHaveCount(96)
         ->and($overview->course->points[0]['value'])->toBeNull()
         ->and($overview->course->points[40]['value'])->toBe(850.0)
         ->and($overview->course->points[41]['value'])->toBe(850.0)
@@ -134,9 +139,10 @@ it('zet let op vanaf 90 % van de bovengrens en binnen 10 % van de band', functio
         ->and($action->status(SenseMetric::Co2, 901, $point))->toBe(SenseLimitStatus::Outside)
         ->and($action->status(SenseMetric::Voc, 135, $point))->toBe(SenseLimitStatus::Warning)
         ->and($action->status(SenseMetric::Temperature, 22.0, $point))->toBe(SenseLimitStatus::Within)
-        ->and($action->status(SenseMetric::Temperature, 20.3, $point))->toBe(SenseLimitStatus::Warning)
+        ->and($action->status(SenseMetric::Temperature, 20.3, $point))->toBe(SenseLimitStatus::LowWarning)
         ->and($action->status(SenseMetric::Temperature, 23.7, $point))->toBe(SenseLimitStatus::Warning)
-        ->and($action->status(SenseMetric::Temperature, 19.9, $point))->toBe(SenseLimitStatus::Outside)
+        ->and($action->status(SenseMetric::Temperature, 19.9, $point))->toBe(SenseLimitStatus::Below)
+        ->and($action->status(SenseMetric::Humidity, 39.0, $point))->toBe(SenseLimitStatus::Below)
         ->and($action->status(SenseMetric::Humidity, 61.0, $point))->toBe(SenseLimitStatus::Outside);
 });
 
@@ -217,10 +223,29 @@ it('toont het overzicht op de pagina Metingen', function () {
         ->assertSee('Tijd binnen de limieten')
         ->assertSee('Warmtekaart')
         ->assertSee('Recente afwijkingen')
-        ->assertSee('Boven 900 ppm, hoogste 1.000 ppm')
+        ->assertSee('CO₂ – verloop doorheen de dag')
+        ->assertSee('Grens (900 ppm)')
+        ->assertSee('Toon alle')
+        ->assertSee('Wo 09/12 – 10:00')
+        ->assertSee('&lt; 5 min', false)
+        ->assertSee('1.000 ppm')
         ->assertSee('Alle metingen')
         ->assertSee('wp-sense-course__limit', false)
-        ->assertSee('wp-sense-heatmap__cell--outside', false);
+        ->assertSee('wp-sense-course__card', false)
+        ->assertSee('wp-sense-level--hot', false);
+});
+
+it('kleurt te koud blauw en te warm rood, te droog oranje en te vochtig blauw', function () {
+    expect(SenseLimitStatus::Below->tone(SenseMetric::Temperature))->toBe('cold')
+        ->and(SenseLimitStatus::LowWarning->tone(SenseMetric::Temperature))->toBe('cool')
+        ->and(SenseLimitStatus::Warning->tone(SenseMetric::Temperature))->toBe('warm')
+        ->and(SenseLimitStatus::Outside->tone(SenseMetric::Temperature))->toBe('hot')
+        ->and(SenseLimitStatus::Below->tone(SenseMetric::Humidity))->toBe('dry')
+        ->and(SenseLimitStatus::Outside->tone(SenseMetric::Humidity))->toBe('cold')
+        ->and(SenseLimitStatus::Outside->tone(SenseMetric::Co2))->toBe('hot')
+        ->and(SenseLimitStatus::Below->pillVariant(SenseMetric::Temperature))->toBe('wp-pill--cold')
+        ->and(SenseLimitStatus::scaleFor(SenseMetric::Co2))->toHaveCount(3)
+        ->and(__(SenseLimitStatus::Below->labelKey(SenseMetric::Temperature), [], 'nl'))->toBe('Te koud');
 });
 
 it('geeft het overzicht via de API met de juiste sleutel', function () {
@@ -263,4 +288,30 @@ it('weigert het overzicht van een andere organisatie via de API', function () {
     $this->withToken($token)
         ->getJson(route('api.v1.sense.overview', ['sensePoint' => $point->id, 'from' => '2026-12-09', 'until' => '2026-12-09']))
         ->assertNotFound();
+});
+
+it('kiest een dag van een langere periode voor het verloop en zet de lijst op alarmen', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-10 12:00:00', config('app.timezone')));
+    ['tenant' => $tenant, 'admin' => $admin, 'unit' => $unit, 'point' => $point] = senseOverviewRoom();
+    senseOverviewReading($point, '2026-12-03 09:00:00', co2: 1200);
+    senseOverviewReading($point, '2026-12-08 14:00:00', co2: 700);
+    senseOverviewReading($point, '2026-12-08 14:05:00', co2: 750);
+
+    $overview = app(BuildSenseReadingsOverviewAction::class)->handle(
+        (int) $tenant->id,
+        (int) $point->id,
+        CarbonImmutable::parse('2026-12-03', config('app.timezone'))->startOfDay(),
+        CarbonImmutable::parse('2026-12-09', config('app.timezone'))->endOfDay(),
+    );
+
+    // Het verloop toont de dag van de laatste meting; de piek van 3 december hoort er niet bij.
+    expect($overview->course->day->toDateString())->toBe('2026-12-08')
+        ->and($overview->course->peakValue)->toBe(750.0)
+        ->and($overview->summary(SenseMetric::Co2)->max)->toBe(1200.0);
+
+    \Livewire\Livewire::actingAs($admin)
+        ->withQueryParams(['from' => '2026-12-03', 'until' => '2026-12-09'])
+        ->test(\App\Livewire\Sense\Readings::class, ['unit' => $unit])
+        ->call('showAlarms')
+        ->assertSet('alarmsOnly', true);
 });

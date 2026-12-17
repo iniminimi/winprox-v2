@@ -71,21 +71,23 @@
         "empty_alarms": "No alarms in this period."
     },
     "overview": {
-        "status": {
-            "within": "Normal",
-            "warning": "Watch",
-            "outside": "Outside the limit"
-        },
         "cards": {
-            "range": "Min :min · max :max",
-            "within": "within the limit"
+            "range": "Min. :min · Max. :max",
+            "max": "Max. :max",
+            "within": "Within limit"
         },
         "course": {
-            "title": "Trend",
+            "title": ":metric – trend through the day",
+            "day": ":day, average per quarter hour",
+            "today": "Today",
+            "yesterday": "Yesterday",
             "metric": "Measurement",
-            "limit": "Limit :value",
-            "peak": "Peak :value, :when",
-            "aria": "Trend of :metric with the limit"
+            "legend_readings": "Readings",
+            "legend_limit": "Limit (:value)",
+            "legend_band": "Limits (:low – :high)",
+            "at": "at :time",
+            "hour": ":hour:00",
+            "aria": "Trend of :metric through the day, with the limit"
         },
         "within": {
             "title": "Time within the limits",
@@ -99,12 +101,39 @@
         "deviations": {
             "title": "Recent deviations",
             "empty": "No deviations in this period.",
-            "above": "Above :limit, highest :value",
-            "below": "Below :limit, lowest :value",
-            "short": "short",
+            "all": "Show all",
+            "date": "Date",
+            "metric": "Measurement",
+            "duration": "Duration",
+            "maximum": "Maximum",
+            "under_five": "< 5 min",
             "minutes": ":count min",
-            "hours": ":hours h :minutes min"
+            "hours": ":hours h :minutes min",
+            "hours_only": ":hours h",
+            "lowest": "lowest :value",
+            "hint": "A deviation is an unbroken period outside the room's limit. VOC only counts after half an hour."
         },
-        "list_title": "All readings"
+        "list_title": "All readings",
+        "level": {
+            "temperature": {
+                "below": "Too cold",
+                "low_warning": "Cool",
+                "within": "Normal",
+                "warning": "Warm",
+                "outside": "Too warm"
+            },
+            "humidity": {
+                "below": "Too dry",
+                "low_warning": "Dry",
+                "within": "Normal",
+                "warning": "Humid",
+                "outside": "Too humid"
+            },
+            "ceiling": {
+                "within": "Normal",
+                "warning": "Watch",
+                "outside": "Too high"
+            }
+        }
     }
 }

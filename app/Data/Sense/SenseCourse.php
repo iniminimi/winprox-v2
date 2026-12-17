@@ -7,7 +7,7 @@ namespace App\Data\Sense;
 use App\Enums\SenseMetric;
 use Carbon\CarbonImmutable;
 
-/** Verloop van één meetwaarde over de periode, met de grenzen en de piek. */
+/** Verloop van één meetwaarde doorheen een dag (per kwartier), met de grenzen en de piek. */
 final class SenseCourse
 {
     /**
@@ -15,6 +15,7 @@ final class SenseCourse
      */
     public function __construct(
         public SenseMetric $metric,
+        public CarbonImmutable $day,
         public int $bucketMinutes,
         public array $points,
         public ?float $low,
@@ -28,6 +29,7 @@ final class SenseCourse
     {
         return [
             'metric' => $this->metric->value,
+            'day' => $this->day->toDateString(),
             'bucket_minutes' => $this->bucketMinutes,
             'points' => array_map(fn (array $point): array => [
                 'at' => $point['at']->toIso8601String(),

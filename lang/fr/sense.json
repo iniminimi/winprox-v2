@@ -71,21 +71,23 @@
         "empty_alarms": "Aucune alarme sur cette période."
     },
     "overview": {
-        "status": {
-            "within": "Normal",
-            "warning": "Attention",
-            "outside": "Hors limite"
-        },
         "cards": {
-            "range": "Min :min · max :max",
-            "within": "dans la limite"
+            "range": "Min. :min · Max. :max",
+            "max": "Max. :max",
+            "within": "Dans la limite"
         },
         "course": {
-            "title": "Évolution",
+            "title": ":metric – évolution sur la journée",
+            "day": ":day, moyenne par quart d'heure",
+            "today": "Aujourd'hui",
+            "yesterday": "Hier",
             "metric": "Mesure",
-            "limit": "Limite :value",
-            "peak": "Pic :value, :when",
-            "aria": "Évolution de :metric avec la limite"
+            "legend_readings": "Mesures",
+            "legend_limit": "Limite (:value)",
+            "legend_band": "Limites (:low – :high)",
+            "at": "à :time",
+            "hour": ":hourh",
+            "aria": "Évolution de :metric sur la journée, avec la limite"
         },
         "within": {
             "title": "Temps dans les limites",
@@ -99,12 +101,39 @@
         "deviations": {
             "title": "Écarts récents",
             "empty": "Aucun écart sur cette période.",
-            "above": "Au-dessus de :limit, maximum :value",
-            "below": "En dessous de :limit, minimum :value",
-            "short": "bref",
+            "all": "Tout afficher",
+            "date": "Date",
+            "metric": "Mesure",
+            "duration": "Durée",
+            "maximum": "Maximum",
+            "under_five": "< 5 min",
             "minutes": ":count min",
-            "hours": ":hours h :minutes min"
+            "hours": ":hours h :minutes min",
+            "hours_only": ":hours h",
+            "lowest": "minimum :value",
+            "hint": "Un écart est une période continue hors de la limite du local. Le COV ne compte qu'après une demi-heure."
         },
-        "list_title": "Toutes les mesures"
+        "list_title": "Toutes les mesures",
+        "level": {
+            "temperature": {
+                "below": "Trop froid",
+                "low_warning": "Frais",
+                "within": "Normal",
+                "warning": "Chaud",
+                "outside": "Trop chaud"
+            },
+            "humidity": {
+                "below": "Trop sec",
+                "low_warning": "Sec",
+                "within": "Normal",
+                "warning": "Humide",
+                "outside": "Trop humide"
+            },
+            "ceiling": {
+                "within": "Normal",
+                "warning": "Attention",
+                "outside": "Trop élevé"
+            }
+        }
     }
 }

@@ -43,9 +43,9 @@ Query: `from` and `until` (`Y-m-d`, at most 31 days, `until` ≥ `from`, same ru
 `data`:
 
 - `readings`: number of readings in the period.
-- `metrics[]` (temperature, humidity, co2, voc): `latest`, `min`, `max`, `within_percent` (share of readings inside the limits), `status` of the latest value (`within`, `warning`, `outside`), `low` (null for CO₂ and VOC), `high`, `series` (average per time slot, null = no reading).
-- `course`: `bucket_minutes` (15 for one day, 60 up to 7 days, else 240), `points[]` with `at` and `value`, `low`, `high`, `peak` (`value`, `at`; highest reading).
+- `metrics[]` (temperature, humidity, co2, voc): `latest`, `min`, `max`, `within_percent` (share of readings inside the limits), `status` of the latest value (`below`, `low_warning`, `within`, `warning`, `outside`), `low` (null for CO₂ and VOC), `high`, `series` (hourly averages over the 24 hours up to the latest reading, null = no reading).
+- `course`: the day of the latest reading in the period (`day`), `bucket_minutes` 15, `points[]` (96) with `at` and `value`, `low`, `high`, `peak` (`value`, `at`; highest reading of that day).
 - `heatmap`: `hours` (6–20), `rows[]` per weekday (1 = Monday) with `cells[]` `hour`, `value` (average), `status`.
 - `deviations[]`: up to 5 latest, newest first: `metric`, `direction` (`above`, `below`), `started_at`, `ended_at`, `duration_minutes`, `extreme`, `limit`, `readings`. Consecutive readings outside the limit form one deviation; a reading inside the limit or more than 15 minutes without a reading ends it. VOC counts only after 30 minutes above its limit.
 
-Status: `warning` is from 90 % of the upper limit for CO₂ and VOC, and within 10 % of the band near the lower or upper limit for temperature and humidity. A VOC value above the limit for less than 30 minutes is `warning`. The overview uses the room’s current limits, also for days before a season change.
+Status: `warning` is from 90 % of the upper limit for CO₂ and VOC, and within 10 % of the band near the upper limit for temperature and humidity; `low_warning` is within 10 % near the lower limit, `below` under it. A VOC value above the limit for less than 30 minutes is `warning`. The overview uses the room’s current limits, also for days before a season change.

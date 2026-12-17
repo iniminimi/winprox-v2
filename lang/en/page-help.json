@@ -1942,7 +1942,7 @@
                 },
                 {
                     "label": "Overview",
-                    "text": "At the top you see, per measurement, the latest value, the lowest and highest, and how much of the time it stayed within the limits. Below that, the trend with the limit, a heat map per weekday and hour, and the recent deviations. Amber means close to the limit, red means outside it. VOC only counts as a deviation after half an hour above the limit. The overview uses the current limits."
+                    "text": "At the top you see, per measurement, the latest value, the extremes, the last 24 hours and how much of the time it stayed within the limits. Below that, the trend through the day with the limit, a heat map per weekday and hour, and the recent deviations. Green is normal. Amber and red: too high or too warm. Blue: too cold or too humid. Orange: too dry. VOC only counts as a deviation after half an hour above the limit. The overview uses the current limits."
                 },
                 {
                     "label": "Download",

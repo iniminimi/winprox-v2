@@ -17,13 +17,15 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * Visueel overzicht van één Sense-scherm: kaarten per meetwaarde, verloop met grens,
+ * Visueel overzicht van één Sense-scherm: kaarten per meetwaarde (laatste 24 uur), verloop doorheen de dag met grens,
  * tijd binnen de grenzen, warmtekaart (weekdag × uur) en recente afwijkingen.
  * Alles wordt in SQL samengevat; alleen de metingen buiten de grens worden overlopen.
  * De grenzen zijn die van nu (na een seizoenswissel rekent het overzicht met de nieuwe).
  */
 class BuildSenseReadingsOverviewAction
 {
+    private const COURSE_MINUTES = 15;
+
     public function __construct(private ListSenseDeviationsAction $deviations) {}
 
     public function handle(
@@ -38,21 +40,18 @@ class BuildSenseReadingsOverviewAction
         }
 
         $point = SensePoint::query()->where('tenant_id', $tenantId)->findOrFail($sensePointId);
-        $days = (int) $from->startOfDay()->diffInDays($until->startOfDay()) + 1;
-        $bucketMinutes = match (true) {
-            $days <= 1 => 15,
-            $days <= 7 => 60,
-            default => 240,
-        };
-        $bucketCount = intdiv($days * 1440, $bucketMinutes);
-
         $stats = $this->stats($tenantId, $point, $from, $until);
         $total = (int) ($stats['total'] ?? 0);
         $latest = $this->readings($tenantId, $point, $from, $until)
             ->orderByDesc('recorded_at')
             ->orderByDesc('id')
             ->first();
-        $series = $this->series($tenantId, $point, $from, $until, $bucketMinutes, $bucketCount);
+        // Kaarten: uurgemiddelden over de laatste 24 uur tot de laatste meting.
+        // Verloop: de dag van de laatste meting, per kwartier.
+        $lastAt = $latest instanceof SenseReading ? $latest->recorded_at->toImmutable() : $until;
+        $spark = $this->series($tenantId, $point, $lastAt->startOfHour()->subHours(23), $lastAt, 60, 24);
+        $day = $lastAt->startOfDay();
+        $daySeries = $this->series($tenantId, $point, $day, $day->endOfDay(), self::COURSE_MINUTES, intdiv(1440, self::COURSE_MINUTES));
         $allDeviations = $this->deviations->handle($tenantId, $point, $from, $until);
 
         $summaries = [];
@@ -71,12 +70,12 @@ class BuildSenseReadingsOverviewAction
                     : null,
                 low: $this->low($point, $each),
                 high: $this->high($point, $each),
-                series: array_map(fn (array $bucket): ?float => $bucket[$column], $series),
+                series: array_map(fn (array $bucket): ?float => $bucket[$column], $spark),
             );
         }
 
         $peak = $total > 0
-            ? $this->readings($tenantId, $point, $from, $until)
+            ? $this->readings($tenantId, $point, $day, $day->endOfDay())
                 ->orderByDesc($metric->value)
                 ->orderBy('recorded_at')
                 ->first(['recorded_at', $metric->value])
@@ -84,11 +83,12 @@ class BuildSenseReadingsOverviewAction
 
         $course = new SenseCourse(
             metric: $metric,
-            bucketMinutes: $bucketMinutes,
+            day: $day,
+            bucketMinutes: self::COURSE_MINUTES,
             points: array_map(fn (array $bucket): array => [
                 'at' => $bucket['at'],
                 'value' => $bucket[$metric->value],
-            ], $series),
+            ], $daySeries),
             low: $this->low($point, $metric),
             high: $this->high($point, $metric),
             peakValue: $peak instanceof SenseReading ? $this->rounded($metric, (float) $peak->{$metric->value}) : null,
@@ -123,15 +123,21 @@ class BuildSenseReadingsOverviewAction
                 : SenseLimitStatus::Within;
         }
 
-        if ($value < $low || $value > $high) {
+        if ($value < $low) {
+            return SenseLimitStatus::Below;
+        }
+
+        if ($value > $high) {
             return SenseLimitStatus::Outside;
         }
 
         $margin = ($high - $low) * (float) config('sense.overview.band_margin', 0.1);
 
-        return $value < $low + $margin || $value > $high - $margin
-            ? SenseLimitStatus::Warning
-            : SenseLimitStatus::Within;
+        return match (true) {
+            $value < $low + $margin => SenseLimitStatus::LowWarning,
+            $value > $high - $margin => SenseLimitStatus::Warning,
+            default => SenseLimitStatus::Within,
+        };
     }
 
     /**

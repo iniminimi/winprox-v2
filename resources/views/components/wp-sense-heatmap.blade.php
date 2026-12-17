@@ -22,7 +22,7 @@
                         <td
                             @class([
                                 'wp-sense-heatmap__cell',
-                                'wp-sense-heatmap__cell--'.$cell['status']?->value => $cell['status'] !== null,
+                                'wp-sense-level--'.$cell['status']?->tone($heatmap->metric) => $cell['status'] !== null,
                                 'wp-sense-heatmap__cell--empty' => $cell['status'] === null,
                             ])
                             @if ($cellLabel) title="{{ $cellLabel }}" @endif

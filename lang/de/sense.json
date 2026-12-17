@@ -71,21 +71,23 @@
         "empty_alarms": "Keine Alarme in diesem Zeitraum."
     },
     "overview": {
-        "status": {
-            "within": "Normal",
-            "warning": "Achtung",
-            "outside": "Außerhalb der Grenze"
-        },
         "cards": {
-            "range": "Min :min · max :max",
-            "within": "innerhalb der Grenze"
+            "range": "Min. :min · Max. :max",
+            "max": "Max. :max",
+            "within": "Innerhalb der Grenze"
         },
         "course": {
-            "title": "Verlauf",
+            "title": ":metric – Verlauf über den Tag",
+            "day": ":day, Durchschnitt pro Viertelstunde",
+            "today": "Heute",
+            "yesterday": "Gestern",
             "metric": "Messwert",
-            "limit": "Grenze :value",
-            "peak": "Spitze :value, :when",
-            "aria": "Verlauf von :metric mit der Grenze"
+            "legend_readings": "Messungen",
+            "legend_limit": "Grenze (:value)",
+            "legend_band": "Grenzen (:low – :high)",
+            "at": "um :time",
+            "hour": ":hour Uhr",
+            "aria": "Verlauf von :metric über den Tag, mit der Grenze"
         },
         "within": {
             "title": "Zeit innerhalb der Grenzen",
@@ -99,12 +101,39 @@
         "deviations": {
             "title": "Letzte Abweichungen",
             "empty": "Keine Abweichungen in diesem Zeitraum.",
-            "above": "Über :limit, höchster Wert :value",
-            "below": "Unter :limit, niedrigster Wert :value",
-            "short": "kurz",
+            "all": "Alle anzeigen",
+            "date": "Datum",
+            "metric": "Messwert",
+            "duration": "Dauer",
+            "maximum": "Maximum",
+            "under_five": "< 5 Min.",
             "minutes": ":count Min.",
-            "hours": ":hours Std. :minutes Min."
+            "hours": ":hours Std. :minutes Min.",
+            "hours_only": ":hours Std.",
+            "lowest": "niedrigster :value",
+            "hint": "Eine Abweichung ist ein zusammenhängender Zeitraum außerhalb der Grenze des Raums. VOC zählt erst nach einer halben Stunde."
         },
-        "list_title": "Alle Messungen"
+        "list_title": "Alle Messungen",
+        "level": {
+            "temperature": {
+                "below": "Zu kalt",
+                "low_warning": "Kühl",
+                "within": "Normal",
+                "warning": "Warm",
+                "outside": "Zu warm"
+            },
+            "humidity": {
+                "below": "Zu trocken",
+                "low_warning": "Trocken",
+                "within": "Normal",
+                "warning": "Feucht",
+                "outside": "Zu feucht"
+            },
+            "ceiling": {
+                "within": "Normal",
+                "warning": "Achtung",
+                "outside": "Zu hoch"
+            }
+        }
     }
 }
