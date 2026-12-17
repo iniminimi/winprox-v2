@@ -206,6 +206,8 @@ class Settings extends Component
 
     public string $timeClockReminderMinutes = '5';
 
+    public string $timeWorkerLockoutRelease = '5';
+
     public bool $customersOnLocation = false;
 
     public string $timeGpsVisitRadiusMeters = '250';
@@ -509,6 +511,7 @@ class Settings extends Component
                 'time_allow_external_workers' => $this->timeAllowExternalWorkers,
                 'time_clock_reminders' => $this->timeClockReminders,
                 'time_clock_reminder_minutes' => $this->timeClockReminderMinutes,
+                'worker_lockout_release_minutes' => (int) $this->timeWorkerLockoutRelease,
             ],
             UpdateTenantTimeClockSecurityRequest::ruleSet(),
         )->validate();
@@ -1463,6 +1466,7 @@ class Settings extends Component
         $this->timeAllowExternalWorkers = (bool) $tenant->time_allow_external_workers;
         $this->timeClockReminders = (bool) ($tenant->time_clock_reminders ?? true);
         $this->timeClockReminderMinutes = (string) $tenant->clockReminderMinutes();
+        $this->timeWorkerLockoutRelease = (string) $tenant->workerLockoutRelease()->value;
         $this->customersOnLocation = $tenant->customersOnLocation();
         $this->timeGpsVisitRadiusMeters = $tenant->time_gps_visit_radius_meters
             ? (string) $tenant->time_gps_visit_radius_meters

@@ -304,7 +304,15 @@
         "clock_reminder_minutes": "Spielraum in Minuten",
         "clock_reminder_minutes_hint": "Nach wie vielen Minuten die Erinnerung gesendet wird (1 bis 60, Standard 5).",
         "team_roster": "Team-Dienstplan für Ausführer sichtbar",
-        "team_roster_hint": "Ausführer sehen auf ihrem Handy den veröffentlichten Dienstplan der Kollegen an ihrem/ihren Standort(en)."
+        "team_roster_hint": "Ausführer sehen auf ihrem Handy den veröffentlichten Dienstplan der Kollegen an ihrem/ihren Standort(en).",
+        "lockout_release": "Gesperrte Ausführende automatisch freigeben nach",
+        "lockout_release_hint": "Nach 2 falschen Anmeldeversuchen (Symbol oder PIN) wird ein Ausführender gesperrt. Nach dieser Zeit kann er es selbst erneut versuchen. Entsperren über den Startbildschirm oder durch den Teamleiter ist immer möglich.",
+        "lockout_release_options": {
+            "0": "Nie (nur manuell entsperren)",
+            "5": "5 Minuten",
+            "15": "15 Minuten",
+            "60": "1 Stunde"
+        }
     },
     "customers_on_location": {
         "title": "Kunden vor Ort",

@@ -4,13 +4,16 @@ namespace App\Support\Portal;
 
 use App\Actions\Portal\ClearWorkerIconLockoutAction;
 use App\Actions\Portal\RecordWorkerIconFailedAttemptAction;
+use App\Actions\Workers\ReleaseExpiredWorkerLockoutAction;
+use App\Enums\WorkerLockoutRelease;
 use App\Models\InternalTeam;
 use App\Models\Worker;
 
 /**
  * Beperkt foute icoon-aanmeldpogingen per QR-bezoek (sessie) én per bekend
  * toestel (worker-rij). Na 2 foute pogingen is de worker geblokkeerd tot een
- * beheerder ontgrendelt of het icoon reset.
+ * beheerder of teamleader ontgrendelt, of tot de wachttijd van de organisatie
+ * voorbij is (standaard 5 minuten, instelbaar; ook voor pincode).
  */
 final class WorkerIconGuard
 {
@@ -36,13 +39,27 @@ final class WorkerIconGuard
 
     public static function isBlocked(InternalTeam $team): bool
     {
+        $teamId = (int) $team->id;
         $worker = WorkerDeviceSession::rememberedWorkerOnTeam($team);
 
-        if (session(self::blockedSessionKey((int) $team->id)) === true) {
-            // Bekende uitvoerder die intussen ontgrendeld werd (beheer of
-            // teamleader): de blokkade van dit QR-bezoek vervalt mee.
+        // Wachttijd van de organisatie voorbij: de blokkade vervalt vanzelf.
+        if ($worker !== null && app(ReleaseExpiredWorkerLockoutAction::class)->handle($worker)) {
+            $worker->refresh();
+        }
+
+        $blockedAt = session(self::blockedSessionKey($teamId));
+        if ($blockedAt !== null && $blockedAt !== false) {
+            // Bekende uitvoerder die intussen vrijkwam (beheer, teamleader of
+            // wachttijd): de blokkade van dit QR-bezoek vervalt mee.
             if ($worker !== null && $worker->field_icon_locked_at === null && (int) $worker->field_icon_failed_attempts === 0) {
-                self::clearSessionForTeam((int) $team->id);
+                self::clearSessionForTeam($teamId);
+
+                return false;
+            }
+
+            // Onbekend toestel: alleen de sessie telt, met dezelfde wachttijd.
+            if ($worker === null && is_int($blockedAt) && self::sessionBlockExpired($team, $blockedAt)) {
+                self::clearSessionForTeam($teamId);
 
                 return false;
             }
@@ -51,6 +68,16 @@ final class WorkerIconGuard
         }
 
         return $worker !== null && $worker->field_icon_locked_at !== null;
+    }
+
+    private static function sessionBlockExpired(InternalTeam $team, int $blockedAt): bool
+    {
+        $release = $team->tenant?->workerLockoutRelease() ?? WorkerLockoutRelease::DEFAULT;
+        if ($release === WorkerLockoutRelease::Never) {
+            return false;
+        }
+
+        return $blockedAt + ($release->value * 60) <= now()->getTimestamp();
     }
 
     public static function remainingAttempts(InternalTeam $team): int
@@ -71,7 +98,7 @@ final class WorkerIconGuard
         session([self::attemptsSessionKey($teamId) => $attempts]);
 
         if ($attempts >= self::MAX_FAILED_ATTEMPTS) {
-            session([self::blockedSessionKey($teamId) => true]);
+            session([self::blockedSessionKey($teamId) => now()->getTimestamp()]);
         }
 
         $worker = WorkerDeviceSession::rememberedWorkerOnTeam($team);

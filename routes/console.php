@@ -11,6 +11,7 @@ Artisan::command('inspire', function () {
 Schedule::command('winprox:sense-sync-season')->dailyAt('00:05')->timezone('Europe/Brussels');
 Schedule::command('winprox:reservations-expire-pending')->everyFiveMinutes();
 Schedule::command('winprox:qr-report-email-holds-expire')->everyFiveMinutes();
+Schedule::command('winprox:workers-release-expired-lockouts')->everyMinute()->withoutOverlapping(2);
 Schedule::command('winprox:recurrence-tick')->dailyAt('06:00');
 Schedule::command('winprox:time-auto-close-stale')->everyFiveMinutes()->withoutOverlapping(4);
 Schedule::command('winprox:time-remind-clock-in')->everyMinute()->withoutOverlapping(2);

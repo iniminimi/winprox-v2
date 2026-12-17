@@ -512,7 +512,7 @@
                     "Die API, das öffentliche Meldeformular und die Verwaltungsanmeldung begrenzen wiederholte Anfragen.",
                     "QR-Meldungen auf dem öffentlichen Portal bleiben unsichtbar, bis ein Administrator sie freigibt.",
                     "Supportzugang ist die Ausnahme und standardmäßig nur lesend.",
-                    "Ein Telefon ist mit einem Ausführenden verknüpft. Verwaltung oder Teamleitung kann die Verknüpfung freigeben. Wiederholte Fehlanmeldung bleibt bis zur Freigabe gesperrt.",
+                    "Ein Telefon ist mit einem Ausführenden verknüpft. Verwaltung oder Teamleitung kann die Verknüpfung freigeben. Wiederholte Fehlanmeldung wird vorübergehend gesperrt; Verwaltung oder Teamleitung kann sofort entsperren.",
                     "PIN und Anmeldung per Fingerabdruck oder Gesicht am Clock Point sind standardmäßig aktiv; ein Administrator kann sie ausschalten. Optionale GPS-Prüfung beim Einstempeln.",
                     "Bei einem unerwarteten Fehler sieht der Benutzer eine verständliche Meldung mit einem kurzen Referenzcode, nie technische Details. Derselbe Code steht im geschützten Serverprotokoll, sodass der Support den Fehler schnell findet. WinProx wird sofort benachrichtigt."
                 ]

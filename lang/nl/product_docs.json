@@ -512,7 +512,7 @@
                     "De API, het publieke meldformulier en de beheerlogin begrenzen herhaalde verzoeken.",
                     "QR-meldingen op het publieke portaal blijven onzichtbaar tot een beheerder ze goedkeurt.",
                     "Supporttoegang is uitzonderlijk en standaard alleen-lezen.",
-                    "Een telefoon wordt aan één uitvoerder gekoppeld. Beheer of een teamleader kan die koppeling vrijgeven. Herhaalde foute aanmelding wordt geblokkeerd tot vrijgave.",
+                    "Een telefoon wordt aan één uitvoerder gekoppeld. Beheer of een teamleader kan die koppeling vrijgeven. Herhaalde foute aanmelding wordt tijdelijk geblokkeerd; beheer of een teamleader kan meteen ontgrendelen.",
                     "PIN en aanmelden met vingerafdruk of gezicht op Clock Point staan standaard aan; een beheerder kan ze uitzetten. Optionele GPS-controle bij inklokken.",
                     "Bij een onverwachte fout ziet de gebruiker een begrijpelijke melding met een korte referentiecode, nooit technische details. Dezelfde code staat in het beveiligde serverlog, zodat support de fout snel terugvindt. WinProx krijgt meteen een melding."
                 ]

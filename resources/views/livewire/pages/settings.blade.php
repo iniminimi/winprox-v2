@@ -459,6 +459,19 @@
                 @error('timeRequireWorkerPin') <p class="wp-error">{{ $message }}</p> @enderror
 
                 @unless ($checkmateMode ?? false)
+                <div class="wp-field">
+                    <label class="wp-label" for="timeWorkerLockoutRelease">{{ __('settings.time_clock.lockout_release') }}</label>
+                    <select id="timeWorkerLockoutRelease" class="wp-select" wire:model="timeWorkerLockoutRelease">
+                        @foreach (\App\Enums\WorkerLockoutRelease::cases() as $lockoutRelease)
+                            <option value="{{ $lockoutRelease->value }}">{{ __($lockoutRelease->labelKey()) }}</option>
+                        @endforeach
+                    </select>
+                    <p class="wp-hint">{{ __('settings.time_clock.lockout_release_hint') }}</p>
+                    @error('worker_lockout_release_minutes') <p class="wp-error">{{ $message }}</p> @enderror
+                </div>
+                @endunless
+
+                @unless ($checkmateMode ?? false)
                 <label class="wp-switch">
                     <input type="checkbox" wire:model="timeWorkerPasskeys">
                     <span class="wp-switch__track" aria-hidden="true"></span>

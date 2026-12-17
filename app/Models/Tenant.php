@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\MessageContactScope;
+use App\Enums\WorkerLockoutRelease;
 use App\Support\Qr\QrCenterLogo;
 use App\Support\Qr\QrStickerSheetTemplate;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -62,6 +63,7 @@ class Tenant extends Model
         'payroll_codes_required_from',
         'time_clock_reminders',
         'time_clock_reminder_minutes',
+        'worker_lockout_release_minutes',
         'enterprise_number',
         'foreign_vat_number',
         'presence_compliance_enabled',
@@ -124,6 +126,7 @@ class Tenant extends Model
             'payroll_codes_required_from' => 'date',
             'time_clock_reminders' => 'boolean',
             'time_clock_reminder_minutes' => 'integer',
+            'worker_lockout_release_minutes' => 'integer',
             'presence_compliance_enabled' => 'boolean',
             'presence_rsz_client_id' => 'encrypted',
             'presence_rsz_private_key' => 'encrypted',
@@ -420,6 +423,13 @@ class Tenant extends Model
         $minutes = (int) ($this->time_clock_reminder_minutes ?? 5);
 
         return min(60, max(1, $minutes));
+    }
+
+    /** Na hoeveel minuten een geblokkeerde uitvoerder vanzelf vrijkomt (Never = alleen manueel). */
+    public function workerLockoutRelease(): WorkerLockoutRelease
+    {
+        return WorkerLockoutRelease::tryFrom((int) ($this->worker_lockout_release_minutes ?? WorkerLockoutRelease::DEFAULT->value))
+            ?? WorkerLockoutRelease::DEFAULT;
     }
 
     /** Checkmate = plan-preset (RSZ-compliance) — zie docs/CHECKMATE.md. */

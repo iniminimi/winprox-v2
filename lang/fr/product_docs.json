@@ -512,7 +512,7 @@
                     "L’API, le formulaire public de signalement et la connexion back-office limitent les demandes répétées.",
                     "Les signalements QR sur le portail public restent invisibles jusqu’à l’approbation d’un administrateur.",
                     "L’accès support est exceptionnel et en lecture seule par défaut.",
-                    "Un téléphone est lié à un seul exécutant. Un administrateur ou un chef d’équipe peut libérer ce lien. Une connexion erronée répétée reste bloquée jusqu’à la libération.",
+                    "Un téléphone est lié à un seul exécutant. Un administrateur ou un chef d’équipe peut libérer ce lien. Une connexion erronée répétée est bloquée temporairement ; un administrateur ou un chef d’équipe peut débloquer immédiatement.",
                     "Le PIN et la connexion par empreinte digitale ou visage sur Clock Point sont activés par défaut ; un administrateur peut les désactiver. Contrôle GPS en option à l’entrée.",
                     "En cas d'erreur inattendue, l'utilisateur voit un message compréhensible avec un court code de référence, jamais de détails techniques. Le même code figure dans le journal sécurisé du serveur, ce qui permet au support de retrouver l'erreur rapidement. WinProx est averti immédiatement."
                 ]

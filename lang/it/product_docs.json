@@ -512,7 +512,7 @@
                     "L’API, il modulo pubblico di segnalazione e l’accesso di gestione limitano le richieste ripetute.",
                     "Le segnalazioni QR sul portale pubblico restano invisibili finché un amministratore non le approva.",
                     "L’accesso di supporto è eccezionale e in sola lettura per impostazione predefinita.",
-                    "Un telefono è collegato a un solo esecutore. Gestione o un caposquadra può sciogliere quel collegamento. Un accesso errato ripetuto resta bloccato fino allo sblocco.",
+                    "Un telefono è collegato a un solo esecutore. Gestione o un caposquadra può sciogliere quel collegamento. Un accesso errato ripetuto viene bloccato temporaneamente; la gestione o un caposquadra può sbloccarlo subito.",
                     "Il PIN e l’accesso con impronta digitale o volto su Clock Point sono attivi per impostazione predefinita; un amministratore può disattivarli. Controllo GPS opzionale all’entrata.",
                     "In caso di errore imprevisto, l'utente vede un messaggio comprensibile con un breve codice di riferimento, mai dettagli tecnici. Lo stesso codice è nel registro protetto del server, così il supporto trova rapidamente l'errore. WinProx riceve subito una notifica."
                 ]

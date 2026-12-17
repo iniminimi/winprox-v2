@@ -512,7 +512,7 @@
                     "La API, el formulario público de avisos y el acceso de gestión limitan las peticiones repetidas.",
                     "Los avisos QR del portal público permanecen invisibles hasta que un administrador los aprueba.",
                     "El acceso de soporte es excepcional y de solo lectura por defecto.",
-                    "Un teléfono queda vinculado a un operario. Gestión o un jefe de equipo puede liberar ese vínculo. Un acceso erróneo repetido sigue bloqueado hasta la liberación.",
+                    "Un teléfono queda vinculado a un operario. Gestión o un jefe de equipo puede liberar ese vínculo. Un acceso erróneo repetido se bloquea temporalmente; gestión o un jefe de equipo puede desbloquearlo enseguida.",
                     "El PIN y el acceso con huella o rostro en Clock Point están activados por defecto; un administrador puede desactivarlos. Control GPS opcional al fichar la entrada.",
                     "Si ocurre un error inesperado, el usuario ve un mensaje comprensible con un código de referencia breve, nunca detalles técnicos. El mismo código figura en el registro protegido del servidor, para que el soporte encuentre el error rápidamente. WinProx recibe un aviso de inmediato."
                 ]

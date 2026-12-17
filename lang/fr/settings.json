@@ -304,7 +304,15 @@
         "clock_reminder_minutes": "Marge en minutes",
         "clock_reminder_minutes_hint": "Après combien de minutes le rappel part (1 à 60, 5 par défaut).",
         "team_roster": "Horaire d’équipe visible pour les exécutants",
-        "team_roster_hint": "Les exécutants voient sur leur gsm l’horaire publié des collègues de leur(s) lieu(x)."
+        "team_roster_hint": "Les exécutants voient sur leur gsm l’horaire publié des collègues de leur(s) lieu(x).",
+        "lockout_release": "Débloquer automatiquement les exécutants bloqués après",
+        "lockout_release_hint": "Après 2 tentatives de connexion erronées (icône ou code PIN), un exécutant est bloqué. Passé ce délai, il peut réessayer de lui-même. Le déblocage depuis l'écran d'accueil ou par le chef d'équipe reste toujours possible.",
+        "lockout_release_options": {
+            "0": "Jamais (déblocage manuel uniquement)",
+            "5": "5 minutes",
+            "15": "15 minutes",
+            "60": "1 heure"
+        }
     },
     "customers_on_location": {
         "title": "Clients sur site",

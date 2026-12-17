@@ -1846,6 +1846,14 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
   - In **beheer** (Team-hub, bewerk-modal): door admin/medewerker.
   - In het **veld-portaal**: door een **teamleader** van het team (follow-up op de portaal-build).
 - Icoon-set = **12** (zie QR-portaal); lockout automatisch na 2 foute pogingen.
+- **Ontgrendelen** (sinds 17 dec 2026) heft alleen de lockout op (`UnlockWorkerAction`, audit
+  `worker.unlocked`); gsm, pincode en icoon blijven. Beginschermtegel (1 persoon: voornaam + één
+  bevestiging; meerdere: lijst), knop in de bewerk-modal, en teamleader op het portaal (die kan
+  daar ook een **pincode** van een collega vrijgeven).
+- **Automatisch vrijgeven** na `tenants.worker_lockout_release_minutes` (Instellingen → Time,
+  Nooit / 5 / 15 / 60 min, standaard 5), gelijk voor icoon en pincode: lui bij de volgende poging
+  (`WorkerIconGuard::isBlocked`) en elke minuut via `winprox:workers-release-expired-lockouts`
+  (audit `worker.lockout_expired`).
 - **Clock Point-lookup** filtert op locatie van het Clock Point (`Worker::canClockAt` /
   `Worker::scopeClocksAtLocation`): checkmate, punt zonder locatie, overal-vlag van uitvoerder
   of **invallerteam** (`clocks_all_locations`), of gekoppeld aan die locatie.

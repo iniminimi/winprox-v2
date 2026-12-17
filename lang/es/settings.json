@@ -304,7 +304,15 @@
         "clock_reminder_minutes": "Margen en minutos",
         "clock_reminder_minutes_hint": "Cuántos minutos antes de enviar el aviso (de 1 a 60, 5 por defecto).",
         "team_roster": "Cuadrante del equipo visible para ejecutores",
-        "team_roster_hint": "Los ejecutores ven en su móvil el cuadrante publicado de los compañeros de su(s) ubicación(es)."
+        "team_roster_hint": "Los ejecutores ven en su móvil el cuadrante publicado de los compañeros de su(s) ubicación(es).",
+        "lockout_release": "Liberar automáticamente a los ejecutores bloqueados tras",
+        "lockout_release_hint": "Tras 2 intentos de inicio de sesión erróneos (icono o PIN), un ejecutor queda bloqueado. Pasado este tiempo puede volver a intentarlo por sí mismo. Desbloquear desde la pantalla de inicio o por el jefe de equipo siempre es posible.",
+        "lockout_release_options": {
+            "0": "Nunca (solo desbloqueo manual)",
+            "5": "5 minutos",
+            "15": "15 minutos",
+            "60": "1 hora"
+        }
     },
     "customers_on_location": {
         "title": "Clientes en ubicación",

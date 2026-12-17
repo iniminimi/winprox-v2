@@ -304,7 +304,15 @@
         "clock_reminder_minutes": "Marge in minuten",
         "clock_reminder_minutes_hint": "Na hoeveel minuten de herinnering vertrekt (1 tot 60, standaard 5).",
         "team_roster": "Teamrooster zichtbaar voor uitvoerders",
-        "team_roster_hint": "Uitvoerders zien op hun gsm het gepubliceerde rooster van collega’s op hun locatie(s)."
+        "team_roster_hint": "Uitvoerders zien op hun gsm het gepubliceerde rooster van collega’s op hun locatie(s).",
+        "lockout_release": "Geblokkeerde uitvoerders automatisch vrijgeven na",
+        "lockout_release_hint": "Na 2 foute aanmeldpogingen (icoon of pincode) is een uitvoerder geblokkeerd. Na deze tijd kan die het vanzelf opnieuw proberen. Ontgrendelen via het beginscherm of de teamleader kan altijd.",
+        "lockout_release_options": {
+            "0": "Nooit (alleen manueel ontgrendelen)",
+            "5": "5 minuten",
+            "15": "15 minuten",
+            "60": "1 uur"
+        }
     },
     "customers_on_location": {
         "title": "Klanten op locatie",

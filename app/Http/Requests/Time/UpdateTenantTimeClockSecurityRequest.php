@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Time;
 
+use App\Enums\WorkerLockoutRelease;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateTenantTimeClockSecurityRequest extends FormRequest
 {
@@ -34,6 +36,7 @@ class UpdateTenantTimeClockSecurityRequest extends FormRequest
             'time_allow_external_workers' => ['required', 'boolean'],
             'time_clock_reminders' => ['sometimes', 'boolean'],
             'time_clock_reminder_minutes' => ['sometimes', 'integer', 'min:1', 'max:60'],
+            'worker_lockout_release_minutes' => ['sometimes', 'integer', Rule::enum(WorkerLockoutRelease::class)],
         ];
     }
 }

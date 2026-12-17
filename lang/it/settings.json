@@ -304,7 +304,15 @@
         "clock_reminder_minutes": "Margine in minuti",
         "clock_reminder_minutes_hint": "Dopo quanti minuti parte il promemoria (da 1 a 60, predefinito 5).",
         "team_roster": "Turni del team visibili agli esecutori",
-        "team_roster_hint": "Gli esecutori vedono sul telefono i turni pubblicati dei colleghi della/e loro sede/i."
+        "team_roster_hint": "Gli esecutori vedono sul telefono i turni pubblicati dei colleghi della/e loro sede/i.",
+        "lockout_release": "Sblocca automaticamente gli esecutori bloccati dopo",
+        "lockout_release_hint": "Dopo 2 tentativi di accesso errati (icona o PIN) un esecutore viene bloccato. Trascorso questo tempo può riprovare da solo. Lo sblocco dalla schermata iniziale o da parte del caposquadra è sempre possibile.",
+        "lockout_release_options": {
+            "0": "Mai (solo sblocco manuale)",
+            "5": "5 minuti",
+            "15": "15 minuti",
+            "60": "1 ora"
+        }
     },
     "customers_on_location": {
         "title": "Clienti sul posto",

@@ -304,7 +304,15 @@
         "clock_reminder_minutes": "Margin in minutes",
         "clock_reminder_minutes_hint": "How many minutes before the reminder is sent (1 to 60, default 5).",
         "team_roster": "Team roster visible to workers",
-        "team_roster_hint": "Workers see the published roster of colleagues at their location(s) on their phone."
+        "team_roster_hint": "Workers see the published roster of colleagues at their location(s) on their phone.",
+        "lockout_release": "Automatically release blocked workers after",
+        "lockout_release_hint": "After 2 wrong sign-in attempts (icon or PIN), a worker is blocked. After this time they can try again on their own. Unlocking from the home screen or by the team leader is always possible.",
+        "lockout_release_options": {
+            "0": "Never (unlock manually only)",
+            "5": "5 minutes",
+            "15": "15 minutes",
+            "60": "1 hour"
+        }
     },
     "customers_on_location": {
         "title": "Customers on location",

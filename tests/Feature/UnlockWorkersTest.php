@@ -345,3 +345,102 @@ it('heft ook de blokkade van het lopende QR-bezoek op na ontgrendelen', function
     expect(WorkerIconGuard::isBlocked($team))->toBeFalse()
         ->and(WorkerIconGuard::remainingAttempts($team))->toBe(WorkerIconGuard::MAX_FAILED_ATTEMPTS);
 });
+
+it('geeft standaard na 5 minuten vanzelf vrij en schrijft een auditregel', function () {
+    [$tenant] = tenantWithAdmin();
+    expect($tenant->fresh()->workerLockoutRelease())->toBe(\App\Enums\WorkerLockoutRelease::FiveMinutes);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $recent = unlockWorkersLocked($tenant, $team, ['field_icon_locked_at' => now()->subMinutes(4), 'field_icon_slug' => 'heart']);
+    $old = unlockWorkersLocked($tenant, $team, ['field_icon_locked_at' => now()->subMinutes(6), 'field_icon_slug' => 'heart']);
+
+    $this->artisan('winprox:workers-release-expired-lockouts')->assertSuccessful();
+
+    expect($recent->refresh()->field_icon_locked_at)->not->toBeNull()
+        ->and($old->refresh()->field_icon_locked_at)->toBeNull()
+        ->and($old->field_icon_failed_attempts)->toBe(0)
+        ->and($old->field_icon_slug)->toBe('heart')
+        ->and(AuditLog::query()->where('action', 'worker.lockout_expired')->where('model_id', $old->id)->exists())->toBeTrue();
+});
+
+it('geeft niet vanzelf vrij als de organisatie Nooit kiest', function () {
+    [$tenant] = tenantWithAdmin();
+    $tenant->update(['worker_lockout_release_minutes' => 0]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = unlockWorkersLocked($tenant, $team, ['field_icon_locked_at' => now()->subDay()]);
+
+    app(\App\Actions\Workers\ReleaseExpiredWorkerLockoutsAction::class)->handle();
+
+    expect($worker->refresh()->field_icon_locked_at)->not->toBeNull();
+});
+
+it('volgt de ingestelde tijd per organisatie', function () {
+    [$tenant] = tenantWithAdmin();
+    $tenant->update(['worker_lockout_release_minutes' => 15]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = unlockWorkersLocked($tenant, $team, ['field_icon_locked_at' => now()->subMinutes(10)]);
+
+    app(\App\Actions\Workers\ReleaseExpiredWorkerLockoutsAction::class)->handle();
+    expect($worker->refresh()->field_icon_locked_at)->not->toBeNull();
+
+    app(\App\Actions\Workers\ReleaseExpiredWorkerLockoutsAction::class)->handle(now()->addMinutes(6));
+    expect($worker->refresh()->field_icon_locked_at)->toBeNull();
+});
+
+it('laat een geblokkeerde uitvoerder na de wachttijd opnieuw proberen, met icoon en pincode gelijk', function () {
+    $tenant = Tenant::factory()->create();
+    Tenancy::actAs($tenant->id);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = Worker::factory()->withIcon('heart')->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id]);
+    WorkerDeviceSession::bindRememberedWorker($team, $worker);
+
+    WorkerIconGuard::recordFailedAttempt($team);
+    WorkerIconGuard::recordFailedAttempt($team);
+    expect(WorkerIconGuard::isBlocked($team))->toBeTrue();
+
+    $this->travel(4)->minutes();
+    expect(WorkerIconGuard::isBlocked($team))->toBeTrue();
+
+    $this->travel(2)->minutes();
+    expect(WorkerIconGuard::isBlocked($team))->toBeFalse()
+        ->and(WorkerIconGuard::remainingAttempts($team))->toBe(WorkerIconGuard::MAX_FAILED_ATTEMPTS)
+        ->and($worker->refresh()->field_icon_locked_at)->toBeNull();
+
+    // Na vrijgave opnieuw 2 kansen: één foute poging blokkeert nog niet.
+    WorkerIconGuard::recordFailedAttempt($team);
+    expect(WorkerIconGuard::isBlocked($team))->toBeFalse();
+});
+
+it('laat ook een onbekend toestel na de wachttijd opnieuw proberen', function () {
+    $tenant = Tenant::factory()->create();
+    Tenancy::actAs($tenant->id);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+
+    WorkerIconGuard::recordFailedAttempt($team);
+    WorkerIconGuard::recordFailedAttempt($team);
+    expect(WorkerIconGuard::isBlocked($team))->toBeTrue();
+
+    $this->travel(6)->minutes();
+    expect(WorkerIconGuard::isBlocked($team))->toBeFalse();
+});
+
+it('bewaart de wachttijd via de instellingen', function () {
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Pages\Settings::class)
+        ->assertSet('timeWorkerLockoutRelease', '5')
+        ->assertSee(__('settings.time_clock.lockout_release'))
+        ->set('timeWorkerLockoutRelease', '60')
+        ->call('saveTimeClockSecurity')
+        ->assertHasNoErrors();
+
+    expect($tenant->fresh()->workerLockoutRelease())->toBe(\App\Enums\WorkerLockoutRelease::OneHour);
+
+    Livewire::actingAs($admin)
+        ->test(\App\Livewire\Pages\Settings::class)
+        ->set('timeWorkerLockoutRelease', '7')
+        ->call('saveTimeClockSecurity')
+        ->assertHasErrors('worker_lockout_release_minutes');
+});
