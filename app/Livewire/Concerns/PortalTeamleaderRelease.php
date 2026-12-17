@@ -3,8 +3,6 @@
 namespace App\Livewire\Concerns;
 
 use App\Actions\Portal\TeamleaderReleaseWorkerClockDeviceAction;
-use App\Actions\Portal\TeamleaderReleaseWorkerClockPinAction;
-use App\Actions\Portal\TeamleaderReleaseWorkerIconAction;
 use App\Actions\Portal\TeamleaderUnlockWorkerAction;
 use App\Actions\Time\ConfirmWorkerClockPinAction;
 use App\Http\Requests\Time\WorkerClockPinRequest;
@@ -14,9 +12,9 @@ use App\Support\Portal\WorkerIcon;
 use Illuminate\Validation\Rule;
 
 /**
- * Gedeeld gedrag voor unit-QR en Clock Point: teamleader mag een geblokkeerde
- * collega ontgrendelen of een nieuw icoon laten kiezen, en (Clock Point) een
- * toestel of pincode van een collega vrijgeven.
+ * Gedeeld gedrag voor unit-QR en Clock Point: teamleader mag een collega
+ * ontgrendelen (blokkade weg + nieuwe pincode of nieuw icoon kiezen) en
+ * (Clock Point) het toestel van een collega vrijgeven.
  *
  * @phpstan-require-extends \Livewire\Component
  */
@@ -29,14 +27,6 @@ trait PortalTeamleaderRelease
     public string $release_teamleader_icon_slug = '';
 
     public string $release_teamleader_pin = '';
-
-    public bool $showPinReleasePanel = false;
-
-    public ?int $release_pin_worker_id = null;
-
-    public string $release_pin_teamleader_icon_slug = '';
-
-    public string $release_pin_teamleader_pin = '';
 
     public bool $showDeviceReleasePanel = false;
 
@@ -60,8 +50,14 @@ trait PortalTeamleaderRelease
         }
     }
 
-    /** @return \Illuminate\Support\Collection<int, Worker> */
-    public function blockedReleaseCandidates()
+    /**
+     * Collega's die de teamleader kan ontgrendelen: geblokkeerd, of met een
+     * pincode (pincodemodus) of icoon (icoonmodus) die ze vergeten kunnen zijn.
+     * Geblokkeerden eerst.
+     *
+     * @return \Illuminate\Support\Collection<int, Worker>
+     */
+    public function unlockCandidates()
     {
         $team = $this->portalReleaseTeam();
         $teamleader = $this->portalTeamleaderWorker();
@@ -70,71 +66,15 @@ trait PortalTeamleaderRelease
             return collect();
         }
 
-        return Worker::query()
-            ->where('internal_team_id', $team->id)
-            ->where('is_active', true)
-            ->whereNotNull('field_icon_locked_at')
+        return $this->unlockCandidatesQuery($team)
             ->when($teamleader !== null, fn ($query) => $query->where('id', '!=', $teamleader->id))
+            ->orderByRaw('field_icon_locked_at is null')
             ->orderBy('last_name')
             ->orderBy('first_name')
             ->get();
     }
 
-    public function releaseColleagueIcon(TeamleaderReleaseWorkerIconAction $releaseIcon): void
-    {
-        $teamleader = $this->portalTeamleaderWorker();
-        $team = $this->portalReleaseTeam();
-
-        if ($teamleader === null || $team === null) {
-            return;
-        }
-
-        $this->validate([
-            'release_teamleader_icon_slug' => ['required', 'string', Rule::in(WorkerIcon::SLUGS)],
-            'release_worker_id' => ['required', 'integer'],
-        ], [
-            'release_teamleader_icon_slug.required' => __('portal.worker.errors.icon_required'),
-            'release_worker_id.required' => __('portal.teamleader.errors.colleague_required'),
-        ]);
-
-        $expected = trim((string) $teamleader->field_icon_slug);
-        if ($expected === '' || $this->release_teamleader_icon_slug !== $expected) {
-            $this->addError('release_teamleader_icon_slug', __('portal.teamleader.errors.icon_wrong'));
-
-            return;
-        }
-
-        $target = Worker::query()
-            ->where('internal_team_id', $team->id)
-            ->whereKey($this->release_worker_id)
-            ->first();
-
-        if ($target === null || $target->field_icon_locked_at === null) {
-            $this->addError('release_worker_id', __('portal.teamleader.errors.colleague_not_found'));
-
-            return;
-        }
-
-        if ((int) $target->id === (int) $teamleader->id) {
-            $this->addError('release_worker_id', __('portal.teamleader.errors.cannot_release'));
-
-            return;
-        }
-
-        try {
-            $releaseIcon->handle($team, $teamleader, $target);
-        } catch (\InvalidArgumentException) {
-            $this->addError('release_worker_id', __('portal.teamleader.errors.cannot_release'));
-
-            return;
-        }
-
-        $this->resetReleaseForm();
-        $this->showReleasePanel = false;
-        $this->portalReleaseFlash('portal.teamleader.released_ok', ['name' => $target->displayName()]);
-    }
-
-    /** Ontgrendelen: alleen de blokkade weg, icoon, pincode en gsm blijven staan. */
+    /** Ontgrendelen: blokkade weg en pincode of icoon gewist; de collega kiest een nieuwe. */
     public function unlockColleague(TeamleaderUnlockWorkerAction $unlock): void
     {
         $teamleader = $this->portalTeamleaderWorker();
@@ -153,12 +93,11 @@ trait PortalTeamleaderRelease
             return;
         }
 
-        $target = Worker::query()
-            ->where('internal_team_id', $team->id)
+        $target = $this->unlockCandidatesQuery($team)
             ->whereKey($this->release_worker_id)
             ->first();
 
-        if ($target === null || $target->field_icon_locked_at === null) {
+        if ($target === null) {
             $this->addError('release_worker_id', __('portal.teamleader.errors.colleague_not_found'));
 
             return;
@@ -175,78 +114,6 @@ trait PortalTeamleaderRelease
         $this->resetReleaseForm();
         $this->showReleasePanel = false;
         $this->portalReleaseFlash('portal.teamleader.unlocked_ok', ['name' => $target->displayName()]);
-    }
-
-    /** @return \Illuminate\Support\Collection<int, Worker> */
-    public function clockPinReleaseCandidates()
-    {
-        $team = $this->portalReleaseTeam();
-        $teamleader = $this->portalTeamleaderWorker();
-
-        if ($team === null) {
-            return collect();
-        }
-
-        return Worker::query()
-            ->where('internal_team_id', $team->id)
-            ->where('is_active', true)
-            ->whereNotNull('clock_pin_hash')
-            ->where('clock_pin_hash', '!=', '')
-            ->when($teamleader !== null, fn ($query) => $query->where('id', '!=', $teamleader->id))
-            ->orderBy('last_name')
-            ->orderBy('first_name')
-            ->get();
-    }
-
-    public function togglePinReleasePanel(): void
-    {
-        $this->showPinReleasePanel = ! $this->showPinReleasePanel;
-        if (! $this->showPinReleasePanel) {
-            $this->resetPinReleaseForm();
-        }
-    }
-
-    /** Pincode van een collega wissen: die kiest bij de volgende aanmelding een nieuwe. */
-    public function releaseColleagueClockPin(TeamleaderReleaseWorkerClockPinAction $releasePin): void
-    {
-        $teamleader = $this->portalTeamleaderWorker();
-        $team = $this->portalReleaseTeam();
-
-        if ($teamleader === null || $team === null) {
-            return;
-        }
-
-        $this->validate(
-            ['release_pin_worker_id' => ['required', 'integer']],
-            ['release_pin_worker_id.required' => __('portal.teamleader.errors.device_colleague_required')],
-        );
-
-        if (! $this->confirmTeamleaderIdentity($teamleader, 'release_pin_teamleader_icon_slug', 'release_pin_teamleader_pin')) {
-            return;
-        }
-
-        $target = Worker::query()
-            ->where('internal_team_id', $team->id)
-            ->whereKey($this->release_pin_worker_id)
-            ->first();
-
-        if ($target === null || ! $target->hasClockPin()) {
-            $this->addError('release_pin_worker_id', __('portal.teamleader.errors.pin_colleague_not_found'));
-
-            return;
-        }
-
-        try {
-            $releasePin->handle($team, $teamleader, $target);
-        } catch (\InvalidArgumentException) {
-            $this->addError('release_pin_worker_id', __('portal.teamleader.errors.cannot_release'));
-
-            return;
-        }
-
-        $this->resetPinReleaseForm();
-        $this->showPinReleasePanel = false;
-        $this->portalReleaseFlash('portal.teamleader.pin_released_ok', ['name' => $target->displayName()]);
     }
 
     /** @return \Illuminate\Support\Collection<int, Worker> */
@@ -361,12 +228,19 @@ trait PortalTeamleaderRelease
         $this->resetErrorBag(['release_teamleader_icon_slug', 'release_teamleader_pin', 'release_worker_id', 'release_identify']);
     }
 
-    protected function resetPinReleaseForm(): void
+    /** @return \Illuminate\Database\Eloquent\Builder<Worker> */
+    private function unlockCandidatesQuery(InternalTeam $team)
     {
-        $this->release_pin_worker_id = null;
-        $this->release_pin_teamleader_icon_slug = '';
-        $this->release_pin_teamleader_pin = '';
-        $this->resetErrorBag(['release_pin_teamleader_icon_slug', 'release_pin_teamleader_pin', 'release_pin_worker_id']);
+        $pinMode = (bool) $team->tenant?->requiresWorkerPin();
+
+        return Worker::query()
+            ->where('internal_team_id', $team->id)
+            ->where('is_active', true)
+            ->where(function ($query) use ($pinMode): void {
+                $query->whereNotNull('field_icon_locked_at');
+                $credential = $pinMode ? 'clock_pin_hash' : 'field_icon_slug';
+                $query->orWhere(fn ($has) => $has->whereNotNull($credential)->where($credential, '!=', ''));
+            });
     }
 
     /**

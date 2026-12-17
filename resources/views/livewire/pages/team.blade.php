@@ -723,25 +723,25 @@
                                 </div>
                             </div>
                             @php
-                                $canResetWorkerIcon = ! $requiresWorkerPin;
+                                $workerIsLocked = $editingWorker->field_icon_locked_at !== null;
+                                // Ontgrendelen = blokkade weg + pincode (pincodemodus) of icoon (icoonmodus) wissen.
+                                $canUnlockWorker = $workerIsLocked
+                                    || ($requiresWorkerPin ? $editingWorker->hasClockPin() : filled($editingWorker->field_icon_slug));
                                 $canClearWorkerDevice = $editingWorker->clock_device_id !== null;
-                                $canClearWorkerPin = $editingWorker->hasClockPin();
+                                // Icoonmodus: een eventuele klokscherm-pincode blijft apart te wissen.
+                                $canClearWorkerPin = ! $requiresWorkerPin && $editingWorker->hasClockPin();
                                 $canClearWorkerPasskeys = $editingWorker->passkeyCredentials()->exists();
-                                $canUnlockWorker = $editingWorker->field_icon_locked_at !== null;
                             @endphp
-                            @if ($canUnlockWorker || $canResetWorkerIcon || $canClearWorkerDevice || $canClearWorkerPin || $canClearWorkerPasskeys)
+                            @if ($canUnlockWorker || $canClearWorkerDevice || $canClearWorkerPin || $canClearWorkerPasskeys)
                                 <div class="wp-modal-section">
                                     <h3 class="wp-label">{{ __('team.workers.modal.clock_title') }}</h3>
                                     <p class="wp-hint">{{ $requiresWorkerPin ? __('team.workers.modal.clock_hint_pin') : __('team.workers.modal.clock_hint') }}</p>
-                                    @if ($canUnlockWorker)
+                                    @if ($workerIsLocked)
                                         <p class="wp-hint">{{ __('team.workers.modal.unlock_hint') }}</p>
                                     @endif
                                     <div class="wp-cluster wp-cluster--tight">
                                         @if ($canUnlockWorker)
-                                            <button type="button" class="btn btn--primary btn--sm" wire:click="unlockWorker({{ $editingWorker->id }})" wire:confirm="{{ __('team.workers.modal.confirm_unlock', ['name' => $editingWorker->first_name]) }}">{{ __('team.workers.unlock') }}</button>
-                                        @endif
-                                        @if ($canResetWorkerIcon)
-                                            <button type="button" class="btn btn--ghost btn--sm" wire:click="resetWorkerIcon({{ $editingWorker->id }})" wire:confirm="{{ __('team.workers.modal.confirm_reset_icon') }}">{{ __('team.workers.reset_icon') }}</button>
+                                            <button type="button" @class(['btn', 'btn--sm', 'btn--primary' => $workerIsLocked, 'btn--ghost' => ! $workerIsLocked]) wire:click="unlockWorker({{ $editingWorker->id }})" wire:confirm="{{ $requiresWorkerPin ? __('team.workers.modal.confirm_unlock_pin', ['name' => $editingWorker->first_name]) : __('team.workers.modal.confirm_unlock_icon', ['name' => $editingWorker->first_name]) }}">{{ __('team.workers.unlock') }}</button>
                                         @endif
                                         @if ($canClearWorkerDevice)
                                             <button type="button" class="btn btn--ghost btn--sm" wire:click="clearWorkerClockDevice({{ $editingWorker->id }})" wire:confirm="{{ __('team.workers.modal.confirm_clear_clock_device') }}">{{ __('team.workers.clear_clock_device') }}</button>

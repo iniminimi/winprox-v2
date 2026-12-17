@@ -319,11 +319,12 @@
         "tile_many": "Sblocca :count account bloccati",
         "meta": "bloccato dopo un accesso errato",
         "title": "Sblocca gli account bloccati",
-        "intro": "Questi esecutori sono stati bloccati dopo due tentativi di accesso errati. Lo sblocco rimuove solo il blocco: cellulare, PIN e icona restano invariati.",
+        "intro": "Questi esecutori sono stati bloccati dopo due tentativi di accesso errati. Lo sblocco rimuove il blocco e cancella il PIN o l'icona: l'esecutore ne sceglie uno nuovo al prossimo accesso.",
         "action": "Sblocca",
-        "confirm": "Sbloccare :name? Cellulare, PIN e icona restano invariati.",
-        "unlocked": ":name è sbloccato e può accedere di nuovo.",
+        "unlocked": ":name è sbloccato e sceglierà un nuovo PIN o una nuova icona al prossimo accesso.",
         "failed": "Sblocco non riuscito.",
-        "empty": "Non c'è più nessuno bloccato."
+        "empty": "Non c'è più nessuno bloccato.",
+        "confirm_pin": "Sbloccare :name? Il PIN viene cancellato: :name sceglierà un nuovo PIN al prossimo accesso.",
+        "confirm_icon": "Sbloccare :name? L'icona viene cancellata: :name sceglierà una nuova icona al prossimo accesso."
     }
 }

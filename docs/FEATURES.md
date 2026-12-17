@@ -1842,14 +1842,15 @@ Worker-aanmelding loopt via **Clock Point-QR** (`/time/{token}`), niet via een a
 - **Optionele portretfoto** bij aanmaken/bewerken: uitsnede via Cropper.js (vierkant/rond), daarna
   client-side verkleind (max. ~400px); getoond in ronde avatar op **Time → Aanwezigheid**,
   **Uitvoerders** en **Teams** (zelfde stijl; zonder foto = initiaal; hover toont grotere preview).
-- **Icoon vrijgeven/resetten** (= ontgrendelt lockout + wist icoon/devices/sessies):
-  - In **beheer** (Team-hub, bewerk-modal): door admin/medewerker.
-  - In het **veld-portaal**: door een **teamleader** van het team (follow-up op de portaal-build).
 - Icoon-set = **12** (zie QR-portaal); lockout automatisch na 2 foute pogingen.
-- **Ontgrendelen** (sinds 17 dec 2026) heft alleen de lockout op (`UnlockWorkerAction`, audit
-  `worker.unlocked`); gsm, pincode en icoon blijven. Beginschermtegel (1 persoon: voornaam + één
-  bevestiging; meerdere: lijst), knop in de bewerk-modal, en teamleader op het portaal (die kan
-  daar ook een **pincode** van een collega vrijgeven).
+- **Ontgrendelen** (sinds 17 dec 2026, één knop; vervangt Icoon resetten / Pincode resetten):
+  `UnlockWorkerAction` heft de lockout op én wist de aanmeldmethode (audit `worker.unlocked`,
+  payload `reset`). Pincodemodus: pincode weg, gsm blijft gekoppeld. Icoonmodus: icoon + toestel-
+  koppeling weg (anders vraagt het onthouden toestel nog het oude icoon), klokscherm-pincode blijft.
+  Passkeys blijven. Ook zonder blokkade bruikbaar (vergeten pincode/icoon). Beginschermtegel
+  (1 persoon: voornaam + één bevestiging; meerdere: lijst), bewerk-modal en teamleader op het
+  portaal (`TeamleaderUnlockWorkerAction`). In icoonmodus blijft Pincode resetten enkel voor een
+  klokscherm-pincode.
 - **Automatisch vrijgeven** na `tenants.worker_lockout_release_minutes` (Instellingen → Time,
   Nooit / 5 / 15 / 60 min, standaard 5), gelijk voor icoon en pincode: lui bij de volgende poging
   (`WorkerIconGuard::isBlocked`) en elke minuut via `winprox:workers-release-expired-lockouts`

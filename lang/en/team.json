@@ -126,7 +126,6 @@
         "teamleader": "Team leader",
         "make_teamleader": "Make team leader",
         "remove_teamleader": "Remove team leader",
-        "reset_icon": "Reset icon",
         "deactivate": "Deactivate",
         "activate": "Activate",
         "import": "Import",
@@ -160,7 +159,6 @@
             "clock_hint": "Only needed for a lost phone, lockout, or a new icon.",
             "clock_hint_pin": "Only needed for a lost phone or a lockout. Sign-in uses a PIN, not an icon.",
             "status_title": "Status",
-            "confirm_reset_icon": "Reset icon, PIN and bound phone? The worker will choose an icon again at the next sign-in.",
             "confirm_clear_clock_device": "Unbind the phone? The worker can then use a new device.",
             "confirm_clear_clock_pin": "Remove the PIN? The worker can then optionally set a new PIN.",
             "confirm_deactivate": "Deactivate this worker? Sign-in via Clock Point will no longer be possible.",
@@ -175,8 +173,9 @@
             "locations_all_admin_only": "Only an administrator can change this.",
             "locations_summary_hidden": "+:count other",
             "locations_summary_none": "No location chosen yet",
-            "unlock_hint": "Blocked after wrong sign-in attempts. Unlocking only lifts the block: phone, PIN and icon stay as they are.",
-            "confirm_unlock": "Unlock :name? Phone, PIN and icon stay as they are."
+            "unlock_hint": "Blocked after 2 wrong sign-in attempts.",
+            "confirm_unlock_pin": "Unlock :name? The PIN is cleared: :name chooses a new PIN at their next sign-in. The phone stays linked.",
+            "confirm_unlock_icon": "Unlock :name? The icon is cleared: :name signs in again with their name and chooses a new icon."
         },
         "import_download_sample_csv": "Download sample CSV",
         "import_download_sample_xlsx": "Download sample XLSX",

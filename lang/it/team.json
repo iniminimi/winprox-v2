@@ -126,7 +126,6 @@
         "teamleader": "Caposquadra",
         "make_teamleader": "Nomina caposquadra",
         "remove_teamleader": "Rimuovi caposquadra",
-        "reset_icon": "Reimposta icona",
         "deactivate": "Disattiva",
         "activate": "Attiva",
         "import": "Importazione",
@@ -160,7 +159,6 @@
             "clock_hint": "Serve solo in caso di telefono perso, blocco o nuova icona.",
             "clock_hint_pin": "Serve solo se il telefono è perso o c’è un blocco. L’accesso è con PIN, non con un’icona.",
             "status_title": "Stato",
-            "confirm_reset_icon": "Reimpostare icona, PIN e telefono associato? Il lavoratore sceglierà di nuovo un’icona al prossimo accesso.",
             "confirm_clear_clock_device": "Scollegare il telefono? Il lavoratore potrà poi usare un nuovo dispositivo.",
             "confirm_clear_clock_pin": "Rimuovere il PIN? Il lavoratore potrà poi impostarne uno nuovo.",
             "confirm_deactivate": "Disattivare questo lavoratore? L’accesso tramite Clock Point non sarà più possibile.",
@@ -175,8 +173,9 @@
             "locations_all_admin_only": "Solo un amministratore può modificarlo.",
             "locations_summary_hidden": "+:count altre",
             "locations_summary_none": "Nessuna sede scelta",
-            "unlock_hint": "Bloccato dopo tentativi di accesso errati. Lo sblocco rimuove solo il blocco: cellulare, PIN e icona restano invariati.",
-            "confirm_unlock": "Sbloccare :name? Cellulare, PIN e icona restano invariati."
+            "unlock_hint": "Bloccato dopo 2 tentativi di accesso errati.",
+            "confirm_unlock_pin": "Sbloccare :name? Il PIN viene cancellato: :name sceglierà un nuovo PIN al prossimo accesso. Il cellulare resta collegato.",
+            "confirm_unlock_icon": "Sbloccare :name? L'icona viene cancellata: :name accede di nuovo con il nome e sceglie una nuova icona."
         },
         "import_download_sample_csv": "Scarica esempio CSV",
         "import_download_sample_xlsx": "Scarica esempio XLSX",

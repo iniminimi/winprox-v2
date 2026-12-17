@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Coleg blocat",
-        "open": "Eliberați",
-        "hint": "Doar pentru șefii de echipă: alegeți un coleg blocat. Deblocarea păstrează pictograma, PIN-ul și telefonul. Cu o pictogramă nouă, colegul alege din nou o pictogramă.",
+        "title": "Deblocați un coleg",
+        "open": "Deblocați",
+        "hint": "Blocat sau și-a uitat PIN-ul ori pictograma? Deblocați-vă colegul: își va alege un PIN nou sau o pictogramă nouă la următoarea autentificare.",
         "confirm_own_icon": "Confirmați mai întâi propria pictogramă",
         "confirm_own_pin": "Confirmați mai întâi PIN-ul",
-        "choose_blocked_colleague": "Alegeți un coleg blocat",
-        "no_blocked_colleagues": "Nu există colegi blocați în această echipă.",
-        "submit": "Lăsați-l să aleagă o pictogramă nouă",
-        "released_ok": ":name a fost eliberat și poate alege din nou o pictogramă.",
+        "choose_blocked_colleague": "Alegeți un coleg",
         "manage_workers_title": "Gestionați lucrătorii",
         "manage_workers_open": "Gestionați",
         "manage_workers_hint": "Adăugați lucrători sau faceți o fotografie. Puteți șterge doar un lucrător pe care tocmai l-ați creat.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Eliberați pictograme și dispozitive și gestionați colegii.",
         "errors": {
             "icon_wrong": "Aceasta nu este pictograma dumneavoastră.",
-            "colleague_required": "Alegeți un coleg blocat.",
-            "colleague_not_found": "Acest coleg nu este blocat sau nu este în echipa dumneavoastră.",
+            "colleague_required": "Alegeți un coleg.",
+            "colleague_not_found": "Acest coleg nu este în echipa dumneavoastră.",
             "cannot_release": "Acest coleg nu poate fi eliberat.",
             "cannot_delete_self": "Nu vă puteți șterge pe dumneavoastră.",
             "cannot_delete_worker": "Puteți șterge doar un lucrător pe care tocmai l-ați creat.",
             "device_colleague_required": "Alegeți un coleg.",
             "device_colleague_not_found": "Acest coleg nu are un dispozitiv legat sau nu este în echipa dumneavoastră.",
-            "photo_not_allowed": "Puteți schimba fotografia doar pentru un lucrător activ din propria echipă.",
-            "pin_colleague_not_found": "Acest coleg nu are PIN sau nu este în echipa dumneavoastră."
+            "photo_not_allowed": "Puteți schimba fotografia doar pentru un lucrător activ din propria echipă."
         },
         "device_title": "Permiteți un dispozitiv nou",
         "device_open": "Eliberați dispozitivul",
@@ -242,13 +238,8 @@
         "device_self_submit": "Eliberați telefonul anterior și autentificați-vă",
         "device_self_released": "Telefonul anterior a fost eliberat; acest dispozitiv este acum legat.",
         "unlock_submit": "Deblocați",
-        "unlocked_ok": ":name a fost deblocat și se poate autentifica din nou.",
-        "pin_title": "Eliberați PIN-ul unui coleg",
-        "pin_open": "Eliberați PIN-ul",
-        "pin_hint": "Un coleg și-a uitat PIN-ul? Eliberați-l și își va alege un PIN nou la următoarea autentificare.",
-        "choose_pin_colleague": "Alegeți un coleg cu PIN",
-        "pin_submit": "Eliberați PIN-ul",
-        "pin_released_ok": ":name își va alege un PIN nou la următoarea autentificare."
+        "unlocked_ok": ":name a fost deblocat și își va alege un PIN nou sau o pictogramă nouă la următoarea autentificare.",
+        "locked_badge": "blocat"
     },
     "worker_library": {
         "documents_sub": "Fișierele dumneavoastră",

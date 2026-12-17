@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Colega bloqueado",
-        "open": "Liberar",
-        "hint": "Solo jefes de equipo: elija un colega bloqueado. Desbloquear mantiene su icono, su PIN y su móvil. Con un icono nuevo, el colega vuelve a elegir un icono.",
+        "title": "Desbloquear a un colega",
+        "open": "Desbloquear",
+        "hint": "¿Bloqueado, o ha olvidado su PIN o icono? Desbloquee a su colega: elegirá un PIN o un icono nuevo en su próximo inicio de sesión.",
         "confirm_own_icon": "Confirme primero su propio icono",
         "confirm_own_pin": "Confirme primero su código PIN",
-        "choose_blocked_colleague": "Elija un colega bloqueado",
-        "no_blocked_colleagues": "No hay colegas bloqueados en este equipo.",
-        "submit": "Hacer elegir un icono nuevo",
-        "released_ok": ":name ha sido liberado y puede elegir un icono de nuevo.",
+        "choose_blocked_colleague": "Elija un colega",
         "manage_workers_title": "Gestionar trabajadores",
         "manage_workers_open": "Gestionar",
         "manage_workers_hint": "Añada ejecutores o haga una foto. Solo puede eliminar a un ejecutor que acabe de crear usted mismo.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Libera iconos y dispositivos y gestiona a tus compañeros.",
         "errors": {
             "icon_wrong": "Ese no es su icono.",
-            "colleague_required": "Elija un colega bloqueado.",
-            "colleague_not_found": "Este colega no está bloqueado o no pertenece a su equipo.",
+            "colleague_required": "Elija un colega.",
+            "colleague_not_found": "Este colega no pertenece a su equipo.",
             "cannot_release": "Este colega no se puede liberar.",
             "cannot_delete_self": "No puede eliminarse a sí mismo.",
             "cannot_delete_worker": "Solo puedes eliminar un trabajador que acabas de crear.",
             "device_colleague_required": "Elige un compañero.",
             "device_colleague_not_found": "Este compañero no tiene dispositivo vinculado o no pertenece a tu equipo.",
-            "photo_not_allowed": "Solo puede cambiar la foto de un ejecutor activo de su propio equipo.",
-            "pin_colleague_not_found": "Este colega no tiene PIN o no pertenece a su equipo."
+            "photo_not_allowed": "Solo puede cambiar la foto de un ejecutor activo de su propio equipo."
         },
         "device_title": "Permitir un dispositivo nuevo",
         "device_open": "Liberar dispositivo",
@@ -242,13 +238,8 @@
         "device_self_submit": "Liberar mi teléfono anterior e iniciar sesión",
         "device_self_released": "Tu teléfono anterior se ha liberado; este dispositivo ahora está vinculado.",
         "unlock_submit": "Desbloquear",
-        "unlocked_ok": ":name está desbloqueado y puede volver a iniciar sesión.",
-        "pin_title": "Liberar el PIN de un colega",
-        "pin_open": "Liberar PIN",
-        "pin_hint": "¿Un colega ha olvidado su PIN? Libérelo y elegirá uno nuevo en su próximo inicio de sesión.",
-        "choose_pin_colleague": "Elija un colega con PIN",
-        "pin_submit": "Liberar PIN",
-        "pin_released_ok": ":name elegirá un PIN nuevo en su próximo inicio de sesión."
+        "unlocked_ok": ":name está desbloqueado y elegirá un PIN o un icono nuevo en su próximo inicio de sesión.",
+        "locked_badge": "bloqueado"
     },
     "worker_library": {
         "documents_sub": "Sus archivos",

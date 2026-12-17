@@ -13,7 +13,6 @@ use App\Actions\Team\CreateWorkerAction;
 use App\Actions\Team\DeleteTeamAction;
 use App\Actions\Team\DeleteWorkerAction;
 use App\Actions\Team\DeleteWorkerPhotoAction;
-use App\Actions\Team\ResetWorkerIconAction;
 use App\Actions\Team\SetColleagueActiveAction;
 use App\Actions\Team\SetTeamActiveAction;
 use App\Actions\Team\SetWorkerActiveAction;
@@ -1629,12 +1628,6 @@ class Team extends Component
         if ($this->removeWorkerPhoto) {
             $deleteWorkerPhoto->handle($worker, (int) auth()->id());
         }
-    }
-
-    public function resetWorkerIcon(int $workerId, ResetWorkerIconAction $resetIcon): void
-    {
-        $worker = $this->authorizedWorker($workerId);
-        $resetIcon->handle($worker, (int) auth()->id());
     }
 
     public function clearWorkerClockDevice(int $workerId, ClearWorkerClockDeviceAction $clearDevice): void

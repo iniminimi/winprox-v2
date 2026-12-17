@@ -596,6 +596,7 @@ class Dashboard extends Component
             'canUnlockWorkers' => $canUnlockWorkers,
             'lockedWorkerCount' => $lockedWorkers?->total() ?? 0,
             'lockedWorker' => $lockedWorkers?->first(),
+            'unlockResetsPin' => (bool) $tenant?->requiresWorkerPin(),
         ]);
     }
 

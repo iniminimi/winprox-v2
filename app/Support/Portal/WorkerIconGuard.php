@@ -40,6 +40,9 @@ final class WorkerIconGuard
     public static function isBlocked(InternalTeam $team): bool
     {
         $teamId = (int) $team->id;
+        // Vóór rememberedWorkerOnTeam lezen: die vergeet een uitvoerder zonder icoon
+        // (net ontgrendeld in icoonmodus), maar zijn vrijgave moet de sessie nog lossen.
+        $rememberedId = (int) session(WorkerDeviceSession::rememberedWorkerSessionKey($teamId), 0);
         $worker = WorkerDeviceSession::rememberedWorkerOnTeam($team);
 
         // Wachttijd van de organisatie voorbij: de blokkade vervalt vanzelf.
@@ -51,7 +54,10 @@ final class WorkerIconGuard
         if ($blockedAt !== null && $blockedAt !== false) {
             // Bekende uitvoerder die intussen vrijkwam (beheer, teamleader of
             // wachttijd): de blokkade van dit QR-bezoek vervalt mee.
-            if ($worker !== null && $worker->field_icon_locked_at === null && (int) $worker->field_icon_failed_attempts === 0) {
+            $known = $worker ?? ($rememberedId > 0
+                ? Worker::query()->where('internal_team_id', $teamId)->find($rememberedId)
+                : null);
+            if ($known !== null && $known->field_icon_locked_at === null && (int) $known->field_icon_failed_attempts === 0) {
                 self::clearSessionForTeam($teamId);
 
                 return false;

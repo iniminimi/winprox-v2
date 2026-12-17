@@ -27,7 +27,7 @@ function createUnitWithCategoryAndTeam(string $qrToken, Tenant $tenant, Location
     ]);
 }
 
-it('laat een teamleader een geblokkeerde collega vrijgeven op het unit-portaal', function () {
+it('laat een teamleader een geblokkeerde collega ontgrendelen op het unit-portaal', function () {
     $tenant = Tenant::factory()->create();
     Tenancy::actAs($tenant->id);
 
@@ -57,7 +57,7 @@ it('laat een teamleader een geblokkeerde collega vrijgeven op het unit-portaal',
     Livewire::test(UnitPortal::class, ['token' => 'unit-tl-release'])
         ->set('release_teamleader_icon_slug', 'crown')
         ->set('release_worker_id', $locked->id)
-        ->call('releaseColleagueIcon')
+        ->call('unlockColleague')
         ->assertHasNoErrors();
 
     $locked->refresh();
@@ -94,11 +94,11 @@ it('weigert vrijgave wanneer het teamleader-icoon niet klopt', function () {
     Livewire::test(UnitPortal::class, ['token' => 'unit-tl-wrong'])
         ->set('release_teamleader_icon_slug', 'heart')
         ->set('release_worker_id', Worker::where('internal_team_id', $team->id)->where('first_name', 'Other')->value('id'))
-        ->call('releaseColleagueIcon')
+        ->call('unlockColleague')
         ->assertHasErrors('release_teamleader_icon_slug');
 });
 
-it('toont geen vrijgeven-knop wanneer er geen geblokkeerde collegas zijn', function () {
+it('toont geen ontgrendel-knop zonder collega om te ontgrendelen', function () {
     $tenant = Tenant::factory()->create();
     Tenancy::actAs($tenant->id);
 
@@ -116,7 +116,6 @@ it('toont geen vrijgeven-knop wanneer er geen geblokkeerde collegas zijn', funct
 
     Livewire::test(UnitPortal::class, ['token' => 'unit-tl-empty'])
         ->assertDontSee(__('portal.teamleader.title'))
-        ->assertDontSee(__('portal.teamleader.no_blocked_colleagues'))
         ->assertDontSeeHtml('wire:click="toggleReleasePanel"');
 });
 
@@ -138,6 +137,6 @@ it('vereist selectie van een geblokkeerde collega bij vrijgave', function () {
 
     Livewire::test(UnitPortal::class, ['token' => 'unit-tl-select'])
         ->set('release_teamleader_icon_slug', 'crown')
-        ->call('releaseColleagueIcon')
+        ->call('unlockColleague')
         ->assertHasErrors('release_worker_id');
 });

@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Zablokowany współpracownik",
+        "title": "Odblokuj współpracownika",
         "open": "Odblokuj",
-        "hint": "Tylko dla kierowników zespołu: proszę wybrać zablokowanego współpracownika. Odblokowanie zachowuje ikonę, PIN i telefon. Przy nowej ikonie współpracownik wybiera ikonę ponownie.",
+        "hint": "Zablokowany albo zapomniał PIN-u lub ikony? Proszę odblokować współpracownika: przy następnym logowaniu wybierze nowy PIN lub nową ikonę.",
         "confirm_own_icon": "Proszę najpierw potwierdzić własną ikonę",
         "confirm_own_pin": "Proszę najpierw potwierdzić PIN",
-        "choose_blocked_colleague": "Wybierz zablokowanego współpracownika",
-        "no_blocked_colleagues": "W tym zespole nie ma zablokowanych współpracowników.",
-        "submit": "Pozwól wybrać nową ikonę",
-        "released_ok": ":name został odblokowany i może ponownie wybrać ikonę.",
+        "choose_blocked_colleague": "Wybierz współpracownika",
         "manage_workers_title": "Zarządzaj pracownikami",
         "manage_workers_open": "Zarządzaj",
         "manage_workers_hint": "Proszę dodać pracowników albo zrobić zdjęcie. Można usunąć tylko pracownika, którego Państwo właśnie utworzyli.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Odblokuj ikony i urządzenia oraz zarządzaj współpracownikami.",
         "errors": {
             "icon_wrong": "To nie jest Państwa ikona.",
-            "colleague_required": "Proszę wybrać zablokowanego współpracownika.",
-            "colleague_not_found": "Ten współpracownik nie jest zablokowany albo nie jest w Państwa zespole.",
+            "colleague_required": "Proszę wybrać współpracownika.",
+            "colleague_not_found": "Ten współpracownik nie jest w Państwa zespole.",
             "cannot_release": "Tego współpracownika nie można odblokować.",
             "cannot_delete_self": "Nie można usunąć własnego konta.",
             "cannot_delete_worker": "Można usunąć tylko pracownika, którego Państwo właśnie utworzyli.",
             "device_colleague_required": "Proszę wybrać współpracownika.",
             "device_colleague_not_found": "Ten współpracownik nie ma powiązanego urządzenia albo nie jest w Państwa zespole.",
-            "photo_not_allowed": "Zdjęcie można zmienić tylko aktywnemu pracownikowi z własnego zespołu.",
-            "pin_colleague_not_found": "Ten współpracownik nie ma PIN-u albo nie jest w Państwa zespole."
+            "photo_not_allowed": "Zdjęcie można zmienić tylko aktywnemu pracownikowi z własnego zespołu."
         },
         "device_title": "Zezwól na nowe urządzenie",
         "device_open": "Odblokuj urządzenie",
@@ -242,13 +238,8 @@
         "device_self_submit": "Zwolnij poprzedni telefon i zaloguj się",
         "device_self_released": "Poprzedni telefon został zwolniony; to urządzenie jest teraz powiązane.",
         "unlock_submit": "Odblokuj",
-        "unlocked_ok": ":name jest odblokowany i może się ponownie zalogować.",
-        "pin_title": "Zwolnij PIN współpracownika",
-        "pin_open": "Zwolnij PIN",
-        "pin_hint": "Współpracownik zapomniał PIN-u? Proszę go zwolnić, a przy następnym logowaniu wybierze nowy PIN.",
-        "choose_pin_colleague": "Wybierz współpracownika z PIN-em",
-        "pin_submit": "Zwolnij PIN",
-        "pin_released_ok": ":name wybierze nowy PIN przy następnym logowaniu."
+        "unlocked_ok": ":name jest odblokowany i przy następnym logowaniu wybierze nowy PIN lub nową ikonę.",
+        "locked_badge": "zablokowany"
     },
     "worker_library": {
         "documents_sub": "Państwa pliki",

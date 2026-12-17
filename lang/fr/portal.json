@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Collègue bloqué",
-        "open": "Libérer",
-        "hint": "Réservé aux chefs d'équipe : choisissez un collègue bloqué. Le déblocage conserve son icône, son code PIN et son téléphone. Avec une nouvelle icône, le collègue choisit à nouveau une icône.",
+        "title": "Débloquer un collègue",
+        "open": "Débloquer",
+        "hint": "Bloqué, ou code PIN ou icône oublié ? Débloquez votre collègue : il choisira un nouveau code PIN ou une nouvelle icône à sa prochaine connexion.",
         "confirm_own_icon": "Confirmez d'abord votre propre icône",
         "confirm_own_pin": "Confirmez d'abord votre code PIN",
-        "choose_blocked_colleague": "Choisissez un collègue bloqué",
-        "no_blocked_colleagues": "Il n'y a aucun collègue bloqué dans cette équipe.",
-        "submit": "Faire choisir une nouvelle icône",
-        "released_ok": ":name a été libéré et peut choisir à nouveau une icône.",
+        "choose_blocked_colleague": "Choisissez un collègue",
         "manage_workers_title": "Gérer les travailleurs",
         "manage_workers_open": "Gérer",
         "manage_workers_hint": "Ajoutez des exécutants ou prenez une photo. Vous ne pouvez supprimer qu’un exécutant que vous venez de créer vous-même.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Libérez les icônes et appareils et gérez vos équipiers.",
         "errors": {
             "icon_wrong": "Ce n'est pas votre icône.",
-            "colleague_required": "Choisissez un collègue bloqué.",
-            "colleague_not_found": "Ce collègue n'est pas bloqué ou n'appartient pas à votre équipe.",
+            "colleague_required": "Choisissez un collègue.",
+            "colleague_not_found": "Ce collègue n'appartient pas à votre équipe.",
             "cannot_release": "Ce collègue ne peut pas être libéré.",
             "cannot_delete_self": "Vous ne pouvez pas vous supprimer.",
             "cannot_delete_worker": "Vous ne pouvez supprimer qu'un travailleur que vous venez de créer.",
             "device_colleague_required": "Choisissez un collègue.",
             "device_colleague_not_found": "Ce collègue n'a pas d'appareil lié ou n'appartient pas à votre équipe.",
-            "photo_not_allowed": "Vous ne pouvez modifier la photo que d’un exécutant actif de votre propre équipe.",
-            "pin_colleague_not_found": "Ce collègue n'a pas de code PIN ou n'appartient pas à votre équipe."
+            "photo_not_allowed": "Vous ne pouvez modifier la photo que d’un exécutant actif de votre propre équipe."
         },
         "device_title": "Autoriser un nouvel appareil",
         "device_open": "Libérer l'appareil",
@@ -242,13 +238,8 @@
         "device_self_submit": "Libérer mon ancien téléphone et me connecter",
         "device_self_released": "Votre ancien téléphone a été libéré ; cet appareil est maintenant lié.",
         "unlock_submit": "Débloquer",
-        "unlocked_ok": ":name est débloqué et peut se reconnecter.",
-        "pin_title": "Libérer le code PIN d'un collègue",
-        "pin_open": "Libérer le code PIN",
-        "pin_hint": "Un collègue a oublié son code PIN ? Libérez-le : il en choisira un nouveau à sa prochaine connexion.",
-        "choose_pin_colleague": "Choisissez un collègue avec un code PIN",
-        "pin_submit": "Libérer le code PIN",
-        "pin_released_ok": ":name choisira un nouveau code PIN à sa prochaine connexion."
+        "unlocked_ok": ":name est débloqué et choisira un nouveau code PIN ou une nouvelle icône à sa prochaine connexion.",
+        "locked_badge": "bloqué"
     },
     "worker_library": {
         "documents_sub": "Vos fichiers",

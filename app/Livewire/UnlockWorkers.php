@@ -6,6 +6,7 @@ namespace App\Livewire;
 
 use App\Actions\Workers\ListLockedWorkersAction;
 use App\Actions\Workers\UnlockWorkerAction;
+use App\Models\Tenant;
 use App\Models\User;
 use App\Models\Worker;
 use App\Support\Tenancy;
@@ -17,8 +18,8 @@ use Livewire\WithPagination;
 
 /**
  * Beginscherm: geblokkeerde uitvoerders (na foute aanmeldpogingen) die de
- * gebruiker mag ontgrendelen. Alleen de blokkade verdwijnt; gsm, pincode en
- * icoon blijven staan.
+ * gebruiker mag ontgrendelen. Ontgrendelen wist ook de pincode of het icoon,
+ * zodat de uitvoerder een nieuwe kiest (UnlockWorkerAction).
  */
 class UnlockWorkers extends Component
 {
@@ -72,6 +73,7 @@ class UnlockWorkers extends Component
 
         return view('livewire.unlock-workers', [
             'allowed' => $allowed,
+            'resetsPin' => $allowed && $this->open && (bool) Tenant::query()->find(Tenancy::id())?->requiresWorkerPin(),
             'workers' => $allowed && $this->open
                 ? $list->handle($user, (int) Tenancy::id(), 20, 'unlockPage')
                 : null,

@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Gesperrter Kollege",
-        "open": "Freigeben",
-        "hint": "Nur für Teamleiter: Wählen Sie einen gesperrten Kollegen. Entsperren behält Icon, PIN und Handy. Mit einem neuen Icon wählt der Kollege erneut ein Icon.",
+        "title": "Kollegen entsperren",
+        "open": "Entsperren",
+        "hint": "Gesperrt oder PIN bzw. Icon vergessen? Entsperren Sie Ihren Kollegen: Er wählt bei der nächsten Anmeldung eine neue PIN oder ein neues Icon.",
         "confirm_own_icon": "Bestätigen Sie zuerst Ihr eigenes Icon",
         "confirm_own_pin": "Bestätigen Sie zuerst Ihre PIN",
-        "choose_blocked_colleague": "Gesperrten Kollegen wählen",
-        "no_blocked_colleagues": "In diesem Team gibt es keine gesperrten Kollegen.",
-        "submit": "Neues Icon wählen lassen",
-        "released_ok": ":name wurde freigegeben und kann erneut ein Icon wählen.",
+        "choose_blocked_colleague": "Kollegen wählen",
         "manage_workers_title": "Mitarbeiter verwalten",
         "manage_workers_open": "Verwalten",
         "manage_workers_hint": "Fügen Sie Ausführende hinzu oder machen Sie ein Foto. Löschen können Sie nur einen Ausführenden, den Sie gerade selbst angelegt haben.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Geben Sie Symbole und Geräte frei und verwalten Sie Ihre Teammitglieder.",
         "errors": {
             "icon_wrong": "Das ist nicht Ihr Icon.",
-            "colleague_required": "Wählen Sie einen gesperrten Kollegen.",
-            "colleague_not_found": "Dieser Kollege ist nicht gesperrt oder gehört nicht zu Ihrem Team.",
+            "colleague_required": "Wählen Sie einen Kollegen.",
+            "colleague_not_found": "Dieser Kollege gehört nicht zu Ihrem Team.",
             "cannot_release": "Dieser Kollege kann nicht freigegeben werden.",
             "cannot_delete_self": "Sie können sich nicht selbst löschen.",
             "cannot_delete_worker": "Sie können nur einen Mitarbeiter löschen, den Sie gerade selbst angelegt haben.",
             "device_colleague_required": "Wähle einen Kollegen.",
             "device_colleague_not_found": "Dieser Kollege hat kein verknüpftes Gerät oder gehört nicht zu deinem Team.",
-            "photo_not_allowed": "Sie können nur das Foto eines aktiven Ausführenden Ihres eigenen Teams ändern.",
-            "pin_colleague_not_found": "Dieser Kollege hat keine PIN oder gehört nicht zu Ihrem Team."
+            "photo_not_allowed": "Sie können nur das Foto eines aktiven Ausführenden Ihres eigenen Teams ändern."
         },
         "device_title": "Neues Gerät zulassen",
         "device_open": "Gerät freigeben",
@@ -242,13 +238,8 @@
         "device_self_submit": "Mein vorheriges Telefon freigeben und anmelden",
         "device_self_released": "Ihr vorheriges Telefon wurde freigegeben; dieses Gerät ist jetzt verknüpft.",
         "unlock_submit": "Entsperren",
-        "unlocked_ok": ":name ist entsperrt und kann sich wieder anmelden.",
-        "pin_title": "PIN eines Kollegen freigeben",
-        "pin_open": "PIN freigeben",
-        "pin_hint": "Hat ein Kollege seine PIN vergessen? Geben Sie sie frei, dann wählt er bei der nächsten Anmeldung eine neue PIN.",
-        "choose_pin_colleague": "Kollegen mit PIN wählen",
-        "pin_submit": "PIN freigeben",
-        "pin_released_ok": ":name wählt bei der nächsten Anmeldung eine neue PIN."
+        "unlocked_ok": ":name ist entsperrt und wählt bei der nächsten Anmeldung eine neue PIN oder ein neues Icon.",
+        "locked_badge": "gesperrt"
     },
     "worker_library": {
         "documents_sub": "Ihre Dateien",

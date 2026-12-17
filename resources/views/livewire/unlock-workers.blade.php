@@ -23,7 +23,7 @@
                             <button type="button"
                                     class="btn btn--primary btn--sm"
                                     wire:click="unlock({{ $worker->id }})"
-                                    wire:confirm="{{ __('dashboard.unlock_workers.confirm', ['name' => $worker->displayName()]) }}">
+                                    wire:confirm="{{ __($resetsPin ? 'dashboard.unlock_workers.confirm_pin' : 'dashboard.unlock_workers.confirm_icon', ['name' => $worker->displayName()]) }}">
                                 {{ __('dashboard.unlock_workers.action') }}
                             </button>
                         </div>

@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Collega bloccato",
-        "open": "Rilascia",
-        "hint": "Solo capisquadra: scelga un collega bloccato. Lo sblocco mantiene icona, PIN e telefono. Con una nuova icona, il collega sceglie di nuovo un'icona.",
+        "title": "Sblocca un collega",
+        "open": "Sblocca",
+        "hint": "Bloccato, o ha dimenticato PIN o icona? Sblocchi il Suo collega: sceglierà un nuovo PIN o una nuova icona al prossimo accesso.",
         "confirm_own_icon": "Confermi prima la Sua icona",
         "confirm_own_pin": "Confermi prima il Suo codice PIN",
-        "choose_blocked_colleague": "Scelga un collega bloccato",
-        "no_blocked_colleagues": "Non ci sono colleghi bloccati in questo team.",
-        "submit": "Fai scegliere una nuova icona",
-        "released_ok": ":name è stato rilasciato e può scegliere di nuovo un'icona.",
+        "choose_blocked_colleague": "Scelga un collega",
         "manage_workers_title": "Gestisci lavoratori",
         "manage_workers_open": "Gestisci",
         "manage_workers_hint": "Aggiungi esecutori o scatta una foto. Puoi eliminare solo un esecutore che hai appena creato tu.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Sblocca icone e dispositivi e gestisci i membri del tuo team.",
         "errors": {
             "icon_wrong": "Non è la Sua icona.",
-            "colleague_required": "Scelga un collega bloccato.",
-            "colleague_not_found": "Questo collega non è bloccato o non è nel Suo team.",
+            "colleague_required": "Scelga un collega.",
+            "colleague_not_found": "Questo collega non appartiene al Suo team.",
             "cannot_release": "Questo collega non può essere rilasciato.",
             "cannot_delete_self": "Non può eliminare se stesso.",
             "cannot_delete_worker": "Può eliminare solo un lavoratore appena creato da lei.",
             "device_colleague_required": "Scegli un collega.",
             "device_colleague_not_found": "Questo collega non ha un dispositivo collegato o non appartiene al tuo team.",
-            "photo_not_allowed": "Puoi modificare la foto solo di un esecutore attivo del tuo team.",
-            "pin_colleague_not_found": "Questo collega non ha un PIN o non appartiene al Suo team."
+            "photo_not_allowed": "Puoi modificare la foto solo di un esecutore attivo del tuo team."
         },
         "device_title": "Consenti un nuovo dispositivo",
         "device_open": "Sblocca dispositivo",
@@ -242,13 +238,8 @@
         "device_self_submit": "Libera il mio telefono precedente e accedi",
         "device_self_released": "Il tuo telefono precedente è stato liberato; questo dispositivo è ora collegato.",
         "unlock_submit": "Sblocca",
-        "unlocked_ok": ":name è sbloccato e può accedere di nuovo.",
-        "pin_title": "Rilascia il PIN di un collega",
-        "pin_open": "Rilascia PIN",
-        "pin_hint": "Un collega ha dimenticato il PIN? Lo rilasci e ne sceglierà uno nuovo al prossimo accesso.",
-        "choose_pin_colleague": "Scelga un collega con PIN",
-        "pin_submit": "Rilascia PIN",
-        "pin_released_ok": ":name sceglierà un nuovo PIN al prossimo accesso."
+        "unlocked_ok": ":name è sbloccato e sceglierà un nuovo PIN o una nuova icona al prossimo accesso.",
+        "locked_badge": "bloccato"
     },
     "worker_library": {
         "documents_sub": "I tuoi file",

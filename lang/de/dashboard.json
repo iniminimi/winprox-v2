@@ -319,11 +319,12 @@
         "tile_many": ":count gesperrte Konten entsperren",
         "meta": "gesperrt nach falscher Anmeldung",
         "title": "Gesperrte Konten entsperren",
-        "intro": "Diese Ausführenden wurden nach zwei falschen Anmeldeversuchen gesperrt. Entsperren hebt nur die Sperre auf: Handy, PIN und Symbol bleiben erhalten.",
+        "intro": "Diese Ausführenden wurden nach zwei falschen Anmeldeversuchen gesperrt. Entsperren hebt die Sperre auf und löscht die PIN oder das Symbol: Der Ausführende wählt bei der nächsten Anmeldung neu.",
         "action": "Entsperren",
-        "confirm": ":name entsperren? Handy, PIN und Symbol bleiben erhalten.",
-        "unlocked": ":name ist entsperrt und kann sich wieder anmelden.",
+        "unlocked": ":name ist entsperrt und wählt bei der nächsten Anmeldung eine neue PIN oder ein neues Symbol.",
         "failed": "Entsperren ist fehlgeschlagen.",
-        "empty": "Niemand ist mehr gesperrt."
+        "empty": "Niemand ist mehr gesperrt.",
+        "confirm_pin": ":name entsperren? Die PIN wird gelöscht: :name wählt bei der nächsten Anmeldung eine neue PIN.",
+        "confirm_icon": ":name entsperren? Das Symbol wird gelöscht: :name wählt bei der nächsten Anmeldung ein neues Symbol."
     }
 }

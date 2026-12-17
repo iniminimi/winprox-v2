@@ -835,7 +835,7 @@ it('wisselt de teamleader-vlag van een worker', function () {
     expect($worker->fresh()->is_teamleader)->toBeFalse();
 });
 
-it('reset het icoon: wist slug, pogingen, lockout en devices', function () {
+it('ontgrendelt in icoonmodus: wist slug, pogingen, lockout en devices', function () {
     [$tenant, $admin] = tenantWithAdmin();
     $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
     $worker = Worker::factory()->withIcon('star')->create([
@@ -848,7 +848,7 @@ it('reset het icoon: wist slug, pogingen, lockout en devices', function () {
 
     expect($worker->devices()->count())->toBe(1);
 
-    Livewire::actingAs($admin)->test(Team::class)->call('resetWorkerIcon', $worker->id);
+    Livewire::actingAs($admin)->test(Team::class)->call('unlockWorker', $worker->id);
 
     $fresh = $worker->fresh();
     expect($fresh->field_icon_slug)->toBeNull()
@@ -888,7 +888,7 @@ it('houdt zeldzame worker-acties in de bewerk-modal, niet in de lijst', function
 
     $page
         ->assertSeeHtml('wire:click="openEditWorker('.$worker->id.')"')
-        ->assertDontSeeHtml('wire:click="resetWorkerIcon('.$worker->id.')"')
+        ->assertDontSeeHtml('wire:click="unlockWorker('.$worker->id.')"')
         ->assertDontSeeHtml('wire:click="setWorkerTeamleader('.$worker->id)
         ->assertDontSeeHtml('wire:click="deleteWorker('.$worker->id.')"')
         ->assertDontSeeHtml('wire:click="setWorkerActive('.$worker->id)
@@ -897,7 +897,7 @@ it('houdt zeldzame worker-acties in de bewerk-modal, niet in de lijst', function
 
     $page
         ->call('openAddWorker', $team->id)
-        ->assertDontSeeHtml('wire:click="resetWorkerIcon(')
+        ->assertDontSeeHtml('wire:click="unlockWorker(')
         ->call('cancelWorkerModal');
 
     $page
@@ -905,7 +905,7 @@ it('houdt zeldzame worker-acties in de bewerk-modal, niet in de lijst', function
         ->assertSee(__('team.workers.modal.role_title'), false)
         ->assertSee(__('team.workers.modal.clock_title'), false)
         ->assertSee(__('team.workers.modal.status_title'), false)
-        ->assertSeeHtml('wire:click="resetWorkerIcon('.$worker->id.')"')
+        ->assertSeeHtml('wire:click="unlockWorker('.$worker->id.')"')
         ->assertSeeHtml('wire:click="setWorkerTeamleader('.$worker->id.', true)"')
         ->assertSeeHtml('wire:click="deleteWorker('.$worker->id.')"')
         ->assertSeeHtml('wire:click="setWorkerActive('.$worker->id.', false)"');
@@ -921,10 +921,11 @@ it('verbergt icoonstatus en icoonreset wanneer de pincode verplicht is', functio
 
     $pill = '<span class="wp-pill wp-pill--progress">'.e(__('team.workers.no_icon')).'</span>';
 
+    // Nog geen icoon en niet geblokkeerd: niets te ontgrendelen.
     Livewire::actingAs($admin)
         ->test(Team::class)
         ->call('openEditWorker', $worker->id)
-        ->assertSeeHtml('wire:click="resetWorkerIcon('.$worker->id.')"');
+        ->assertDontSeeHtml('wire:click="unlockWorker('.$worker->id.')"');
 
     Livewire::actingAs($admin)
         ->test(Team::class, ['internalTeam' => $team])
@@ -938,7 +939,7 @@ it('verbergt icoonstatus en icoonreset wanneer de pincode verplicht is', functio
     Livewire::actingAs($admin)
         ->test(Team::class)
         ->call('openEditWorker', $worker->id)
-        ->assertDontSeeHtml('wire:click="resetWorkerIcon('.$worker->id.')"')
+        ->assertDontSeeHtml('wire:click="unlockWorker('.$worker->id.')"')
         ->assertDontSee(__('team.workers.modal.clock_hint_pin'), false);
 
     Livewire::actingAs($admin)
@@ -954,7 +955,7 @@ it('verbergt icoonstatus en icoonreset wanneer de pincode verplicht is', functio
     Livewire::actingAs($admin)
         ->test(Team::class)
         ->call('openEditWorker', $worker->id)
-        ->assertDontSeeHtml('wire:click="resetWorkerIcon('.$worker->id.')"')
+        ->assertDontSeeHtml('wire:click="unlockWorker('.$worker->id.')"')
         ->assertSeeHtml('wire:click="clearWorkerClockDevice('.$worker->id.')"')
         ->assertSee(__('team.workers.modal.clock_hint_pin'), false);
 });

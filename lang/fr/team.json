@@ -126,7 +126,6 @@
         "teamleader": "Chef d'équipe",
         "make_teamleader": "Nommer chef d'équipe",
         "remove_teamleader": "Retirer le rôle de chef d'équipe",
-        "reset_icon": "Réinitialiser l'icône",
         "deactivate": "Désactiver",
         "activate": "Activer",
         "import": "Import",
@@ -160,7 +159,6 @@
             "clock_hint": "Uniquement en cas de téléphone perdu, de verrouillage ou d’une nouvelle icône.",
             "clock_hint_pin": "Uniquement en cas de téléphone perdu ou de blocage. La connexion se fait par code PIN, pas par icône.",
             "status_title": "Statut",
-            "confirm_reset_icon": "Réinitialiser l’icône, le code PIN et le téléphone lié ? L’exécutant choisira une icône à la prochaine connexion.",
             "confirm_clear_clock_device": "Dissocier le téléphone ? L’exécutant pourra ensuite utiliser un nouvel appareil.",
             "confirm_clear_clock_pin": "Supprimer le code PIN ? L’exécutant pourra ensuite en définir un nouveau.",
             "confirm_deactivate": "Désactiver cet exécutant ? La connexion via Clock Point ne sera plus possible.",
@@ -175,8 +173,9 @@
             "locations_all_admin_only": "Seul un administrateur peut modifier ceci.",
             "locations_summary_hidden": "+:count autre(s)",
             "locations_summary_none": "Aucun site choisi",
-            "unlock_hint": "Bloqué après des tentatives de connexion erronées. Le déblocage lève uniquement le blocage : le GSM, le code PIN et l'icône restent inchangés.",
-            "confirm_unlock": "Débloquer :name ? Le GSM, le code PIN et l'icône restent inchangés."
+            "unlock_hint": "Bloqué après 2 tentatives de connexion erronées.",
+            "confirm_unlock_pin": "Débloquer :name ? Le code PIN est effacé : :name choisira un nouveau code PIN à sa prochaine connexion. Le GSM reste lié.",
+            "confirm_unlock_icon": "Débloquer :name ? L'icône est effacée : :name se reconnecte avec son nom et choisit une nouvelle icône."
         },
         "import_download_sample_csv": "Télécharger un exemple CSV",
         "import_download_sample_xlsx": "Télécharger un exemple XLSX",

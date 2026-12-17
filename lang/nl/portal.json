@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Geblokkeerde collega",
-        "open": "Vrijgeven",
-        "hint": "Alleen voor teamleaders: kies een geblokkeerde collega. Ontgrendelen laat icoon, pincode en gsm staan. Met een nieuw icoon kiest de collega opnieuw een icoon.",
+        "title": "Collega ontgrendelen",
+        "open": "Ontgrendelen",
+        "hint": "Geblokkeerd, of pincode of icoon vergeten? Ontgrendel je collega: die kiest bij de volgende aanmelding een nieuwe pincode of een nieuw icoon.",
         "confirm_own_icon": "Bevestig eerst je eigen icoon",
         "confirm_own_pin": "Bevestig eerst je pincode",
-        "choose_blocked_colleague": "Kies een geblokkeerde collega",
-        "no_blocked_colleagues": "Er zijn geen geblokkeerde collega's op dit team.",
-        "submit": "Nieuw icoon laten kiezen",
-        "released_ok": ":name is vrijgegeven en kan opnieuw een icoon kiezen.",
+        "choose_blocked_colleague": "Kies een collega",
         "manage_workers_title": "Uitvoerders beheren",
         "manage_workers_open": "Beheren",
         "manage_workers_hint": "Voeg uitvoerders toe of neem een foto. Verwijderen kan alleen bij een uitvoerder die je zelf net hebt aangemaakt.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Geef iconen en toestellen vrij en beheer je teamleden.",
         "errors": {
             "icon_wrong": "Dat is niet jouw icoon.",
-            "colleague_required": "Kies een geblokkeerde collega.",
-            "colleague_not_found": "Deze collega is niet geblokkeerd of hoort niet bij je team.",
+            "colleague_required": "Kies een collega.",
+            "colleague_not_found": "Deze collega hoort niet bij je team.",
             "cannot_release": "Deze collega kan niet worden vrijgegeven.",
             "cannot_delete_self": "Je kunt jezelf niet verwijderen.",
             "cannot_delete_worker": "Alleen een uitvoerder die je zelf net hebt aangemaakt kan je verwijderen.",
             "device_colleague_required": "Kies een collega.",
             "device_colleague_not_found": "Deze collega heeft geen gekoppeld toestel of hoort niet bij je team.",
-            "photo_not_allowed": "Je kunt alleen de foto van een actieve uitvoerder van je eigen team wijzigen.",
-            "pin_colleague_not_found": "Deze collega heeft geen pincode of hoort niet bij je team."
+            "photo_not_allowed": "Je kunt alleen de foto van een actieve uitvoerder van je eigen team wijzigen."
         },
         "device_title": "Nieuw toestel toestaan",
         "device_open": "Toestel vrijgeven",
@@ -242,13 +238,8 @@
         "device_self_submit": "Geef mijn vorige gsm vrij en meld aan",
         "device_self_released": "Je vorige gsm is vrijgegeven; dit toestel is nu gekoppeld.",
         "unlock_submit": "Ontgrendelen",
-        "unlocked_ok": ":name is ontgrendeld en kan zich opnieuw aanmelden.",
-        "pin_title": "Pincode van een collega vrijgeven",
-        "pin_open": "Pincode vrijgeven",
-        "pin_hint": "Is een collega de pincode vergeten? Geef ze vrij, dan kiest die bij de volgende aanmelding een nieuwe pincode.",
-        "choose_pin_colleague": "Kies een collega met een pincode",
-        "pin_submit": "Pincode vrijgeven",
-        "pin_released_ok": ":name kiest bij de volgende aanmelding een nieuwe pincode."
+        "unlocked_ok": ":name is ontgrendeld en kiest bij de volgende aanmelding een nieuwe pincode of een nieuw icoon.",
+        "locked_badge": "geblokkeerd"
     },
     "worker_library": {
         "documents_sub": "Je bestanden",

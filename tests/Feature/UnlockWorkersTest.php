@@ -52,7 +52,7 @@ function unlockWorkersDashboardTenant(): array
     return [$tenant, $admin, $team];
 }
 
-it('heft alleen de blokkade op en laat gsm, pincode en icoon staan', function () {
+it('ontgrendelt in icoonmodus en wist het icoon, de toestelkoppeling gaat mee', function () {
     [$tenant, $admin] = tenantWithAdmin();
     $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
     $worker = unlockWorkersLocked($tenant, $team, [
@@ -66,13 +66,33 @@ it('heft alleen de blokkade op en laat gsm, pincode en icoon staan', function ()
 
     expect($fresh->field_icon_locked_at)->toBeNull()
         ->and($fresh->field_icon_failed_attempts)->toBe(0)
-        ->and($fresh->field_icon_slug)->toBe('heart')
-        ->and($fresh->hasClockPin())->toBeTrue()
-        ->and((int) $fresh->clock_device_id)->toBe((int) $device->id);
+        ->and($fresh->field_icon_slug)->toBeNull()
+        ->and($fresh->clock_device_id)->toBeNull()
+        ->and($fresh->devices()->count())->toBe(0)
+        // Klokscherm-pincode in icoonmodus blijft.
+        ->and($fresh->hasClockPin())->toBeTrue();
 
     $log = AuditLog::query()->where('action', 'worker.unlocked')->where('model_id', $worker->id)->first();
     expect($log)->not->toBeNull()
-        ->and((int) $log->user_id)->toBe((int) $admin->id);
+        ->and((int) $log->user_id)->toBe((int) $admin->id)
+        ->and($log->payload['reset'] ?? null)->toBe('icon');
+});
+
+it('ontgrendelt in pincodemodus en wist de pincode, de gsm blijft gekoppeld', function () {
+    [$tenant, $admin] = tenantWithAdmin();
+    $tenant->update(['has_time_module' => true, 'time_require_worker_pin' => true]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $worker = unlockWorkersLocked($tenant, $team, ['clock_pin_hash' => Hash::make('1234')]);
+    $device = WorkerDevice::factory()->create(['tenant_id' => $tenant->id, 'worker_id' => $worker->id]);
+    $worker->forceFill(['clock_device_id' => $device->id])->save();
+
+    $fresh = app(UnlockWorkerAction::class)->handle($worker, (int) $tenant->id, (int) $admin->id);
+
+    expect($fresh->field_icon_locked_at)->toBeNull()
+        ->and($fresh->hasClockPin())->toBeFalse()
+        ->and((int) $fresh->clock_device_id)->toBe((int) $device->id);
+
+    expect(AuditLog::query()->where('action', 'worker.unlocked')->where('model_id', $worker->id)->first()?->payload['reset'] ?? null)->toBe('pin');
 });
 
 it('weigert ontgrendelen voor een andere organisatie', function () {
@@ -87,20 +107,26 @@ it('weigert ontgrendelen voor een andere organisatie', function () {
     expect($worker->refresh()->field_icon_locked_at)->not->toBeNull();
 });
 
-it('toont de knop Ontgrendelen in Bewerken alleen bij een geblokkeerde uitvoerder, ook in pincodemodus', function () {
+it('toont in Bewerken één knop Ontgrendelen bij blokkade of een pincode, in plaats van Pincode resetten', function () {
     [$tenant, $admin] = tenantWithAdmin();
     $tenant->update(['has_time_module' => true, 'time_require_worker_pin' => true]);
     $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
     $locked = unlockWorkersLocked($tenant, $team, ['first_name' => 'Zuhra']);
-    $free = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id]);
+    $forgot = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id, 'clock_pin_hash' => Hash::make('1234')]);
+    $nothing = Worker::factory()->create(['tenant_id' => $tenant->id, 'internal_team_id' => $team->id]);
 
     Livewire::actingAs($admin)
         ->test(TeamPage::class)
-        ->call('openEditWorker', $free->id)
+        ->call('openEditWorker', $nothing->id)
         ->assertDontSeeHtml('wire:click="unlockWorker(')
+        ->call('cancelWorkerModal')
+        ->call('openEditWorker', $forgot->id)
+        ->assertSeeHtml('wire:click="unlockWorker('.$forgot->id.')"')
+        ->assertDontSeeHtml('wire:click="clearWorkerClockPin(')
         ->call('cancelWorkerModal')
         ->call('openEditWorker', $locked->id)
         ->assertSeeHtml('wire:click="unlockWorker('.$locked->id.')"')
+        ->assertSee(__('team.workers.modal.confirm_unlock_pin', ['name' => 'Zuhra']))
         ->call('unlockWorker', $locked->id)
         ->assertHasNoErrors();
 
@@ -211,7 +237,7 @@ it('verbergt het ontgrendelen voor een superuser zonder organisatie', function (
     expect($superuser->can('unlockAny', Worker::class))->toBeFalse();
 });
 
-it('laat een teamleader een geblokkeerde collega ontgrendelen zonder het icoon te wissen', function () {
+it('laat een teamleader een geblokkeerde collega ontgrendelen, die kiest een nieuw icoon', function () {
     $tenant = Tenant::factory()->create();
     Tenancy::actAs($tenant->id);
     $location = Location::factory()->create(['tenant_id' => $tenant->id, 'is_active' => true]);
@@ -247,7 +273,7 @@ it('laat een teamleader een geblokkeerde collega ontgrendelen zonder het icoon t
 
     $locked->refresh();
     expect($locked->field_icon_locked_at)->toBeNull()
-        ->and($locked->field_icon_slug)->toBe('heart');
+        ->and($locked->field_icon_slug)->toBeNull();
 
     expect(AuditLog::query()->where('action', 'worker.unlocked')->where('model_id', $locked->id)->exists())->toBeTrue();
 });
@@ -265,7 +291,7 @@ it('weigert dat een teamleader iemand van een ander team ontgrendelt', function 
     expect($stranger->refresh()->field_icon_locked_at)->not->toBeNull();
 });
 
-it('laat een teamleader in pincodemodus ontgrendelen en een pincode vrijgeven', function () {
+it('laat een teamleader in pincodemodus ontgrendelen: blokkade weg en pincode gewist, ook zonder blokkade', function () {
     $tenant = Tenant::factory()->create([
         'has_time_module' => true,
         'time_require_worker_pin' => true,
@@ -301,7 +327,10 @@ it('laat een teamleader in pincodemodus ontgrendelen en een pincode vrijgeven', 
         ->call('openTeamleader')
         ->call('toggleReleasePanel')
         ->assertSee(__('portal.teamleader.confirm_own_pin'), false)
-        ->assertDontSeeHtml('wire:click="releaseColleagueIcon"')
+        ->assertSee('Zuhra Amrani')
+        ->assertSee('Piet Peters')
+        ->assertDontSee('Lea Leider')
+        ->assertSee(__('portal.teamleader.locked_badge'))
         ->set('release_worker_id', $locked->id)
         ->set('release_teamleader_pin', '0000')
         ->call('unlockColleague')
@@ -312,20 +341,18 @@ it('laat een teamleader in pincodemodus ontgrendelen en een pincode vrijgeven', 
 
     $locked->refresh();
     expect($locked->field_icon_locked_at)->toBeNull()
-        ->and($locked->hasClockPin())->toBeTrue();
+        ->and($locked->hasClockPin())->toBeFalse();
 
+    // Pincode vergeten zonder blokkade: zelfde knop.
     $portal
-        ->assertSee(__('portal.teamleader.pin_title'))
-        ->call('togglePinReleasePanel')
-        ->assertSee('Piet Peters')
-        ->assertDontSee('Lea Leider')
-        ->set('release_pin_worker_id', $forgot->id)
-        ->set('release_pin_teamleader_pin', '2580')
-        ->call('releaseColleagueClockPin')
+        ->call('toggleReleasePanel')
+        ->set('release_worker_id', $forgot->id)
+        ->set('release_teamleader_pin', '2580')
+        ->call('unlockColleague')
         ->assertHasNoErrors();
 
     expect($forgot->refresh()->hasClockPin())->toBeFalse()
-        ->and(AuditLog::query()->where('action', 'worker.clock_pin_cleared')->where('model_id', $forgot->id)->exists())->toBeTrue();
+        ->and(AuditLog::query()->where('action', 'worker.unlocked')->where('model_id', $forgot->id)->exists())->toBeTrue();
 });
 
 it('heft ook de blokkade van het lopende QR-bezoek op na ontgrendelen', function () {

@@ -319,11 +319,12 @@
         "tile_many": "Desbloquear :count cuentas bloqueadas",
         "meta": "bloqueado tras un inicio de sesión erróneo",
         "title": "Desbloquear cuentas bloqueadas",
-        "intro": "Estos ejecutores quedaron bloqueados tras dos intentos de inicio de sesión erróneos. Desbloquear solo quita el bloqueo: el móvil, el PIN y el icono se mantienen.",
+        "intro": "Estos ejecutores quedaron bloqueados tras dos intentos de inicio de sesión erróneos. Desbloquear quita el bloqueo y borra el PIN o el icono: el ejecutor elige uno nuevo en su próximo inicio de sesión.",
         "action": "Desbloquear",
-        "confirm": "¿Desbloquear a :name? El móvil, el PIN y el icono se mantienen.",
-        "unlocked": ":name está desbloqueado y puede volver a iniciar sesión.",
+        "unlocked": ":name está desbloqueado y elegirá un PIN o un icono nuevo en su próximo inicio de sesión.",
         "failed": "No se ha podido desbloquear.",
-        "empty": "Ya no hay nadie bloqueado."
+        "empty": "Ya no hay nadie bloqueado.",
+        "confirm_pin": "¿Desbloquear a :name? El PIN se borra: :name elegirá un PIN nuevo en su próximo inicio de sesión.",
+        "confirm_icon": "¿Desbloquear a :name? El icono se borra: :name elegirá un icono nuevo en su próximo inicio de sesión."
     }
 }

@@ -717,7 +717,7 @@
                         class="wp-kpi wp-kpi--locked_workers wp-kpi--alert"
                         @if ($lockedWorkerCount === 1)
                             wire:click="unlockLockedWorker({{ $lockedWorker->id }})"
-                            wire:confirm="{{ __('dashboard.unlock_workers.confirm', ['name' => $lockedWorker->displayName()]) }}"
+                            wire:confirm="{{ __($unlockResetsPin ? 'dashboard.unlock_workers.confirm_pin' : 'dashboard.unlock_workers.confirm_icon', ['name' => $lockedWorker->displayName()]) }}"
                         @else
                             wire:click="openUnlockWorkers"
                         @endif

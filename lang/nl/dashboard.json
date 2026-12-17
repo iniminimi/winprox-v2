@@ -319,11 +319,12 @@
         "tile_many": ":count geblokkeerde accounts ontgrendelen",
         "meta": "geblokkeerd na foute aanmelding",
         "title": "Geblokkeerde accounts ontgrendelen",
-        "intro": "Deze uitvoerders zijn geblokkeerd na twee foute aanmeldpogingen. Ontgrendelen heft alleen de blokkade op: gsm, pincode en icoon blijven staan.",
+        "intro": "Deze uitvoerders zijn geblokkeerd na twee foute aanmeldpogingen. Ontgrendelen heft de blokkade op en wist de pincode of het icoon: de uitvoerder kiest bij de volgende aanmelding een nieuwe.",
         "action": "Ontgrendelen",
-        "confirm": ":name ontgrendelen? Gsm, pincode en icoon blijven staan.",
-        "unlocked": ":name is ontgrendeld en kan zich opnieuw aanmelden.",
+        "unlocked": ":name is ontgrendeld en kiest bij de volgende aanmelding een nieuwe pincode of een nieuw icoon.",
         "failed": "Ontgrendelen is niet gelukt.",
-        "empty": "Er is niemand meer geblokkeerd."
+        "empty": "Er is niemand meer geblokkeerd.",
+        "confirm_pin": ":name ontgrendelen? De pincode wordt gewist: :name kiest bij de volgende aanmelding een nieuwe pincode.",
+        "confirm_icon": ":name ontgrendelen? Het icoon wordt gewist: :name kiest bij de volgende aanmelding een nieuw icoon."
     }
 }

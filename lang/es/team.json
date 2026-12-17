@@ -126,7 +126,6 @@
         "teamleader": "Jefe de equipo",
         "make_teamleader": "Hacer jefe de equipo",
         "remove_teamleader": "Quitar jefe de equipo",
-        "reset_icon": "Restablecer icono",
         "deactivate": "Desactivar",
         "activate": "Activar",
         "import": "Importación",
@@ -160,7 +159,6 @@
             "clock_hint": "Solo hace falta si se pierde el móvil, hay bloqueo o se necesita un icono nuevo.",
             "clock_hint_pin": "Solo hace falta si se pierde el móvil o hay un bloqueo. El acceso es con PIN, no con icono.",
             "status_title": "Estado",
-            "confirm_reset_icon": "¿Restablecer icono, PIN y móvil vinculado? El trabajador elegirá un icono de nuevo en el próximo acceso.",
             "confirm_clear_clock_device": "¿Desvincular el móvil? El trabajador podrá usar un dispositivo nuevo.",
             "confirm_clear_clock_pin": "¿Eliminar el PIN? El trabajador podrá establecer uno nuevo después.",
             "confirm_deactivate": "¿Desactivar a este trabajador? Ya no podrá identificarse por Clock Point.",
@@ -175,8 +173,9 @@
             "locations_all_admin_only": "Solo un administrador puede cambiar esto.",
             "locations_summary_hidden": "+:count más",
             "locations_summary_none": "Aún no se ha elegido ninguna ubicación",
-            "unlock_hint": "Bloqueado tras intentos de inicio de sesión erróneos. Desbloquear solo quita el bloqueo: el móvil, el PIN y el icono se mantienen.",
-            "confirm_unlock": "¿Desbloquear a :name? El móvil, el PIN y el icono se mantienen."
+            "unlock_hint": "Bloqueado tras 2 intentos de inicio de sesión erróneos.",
+            "confirm_unlock_pin": "¿Desbloquear a :name? El PIN se borra: :name elegirá un PIN nuevo en su próximo inicio de sesión. El móvil sigue vinculado.",
+            "confirm_unlock_icon": "¿Desbloquear a :name? El icono se borra: :name vuelve a entrar con su nombre y elige un icono nuevo."
         },
         "import_download_sample_csv": "Descargar ejemplo CSV",
         "import_download_sample_xlsx": "Descargar ejemplo XLSX",

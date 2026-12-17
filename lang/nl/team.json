@@ -126,7 +126,6 @@
         "teamleader": "Teamleader",
         "make_teamleader": "Teamleader maken",
         "remove_teamleader": "Teamleader intrekken",
-        "reset_icon": "Icoon resetten",
         "deactivate": "Deactiveren",
         "activate": "Activeren",
         "import": "Import",
@@ -160,7 +159,6 @@
             "clock_hint": "Alleen nodig bij verloren gsm, lockout of een nieuw icoon.",
             "clock_hint_pin": "Alleen nodig bij verloren gsm of een blokkade. Aanmelden gaat via pincode, niet via een icoon.",
             "status_title": "Status",
-            "confirm_reset_icon": "Icoon, pincode en gekoppelde gsm resetten? De uitvoerder kiest bij de volgende aanmelding opnieuw een icoon.",
             "confirm_clear_clock_device": "Gekoppelde gsm loskoppelen? De uitvoerder mag daarna een nieuw toestel gebruiken.",
             "confirm_clear_clock_pin": "Pincode verwijderen? De uitvoerder kan daarna optioneel een nieuwe pincode instellen.",
             "confirm_deactivate": "Deze uitvoerder deactiveren? Aanmelden via Clock Point is dan niet meer mogelijk.",
@@ -175,8 +173,9 @@
             "locations_all_admin_only": "Alleen een beheerder kan dit wijzigen.",
             "locations_summary_hidden": "+:count andere",
             "locations_summary_none": "Nog geen locatie gekozen",
-            "unlock_hint": "Geblokkeerd na foute aanmeldpogingen. Ontgrendelen heft alleen de blokkade op: gsm, pincode en icoon blijven staan.",
-            "confirm_unlock": ":name ontgrendelen? Gsm, pincode en icoon blijven staan."
+            "unlock_hint": "Geblokkeerd na 2 foute aanmeldpogingen.",
+            "confirm_unlock_pin": ":name ontgrendelen? De pincode wordt gewist: :name kiest bij de volgende aanmelding een nieuwe pincode. De gsm blijft gekoppeld.",
+            "confirm_unlock_icon": ":name ontgrendelen? Het icoon wordt gewist: :name meldt zich opnieuw aan met de naam en kiest een nieuw icoon."
         },
         "import_download_sample_csv": "Download voorbeeld-CSV",
         "import_download_sample_xlsx": "Download voorbeeld-xlsx",

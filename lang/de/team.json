@@ -126,7 +126,6 @@
         "teamleader": "Teamleiter",
         "make_teamleader": "Zum Teamleiter machen",
         "remove_teamleader": "Teamleiter entfernen",
-        "reset_icon": "Symbol zurücksetzen",
         "deactivate": "Deaktivieren",
         "activate": "Aktivieren",
         "import": "Import",
@@ -160,7 +159,6 @@
             "clock_hint": "Nur nötig bei verlorenem Handy, Sperre oder einem neuen Symbol.",
             "clock_hint_pin": "Nur nötig bei verlorenem Handy oder einer Sperre. Die Anmeldung läuft über die PIN, nicht über ein Symbol.",
             "status_title": "Status",
-            "confirm_reset_icon": "Symbol, PIN und gekoppeltes Handy zurücksetzen? Der Ausführende wählt beim nächsten Anmelden erneut ein Symbol.",
             "confirm_clear_clock_device": "Handy entkoppeln? Der Ausführende darf danach ein neues Gerät nutzen.",
             "confirm_clear_clock_pin": "PIN entfernen? Der Ausführende kann danach optional eine neue PIN setzen.",
             "confirm_deactivate": "Diesen Ausführenden deaktivieren? Die Anmeldung über Clock Point ist dann nicht mehr möglich.",
@@ -175,8 +173,9 @@
             "locations_all_admin_only": "Nur ein Administrator kann dies ändern.",
             "locations_summary_hidden": "+:count weitere",
             "locations_summary_none": "Noch kein Standort gewählt",
-            "unlock_hint": "Gesperrt nach falschen Anmeldeversuchen. Entsperren hebt nur die Sperre auf: Handy, PIN und Symbol bleiben erhalten.",
-            "confirm_unlock": ":name entsperren? Handy, PIN und Symbol bleiben erhalten."
+            "unlock_hint": "Gesperrt nach 2 falschen Anmeldeversuchen.",
+            "confirm_unlock_pin": ":name entsperren? Die PIN wird gelöscht: :name wählt bei der nächsten Anmeldung eine neue PIN. Das Handy bleibt verknüpft.",
+            "confirm_unlock_icon": ":name entsperren? Das Symbol wird gelöscht: :name meldet sich erneut mit dem Namen an und wählt ein neues Symbol."
         },
         "import_download_sample_csv": "Beispiel-CSV herunterladen",
         "import_download_sample_xlsx": "Beispiel-XLSX herunterladen",

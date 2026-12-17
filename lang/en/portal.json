@@ -186,15 +186,12 @@
         }
     },
     "teamleader": {
-        "title": "Blocked colleague",
-        "open": "Release",
-        "hint": "Team leaders only: choose a blocked colleague. Unlocking keeps their icon, PIN and phone. With a new icon, the colleague chooses an icon again.",
+        "title": "Unlock a colleague",
+        "open": "Unlock",
+        "hint": "Blocked, or forgot their PIN or icon? Unlock your colleague: they choose a new PIN or icon at their next sign-in.",
         "confirm_own_icon": "Confirm your own icon first",
         "confirm_own_pin": "Confirm your PIN first",
-        "choose_blocked_colleague": "Choose a blocked colleague",
-        "no_blocked_colleagues": "There are no blocked colleagues on this team.",
-        "submit": "Let them choose a new icon",
-        "released_ok": ":name has been released and can choose an icon again.",
+        "choose_blocked_colleague": "Choose a colleague",
         "manage_workers_title": "Manage workers",
         "manage_workers_open": "Manage",
         "manage_workers_hint": "Add workers or take a photo. You can only delete a worker you just created yourself.",
@@ -217,15 +214,14 @@
         "page_subtitle": "Release icons and devices, and manage your teammates.",
         "errors": {
             "icon_wrong": "That is not your icon.",
-            "colleague_required": "Choose a blocked colleague.",
-            "colleague_not_found": "This colleague is not blocked or is not on your team.",
+            "colleague_required": "Choose a colleague.",
+            "colleague_not_found": "This colleague is not on your team.",
             "cannot_release": "This colleague cannot be released.",
             "cannot_delete_self": "You cannot delete yourself.",
             "cannot_delete_worker": "You can only delete a worker you just created yourself.",
             "device_colleague_required": "Choose a colleague.",
             "device_colleague_not_found": "This colleague has no linked device or is not on your team.",
-            "photo_not_allowed": "You can only change the photo of an active worker in your own team.",
-            "pin_colleague_not_found": "This colleague has no PIN or is not on your team."
+            "photo_not_allowed": "You can only change the photo of an active worker in your own team."
         },
         "device_title": "Allow a new device",
         "device_open": "Release device",
@@ -242,13 +238,8 @@
         "device_self_submit": "Release my previous phone and sign in",
         "device_self_released": "Your previous phone was released; this device is now linked.",
         "unlock_submit": "Unlock",
-        "unlocked_ok": ":name is unlocked and can sign in again.",
-        "pin_title": "Release a colleague's PIN",
-        "pin_open": "Release PIN",
-        "pin_hint": "Has a colleague forgotten their PIN? Release it and they choose a new PIN at their next sign-in.",
-        "choose_pin_colleague": "Choose a colleague with a PIN",
-        "pin_submit": "Release PIN",
-        "pin_released_ok": ":name will choose a new PIN at their next sign-in."
+        "unlocked_ok": ":name is unlocked and chooses a new PIN or icon at their next sign-in.",
+        "locked_badge": "blocked"
     },
     "worker_library": {
         "documents_sub": "Your files",

@@ -319,11 +319,12 @@
         "tile_many": "Unlock :count blocked accounts",
         "meta": "blocked after a wrong sign-in",
         "title": "Unlock blocked accounts",
-        "intro": "These workers were blocked after two wrong sign-in attempts. Unlocking only lifts the block: phone, PIN and icon stay as they are.",
+        "intro": "These workers were blocked after two wrong sign-in attempts. Unlocking lifts the block and clears the PIN or icon: the worker chooses a new one at their next sign-in.",
         "action": "Unlock",
-        "confirm": "Unlock :name? Phone, PIN and icon stay as they are.",
-        "unlocked": ":name is unlocked and can sign in again.",
+        "unlocked": ":name is unlocked and chooses a new PIN or icon at their next sign-in.",
         "failed": "Unlocking failed.",
-        "empty": "Nobody is blocked anymore."
+        "empty": "Nobody is blocked anymore.",
+        "confirm_pin": "Unlock :name? The PIN is cleared: :name chooses a new PIN at their next sign-in.",
+        "confirm_icon": "Unlock :name? The icon is cleared: :name chooses a new icon at their next sign-in."
     }
 }
