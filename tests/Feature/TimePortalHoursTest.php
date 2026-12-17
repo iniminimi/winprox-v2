@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Actions\Time\ListWorkerHoursAction;
+use App\Enums\BreakType;
 use App\Enums\ClockSource;
 use App\Enums\WorkShiftStatus;
+use App\Models\WorkBreak;
 use App\Livewire\Public\TimePortal;
 use App\Models\ClockPoint;
 use App\Models\InternalTeam;
@@ -224,6 +226,51 @@ it('voegt meerdere inklokken van dezelfde dag samen', function () {
         ->assertSeeHtml('wp-pill--done')
         ->assertSee($hours->days->first()->timesLine, false)
         ->assertSee($hours->days->first()->breakLine, false);
+});
+
+it('toont een geklokte pauze op een nog open dienst van vandaag', function () {
+    [$tenant, $team, $clockPoint, $worker] = hoursPortalTenant();
+    $day = now()->startOfDay()->setTime(8, 0);
+    $shift = WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $team->id,
+        'clock_in_clock_point_id' => $clockPoint->id,
+        'clock_in_at' => $day,
+        'clock_out_at' => null,
+        'total_break_minutes' => 0,
+        'status' => WorkShiftStatus::Open,
+    ]);
+    WorkBreak::query()->create([
+        'tenant_id' => $tenant->id,
+        'work_shift_id' => $shift->id,
+        'started_at' => $day->copy()->setTime(12, 0),
+        'ended_at' => $day->copy()->setTime(12, 25),
+        'break_type' => BreakType::Break,
+    ]);
+
+    $hours = app(ListWorkerHoursAction::class)->handle(
+        $worker,
+        (int) $tenant->id,
+        now()->startOfMonth(),
+        now()->endOfMonth(),
+    );
+
+    expect($hours->days)->toHaveCount(1)
+        ->and($hours->days->first()->isOpen)->toBeTrue()
+        ->and($hours->days->first()->breakLine)->toBe(__('time.portal.hours.break_line', [
+            'break' => '25 '.__('time.duration.minute_short'),
+        ]))
+        ->and($hours->days->first()->breakLine)->not->toBe(__('time.portal.hours.break_line', [
+            'break' => __('time.portal.hours.break_none'),
+        ]));
+
+    signInHoursWorker($clockPoint)
+        ->call('openHours')
+        ->assertSee($hours->days->first()->breakLine, false)
+        ->assertDontSee(__('time.portal.hours.break_line', [
+            'break' => __('time.portal.hours.break_none'),
+        ]), false);
 });
 
 it('isoleert eigen uren per tenant in de Action', function () {

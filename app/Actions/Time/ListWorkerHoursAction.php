@@ -77,7 +77,8 @@ class ListWorkerHoursAction
         );
         $lastOut = $isOpen ? null : $sorted->max('clock_out_at');
         $worked = $sorted->sum(fn (WorkShift $shift) => $shift->netWorkMinutes());
-        $break = $sorted->sum(fn (WorkShift $shift) => (int) $shift->total_break_minutes);
+        // Open dienst: de pauze staat op de pauzeregel, total_break_minutes pas bij uitklokken.
+        $break = $sorted->sum(fn (WorkShift $shift) => $shift->visibleBreakMinutes());
         $hour = __('time.duration.hour_short');
 
         return new WorkerHoursDay(
