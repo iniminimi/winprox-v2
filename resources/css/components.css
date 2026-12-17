@@ -339,6 +339,7 @@ a.wp-pill:hover {
 }
 
 .wp-settings-subblock {
+    scroll-margin-top: 1rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--wp-border);
     border-radius: var(--wp-radius-md);
@@ -6459,16 +6460,13 @@ svg.wp-release-worker-row__icon,
     padding-top: var(--wp-space-2);
 }
 
-.wp-settings-section--locked {
+/* CIAO zolang het niet is ingeschakeld: grijs blok binnen Integraties & gegevens. */
+.wp-settings-subblock--locked {
     background: var(--wp-surface-2, var(--wp-surface));
     color: var(--wp-muted);
 }
 
-.wp-settings-section--locked .wp-section-title {
-    color: var(--wp-muted);
-}
-
-.wp-settings-section--locked .wp-settings-section-toggle:hover .wp-section-title {
+.wp-settings-subblock--locked .wp-settings-subblock-title {
     color: var(--wp-muted);
 }
 

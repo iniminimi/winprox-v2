@@ -114,7 +114,7 @@
                     "Dopo due tentativi errati, quell’esecutore resta bloccato un minuto.",
                     "Un Clock Point è sempre collegato a un’unità della sua sede. Un operatore timbrato lì può allora scattare anche foto per l’album di quell’unità.",
                     "Uno schermo timbrature può stare anche in un locale senza Clock Point. Mostra allora il QR di segnalazione di quel locale. Orari, suono e schermo di riposo si impostano non appena lo schermo è associato.",
-                    "PIN, accesso con impronta digitale e lista di evacuazione sono attivi per impostazione predefinita. Si disattivano in Impostazioni, alla voce Sicurezza marcatura.",
+                    "PIN, accesso con impronta digitale e lista di evacuazione sono attivi per impostazione predefinita. Si disattivano in Impostazioni, alla voce Marcatura e turni.",
                     "Il link di accesso di un Clock Point si può condividere anche via WhatsApp."
                 ]
             },
@@ -237,7 +237,7 @@
                     "Gli operatori timbrati in quella sede scattano sul QR dell'unità fino a 24 foto al giorno di quell'unità. Un visitatore no. La sede e il nome dell'unità sono indicati.",
                     "Se nel locale c'è un Clock Point, l'operatore scatta foto per l'album di quel locale finché è timbrato lì. Il solo link di accesso non basta. È attivo per impostazione predefinita e si disattiva per singolo Clock Point.",
                     "Il back office sceglie le foto e le invia a un solo indirizzo e-mail, fino a 8 foto nell'e-mail stessa. Gli indirizzi vengono salvati per unità. Nella foto stessa, in basso, compaiono data, ora, esecutore, unità e nome dell'organizzazione. Oppure il back office scarica le foto scelte in un unico file zip.",
-                    "Le foto sono archiviate in modo privato ed eliminate dopo 7 giorni. Attivo o spento per tutta l'organizzazione, in Impostazioni → La sua organizzazione."
+                    "Le foto sono archiviate in modo privato ed eliminate dopo 7 giorni. Attivo o spento per tutta l'organizzazione, in Impostazioni → Lavoro e comunicazione."
                 ],
                 "key": "photo_album"
             },
@@ -369,7 +369,7 @@
                 "items": [
                     "Gestione e sito: olandese, inglese, francese, tedesco, spagnolo e italiano.",
                     "Il portale degli operatori (Clock Point e QR) usa quelle sei lingue, più portoghese, rumeno e polacco. In seguito si possono aggiungere altre lingue al portale, senza allargare gestione o sito.",
-                    "Segnalazioni, attività, annunci e documenti sono tradotti in quelle sei lingue se attivate Traduzioni attive in Impostazioni, La Sua organizzazione. È disattivato per impostazione predefinita e il testo resta nella lingua in cui lo avete scritto. Portoghese, rumeno e polacco sono la lingua a schermo e l’aiuto del portale; il testo dell’organizzazione resta allora nella lingua in cui è stato scritto.",
+                    "Segnalazioni, attività, annunci e documenti sono tradotti in quelle sei lingue se attivate Traduzioni attive in Impostazioni, Organizzazione e dipendenti. È disattivato per impostazione predefinita e il testo resta nella lingua in cui lo avete scritto. Portoghese, rumeno e polacco sono la lingua a schermo e l’aiuto del portale; il testo dell’organizzazione resta allora nella lingua in cui è stato scritto.",
                     "La traduzione usa IA locale. Per questo, i testi non vanno a un cloud di IA esterno.",
                     "Le traduzioni si elaborano di solito ogni giorno, senza un tempo fisso. La gestione può correggerle da sé."
                 ]
@@ -384,7 +384,7 @@
                     "Caposquadra: gestire gli esecutori, liberare la loro icona e fare foto tramite Clock Point.",
                     "Amministratori e collaboratori accedono con e-mail e una password lunga che non compare in fughe note, oppure con Microsoft. Se un amministratore attiva l’accesso con Windows Hello o Touch ID, si può accedere anche con una passkey sul proprio computer. L’indirizzo e-mail deve appartenere a un account WinProx esistente.",
                     "Gli esecutori usano Clock Point con nome e icona. Altro software si collega con chiavi API, non con l’accesso ordinario.",
-                    "In Impostazioni → La sua organizzazione un amministratore decide cos’altro possono fare i collaboratori: gestire le sedi, vedere le presenze di altre sedi, vedere le misure di Sense, associare e configurare gli schermi e vedere le immagini delle telecamere. Sempre solo per le proprie sedi."
+                    "In Impostazioni → Organizzazione e dipendenti un amministratore decide cos’altro possono fare i collaboratori: gestire le sedi, vedere le presenze di altre sedi, vedere le misure di Sense, associare e configurare gli schermi e vedere le immagini delle telecamere. Sempre solo per le proprie sedi."
                 ]
             },
             {

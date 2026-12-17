@@ -1,8 +1,39 @@
 {
     "title": "Paramètres",
     "subtitle": "Données de l'entreprise, confidentialité et vos préférences personnelles.",
+    "sections": {
+        "organisation": {
+            "title": "Organisation et collaborateurs",
+            "lead": "Données et logo, droits des collaborateurs, connexion et traductions."
+        },
+        "time": {
+            "title": "Pointeuse et planning",
+            "lead": "Comment les exécutants pointent et ce que la pointeuse contrôle."
+        },
+        "work": {
+            "title": "Travail et communication",
+            "lead": "Les fonctions que l’organisation utilise pour le travail et la communication."
+        },
+        "branding": {
+            "title": "Apparence et QR",
+            "lead": "L’apparence du portail, de l’espace de gestion et des impressions."
+        },
+        "integrations": {
+            "title": "Intégrations et données",
+            "lead": "Liaisons avec d’autres systèmes et export des données."
+        },
+        "account": {
+            "title": "Mon compte et préférences",
+            "lead": "Réglages personnels, pour ce compte uniquement."
+        }
+    },
+    "groups": {
+        "employee_rights": "Ce que les collaborateurs peuvent faire",
+        "security": "Sécurité et connexion",
+        "clock_workers": "Pointage et exécutants",
+        "api_open": "Ouvrir API & webhooks"
+    },
     "org": {
-        "title": "Votre organisation",
         "readonly_hint": "Seul l'administrateur peut modifier les données de l'entreprise.",
         "edit": "Modifier les données de l'organisation",
         "modal_title": "Données de l'organisation",
@@ -325,7 +356,6 @@
         "saved": "Paramètre clients sur site enregistré."
     },
     "security": {
-        "title": "Connexion",
         "alert_hours": "Signaler une connexion dans une plage horaire",
         "alert_hours_hint": "Par exemple de 22:00 à 06:00. La connexion n'est pas bloquée. Seuls les gestionnaires voient le signal sur l'écran d'accueil.",
         "alert_start": "De",

@@ -365,7 +365,7 @@
                 },
                 {
                     "label": "Traducciones de la ubicación",
-                    "text": "Active Traducciones activadas en Ajustes → Su organización si también quiere el nombre en otros idiomas. Está desactivado por defecto.<br><br>WinProx traduce entonces automáticamente los nombres de ubicación a los idiomas disponibles.<br><br>¿Una traducción no es correcta o falta? Puede ajustar el nombre usted mismo en el formulario de edición.<br><br>Puede fijar el nombre por idioma: neerlandés, inglés, francés, alemán, español e italiano.<br><br>Seleccione el idioma, escriba el nombre correcto y guarde. Su traducción ajustada pasa a ser el nombre fijo de ese idioma."
+                    "text": "Active Traducciones activadas en Ajustes → Organización y personal si también quiere el nombre en otros idiomas. Está desactivado por defecto.<br><br>WinProx traduce entonces automáticamente los nombres de ubicación a los idiomas disponibles.<br><br>¿Una traducción no es correcta o falta? Puede ajustar el nombre usted mismo en el formulario de edición.<br><br>Puede fijar el nombre por idioma: neerlandés, inglés, francés, alemán, español e italiano.<br><br>Seleccione el idioma, escriba el nombre correcto y guarde. Su traducción ajustada pasa a ser el nombre fijo de ese idioma."
                 }
             ]
         },
@@ -378,7 +378,7 @@
                 },
                 {
                     "label": "El nombre en otros idiomas",
-                    "text": "Active Traducciones activadas en Ajustes → Su organización si también quiere el nombre en otros idiomas. Está desactivado por defecto.<br><br>WinProx traduce entonces el nombre de la categoría automáticamente a los idiomas disponibles.<br><br>¿Una traducción no es correcta o falta? Puede corregirla usted mismo en el formulario de la categoría. Seleccione el idioma, escriba el nombre correcto y guarde. Su traducción corregida pasa a ser el nombre fijo de ese idioma."
+                    "text": "Active Traducciones activadas en Ajustes → Organización y personal si también quiere el nombre en otros idiomas. Está desactivado por defecto.<br><br>WinProx traduce entonces el nombre de la categoría automáticamente a los idiomas disponibles.<br><br>¿Una traducción no es correcta o falta? Puede corregirla usted mismo en el formulario de la categoría. Seleccione el idioma, escriba el nombre correcto y guarde. Su traducción corregida pasa a ser el nombre fijo de ese idioma."
                 },
                 {
                     "label": "¿Qué ocurre en la página QR?",
@@ -643,7 +643,7 @@
                 },
                 {
                     "label": "Nombre del equipo en otros idiomas",
-                    "text": "Active Traducciones activadas en Ajustes → Su organización si también quiere el nombre en otros idiomas. Está desactivado por defecto.<br><br>WinProx traduce entonces el nombre del equipo automáticamente a los idiomas disponibles: neerlandés, inglés, francés, alemán, español e italiano.<br><br>¿Una traducción no es correcta o falta? Puede corregirla usted mismo:<br>1. Abra el formulario del equipo.<br>2. Elija el idioma.<br>3. Escriba el nombre que desea.<br>4. Guarde.<br><br>Su traducción corregida pasa a ser el nombre fijo de ese idioma."
+                    "text": "Active Traducciones activadas en Ajustes → Organización y personal si también quiere el nombre en otros idiomas. Está desactivado por defecto.<br><br>WinProx traduce entonces el nombre del equipo automáticamente a los idiomas disponibles: neerlandés, inglés, francés, alemán, español e italiano.<br><br>¿Una traducción no es correcta o falta? Puede corregirla usted mismo:<br>1. Abra el formulario del equipo.<br>2. Elija el idioma.<br>3. Escriba el nombre que desea.<br>4. Guarde.<br><br>Su traducción corregida pasa a ser el nombre fijo de ese idioma."
                 },
                 {
                     "label": "Operarios",
@@ -801,7 +801,7 @@
                 },
                 {
                     "label": "Activar o desactivar el álbum de fotos",
-                    "text": "El álbum de fotos está disponible para toda la organización.<br><br>El administrador puede activar la función en Configuración → Su organización.<br><br>¿Está desactivado el álbum de fotos? Entonces la función no se ve en ninguna parte:<br>• No en la página QR de una unidad.<br>• No en el menú de WinProx."
+                    "text": "El álbum de fotos está disponible para toda la organización.<br><br>El administrador puede activar la función en Configuración → Trabajo y comunicación.<br><br>¿Está desactivado el álbum de fotos? Entonces la función no se ve en ninguna parte:<br>• No en la página QR de una unidad.<br>• No en el menú de WinProx."
                 },
                 {
                     "label": "Hacer fotos",
@@ -838,7 +838,7 @@
             "actions": [
                 {
                     "label": "¿Qué encuentra en esta pantalla?",
-                    "text": "Aquí configura WinProx según el funcionamiento y los deseos de su organización.<br><br>Gestiona, entre otras cosas, los datos de la organización, las funciones disponibles, la seguridad del fichaje y el aspecto de WinProx.<br><br>No todo el mundo ve los mismos ajustes:<br>• Los administradores pueden modificar los ajustes de toda la organización.<br>• Los empleados pueden configurar sus propias notificaciones por correo y su estilo personal de WinProx.<br>• Quienes usan Time tienen ajustes extra para el fichaje, el cuadrante y la comunicación de presencia a la ONSS (CIAO)."
+                    "text": "Aquí configura WinProx según el funcionamiento de su organización.<br><br>Los ajustes están en seis apartados. Haga clic en un apartado para abrirlo:<br>• Organización y personal: datos y logotipo, permisos del personal, acceso y traducciones.<br>• Fichaje y cuadrante: fichar, seguridad del fichaje, GPS y cuadrante.<br>• Trabajo y comunicación: el menú Trabajo, clientes en ubicación, mensajes y el álbum de fotos.<br>• Diseño y QR: fondos, colores del portal y la hoja de impresión QR.<br>• Integraciones y datos: CIAO, la exportación de sus datos y API y webhooks.<br>• Mi cuenta y preferencias: su estilo WinProx, sus llaves de acceso y sus notificaciones por correo.<br><br>No todos ven los mismos apartados. Un apartado sin contenido para usted no aparece. Un empleado ve los datos de la organización, Diseño y QR y Mi cuenta y preferencias."
                 },
                 {
                     "label": "Resumen de configuración",
@@ -846,23 +846,18 @@
                     "text": "Arriba encuentra Resumen de configuración. Está plegado por defecto.<br><br>¿Hay un número al lado? Entonces quedan puntos de acción que requieren atención.<br><br>Abra el resumen para ver cómo va la organización con la configuración. También hay recuentos, como ubicaciones, unidades, equipos y ejecutores inactivos.<br><br>En los puntos de acción principales puede hacer clic directamente en Corregir.<br><br>¿Quiere verlo todo? Elija Abrir resumen completo. Llega a una página aparte con todos los puntos que aún requieren atención."
                 },
                 {
-                    "label": "Su organización",
-                    "text": "Aquí encuentra los ajustes y los datos de su organización."
-                },
-                {
-                    "label": "Traducciones",
-                    "nested": true,
-                    "text": "Solo un administrador puede activarlo. El ajuste se aplica al momento y está desactivado por defecto.<br><br>• Desactivado: los nombres y los textos permanecen en el idioma en que los escribe. No se prepara ninguna traducción.<br>• Activado: WinProx traduce nombres y textos a los otros idiomas. Los textos existentes también entran en la cola."
-                },
-                {
-                    "label": "Iniciar sesión con Windows Hello o Touch ID",
-                    "nested": true,
-                    "text": "Solo un administrador puede activarlo o desactivarlo. El ajuste se aplica al momento y está desactivado por defecto.<br><br>• Desactivado: todos entran con correo y contraseña o con Microsoft.<br>• Activado: después de entrar, WinProx propone crear una llave de acceso en este dispositivo. A partir de entonces entra en ese ordenador con la cara, la huella o el PIN. En una cuenta de Windows compartida, elija No en este dispositivo. Sus llaves de acceso están en Mis llaves de acceso."
+                    "label": "Organización y personal",
+                    "text": "Aquí encuentra los datos y el logotipo de su organización. Un administrador decide aquí también qué puede hacer el personal, cómo accede cada uno y si WinProx traduce los textos.<br><br>Los interruptores se aplican al momento. El aviso de acceso dentro de una franja horaria se guarda con el botón de abajo."
                 },
                 {
                     "label": "Datos de la organización",
                     "nested": true,
                     "text": "Ve el nombre, el correo, el teléfono y la dirección de su organización.<br><br>Como administrador modifica estos datos con Editar datos de la organización.<br><br>Los datos se usan, entre otros sitios, en los códigos QR impresos."
+                },
+                {
+                    "label": "Logotipo de la organización",
+                    "nested": true,
+                    "text": "Suba el logotipo de su organización como archivo PNG o JPG de 2 MB como máximo.<br><br>El logotipo aparece en el portal de WinProx y en los códigos QR.<br><br>Como empleado solo puede ver el logotipo. Solo un administrador puede cambiarlo."
                 },
                 {
                     "label": "Gestionar sedes",
@@ -875,9 +870,49 @@
                     "text": "Solo un administrador puede activar esto. El ajuste se aplica al momento.<br><br>• Desactivado: en Presencia, un empleado solo ve quién está presente en los Clock Points de sus sedes.<br>• Activado: también ve la presencia de las otras sedes."
                 },
                 {
-                    "label": "Logotipo de la organización",
+                    "label": "Iniciar sesión con Windows Hello o Touch ID",
                     "nested": true,
-                    "text": "Suba el logotipo de su organización como archivo PNG o JPG de 2 MB como máximo.<br><br>El logotipo aparece en el portal de WinProx y en los códigos QR.<br><br>Como empleado solo puede ver el logotipo. Solo un administrador puede cambiarlo."
+                    "text": "Solo un administrador puede activarlo o desactivarlo. El ajuste se aplica al momento y está desactivado por defecto.<br><br>• Desactivado: todos entran con correo y contraseña o con Microsoft.<br>• Activado: después de entrar, WinProx propone crear una llave de acceso en este dispositivo. A partir de entonces entra en ese ordenador con la cara, la huella o el PIN. En una cuenta de Windows compartida, elija No en este dispositivo. Sus llaves de acceso están en Mis llaves de acceso."
+                },
+                {
+                    "label": "Traducciones",
+                    "nested": true,
+                    "text": "Solo un administrador puede activarlo. El ajuste se aplica al momento y está desactivado por defecto.<br><br>• Desactivado: los nombres y los textos permanecen en el idioma en que los escribe. No se prepara ninguna traducción.<br>• Activado: WinProx traduce nombres y textos a los otros idiomas. Los textos existentes también entran en la cola."
+                },
+                {
+                    "label": "Fichaje y cuadrante",
+                    "text": "Esta parte solo aparece cuando Time está activo.<br><br>Aquí decide cómo se identifican los ejecutores y cómo se protege el fichaje.<br><br>Cada ejecutor ficha con su propio móvil. Otro dispositivo se rechaza hasta que usted o un jefe de equipo permita ese dispositivo nuevo.<br><br>El PIN, el acceso con huella y la lista de evacuación están activados por defecto. El GPS y las demás opciones están desactivados por defecto.<br><br>Los ajustes están agrupados: Fichaje y ejecutores, Seguridad del fichaje, Trabajo en ubicación (GPS) y Cuadrante. El cuadrante tiene su propio botón Guardar."
+                },
+                {
+                    "label": "Fichaje y seguridad",
+                    "nested": true,
+                    "text": "• Fichar desde el back office: los administradores y empleados que pertenecen a un equipo de fichaje pueden fichar ellos mismos desde la barra lateral. Se identifican con su correo y su contraseña.<br>• Permitir trabajadores externos: puede indicar que un ejecutor es una persona externa. También puede rellenar el nombre de la empresa.<br>• Exigir un PIN de 4 dígitos al identificarse en Clock Point: los ejecutores deben introducir un PIN personal al identificarse en un Clock Point, en lugar de elegir solo su icono. El icono sigue valiendo para el código QR de una unidad.<br>• Inicio de sesión con huella o cara (clave de acceso): los ejecutores pueden identificarse con la seguridad de su móvil, por ejemplo la huella o el reconocimiento facial. Identificarse con PIN o icono sigue siendo posible.<br>• Lista de evacuación en Clock Point: después de identificarse, los ejecutores acceden a la lista de evacuación. Antes de abrirla, deben confirmar que se trata de una consulta excepcional. Cada consulta queda registrada."
+                },
+                {
+                    "label": "Trabajo en ubicación (GPS)",
+                    "nested": true,
+                    "text": "¿Su organización trabaja en clientes de distintas ubicaciones? Entonces puede configurar aquí el control GPS.<br><br>Estos ajustes no hacen falta cuando todo el mundo ficha en un reloj fijo del mismo edificio.<br><br>• Pedir GPS al fichar entrada o salida: al fichar la entrada, el móvil debe enviar una ubicación. Si no lo consigue, el ejecutor no puede fichar la entrada. La salida sigue siendo posible.<br>• Visitas GPS (iniciar/detener trabajo en el pin de sede o unidad): los ejecutores pueden iniciar y detener su visita de trabajo en un cliente. El móvil debe estar dentro de la distancia configurada respecto a la dirección de trabajo.<br>• Radio (metros): lo cerca que debe estar el ejecutor de la dirección de trabajo. El valor predeterminado es 50 metros.<br><br>Haga clic en Guardar seguridad del fichaje para conservar los cambios.<br><br>El campo Radio solo aparece cuando las visitas de trabajo GPS están activadas."
+                },
+                {
+                    "label": "Cuadrante",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Este grupo está al final de Fichaje y cuadrante.<br><br>Desactive Usar el cuadrante si su organización no planifica en WinProx.<br><br>Entonces desaparecen del menú:<br>• Horario.<br>• Tipos de turno.<br>• Festivos.<br>• Dotación mínima.<br>• Solicitudes.<br><br>Conviene saberlo: las demás funciones siguen funcionando. Identificarse por QR, las tareas y el fichaje siguen disponibles. Los turnos ya creados no se eliminan. Se conservan.<br><br>Haga clic en Guardar para confirmar su elección.<br><br>En el mismo recuadro está <strong>Aviso si alguien olvida fichar</strong>, activado por defecto. Los operarios con notificaciones push reciben un aviso si no han fichado la entrada tras el inicio de un turno publicado, o la salida tras el final. Con <strong>Margen en minutos</strong> elige tras cuántos minutos (5 por defecto). No durante vacaciones o enfermedad. Cada operario puede desactivarlo en el portal.<br><br>• Cuadrante del equipo visible para ejecutores: este ajuste solo aparece cuando el cuadrante está activo. Los ejecutores pueden ver entonces en el móvil el cuadrante de los compañeros de sus ubicaciones."
+                },
+                {
+                    "label": "Trabajo y comunicación",
+                    "text": "Solo un administrador ve este apartado. Aquí elige qué funciones usa su organización: el menú Trabajo, clientes en ubicación, mensajes y el álbum de fotos."
+                },
+                {
+                    "label": "Ajustes del menú Trabajo",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Solo los administradores deciden qué partes aparecen bajo Trabajo en el menú.<br><br>Así el menú se mantiene claro y solo muestra las funciones que usa su organización.<br><br>Active o desactive lo que necesite y después haga clic en Confirmar.<br><br>Estos son los ajustes disponibles:<br>• Avisos & tareas: es el interruptor principal de avisos y tareas. Si lo desactiva, los avisos y las tareas desaparecen del menú, de la pantalla de inicio y del portal de los ejecutores. Los otros interruptores de abajo dejan de estar disponibles.<br>• Rondas de inspección: activa o desactiva la lista y la planificación de las rondas de inspección. Los unit checks siguen disponibles por separado.<br>• Checklists: decide si quiere usar las plantillas de checklist en el backoffice. Los unit checks siguen disponibles por separado.<br>• Unit checks: gestiona los resultados de los unit checks y los controles por código QR. Si desactiva esta función, también se detienen los unit checks por código QR en las unidades donde estaba activada.<br>• Calendario: activa el calendario para tareas, avisos y reservas.<br>• Reservas: activa o desactiva la gestión de reservas en WinProx. Las reservas que ya estaban disponibles en unidades existentes siguen funcionando por código QR. No se pueden activar reservas nuevas en una unidad mientras este ajuste esté desactivado.<br>• Mediciones de unidad: gestiona los campos de medición y el historial de mediciones. Las mediciones por código QR siguen en las unidades donde ya estaban activadas. No se pueden activar mediciones nuevas mientras este ajuste esté desactivado."
+                },
+                {
+                    "label": "Clientes en ubicación",
+                    "nested": true,
+                    "text": "Solo los administradores pueden configurar esta función.<br><br>¿Su organización trabaja en casa del cliente, por ejemplo con equipos de limpieza o de obra? Active entonces Trabaja con clientes en ubicación.<br><br>Para organizaciones que solo trabajan en sus propias sedes, como una guardería o una oficina, deje este ajuste desactivado.<br><br>• Activado: Clientes aparece en el menú. Después puede vincular sus ubicaciones a clientes.<br>• Desactivado: el apartado desaparece del menú. Los datos de clientes ya creados se conservan.<br><br>Haga clic en Guardar para conservar su elección."
                 },
                 {
                     "label": "Álbum de fotos",
@@ -886,42 +921,8 @@
                     "text": "Solo un administrador puede activar o desactivar el álbum de fotos. El ajuste se aplica al momento.<br><br>• Activado: los ejecutores pueden hacer fotos con el código QR de una unidad. En Álbum de fotos puede enviar esas fotos a una dirección de correo. Los archivos se eliminan automáticamente al cabo de una semana.<br>• Desactivado: la función de fotos no está disponible."
                 },
                 {
-                    "label": "Notificaciones por correo",
-                    "nested": true,
-                    "requires_facility": true,
-                    "text": "Es un ajuste personal. Cada usuario decide si quiere recibir correos.<br><br>Active Recibir un correo por cada nuevo informe si también quiere un correo por cada nuevo informe a través de un código QR.<br><br>El ajuste se aplica al momento.<br><br>Los empleados también pueden cambiar esta preferencia."
-                },
-                {
-                    "label": "Ajustes del menú Trabajo",
-                    "requires_facility": true,
-                    "text": "Solo los administradores deciden qué partes aparecen bajo Trabajo en el menú.<br><br>Así el menú se mantiene claro y solo muestra las funciones que usa su organización.<br><br>Active o desactive lo que necesite y después haga clic en Confirmar.<br><br>Estos son los ajustes disponibles:<br>• Avisos & tareas: es el interruptor principal de avisos y tareas. Si lo desactiva, los avisos y las tareas desaparecen del menú, de la pantalla de inicio y del portal de los ejecutores. Los otros interruptores de abajo dejan de estar disponibles.<br>• Rondas de inspección: activa o desactiva la lista y la planificación de las rondas de inspección. Los unit checks siguen disponibles por separado.<br>• Checklists: decide si quiere usar las plantillas de checklist en el backoffice. Los unit checks siguen disponibles por separado.<br>• Unit checks: gestiona los resultados de los unit checks y los controles por código QR. Si desactiva esta función, también se detienen los unit checks por código QR en las unidades donde estaba activada.<br>• Calendario: activa el calendario para tareas, avisos y reservas.<br>• Reservas: activa o desactiva la gestión de reservas en WinProx. Las reservas que ya estaban disponibles en unidades existentes siguen funcionando por código QR. No se pueden activar reservas nuevas en una unidad mientras este ajuste esté desactivado.<br>• Mediciones de unidad: gestiona los campos de medición y el historial de mediciones. Las mediciones por código QR siguen en las unidades donde ya estaban activadas. No se pueden activar mediciones nuevas mientras este ajuste esté desactivado."
-                },
-                {
-                    "label": "Clientes en ubicación",
-                    "text": "Solo los administradores pueden configurar esta función.<br><br>¿Su organización trabaja en casa del cliente, por ejemplo con equipos de limpieza o de obra? Active entonces Trabaja con clientes en ubicación.<br><br>Para organizaciones que solo trabajan en sus propias sedes, como una guardería o una oficina, deje este ajuste desactivado.<br><br>• Activado: Clientes aparece en el menú. Después puede vincular sus ubicaciones a clientes.<br>• Desactivado: el apartado desaparece del menú. Los datos de clientes ya creados se conservan.<br><br>Haga clic en Guardar para conservar su elección."
-                },
-                {
-                    "label": "Seguridad del fichaje",
-                    "text": "Esta parte solo aparece cuando Time está activo.<br><br>Aquí decide cómo se identifican los ejecutores y cómo se protege el fichaje.<br><br>Cada ejecutor ficha con su propio móvil. Otro dispositivo se rechaza hasta que usted o un jefe de equipo permita ese dispositivo nuevo.<br><br>El PIN, el acceso con huella y la lista de evacuación están activados por defecto. El GPS y las demás opciones están desactivados por defecto."
-                },
-                {
-                    "label": "Ajustes generales",
-                    "nested": true,
-                    "text": "• Fichar desde el back office: los administradores y empleados que pertenecen a un equipo de fichaje pueden fichar ellos mismos desde la barra lateral. Se identifican con su correo y su contraseña.<br>• Permitir trabajadores externos: puede indicar que un ejecutor es una persona externa. También puede rellenar el nombre de la empresa.<br>• Cuadrante del equipo visible para ejecutores: este ajuste solo aparece cuando el cuadrante está activo. Los ejecutores pueden ver entonces en el móvil el cuadrante de los compañeros de sus ubicaciones.<br>• Exigir un PIN de 4 dígitos al identificarse en Clock Point: los ejecutores deben introducir un PIN personal al identificarse en un Clock Point, en lugar de elegir solo su icono. El icono sigue valiendo para el código QR de una unidad.<br>• Inicio de sesión con huella o cara (clave de acceso): los ejecutores pueden identificarse con la seguridad de su móvil, por ejemplo la huella o el reconocimiento facial. Identificarse con PIN o icono sigue siendo posible.<br>• Lista de evacuación en Clock Point: después de identificarse, los ejecutores acceden a la lista de evacuación. Antes de abrirla, deben confirmar que se trata de una consulta excepcional. Cada consulta queda registrada."
-                },
-                {
-                    "label": "Trabajo en ubicación (GPS)",
-                    "nested": true,
-                    "text": "¿Su organización trabaja en clientes de distintas ubicaciones? Entonces puede configurar aquí el control GPS.<br><br>Estos ajustes no hacen falta cuando todo el mundo ficha en un reloj fijo del mismo edificio.<br><br>• Pedir GPS al fichar entrada o salida: al fichar la entrada, el móvil debe enviar una ubicación. Si no lo consigue, el ejecutor no puede fichar la entrada. La salida sigue siendo posible.<br>• Visitas GPS (iniciar/detener trabajo en el pin de sede o unidad): los ejecutores pueden iniciar y detener su visita de trabajo en un cliente. El móvil debe estar dentro de la distancia configurada respecto a la dirección de trabajo.<br>• Radio (metros): lo cerca que debe estar el ejecutor de la dirección de trabajo. El valor predeterminado es 50 metros.<br><br>Haga clic en Guardar seguridad del fichaje para conservar los cambios."
-                },
-                {
-                    "label": "Cuadrante",
-                    "requires_facility": true,
-                    "text": "Este ajuste está en un apartado aparte, bajo Seguridad del fichaje.<br><br>Desactive Usar el cuadrante si su organización no planifica en WinProx.<br><br>Entonces desaparecen del menú:<br>• Horario.<br>• Tipos de turno.<br>• Festivos.<br>• Dotación mínima.<br>• Solicitudes.<br><br>Conviene saberlo: las demás funciones siguen funcionando. Identificarse por QR, las tareas y el fichaje siguen disponibles. Los turnos ya creados no se eliminan. Se conservan.<br><br>Haga clic en Guardar para confirmar su elección.<br><br>En el mismo recuadro está <strong>Aviso si alguien olvida fichar</strong>, activado por defecto. Los operarios con notificaciones push reciben un aviso si no han fichado la entrada tras el inicio de un turno publicado, o la salida tras el final. Con <strong>Margen en minutos</strong> elige tras cuántos minutos (5 por defecto). No durante vacaciones o enfermedad. Cada operario puede desactivarlo en el portal."
-                },
-                {
-                    "label": "Personalizar el estilo WinProx",
-                    "text": "Aquí decide cómo se ve WinProx cuando trabaja en el Backoffice.<br><br>Su elección vale en todos los dispositivos en los que haya iniciado sesión y se aplica al momento.<br><br>Puede elegir entre tres estilos:<br>• Moderno: el estilo predeterminado, con barra de menú oscura y tarjetas de aspecto de cristal.<br>• Estándar: una vista clara y tranquila, sin foto de fondo.<br>• Oscuro: una vista completamente oscura.<br><br>Como administrador también puede ajustar debajo el fondo y los colores del portal."
+                    "label": "Diseño y QR",
+                    "text": "Los administradores y empleados pueden cambiar esto. Vale para toda la organización: los fondos, los colores del portal y la hoja de impresión QR."
                 },
                 {
                     "label": "Fondo",
@@ -935,6 +936,7 @@
                 },
                 {
                     "label": "Hoja de impresión QR",
+                    "nested": true,
                     "requires_facility": true,
                     "text": "Aquí decide cómo se ven las etiquetas QR y las hojas de impresión de su organización.<br><br>Puede adaptar el diseño y después descargar hojas por ubicación.<br><br>Haga clic en Guardar para conservar el texto, el logotipo y la dirección. Un fondo propio se guarda al momento."
                 },
@@ -963,8 +965,13 @@
                     "text": "A la derecha ve una vista previa de una etiqueta con los ajustes elegidos.<br><br>Cuando abre una hoja desde una ubicación, se usan los códigos QR y los números de etiqueta reales de esa ubicación.<br><br>Así ve de antemano cómo quedarán sus etiquetas."
                 },
                 {
+                    "label": "Integraciones y datos",
+                    "text": "Solo un administrador ve este apartado. Contiene el registro de presencia en la ONSS (CIAO) y la exportación de sus datos. Quien puede usar API y webhooks encuentra aquí también un enlace a esa página."
+                },
+                {
                     "label": "Presencia ONSS (CIAO)",
-                    "text": "Esta parte está al final de la configuración, justo encima de Privacidad. Está plegada por defecto.<br><br>No puede activar CIAO usted mismo.<br><br>¿Quiere usar la comunicación de presencia a la ONSS? Solicite la activación en info@winprox.app.<br><br>WinProx activa después la función para su organización."
+                    "nested": true,
+                    "text": "CIAO está en Integraciones y datos. Mientras CIAO no esté activado, el bloque aparece en gris.<br><br>No puede activar CIAO usted mismo.<br><br>¿Quiere usar la comunicación de presencia a la ONSS? Solicite la activación en info@winprox.app.<br><br>WinProx activa después la función para su organización."
                 },
                 {
                     "label": "Configurar CIAO",
@@ -973,7 +980,23 @@
                 },
                 {
                     "label": "Privacidad y exportación de datos",
+                    "nested": true,
                     "text": "Esta parte solo está disponible para administradores.<br><br>Con Descargar exportación de datos descarga un archivo con los datos de su organización y la actividad relevante en WinProx.<br><br>La exportación también puede contener información sensible.<br><br>Guarde el archivo en un lugar seguro y compártalo solo con personas que puedan acceder a estos datos."
+                },
+                {
+                    "label": "Mi cuenta y preferencias",
+                    "text": "Todos ven este apartado. Lo que elija aquí solo vale para su propia cuenta."
+                },
+                {
+                    "label": "Personalizar el estilo WinProx",
+                    "nested": true,
+                    "text": "Aquí decide cómo se ve WinProx cuando trabaja en el Backoffice.<br><br>Su elección vale en todos los dispositivos en los que haya iniciado sesión y se aplica al momento.<br><br>Puede elegir entre tres estilos:<br>• Moderno: el estilo predeterminado, con barra de menú oscura y tarjetas de aspecto de cristal.<br>• Estándar: una vista clara y tranquila, sin foto de fondo.<br>• Oscuro: una vista completamente oscura."
+                },
+                {
+                    "label": "Notificaciones por correo",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Es un ajuste personal. Cada usuario decide si quiere recibir correos.<br><br>Active Recibir un correo por cada nuevo informe si también quiere un correo por cada nuevo informe a través de un código QR.<br><br>El ajuste se aplica al momento.<br><br>Los empleados también pueden cambiar esta preferencia."
                 }
             ]
         },
@@ -1651,7 +1674,7 @@
                 },
                 {
                     "label": "Presencia de otras sedes",
-                    "text": "Ver también la presencia de otras sedes es un ajuste. Está en Ajustes → Su organización. Solo un administrador puede activarlo. Se aplica al momento.<br><br>• Desactivado: un empleado solo ve quién está presente en los Clock Points de sus sedes.<br>• Activado: también ve la presencia de las otras sedes."
+                    "text": "Ver también la presencia de otras sedes es un ajuste. Está en Ajustes → Organización y personal. Solo un administrador puede activarlo. Se aplica al momento.<br><br>• Desactivado: un empleado solo ve quién está presente en los Clock Points de sus sedes.<br>• Activado: también ve la presencia de las otras sedes."
                 },
                 {
                     "label": "Ver las horas de un ejecutor",
@@ -1672,7 +1695,7 @@
                 },
                 {
                     "label": "Lista de evacuación",
-                    "text": "Con la lista de evacuación puede comprobar, en una emergencia, quién puede estar presente en su organización.<br><br>Esta función está activada por defecto. La desactiva en:<br><br>Configuración → Seguridad del fichaje → Lista de evacuación en Clock Point.<br><br>Después de identificarse en un Clock Point, los ejecutores ven la ficha Lista de evacuación.<br><br>Antes de abrir la lista, deben confirmar que lo hacen de forma excepcional.<br><br>Cada consulta se registra con el nombre, los apellidos, la fecha y la hora.<br><br>Una consulta de hoy aparece automáticamente en Atención. El historial completo, incluidas las consultas de días anteriores, está en Alarmas."
+                    "text": "Con la lista de evacuación puede comprobar, en una emergencia, quién puede estar presente en su organización.<br><br>Esta función está activada por defecto. La desactiva en:<br><br>Configuración → Fichaje y cuadrante → Seguridad del fichaje → Lista de evacuación en Clock Point.<br><br>Después de identificarse en un Clock Point, los ejecutores ven la ficha Lista de evacuación.<br><br>Antes de abrir la lista, deben confirmar que lo hacen de forma excepcional.<br><br>Cada consulta se registra con el nombre, los apellidos, la fecha y la hora.<br><br>Una consulta de hoy aparece automáticamente en Atención. El historial completo, incluidas las consultas de días anteriores, está en Alarmas."
                 }
             ]
         },
@@ -2992,7 +3015,7 @@
                 },
                 {
                     "label": "Foto’s zien in de organisatie",
-                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Je organisatie › Medewerkers zien camerabeelden</em>."
+                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Organisatie & medewerkers › Medewerkers zien camerabeelden</em>."
                 },
                 {
                     "label": "Gezondheid van een toestel",

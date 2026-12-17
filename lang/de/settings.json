@@ -1,8 +1,39 @@
 {
     "title": "Einstellungen",
     "subtitle": "Unternehmensdaten, Datenschutz und Ihre persönlichen Einstellungen.",
+    "sections": {
+        "organisation": {
+            "title": "Organisation & Mitarbeitende",
+            "lead": "Daten und Logo, Rechte der Mitarbeitenden, Anmeldung und Übersetzungen."
+        },
+        "time": {
+            "title": "Stempeluhr & Dienstplan",
+            "lead": "Wie Ausführer einstempeln und was die Stempeluhr prüft."
+        },
+        "work": {
+            "title": "Arbeit & Kommunikation",
+            "lead": "Welche Funktionen die Organisation für Arbeit und Kommunikation nutzt."
+        },
+        "branding": {
+            "title": "Gestaltung & QR",
+            "lead": "Wie Portal, Verwaltung und Ausdrucke aussehen."
+        },
+        "integrations": {
+            "title": "Integrationen & Daten",
+            "lead": "Verbindungen mit anderen Systemen und Datenexport."
+        },
+        "account": {
+            "title": "Mein Konto & Präferenzen",
+            "lead": "Persönliche Einstellungen, nur für dieses Konto."
+        }
+    },
+    "groups": {
+        "employee_rights": "Was Mitarbeitende dürfen",
+        "security": "Sicherheit & Anmeldung",
+        "clock_workers": "Einstempeln & Ausführer",
+        "api_open": "API & Webhooks öffnen"
+    },
     "org": {
-        "title": "Ihre Organisation",
         "readonly_hint": "Nur der Administrator kann Unternehmensdaten bearbeiten.",
         "edit": "Organisationsdaten bearbeiten",
         "modal_title": "Organisationsdaten",
@@ -325,7 +356,6 @@
         "saved": "Einstellung Kunden vor Ort gespeichert."
     },
     "security": {
-        "title": "Anmeldung",
         "alert_hours": "Hinweis bei Anmeldung in einem Zeitfenster",
         "alert_hours_hint": "Zum Beispiel von 22:00 bis 06:00. Die Anmeldung wird nicht blockiert. Nur Administratoren sehen den Hinweis auf der Startseite.",
         "alert_start": "Von",

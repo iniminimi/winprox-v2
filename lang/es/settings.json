@@ -1,8 +1,39 @@
 {
     "title": "Configuración",
     "subtitle": "Datos de la empresa, privacidad y sus preferencias personales.",
+    "sections": {
+        "organisation": {
+            "title": "Organización y personal",
+            "lead": "Datos y logotipo, permisos del personal, acceso y traducciones."
+        },
+        "time": {
+            "title": "Fichaje y cuadrante",
+            "lead": "Cómo fichan los ejecutores y qué controla el fichaje."
+        },
+        "work": {
+            "title": "Trabajo y comunicación",
+            "lead": "Qué funciones usa la organización para el trabajo y la comunicación."
+        },
+        "branding": {
+            "title": "Diseño y QR",
+            "lead": "El aspecto del portal, de la gestión y de las impresiones."
+        },
+        "integrations": {
+            "title": "Integraciones y datos",
+            "lead": "Conexiones con otros sistemas y exportación de datos."
+        },
+        "account": {
+            "title": "Mi cuenta y preferencias",
+            "lead": "Ajustes personales, solo para esta cuenta."
+        }
+    },
+    "groups": {
+        "employee_rights": "Qué puede hacer el personal",
+        "security": "Seguridad y acceso",
+        "clock_workers": "Fichaje y ejecutores",
+        "api_open": "Abrir API y webhooks"
+    },
     "org": {
-        "title": "Su organización",
         "readonly_hint": "Solo el administrador puede editar los datos de la empresa.",
         "edit": "Editar datos de la organización",
         "modal_title": "Datos de la organización",
@@ -325,7 +356,6 @@
         "saved": "Ajuste de clientes en ubicación guardado."
     },
     "security": {
-        "title": "Acceso",
         "alert_hours": "Aviso si alguien entra en una franja horaria",
         "alert_hours_hint": "Por ejemplo de 22:00 a 06:00. El acceso no se bloquea. Solo los administradores ven el aviso en la pantalla de inicio.",
         "alert_start": "Desde",

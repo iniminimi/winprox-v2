@@ -114,7 +114,7 @@
                     "After two wrong attempts, that worker is blocked for one minute.",
                     "A Clock Point is always linked to a unit of its location. A worker clocked in there can then also take photos for that unit's photo album.",
                     "A clock display can also hang in a room without a Clock Point. It then shows that room's report QR. You set the hours, sound and rest screen once the screen is paired.",
-                    "PIN code, fingerprint sign-in and the evacuation list are on by default. You turn them off under Settings, at Punch clock security.",
+                    "PIN code, fingerprint sign-in and the evacuation list are on by default. You turn them off under Settings, at Punch clock & roster.",
                     "You can also share a Clock Point's sign-in link via WhatsApp."
                 ]
             },
@@ -237,7 +237,7 @@
                     "Workers who are clocked in at that location take up to 24 photos per day of that unit on the unit QR. A visitor does not. The location and unit name are shown.",
                     "If a Clock Point hangs in the room, the worker takes photos for that room's album while clocked in there. The sign-in link alone is not enough. This is on by default and can be switched off per Clock Point.",
                     "The back office selects photos and sends them to one email address, up to 8 photos inside the email. Addresses are saved per unit. Inside the photo, at the bottom, are the date, time, worker, unit and organisation name. Or the back office downloads the selected photos as one zip file.",
-                    "Photos are stored privately and deleted after 7 days. On or off for the whole organisation, under Settings → Your organisation."
+                    "Photos are stored privately and deleted after 7 days. On or off for the whole organisation, under Settings → Work & communication."
                 ],
                 "key": "photo_album"
             },
@@ -369,7 +369,7 @@
                 "items": [
                     "Back office and website: Dutch, English, French, German, Spanish and Italian.",
                     "The worker portal (Clock Point and QR) uses those six languages, plus Portuguese, Romanian and Polish. More languages can be added to the portal later, without extending the back office or the website.",
-                    "Reports, tasks, announcements and documents are translated into those six languages when you turn Translations on under Settings, Your organisation. That is off by default, and the text then stays in the language it was written in. Portuguese, Romanian and Polish are the screen language and the help of the portal; the organisation’s text then stays in the language it was written in.",
+                    "Reports, tasks, announcements and documents are translated into those six languages when you turn Translations on under Settings, Organisation & staff. That is off by default, and the text then stays in the language it was written in. Portuguese, Romanian and Polish are the screen language and the help of the portal; the organisation’s text then stays in the language it was written in.",
                     "Translation uses local AI. For this, the texts are not sent to an external AI cloud.",
                     "Translations are usually processed daily, without a fixed turnaround. Administrators can correct them themselves."
                 ]
@@ -384,7 +384,7 @@
                     "Team leader: manage workers, release their icon, and take photos via Clock Point.",
                     "Administrators and staff sign in with email and a long password that does not appear in known leaks, or with Microsoft. If an administrator turns on sign-in with Windows Hello or Touch ID, people can also sign in with a passkey on their own computer. The email address must belong to an existing WinProx account.",
                     "Workers use Clock Point with their name and icon. Other software connects with API keys, not with the ordinary login.",
-                    "Under Settings → Your organisation, an administrator decides what employees may also do: manage locations, see attendance at other locations, see Sense readings, pair and configure screens, and view camera images. Always only for their own locations."
+                    "Under Settings → Organisation & staff, an administrator decides what employees may also do: manage locations, see attendance at other locations, see Sense readings, pair and configure screens, and view camera images. Always only for their own locations."
                 ]
             },
             {

@@ -114,7 +114,7 @@
                     "Tras dos intentos fallidos, ese ejecutor queda bloqueado un minuto.",
                     "Un Clock Point siempre está vinculado a una unidad de su ubicación. Un operario fichado allí también puede hacer fotos para el álbum de esa unidad.",
                     "Una pantalla de fichaje también puede colgarse en un local sin Clock Point. Muestra entonces el QR de avisos de ese local. El horario, el sonido y la pantalla de reposo se configuran en cuanto la pantalla está vinculada.",
-                    "El PIN, el acceso con huella y la lista de evacuación están activados por defecto. Se desactivan en Ajustes, en Seguridad del fichaje.",
+                    "El PIN, el acceso con huella y la lista de evacuación están activados por defecto. Se desactivan en Ajustes, en Fichaje y cuadrante.",
                     "El enlace de acceso de un Clock Point también se puede compartir por WhatsApp."
                 ]
             },
@@ -237,7 +237,7 @@
                     "Los operarios fichados en esa sede toman en el QR de la unidad hasta 24 fotos al día de esa unidad. Un visitante no. La sede y el nombre de la unidad aparecen.",
                     "Si hay un Clock Point en la sala, el operario hace fotos para el álbum de esa sala mientras está fichado allí. El enlace de acceso por sí solo no basta. Está activado por defecto y se desactiva por Clock Point.",
                     "La oficina elige fotos y las envía a una sola dirección de correo, hasta 8 fotos dentro del correo. Las direcciones se guardan por unidad. En la propia foto, abajo, figuran la fecha, la hora, el operario, la unidad y el nombre de la organización. O el back office descarga las fotos elegidas en un solo archivo zip.",
-                    "Las fotos se guardan de forma privada y se eliminan a los 7 días. Activado o no para toda la organización, en Ajustes → Su organización."
+                    "Las fotos se guardan de forma privada y se eliminan a los 7 días. Activado o no para toda la organización, en Ajustes → Trabajo y comunicación."
                 ],
                 "key": "photo_album"
             },
@@ -369,7 +369,7 @@
                 "items": [
                     "Gestión y sitio web: neerlandés, inglés, francés, alemán, español e italiano.",
                     "El portal de los operarios (Clock Point y QR) usa esos seis idiomas, más portugués, rumano y polaco. Más adelante pueden añadirse otros idiomas al portal, sin ampliar la gestión ni el sitio web.",
-                    "Avisos, tareas, anuncios y documentos se traducen a esos seis idiomas si activa Traducciones activadas en Ajustes, Su organización. Está desactivado por defecto y el texto permanece en el idioma en que lo escribió. Portugués, rumano y polaco son el idioma de pantalla y la ayuda del portal; el texto de la organización permanece entonces en el idioma en que se escribió.",
+                    "Avisos, tareas, anuncios y documentos se traducen a esos seis idiomas si activa Traducciones activadas en Ajustes, Organización y personal. Está desactivado por defecto y el texto permanece en el idioma en que lo escribió. Portugués, rumano y polaco son el idioma de pantalla y la ayuda del portal; el texto de la organización permanece entonces en el idioma en que se escribió.",
                     "La traducción usa IA local. Para eso, los textos no se envían a una nube de IA externa.",
                     "Las traducciones se procesan normalmente cada día, sin un plazo fijo. La administración puede corregirlas."
                 ]
@@ -384,7 +384,7 @@
                     "Jefe de equipo: gestionar ejecutores, liberar su icono y hacer fotos vía Clock Point.",
                     "Administradores y empleados entran con correo y una contraseña larga que no aparece en filtraciones conocidas, o con Microsoft. Si un administrador activa el inicio de sesión con Windows Hello o Touch ID, también se puede entrar con una llave de acceso en el propio ordenador. El correo debe pertenecer a una cuenta WinProx existente.",
                     "Los ejecutores usan Clock Point con su nombre e icono. Otro software se conecta con claves API, no con el acceso ordinario.",
-                    "En Ajustes → Su organización, un administrador decide qué más pueden hacer los empleados: gestionar ubicaciones, ver la presencia en otras ubicaciones, ver las mediciones de Sense, vincular y configurar pantallas y ver las imágenes de las cámaras. Siempre solo para sus propias ubicaciones."
+                    "En Ajustes → Organización y personal, un administrador decide qué más pueden hacer los empleados: gestionar ubicaciones, ver la presencia en otras ubicaciones, ver las mediciones de Sense, vincular y configurar pantallas y ver las imágenes de las cámaras. Siempre solo para sus propias ubicaciones."
                 ]
             },
             {

@@ -68,6 +68,7 @@ use App\Enums\MessageContactScope;
 use App\Models\Location;
 use App\Models\Tenant;
 use App\Models\User;
+use App\Models\WebhookEndpoint;
 use App\Support\Admin\AdminHealthService;
 use App\Support\Platform\SupportTenantContext;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -1400,6 +1401,9 @@ class Settings extends Component
             'availablePresenceScopes' => PresenceComplianceScope::availableCases(),
             'presenceComplianceRequested' => $tenant instanceof Tenant && $tenant->presenceComplianceRequested(),
             'checkmateMode' => $tenant instanceof Tenant && $tenant->checkmateMode(),
+            // Zelfde voorwaarde als de menulink API & webhooks; Checkmate heeft die pagina niet.
+            'showApiLink' => auth()->user()->can('viewAny', WebhookEndpoint::class)
+                && ! ($tenant instanceof Tenant && $tenant->checkmateMode()),
         ]);
     }
 

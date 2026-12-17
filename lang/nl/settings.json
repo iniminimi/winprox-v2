@@ -1,8 +1,39 @@
 {
     "title": "Instellingen",
     "subtitle": "Bedrijfsgegevens, privacy en je persoonlijke voorkeuren.",
+    "sections": {
+        "organisation": {
+            "title": "Organisatie & medewerkers",
+            "lead": "Gegevens en logo, wat medewerkers mogen, aanmelden en vertalingen."
+        },
+        "time": {
+            "title": "Prikklok & uurrooster",
+            "lead": "Hoe uitvoerders inklokken en wat de prikklok controleert."
+        },
+        "work": {
+            "title": "Werk & communicatie",
+            "lead": "Welke functies de organisatie gebruikt voor werk en communicatie."
+        },
+        "branding": {
+            "title": "Vormgeving & QR",
+            "lead": "Hoe het portaal, de beheeromgeving en de afdrukken eruitzien."
+        },
+        "integrations": {
+            "title": "Integraties & gegevens",
+            "lead": "Koppelingen met andere systemen en export van gegevens."
+        },
+        "account": {
+            "title": "Mijn account & voorkeuren",
+            "lead": "Persoonlijke instellingen, alleen voor dit account."
+        }
+    },
+    "groups": {
+        "employee_rights": "Wat medewerkers mogen",
+        "security": "Beveiliging & aanmelden",
+        "clock_workers": "Inklokken & uitvoerders",
+        "api_open": "API & webhooks openen"
+    },
     "org": {
-        "title": "Je organisatie",
         "readonly_hint": "Alleen de beheerder kan bedrijfsgegevens aanpassen.",
         "edit": "Organisatiegegevens bewerken",
         "modal_title": "Gegevens organisatie",
@@ -325,7 +356,6 @@
         "saved": "Instelling klanten op locatie opgeslagen."
     },
     "security": {
-        "title": "Aanmelden",
         "alert_hours": "Melding bij aanmelden binnen een uurvenster",
         "alert_hours_hint": "Bijvoorbeeld van 22:00 tot 06:00. De aanmelding wordt niet geblokkeerd. Alleen beheerders zien de melding op het beginscherm.",
         "alert_start": "Vanaf",

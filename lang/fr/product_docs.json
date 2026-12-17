@@ -114,7 +114,7 @@
                     "Après deux essais faux, cet exécutant est bloqué une minute.",
                     "Un Clock Point est toujours lié à une unité de son site. Un exécutant pointé là peut alors aussi prendre des photos pour l’album photo de cette unité.",
                     "Un écran de pointage peut aussi être placé dans un local sans Clock Point. Il affiche alors le QR de signalement de ce local. Vous réglez les heures, le son et l’écran de repos une fois l’écran couplé.",
-                    "Le code PIN, la connexion par empreinte digitale et la liste d’évacuation sont activés par défaut. Vous les désactivez dans Paramètres, sous Sécurité de la pointeuse.",
+                    "Le code PIN, la connexion par empreinte digitale et la liste d’évacuation sont activés par défaut. Vous les désactivez dans Paramètres, sous Pointeuse et planning.",
                     "Vous pouvez aussi partager le lien de connexion d’un Clock Point via WhatsApp."
                 ]
             },
@@ -237,7 +237,7 @@
                     "Les exécutants pointés sur ce site prennent sur le QR de l'unité jusqu'à 24 photos par jour de cette unité. Un visiteur non. Le lieu et le nom de l'unité sont indiqués.",
                     "Si un Clock Point est installé dans le local, l'exécutant prend des photos pour l'album de ce local tant qu'il y est pointé. Le lien de connexion seul ne suffit pas. C'est activé par défaut et se désactive par Clock Point.",
                     "Le back-office choisit des photos et les envoie à une seule adresse e-mail, jusqu'à 8 photos dans l'e-mail même. Les adresses sont enregistrées par unité. Dans la photo même, en bas, figurent la date, l'heure, l'exécutant, l'unité et le nom de l'organisation. Ou le back-office télécharge les photos choisies dans un seul fichier zip.",
-                    "Les photos sont stockées de manière privée et supprimées après 7 jours. Activé ou non pour toute l'organisation, dans Paramètres → Votre organisation."
+                    "Les photos sont stockées de manière privée et supprimées après 7 jours. Activé ou non pour toute l'organisation, dans Paramètres → Travail et communication."
                 ],
                 "key": "photo_album"
             },
@@ -369,7 +369,7 @@
                 "items": [
                     "Back-office et site : néerlandais, anglais, français, allemand, espagnol et italien.",
                     "Le portail des intervenants (Clock Point et QR) utilise ces six langues, plus le portugais, le roumain et le polonais. D’autres langues peuvent encore être ajoutées au portail, sans élargir le back-office ni le site.",
-                    "Signalements, tâches, annonces et documents sont traduits dans ces six langues si vous activez Traductions activées sous Paramètres, Votre organisation. C’est désactivé par défaut : le texte reste alors dans la langue où vous l’avez écrit. Le portugais, le roumain et le polonais sont la langue d’écran et l’aide du portail ; le texte de l’organisation reste alors dans la langue où il a été écrit.",
+                    "Signalements, tâches, annonces et documents sont traduits dans ces six langues si vous activez Traductions activées sous Paramètres, Organisation et collaborateurs. C’est désactivé par défaut : le texte reste alors dans la langue où vous l’avez écrit. Le portugais, le roumain et le polonais sont la langue d’écran et l’aide du portail ; le texte de l’organisation reste alors dans la langue où il a été écrit.",
                     "La traduction utilise une IA locale. Pour cela, les textes ne partent pas vers un cloud d’IA externe.",
                     "Les traductions sont en général traitées chaque jour, sans délai fixe. Les gestionnaires peuvent les corriger eux-mêmes."
                 ]
@@ -384,7 +384,7 @@
                     "Chef d’équipe : gérer les exécutants, libérer leur icône et prendre des photos via Clock Point.",
                     "Gestionnaires et collaborateurs se connectent avec e-mail et un mot de passe long qui ne figure pas dans des fuites connues, ou avec Microsoft. Si un administrateur active la connexion avec Windows Hello ou Touch ID, on peut aussi se connecter avec une clé d'accès sur son propre ordinateur. L’adresse e-mail doit appartenir à un compte WinProx existant.",
                     "Les exécutants utilisent Clock Point avec leur nom et leur icône. Un autre logiciel se relie avec des clés API, pas avec la connexion ordinaire.",
-                    "Sous Paramètres → Votre organisation, un administrateur décide de ce que les collaborateurs peuvent faire en plus : gérer les sites, voir les présences d’autres sites, voir les mesures Sense, coupler et régler les écrans, et consulter les images des caméras. Toujours uniquement pour leurs propres sites."
+                    "Sous Paramètres → Organisation et collaborateurs, un administrateur décide de ce que les collaborateurs peuvent faire en plus : gérer les sites, voir les présences d’autres sites, voir les mesures Sense, coupler et régler les écrans, et consulter les images des caméras. Toujours uniquement pour leurs propres sites."
                 ]
             },
             {

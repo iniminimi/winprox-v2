@@ -365,7 +365,7 @@
                 },
                 {
                     "label": "Traductions du site",
-                    "text": "Activez Traductions activées sous Paramètres → Votre organisation si vous voulez aussi le nom dans d’autres langues. C’est désactivé par défaut.<br><br>WinProx traduit alors automatiquement les noms de sites dans les langues disponibles.<br><br>Une traduction est incorrecte ou absente ? Vous pouvez adapter le nom vous-même dans le formulaire de modification.<br><br>Vous pouvez définir le nom par langue : néerlandais, anglais, français, allemand, espagnol et italien.<br><br>Sélectionnez la langue, saisissez le bon nom et enregistrez. Votre traduction adaptée devient alors le nom fixe pour cette langue."
+                    "text": "Activez Traductions activées sous Paramètres → Organisation et collaborateurs si vous voulez aussi le nom dans d’autres langues. C’est désactivé par défaut.<br><br>WinProx traduit alors automatiquement les noms de sites dans les langues disponibles.<br><br>Une traduction est incorrecte ou absente ? Vous pouvez adapter le nom vous-même dans le formulaire de modification.<br><br>Vous pouvez définir le nom par langue : néerlandais, anglais, français, allemand, espagnol et italien.<br><br>Sélectionnez la langue, saisissez le bon nom et enregistrez. Votre traduction adaptée devient alors le nom fixe pour cette langue."
                 }
             ]
         },
@@ -378,7 +378,7 @@
                 },
                 {
                     "label": "Le nom dans d’autres langues",
-                    "text": "Activez Traductions activées sous Paramètres → Votre organisation si vous voulez aussi le nom dans d’autres langues. C’est désactivé par défaut.<br><br>WinProx traduit alors automatiquement le nom de la catégorie dans les langues disponibles.<br><br>Une traduction est incorrecte ou manque ? Vous pouvez la corriger vous-même dans le formulaire de la catégorie. Choisissez la langue, saisissez le bon nom et enregistrez. Votre traduction corrigée devient alors le nom fixe pour cette langue."
+                    "text": "Activez Traductions activées sous Paramètres → Organisation et collaborateurs si vous voulez aussi le nom dans d’autres langues. C’est désactivé par défaut.<br><br>WinProx traduit alors automatiquement le nom de la catégorie dans les langues disponibles.<br><br>Une traduction est incorrecte ou manque ? Vous pouvez la corriger vous-même dans le formulaire de la catégorie. Choisissez la langue, saisissez le bon nom et enregistrez. Votre traduction corrigée devient alors le nom fixe pour cette langue."
                 },
                 {
                     "label": "Que se passe-t-il sur la page QR ?",
@@ -647,7 +647,7 @@
                 },
                 {
                     "label": "Nom de l’équipe dans d’autres langues",
-                    "text": "Activez Traductions activées sous Paramètres → Votre organisation si vous voulez aussi le nom dans d’autres langues. C’est désactivé par défaut.<br><br>WinProx traduit alors automatiquement le nom de l’équipe dans les langues disponibles : néerlandais, anglais, français, allemand, espagnol et italien.<br><br>Une traduction est incorrecte ou manque ? Vous pouvez la corriger vous-même :<br>1. Ouvrez le formulaire de l’équipe.<br>2. Choisissez la langue.<br>3. Saisissez le nom souhaité.<br>4. Enregistrez.<br><br>Votre traduction corrigée devient alors le nom fixe pour cette langue."
+                    "text": "Activez Traductions activées sous Paramètres → Organisation et collaborateurs si vous voulez aussi le nom dans d’autres langues. C’est désactivé par défaut.<br><br>WinProx traduit alors automatiquement le nom de l’équipe dans les langues disponibles : néerlandais, anglais, français, allemand, espagnol et italien.<br><br>Une traduction est incorrecte ou manque ? Vous pouvez la corriger vous-même :<br>1. Ouvrez le formulaire de l’équipe.<br>2. Choisissez la langue.<br>3. Saisissez le nom souhaité.<br>4. Enregistrez.<br><br>Votre traduction corrigée devient alors le nom fixe pour cette langue."
                 },
                 {
                     "label": "Intervenants",
@@ -805,7 +805,7 @@
                 },
                 {
                     "label": "Activer ou désactiver l’album photo",
-                    "text": "L’album photo est disponible pour toute l’organisation.<br><br>L’administrateur peut activer la fonction sous Paramètres → Votre organisation.<br><br>L’album photo est désactivé ? La fonction n’est alors visible nulle part :<br>• Pas sur la page QR d’une unité.<br>• Pas dans le menu de WinProx."
+                    "text": "L’album photo est disponible pour toute l’organisation.<br><br>L’administrateur peut activer la fonction sous Paramètres → Travail et communication.<br><br>L’album photo est désactivé ? La fonction n’est alors visible nulle part :<br>• Pas sur la page QR d’une unité.<br>• Pas dans le menu de WinProx."
                 },
                 {
                     "label": "Prendre des photos",
@@ -842,7 +842,7 @@
             "actions": [
                 {
                     "label": "Que trouvez-vous sur cet écran ?",
-                    "text": "Ici, vous réglez WinProx selon le fonctionnement et les souhaits de votre organisation.<br><br>Vous y gérez notamment les données de l’organisation, les fonctions disponibles, la sécurité de la pointeuse et l’apparence de WinProx.<br><br>Tout le monde ne voit pas les mêmes paramètres :<br>• Les administrateurs peuvent modifier les paramètres de toute l’organisation.<br>• Les collaborateurs peuvent régler leurs propres notifications par e-mail et leur style WinProx personnel.<br>• Les utilisateurs de Time ont des paramètres supplémentaires pour la pointeuse, le planning et la déclaration de présence à l’ONSS (CIAO)."
+                    "text": "Ici, vous configurez WinProx selon le fonctionnement de votre organisation.<br><br>Les paramètres sont répartis en six rubriques. Cliquez sur une rubrique pour l’ouvrir :<br>• Organisation et collaborateurs : données et logo, droits des collaborateurs, connexion et traductions.<br>• Pointeuse et planning : pointage, sécurité de la pointeuse, GPS et planning.<br>• Travail et communication : le menu Travail, les clients sur site, les messages et l’album photo.<br>• Apparence et QR : arrière-plans, couleurs du portail et feuille d’impression QR.<br>• Intégrations et données : CIAO, l’export de vos données et API & webhooks.<br>• Mon compte et préférences : votre style WinProx, vos clés d’accès et vos notifications par e-mail.<br><br>Tout le monde ne voit pas les mêmes rubriques. Une rubrique sans contenu pour vous n’apparaît pas. Un collaborateur voit les données de l’organisation, Apparence et QR et Mon compte et préférences."
                 },
                 {
                     "label": "Aperçu de la configuration",
@@ -850,23 +850,18 @@
                     "text": "En haut, vous trouvez Aperçu de la configuration. Il est replié par défaut.<br><br>Un nombre apparaît à côté ? Il reste alors des points d’action qui demandent attention.<br><br>Ouvrez l’aperçu pour voir où en est votre organisation. Vous y trouvez aussi des compteurs, comme les lieux, unités, équipes et exécutants inactifs.<br><br>Pour les points d’action principaux, vous pouvez cliquer directement sur Corriger.<br><br>Vous voulez tout voir ? Choisissez Ouvrir l’aperçu complet. Vous arrivez sur une page à part, avec tous les points qui demandent encore attention."
                 },
                 {
-                    "label": "Votre organisation",
-                    "text": "Ici, vous trouvez les paramètres et les données de votre organisation."
-                },
-                {
-                    "label": "Traductions",
-                    "nested": true,
-                    "text": "Seul un administrateur peut l’activer. Le réglage s’applique tout de suite et est désactivé par défaut.<br><br>• Désactivé : les noms et les textes restent dans la langue où vous les écrivez. Rien n’est mis en file pour traduction.<br>• Activé : WinProx traduit les noms et les textes dans les autres langues. Les textes existants sont aussi mis en file."
-                },
-                {
-                    "label": "Connexion avec Windows Hello ou Touch ID",
-                    "nested": true,
-                    "text": "Seul un administrateur peut l’activer ou le désactiver. Le réglage s’applique tout de suite et est désactivé par défaut.<br><br>• Désactivé : chacun se connecte avec e-mail et mot de passe ou avec Microsoft.<br>• Activé : après la connexion, WinProx propose de créer une clé d'accès sur cet appareil. Ensuite, vous vous connectez sur cet ordinateur avec le visage, l’empreinte ou le code PIN. Sur un compte Windows partagé, choisissez Pas sur cet appareil. Vos clés d'accès se trouvent sous Mes clés d'accès."
+                    "label": "Organisation et collaborateurs",
+                    "text": "Vous trouvez ici les données et le logo de votre organisation. Un administrateur y décide aussi ce que les collaborateurs peuvent faire, comment chacun se connecte et si WinProx traduit les textes.<br><br>Les interrupteurs s’appliquent tout de suite. L’alerte de connexion dans une plage horaire s’enregistre avec le bouton en dessous."
                 },
                 {
                     "label": "Données de l’organisation",
                     "nested": true,
                     "text": "Vous voyez le nom, l’adresse e-mail, le numéro de téléphone et l’adresse de votre organisation.<br><br>En tant qu’administrateur, vous modifiez ces données avec Modifier les données de l’organisation.<br><br>Ces données sont utilisées notamment sur les codes QR imprimés."
+                },
+                {
+                    "label": "Logo de l’organisation",
+                    "nested": true,
+                    "text": "Téléversez le logo de votre organisation en fichier PNG ou JPG de 2 Mo au maximum.<br><br>Le logo apparaît sur le portail WinProx et sur les codes QR.<br><br>En tant que collaborateur, vous pouvez seulement voir le logo. Seul un administrateur peut le modifier."
                 },
                 {
                     "label": "Gérer les sites",
@@ -879,9 +874,49 @@
                     "text": "Seul un administrateur peut activer ceci. Le réglage s’applique tout de suite.<br><br>• Désactivé : sur Présence, un collaborateur ne voit que qui est présent aux Clock Points de ses sites.<br>• Activé : il voit aussi la présence des autres sites."
                 },
                 {
-                    "label": "Logo de l’organisation",
+                    "label": "Connexion avec Windows Hello ou Touch ID",
                     "nested": true,
-                    "text": "Téléversez le logo de votre organisation en fichier PNG ou JPG de 2 Mo au maximum.<br><br>Le logo apparaît sur le portail WinProx et sur les codes QR.<br><br>En tant que collaborateur, vous pouvez seulement voir le logo. Seul un administrateur peut le modifier."
+                    "text": "Seul un administrateur peut l’activer ou le désactiver. Le réglage s’applique tout de suite et est désactivé par défaut.<br><br>• Désactivé : chacun se connecte avec e-mail et mot de passe ou avec Microsoft.<br>• Activé : après la connexion, WinProx propose de créer une clé d'accès sur cet appareil. Ensuite, vous vous connectez sur cet ordinateur avec le visage, l’empreinte ou le code PIN. Sur un compte Windows partagé, choisissez Pas sur cet appareil. Vos clés d'accès se trouvent sous Mes clés d'accès."
+                },
+                {
+                    "label": "Traductions",
+                    "nested": true,
+                    "text": "Seul un administrateur peut l’activer. Le réglage s’applique tout de suite et est désactivé par défaut.<br><br>• Désactivé : les noms et les textes restent dans la langue où vous les écrivez. Rien n’est mis en file pour traduction.<br>• Activé : WinProx traduit les noms et les textes dans les autres langues. Les textes existants sont aussi mis en file."
+                },
+                {
+                    "label": "Pointeuse et planning",
+                    "text": "Cette partie n’apparaît que lorsque Time est actif.<br><br>Ici, vous choisissez comment les exécutants se connectent et comment la pointeuse est sécurisée.<br><br>Chaque exécutant pointe avec son propre téléphone. Un autre appareil est refusé jusqu’à ce que vous ou un chef d’équipe autorisiez ce nouvel appareil.<br><br>Le code PIN, la connexion par empreinte et la liste d’évacuation sont activés par défaut. Le GPS et les autres options sont désactivés par défaut.<br><br>Les réglages sont regroupés : Pointage et exécutants, Sécurité de la pointeuse, Travail sur site (GPS) et Planning. Le planning a son propre bouton Enregistrer."
+                },
+                {
+                    "label": "Pointage et sécurité",
+                    "nested": true,
+                    "text": "• Pointer depuis le back-office : les administrateurs et les collaborateurs qui font partie d’une équipe de pointage peuvent se pointer depuis la barre latérale. Ils se connectent avec leur adresse e-mail et leur mot de passe.<br>• Autoriser les intervenants externes : vous pouvez indiquer qu’un exécutant est une personne externe. Vous pouvez aussi remplir le nom de l’entreprise.<br>• Exiger un PIN à 4 chiffres à la connexion Clock Point : les exécutants doivent saisir un code PIN personnel en se connectant à un Clock Point, au lieu de choisir seulement leur icône. L’icône reste valable pour le code QR d’une unité.<br>• Connexion par empreinte ou visage (clé d’accès) : les exécutants peuvent se connecter avec la sécurité de leur téléphone, par exemple une empreinte ou la reconnaissance du visage. La connexion par code PIN ou icône reste possible.<br>• Liste d’évacuation sur Clock Point : après la connexion, les exécutants ont accès à la liste d’évacuation. Avant de l’ouvrir, ils doivent confirmer qu’il s’agit d’une consultation exceptionnelle. Chaque consultation est enregistrée."
+                },
+                {
+                    "label": "Travail sur site (GPS)",
+                    "nested": true,
+                    "text": "Votre organisation travaille chez des clients sur plusieurs lieux ? Vous pouvez alors régler le contrôle GPS ici.<br><br>Ces réglages ne sont pas nécessaires lorsque tout le monde pointe sur une pointeuse fixe dans le même bâtiment.<br><br>• Demander le GPS à l’entrée et à la sortie : à l’entrée, le téléphone doit transmettre une position. Si cela échoue, l’exécutant ne peut pas pointer l’entrée. La sortie reste possible.<br>• Visites GPS (démarrer/arrêter le travail sur le pin du site ou d’une unité) : les exécutants peuvent démarrer et arrêter leur visite de travail chez un client. Le téléphone doit se trouver dans la distance définie par rapport à l’adresse de travail.<br>• Rayon (mètres) : à quelle distance l’exécutant doit se trouver de l’adresse de travail. Le réglage par défaut est de 50 mètres.<br><br>Cliquez sur Enregistrer la sécurité pointeuse pour enregistrer vos modifications.<br><br>Le champ Rayon n’apparaît que si les visites de travail GPS sont activées."
+                },
+                {
+                    "label": "Planning",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Ce groupe se trouve en bas de Pointeuse et planning.<br><br>Désactivez Utiliser le planning si votre organisation ne planifie pas dans WinProx.<br><br>Les éléments suivants disparaissent alors du menu :<br>• Horaire.<br>• Types de service.<br>• Jours fériés.<br>• Effectif minimal.<br>• Demandes.<br><br>Bon à savoir : les autres fonctions continuent de marcher. La connexion par QR, les tâches et la pointeuse restent disponibles. Les services déjà créés ne sont pas supprimés. Ils sont conservés.<br><br>Cliquez sur Enregistrer pour confirmer votre choix.<br><br>Le même cadre contient <strong>Rappel en cas d'oubli de pointage</strong>, activé par défaut. Les exécutants avec notifications push reçoivent alors un rappel s'ils n'ont pas pointé l'entrée après le début d'un service publié, ou la sortie après la fin. Avec <strong>Marge en minutes</strong>, vous choisissez après combien de minutes (5 par défaut). Pas pendant un congé ou une maladie. Chaque exécutant peut le désactiver dans le portail.<br><br>• Horaire d’équipe visible pour les exécutants : ce réglage n’apparaît que lorsque le planning est actif. Les exécutants peuvent alors voir sur leur téléphone l’horaire des collègues de leurs lieux."
+                },
+                {
+                    "label": "Travail et communication",
+                    "text": "Seul un administrateur voit cette rubrique. Vous y choisissez les fonctions que votre organisation utilise : le menu Travail, les clients sur site, les messages et l’album photo."
+                },
+                {
+                    "label": "Paramètres du menu Travail",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Seuls les administrateurs choisissent quels éléments apparaissent sous Travail dans le menu.<br><br>Ainsi le menu reste clair et n’affiche que les fonctions que votre organisation utilise.<br><br>Activez ou désactivez les éléments voulus, puis cliquez sur Confirmer.<br><br>Voici les réglages disponibles :<br>• Signalements & tâches : c’est l’interrupteur principal des signalements et des tâches. Si vous le désactivez, les signalements et les tâches disparaissent du menu, de l’écran d’accueil et du portail des exécutants. Les autres interrupteurs ci-dessous ne sont alors plus disponibles.<br>• Tournées d’inspection : active ou désactive la liste et la planification des tournées d’inspection. Les unit checks restent disponibles à part.<br>• Checklists : choisissez si vous voulez utiliser les modèles de checklist dans le back-office. Les unit checks restent disponibles à part.<br>• Unit checks : gérez les résultats des unit checks et les contrôles via le code QR. Si vous désactivez cette fonction, les unit checks via code QR s’arrêtent aussi sur les unités où elle était activée.<br>• Calendrier : active le calendrier pour les tâches, les signalements et les réservations.<br>• Réservations : active ou désactive la gestion des réservations dans WinProx. Les réservations déjà disponibles sur des unités existantes continuent de fonctionner via le code QR. Vous ne pouvez pas activer de nouvelles réservations sur une unité tant que ce réglage est désactivé.<br>• Mesures d’unité : gérez les champs de mesure et l’historique des mesures. Les mesures via code QR continuent sur les unités où elles étaient déjà activées. Vous ne pouvez pas activer de nouvelles mesures tant que ce réglage est désactivé."
+                },
+                {
+                    "label": "Clients sur site",
+                    "nested": true,
+                    "text": "Seuls les administrateurs peuvent régler cette fonction.<br><br>Votre organisation travaille chez des clients, par exemple avec des équipes de nettoyage ou de construction ? Activez alors Travaille avec des clients sur site.<br><br>Pour les organisations qui travaillent seulement sur leurs propres sites, comme une crèche ou un bureau, laissez ce réglage désactivé.<br><br>• Activé : Clients apparaît dans le menu. Vous pouvez ensuite lier vos lieux à des clients.<br>• Désactivé : l’élément disparaît du menu. Les données clients déjà créées sont conservées.<br><br>Cliquez sur Enregistrer pour garder votre choix."
                 },
                 {
                     "label": "Album photo",
@@ -890,42 +925,8 @@
                     "text": "Seul un administrateur peut activer ou désactiver l’album photo. Le réglage s’applique tout de suite.<br><br>• Activé : les exécutants peuvent prendre des photos via le code QR d’une unité. Dans Album photo, vous pouvez ensuite envoyer ces photos à une adresse e-mail. Les fichiers sont supprimés automatiquement après une semaine.<br>• Désactivé : la fonction photo n’est pas disponible."
                 },
                 {
-                    "label": "Notifications par e-mail",
-                    "nested": true,
-                    "requires_facility": true,
-                    "text": "C’est un réglage personnel. Chaque utilisateur décide s’il veut recevoir des e-mails.<br><br>Activez Recevoir un e-mail pour chaque nouveau signalement si vous voulez aussi un e-mail pour chaque nouveau signalement via un code QR.<br><br>Le réglage s’applique tout de suite.<br><br>Les collaborateurs peuvent aussi modifier cette préférence eux-mêmes."
-                },
-                {
-                    "label": "Paramètres du menu Travail",
-                    "requires_facility": true,
-                    "text": "Seuls les administrateurs choisissent quels éléments apparaissent sous Travail dans le menu.<br><br>Ainsi le menu reste clair et n’affiche que les fonctions que votre organisation utilise.<br><br>Activez ou désactivez les éléments voulus, puis cliquez sur Confirmer.<br><br>Voici les réglages disponibles :<br>• Signalements & tâches : c’est l’interrupteur principal des signalements et des tâches. Si vous le désactivez, les signalements et les tâches disparaissent du menu, de l’écran d’accueil et du portail des exécutants. Les autres interrupteurs ci-dessous ne sont alors plus disponibles.<br>• Tournées d’inspection : active ou désactive la liste et la planification des tournées d’inspection. Les unit checks restent disponibles à part.<br>• Checklists : choisissez si vous voulez utiliser les modèles de checklist dans le back-office. Les unit checks restent disponibles à part.<br>• Unit checks : gérez les résultats des unit checks et les contrôles via le code QR. Si vous désactivez cette fonction, les unit checks via code QR s’arrêtent aussi sur les unités où elle était activée.<br>• Calendrier : active le calendrier pour les tâches, les signalements et les réservations.<br>• Réservations : active ou désactive la gestion des réservations dans WinProx. Les réservations déjà disponibles sur des unités existantes continuent de fonctionner via le code QR. Vous ne pouvez pas activer de nouvelles réservations sur une unité tant que ce réglage est désactivé.<br>• Mesures d’unité : gérez les champs de mesure et l’historique des mesures. Les mesures via code QR continuent sur les unités où elles étaient déjà activées. Vous ne pouvez pas activer de nouvelles mesures tant que ce réglage est désactivé."
-                },
-                {
-                    "label": "Clients sur site",
-                    "text": "Seuls les administrateurs peuvent régler cette fonction.<br><br>Votre organisation travaille chez des clients, par exemple avec des équipes de nettoyage ou de construction ? Activez alors Travaille avec des clients sur site.<br><br>Pour les organisations qui travaillent seulement sur leurs propres sites, comme une crèche ou un bureau, laissez ce réglage désactivé.<br><br>• Activé : Clients apparaît dans le menu. Vous pouvez ensuite lier vos lieux à des clients.<br>• Désactivé : l’élément disparaît du menu. Les données clients déjà créées sont conservées.<br><br>Cliquez sur Enregistrer pour garder votre choix."
-                },
-                {
-                    "label": "Sécurité de la pointeuse",
-                    "text": "Cette partie n’apparaît que lorsque Time est actif.<br><br>Ici, vous choisissez comment les exécutants se connectent et comment la pointeuse est sécurisée.<br><br>Chaque exécutant pointe avec son propre téléphone. Un autre appareil est refusé jusqu’à ce que vous ou un chef d’équipe autorisiez ce nouvel appareil.<br><br>Le code PIN, la connexion par empreinte et la liste d’évacuation sont activés par défaut. Le GPS et les autres options sont désactivés par défaut."
-                },
-                {
-                    "label": "Réglages généraux",
-                    "nested": true,
-                    "text": "• Pointer depuis le back-office : les administrateurs et les collaborateurs qui font partie d’une équipe de pointage peuvent se pointer depuis la barre latérale. Ils se connectent avec leur adresse e-mail et leur mot de passe.<br>• Autoriser les intervenants externes : vous pouvez indiquer qu’un exécutant est une personne externe. Vous pouvez aussi remplir le nom de l’entreprise.<br>• Horaire d’équipe visible pour les exécutants : ce réglage n’apparaît que lorsque le planning est actif. Les exécutants peuvent alors voir sur leur téléphone l’horaire des collègues de leurs lieux.<br>• Exiger un PIN à 4 chiffres à la connexion Clock Point : les exécutants doivent saisir un code PIN personnel en se connectant à un Clock Point, au lieu de choisir seulement leur icône. L’icône reste valable pour le code QR d’une unité.<br>• Connexion par empreinte ou visage (clé d’accès) : les exécutants peuvent se connecter avec la sécurité de leur téléphone, par exemple une empreinte ou la reconnaissance du visage. La connexion par code PIN ou icône reste possible.<br>• Liste d’évacuation sur Clock Point : après la connexion, les exécutants ont accès à la liste d’évacuation. Avant de l’ouvrir, ils doivent confirmer qu’il s’agit d’une consultation exceptionnelle. Chaque consultation est enregistrée."
-                },
-                {
-                    "label": "Travail sur site (GPS)",
-                    "nested": true,
-                    "text": "Votre organisation travaille chez des clients sur plusieurs lieux ? Vous pouvez alors régler le contrôle GPS ici.<br><br>Ces réglages ne sont pas nécessaires lorsque tout le monde pointe sur une pointeuse fixe dans le même bâtiment.<br><br>• Demander le GPS à l’entrée et à la sortie : à l’entrée, le téléphone doit transmettre une position. Si cela échoue, l’exécutant ne peut pas pointer l’entrée. La sortie reste possible.<br>• Visites GPS (démarrer/arrêter le travail sur le pin du site ou d’une unité) : les exécutants peuvent démarrer et arrêter leur visite de travail chez un client. Le téléphone doit se trouver dans la distance définie par rapport à l’adresse de travail.<br>• Rayon (mètres) : à quelle distance l’exécutant doit se trouver de l’adresse de travail. Le réglage par défaut est de 50 mètres.<br><br>Cliquez sur Enregistrer la sécurité pointeuse pour enregistrer vos modifications."
-                },
-                {
-                    "label": "Planning",
-                    "requires_facility": true,
-                    "text": "Ce réglage se trouve dans un cadre à part, sous Sécurité de la pointeuse.<br><br>Désactivez Utiliser le planning si votre organisation ne planifie pas dans WinProx.<br><br>Les éléments suivants disparaissent alors du menu :<br>• Horaire.<br>• Types de service.<br>• Jours fériés.<br>• Effectif minimal.<br>• Demandes.<br><br>Bon à savoir : les autres fonctions continuent de marcher. La connexion par QR, les tâches et la pointeuse restent disponibles. Les services déjà créés ne sont pas supprimés. Ils sont conservés.<br><br>Cliquez sur Enregistrer pour confirmer votre choix.<br><br>Le même cadre contient <strong>Rappel en cas d'oubli de pointage</strong>, activé par défaut. Les exécutants avec notifications push reçoivent alors un rappel s'ils n'ont pas pointé l'entrée après le début d'un service publié, ou la sortie après la fin. Avec <strong>Marge en minutes</strong>, vous choisissez après combien de minutes (5 par défaut). Pas pendant un congé ou une maladie. Chaque exécutant peut le désactiver dans le portail."
-                },
-                {
-                    "label": "Personnaliser le style WinProx",
-                    "text": "Ici, vous choisissez l’apparence de WinProx lorsque vous travaillez dans le Backoffice.<br><br>Votre choix vaut sur tous les appareils où vous êtes connecté et s’applique tout de suite.<br><br>Vous pouvez choisir parmi trois styles :<br>• Moderne : le style par défaut, avec une barre de menu sombre et des cartes à l’aspect verre.<br>• Standard : un affichage clair et calme, sans photo de fond.<br>• Sombre : un affichage entièrement sombre.<br><br>En tant qu’administrateur, vous pouvez aussi adapter ci-dessous l’arrière-plan et les couleurs du portail."
+                    "label": "Apparence et QR",
+                    "text": "Les administrateurs et les collaborateurs peuvent modifier ceci. Cela vaut pour toute l’organisation : les arrière-plans, les couleurs du portail et la feuille d’impression QR."
                 },
                 {
                     "label": "Arrière-plan",
@@ -939,6 +940,7 @@
                 },
                 {
                     "label": "Feuille d’impression QR",
+                    "nested": true,
                     "requires_facility": true,
                     "text": "Ici, vous choisissez l’apparence des étiquettes QR et des feuilles d’impression de votre organisation.<br><br>Vous pouvez adapter la présentation, puis télécharger les feuilles par lieu.<br><br>Cliquez sur Enregistrer pour garder le texte, le logo et l’adresse. Un arrière-plan personnalisé est enregistré tout de suite."
                 },
@@ -967,8 +969,13 @@
                     "text": "À droite, vous voyez un aperçu d’une étiquette avec vos réglages.<br><br>Lorsque vous ouvrez une feuille depuis un lieu, les vrais codes QR et numéros d’étiquette de ce lieu sont utilisés.<br><br>Vous voyez ainsi à l’avance à quoi vos étiquettes ressembleront."
                 },
                 {
+                    "label": "Intégrations et données",
+                    "text": "Seul un administrateur voit cette rubrique. Elle contient la déclaration de présence à l’ONSS (CIAO) et l’export de vos données. Qui peut utiliser API & webhooks y trouve aussi un lien vers cette page."
+                },
+                {
                     "label": "Présence ONSS (CIAO)",
-                    "text": "Vous trouvez cette partie en bas des paramètres, juste au-dessus de Confidentialité. Elle est repliée par défaut.<br><br>Vous ne pouvez pas activer CIAO vous-même.<br><br>Vous voulez utiliser la déclaration de présence à l’ONSS ? Demandez l’activation via info@winprox.app.<br><br>WinProx active ensuite la fonction pour votre organisation."
+                    "nested": true,
+                    "text": "CIAO se trouve dans Intégrations et données. Tant que CIAO n’est pas activé, le bloc est grisé.<br><br>Vous ne pouvez pas activer CIAO vous-même.<br><br>Vous voulez utiliser la déclaration de présence à l’ONSS ? Demandez l’activation via info@winprox.app.<br><br>WinProx active ensuite la fonction pour votre organisation."
                 },
                 {
                     "label": "Configurer CIAO",
@@ -977,7 +984,23 @@
                 },
                 {
                     "label": "Confidentialité et export de données",
+                    "nested": true,
                     "text": "Cette partie est réservée aux administrateurs.<br><br>Avec Télécharger l’export de données, vous téléchargez un fichier avec les données de votre organisation et l’activité pertinente dans WinProx.<br><br>L’export peut aussi contenir des informations sensibles.<br><br>Conservez donc le fichier en lieu sûr et ne le partagez qu’avec des personnes autorisées à accéder à ces données."
+                },
+                {
+                    "label": "Mon compte et préférences",
+                    "text": "Tout le monde voit cette rubrique. Vos choix ici ne valent que pour votre propre compte."
+                },
+                {
+                    "label": "Personnaliser le style WinProx",
+                    "nested": true,
+                    "text": "Ici, vous choisissez l’apparence de WinProx lorsque vous travaillez dans le Backoffice.<br><br>Votre choix vaut sur tous les appareils où vous êtes connecté et s’applique tout de suite.<br><br>Vous pouvez choisir parmi trois styles :<br>• Moderne : le style par défaut, avec une barre de menu sombre et des cartes à l’aspect verre.<br>• Standard : un affichage clair et calme, sans photo de fond.<br>• Sombre : un affichage entièrement sombre."
+                },
+                {
+                    "label": "Notifications par e-mail",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "C’est un réglage personnel. Chaque utilisateur décide s’il veut recevoir des e-mails.<br><br>Activez Recevoir un e-mail pour chaque nouveau signalement si vous voulez aussi un e-mail pour chaque nouveau signalement via un code QR.<br><br>Le réglage s’applique tout de suite.<br><br>Les collaborateurs peuvent aussi modifier cette préférence eux-mêmes."
                 }
             ]
         },
@@ -1655,7 +1678,7 @@
                 },
                 {
                     "label": "Présence des autres sites",
-                    "text": "Voir aussi la présence des autres sites est un réglage. Il se trouve sous Paramètres → Votre organisation. Seul un administrateur peut l’activer. Il s’applique tout de suite.<br><br>• Désactivé : un collaborateur ne voit que qui est présent aux Clock Points de ses sites.<br>• Activé : il voit aussi la présence des autres sites."
+                    "text": "Voir aussi la présence des autres sites est un réglage. Il se trouve sous Paramètres → Organisation et collaborateurs. Seul un administrateur peut l’activer. Il s’applique tout de suite.<br><br>• Désactivé : un collaborateur ne voit que qui est présent aux Clock Points de ses sites.<br>• Activé : il voit aussi la présence des autres sites."
                 },
                 {
                     "label": "Voir les heures d’un exécutant",
@@ -1676,7 +1699,7 @@
                 },
                 {
                     "label": "Liste d’évacuation",
-                    "text": "Avec la liste d’évacuation, vous pouvez en cas d’urgence voir qui est éventuellement présent dans votre organisation.<br><br>Cette fonction est activée par défaut. Vous la désactivez via :<br><br>Paramètres → Sécurité de la pointeuse → Liste d’évacuation sur Clock Point.<br><br>Après la connexion sur un Clock Point, les exécutants voient ensuite la tuile Liste d’évacuation.<br><br>Avant de pouvoir ouvrir la liste, ils doivent confirmer qu’ils le font de façon exceptionnelle.<br><br>Chaque consultation est enregistrée avec le prénom, le nom, la date et l’heure.<br><br>Une consultation d’aujourd’hui apparaît automatiquement dans Attention. L’historique complet, y compris les consultations des jours précédents, se trouve dans Alarmes."
+                    "text": "Avec la liste d’évacuation, vous pouvez en cas d’urgence voir qui est éventuellement présent dans votre organisation.<br><br>Cette fonction est activée par défaut. Vous la désactivez via :<br><br>Paramètres → Pointeuse et planning → Sécurité de la pointeuse → Liste d’évacuation sur Clock Point.<br><br>Après la connexion sur un Clock Point, les exécutants voient ensuite la tuile Liste d’évacuation.<br><br>Avant de pouvoir ouvrir la liste, ils doivent confirmer qu’ils le font de façon exceptionnelle.<br><br>Chaque consultation est enregistrée avec le prénom, le nom, la date et l’heure.<br><br>Une consultation d’aujourd’hui apparaît automatiquement dans Attention. L’historique complet, y compris les consultations des jours précédents, se trouve dans Alarmes."
                 }
             ]
         },
@@ -2996,7 +3019,7 @@
                 },
                 {
                     "label": "Foto’s zien in de organisatie",
-                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Je organisatie › Medewerkers zien camerabeelden</em>."
+                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Organisatie & medewerkers › Medewerkers zien camerabeelden</em>."
                 },
                 {
                     "label": "Gezondheid van een toestel",

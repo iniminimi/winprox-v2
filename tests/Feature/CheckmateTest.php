@@ -996,7 +996,7 @@ it('verbergt werkmenu en configuratie-overzicht op instellingen voor checkmate',
     $this->actingAs($admin)
         ->get('/settings')
         ->assertOk()
-        ->assertSee(__('settings.org.title'), false)
+        ->assertSee(__('settings.sections.organisation.title'))
         ->assertDontSee('settings-config-overview', false)
         ->assertDontSee('loadConfigOverview', false)
         ->assertDontSee('saveWorkMenuSettings', false)

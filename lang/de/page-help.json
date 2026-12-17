@@ -365,7 +365,7 @@
                 },
                 {
                     "label": "Standort-Übersetzungen",
-                    "text": "Schalten Sie Übersetzungen an unter Einstellungen → Ihre Organisation, wenn der Name auch in anderen Sprachen stehen soll. Standard ist aus.<br><br>WinProx übersetzt Standortnamen dann automatisch in die verfügbaren Sprachen.<br><br>Stimmt eine Übersetzung nicht oder fehlt sie? Dann können Sie den Namen selbst im Bearbeitungsformular anpassen.<br><br>Sie können den Namen je Sprache festlegen: Niederländisch, Englisch, Französisch, Deutsch, Spanisch und Italienisch.<br><br>Wählen Sie die Sprache, tragen Sie den richtigen Namen ein und speichern Sie. Ihre angepasste Übersetzung wird dann der feste Name für diese Sprache."
+                    "text": "Schalten Sie Übersetzungen an unter Einstellungen → Organisation & Mitarbeitende, wenn der Name auch in anderen Sprachen stehen soll. Standard ist aus.<br><br>WinProx übersetzt Standortnamen dann automatisch in die verfügbaren Sprachen.<br><br>Stimmt eine Übersetzung nicht oder fehlt sie? Dann können Sie den Namen selbst im Bearbeitungsformular anpassen.<br><br>Sie können den Namen je Sprache festlegen: Niederländisch, Englisch, Französisch, Deutsch, Spanisch und Italienisch.<br><br>Wählen Sie die Sprache, tragen Sie den richtigen Namen ein und speichern Sie. Ihre angepasste Übersetzung wird dann der feste Name für diese Sprache."
                 }
             ]
         },
@@ -378,7 +378,7 @@
                 },
                 {
                     "label": "Der Name in anderen Sprachen",
-                    "text": "Schalten Sie Übersetzungen an unter Einstellungen → Ihre Organisation, wenn der Name auch in anderen Sprachen stehen soll. Standard ist aus.<br><br>WinProx übersetzt den Kategorienamen dann automatisch in die verfügbaren Sprachen.<br><br>Stimmt eine Übersetzung nicht oder fehlt sie? Dann können Sie sie selbst im Kategorieformular anpassen. Wählen Sie die Sprache, tragen Sie den richtigen Namen ein und speichern Sie. Ihre angepasste Übersetzung wird dann der feste Name für diese Sprache."
+                    "text": "Schalten Sie Übersetzungen an unter Einstellungen → Organisation & Mitarbeitende, wenn der Name auch in anderen Sprachen stehen soll. Standard ist aus.<br><br>WinProx übersetzt den Kategorienamen dann automatisch in die verfügbaren Sprachen.<br><br>Stimmt eine Übersetzung nicht oder fehlt sie? Dann können Sie sie selbst im Kategorieformular anpassen. Wählen Sie die Sprache, tragen Sie den richtigen Namen ein und speichern Sie. Ihre angepasste Übersetzung wird dann der feste Name für diese Sprache."
                 },
                 {
                     "label": "Was passiert auf der QR-Seite?",
@@ -643,7 +643,7 @@
                 },
                 {
                     "label": "Teamname in anderen Sprachen",
-                    "text": "Schalten Sie Übersetzungen an unter Einstellungen → Ihre Organisation, wenn der Name auch in anderen Sprachen stehen soll. Standard ist aus.<br><br>WinProx übersetzt den Teamnamen dann automatisch in die verfügbaren Sprachen: Niederländisch, Englisch, Französisch, Deutsch, Spanisch und Italienisch.<br><br>Stimmt eine Übersetzung nicht oder fehlt sie? Dann können Sie sie selbst anpassen:<br>1. Öffnen Sie das Teamformular.<br>2. Wählen Sie die Sprache.<br>3. Tragen Sie den gewünschten Namen ein.<br>4. Speichern Sie.<br><br>Ihre angepasste Übersetzung wird danach der feste Name für diese Sprache."
+                    "text": "Schalten Sie Übersetzungen an unter Einstellungen → Organisation & Mitarbeitende, wenn der Name auch in anderen Sprachen stehen soll. Standard ist aus.<br><br>WinProx übersetzt den Teamnamen dann automatisch in die verfügbaren Sprachen: Niederländisch, Englisch, Französisch, Deutsch, Spanisch und Italienisch.<br><br>Stimmt eine Übersetzung nicht oder fehlt sie? Dann können Sie sie selbst anpassen:<br>1. Öffnen Sie das Teamformular.<br>2. Wählen Sie die Sprache.<br>3. Tragen Sie den gewünschten Namen ein.<br>4. Speichern Sie.<br><br>Ihre angepasste Übersetzung wird danach der feste Name für diese Sprache."
                 },
                 {
                     "label": "Ausführende",
@@ -801,7 +801,7 @@
                 },
                 {
                     "label": "Fotoalbum ein- oder ausschalten",
-                    "text": "Das Fotoalbum steht der gesamten Organisation zur Verfügung.<br><br>Der Administrator kann die Funktion unter Einstellungen → Ihre Organisation einschalten.<br><br>Ist das Fotoalbum aus? Dann ist die Funktion nirgends sichtbar:<br>• Nicht auf der QR-Seite einer Unit.<br>• Nicht im Menü von WinProx."
+                    "text": "Das Fotoalbum steht der gesamten Organisation zur Verfügung.<br><br>Der Administrator kann die Funktion unter Einstellungen → Arbeit & Kommunikation einschalten.<br><br>Ist das Fotoalbum aus? Dann ist die Funktion nirgends sichtbar:<br>• Nicht auf der QR-Seite einer Unit.<br>• Nicht im Menü von WinProx."
                 },
                 {
                     "label": "Fotos machen",
@@ -838,7 +838,7 @@
             "actions": [
                 {
                     "label": "Was finden Sie auf diesem Bildschirm?",
-                    "text": "Hier richten Sie WinProx nach der Arbeitsweise und den Wünschen Ihrer Organisation ein.<br><br>Sie verwalten dort unter anderem die Organisationsdaten, die verfügbaren Funktionen, die Sicherheit der Stempeluhr und das Aussehen von WinProx.<br><br>Nicht jeder sieht dieselben Einstellungen:<br>• Administratoren können die Einstellungen der gesamten Organisation anpassen.<br>• Mitarbeitende können ihre eigenen E-Mail-Benachrichtigungen und ihren persönlichen WinProx-Stil einstellen.<br>• Time-Nutzer erhalten zusätzliche Einstellungen für die Stempeluhr, den Dienstplan und die Anwesenheitsmeldung an die LSS (CIAO)."
+                    "text": "Hier richten Sie WinProx so ein, wie Ihre Organisation arbeitet.<br><br>Die Einstellungen sind in sechs Rubriken gegliedert. Klicken Sie auf eine Rubrik, um sie zu öffnen:<br>• Organisation & Mitarbeitende: Daten und Logo, Rechte der Mitarbeitenden, Anmeldung und Übersetzungen.<br>• Stempeluhr & Dienstplan: Einstempeln, Stempeluhr-Sicherheit, GPS und Dienstplan.<br>• Arbeit & Kommunikation: das Arbeitsmenü, Kunden vor Ort, Nachrichten und das Fotoalbum.<br>• Gestaltung & QR: Hintergründe, Portal-Farben und der QR-Druckbogen.<br>• Integrationen & Daten: CIAO, der Export Ihrer Daten und API & Webhooks.<br>• Mein Konto & Präferenzen: Ihr WinProx-Stil, Ihre Passkeys und Ihre E-Mail-Benachrichtigungen.<br><br>Nicht alle sehen dieselben Rubriken. Eine Rubrik ohne Inhalt für Sie erscheint nicht. Mitarbeitende sehen die Organisationsdaten, Gestaltung & QR und Mein Konto & Präferenzen."
                 },
                 {
                     "label": "Konfigurationsübersicht",
@@ -846,23 +846,18 @@
                     "text": "Oben finden Sie Konfigurationsübersicht. Sie ist standardmäßig eingeklappt.<br><br>Steht daneben eine Zahl? Dann gibt es noch Aktionspunkte, die Aufmerksamkeit brauchen.<br><br>Klappen Sie die Übersicht auf, um zu sehen, wie weit Ihre Organisation mit der Einrichtung ist. Sie finden dort auch Zählungen, etwa inaktive Standorte, Units, Teams und Ausführende.<br><br>Bei den wichtigsten Aktionspunkten können Sie direkt auf Beheben klicken.<br><br>Möchten Sie alles sehen? Wählen Sie Vollständige Übersicht öffnen. Sie kommen auf eine eigene Seite mit allen Punkten, die noch Aufmerksamkeit brauchen."
                 },
                 {
-                    "label": "Ihre Organisation",
-                    "text": "Hier finden Sie die Einstellungen und Daten Ihrer Organisation."
-                },
-                {
-                    "label": "Übersetzungen",
-                    "nested": true,
-                    "text": "Nur ein Administrator kann das einschalten. Die Einstellung gilt sofort und ist standardmäßig aus.<br><br>• Aus: Namen und Texte bleiben in der Sprache, in der Sie sie schreiben. Es wird nichts zur Übersetzung bereitgestellt.<br>• An: WinProx übersetzt Namen und Texte in die anderen Sprachen. Bestehende Texte kommen dann auch in die Warteschlange."
-                },
-                {
-                    "label": "Anmeldung mit Windows Hello oder Touch ID",
-                    "nested": true,
-                    "text": "Nur ein Administrator kann das ein- oder ausschalten. Die Einstellung gilt sofort und ist standardmäßig aus.<br><br>• Aus: alle melden sich mit E-Mail und Passwort oder mit Microsoft an.<br>• Ein: nach der Anmeldung bietet WinProx an, auf diesem Gerät einen Passkey zu erstellen. Danach melden Sie sich an diesem Computer mit Gesicht, Fingerabdruck oder PIN an. Bei einem gemeinsam genutzten Windows-Konto wählen Sie Nicht auf diesem Gerät. Ihre Passkeys finden Sie unter Meine Passkeys."
+                    "label": "Organisation & Mitarbeitende",
+                    "text": "Hier finden Sie die Daten und das Logo Ihrer Organisation. Ein Administrator legt hier auch fest, was Mitarbeitende dürfen, wie sich alle anmelden und ob WinProx Texte übersetzt.<br><br>Die Schalter gelten sofort. Die Meldung bei Anmeldung in einem Zeitfenster speichern Sie mit der Schaltfläche darunter."
                 },
                 {
                     "label": "Organisationsdaten",
                     "nested": true,
                     "text": "Sie sehen den Namen, die E-Mail-Adresse, die Telefonnummer und die Adresse Ihrer Organisation.<br><br>Als Administrator ändern Sie diese Daten über Organisationsdaten bearbeiten.<br><br>Die Daten werden unter anderem auf gedruckten QR-Codes verwendet."
+                },
+                {
+                    "label": "Organisationslogo",
+                    "nested": true,
+                    "text": "Laden Sie das Logo Ihrer Organisation als PNG- oder JPG-Datei von höchstens 2 MB hoch.<br><br>Das Logo erscheint im WinProx-Portal und auf den QR-Codes.<br><br>Als Mitarbeitender können Sie das Logo nur ansehen. Ändern kann es nur ein Administrator."
                 },
                 {
                     "label": "Standorte verwalten",
@@ -875,9 +870,49 @@
                     "text": "Nur ein Administrator kann dies einschalten. Die Einstellung gilt sofort.<br><br>• Aus: unter Anwesenheit sieht ein Mitarbeitender nur, wer an den Clock Points seiner Standorte anwesend ist.<br>• Ein: er sieht auch die Anwesenheit der anderen Standorte."
                 },
                 {
-                    "label": "Organisationslogo",
+                    "label": "Anmeldung mit Windows Hello oder Touch ID",
                     "nested": true,
-                    "text": "Laden Sie das Logo Ihrer Organisation als PNG- oder JPG-Datei von höchstens 2 MB hoch.<br><br>Das Logo erscheint im WinProx-Portal und auf den QR-Codes.<br><br>Als Mitarbeitender können Sie das Logo nur ansehen. Ändern kann es nur ein Administrator."
+                    "text": "Nur ein Administrator kann das ein- oder ausschalten. Die Einstellung gilt sofort und ist standardmäßig aus.<br><br>• Aus: alle melden sich mit E-Mail und Passwort oder mit Microsoft an.<br>• Ein: nach der Anmeldung bietet WinProx an, auf diesem Gerät einen Passkey zu erstellen. Danach melden Sie sich an diesem Computer mit Gesicht, Fingerabdruck oder PIN an. Bei einem gemeinsam genutzten Windows-Konto wählen Sie Nicht auf diesem Gerät. Ihre Passkeys finden Sie unter Meine Passkeys."
+                },
+                {
+                    "label": "Übersetzungen",
+                    "nested": true,
+                    "text": "Nur ein Administrator kann das einschalten. Die Einstellung gilt sofort und ist standardmäßig aus.<br><br>• Aus: Namen und Texte bleiben in der Sprache, in der Sie sie schreiben. Es wird nichts zur Übersetzung bereitgestellt.<br>• An: WinProx übersetzt Namen und Texte in die anderen Sprachen. Bestehende Texte kommen dann auch in die Warteschlange."
+                },
+                {
+                    "label": "Stempeluhr & Dienstplan",
+                    "text": "Dieser Teil erscheint nur, wenn Time aktiv ist.<br><br>Hier legen Sie fest, wie Ausführende sich anmelden und wie die Stempeluhr gesichert wird.<br><br>Jede ausführende Person stempelt mit einem eigenen Handy. Ein anderes Gerät wird abgelehnt, bis Sie oder ein Teamleiter dieses neue Gerät zulassen.<br><br>PIN, Anmeldung per Fingerabdruck und die Evakuierungsliste sind standardmäßig an. GPS und die anderen Optionen sind standardmäßig aus.<br><br>Die Einstellungen sind gruppiert: Einstempeln & Ausführer, Stempeluhr-Sicherheit, Arbeiten vor Ort (GPS) und Dienstplan. Der Dienstplan hat eine eigene Schaltfläche Speichern."
+                },
+                {
+                    "label": "Einstempeln und Sicherheit",
+                    "nested": true,
+                    "text": "• Einstempeln aus dem Backoffice: Administratoren und Mitarbeitende in einem Stempeluhr-Team können sich über die Seitenleiste selbst einstempeln. Sie melden sich dafür mit E-Mail-Adresse und Passwort an.<br>• Externe Mitarbeiter erlauben: damit können Sie bei einer Person angeben, dass es sich um eine externe Person handelt. Sie können dabei auch den Firmennamen eintragen.<br>• 4-stellige PIN bei der Clock-Point-Anmeldung verlangen: Ausführende müssen sich an einem Clock Point mit einer persönlichen PIN anmelden, statt nur ihr Symbol zu wählen. Das Symbol gilt weiter für den QR-Code einer Unit.<br>• Anmeldung per Fingerabdruck oder Gesicht (Passkey): Ausführende können sich mit der Sicherung ihres Handys anmelden, zum Beispiel per Fingerabdruck oder Gesichtserkennung. Die Anmeldung mit PIN oder Symbol bleibt möglich.<br>• Evakuierungsliste am Clock Point: nach der Anmeldung erhalten Ausführende Zugang zur Evakuierungsliste. Bevor sie sie öffnen, müssen sie bestätigen, dass es eine außergewöhnliche Einsicht ist. Jede Einsicht wird festgehalten."
+                },
+                {
+                    "label": "Arbeiten vor Ort (GPS)",
+                    "nested": true,
+                    "text": "Arbeitet Ihre Organisation bei Kunden an verschiedenen Standorten? Dann können Sie hier die GPS-Kontrolle einstellen.<br><br>Diese Einstellungen sind nicht nötig, wenn alle an einer festen Stempeluhr im selben Gebäude einstempeln.<br><br>• GPS beim Ein- und Ausstempeln anfragen: beim Einstempeln muss das Handy einen Standort übermitteln. Gelingt das nicht, kann die Person nicht einstempeln. Ausstempeln bleibt möglich.<br>• GPS-Arbeitsbesuche (Arbeit an Standort- oder Unit-Pin starten/beenden): Ausführende können ihren Arbeitsbesuch bei einem Kunden starten und beenden. Das Handy muss dafür innerhalb der eingestellten Entfernung zur Arbeitsadresse sein.<br>• Radius (Meter): wie nah die Person an der Arbeitsadresse sein muss. Die Standardeinstellung ist 50 Meter.<br><br>Klicken Sie auf Stempeluhr-Sicherheit speichern, um Ihre Änderungen zu sichern.<br><br>Das Feld Radius erscheint erst, wenn GPS-Arbeitsbesuche aktiv sind."
+                },
+                {
+                    "label": "Dienstplan",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Diese Gruppe steht unten in Stempeluhr & Dienstplan.<br><br>Schalten Sie Dienstplan verwenden aus, wenn Ihre Organisation nicht in WinProx plant.<br><br>Diese Einträge verschwinden dann aus dem Menü:<br>• Dienstplan.<br>• Schichttypen.<br>• Feiertage.<br>• Mindestbesetzung.<br>• Anträge.<br><br>Gut zu wissen: die anderen Funktionen arbeiten weiter. Anmelden per QR, Aufgaben und die Stempeluhr bleiben verfügbar. Bereits angelegte Dienste werden nicht gelöscht. Sie bleiben gespeichert.<br><br>Klicken Sie auf Speichern, um Ihre Wahl zu bestätigen.<br><br>Im selben Feld steht <strong>Erinnerung bei vergessenem Ein- oder Ausstempeln</strong>, standardmäßig aktiv. Ausführende mit Push-Benachrichtigungen erhalten dann eine Erinnerung, wenn sie nach Beginn einer veröffentlichten Schicht nicht eingestempelt oder nach dem Ende nicht ausgestempelt sind. Mit <strong>Spielraum in Minuten</strong> wählen Sie, nach wie vielen Minuten (Standard 5). Nicht bei Urlaub oder Krankheit. Jede ausführende Person kann es im Portal ausschalten.<br><br>• Team-Dienstplan für Ausführer sichtbar: diese Einstellung erscheint nur, wenn der Dienstplan aktiv ist. Ausführende können dann auf dem Handy den Dienstplan der Kollegen an ihren Standorten sehen."
+                },
+                {
+                    "label": "Arbeit & Kommunikation",
+                    "text": "Nur ein Administrator sieht diese Rubrik. Hier wählen Sie, welche Funktionen Ihre Organisation nutzt: das Arbeitsmenü, Kunden vor Ort, Nachrichten und das Fotoalbum."
+                },
+                {
+                    "label": "Arbeitsmenü-Einstellungen",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Nur Administratoren legen fest, welche Teile unter Arbeit im Menü erscheinen.<br><br>So bleibt das Menü übersichtlich und zeigt nur die Funktionen, die Ihre Organisation nutzt.<br><br>Schalten Sie die gewünschten Teile ein oder aus und klicken Sie danach auf Bestätigen.<br><br>Das sind die verfügbaren Einstellungen:<br>• Meldungen & Aufgaben: das ist der Hauptschalter für Meldungen und Aufgaben. Schalten Sie ihn aus, verschwinden Meldungen und Aufgaben aus dem Menü, vom Startbildschirm und aus dem Portal der Ausführenden. Die anderen Schalter darunter sind dann nicht mehr verfügbar.<br>• Inspektionsrunden: damit schalten Sie die Liste und die Planung der Inspektionsrunden ein oder aus. Unit Checks bleiben getrennt verfügbar.<br>• Checklisten: damit legen Sie fest, ob Sie die Checklistenvorlagen in der Verwaltung nutzen. Unit Checks bleiben getrennt verfügbar.<br>• Unit Checks: damit verwalten Sie die Ergebnisse der Unit Checks und die Kontrollen über den QR-Code. Schalten Sie diese Funktion aus, stoppen auch die Unit Checks über QR-Codes bei Units, bei denen sie zuvor eingeschaltet war.<br>• Kalender: damit schalten Sie den Kalender für Aufgaben, Meldungen und Reservierungen ein.<br>• Reservierungen: damit schalten Sie die Verwaltung von Reservierungen in WinProx ein oder aus. Reservierungen, die auf bestehenden Units schon verfügbar waren, funktionieren weiter über den QR-Code. Neue Reservierungen auf einer Unit aktivieren geht nicht, solange diese Einstellung aus ist.<br>• Unit-Messungen: damit verwalten Sie die Messfelder und die Historie der Messungen. Messungen über QR-Codes funktionieren weiter auf Units, wo sie schon eingeschaltet waren. Neue Messungen aktivieren geht nicht, solange diese Einstellung aus ist."
+                },
+                {
+                    "label": "Kunden vor Ort",
+                    "nested": true,
+                    "text": "Nur Administratoren können diese Funktion einstellen.<br><br>Arbeitet Ihre Organisation bei Kunden vor Ort, zum Beispiel mit Reinigungs- oder Bauteams? Schalten Sie dann Arbeitet mit Kunden vor Ort ein.<br><br>Für Organisationen, die nur an eigenen Standorten arbeiten, etwa eine Kita oder ein Büro, lassen Sie diese Einstellung aus.<br><br>• Ein: Kunden erscheint im Menü. Sie können Ihre Standorte danach Kunden zuordnen.<br>• Aus: der Eintrag verschwindet aus dem Menü. Bereits angelegte Kundendaten bleiben erhalten.<br><br>Klicken Sie auf Speichern, um Ihre Wahl zu sichern."
                 },
                 {
                     "label": "Fotoalbum",
@@ -886,42 +921,8 @@
                     "text": "Nur ein Administrator kann das Fotoalbum ein- oder ausschalten. Die Einstellung gilt sofort.<br><br>• Ein: Ausführende können über den QR-Code einer Unit Fotos machen. Im Fotoalbum können Sie diese Fotos danach an eine E-Mail-Adresse senden. Die Dateien werden nach einer Woche automatisch gelöscht.<br>• Aus: die Fotofunktion ist nicht verfügbar."
                 },
                 {
-                    "label": "E-Mail-Benachrichtigungen",
-                    "nested": true,
-                    "requires_facility": true,
-                    "text": "Das ist eine persönliche Einstellung. Jede Person entscheidet selbst, ob sie E-Mails erhalten möchte.<br><br>Schalten Sie E-Mail bei jeder neuen Meldung erhalten ein, wenn Sie bei jeder neuen Meldung über einen QR-Code auch eine E-Mail möchten.<br><br>Die Einstellung gilt sofort.<br><br>Auch Mitarbeitende können diese Vorgabe selbst ändern."
-                },
-                {
-                    "label": "Arbeitsmenü-Einstellungen",
-                    "requires_facility": true,
-                    "text": "Nur Administratoren legen fest, welche Teile unter Arbeit im Menü erscheinen.<br><br>So bleibt das Menü übersichtlich und zeigt nur die Funktionen, die Ihre Organisation nutzt.<br><br>Schalten Sie die gewünschten Teile ein oder aus und klicken Sie danach auf Bestätigen.<br><br>Das sind die verfügbaren Einstellungen:<br>• Meldungen & Aufgaben: das ist der Hauptschalter für Meldungen und Aufgaben. Schalten Sie ihn aus, verschwinden Meldungen und Aufgaben aus dem Menü, vom Startbildschirm und aus dem Portal der Ausführenden. Die anderen Schalter darunter sind dann nicht mehr verfügbar.<br>• Inspektionsrunden: damit schalten Sie die Liste und die Planung der Inspektionsrunden ein oder aus. Unit Checks bleiben getrennt verfügbar.<br>• Checklisten: damit legen Sie fest, ob Sie die Checklistenvorlagen in der Verwaltung nutzen. Unit Checks bleiben getrennt verfügbar.<br>• Unit Checks: damit verwalten Sie die Ergebnisse der Unit Checks und die Kontrollen über den QR-Code. Schalten Sie diese Funktion aus, stoppen auch die Unit Checks über QR-Codes bei Units, bei denen sie zuvor eingeschaltet war.<br>• Kalender: damit schalten Sie den Kalender für Aufgaben, Meldungen und Reservierungen ein.<br>• Reservierungen: damit schalten Sie die Verwaltung von Reservierungen in WinProx ein oder aus. Reservierungen, die auf bestehenden Units schon verfügbar waren, funktionieren weiter über den QR-Code. Neue Reservierungen auf einer Unit aktivieren geht nicht, solange diese Einstellung aus ist.<br>• Unit-Messungen: damit verwalten Sie die Messfelder und die Historie der Messungen. Messungen über QR-Codes funktionieren weiter auf Units, wo sie schon eingeschaltet waren. Neue Messungen aktivieren geht nicht, solange diese Einstellung aus ist."
-                },
-                {
-                    "label": "Kunden vor Ort",
-                    "text": "Nur Administratoren können diese Funktion einstellen.<br><br>Arbeitet Ihre Organisation bei Kunden vor Ort, zum Beispiel mit Reinigungs- oder Bauteams? Schalten Sie dann Arbeitet mit Kunden vor Ort ein.<br><br>Für Organisationen, die nur an eigenen Standorten arbeiten, etwa eine Kita oder ein Büro, lassen Sie diese Einstellung aus.<br><br>• Ein: Kunden erscheint im Menü. Sie können Ihre Standorte danach Kunden zuordnen.<br>• Aus: der Eintrag verschwindet aus dem Menü. Bereits angelegte Kundendaten bleiben erhalten.<br><br>Klicken Sie auf Speichern, um Ihre Wahl zu sichern."
-                },
-                {
-                    "label": "Stempeluhr-Sicherheit",
-                    "text": "Dieser Teil erscheint nur, wenn Time aktiv ist.<br><br>Hier legen Sie fest, wie Ausführende sich anmelden und wie die Stempeluhr gesichert wird.<br><br>Jede ausführende Person stempelt mit einem eigenen Handy. Ein anderes Gerät wird abgelehnt, bis Sie oder ein Teamleiter dieses neue Gerät zulassen.<br><br>PIN, Anmeldung per Fingerabdruck und die Evakuierungsliste sind standardmäßig an. GPS und die anderen Optionen sind standardmäßig aus."
-                },
-                {
-                    "label": "Allgemeine Einstellungen",
-                    "nested": true,
-                    "text": "• Einstempeln aus dem Backoffice: Administratoren und Mitarbeitende in einem Stempeluhr-Team können sich über die Seitenleiste selbst einstempeln. Sie melden sich dafür mit E-Mail-Adresse und Passwort an.<br>• Externe Mitarbeiter erlauben: damit können Sie bei einer Person angeben, dass es sich um eine externe Person handelt. Sie können dabei auch den Firmennamen eintragen.<br>• Team-Dienstplan für Ausführer sichtbar: diese Einstellung erscheint nur, wenn der Dienstplan aktiv ist. Ausführende können dann auf dem Handy den Dienstplan der Kollegen an ihren Standorten sehen.<br>• 4-stellige PIN bei der Clock-Point-Anmeldung verlangen: Ausführende müssen sich an einem Clock Point mit einer persönlichen PIN anmelden, statt nur ihr Symbol zu wählen. Das Symbol gilt weiter für den QR-Code einer Unit.<br>• Anmeldung per Fingerabdruck oder Gesicht (Passkey): Ausführende können sich mit der Sicherung ihres Handys anmelden, zum Beispiel per Fingerabdruck oder Gesichtserkennung. Die Anmeldung mit PIN oder Symbol bleibt möglich.<br>• Evakuierungsliste am Clock Point: nach der Anmeldung erhalten Ausführende Zugang zur Evakuierungsliste. Bevor sie sie öffnen, müssen sie bestätigen, dass es eine außergewöhnliche Einsicht ist. Jede Einsicht wird festgehalten."
-                },
-                {
-                    "label": "Arbeiten vor Ort (GPS)",
-                    "nested": true,
-                    "text": "Arbeitet Ihre Organisation bei Kunden an verschiedenen Standorten? Dann können Sie hier die GPS-Kontrolle einstellen.<br><br>Diese Einstellungen sind nicht nötig, wenn alle an einer festen Stempeluhr im selben Gebäude einstempeln.<br><br>• GPS beim Ein- und Ausstempeln anfragen: beim Einstempeln muss das Handy einen Standort übermitteln. Gelingt das nicht, kann die Person nicht einstempeln. Ausstempeln bleibt möglich.<br>• GPS-Arbeitsbesuche (Arbeit an Standort- oder Unit-Pin starten/beenden): Ausführende können ihren Arbeitsbesuch bei einem Kunden starten und beenden. Das Handy muss dafür innerhalb der eingestellten Entfernung zur Arbeitsadresse sein.<br>• Radius (Meter): wie nah die Person an der Arbeitsadresse sein muss. Die Standardeinstellung ist 50 Meter.<br><br>Klicken Sie auf Stempeluhr-Sicherheit speichern, um Ihre Änderungen zu sichern."
-                },
-                {
-                    "label": "Dienstplan",
-                    "requires_facility": true,
-                    "text": "Diese Einstellung steht in einem eigenen Bereich unter Stempeluhr-Sicherheit.<br><br>Schalten Sie Dienstplan verwenden aus, wenn Ihre Organisation nicht in WinProx plant.<br><br>Diese Einträge verschwinden dann aus dem Menü:<br>• Dienstplan.<br>• Schichttypen.<br>• Feiertage.<br>• Mindestbesetzung.<br>• Anträge.<br><br>Gut zu wissen: die anderen Funktionen arbeiten weiter. Anmelden per QR, Aufgaben und die Stempeluhr bleiben verfügbar. Bereits angelegte Dienste werden nicht gelöscht. Sie bleiben gespeichert.<br><br>Klicken Sie auf Speichern, um Ihre Wahl zu bestätigen.<br><br>Im selben Feld steht <strong>Erinnerung bei vergessenem Ein- oder Ausstempeln</strong>, standardmäßig aktiv. Ausführende mit Push-Benachrichtigungen erhalten dann eine Erinnerung, wenn sie nach Beginn einer veröffentlichten Schicht nicht eingestempelt oder nach dem Ende nicht ausgestempelt sind. Mit <strong>Spielraum in Minuten</strong> wählen Sie, nach wie vielen Minuten (Standard 5). Nicht bei Urlaub oder Krankheit. Jede ausführende Person kann es im Portal ausschalten."
-                },
-                {
-                    "label": "WinProx-Stil anpassen",
-                    "text": "Hier legen Sie fest, wie WinProx aussieht, wenn Sie im Backoffice arbeiten.<br><br>Ihre Wahl gilt auf allen Geräten, auf denen Sie angemeldet sind, und wird sofort angewendet.<br><br>Sie können aus drei Stilen wählen:<br>• Modern: der Standardstil mit dunkler Menüleiste und Karten mit Glaseffekt.<br>• Standard: eine helle, ruhige Darstellung ohne Hintergrundfoto.<br>• Dunkel: eine vollständig dunkle Darstellung.<br><br>Als Administrator können Sie darunter auch den Hintergrund und die Farben des Portals anpassen."
+                    "label": "Gestaltung & QR",
+                    "text": "Administratoren und Mitarbeitende können dies ändern. Es gilt für die ganze Organisation: Hintergründe, Portal-Farben und der QR-Druckbogen."
                 },
                 {
                     "label": "Hintergrund",
@@ -935,6 +936,7 @@
                 },
                 {
                     "label": "QR-Druckbogen",
+                    "nested": true,
                     "requires_facility": true,
                     "text": "Hier legen Sie fest, wie die QR-Etiketten und Druckbögen Ihrer Organisation aussehen.<br><br>Sie können die Gestaltung anpassen und danach Druckbögen pro Standort herunterladen.<br><br>Klicken Sie auf Speichern, um Text, Logo und Adresse zu sichern. Ein eigener Hintergrund wird sofort gespeichert."
                 },
@@ -963,8 +965,13 @@
                     "text": "Rechts sehen Sie eine Vorschau eines Etiketts mit Ihren gewählten Einstellungen.<br><br>Wenn Sie einen Druckbogen von einem Standort aus öffnen, werden die echten QR-Codes und Etikettennummern dieses Standorts verwendet.<br><br>So sehen Sie vorher, wie Ihre Etiketten aussehen werden."
                 },
                 {
+                    "label": "Integrationen & Daten",
+                    "text": "Nur ein Administrator sieht diese Rubrik. Hier stehen die Anwesenheitsmeldung an das LSS (CIAO) und der Export Ihrer Daten. Wer API & Webhooks nutzen darf, findet hier auch einen Link zu dieser Seite."
+                },
+                {
                     "label": "LSS-Anwesenheit (CIAO)",
-                    "text": "Diesen Teil finden Sie unten in den Einstellungen, direkt über Datenschutz. Er ist standardmäßig eingeklappt.<br><br>CIAO können Sie nicht selbst aktivieren.<br><br>Möchten Sie die Anwesenheitsmeldung an die LSS nutzen? Fordern Sie die Aktivierung über info@winprox.app an.<br><br>WinProx aktiviert die Funktion danach für Ihre Organisation."
+                    "nested": true,
+                    "text": "CIAO finden Sie unter Integrationen & Daten. Solange CIAO nicht eingeschaltet ist, ist der Block ausgegraut.<br><br>CIAO können Sie nicht selbst aktivieren.<br><br>Möchten Sie die Anwesenheitsmeldung an die LSS nutzen? Fordern Sie die Aktivierung über info@winprox.app an.<br><br>WinProx aktiviert die Funktion danach für Ihre Organisation."
                 },
                 {
                     "label": "CIAO einrichten",
@@ -973,7 +980,23 @@
                 },
                 {
                     "label": "Datenschutz & Datenexport",
+                    "nested": true,
                     "text": "Dieser Teil ist nur für Administratoren verfügbar.<br><br>Mit Datenexport herunterladen laden Sie eine Datei mit den Daten Ihrer Organisation und der relevanten Aktivität in WinProx herunter.<br><br>Der Export kann auch sensible Informationen enthalten.<br><br>Bewahren Sie die Datei deshalb an einem sicheren Ort auf und teilen Sie sie nur mit Personen, die auf diese Daten zugreifen dürfen."
+                },
+                {
+                    "label": "Mein Konto & Präferenzen",
+                    "text": "Diese Rubrik sehen alle. Was Sie hier wählen, gilt nur für Ihr eigenes Konto."
+                },
+                {
+                    "label": "WinProx-Stil anpassen",
+                    "nested": true,
+                    "text": "Hier legen Sie fest, wie WinProx aussieht, wenn Sie im Backoffice arbeiten.<br><br>Ihre Wahl gilt auf allen Geräten, auf denen Sie angemeldet sind, und wird sofort angewendet.<br><br>Sie können aus drei Stilen wählen:<br>• Modern: der Standardstil mit dunkler Menüleiste und Karten mit Glaseffekt.<br>• Standard: eine helle, ruhige Darstellung ohne Hintergrundfoto.<br>• Dunkel: eine vollständig dunkle Darstellung."
+                },
+                {
+                    "label": "E-Mail-Benachrichtigungen",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Das ist eine persönliche Einstellung. Jede Person entscheidet selbst, ob sie E-Mails erhalten möchte.<br><br>Schalten Sie E-Mail bei jeder neuen Meldung erhalten ein, wenn Sie bei jeder neuen Meldung über einen QR-Code auch eine E-Mail möchten.<br><br>Die Einstellung gilt sofort.<br><br>Auch Mitarbeitende können diese Vorgabe selbst ändern."
                 }
             ]
         },
@@ -1651,7 +1674,7 @@
                 },
                 {
                     "label": "Anwesenheit anderer Standorte",
-                    "text": "Ob ein Mitarbeitender auch die Anwesenheit anderer Standorte sieht, ist eine Einstellung. Sie steht unter Einstellungen → Ihre Organisation. Nur ein Administrator kann sie einschalten. Sie gilt sofort.<br><br>• Aus: ein Mitarbeitender sieht nur, wer an den Clock Points seiner Standorte anwesend ist.<br>• Ein: er sieht auch die Anwesenheit der anderen Standorte."
+                    "text": "Ob ein Mitarbeitender auch die Anwesenheit anderer Standorte sieht, ist eine Einstellung. Sie steht unter Einstellungen → Organisation & Mitarbeitende. Nur ein Administrator kann sie einschalten. Sie gilt sofort.<br><br>• Aus: ein Mitarbeitender sieht nur, wer an den Clock Points seiner Standorte anwesend ist.<br>• Ein: er sieht auch die Anwesenheit der anderen Standorte."
                 },
                 {
                     "label": "Die Stunden einer Person ansehen",
@@ -1672,7 +1695,7 @@
                 },
                 {
                     "label": "Evakuierungsliste",
-                    "text": "Mit der Evakuierungsliste können Sie im Notfall nachsehen, wer möglicherweise in Ihrer Organisation anwesend ist.<br><br>Diese Funktion ist standardmäßig an. Sie schalten sie aus über:<br><br>Einstellungen → Stempeluhr-Sicherheit → Evakuierungsliste am Clock Point.<br><br>Nach der Anmeldung an einem Clock Point sehen Mitarbeitende dann die Kachel Evakuierungsliste.<br><br>Bevor sie die Liste öffnen können, müssen sie bestätigen, dass sie das ausnahmsweise tun.<br><br>Jede Einsicht wird mit Vorname, Name, Datum und Uhrzeit festgehalten.<br><br>Eine Einsicht von heute erscheint automatisch bei Aufmerksamkeit. Die vollständige Historie, auch Einsichten früherer Tage, finden Sie bei Alarme."
+                    "text": "Mit der Evakuierungsliste können Sie im Notfall nachsehen, wer möglicherweise in Ihrer Organisation anwesend ist.<br><br>Diese Funktion ist standardmäßig an. Sie schalten sie aus über:<br><br>Einstellungen → Stempeluhr & Dienstplan → Stempeluhr-Sicherheit → Evakuierungsliste am Clock Point.<br><br>Nach der Anmeldung an einem Clock Point sehen Mitarbeitende dann die Kachel Evakuierungsliste.<br><br>Bevor sie die Liste öffnen können, müssen sie bestätigen, dass sie das ausnahmsweise tun.<br><br>Jede Einsicht wird mit Vorname, Name, Datum und Uhrzeit festgehalten.<br><br>Eine Einsicht von heute erscheint automatisch bei Aufmerksamkeit. Die vollständige Historie, auch Einsichten früherer Tage, finden Sie bei Alarme."
                 }
             ]
         },
@@ -2992,7 +3015,7 @@
                 },
                 {
                     "label": "Foto’s zien in de organisatie",
-                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Je organisatie › Medewerkers zien camerabeelden</em>."
+                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Organisatie & medewerkers › Medewerkers zien camerabeelden</em>."
                 },
                 {
                     "label": "Gezondheid van een toestel",

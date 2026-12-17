@@ -105,8 +105,9 @@ it('laat het uurrooster aan wanneer de schakelaar aan staat', function () {
         ->assertSee(__('settings.time_clock.team_roster'), false)
         ->getContent();
 
+    // Uurrooster is een groep binnen de inklapbare rubriek Prikklok & uurrooster.
     expect($settings)->toMatch(
-        '/<button[^>]*class="wp-settings-section-toggle"[^>]*>[\s\S]*?id="settings-roster"[\s\S]*?<\/button>/',
+        '/id="settings-time"[\s\S]*?class="wp-settings-section-toggle[^"]*"[\s\S]*?<h3 id="settings-roster"/',
     );
 });
 

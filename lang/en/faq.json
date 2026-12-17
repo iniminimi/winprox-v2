@@ -162,7 +162,7 @@
             "slug": "worker_biometric",
             "type": "text",
             "title": "Can a worker sign in with fingerprint or face?",
-            "body": "Yes, optionally. After a normal sign-in (icon or PIN), the Clock Point portal offers «Faster sign-in?» once: the worker then enables a passkey on their own phone. From then on the Sign in with biometrics button sits on top; icon or PIN always remains as a fallback. The fingerprint or face never leaves the device — WinProx only stores a public key, no biometric data. Clocking still requires a fresh QR scan. Admins can disable the option per organisation (Settings → Punch clock security) and remove passkeys per worker via People → Teams → Edit. Devices without biometrics simply use icon or PIN.",
+            "body": "Yes, optionally. After a normal sign-in (icon or PIN), the Clock Point portal offers «Faster sign-in?» once: the worker then enables a passkey on their own phone. From then on the Sign in with biometrics button sits on top; icon or PIN always remains as a fallback. The fingerprint or face never leaves the device — WinProx only stores a public key, no biometric data. Clocking still requires a fresh QR scan. Admins can disable the option per organisation (Settings → Punch clock & roster → Punch clock security) and remove passkeys per worker via People → Teams → Edit. Devices without biometrics simply use icon or PIN.",
             "summary": "Optional passkey (fingerprint, face or device code) on the worker’s own phone after a normal sign-in; icon/PIN remains as fallback and the QR scan is still required for punching. No biometric data stored — only a public key. Can be disabled per organisation in Settings and revoked per worker via Edit."
         },
         "checkmate": {

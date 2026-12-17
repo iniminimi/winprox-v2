@@ -1,8 +1,39 @@
 {
     "title": "Impostazioni",
     "subtitle": "Dati aziendali, privacy e preferenze personali.",
+    "sections": {
+        "organisation": {
+            "title": "Organizzazione e dipendenti",
+            "lead": "Dati e logo, permessi dei dipendenti, accesso e traduzioni."
+        },
+        "time": {
+            "title": "Marcatura e turni",
+            "lead": "Come gli esecutori timbrano e cosa controlla la marcatura."
+        },
+        "work": {
+            "title": "Lavoro e comunicazione",
+            "lead": "Quali funzioni usa l’organizzazione per il lavoro e la comunicazione."
+        },
+        "branding": {
+            "title": "Aspetto e QR",
+            "lead": "L’aspetto del portale, della gestione e delle stampe."
+        },
+        "integrations": {
+            "title": "Integrazioni e dati",
+            "lead": "Collegamenti con altri sistemi ed esportazione dei dati."
+        },
+        "account": {
+            "title": "Il mio account e preferenze",
+            "lead": "Impostazioni personali, solo per questo account."
+        }
+    },
+    "groups": {
+        "employee_rights": "Cosa possono fare i dipendenti",
+        "security": "Sicurezza e accesso",
+        "clock_workers": "Marcatura ed esecutori",
+        "api_open": "Apri API e webhooks"
+    },
     "org": {
-        "title": "La Sua organizzazione",
         "readonly_hint": "Solo l'amministratore può modificare i dati aziendali.",
         "edit": "Modifica dati organizzazione",
         "modal_title": "Dati organizzazione",
@@ -325,7 +356,6 @@
         "saved": "Impostazione clienti sul posto salvata."
     },
     "security": {
-        "title": "Accesso",
         "alert_hours": "Avviso se qualcuno entra in una fascia oraria",
         "alert_hours_hint": "Per esempio dalle 22:00 alle 06:00. L'accesso non viene bloccato. Solo gli amministratori vedono l'avviso nella schermata iniziale.",
         "alert_start": "Dalle",

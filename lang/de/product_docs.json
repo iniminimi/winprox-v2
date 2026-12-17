@@ -114,7 +114,7 @@
                     "Nach zwei Fehlversuchen ist dieser Ausführende eine Minute gesperrt.",
                     "Ein Clock Point ist immer mit einer Unit seines Standorts verknüpft. Wer dort eingestempelt ist, macht dann auch Fotos für das Fotoalbum dieser Unit.",
                     "Ein Stempeldisplay kann auch in einem Raum ohne Clock Point hängen. Es zeigt dann den Melde-QR dieses Raums. Zeiten, Ton und Ruhebildschirm stellen Sie ein, sobald das Display gekoppelt ist.",
-                    "PIN, Anmeldung per Fingerabdruck und die Evakuierungsliste sind standardmäßig aktiv. Sie schalten sie unter Einstellungen bei Stempeluhr-Sicherheit aus.",
+                    "PIN, Anmeldung per Fingerabdruck und die Evakuierungsliste sind standardmäßig aktiv. Sie schalten sie unter Einstellungen bei Stempeluhr & Dienstplan aus.",
                     "Den Anmeldelink eines Clock Points teilen Sie auch über WhatsApp."
                 ]
             },
@@ -237,7 +237,7 @@
                     "Eingestempelte Ausführende an diesem Standort machen über den QR-Code der Einheit bis zu 24 Fotos pro Tag von dieser Einheit. Ein Besucher nicht. Standort und Name stehen dabei.",
                     "Hängt ein Clock Point im Raum, nimmt die Person Fotos für das Album des Raums auf, solange sie dort eingestempelt ist. Der Anmeldelink allein reicht nicht. Das ist standardmäßig eingeschaltet und lässt sich pro Clock Point ausschalten.",
                     "Das Backoffice wählt Fotos aus und sendet sie an eine E-Mail-Adresse, bis zu 8 Fotos in der E-Mail selbst. Adressen werden pro Einheit gespeichert. Im Foto selbst stehen unten Datum, Uhrzeit, Ausführender, Einheit und Organisationsname. Oder das Backoffice lädt die gewählten Fotos als eine ZIP-Datei herunter.",
-                    "Fotos werden privat gespeichert und nach 7 Tagen gelöscht. Ein- oder ausgeschaltet für die ganze Organisation, unter Einstellungen → Ihre Organisation."
+                    "Fotos werden privat gespeichert und nach 7 Tagen gelöscht. Ein- oder ausgeschaltet für die ganze Organisation, unter Einstellungen → Arbeit & Kommunikation."
                 ],
                 "key": "photo_album"
             },
@@ -369,7 +369,7 @@
                 "items": [
                     "Verwaltung und Website: Niederländisch, Englisch, Französisch, Deutsch, Spanisch und Italienisch.",
                     "Das Portal (Clock Point und QR) nutzt diese sechs Sprachen plus Portugiesisch, Rumänisch und Polnisch. Später können dort weitere Sprachen hinzukommen, ohne Verwaltung oder Website zu erweitern.",
-                    "Meldungen, Aufgaben, Mitteilungen und Dokumente werden in diese sechs Sprachen übersetzt, wenn Sie unter Einstellungen, Ihre Organisation, Übersetzungen an einschalten. Standard ist aus, dann bleibt der Text in der Sprache, in der Sie ihn geschrieben haben. Portugiesisch, Rumänisch und Polnisch sind die Bildschirmsprache und die Hilfe des Portals; der Text der Organisation bleibt dann in der Sprache, in der er geschrieben wurde.",
+                    "Meldungen, Aufgaben, Mitteilungen und Dokumente werden in diese sechs Sprachen übersetzt, wenn Sie unter Einstellungen, Organisation & Mitarbeitende, Übersetzungen an einschalten. Standard ist aus, dann bleibt der Text in der Sprache, in der Sie ihn geschrieben haben. Portugiesisch, Rumänisch und Polnisch sind die Bildschirmsprache und die Hilfe des Portals; der Text der Organisation bleibt dann in der Sprache, in der er geschrieben wurde.",
                     "Die Übersetzung nutzt lokale KI. Dafür gehen die Texte nicht in eine externe KI-Cloud.",
                     "Übersetzungen werden in der Regel täglich verarbeitet, ohne feste Durchlaufzeit. Die Verwaltung kann sie selbst korrigieren."
                 ]
@@ -384,7 +384,7 @@
                     "Teamleiter: Ausführende verwalten, ihr Symbol freigeben und über Clock Point Fotos aufnehmen.",
                     "Verwaltung und Mitarbeitende melden sich mit E-Mail und einem langen Passwort an, das nicht in bekannten Lecks vorkommt, oder mit Microsoft. Schaltet ein Administrator die Anmeldung mit Windows Hello oder Touch ID ein, kann man sich am eigenen Computer auch mit einem Passkey anmelden. Die E-Mail-Adresse muss zu einem bestehenden WinProx-Konto gehören.",
                     "Ausführende nutzen Clock Point mit Namen und Symbol. Andere Software verbindet sich mit API-Schlüsseln, nicht mit der gewöhnlichen Anmeldung.",
-                    "Unter Einstellungen → Ihre Organisation legt ein Administrator fest, was Mitarbeitende zusätzlich dürfen: Standorte verwalten, die Anwesenheit an anderen Standorten sehen, Sense-Messwerte sehen, Displays koppeln und einstellen sowie Kamerabilder ansehen. Immer nur für ihre eigenen Standorte."
+                    "Unter Einstellungen → Organisation & Mitarbeitende legt ein Administrator fest, was Mitarbeitende zusätzlich dürfen: Standorte verwalten, die Anwesenheit an anderen Standorten sehen, Sense-Messwerte sehen, Displays koppeln und einstellen sowie Kamerabilder ansehen. Immer nur für ihre eigenen Standorte."
                 ]
             },
             {

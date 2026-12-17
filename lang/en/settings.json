@@ -1,8 +1,39 @@
 {
     "title": "Settings",
     "subtitle": "Company details, privacy and your personal preferences.",
+    "sections": {
+        "organisation": {
+            "title": "Organisation & staff",
+            "lead": "Details and logo, what staff may do, sign-in and translations."
+        },
+        "time": {
+            "title": "Punch clock & roster",
+            "lead": "How workers clock in and what the punch clock checks."
+        },
+        "work": {
+            "title": "Work & communication",
+            "lead": "Which features the organisation uses for work and communication."
+        },
+        "branding": {
+            "title": "Branding & QR",
+            "lead": "How the portal, the back office and printouts look."
+        },
+        "integrations": {
+            "title": "Integrations & data",
+            "lead": "Links with other systems and data export."
+        },
+        "account": {
+            "title": "My account & preferences",
+            "lead": "Personal settings, for this account only."
+        }
+    },
+    "groups": {
+        "employee_rights": "What staff may do",
+        "security": "Security & sign-in",
+        "clock_workers": "Clocking in & workers",
+        "api_open": "Open API & webhooks"
+    },
     "org": {
-        "title": "Your organisation",
         "readonly_hint": "Only the administrator can edit company details.",
         "edit": "Edit organisation details",
         "modal_title": "Organisation details",
@@ -325,7 +356,6 @@
         "saved": "Customers on location setting saved."
     },
     "security": {
-        "title": "Sign-in",
         "alert_hours": "Notice when someone signs in during a time window",
         "alert_hours_hint": "For example from 22:00 to 06:00. Sign-in is not blocked. Only administrators see the notice on the home screen.",
         "alert_start": "From",

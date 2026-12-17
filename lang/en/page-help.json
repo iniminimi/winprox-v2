@@ -365,7 +365,7 @@
                 },
                 {
                     "label": "Location translations",
-                    "text": "Turn Translations on under Settings → Your organisation if you also want the name in other languages. That is off by default.<br><br>WinProx then translates location names automatically into the available languages.<br><br>Is a translation wrong or missing? You can adjust the name yourself in the edit form.<br><br>You can set the name per language: Dutch, English, French, German, Spanish and Italian.<br><br>Select the language, enter the correct name and save. Your adjusted translation then becomes the fixed name for that language."
+                    "text": "Turn Translations on under Settings → Organisation & staff if you also want the name in other languages. That is off by default.<br><br>WinProx then translates location names automatically into the available languages.<br><br>Is a translation wrong or missing? You can adjust the name yourself in the edit form.<br><br>You can set the name per language: Dutch, English, French, German, Spanish and Italian.<br><br>Select the language, enter the correct name and save. Your adjusted translation then becomes the fixed name for that language."
                 }
             ]
         },
@@ -378,7 +378,7 @@
                 },
                 {
                     "label": "The name in other languages",
-                    "text": "Turn Translations on under Settings → Your organisation if you also want the name in other languages. That is off by default.<br><br>WinProx then translates the category name automatically into the available languages.<br><br>Is a translation wrong or missing? You can correct it yourself in the category form. Select the language, enter the right name and save. Your corrected translation then becomes the fixed name for that language."
+                    "text": "Turn Translations on under Settings → Organisation & staff if you also want the name in other languages. That is off by default.<br><br>WinProx then translates the category name automatically into the available languages.<br><br>Is a translation wrong or missing? You can correct it yourself in the category form. Select the language, enter the right name and save. Your corrected translation then becomes the fixed name for that language."
                 },
                 {
                     "label": "What happens on the QR page?",
@@ -643,7 +643,7 @@
                 },
                 {
                     "label": "Team name in other languages",
-                    "text": "Turn Translations on under Settings → Your organisation if you also want the name in other languages. That is off by default.<br><br>WinProx then translates the team name automatically into the available languages: Dutch, English, French, German, Spanish and Italian.<br><br>Is a translation wrong or missing? You can correct it yourself:<br>1. Open the team form.<br>2. Choose the language.<br>3. Enter the name you want.<br>4. Save.<br><br>Your corrected translation then becomes the fixed name for that language."
+                    "text": "Turn Translations on under Settings → Organisation & staff if you also want the name in other languages. That is off by default.<br><br>WinProx then translates the team name automatically into the available languages: Dutch, English, French, German, Spanish and Italian.<br><br>Is a translation wrong or missing? You can correct it yourself:<br>1. Open the team form.<br>2. Choose the language.<br>3. Enter the name you want.<br>4. Save.<br><br>Your corrected translation then becomes the fixed name for that language."
                 },
                 {
                     "label": "Workers",
@@ -801,7 +801,7 @@
                 },
                 {
                     "label": "Turn the photo album on or off",
-                    "text": "The photo album is available for the whole organisation.<br><br>The administrator can switch the feature on under Settings → Your organisation.<br><br>Is the photo album off? Then the feature is not visible anywhere:<br>• Not on a unit’s QR page.<br>• Not in the WinProx menu."
+                    "text": "The photo album is available for the whole organisation.<br><br>The administrator can switch the feature on under Settings → Work & communication.<br><br>Is the photo album off? Then the feature is not visible anywhere:<br>• Not on a unit’s QR page.<br>• Not in the WinProx menu."
                 },
                 {
                     "label": "Taking photos",
@@ -838,7 +838,7 @@
             "actions": [
                 {
                     "label": "What do you find on this screen?",
-                    "text": "Here you set up WinProx to match how your organisation works and what it needs.<br><br>You manage the organisation details, the available features, punch clock security and how WinProx looks.<br><br>Not everyone sees the same settings:<br>• Administrators can change the settings for the whole organisation.<br>• Employees can set their own email notifications and personal WinProx style.<br>• Time users get extra settings for the punch clock, the roster and presence reporting to the NSSO (CIAO)."
+                    "text": "Here you set up WinProx to match how your organisation works.<br><br>The settings are grouped in six sections. Click a section to open it:<br>• Organisation & staff: details and logo, what staff may do, sign-in and translations.<br>• Punch clock & roster: clocking in, punch clock security, GPS and the roster.<br>• Work & communication: the Work menu, customers on location, messages and the photo album.<br>• Branding & QR: backgrounds, portal colours and the QR print sheet.<br>• Integrations & data: CIAO, the export of your data and API & webhooks.<br>• My account & preferences: your WinProx style, your passkeys and your email notifications.<br><br>Not everyone sees the same sections. A section with nothing for you does not appear. A staff member sees the organisation details, Branding & QR and My account & preferences."
                 },
                 {
                     "label": "Configuration overview",
@@ -846,23 +846,18 @@
                     "text": "At the top you find Configuration overview. It is collapsed by default.<br><br>Is there a number next to it? Then there are still action items that need attention.<br><br>Open the overview to see how far your organisation is with the setup. You also find counts, such as inactive locations, units, teams and workers.<br><br>For the main action items you can click Fix straight away.<br><br>Want to see everything? Choose Open full overview. You go to a separate page with every item that still needs attention."
                 },
                 {
-                    "label": "Your organisation",
-                    "text": "Here you find the settings and details that belong to your organisation."
-                },
-                {
-                    "label": "Translations",
-                    "nested": true,
-                    "text": "Only an administrator can turn this on. The setting applies at once and is off by default.<br><br>• Off: names and texts stay in the language you write them in. Nothing is queued for translation.<br>• On: WinProx translates names and texts into the other languages. Existing texts are queued too."
-                },
-                {
-                    "label": "Sign in with Windows Hello or Touch ID",
-                    "nested": true,
-                    "text": "Only an administrator can turn this on or off. The setting applies at once and is off by default.<br><br>• Off: everyone signs in with email and password or with Microsoft.<br>• On: after signing in, WinProx offers to create a passkey on this device. From then on you sign in on that computer with face, fingerprint or PIN. On a shared Windows account, choose Not on this device. Your passkeys are under My passkeys."
+                    "label": "Organisation & staff",
+                    "text": "Here you find the details and logo of your organisation. An administrator also decides here what staff may do, how everyone signs in and whether WinProx translates texts.<br><br>The switches apply immediately. Save the sign-in alert within a time window with the button below it."
                 },
                 {
                     "label": "Organisation details",
                     "nested": true,
                     "text": "You see the name, email address, phone number and address of your organisation.<br><br>As an administrator you change these details with Edit organisation details.<br><br>The details are used on printed QR codes, among other places."
+                },
+                {
+                    "label": "Organisation logo",
+                    "nested": true,
+                    "text": "Upload your organisation logo as a PNG or JPG file of at most 2 MB.<br><br>The logo appears on the WinProx portal and on the QR codes.<br><br>As an employee you can only view the logo. Only an administrator can change it."
                 },
                 {
                     "label": "Manage locations",
@@ -875,9 +870,49 @@
                     "text": "Only an administrator can turn this on. The setting applies immediately.<br><br>• Off: on Presence, a staff member only sees who is present at the Clock Points of her locations.<br>• On: she also sees presence at the other locations."
                 },
                 {
-                    "label": "Organisation logo",
+                    "label": "Sign in with Windows Hello or Touch ID",
                     "nested": true,
-                    "text": "Upload your organisation logo as a PNG or JPG file of at most 2 MB.<br><br>The logo appears on the WinProx portal and on the QR codes.<br><br>As an employee you can only view the logo. Only an administrator can change it."
+                    "text": "Only an administrator can turn this on or off. The setting applies at once and is off by default.<br><br>• Off: everyone signs in with email and password or with Microsoft.<br>• On: after signing in, WinProx offers to create a passkey on this device. From then on you sign in on that computer with face, fingerprint or PIN. On a shared Windows account, choose Not on this device. Your passkeys are under My passkeys."
+                },
+                {
+                    "label": "Translations",
+                    "nested": true,
+                    "text": "Only an administrator can turn this on. The setting applies at once and is off by default.<br><br>• Off: names and texts stay in the language you write them in. Nothing is queued for translation.<br>• On: WinProx translates names and texts into the other languages. Existing texts are queued too."
+                },
+                {
+                    "label": "Punch clock & roster",
+                    "text": "This section appears only when Time is on.<br><br>Here you choose how workers sign in and how the punch clock is secured.<br><br>Each worker clocks in with their own phone. Another device is refused until you or a team leader allows that new device.<br><br>PIN, fingerprint sign-in and the evacuation list are on by default. GPS and the other options are off by default.<br><br>The settings are grouped: Clocking in & workers, Punch clock security, Working on location (GPS) and Roster. The roster has its own Save button."
+                },
+                {
+                    "label": "Clocking in and security",
+                    "nested": true,
+                    "text": "• Clock in from back office: administrators and employees who belong to a punch clock team can clock themselves in from the sidebar. They sign in with their email address and password.<br>• Allow external workers: you can mark a worker as an external person. You can also enter the company name.<br>• Require a 4-digit PIN when signing in at Clock Point: workers must enter a personal PIN when signing in at a Clock Point, instead of only choosing their icon. The icon still applies to the QR code of a unit.<br>• Sign in with fingerprint or face (passkey): workers can sign in with the security of their phone, for example a fingerprint or face recognition. Signing in with a PIN or icon remains possible.<br>• Evacuation list on Clock Point: after signing in, workers can open the evacuation list. Before they open it, they must confirm that the view is exceptional. Each view is recorded."
+                },
+                {
+                    "label": "Working on location (GPS)",
+                    "nested": true,
+                    "text": "Does your organisation work at customers on different sites? Then you can set the GPS check here.<br><br>These settings are not needed when everyone clocks in at a fixed punch clock in the same building.<br><br>• Ask for GPS when clocking in or out: when clocking in, the phone must share a location. If that fails, the worker cannot clock in. Clocking out remains possible.<br>• GPS work visits (start/stop work on a location or unit pin): workers can start and stop their work visit at a customer. The phone must be within the set distance of the work address.<br>• Radius (metres): how close the worker must be to the work address. The default is 50 metres.<br><br>Click Save punch clock security to keep your changes.<br><br>The Radius field only appears when GPS work visits is on."
+                },
+                {
+                    "label": "Roster",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "This group is at the bottom of Punch clock & roster.<br><br>Turn off Use the roster if your organisation does not plan in WinProx.<br><br>These items then disappear from the menu:<br>• Roster.<br>• Shift types.<br>• Public holidays.<br>• Minimum staffing.<br>• Requests.<br><br>Good to know: the other features keep working. Signing in via QR, tasks and the punch clock stay available. Shifts that were already created are not deleted. They are kept.<br><br>Click Save to confirm your choice.<br><br>The same box has <strong>Reminder when someone forgets to clock in or out</strong>, on by default. Workers with push notifications then get a reminder if they have not clocked in after a published shift starts, or not clocked out after it ends. With <strong>Margin in minutes</strong> you choose after how many minutes (default 5). Not during leave or sickness. Each worker can turn it off in the portal.<br><br>• Team roster visible to workers: this setting appears only when the roster is on. Workers can then see the roster of colleagues at their locations on their phone."
+                },
+                {
+                    "label": "Work & communication",
+                    "text": "Only an administrator sees this section. Here you choose which features your organisation uses: the Work menu, customers on location, messages and the photo album."
+                },
+                {
+                    "label": "Work menu settings",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Only administrators can choose which items appear under Work in the menu.<br><br>That keeps the menu clear and shows only the features your organisation uses.<br><br>Turn the items you want on or off, then click Confirm.<br><br>These are the available settings:<br>• Issues & tasks: this is the main switch for issues and tasks. If you turn it off, issues and tasks disappear from the menu, the home screen and the workers’ portal. The other switches below are then no longer available.<br>• Inspection rounds: turn the list and planning of inspection rounds on or off. Unit checks stay available separately.<br>• Checklists: choose whether you want to use checklist templates in the backoffice. Unit checks stay available separately.<br>• Unit checks: manage unit check results and checks via the QR code. If you turn this off, unit checks via QR codes also stop on units where this was turned on before.<br>• Calendar: turn on the calendar for tasks, issues and reservations.<br>• Reservations: turn reservation management in WinProx on or off. Reservations that were already available on existing units keep working via the QR code. You cannot turn on new reservations on a unit while this setting is off.<br>• Unit measurements: manage the measure fields and the history of measurements. Measurements via QR codes keep working on units where they were already on. You cannot turn on new measurements while this setting is off."
+                },
+                {
+                    "label": "Customers on location",
+                    "nested": true,
+                    "text": "Only administrators can set this.<br><br>Does your organisation work at customer sites, for example with cleaning or construction crews? Then turn on Works with customers on location.<br><br>For organisations that only work at their own sites, such as a daycare or an office, leave this off.<br><br>• On: Customers appears in the menu. You can then link your locations to customers.<br>• Off: the item disappears from the menu. Customer details that were already created are kept.<br><br>Click Save to keep your choice."
                 },
                 {
                     "label": "Photo album",
@@ -886,42 +921,8 @@
                     "text": "Only an administrator can turn the photo album on or off. The setting applies immediately.<br><br>• On: workers can take photos via the QR code of a unit. In Photo album you can then email those photos to an address. The files are deleted automatically after one week.<br>• Off: the photo feature is not available."
                 },
                 {
-                    "label": "Email notifications",
-                    "nested": true,
-                    "requires_facility": true,
-                    "text": "This is a personal setting. Each user decides whether they want to receive emails.<br><br>Turn on Receive an email for every new report if you also want an email for every new report via a QR code.<br><br>The setting applies immediately.<br><br>Employees can change this preference themselves too."
-                },
-                {
-                    "label": "Work menu settings",
-                    "requires_facility": true,
-                    "text": "Only administrators can choose which items appear under Work in the menu.<br><br>That keeps the menu clear and shows only the features your organisation uses.<br><br>Turn the items you want on or off, then click Confirm.<br><br>These are the available settings:<br>• Issues & tasks: this is the main switch for issues and tasks. If you turn it off, issues and tasks disappear from the menu, the home screen and the workers’ portal. The other switches below are then no longer available.<br>• Inspection rounds: turn the list and planning of inspection rounds on or off. Unit checks stay available separately.<br>• Checklists: choose whether you want to use checklist templates in the backoffice. Unit checks stay available separately.<br>• Unit checks: manage unit check results and checks via the QR code. If you turn this off, unit checks via QR codes also stop on units where this was turned on before.<br>• Calendar: turn on the calendar for tasks, issues and reservations.<br>• Reservations: turn reservation management in WinProx on or off. Reservations that were already available on existing units keep working via the QR code. You cannot turn on new reservations on a unit while this setting is off.<br>• Unit measurements: manage the measure fields and the history of measurements. Measurements via QR codes keep working on units where they were already on. You cannot turn on new measurements while this setting is off."
-                },
-                {
-                    "label": "Customers on location",
-                    "text": "Only administrators can set this.<br><br>Does your organisation work at customer sites, for example with cleaning or construction crews? Then turn on Works with customers on location.<br><br>For organisations that only work at their own sites, such as a daycare or an office, leave this off.<br><br>• On: Customers appears in the menu. You can then link your locations to customers.<br>• Off: the item disappears from the menu. Customer details that were already created are kept.<br><br>Click Save to keep your choice."
-                },
-                {
-                    "label": "Punch clock security",
-                    "text": "This section appears only when Time is on.<br><br>Here you choose how workers sign in and how the punch clock is secured.<br><br>Each worker clocks in with their own phone. Another device is refused until you or a team leader allows that new device.<br><br>PIN, fingerprint sign-in and the evacuation list are on by default. GPS and the other options are off by default."
-                },
-                {
-                    "label": "General settings",
-                    "nested": true,
-                    "text": "• Clock in from back office: administrators and employees who belong to a punch clock team can clock themselves in from the sidebar. They sign in with their email address and password.<br>• Allow external workers: you can mark a worker as an external person. You can also enter the company name.<br>• Team roster visible to workers: this setting appears only when the roster is on. Workers can then see the roster of colleagues at their locations on their phone.<br>• Require a 4-digit PIN when signing in at Clock Point: workers must enter a personal PIN when signing in at a Clock Point, instead of only choosing their icon. The icon still applies to the QR code of a unit.<br>• Sign in with fingerprint or face (passkey): workers can sign in with the security of their phone, for example a fingerprint or face recognition. Signing in with a PIN or icon remains possible.<br>• Evacuation list on Clock Point: after signing in, workers can open the evacuation list. Before they open it, they must confirm that the view is exceptional. Each view is recorded."
-                },
-                {
-                    "label": "Working on location (GPS)",
-                    "nested": true,
-                    "text": "Does your organisation work at customers on different sites? Then you can set the GPS check here.<br><br>These settings are not needed when everyone clocks in at a fixed punch clock in the same building.<br><br>• Ask for GPS when clocking in or out: when clocking in, the phone must share a location. If that fails, the worker cannot clock in. Clocking out remains possible.<br>• GPS work visits (start/stop work on a location or unit pin): workers can start and stop their work visit at a customer. The phone must be within the set distance of the work address.<br>• Radius (metres): how close the worker must be to the work address. The default is 50 metres.<br><br>Click Save punch clock security to keep your changes."
-                },
-                {
-                    "label": "Roster",
-                    "requires_facility": true,
-                    "text": "This setting is in a separate section under Punch clock security.<br><br>Turn off Use the roster if your organisation does not plan in WinProx.<br><br>These items then disappear from the menu:<br>• Roster.<br>• Shift types.<br>• Public holidays.<br>• Minimum staffing.<br>• Requests.<br><br>Good to know: the other features keep working. Signing in via QR, tasks and the punch clock stay available. Shifts that were already created are not deleted. They are kept.<br><br>Click Save to confirm your choice.<br><br>The same box has <strong>Reminder when someone forgets to clock in or out</strong>, on by default. Workers with push notifications then get a reminder if they have not clocked in after a published shift starts, or not clocked out after it ends. With <strong>Margin in minutes</strong> you choose after how many minutes (default 5). Not during leave or sickness. Each worker can turn it off in the portal."
-                },
-                {
-                    "label": "Customise WinProx style",
-                    "text": "Here you choose how WinProx looks when you work in the Backoffice.<br><br>Your choice applies on every device where you are signed in, and it applies immediately.<br><br>You can choose from three styles:<br>• Modern: the default style, with a dark menu bar and cards with a glass look.<br>• Standard: a light, calm look without a background photo.<br>• Dark: a fully dark look.<br><br>As an administrator you can also change the background and the portal colours below."
+                    "label": "Branding & QR",
+                    "text": "Administrators and staff can change this. It applies to the whole organisation: the backgrounds, the portal colours and the QR print sheet."
                 },
                 {
                     "label": "Background",
@@ -935,6 +936,7 @@
                 },
                 {
                     "label": "QR print sheet",
+                    "nested": true,
                     "requires_facility": true,
                     "text": "Here you choose how the QR stickers and print sheets for your organisation look.<br><br>You can change the design and then download print sheets per location.<br><br>Click Save to keep the text, the logo and the address. A custom background is saved immediately."
                 },
@@ -963,8 +965,13 @@
                     "text": "On the right you see a preview of one sticker with your chosen settings.<br><br>When you open a print sheet from a location, the real QR codes and sticker numbers of that location are used.<br><br>That way you see in advance how your stickers will look."
                 },
                 {
+                    "label": "Integrations & data",
+                    "text": "Only an administrator sees this section. It holds the NSSO presence registration (CIAO) and the export of your data. Anyone allowed to use API & webhooks also finds a link to that page here."
+                },
+                {
                     "label": "NSSO presence (CIAO)",
-                    "text": "You find this section at the bottom of the settings, just above Privacy. It is collapsed by default.<br><br>You cannot turn CIAO on yourself.<br><br>Do you want to use presence reporting to the NSSO? Request activation via info@winprox.app.<br><br>WinProx then turns the feature on for your organisation."
+                    "nested": true,
+                    "text": "You find CIAO under Integrations & data. As long as CIAO is not switched on, the block is greyed out.<br><br>You cannot turn CIAO on yourself.<br><br>Do you want to use presence reporting to the NSSO? Request activation via info@winprox.app.<br><br>WinProx then turns the feature on for your organisation."
                 },
                 {
                     "label": "Set up CIAO",
@@ -973,7 +980,23 @@
                 },
                 {
                     "label": "Privacy & data export",
+                    "nested": true,
                     "text": "This section is only available to administrators.<br><br>With Download data export you can download a file with your organisation’s details and the relevant activity in WinProx.<br><br>The export can also contain sensitive information.<br><br>Keep the file in a safe place and share it only with people who may access these details."
+                },
+                {
+                    "label": "My account & preferences",
+                    "text": "Everyone sees this section. What you choose here only applies to your own account."
+                },
+                {
+                    "label": "Customise WinProx style",
+                    "nested": true,
+                    "text": "Here you choose how WinProx looks when you work in the Backoffice.<br><br>Your choice applies on every device where you are signed in, and it applies immediately.<br><br>You can choose from three styles:<br>• Modern: the default style, with a dark menu bar and cards with a glass look.<br>• Standard: a light, calm look without a background photo.<br>• Dark: a fully dark look."
+                },
+                {
+                    "label": "Email notifications",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "This is a personal setting. Each user decides whether they want to receive emails.<br><br>Turn on Receive an email for every new report if you also want an email for every new report via a QR code.<br><br>The setting applies immediately.<br><br>Employees can change this preference themselves too."
                 }
             ]
         },
@@ -1651,7 +1674,7 @@
                 },
                 {
                     "label": "Presence at other locations",
-                    "text": "Whether a staff member also sees presence at other locations is a setting. It is under Settings → Your organisation. Only an administrator can turn it on. It applies immediately.<br><br>• Off: a staff member only sees who is present at the Clock Points of her locations.<br>• On: she also sees presence at the other locations."
+                    "text": "Whether a staff member also sees presence at other locations is a setting. It is under Settings → Organisation & staff. Only an administrator can turn it on. It applies immediately.<br><br>• Off: a staff member only sees who is present at the Clock Points of her locations.<br>• On: she also sees presence at the other locations."
                 },
                 {
                     "label": "View a worker’s hours",
@@ -1672,7 +1695,7 @@
                 },
                 {
                     "label": "Evacuation list",
-                    "text": "With the evacuation list you can see, in an emergency, who may be present in your organisation.<br><br>This feature is on by default. You turn it off via:<br><br>Settings → Punch clock security → Evacuation list on Clock Point.<br><br>After signing in at a Clock Point, workers then see the tile Evacuation list.<br><br>Before they can open the list, they must confirm that they are doing this exceptionally.<br><br>Each view is recorded with the first name, last name, date and time.<br><br>A view from today appears automatically under Attention. The full history, including views from earlier days, is in Alarms."
+                    "text": "With the evacuation list you can see, in an emergency, who may be present in your organisation.<br><br>This feature is on by default. You turn it off via:<br><br>Settings → Punch clock & roster → Punch clock security → Evacuation list on Clock Point.<br><br>After signing in at a Clock Point, workers then see the tile Evacuation list.<br><br>Before they can open the list, they must confirm that they are doing this exceptionally.<br><br>Each view is recorded with the first name, last name, date and time.<br><br>A view from today appears automatically under Attention. The full history, including views from earlier days, is in Alarms."
                 }
             ]
         },
@@ -2992,7 +3015,7 @@
                 },
                 {
                     "label": "Foto’s zien in de organisatie",
-                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Je organisatie › Medewerkers zien camerabeelden</em>."
+                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Organisatie & medewerkers › Medewerkers zien camerabeelden</em>."
                 },
                 {
                     "label": "Gezondheid van een toestel",

@@ -365,7 +365,7 @@
                 },
                 {
                     "label": "Locatievertalingen",
-                    "text": "Zet Vertalingen aan onder Instellingen → Je organisatie als u de naam ook in andere talen wilt. Standaard staat dat uit.<br><br>WinProx vertaalt locatienamen dan automatisch naar de beschikbare talen.<br><br>Klopt een vertaling niet of ontbreekt ze? Dan kunt u de naam zelf aanpassen in het bewerkformulier.<br><br>U kunt de naam per taal instellen: Nederlands, Engels, Frans, Duits, Spaans en Italiaans.<br><br>Selecteer de gewenste taal, vul de juiste naam in en sla op. Uw aangepaste vertaling wordt dan de vaste naam voor die taal."
+                    "text": "Zet Vertalingen aan onder Instellingen → Organisatie & medewerkers als u de naam ook in andere talen wilt. Standaard staat dat uit.<br><br>WinProx vertaalt locatienamen dan automatisch naar de beschikbare talen.<br><br>Klopt een vertaling niet of ontbreekt ze? Dan kunt u de naam zelf aanpassen in het bewerkformulier.<br><br>U kunt de naam per taal instellen: Nederlands, Engels, Frans, Duits, Spaans en Italiaans.<br><br>Selecteer de gewenste taal, vul de juiste naam in en sla op. Uw aangepaste vertaling wordt dan de vaste naam voor die taal."
                 }
             ]
         },
@@ -378,7 +378,7 @@
                 },
                 {
                     "label": "De naam in andere talen",
-                    "text": "Zet Vertalingen aan onder Instellingen → Je organisatie als u de naam ook in andere talen wilt. Standaard staat dat uit.<br><br>WinProx vertaalt de categorienaam dan automatisch naar de beschikbare talen.<br><br>Klopt een vertaling niet of ontbreekt ze? Dan kunt u ze zelf aanpassen in het categorieformulier. Selecteer de gewenste taal, vul de juiste naam in en sla op. Uw aangepaste vertaling wordt dan de vaste naam voor die taal."
+                    "text": "Zet Vertalingen aan onder Instellingen → Organisatie & medewerkers als u de naam ook in andere talen wilt. Standaard staat dat uit.<br><br>WinProx vertaalt de categorienaam dan automatisch naar de beschikbare talen.<br><br>Klopt een vertaling niet of ontbreekt ze? Dan kunt u ze zelf aanpassen in het categorieformulier. Selecteer de gewenste taal, vul de juiste naam in en sla op. Uw aangepaste vertaling wordt dan de vaste naam voor die taal."
                 },
                 {
                     "label": "Wat gebeurt er op de QR-pagina?",
@@ -643,7 +643,7 @@
                 },
                 {
                     "label": "Teamnaam in andere talen",
-                    "text": "Zet Vertalingen aan onder Instellingen → Je organisatie als u de naam ook in andere talen wilt. Standaard staat dat uit.<br><br>WinProx vertaalt de teamnaam dan automatisch naar de beschikbare talen: Nederlands, Engels, Frans, Duits, Spaans en Italiaans.<br><br>Klopt een vertaling niet of ontbreekt ze? Dan kunt u die zelf aanpassen:<br>1. Open het teamformulier.<br>2. Kies de taal.<br>3. Vul de gewenste naam in.<br>4. Sla op.<br><br>Uw aangepaste vertaling wordt daarna de vaste naam voor die taal."
+                    "text": "Zet Vertalingen aan onder Instellingen → Organisatie & medewerkers als u de naam ook in andere talen wilt. Standaard staat dat uit.<br><br>WinProx vertaalt de teamnaam dan automatisch naar de beschikbare talen: Nederlands, Engels, Frans, Duits, Spaans en Italiaans.<br><br>Klopt een vertaling niet of ontbreekt ze? Dan kunt u die zelf aanpassen:<br>1. Open het teamformulier.<br>2. Kies de taal.<br>3. Vul de gewenste naam in.<br>4. Sla op.<br><br>Uw aangepaste vertaling wordt daarna de vaste naam voor die taal."
                 },
                 {
                     "label": "Uitvoerders",
@@ -801,7 +801,7 @@
                 },
                 {
                     "label": "Fotoalbum aan- of uitzetten",
-                    "text": "Het fotoalbum is beschikbaar voor de volledige organisatie.<br><br>De beheerder kan de functie inschakelen onder Instellingen → Je organisatie.<br><br>Staat het fotoalbum uit? Dan is de functie nergens zichtbaar:<br>• Niet op de QR-pagina van een unit.<br>• Niet in het menu van WinProx."
+                    "text": "Het fotoalbum is beschikbaar voor de volledige organisatie.<br><br>De beheerder kan de functie inschakelen onder Instellingen → Werk & communicatie.<br><br>Staat het fotoalbum uit? Dan is de functie nergens zichtbaar:<br>• Niet op de QR-pagina van een unit.<br>• Niet in het menu van WinProx."
                 },
                 {
                     "label": "Foto's maken",
@@ -838,7 +838,7 @@
             "actions": [
                 {
                     "label": "Wat vindt u op dit scherm?",
-                    "text": "Hier stelt u WinProx in volgens de werking en de wensen van uw organisatie.<br><br>U beheert er onder andere de organisatiegegevens, de beschikbare functies, de beveiliging van de prikklok en de vormgeving van WinProx.<br><br>Niet iedereen ziet dezelfde instellingen:<br>• Beheerders kunnen de instellingen van de volledige organisatie aanpassen.<br>• Medewerkers kunnen hun eigen e-mailmeldingen en persoonlijke WinProx-stijl instellen.<br>• Time-gebruikers krijgen extra instellingen voor de prikklok, het uurrooster en de aanwezigheidsmelding aan de RSZ (CIAO)."
+                    "text": "Hier stelt u WinProx in volgens de werking en de wensen van uw organisatie.<br><br>De instellingen staan in zes rubrieken. Klik op een rubriek om ze open te klappen:<br>• Organisatie & medewerkers: gegevens en logo, wat medewerkers extra mogen, aanmelden en vertalingen.<br>• Prikklok & uurrooster: inklokken, beveiliging van de prikklok, GPS en het uurrooster.<br>• Werk & communicatie: het Werk-menu, klanten op locatie, berichten en het fotoalbum.<br>• Vormgeving & QR: achtergronden, kleuren van het portaal en het QR-afdrukblad.<br>• Integraties & gegevens: CIAO, de export van uw gegevens en API & webhooks.<br>• Mijn account & voorkeuren: uw WinProx-stijl, uw passkeys en uw e-mailmeldingen.<br><br>Niet iedereen ziet dezelfde rubrieken. Een rubriek waarin voor u niets staat, verschijnt niet. Een medewerker ziet de organisatiegegevens, Vormgeving & QR en Mijn account & voorkeuren."
                 },
                 {
                     "label": "Configuratie-overzicht",
@@ -846,23 +846,18 @@
                     "text": "Bovenaan vindt u het onderdeel Configuratie-overzicht. Dit staat standaard ingeklapt.<br><br>Staat er een getal naast? Dan zijn er nog actiepunten die aandacht vragen.<br><br>Klap het overzicht open om te zien hoe ver uw organisatie staat met de inrichting. U vindt er ook enkele tellingen, zoals het aantal inactieve locaties, units, teams en uitvoerders.<br><br>Bij de belangrijkste actiepunten kunt u rechtstreeks op Oplossen klikken.<br><br>Wilt u alles bekijken? Kies dan Volledig overzicht openen. U komt op een aparte pagina met alle punten die nog aandacht vragen."
                 },
                 {
-                    "label": "Je organisatie",
-                    "text": "Hier vindt u de instellingen en gegevens die bij uw organisatie horen."
-                },
-                {
-                    "label": "Vertalingen",
-                    "nested": true,
-                    "text": "Alleen een beheerder kan dit aanzetten. De instelling wordt meteen toegepast en staat standaard uit.<br><br>• Uit: namen en teksten blijven in de taal waarin u ze schrijft. Er wordt niets klaargezet voor vertaling.<br>• Aan: WinProx vertaalt namen en teksten naar de andere talen. Bestaande teksten komen dan ook in de wachtrij."
-                },
-                {
-                    "label": "Aanmelden met Windows Hello of Touch ID",
-                    "nested": true,
-                    "text": "Alleen een beheerder kan dit aan- of uitzetten. De instelling wordt meteen toegepast en staat standaard uit.<br><br>• Uit: iedereen meldt aan met e-mail en wachtwoord of met Microsoft.<br>• Aan: na het aanmelden stelt WinProx voor om een passkey op dit toestel te maken. Daarna meldt u op die computer aan met gezicht, vingerafdruk of pincode. Op een gedeelde Windows-account kiest u Niet op dit toestel. Uw passkeys staan onder Mijn passkeys."
+                    "label": "Organisatie & medewerkers",
+                    "text": "Hier vindt u de gegevens en het logo van uw organisatie. Een beheerder bepaalt hier ook wat medewerkers extra mogen, hoe iedereen aanmeldt en of WinProx teksten vertaalt.<br><br>De schakelaars gelden meteen. De melding bij aanmelden binnen een uurvenster bewaart u met de knop eronder."
                 },
                 {
                     "label": "Organisatiegegevens",
                     "nested": true,
                     "text": "U ziet hier de naam, het e-mailadres, het telefoonnummer en het adres van uw organisatie.<br><br>Als beheerder kunt u deze gegevens aanpassen via Organisatiegegevens bewerken.<br><br>De gegevens worden onder andere gebruikt op de afgedrukte QR-codes."
+                },
+                {
+                    "label": "Organisatielogo",
+                    "nested": true,
+                    "text": "Upload het logo van uw organisatie als PNG- of JPG-bestand van maximaal 2 MB.<br><br>Het logo verschijnt op het WinProx-portaal en op de QR-codes.<br><br>Als medewerker kunt u het logo alleen bekijken. Aanpassen kan alleen door een beheerder."
                 },
                 {
                     "label": "Locaties beheren",
@@ -875,9 +870,49 @@
                     "text": "Alleen een beheerder kan dit aanzetten. De instelling wordt meteen toegepast.<br><br>• Uit: een medewerker ziet op Aanwezigheid alleen wie aanwezig is op de Clock Points van haar locaties.<br>• Aan: ze ziet ook de aanwezigheid van de andere locaties."
                 },
                 {
-                    "label": "Organisatielogo",
+                    "label": "Aanmelden met Windows Hello of Touch ID",
                     "nested": true,
-                    "text": "Upload het logo van uw organisatie als PNG- of JPG-bestand van maximaal 2 MB.<br><br>Het logo verschijnt op het WinProx-portaal en op de QR-codes.<br><br>Als medewerker kunt u het logo alleen bekijken. Aanpassen kan alleen door een beheerder."
+                    "text": "Alleen een beheerder kan dit aan- of uitzetten. De instelling wordt meteen toegepast en staat standaard uit.<br><br>• Uit: iedereen meldt aan met e-mail en wachtwoord of met Microsoft.<br>• Aan: na het aanmelden stelt WinProx voor om een passkey op dit toestel te maken. Daarna meldt u op die computer aan met gezicht, vingerafdruk of pincode. Op een gedeelde Windows-account kiest u Niet op dit toestel. Uw passkeys staan onder Mijn passkeys."
+                },
+                {
+                    "label": "Vertalingen",
+                    "nested": true,
+                    "text": "Alleen een beheerder kan dit aanzetten. De instelling wordt meteen toegepast en staat standaard uit.<br><br>• Uit: namen en teksten blijven in de taal waarin u ze schrijft. Er wordt niets klaargezet voor vertaling.<br>• Aan: WinProx vertaalt namen en teksten naar de andere talen. Bestaande teksten komen dan ook in de wachtrij."
+                },
+                {
+                    "label": "Prikklok & uurrooster",
+                    "text": "Dit onderdeel verschijnt alleen wanneer Time actief is.<br><br>Hier bepaalt u hoe uitvoerders zich aanmelden en hoe de prikklok wordt beveiligd.<br><br>Elke uitvoerder klokt in met een eigen gsm. Een ander toestel wordt geweigerd totdat u of een teamleider dat nieuwe toestel toestaat.<br><br>Pincode, aanmelden met vingerafdruk en de evacuatielijst staan standaard aan. GPS en de andere opties staan standaard uit.<br><br>De instellingen staan in groepen: Inklokken & uitvoerders, Prikklok-beveiliging, Werken op locatie (GPS) en Uurrooster. Het uurrooster heeft een eigen knop Opslaan."
+                },
+                {
+                    "label": "Inklokken en beveiliging",
+                    "nested": true,
+                    "text": "• Inklokken vanuit beheer: beheerders en medewerkers die behoren tot een prikklok-team kunnen zichzelf via de zijbalk inklokken. Ze melden zich daarvoor aan met hun e-mailadres en wachtwoord.<br>• Externe uitvoerders toestaan: hiermee kunt u bij een uitvoerder aangeven dat het om een externe persoon gaat. U kunt daarbij ook de naam van het bedrijf invullen.<br>• Pincode (4 cijfers) verplicht bij aanmelden op Clock Point: uitvoerders moeten bij het aanmelden op een Clock Point een persoonlijke pincode ingeven in plaats van alleen hun icoon te kiezen. Het icoon blijft wel van toepassing bij de QR-code van een unit.<br>• Aanmelden met vingerafdruk of gezicht (passkey): uitvoerders kunnen zich aanmelden met de beveiliging van hun gsm, bijvoorbeeld een vingerafdruk of gezichtsherkenning. Aanmelden met pincode of icoon blijft eveneens mogelijk.<br>• Evacuatielijst op Clock Point: na het aanmelden krijgen uitvoerders toegang tot de evacuatielijst. Voordat ze deze openen, moeten ze bevestigen dat het om een uitzonderlijke raadpleging gaat. Elke raadpleging wordt geregistreerd."
+                },
+                {
+                    "label": "Werken op locatie (GPS)",
+                    "nested": true,
+                    "text": "Werkt uw organisatie bij klanten op verschillende locaties? Dan kunt u hier de GPS-controle instellen.<br><br>Deze instellingen zijn niet nodig wanneer iedereen gewoon op een vaste prikklok in hetzelfde gebouw inklokt.<br><br>• GPS vragen bij in- en uitklokken: bij het inklokken moet de gsm een locatie doorgeven. Lukt dat niet, dan kan de uitvoerder niet inklokken. Uitklokken blijft wel mogelijk.<br>• GPS-werkbezoeken: hiermee kunnen uitvoerders hun werkbezoek bij een klant starten en stoppen. De gsm moet zich daarvoor binnen de ingestelde afstand van het werkadres bevinden.<br>• Straal (meter): bepaalt hoe dicht de uitvoerder bij het werkadres moet zijn. De standaardinstelling is 50 meter.<br><br>Klik op Prikklok-beveiliging opslaan om uw wijzigingen te bewaren.<br><br>Het veld Straal verschijnt pas als GPS-werkbezoeken aanstaat."
+                },
+                {
+                    "label": "Uurrooster",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Deze groep staat onderaan Prikklok & uurrooster.<br><br>Schakel Uurrooster gebruiken uit als uw organisatie geen planning via WinProx gebruikt.<br><br>De volgende onderdelen verdwijnen dan uit het menu:<br>• Uurrooster.<br>• Shifttypes.<br>• Feestdagen.<br>• Minimumbezetting.<br>• Verlofaanvragen.<br><br>Goed om te weten: de andere functies blijven gewoon werken. Aanmelden via QR, taken en de prikklok blijven beschikbaar. Reeds aangemaakte diensten worden niet verwijderd, maar blijven bewaard.<br><br>Klik op Opslaan om uw keuze te bevestigen.<br><br>In hetzelfde vak staat <strong>Herinnering bij vergeten in- of uitklokken</strong>, standaard aan. Uitvoerders met pushmeldingen krijgen dan een seintje als ze na de start van een gepubliceerde dienst nog niet zijn ingeklokt, of na het einde nog niet zijn uitgeklokt. Met <strong>Marge in minuten</strong> kiest u na hoeveel minuten (standaard 5). Niet bij verlof of ziekte. Elke uitvoerder kan het in het portaal zelf uitzetten.<br><br>• Teamrooster zichtbaar voor uitvoerders: deze instelling verschijnt alleen wanneer het uurrooster actief is. Uitvoerders kunnen dan op hun gsm het rooster bekijken van collega’s op hun locaties."
+                },
+                {
+                    "label": "Werk & communicatie",
+                    "text": "Alleen een beheerder ziet dit onderdeel. Hier kiest u welke functies uw organisatie gebruikt: het Werk-menu, klanten op locatie, berichten en het fotoalbum."
+                },
+                {
+                    "label": "Werkmenu instellingen",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Alleen beheerders kunnen bepalen welke onderdelen onder Werk in het menu verschijnen.<br><br>Zo houdt u het menu overzichtelijk en toont u alleen de functies die uw organisatie gebruikt.<br><br>Schakel de gewenste onderdelen in of uit en klik daarna op Bevestigen.<br><br>Dit zijn de beschikbare instellingen:<br>• Meldingen & taken: dit is de hoofdschakelaar voor meldingen en taken. Zet u deze uit, dan verdwijnen meldingen en taken uit het menu, het beginscherm en het portaal van de uitvoerders. De andere schakelaars hieronder zijn dan niet meer beschikbaar.<br>• Inspectierondes: hiermee schakelt u de lijst en de planning van inspectierondes in of uit. Unit checks blijven afzonderlijk beschikbaar.<br>• Checklists: hiermee bepaalt u of u de checklistsjablonen in het beheer wilt gebruiken. Unit checks blijven afzonderlijk beschikbaar.<br>• Unit checks: hiermee beheert u de resultaten van unit checks en de controles via de QR-code. Zet u deze functie uit, dan stoppen ook de unit checks via QR-codes bij units waarvoor deze functie eerder was ingeschakeld.<br>• Kalender: hiermee schakelt u de kalender in voor taken, meldingen en reserveringen.<br>• Reserveringen: hiermee schakelt u het beheer van reserveringen in WinProx in of uit. Reserveringen die op bestaande units al beschikbaar waren, blijven via de QR-code werken. Nieuwe reserveringen activeren op een unit kan niet zolang deze instelling uitstaat.<br>• Unitmetingen: hiermee beheert u de meetvelden en de historiek van metingen. Metingen via QR-codes blijven werken op units waar ze al waren ingeschakeld. Nieuwe metingen activeren kan niet zolang deze instelling uitstaat."
+                },
+                {
+                    "label": "Klanten op locatie",
+                    "nested": true,
+                    "text": "Alleen beheerders kunnen deze functie instellen.<br><br>Werkt uw organisatie bij klanten op locatie, bijvoorbeeld met schoonmaak- of bouwploegen? Schakel dan Werkt met klanten op locatie in.<br><br>Voor organisaties die uitsluitend op hun eigen locaties werken, zoals een crèche of kantoor, laat u deze instelling uitgeschakeld.<br><br>• Aan: het onderdeel Klanten verschijnt in het menu. U kunt uw locaties vervolgens aan klanten koppelen.<br>• Uit: het onderdeel verdwijnt uit het menu. Reeds aangemaakte klantgegevens blijven bewaard.<br><br>Klik op Opslaan om uw keuze te bewaren."
                 },
                 {
                     "label": "Fotoalbum",
@@ -886,42 +921,8 @@
                     "text": "Alleen een beheerder kan het fotoalbum aan- of uitzetten. De instelling wordt onmiddellijk toegepast.<br><br>• Aan: uitvoerders kunnen foto’s maken via de QR-code van een unit. Via Fotoalbum kunt u die foto’s vervolgens naar een e-mailadres versturen. De bestanden worden na één week automatisch verwijderd.<br>• Uit: de fotofunctie is niet beschikbaar."
                 },
                 {
-                    "label": "E-mailmeldingen",
-                    "nested": true,
-                    "requires_facility": true,
-                    "text": "Dit is een persoonlijke instelling. Iedere gebruiker bepaalt zelf of hij of zij e-mails wil ontvangen.<br><br>Schakel Ontvang een e-mail bij elke nieuwe melding in als u bij elke nieuwe melding via een QR-code ook een e-mail wilt ontvangen.<br><br>De instelling wordt onmiddellijk toegepast.<br><br>Ook medewerkers kunnen deze voorkeur zelf aanpassen."
-                },
-                {
-                    "label": "Werkmenu instellingen",
-                    "requires_facility": true,
-                    "text": "Alleen beheerders kunnen bepalen welke onderdelen onder Werk in het menu verschijnen.<br><br>Zo houdt u het menu overzichtelijk en toont u alleen de functies die uw organisatie gebruikt.<br><br>Schakel de gewenste onderdelen in of uit en klik daarna op Bevestigen.<br><br>Dit zijn de beschikbare instellingen:<br>• Meldingen & taken: dit is de hoofdschakelaar voor meldingen en taken. Zet u deze uit, dan verdwijnen meldingen en taken uit het menu, het beginscherm en het portaal van de uitvoerders. De andere schakelaars hieronder zijn dan niet meer beschikbaar.<br>• Inspectierondes: hiermee schakelt u de lijst en de planning van inspectierondes in of uit. Unit checks blijven afzonderlijk beschikbaar.<br>• Checklists: hiermee bepaalt u of u de checklistsjablonen in het beheer wilt gebruiken. Unit checks blijven afzonderlijk beschikbaar.<br>• Unit checks: hiermee beheert u de resultaten van unit checks en de controles via de QR-code. Zet u deze functie uit, dan stoppen ook de unit checks via QR-codes bij units waarvoor deze functie eerder was ingeschakeld.<br>• Kalender: hiermee schakelt u de kalender in voor taken, meldingen en reserveringen.<br>• Reserveringen: hiermee schakelt u het beheer van reserveringen in WinProx in of uit. Reserveringen die op bestaande units al beschikbaar waren, blijven via de QR-code werken. Nieuwe reserveringen activeren op een unit kan niet zolang deze instelling uitstaat.<br>• Unitmetingen: hiermee beheert u de meetvelden en de historiek van metingen. Metingen via QR-codes blijven werken op units waar ze al waren ingeschakeld. Nieuwe metingen activeren kan niet zolang deze instelling uitstaat."
-                },
-                {
-                    "label": "Klanten op locatie",
-                    "text": "Alleen beheerders kunnen deze functie instellen.<br><br>Werkt uw organisatie bij klanten op locatie, bijvoorbeeld met schoonmaak- of bouwploegen? Schakel dan Werkt met klanten op locatie in.<br><br>Voor organisaties die uitsluitend op hun eigen locaties werken, zoals een crèche of kantoor, laat u deze instelling uitgeschakeld.<br><br>• Aan: het onderdeel Klanten verschijnt in het menu. U kunt uw locaties vervolgens aan klanten koppelen.<br>• Uit: het onderdeel verdwijnt uit het menu. Reeds aangemaakte klantgegevens blijven bewaard.<br><br>Klik op Opslaan om uw keuze te bewaren."
-                },
-                {
-                    "label": "Prikklok-beveiliging",
-                    "text": "Dit onderdeel verschijnt alleen wanneer Time actief is.<br><br>Hier bepaalt u hoe uitvoerders zich aanmelden en hoe de prikklok wordt beveiligd.<br><br>Elke uitvoerder klokt in met een eigen gsm. Een ander toestel wordt geweigerd totdat u of een teamleider dat nieuwe toestel toestaat.<br><br>Pincode, aanmelden met vingerafdruk en de evacuatielijst staan standaard aan. GPS en de andere opties staan standaard uit."
-                },
-                {
-                    "label": "Algemene instellingen",
-                    "nested": true,
-                    "text": "• Inklokken vanuit beheer: beheerders en medewerkers die behoren tot een prikklok-team kunnen zichzelf via de zijbalk inklokken. Ze melden zich daarvoor aan met hun e-mailadres en wachtwoord.<br>• Externe uitvoerders toestaan: hiermee kunt u bij een uitvoerder aangeven dat het om een externe persoon gaat. U kunt daarbij ook de naam van het bedrijf invullen.<br>• Teamrooster zichtbaar voor uitvoerders: deze instelling verschijnt alleen wanneer het uurrooster actief is. Uitvoerders kunnen dan op hun gsm het rooster bekijken van collega’s op hun locaties.<br>• Pincode (4 cijfers) verplicht bij aanmelden op Clock Point: uitvoerders moeten bij het aanmelden op een Clock Point een persoonlijke pincode ingeven in plaats van alleen hun icoon te kiezen. Het icoon blijft wel van toepassing bij de QR-code van een unit.<br>• Aanmelden met vingerafdruk of gezicht (passkey): uitvoerders kunnen zich aanmelden met de beveiliging van hun gsm, bijvoorbeeld een vingerafdruk of gezichtsherkenning. Aanmelden met pincode of icoon blijft eveneens mogelijk.<br>• Evacuatielijst op Clock Point: na het aanmelden krijgen uitvoerders toegang tot de evacuatielijst. Voordat ze deze openen, moeten ze bevestigen dat het om een uitzonderlijke raadpleging gaat. Elke raadpleging wordt geregistreerd."
-                },
-                {
-                    "label": "Werken op locatie (GPS)",
-                    "nested": true,
-                    "text": "Werkt uw organisatie bij klanten op verschillende locaties? Dan kunt u hier de GPS-controle instellen.<br><br>Deze instellingen zijn niet nodig wanneer iedereen gewoon op een vaste prikklok in hetzelfde gebouw inklokt.<br><br>• GPS vragen bij in- en uitklokken: bij het inklokken moet de gsm een locatie doorgeven. Lukt dat niet, dan kan de uitvoerder niet inklokken. Uitklokken blijft wel mogelijk.<br>• GPS-werkbezoeken: hiermee kunnen uitvoerders hun werkbezoek bij een klant starten en stoppen. De gsm moet zich daarvoor binnen de ingestelde afstand van het werkadres bevinden.<br>• Straal (meter): bepaalt hoe dicht de uitvoerder bij het werkadres moet zijn. De standaardinstelling is 50 meter.<br><br>Klik op Prikklok-beveiliging opslaan om uw wijzigingen te bewaren."
-                },
-                {
-                    "label": "Uurrooster",
-                    "requires_facility": true,
-                    "text": "Deze instelling staat in een afzonderlijk vak onder Prikklok-beveiliging.<br><br>Schakel Uurrooster gebruiken uit als uw organisatie geen planning via WinProx gebruikt.<br><br>De volgende onderdelen verdwijnen dan uit het menu:<br>• Uurrooster.<br>• Shifttypes.<br>• Feestdagen.<br>• Minimumbezetting.<br>• Verlofaanvragen.<br><br>Goed om te weten: de andere functies blijven gewoon werken. Aanmelden via QR, taken en de prikklok blijven beschikbaar. Reeds aangemaakte diensten worden niet verwijderd, maar blijven bewaard.<br><br>Klik op Opslaan om uw keuze te bevestigen.<br><br>In hetzelfde vak staat <strong>Herinnering bij vergeten in- of uitklokken</strong>, standaard aan. Uitvoerders met pushmeldingen krijgen dan een seintje als ze na de start van een gepubliceerde dienst nog niet zijn ingeklokt, of na het einde nog niet zijn uitgeklokt. Met <strong>Marge in minuten</strong> kiest u na hoeveel minuten (standaard 5). Niet bij verlof of ziekte. Elke uitvoerder kan het in het portaal zelf uitzetten."
-                },
-                {
-                    "label": "WinProx-stijl aanpassen",
-                    "text": "Hier bepaalt u hoe WinProx eruitziet wanneer u in de Backoffice werkt.<br><br>Uw keuze geldt op al uw apparaten waarop u bent aangemeld en wordt onmiddellijk toegepast.<br><br>U kunt kiezen uit drie stijlen:<br>• Modern: de standaardstijl met een donkere menubalk en kaarten met een glazen uitstraling.<br>• Standaard: een lichte, rustige weergave zonder achtergrondfoto.<br>• Donker: een volledig donkere weergave.<br><br>Als beheerder kunt u hieronder ook de achtergrond en de kleuren van het portaal aanpassen."
+                    "label": "Vormgeving & QR",
+                    "text": "Beheerders en medewerkers kunnen dit aanpassen. Het geldt voor de hele organisatie: de achtergronden, de kleuren van het portaal en het QR-afdrukblad."
                 },
                 {
                     "label": "Achtergrond",
@@ -935,6 +936,7 @@
                 },
                 {
                     "label": "QR-afdrukblad",
+                    "nested": true,
                     "requires_facility": true,
                     "text": "Hier bepaalt u hoe de QR-stickers en afdrukbladen voor uw organisatie eruitzien.<br><br>U kunt de vormgeving aanpassen en vervolgens afdrukbladen downloaden per locatie.<br><br>Klik op Opslaan om de tekst, het logo en het adres te bewaren. Een aangepaste achtergrond wordt onmiddellijk opgeslagen."
                 },
@@ -963,8 +965,13 @@
                     "text": "Rechts ziet u een voorbeeld van één sticker met uw gekozen instellingen.<br><br>Wanneer u een afdrukblad opent vanuit een locatie, worden de echte QR-codes en stickernummers van die locatie gebruikt.<br><br>Zo ziet u vooraf hoe uw stickers eruit zullen zien."
                 },
                 {
+                    "label": "Integraties & gegevens",
+                    "text": "Alleen een beheerder ziet dit onderdeel. Hier staan de aanwezigheidsmelding aan de RSZ (CIAO) en de export van uw gegevens. Wie API & webhooks mag gebruiken, vindt hier ook een link naar die pagina."
+                },
+                {
                     "label": "Aanwezigheid RSZ (CIAO)",
-                    "text": "Dit onderdeel vindt u onderaan de instellingen, net boven Privacy. Het staat standaard ingeklapt.<br><br>CIAO kunt u niet zelf activeren.<br><br>Wilt u gebruikmaken van de aanwezigheidsmelding aan de RSZ? Vraag de activering aan via info@winprox.app.<br><br>WinProx activeert de functie vervolgens voor uw organisatie."
+                    "nested": true,
+                    "text": "U vindt CIAO in Integraties & gegevens. Zolang CIAO niet is ingeschakeld, staat het blok in het grijs.<br><br>CIAO kunt u niet zelf activeren.<br><br>Wilt u gebruikmaken van de aanwezigheidsmelding aan de RSZ? Vraag de activering aan via info@winprox.app.<br><br>WinProx activeert de functie vervolgens voor uw organisatie."
                 },
                 {
                     "label": "CIAO instellen",
@@ -973,7 +980,23 @@
                 },
                 {
                     "label": "Privacy & export van gegevens",
+                    "nested": true,
                     "text": "Dit onderdeel is alleen beschikbaar voor beheerders.<br><br>Met Gegevensexport downloaden kunt u een bestand downloaden met de gegevens van uw organisatie en de relevante activiteit binnen WinProx.<br><br>De export kan ook gevoelige informatie bevatten.<br><br>Bewaar het bestand daarom op een veilige plaats en deel het alleen met personen die toegang tot deze gegevens mogen hebben."
+                },
+                {
+                    "label": "Mijn account & voorkeuren",
+                    "text": "Dit onderdeel ziet iedereen. Wat u hier kiest, geldt alleen voor uw eigen account."
+                },
+                {
+                    "label": "WinProx-stijl aanpassen",
+                    "nested": true,
+                    "text": "Hier bepaalt u hoe WinProx eruitziet wanneer u in de Backoffice werkt.<br><br>Uw keuze geldt op al uw apparaten waarop u bent aangemeld en wordt onmiddellijk toegepast.<br><br>U kunt kiezen uit drie stijlen:<br>• Modern: de standaardstijl met een donkere menubalk en kaarten met een glazen uitstraling.<br>• Standaard: een lichte, rustige weergave zonder achtergrondfoto.<br>• Donker: een volledig donkere weergave."
+                },
+                {
+                    "label": "E-mailmeldingen",
+                    "nested": true,
+                    "requires_facility": true,
+                    "text": "Dit is een persoonlijke instelling. Iedere gebruiker bepaalt zelf of hij of zij e-mails wil ontvangen.<br><br>Schakel Ontvang een e-mail bij elke nieuwe melding in als u bij elke nieuwe melding via een QR-code ook een e-mail wilt ontvangen.<br><br>De instelling wordt onmiddellijk toegepast.<br><br>Ook medewerkers kunnen deze voorkeur zelf aanpassen."
                 }
             ]
         },
@@ -1651,7 +1674,7 @@
                 },
                 {
                     "label": "Aanwezigheid van andere locaties",
-                    "text": "Of een medewerker ook de aanwezigheid van andere locaties ziet, is een instelling. Die staat onder Instellingen → Je organisatie. Alleen een beheerder kan ze aanzetten. Ze geldt meteen.<br><br>• Uit: een medewerker ziet alleen wie aanwezig is op de Clock Points van haar locaties.<br>• Aan: ze ziet ook de aanwezigheid van de andere locaties."
+                    "text": "Of een medewerker ook de aanwezigheid van andere locaties ziet, is een instelling. Die staat onder Instellingen → Organisatie & medewerkers. Alleen een beheerder kan ze aanzetten. Ze geldt meteen.<br><br>• Uit: een medewerker ziet alleen wie aanwezig is op de Clock Points van haar locaties.<br>• Aan: ze ziet ook de aanwezigheid van de andere locaties."
                 },
                 {
                     "label": "De uren van een uitvoerder bekijken",
@@ -1672,7 +1695,7 @@
                 },
                 {
                     "label": "Evacuatielijst",
-                    "text": "Met de evacuatielijst kunt u bij een noodgeval nagaan wie mogelijk aanwezig is in uw organisatie.<br><br>Deze functie staat standaard aan. U zet ze uit via:<br><br>Instellingen → Prikklok-beveiliging → Evacuatielijst op Clock Point.<br><br>Na het aanmelden op een Clock Point zien uitvoerders vervolgens de tegel Evacuatielijst.<br><br>Voordat ze de lijst kunnen openen, moeten ze bevestigen dat ze dit uitzonderlijk doen.<br><br>Elke raadpleging wordt geregistreerd met de voornaam, naam, datum en het tijdstip.<br><br>Een raadpleging van vandaag verschijnt automatisch bij Aandacht. De volledige historiek, inclusief raadplegingen van eerdere dagen, vindt u terug bij Alarmen."
+                    "text": "Met de evacuatielijst kunt u bij een noodgeval nagaan wie mogelijk aanwezig is in uw organisatie.<br><br>Deze functie staat standaard aan. U zet ze uit via:<br><br>Instellingen → Prikklok & uurrooster → Prikklok-beveiliging → Evacuatielijst op Clock Point.<br><br>Na het aanmelden op een Clock Point zien uitvoerders vervolgens de tegel Evacuatielijst.<br><br>Voordat ze de lijst kunnen openen, moeten ze bevestigen dat ze dit uitzonderlijk doen.<br><br>Elke raadpleging wordt geregistreerd met de voornaam, naam, datum en het tijdstip.<br><br>Een raadpleging van vandaag verschijnt automatisch bij Aandacht. De volledige historiek, inclusief raadplegingen van eerdere dagen, vindt u terug bij Alarmen."
                 }
             ]
         },
@@ -2992,7 +3015,7 @@
                 },
                 {
                     "label": "Foto’s zien in de organisatie",
-                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Je organisatie › Medewerkers zien camerabeelden</em>."
+                    "text": "De beheerder ziet de camerafoto’s bij het inklokken. Medewerkers zien ze alleen als de organisatie dat aanzet bij <em>Instellingen › Organisatie & medewerkers › Medewerkers zien camerabeelden</em>."
                 },
                 {
                     "label": "Gezondheid van een toestel",

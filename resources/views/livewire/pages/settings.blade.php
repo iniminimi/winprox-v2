@@ -43,8 +43,19 @@
     </div>
     @endif
 
+    @php
+        // Een rubriek verschijnt alleen als ze voor deze gebruiker en organisatie iets bevat.
+        $showTimeSection = $canManageOrganisation && ($hasTimeModule || ($checkmateMode ?? false));
+        $showBrandingSection = $canUpdateTenantBranding && $organisationTenant;
+        $showIntegrationsSection = $canManageOrganisation || $showApiLink;
+    @endphp
+
     @if ($organisationTenant)
-        <x-wp-settings-section :title="__('settings.org.title')">
+        <x-wp-settings-section
+            id="settings-organisation"
+            :title="__('settings.sections.organisation.title')"
+            :lead="__('settings.sections.organisation.lead')"
+        >
             <div class="wp-stack wp-settings-subblocks">
                 <div class="wp-settings-subblock">
                     <h3 class="wp-settings-subblock-title">{{ __('settings.org.details_label') }}</h3>
@@ -118,96 +129,111 @@
 
                 @if ($canManageOrganisation)
                     <div class="wp-settings-subblock">
-                        <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_manage_locations_label') }}</h3>
-                        <label class="wp-switch wp-check--boxed">
-                            <input type="checkbox" wire:model.live="employeesMayManageLocations">
-                            <span class="wp-switch__track" aria-hidden="true"></span>
-                            <span>
-                                {{ __('settings.org.employees_manage_locations_label') }}
-                                <br><span class="wp-hint">{{ __('settings.org.employees_manage_locations_hint') }}</span>
-                            </span>
-                        </label>
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.groups.employee_rights') }}</h3>
+                        <div class="wp-stack-tight">
+                            <label class="wp-switch wp-check--boxed">
+                                <input type="checkbox" wire:model.live="employeesMayManageLocations">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>
+                                    {{ __('settings.org.employees_manage_locations_label') }}
+                                    <br><span class="wp-hint">{{ __('settings.org.employees_manage_locations_hint') }}</span>
+                                </span>
+                            </label>
+                            @if ($organisationTenant?->hasTimeModule() || $organisationTenant?->checkmateMode())
+                                <label class="wp-switch wp-check--boxed">
+                                    <input type="checkbox" wire:model.live="employeesMayViewOtherLocationsPresence">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.org.employees_view_other_presence_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.org.employees_view_other_presence_hint') }}</span>
+                                    </span>
+                                </label>
+                            @endif
+                            @if ($organisationTenant?->hasTimeModule() && ! $organisationTenant?->checkmateMode())
+                                <label class="wp-switch wp-check--boxed">
+                                    <input type="checkbox" wire:model.live="employeesMayCorrectShifts">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.org.employees_correct_shifts_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.org.employees_correct_shifts_hint') }}</span>
+                                    </span>
+                                </label>
+                            @endif
+                            @if ($organisationTenant?->timeRosterEnabled())
+                                <label class="wp-switch wp-check--boxed">
+                                    <input type="checkbox" wire:model.live="employeesMayCorrectRoster">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.org.employees_correct_roster_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.org.employees_correct_roster_hint') }}</span>
+                                    </span>
+                                </label>
+                            @endif
+                            @unless ($organisationTenant?->checkmateMode())
+                                <label class="wp-switch wp-check--boxed">
+                                    <input type="checkbox" wire:model.live="employeesMayViewSense">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.org.employees_view_sense_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.org.employees_view_sense_hint') }}</span>
+                                    </span>
+                                </label>
+                                <label class="wp-switch wp-check--boxed">
+                                    <input type="checkbox" wire:model.live="employeesMayManageScreens">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.org.employees_manage_screens_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.org.employees_manage_screens_hint') }}</span>
+                                    </span>
+                                </label>
+                            @endunless
+                            @if (! ($checkmateMode ?? false))
+                                <label class="wp-switch wp-check--boxed">
+                                    <input type="checkbox" wire:model.live="cameraPhotosStaffEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.org.camera_photos_staff_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.org.camera_photos_staff_hint') }}</span>
+                                    </span>
+                                </label>
+                            @endif
+                        </div>
                     </div>
-                    @if ($organisationTenant?->hasTimeModule() || $organisationTenant?->checkmateMode())
-                        <div class="wp-settings-subblock">
-                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_view_other_presence_label') }}</h3>
-                            <label class="wp-switch wp-check--boxed">
-                                <input type="checkbox" wire:model.live="employeesMayViewOtherLocationsPresence">
-                                <span class="wp-switch__track" aria-hidden="true"></span>
-                                <span>
-                                    {{ __('settings.org.employees_view_other_presence_label') }}
-                                    <br><span class="wp-hint">{{ __('settings.org.employees_view_other_presence_hint') }}</span>
-                                </span>
-                            </label>
-                        </div>
-                    @endif
-                    @if ($organisationTenant?->hasTimeModule() && ! $organisationTenant?->checkmateMode())
-                        <div class="wp-settings-subblock">
-                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_correct_shifts_label') }}</h3>
-                            <label class="wp-switch wp-check--boxed">
-                                <input type="checkbox" wire:model.live="employeesMayCorrectShifts">
-                                <span class="wp-switch__track" aria-hidden="true"></span>
-                                <span>
-                                    {{ __('settings.org.employees_correct_shifts_label') }}
-                                    <br><span class="wp-hint">{{ __('settings.org.employees_correct_shifts_hint') }}</span>
-                                </span>
-                            </label>
-                        </div>
-                    @endif
-                    @if ($organisationTenant?->timeRosterEnabled())
-                        <div class="wp-settings-subblock">
-                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_correct_roster_label') }}</h3>
-                            <label class="wp-switch wp-check--boxed">
-                                <input type="checkbox" wire:model.live="employeesMayCorrectRoster">
-                                <span class="wp-switch__track" aria-hidden="true"></span>
-                                <span>
-                                    {{ __('settings.org.employees_correct_roster_label') }}
-                                    <br><span class="wp-hint">{{ __('settings.org.employees_correct_roster_hint') }}</span>
-                                </span>
-                            </label>
-                        </div>
-                    @endif
-                    @unless ($organisationTenant?->checkmateMode())
-                        <div class="wp-settings-subblock">
-                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_view_sense_label') }}</h3>
-                            <label class="wp-switch wp-check--boxed">
-                                <input type="checkbox" wire:model.live="employeesMayViewSense">
-                                <span class="wp-switch__track" aria-hidden="true"></span>
-                                <span>
-                                    {{ __('settings.org.employees_view_sense_label') }}
-                                    <br><span class="wp-hint">{{ __('settings.org.employees_view_sense_hint') }}</span>
-                                </span>
-                            </label>
-                        </div>
-                        <div class="wp-settings-subblock">
-                            <h3 class="wp-settings-subblock-title">{{ __('settings.org.employees_manage_screens_label') }}</h3>
-                            <label class="wp-switch wp-check--boxed">
-                                <input type="checkbox" wire:model.live="employeesMayManageScreens">
-                                <span class="wp-switch__track" aria-hidden="true"></span>
-                                <span>
-                                    {{ __('settings.org.employees_manage_screens_label') }}
-                                    <br><span class="wp-hint">{{ __('settings.org.employees_manage_screens_hint') }}</span>
-                                </span>
-                            </label>
-                        </div>
-                    @endunless
-                @endif
 
-                @if ($canManageOrganisation)
                     <div class="wp-settings-subblock">
-                        <h3 class="wp-settings-subblock-title">{{ __('settings.security.passkey_login') }}</h3>
-                        <label class="wp-switch wp-check--boxed">
-                            <input type="checkbox" wire:model.live="backofficePhoneLogin">
-                            <span class="wp-switch__track" aria-hidden="true"></span>
-                            <span>
-                                {{ __('settings.security.passkey_login') }}
-                                <br><span class="wp-hint">{{ __('settings.security.passkey_login_hint') }}</span>
-                            </span>
-                        </label>
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.groups.security') }}</h3>
+                        <div class="wp-stack">
+                            <label class="wp-switch wp-check--boxed">
+                                <input type="checkbox" wire:model.live="backofficePhoneLogin">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>
+                                    {{ __('settings.security.passkey_login') }}
+                                    <br><span class="wp-hint">{{ __('settings.security.passkey_login_hint') }}</span>
+                                </span>
+                            </label>
+                            <label class="wp-check wp-check--boxed">
+                                <input type="checkbox" wire:model="loginAlertEnabled">
+                                <span>
+                                    {{ __('settings.security.alert_hours') }}
+                                    <br><span class="wp-hint">{{ __('settings.security.alert_hours_hint') }}</span>
+                                </span>
+                            </label>
+                            <div class="wp-cluster">
+                                <label class="wp-field">
+                                    <span class="wp-label">{{ __('settings.security.alert_start') }}</span>
+                                    <input type="time" class="wp-input" wire:model="loginAlertStart">
+                                </label>
+                                <label class="wp-field">
+                                    <span class="wp-label">{{ __('settings.security.alert_end') }}</span>
+                                    <input type="time" class="wp-input" wire:model="loginAlertEnd">
+                                </label>
+                            </div>
+                            @error('loginAlertStart') <p class="wp-error">{{ $message }}</p> @enderror
+                            @error('loginAlertEnd') <p class="wp-error">{{ $message }}</p> @enderror
+                            <button type="button" class="btn btn--primary btn--sm" wire:click="saveLoginSecurity">{{ __('settings.security.save') }}</button>
+                        </div>
                     </div>
-                @endif
 
-                @if ($canManageOrganisation)
                     <div class="wp-settings-subblock">
                         <h3 class="wp-settings-subblock-title">{{ __('settings.org.translations_label') }}</h3>
                         <label class="wp-switch wp-check--boxed">
@@ -220,8 +246,302 @@
                         </label>
                     </div>
                 @endif
+            </div>
+        </x-wp-settings-section>
+    @endif
 
-                @if ($canManageOrganisation && ! ($checkmateMode ?? false))
+    @if ($showTimeSection)
+        <x-wp-settings-section
+            id="settings-time"
+            :title="__('settings.sections.time.title')"
+            :lead="__('settings.sections.time.lead')"
+        >
+            <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.lead') }}</p>
+            <div class="wp-stack wp-settings-subblocks">
+                <form wire:submit="saveTimeClockSecurity" class="wp-stack wp-settings-subblocks">
+                    @unless ($checkmateMode ?? false)
+                        <div class="wp-settings-subblock">
+                            <h3 class="wp-settings-subblock-title">{{ __('settings.groups.clock_workers') }}</h3>
+                            <div class="wp-stack">
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="timeBackofficeClock">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>{{ __('settings.time_clock.backoffice_clock') }}</span>
+                                </label>
+                                <p class="wp-hint">{{ __('settings.time_clock.backoffice_clock_hint') }}</p>
+                                @error('time_backoffice_clock') <p class="wp-error">{{ $message }}</p> @enderror
+
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="timeAllowExternalWorkers">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>{{ __('settings.time_clock.allow_external_workers') }}</span>
+                                </label>
+                                <p class="wp-hint">{{ __('settings.time_clock.allow_external_workers_hint') }}</p>
+                                @error('time_allow_external_workers') <p class="wp-error">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+                    @endunless
+
+                    <div class="wp-settings-subblock">
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.time_clock.title') }}</h3>
+                        <div class="wp-stack">
+                            <label class="wp-switch">
+                                <input type="checkbox" wire:model="timeRequireWorkerPin">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('settings.time_clock.require_pin') }}</span>
+                            </label>
+                            <p class="wp-hint">{{ __('settings.time_clock.require_pin_hint') }}</p>
+                            @error('timeRequireWorkerPin') <p class="wp-error">{{ $message }}</p> @enderror
+
+                            @unless ($checkmateMode ?? false)
+                            <div class="wp-field">
+                                <label class="wp-label" for="timeWorkerLockoutRelease">{{ __('settings.time_clock.lockout_release') }}</label>
+                                <select id="timeWorkerLockoutRelease" class="wp-select" wire:model="timeWorkerLockoutRelease">
+                                    @foreach (\App\Enums\WorkerLockoutRelease::cases() as $lockoutRelease)
+                                        <option value="{{ $lockoutRelease->value }}">{{ __($lockoutRelease->labelKey()) }}</option>
+                                    @endforeach
+                                </select>
+                                <p class="wp-hint">{{ __('settings.time_clock.lockout_release_hint') }}</p>
+                                @error('worker_lockout_release_minutes') <p class="wp-error">{{ $message }}</p> @enderror
+                            </div>
+                            @endunless
+
+                            @unless ($checkmateMode ?? false)
+                            <label class="wp-switch">
+                                <input type="checkbox" wire:model="timeWorkerPasskeys">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('settings.time_clock.worker_passkeys') }}</span>
+                            </label>
+                            <p class="wp-hint">{{ __('settings.time_clock.worker_passkeys_hint') }}</p>
+                            @error('timeWorkerPasskeys') <p class="wp-error">{{ $message }}</p> @enderror
+                            @endunless
+
+                            @if (! ($checkmateMode ?? false))
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="timeEvacuationList">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>{{ __('settings.time_clock.evacuation_list') }}</span>
+                                </label>
+                                <p class="wp-hint">{{ __('settings.time_clock.evacuation_list_hint') }}</p>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="wp-settings-subblock">
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.time_clock.work_on_location_title') }}</h3>
+                        <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.work_on_location_hint') }}</p>
+                        <div class="wp-stack">
+                            @unless ($checkmateMode ?? false)
+                            <label class="wp-switch">
+                                <input type="checkbox" wire:model="timeGpsOnClock">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('settings.time_clock.gps_on_clock') }}</span>
+                            </label>
+                            <p class="wp-hint">{{ __('settings.time_clock.gps_on_clock_hint') }}</p>
+                            @endunless
+
+                            <label class="wp-switch">
+                                <input type="checkbox" wire:model="timeGpsVisits">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('settings.time_clock.gps_visits') }}</span>
+                            </label>
+                            <p class="wp-hint">{{ __('settings.time_clock.gps_visits_hint') }}</p>
+                            {{-- Straal alleen tonen als werkbezoeken aanstaan; het veld blijft in het formulier zodat de waarde bewaard blijft. --}}
+                            <div class="wp-field" x-show="$wire.timeGpsVisits" x-cloak>
+                                <label class="wp-label" for="timeGpsVisitRadius">{{ __('settings.time_clock.gps_visit_radius') }}</label>
+                                <div class="wp-cluster">
+                                    <div class="wp-field--code">
+                                        <input type="number" id="timeGpsVisitRadius" class="wp-input" wire:model="timeGpsVisitRadiusMeters" min="10" max="2000" step="5">
+                                    </div>
+                                    <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.gps_visit_radius_hint') }}</p>
+                                </div>
+                            </div>
+                            @error('time_gps_visit_radius_meters') <p class="wp-error">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.time_clock.save') }}</button>
+                </form>
+
+                @if ($hasTimeModule && ! ($checkmateMode ?? false))
+                    <div class="wp-settings-subblock">
+                        <h3 id="settings-roster" class="wp-settings-subblock-title">{{ __('settings.time_clock.roster') }}</h3>
+                        <form wire:submit="saveTimeRoster" class="wp-stack">
+                            <label class="wp-switch">
+                                <input type="checkbox" wire:model="timeRosterEnabled">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('settings.time_clock.roster_label') }}</span>
+                            </label>
+                            <p class="wp-hint">{{ __('settings.time_clock.roster_hint') }}</p>
+                            @error('time_roster_enabled') <p class="wp-error">{{ $message }}</p> @enderror
+                            @if ($timeRosterEnabled)
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="timeTeamRoster">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>{{ __('settings.time_clock.team_roster') }}</span>
+                                </label>
+                                <p class="wp-hint">{{ __('settings.time_clock.team_roster_hint') }}</p>
+                                @error('time_team_roster') <p class="wp-error">{{ $message }}</p> @enderror
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="timeClockReminders">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>{{ __('settings.time_clock.clock_reminders') }}</span>
+                                </label>
+                                <p class="wp-hint">{{ __('settings.time_clock.clock_reminders_hint') }}</p>
+                                @error('time_clock_reminders') <p class="wp-error">{{ $message }}</p> @enderror
+                                <div class="wp-field">
+                                    <label class="wp-label" for="timeClockReminderMinutes">{{ __('settings.time_clock.clock_reminder_minutes') }}</label>
+                                    <div class="wp-cluster">
+                                        <div class="wp-field--code">
+                                            <input type="number" id="timeClockReminderMinutes" class="wp-input" wire:model="timeClockReminderMinutes" min="1" max="60" step="1">
+                                        </div>
+                                        <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.clock_reminder_minutes_hint') }}</p>
+                                    </div>
+                                </div>
+                                @error('time_clock_reminder_minutes') <p class="wp-error">{{ $message }}</p> @enderror
+                            @endif
+                            <button type="submit" class="btn btn--primary btn--sm">{{ __('common.button.save') }}</button>
+                        </form>
+                    </div>
+                @endif
+            </div>
+        </x-wp-settings-section>
+    @endif
+
+    @if ($canManageOrganisation)
+        <x-wp-settings-section
+            id="settings-work"
+            :title="__('settings.sections.work.title')"
+            :lead="__('settings.sections.work.lead')"
+        >
+            <div class="wp-stack wp-settings-subblocks">
+                @unless ($checkmateMode ?? false)
+                    <div class="wp-settings-subblock">
+                        <h3 id="settings-work-menu" class="wp-settings-subblock-title">{{ __('settings.work_menu.title') }}</h3>
+                        <form wire:submit="saveWorkMenuSettings" class="wp-stack">
+                            <p class="wp-muted wp-text-sm">{{ __('settings.work_menu.hint') }}</p>
+                            <div class="wp-stack-tight">
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model.live="workMenuIssuesTasksEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.work_menu.issues_tasks_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.work_menu.issues_tasks_hint') }}</span>
+                                    </span>
+                                </label>
+                                @if ($workMenuIssuesTasksEnabled)
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="workMenuInspectionRoundsEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.work_menu.inspection_rounds_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.work_menu.inspection_rounds_hint') }}</span>
+                                    </span>
+                                </label>
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="workMenuChecklistsEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.work_menu.checklists_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.work_menu.checklists_hint') }}</span>
+                                    </span>
+                                </label>
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="workMenuUnitChecksEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.work_menu.unit_checks_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.work_menu.unit_checks_hint') }}</span>
+                                    </span>
+                                </label>
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="workMenuCalendarEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.work_menu.calendar_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.work_menu.calendar_hint') }}</span>
+                                    </span>
+                                </label>
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="workMenuReservationsEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.work_menu.reservations_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.work_menu.reservations_hint') }}</span>
+                                    </span>
+                                </label>
+                                <label class="wp-switch">
+                                    <input type="checkbox" wire:model="workMenuUnitMeasurementsEnabled">
+                                    <span class="wp-switch__track" aria-hidden="true"></span>
+                                    <span>
+                                        {{ __('settings.work_menu.unit_measurements_label') }}
+                                        <br><span class="wp-hint">{{ __('settings.work_menu.unit_measurements_hint') }}</span>
+                                    </span>
+                                </label>
+                                @endif
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.work_menu.confirm') }}</button>
+                        </form>
+                    </div>
+                @endunless
+
+                <div class="wp-settings-subblock">
+                    <h3 class="wp-settings-subblock-title">{{ __('settings.customers_on_location.title') }}</h3>
+                    <p class="wp-muted wp-text-sm">{{ __('settings.customers_on_location.lead') }}</p>
+                    <form wire:submit="saveCustomersOnLocation" class="wp-stack">
+                        <label class="wp-switch">
+                            <input
+                                type="checkbox"
+                                wire:model="customersOnLocation"
+                                @disabled($checkmateMode ?? false)
+                            >
+                            <span class="wp-switch__track" aria-hidden="true"></span>
+                            <span>{{ __('settings.customers_on_location.label') }}</span>
+                        </label>
+                        <p class="wp-hint">
+                            @if ($checkmateMode ?? false)
+                                {{ __('settings.customers_on_location.checkmate_hint') }}
+                            @else
+                                {{ __('settings.customers_on_location.hint') }}
+                            @endif
+                        </p>
+                        @error('customersOnLocation') <p class="wp-error">{{ $message }}</p> @enderror
+                        @unless ($checkmateMode ?? false)
+                            <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.customers_on_location.save') }}</button>
+                        @endunless
+                    </form>
+                </div>
+
+                @unless ($checkmateMode ?? false)
+                    <div class="wp-settings-subblock">
+                        <h3 id="settings-messages" class="wp-settings-subblock-title">{{ __('settings.messages.title') }}</h3>
+                        <p class="wp-muted wp-text-sm">{{ __('settings.messages.lead') }}</p>
+                        <form wire:submit="saveMessagesSettings" class="wp-stack">
+                            <label class="wp-switch">
+                                <input type="checkbox" wire:model.live="messagesEnabled">
+                                <span class="wp-switch__track" aria-hidden="true"></span>
+                                <span>{{ __('settings.messages.label') }}</span>
+                            </label>
+                            <p class="wp-hint">{{ __('settings.messages.hint') }}</p>
+                            @if ($messagesEnabled)
+                                <fieldset class="wp-stack-tight">
+                                    <legend class="wp-label">{{ __('settings.messages.scope_label') }}</legend>
+                                    <label class="wp-check">
+                                        <input type="radio" wire:model="messagesContactScope" value="location">
+                                        <span>{{ __('settings.messages.scope_location') }}</span>
+                                    </label>
+                                    <label class="wp-check">
+                                        <input type="radio" wire:model="messagesContactScope" value="tenant">
+                                        <span>{{ __('settings.messages.scope_tenant') }}</span>
+                                    </label>
+                                </fieldset>
+                            @endif
+                            @error('messagesEnabled') <p class="wp-error">{{ $message }}</p> @enderror
+                            @error('messagesContactScope') <p class="wp-error">{{ $message }}</p> @enderror
+                            <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.messages.save') }}</button>
+                        </form>
+                    </div>
+
                     <div class="wp-settings-subblock">
                         <h3 class="wp-settings-subblock-title">{{ __('settings.org.photo_album_label') }}</h3>
                         <label class="wp-switch wp-check--boxed">
@@ -233,358 +553,17 @@
                             </span>
                         </label>
                     </div>
-                    <div class="wp-settings-subblock">
-                        <h3 class="wp-settings-subblock-title">{{ __('settings.org.camera_photos_staff_label') }}</h3>
-                        <label class="wp-switch wp-check--boxed">
-                            <input type="checkbox" wire:model.live="cameraPhotosStaffEnabled">
-                            <span class="wp-switch__track" aria-hidden="true"></span>
-                            <span>
-                                {{ __('settings.org.camera_photos_staff_label') }}
-                                <br><span class="wp-hint">{{ __('settings.org.camera_photos_staff_hint') }}</span>
-                            </span>
-                        </label>
-                    </div>
-                @endif
-
-                @if (! ($checkmateMode ?? false) && ($organisationTenant?->workMenuIssuesTasksEnabled() ?? true))
-                    <div class="wp-settings-subblock">
-                        <h3 class="wp-settings-subblock-title">{{ __('settings.notifications.title') }}</h3>
-                        <p class="wp-muted wp-text-sm">{{ __('settings.notifications.hint') }}</p>
-                        <label class="wp-switch wp-check--boxed">
-                            <input type="checkbox" wire:model.live="notifyOnNewIssueEmail">
-                            <span class="wp-switch__track" aria-hidden="true"></span>
-                            <span>
-                                {{ __('settings.notifications.new_qr_issue_label') }}
-                                <br><span class="wp-hint">{{ __('settings.notifications.new_qr_issue_hint') }}</span>
-                            </span>
-                        </label>
-                    </div>
-                @endif
+                @endunless
             </div>
         </x-wp-settings-section>
     @endif
 
-    @if ($canManageOrganisation)
-        <x-wp-settings-section :title="__('settings.security.title')">
-            <div class="wp-stack">
-                <label class="wp-check wp-check--boxed">
-                    <input type="checkbox" wire:model="loginAlertEnabled">
-                    <span>
-                        {{ __('settings.security.alert_hours') }}
-                        <br><span class="wp-hint">{{ __('settings.security.alert_hours_hint') }}</span>
-                    </span>
-                </label>
-                <div class="wp-cluster">
-                    <label class="wp-field">
-                        <span class="wp-label">{{ __('settings.security.alert_start') }}</span>
-                        <input type="time" class="wp-input" wire:model="loginAlertStart">
-                    </label>
-                    <label class="wp-field">
-                        <span class="wp-label">{{ __('settings.security.alert_end') }}</span>
-                        <input type="time" class="wp-input" wire:model="loginAlertEnd">
-                    </label>
-                </div>
-                @error('loginAlertStart') <p class="wp-error">{{ $message }}</p> @enderror
-                @error('loginAlertEnd') <p class="wp-error">{{ $message }}</p> @enderror
-                <button type="button" class="btn btn--primary btn--sm" wire:click="saveLoginSecurity">{{ __('settings.security.save') }}</button>
-            </div>
-        </x-wp-settings-section>
-    @endif
-
-    @if ($canManageOrganisation && ! ($checkmateMode ?? false))
-        <x-wp-settings-section :title="__('settings.work_menu.title')" titleId="settings-work-menu">
-            <form wire:submit="saveWorkMenuSettings" class="wp-stack">
-                <p class="wp-muted wp-text-sm">{{ __('settings.work_menu.hint') }}</p>
-                <div class="wp-stack-tight">
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model.live="workMenuIssuesTasksEnabled">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>
-                            {{ __('settings.work_menu.issues_tasks_label') }}
-                            <br><span class="wp-hint">{{ __('settings.work_menu.issues_tasks_hint') }}</span>
-                        </span>
-                    </label>
-                    @if ($workMenuIssuesTasksEnabled)
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="workMenuInspectionRoundsEnabled">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>
-                            {{ __('settings.work_menu.inspection_rounds_label') }}
-                            <br><span class="wp-hint">{{ __('settings.work_menu.inspection_rounds_hint') }}</span>
-                        </span>
-                    </label>
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="workMenuChecklistsEnabled">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>
-                            {{ __('settings.work_menu.checklists_label') }}
-                            <br><span class="wp-hint">{{ __('settings.work_menu.checklists_hint') }}</span>
-                        </span>
-                    </label>
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="workMenuUnitChecksEnabled">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>
-                            {{ __('settings.work_menu.unit_checks_label') }}
-                            <br><span class="wp-hint">{{ __('settings.work_menu.unit_checks_hint') }}</span>
-                        </span>
-                    </label>
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="workMenuCalendarEnabled">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>
-                            {{ __('settings.work_menu.calendar_label') }}
-                            <br><span class="wp-hint">{{ __('settings.work_menu.calendar_hint') }}</span>
-                        </span>
-                    </label>
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="workMenuReservationsEnabled">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>
-                            {{ __('settings.work_menu.reservations_label') }}
-                            <br><span class="wp-hint">{{ __('settings.work_menu.reservations_hint') }}</span>
-                        </span>
-                    </label>
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="workMenuUnitMeasurementsEnabled">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>
-                            {{ __('settings.work_menu.unit_measurements_label') }}
-                            <br><span class="wp-hint">{{ __('settings.work_menu.unit_measurements_hint') }}</span>
-                        </span>
-                    </label>
-                    @endif
-                </div>
-                <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.work_menu.confirm') }}</button>
-            </form>
-        </x-wp-settings-section>
-    @endif
-
-    @if ($canManageOrganisation)
-        <x-wp-settings-section :title="__('settings.customers_on_location.title')">
-            <p class="wp-muted wp-text-sm">{{ __('settings.customers_on_location.lead') }}</p>
-            <form wire:submit="saveCustomersOnLocation" class="wp-stack">
-                <label class="wp-switch">
-                    <input
-                        type="checkbox"
-                        wire:model="customersOnLocation"
-                        @disabled($checkmateMode ?? false)
-                    >
-                    <span class="wp-switch__track" aria-hidden="true"></span>
-                    <span>{{ __('settings.customers_on_location.label') }}</span>
-                </label>
-                <p class="wp-hint">
-                    @if ($checkmateMode ?? false)
-                        {{ __('settings.customers_on_location.checkmate_hint') }}
-                    @else
-                        {{ __('settings.customers_on_location.hint') }}
-                    @endif
-                </p>
-                @error('customersOnLocation') <p class="wp-error">{{ $message }}</p> @enderror
-                @unless ($checkmateMode ?? false)
-                    <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.customers_on_location.save') }}</button>
-                @endunless
-            </form>
-        </x-wp-settings-section>
-    @endif
-
-    @if ($canManageOrganisation && ! ($checkmateMode ?? false))
-        <x-wp-settings-section :title="__('settings.messages.title')" titleId="settings-messages">
-            <p class="wp-muted wp-text-sm">{{ __('settings.messages.lead') }}</p>
-            <form wire:submit="saveMessagesSettings" class="wp-stack">
-                <label class="wp-switch">
-                    <input type="checkbox" wire:model.live="messagesEnabled">
-                    <span class="wp-switch__track" aria-hidden="true"></span>
-                    <span>{{ __('settings.messages.label') }}</span>
-                </label>
-                <p class="wp-hint">{{ __('settings.messages.hint') }}</p>
-                @if ($messagesEnabled)
-                    <fieldset class="wp-stack-tight">
-                        <legend class="wp-label">{{ __('settings.messages.scope_label') }}</legend>
-                        <label class="wp-check">
-                            <input type="radio" wire:model="messagesContactScope" value="location">
-                            <span>{{ __('settings.messages.scope_location') }}</span>
-                        </label>
-                        <label class="wp-check">
-                            <input type="radio" wire:model="messagesContactScope" value="tenant">
-                            <span>{{ __('settings.messages.scope_tenant') }}</span>
-                        </label>
-                    </fieldset>
-                @endif
-                @error('messagesEnabled') <p class="wp-error">{{ $message }}</p> @enderror
-                @error('messagesContactScope') <p class="wp-error">{{ $message }}</p> @enderror
-                <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.messages.save') }}</button>
-            </form>
-        </x-wp-settings-section>
-    @endif
-
-    @if ($canManageOrganisation && ($hasTimeModule || ($checkmateMode ?? false)))
-        <x-wp-settings-section :title="__('settings.time_clock.title')">
-            <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.lead') }}</p>
-            <form wire:submit="saveTimeClockSecurity" class="wp-stack">
-                @unless ($checkmateMode ?? false)
-                <label class="wp-switch">
-                    <input type="checkbox" wire:model="timeBackofficeClock">
-                    <span class="wp-switch__track" aria-hidden="true"></span>
-                    <span>{{ __('settings.time_clock.backoffice_clock') }}</span>
-                </label>
-                <p class="wp-hint">{{ __('settings.time_clock.backoffice_clock_hint') }}</p>
-                @error('time_backoffice_clock') <p class="wp-error">{{ $message }}</p> @enderror
-
-                <label class="wp-switch">
-                    <input type="checkbox" wire:model="timeAllowExternalWorkers">
-                    <span class="wp-switch__track" aria-hidden="true"></span>
-                    <span>{{ __('settings.time_clock.allow_external_workers') }}</span>
-                </label>
-                <p class="wp-hint">{{ __('settings.time_clock.allow_external_workers_hint') }}</p>
-                @error('time_allow_external_workers') <p class="wp-error">{{ $message }}</p> @enderror
-                @endunless
-
-                @if ($timeRosterEnabled && ! ($checkmateMode ?? false))
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="timeTeamRoster">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>{{ __('settings.time_clock.team_roster') }}</span>
-                    </label>
-                    <p class="wp-hint">{{ __('settings.time_clock.team_roster_hint') }}</p>
-                    @error('time_team_roster') <p class="wp-error">{{ $message }}</p> @enderror
-                @endif
-
-                <label class="wp-switch">
-                    <input type="checkbox" wire:model="timeRequireWorkerPin">
-                    <span class="wp-switch__track" aria-hidden="true"></span>
-                    <span>{{ __('settings.time_clock.require_pin') }}</span>
-                </label>
-                <p class="wp-hint">{{ __('settings.time_clock.require_pin_hint') }}</p>
-                @error('timeRequireWorkerPin') <p class="wp-error">{{ $message }}</p> @enderror
-
-                @unless ($checkmateMode ?? false)
-                <div class="wp-field">
-                    <label class="wp-label" for="timeWorkerLockoutRelease">{{ __('settings.time_clock.lockout_release') }}</label>
-                    <select id="timeWorkerLockoutRelease" class="wp-select" wire:model="timeWorkerLockoutRelease">
-                        @foreach (\App\Enums\WorkerLockoutRelease::cases() as $lockoutRelease)
-                            <option value="{{ $lockoutRelease->value }}">{{ __($lockoutRelease->labelKey()) }}</option>
-                        @endforeach
-                    </select>
-                    <p class="wp-hint">{{ __('settings.time_clock.lockout_release_hint') }}</p>
-                    @error('worker_lockout_release_minutes') <p class="wp-error">{{ $message }}</p> @enderror
-                </div>
-                @endunless
-
-                @unless ($checkmateMode ?? false)
-                <label class="wp-switch">
-                    <input type="checkbox" wire:model="timeWorkerPasskeys">
-                    <span class="wp-switch__track" aria-hidden="true"></span>
-                    <span>{{ __('settings.time_clock.worker_passkeys') }}</span>
-                </label>
-                <p class="wp-hint">{{ __('settings.time_clock.worker_passkeys_hint') }}</p>
-                @error('timeWorkerPasskeys') <p class="wp-error">{{ $message }}</p> @enderror
-                @endunless
-
-                @if (! ($checkmateMode ?? false))
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="timeEvacuationList">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>{{ __('settings.time_clock.evacuation_list') }}</span>
-                    </label>
-                    <p class="wp-hint">{{ __('settings.time_clock.evacuation_list_hint') }}</p>
-                @endif
-
-                <div class="wp-settings-subblock">
-                    <h3 class="wp-settings-subblock-title">{{ __('settings.time_clock.work_on_location_title') }}</h3>
-                    <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.work_on_location_hint') }}</p>
-                    <div class="wp-stack">
-                        @unless ($checkmateMode ?? false)
-                        <label class="wp-switch">
-                            <input type="checkbox" wire:model="timeGpsOnClock">
-                            <span class="wp-switch__track" aria-hidden="true"></span>
-                            <span>{{ __('settings.time_clock.gps_on_clock') }}</span>
-                        </label>
-                        <p class="wp-hint">{{ __('settings.time_clock.gps_on_clock_hint') }}</p>
-                        @endunless
-
-                        <label class="wp-switch">
-                            <input type="checkbox" wire:model="timeGpsVisits">
-                            <span class="wp-switch__track" aria-hidden="true"></span>
-                            <span>{{ __('settings.time_clock.gps_visits') }}</span>
-                        </label>
-                        <p class="wp-hint">{{ __('settings.time_clock.gps_visits_hint') }}</p>
-                        <div class="wp-field">
-                            <label class="wp-label" for="timeGpsVisitRadius">{{ __('settings.time_clock.gps_visit_radius') }}</label>
-                            <div class="wp-cluster">
-                                <div class="wp-field--code">
-                                    <input type="number" id="timeGpsVisitRadius" class="wp-input" wire:model="timeGpsVisitRadiusMeters" min="10" max="2000" step="5">
-                                </div>
-                                <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.gps_visit_radius_hint') }}</p>
-                            </div>
-                        </div>
-                        @error('time_gps_visit_radius_meters') <p class="wp-error">{{ $message }}</p> @enderror
-                    </div>
-                </div>
-
-                <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.time_clock.save') }}</button>
-            </form>
-        </x-wp-settings-section>
-        @if ($hasTimeModule && ! ($checkmateMode ?? false))
-        <x-wp-settings-section :title="__('settings.time_clock.roster')" titleId="settings-roster">
-            <form wire:submit="saveTimeRoster" class="wp-stack">
-                <label class="wp-switch">
-                    <input type="checkbox" wire:model="timeRosterEnabled">
-                    <span class="wp-switch__track" aria-hidden="true"></span>
-                    <span>{{ __('settings.time_clock.roster_label') }}</span>
-                </label>
-                <p class="wp-hint">{{ __('settings.time_clock.roster_hint') }}</p>
-                @error('time_roster_enabled') <p class="wp-error">{{ $message }}</p> @enderror
-                @if ($timeRosterEnabled)
-                    <label class="wp-switch">
-                        <input type="checkbox" wire:model="timeClockReminders">
-                        <span class="wp-switch__track" aria-hidden="true"></span>
-                        <span>{{ __('settings.time_clock.clock_reminders') }}</span>
-                    </label>
-                    <p class="wp-hint">{{ __('settings.time_clock.clock_reminders_hint') }}</p>
-                    @error('time_clock_reminders') <p class="wp-error">{{ $message }}</p> @enderror
-                    <div class="wp-field">
-                        <label class="wp-label" for="timeClockReminderMinutes">{{ __('settings.time_clock.clock_reminder_minutes') }}</label>
-                        <div class="wp-cluster">
-                            <div class="wp-field--code">
-                                <input type="number" id="timeClockReminderMinutes" class="wp-input" wire:model="timeClockReminderMinutes" min="1" max="60" step="1">
-                            </div>
-                            <p class="wp-muted wp-text-sm">{{ __('settings.time_clock.clock_reminder_minutes_hint') }}</p>
-                        </div>
-                    </div>
-                    @error('time_clock_reminder_minutes') <p class="wp-error">{{ $message }}</p> @enderror
-                @endif
-                <button type="submit" class="btn btn--primary btn--sm">{{ __('common.button.save') }}</button>
-            </form>
-        </x-wp-settings-section>
-        @endif
-    @endif
-
-    @can('managePasskeys', auth()->user())
-        <x-wp-settings-section :title="__('settings.passkeys.title')" titleId="settings-passkeys">
-            <livewire:auth.my-passkeys />
-        </x-wp-settings-section>
-    @endcan
-
-    <x-wp-settings-section :title="__('settings.style.title')">
-        <p class="wp-muted">{{ __('settings.style.hint') }}</p>
-        <div class="wp-style-options" role="radiogroup" aria-label="{{ __('settings.style.title') }}">
-            @foreach ($themeChoices as $choice)
-                <label class="wp-style-option {{ $uiTheme === $choice->value ? 'is-selected' : '' }}">
-                    <input
-                        type="radio"
-                        name="uiTheme"
-                        value="{{ $choice->value }}"
-                        wire:model.live="uiTheme"
-                        class="wp-style-option-input"
-                    >
-                    <span class="wp-style-option-label">{{ __('settings.style.options.'.$choice->value.'.label') }}</span>
-                    <span class="wp-style-option-desc">{{ __('settings.style.options.'.$choice->value.'.description') }}</span>
-                </label>
-            @endforeach
-        </div>
-
-        @if ($canUpdateTenantBranding && $organisationTenant)
+    @if ($showBrandingSection)
+        <x-wp-settings-section
+            id="settings-branding"
+            :title="__('settings.sections.branding.title')"
+            :lead="__('settings.sections.branding.lead')"
+        >
             <div class="wp-stack wp-settings-subblocks">
                 <div class="wp-settings-subblock" x-data="{ target: 'portal' }">
                     <h3 class="wp-settings-subblock-title">{{ __('settings.org.background_label') }}</h3>
@@ -763,143 +742,212 @@
                         </div>
                     </form>
                 </div>
-            </div>
-        @endif
-    </x-wp-settings-section>
 
-    @if ($canUpdateTenantBranding && $organisationTenant)
-        @if (! ($checkmateMode ?? false))
-            <x-wp-settings-section :title="__('settings.qr_stickers.title')">
-                <p class="wp-muted wp-text-sm">{{ __('settings.qr_stickers.hint') }}</p>
-                @include('livewire.pages.partials.qr-branding-editor')
-            </x-wp-settings-section>
-        @endif
+                @unless ($checkmateMode ?? false)
+                    <div class="wp-settings-subblock">
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.qr_stickers.title') }}</h3>
+                        <p class="wp-muted wp-text-sm">{{ __('settings.qr_stickers.hint') }}</p>
+                        @include('livewire.pages.partials.qr-branding-editor')
+                    </div>
+                @endunless
+            </div>
+        </x-wp-settings-section>
     @endif
 
-    @if ($canManageOrganisation && ($hasTimeModule || ($checkmateMode ?? false)))
+    @if ($showIntegrationsSection)
         <x-wp-settings-section
-            id="settings-presence"
-            :title="__('settings.presence.title')"
-            class="{{ $presenceComplianceEnabled ? '' : 'wp-settings-section--locked' }}"
-            :open-by-default="request()->query('open') === 'presence'"
+            id="settings-integrations"
+            :title="__('settings.sections.integrations.title')"
+            :lead="__('settings.sections.integrations.lead')"
+            :open-by-default="in_array(request()->query('open'), ['presence', 'privacy'], true)"
         >
-            @if (! $presenceComplianceEnabled)
-                @if ($presenceComplianceRequested ?? false)
-                    <div class="wp-flash wp-flash--muted" role="status">
-                        {{ __('settings.presence.request_pending') }}
+            <div class="wp-stack wp-settings-subblocks">
+                @if ($canManageOrganisation && ($hasTimeModule || ($checkmateMode ?? false)))
+                    <div id="settings-presence" @class(['wp-settings-subblock', 'wp-settings-subblock--locked' => ! $presenceComplianceEnabled])>
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.presence.title') }}</h3>
+                        <div class="wp-stack-tight">
+                            @if (! $presenceComplianceEnabled)
+                                @if ($presenceComplianceRequested ?? false)
+                                    <div class="wp-flash wp-flash--muted" role="status">
+                                        {{ __('settings.presence.request_pending') }}
+                                    </div>
+                                @elseif ($checkmateMode ?? false)
+                                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.lead') }}</p>
+                                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.request_intro') }}</p>
+                                    <form wire:submit="requestPresenceCompliance" class="wp-stack">
+                                        <div class="wp-field">
+                                            <label class="wp-label" for="enterpriseNumber">{{ __('settings.presence.enterprise_number') }}</label>
+                                            <input type="text" id="enterpriseNumber" class="wp-input" wire:model="enterpriseNumber" autocomplete="off" inputmode="numeric">
+                                            <p class="wp-hint">{{ __('settings.presence.enterprise_hint') }}</p>
+                                            @error('enterpriseNumber') <p class="wp-error">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div class="wp-field">
+                                            <label class="wp-label" for="foreignVatNumber">{{ __('settings.presence.foreign_vat') }}</label>
+                                            <input type="text" id="foreignVatNumber" class="wp-input" wire:model="foreignVatNumber" autocomplete="off">
+                                            <p class="wp-hint">{{ __('settings.presence.foreign_vat_hint') }}</p>
+                                            @error('foreignVatNumber') <p class="wp-error">{{ $message }}</p> @enderror
+                                        </div>
+                                        <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.presence.request_submit') }}</button>
+                                    </form>
+                                @else
+                                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.lead') }}</p>
+                                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.request_hint') }}</p>
+                                    <a href="mailto:{{ __('contact.email') }}" class="btn btn--ghost btn--sm">{{ __('contact.email') }}</a>
+                                @endif
+                                @error('presenceComplianceEnabled') <p class="wp-error">{{ $message }}</p> @enderror
+                            @else
+                                <p class="wp-muted wp-text-sm">{{ __('settings.presence.enabled_note') }}</p>
+                                <form wire:submit="savePresenceCompliance" class="wp-stack">
+                                    @if (count($availablePresenceScopes) > 1)
+                                        <div class="wp-field">
+                                            <label class="wp-label" for="presenceComplianceScope">{{ __('settings.presence.scope') }}</label>
+                                            <select id="presenceComplianceScope" class="wp-select" wire:model="presenceComplianceScope">
+                                                @foreach ($availablePresenceScopes as $scope)
+                                                    <option value="{{ $scope->value }}">{{ __($scope->settingsLabelKey()) }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('presenceComplianceScope') <p class="wp-error">{{ $message }}</p> @enderror
+                                        </div>
+                                    @endif
+
+                                    <div class="wp-field">
+                                        <label class="wp-label" for="enterpriseNumber">{{ __('settings.presence.enterprise_number') }}</label>
+                                        <input type="text" id="enterpriseNumber" class="wp-input" wire:model="enterpriseNumber" autocomplete="off" inputmode="numeric">
+                                        <p class="wp-hint">{{ __('settings.presence.enterprise_hint') }}</p>
+                                        @error('enterpriseNumber') <p class="wp-error">{{ $message }}</p> @enderror
+                                    </div>
+
+                                    <div class="wp-field">
+                                        <label class="wp-label" for="foreignVatNumber">{{ __('settings.presence.foreign_vat') }}</label>
+                                        <input type="text" id="foreignVatNumber" class="wp-input" wire:model="foreignVatNumber" autocomplete="off">
+                                        <p class="wp-hint">{{ __('settings.presence.foreign_vat_hint') }}</p>
+                                        @error('foreignVatNumber') <p class="wp-error">{{ $message }}</p> @enderror
+                                    </div>
+
+                                    <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.presence.save') }}</button>
+                                </form>
+
+                                <p class="wp-mt-4">
+                                    <a href="{{ route('time.ciao.index') }}" class="btn btn--sm btn--surface">{{ __('settings.presence.view_all') }}</a>
+                                </p>
+                            @endif
+                        </div>
                     </div>
-                @elseif ($checkmateMode ?? false)
-                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.lead') }}</p>
-                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.request_intro') }}</p>
-                    <form wire:submit="requestPresenceCompliance" class="wp-stack">
-                        <div class="wp-field">
-                            <label class="wp-label" for="enterpriseNumber">{{ __('settings.presence.enterprise_number') }}</label>
-                            <input type="text" id="enterpriseNumber" class="wp-input" wire:model="enterpriseNumber" autocomplete="off" inputmode="numeric">
-                            <p class="wp-hint">{{ __('settings.presence.enterprise_hint') }}</p>
-                            @error('enterpriseNumber') <p class="wp-error">{{ $message }}</p> @enderror
-                        </div>
-                        <div class="wp-field">
-                            <label class="wp-label" for="foreignVatNumber">{{ __('settings.presence.foreign_vat') }}</label>
-                            <input type="text" id="foreignVatNumber" class="wp-input" wire:model="foreignVatNumber" autocomplete="off">
-                            <p class="wp-hint">{{ __('settings.presence.foreign_vat_hint') }}</p>
-                            @error('foreignVatNumber') <p class="wp-error">{{ $message }}</p> @enderror
-                        </div>
-                        <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.presence.request_submit') }}</button>
-                    </form>
-                @else
-                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.lead') }}</p>
-                    <p class="wp-muted wp-text-sm">{{ __('settings.presence.request_hint') }}</p>
-                    <a href="mailto:{{ __('contact.email') }}" class="btn btn--ghost btn--sm">{{ __('contact.email') }}</a>
                 @endif
-                @error('presenceComplianceEnabled') <p class="wp-error">{{ $message }}</p> @enderror
-            @else
-                <p class="wp-muted wp-text-sm">{{ __('settings.presence.enabled_note') }}</p>
-                <form wire:submit="savePresenceCompliance" class="wp-stack">
-                    @if (count($availablePresenceScopes) > 1)
-                        <div class="wp-field">
-                            <label class="wp-label" for="presenceComplianceScope">{{ __('settings.presence.scope') }}</label>
-                            <select id="presenceComplianceScope" class="wp-select" wire:model="presenceComplianceScope">
-                                @foreach ($availablePresenceScopes as $scope)
-                                    <option value="{{ $scope->value }}">{{ __($scope->settingsLabelKey()) }}</option>
-                                @endforeach
-                            </select>
-                            @error('presenceComplianceScope') <p class="wp-error">{{ $message }}</p> @enderror
+
+                @if ($canManageOrganisation)
+                    <div id="settings-privacy" class="wp-settings-subblock">
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.privacy.title') }}</h3>
+                        <p class="wp-muted">{{ __('settings.privacy.hint') }}</p>
+                        <div
+                            x-data="{
+                                downloading: false,
+                                error: null,
+                                async downloadExport() {
+                                    if (this.downloading) {
+                                        return;
+                                    }
+
+                                    this.downloading = true;
+                                    this.error = null;
+
+                                    try {
+                                        await window.wpDownloadAuthenticatedFile(
+                                            @js(route('account.data-export')),
+                                            'application/zip,*/*',
+                                        );
+                                    } catch (exception) {
+                                        this.error = exception?.message || @js(__('settings.privacy.download_failed'));
+                                    } finally {
+                                        this.downloading = false;
+                                    }
+                                },
+                            }"
+                        >
+                            <button
+                                type="button"
+                                class="btn btn--ghost btn--sm"
+                                @click="downloadExport()"
+                                :disabled="downloading"
+                                :aria-busy="downloading"
+                            >
+                                <span class="wp-cluster" x-show="downloading" x-cloak>
+                                    <x-wp-hourglass size="sm" :visible="true" />
+                                    <span>{{ __('settings.privacy.preparing') }}</span>
+                                </span>
+                                <span x-show="!downloading">{{ __('settings.privacy.download') }}</span>
+                            </button>
+                            <p class="wp-error wp-text-sm" x-show="error" x-text="error" x-cloak></p>
                         </div>
-                    @endif
-
-                    <div class="wp-field">
-                        <label class="wp-label" for="enterpriseNumber">{{ __('settings.presence.enterprise_number') }}</label>
-                        <input type="text" id="enterpriseNumber" class="wp-input" wire:model="enterpriseNumber" autocomplete="off" inputmode="numeric">
-                        <p class="wp-hint">{{ __('settings.presence.enterprise_hint') }}</p>
-                        @error('enterpriseNumber') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
+                @endif
 
-                    <div class="wp-field">
-                        <label class="wp-label" for="foreignVatNumber">{{ __('settings.presence.foreign_vat') }}</label>
-                        <input type="text" id="foreignVatNumber" class="wp-input" wire:model="foreignVatNumber" autocomplete="off">
-                        <p class="wp-hint">{{ __('settings.presence.foreign_vat_hint') }}</p>
-                        @error('foreignVatNumber') <p class="wp-error">{{ $message }}</p> @enderror
+                @if ($showApiLink)
+                    <div class="wp-settings-subblock">
+                        <h3 class="wp-settings-subblock-title">{{ __('settings.api.nav') }}</h3>
+                        <div class="wp-stack-tight">
+                            <p class="wp-muted wp-text-sm">{{ __('settings.api.subtitle') }}</p>
+                            <div class="wp-cluster">
+                                <a href="{{ route('settings.api') }}" class="btn btn--ghost btn--sm">{{ __('settings.groups.api_open') }}</a>
+                            </div>
+                        </div>
                     </div>
-
-                    <button type="submit" class="btn btn--primary btn--sm">{{ __('settings.presence.save') }}</button>
-                </form>
-
-                <p class="wp-mt-4">
-                    <a href="{{ route('time.ciao.index') }}" class="btn btn--sm btn--surface">{{ __('settings.presence.view_all') }}</a>
-                </p>
-            @endif
-        </x-wp-settings-section>
-    @endif
-
-    @if ($canManageOrganisation)
-        <x-wp-settings-section
-            id="settings-privacy"
-            :title="__('settings.privacy.title')"
-            :open-by-default="request()->query('open') === 'privacy'"
-        >
-            <p class="wp-muted">{{ __('settings.privacy.hint') }}</p>
-            <div
-                x-data="{
-                    downloading: false,
-                    error: null,
-                    async downloadExport() {
-                        if (this.downloading) {
-                            return;
-                        }
-
-                        this.downloading = true;
-                        this.error = null;
-
-                        try {
-                            await window.wpDownloadAuthenticatedFile(
-                                @js(route('account.data-export')),
-                                'application/zip,*/*',
-                            );
-                        } catch (exception) {
-                            this.error = exception?.message || @js(__('settings.privacy.download_failed'));
-                        } finally {
-                            this.downloading = false;
-                        }
-                    },
-                }"
-            >
-                <button
-                    type="button"
-                    class="btn btn--ghost btn--sm"
-                    @click="downloadExport()"
-                    :disabled="downloading"
-                    :aria-busy="downloading"
-                >
-                    <span class="wp-cluster" x-show="downloading" x-cloak>
-                        <x-wp-hourglass size="sm" :visible="true" />
-                        <span>{{ __('settings.privacy.preparing') }}</span>
-                    </span>
-                    <span x-show="!downloading">{{ __('settings.privacy.download') }}</span>
-                </button>
-                <p class="wp-error wp-text-sm" x-show="error" x-text="error" x-cloak></p>
+                @endif
             </div>
         </x-wp-settings-section>
     @endif
+
+    <x-wp-settings-section
+        id="settings-account"
+        :title="__('settings.sections.account.title')"
+        :lead="__('settings.sections.account.lead')"
+    >
+        <div class="wp-stack wp-settings-subblocks">
+            <div class="wp-settings-subblock">
+                <h3 class="wp-settings-subblock-title">{{ __('settings.style.title') }}</h3>
+                <div class="wp-stack-tight">
+                    <p class="wp-muted">{{ __('settings.style.hint') }}</p>
+                    <div class="wp-style-options" role="radiogroup" aria-label="{{ __('settings.style.title') }}">
+                        @foreach ($themeChoices as $choice)
+                            <label class="wp-style-option {{ $uiTheme === $choice->value ? 'is-selected' : '' }}">
+                                <input
+                                    type="radio"
+                                    name="uiTheme"
+                                    value="{{ $choice->value }}"
+                                    wire:model.live="uiTheme"
+                                    class="wp-style-option-input"
+                                >
+                                <span class="wp-style-option-label">{{ __('settings.style.options.'.$choice->value.'.label') }}</span>
+                                <span class="wp-style-option-desc">{{ __('settings.style.options.'.$choice->value.'.description') }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            @can('managePasskeys', auth()->user())
+                <div class="wp-settings-subblock">
+                    <h3 id="settings-passkeys" class="wp-settings-subblock-title">{{ __('settings.passkeys.title') }}</h3>
+                    <livewire:auth.my-passkeys />
+                </div>
+            @endcan
+
+            @if ($organisationTenant && ! ($checkmateMode ?? false) && ($organisationTenant?->workMenuIssuesTasksEnabled() ?? true))
+                <div class="wp-settings-subblock">
+                    <h3 class="wp-settings-subblock-title">{{ __('settings.notifications.title') }}</h3>
+                    <p class="wp-muted wp-text-sm">{{ __('settings.notifications.hint') }}</p>
+                    <label class="wp-switch wp-check--boxed">
+                        <input type="checkbox" wire:model.live="notifyOnNewIssueEmail">
+                        <span class="wp-switch__track" aria-hidden="true"></span>
+                        <span>
+                            {{ __('settings.notifications.new_qr_issue_label') }}
+                            <br><span class="wp-hint">{{ __('settings.notifications.new_qr_issue_hint') }}</span>
+                        </span>
+                    </label>
+                </div>
+            @endif
+        </div>
+    </x-wp-settings-section>
 
     @if ($canManageOrganisation && $showOrgModal)
         @teleport('body')
