@@ -62,6 +62,7 @@ it('toont het aantal nieuwe foto\'s met een link naar het fotoalbum', function (
         ->assertSeeHtml('data-wp-new-album-photos-tile')
         ->assertSeeHtml('href="'.route('photo-album.index').'"')
         ->assertSee(trans_choice('dashboard.new_album_photos.tile', 2))
+        ->assertDontSeeHtml('images/icons/album.png')
         ->assertViewHas('newAlbumPhotoCount', 2);
 });
 

@@ -750,7 +750,7 @@
                    wire:key="new-album-photos">
                     <div class="wp-kpi-body">
                         <span class="wp-kpi-icon" aria-hidden="true">
-                            <x-wp-icon name="album" />
+                            <x-wp-icon name="photo" />
                         </span>
                         <div class="wp-kpi-main">
                             <p class="wp-kpi-kicker">{{ trans_choice('dashboard.new_album_photos.tile', $newAlbumPhotoCount) }}</p>
