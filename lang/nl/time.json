@@ -1065,7 +1065,7 @@
             "glide_hint": "Start en einde volgen het begin van inklokken en het einde van uitklokken. Pas de vensters aan als u wilt.",
             "planned_hours": "Te presteren uren",
             "planned_hours_hint": "Netto, zonder pauze (bv. 7:36). Dit telt als gepland in de uren en het overurensaldo, niet het hele venster.",
-            "planned_hours_missing": "te presteren uren ontbreken, telt de dagnorm",
+            "planned_hours_missing": "Te presteren uren ontbreken, telt de dagnorm",
             "glide_in": "Inklokken van",
             "glide_break": "Pauze van",
             "glide_out": "Uitklokken van",

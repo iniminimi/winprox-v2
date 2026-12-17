@@ -1065,7 +1065,7 @@
             "glide_hint": "Inizio e fine seguono l'inizio dell'entrata e la fine dell'uscita. Modificate le fasce se volete.",
             "planned_hours": "Ore da prestare",
             "planned_hours_hint": "Nette, senza pausa (es. 7:36). Contano come previste nelle ore e nel saldo degli straordinari, non l’intera fascia.",
-            "planned_hours_missing": "mancano le ore da prestare, conta la norma del giorno",
+            "planned_hours_missing": "Mancano le ore da prestare, conta la norma del giorno",
             "glide_in": "Entrata dalle",
             "glide_break": "Pausa dalle",
             "glide_out": "Uscita dalle",

@@ -1065,7 +1065,7 @@
             "glide_hint": "Le début et la fin suivent le début de l'entrée et la fin de la sortie. Adaptez les plages si vous voulez.",
             "planned_hours": "Heures à prester",
             "planned_hours_hint": "Net, sans pause (p. ex. 7:36). Cela compte comme prévu dans les heures et le solde d’heures supplémentaires, pas toute la plage.",
-            "planned_hours_missing": "heures à prester manquantes, la norme du jour compte",
+            "planned_hours_missing": "Heures à prester manquantes, la norme du jour compte",
             "glide_in": "Entrée de",
             "glide_break": "Pause de",
             "glide_out": "Sortie de",

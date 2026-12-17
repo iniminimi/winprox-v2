@@ -1065,7 +1065,7 @@
             "glide_hint": "El inicio y el fin siguen el comienzo de la entrada y el final de la salida. Cambie las franjas si quiere.",
             "planned_hours": "Horas a realizar",
             "planned_hours_hint": "Neto, sin pausa (p. ej. 7:36). Esto cuenta como previsto en las horas y en el saldo de horas extra, no toda la franja.",
-            "planned_hours_missing": "faltan las horas a realizar, cuenta la norma del día",
+            "planned_hours_missing": "Faltan las horas a realizar, cuenta la norma del día",
             "glide_in": "Entrada desde",
             "glide_break": "Pausa desde",
             "glide_out": "Salida desde",

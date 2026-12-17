@@ -1065,7 +1065,7 @@
             "glide_hint": "Beginn und Ende folgen dem Anfang von Kommen und dem Ende von Gehen. Passen Sie die Fenster an, wenn Sie wollen.",
             "planned_hours": "Zu leistende Stunden",
             "planned_hours_hint": "Netto, ohne Pause (z. B. 7:36). Das zählt als geplant in den Stunden und im Überstundensaldo, nicht das ganze Fenster.",
-            "planned_hours_missing": "zu leistende Stunden fehlen, die Tagesnorm zählt",
+            "planned_hours_missing": "Zu leistende Stunden fehlen, die Tagesnorm zählt",
             "glide_in": "Kommen von",
             "glide_break": "Pause von",
             "glide_out": "Gehen von",

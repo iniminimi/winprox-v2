@@ -3064,6 +3064,12 @@ button.wp-issue-row:disabled {
     text-overflow: ellipsis;
 }
 
+/* Volledige detailregel die binnen haar kolom afbreekt (bv. shifttypes). */
+.wp-issue-card-meta--wrap {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 .wp-issue-card-desc-label {
     font-weight: 700;
     color: var(--wp-text);
