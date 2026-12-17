@@ -669,6 +669,8 @@
                             'model' => 'messageDescription',
                             'pollMethod' => 'refreshMessageConversation',
                         ])
+                        {{-- Ook onderaan terug: het gesprek opent bij het laatste bericht. --}}
+                        <x-wp-portal-back wire:click="closeMessages" />
                     @elseif ($messagesContacts ?? null)
                         <x-wp-page-head-title variant="portal" icon="chat-bubble" :title="__('portal.messages.contacts_title')" />
                         @include('partials.wp-messages-contacts', [
