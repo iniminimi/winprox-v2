@@ -169,6 +169,8 @@
                             rel="noopener noreferrer"
                             class="btn btn--ghost btn--sm"
                         >{{ __('common.button.print') }}</a>
+                    </div>
+                    <div class="wp-toolbar-group wp-toolbar-group--action" role="group" aria-label="{{ __('time.schedule.faults_toggle') }}">
                         <label class="wp-switch" for="schedule-faults" title="{{ __('time.schedule.faults_toggle_hint') }}">
                             <input id="schedule-faults" type="checkbox" wire:model.live="showFaults">
                             <span class="wp-switch__track" aria-hidden="true"></span>
