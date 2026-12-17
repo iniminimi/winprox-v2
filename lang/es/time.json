@@ -1118,7 +1118,7 @@
             "missing": "Sin fichar. Hay horas planificadas, pero no se encontró ningún fichaje.",
             "deviation": "Fichado fuera de lo planificado. Se fichó fuera del horario de trabajo planificado.",
             "unplanned": "Fichaje inesperado. Se fichó sin planificación o durante una ausencia registrada.",
-            "draft": "Horario no publicado. Publique el horario para comparar las horas planificadas y fichadas.",
+            "draft": "La planificación de hoy no está publicada. Publique el horario para comparar las horas planificadas y fichadas.",
             "ok": "Planificación cumplida. El fichaje coincide con el horario de trabajo planificado.",
             "open_hours": "Haga clic arriba a la derecha para ver las horas.",
             "gap": "Trabajó entre dos bloques de trabajo. El empleado siguió fichado entre dos bloques de trabajo planificados, sin registrar ese tiempo como pausa."
@@ -1130,7 +1130,7 @@
         "weekends": "Fines de semana",
         "stats_toggle": "Estadísticas",
         "faults_toggle": "Errores",
-        "faults_toggle_hint": "Mostrar u ocultar los puntos y marcas de los fichajes. El anillo de una planificación no publicada se mantiene siempre. El número cuenta todos los fichajes incorrectos de esta vista.",
+        "faults_toggle_hint": "Mostrar u ocultar los puntos y marcas de los fichajes. El número cuenta todos los fichajes incorrectos de esta vista. Si la planificación de hoy aún no está publicada, su anillo sigue siempre visible.",
         "legend_units": "Grupos",
         "legend_button": "Leyenda",
         "legend_title": "Leyenda del horario",

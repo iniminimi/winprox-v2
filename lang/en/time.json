@@ -1118,7 +1118,7 @@
             "missing": "Not clocked in. Hours are planned, but no clock registration was found.",
             "deviation": "Clocked outside the plan. Clocked outside the planned working hours.",
             "unplanned": "Unexpected clock registration. Clocked without a plan or during a registered absence.",
-            "draft": "Roster not published. Publish the roster to compare planned and clocked hours.",
+            "draft": "Today's roster is not published. Publish the roster to compare planned and clocked hours.",
             "ok": "Plan followed. The clock registration matches the planned working hours.",
             "open_hours": "Click in the top right to view the hours.",
             "gap": "Worked between two work blocks. The employee stayed clocked in between two planned work blocks without registering that time as a break."
@@ -1130,7 +1130,7 @@
         "weekends": "Weekends",
         "stats_toggle": "Statistics",
         "faults_toggle": "Errors",
-        "faults_toggle_hint": "Show or hide the clock-in dots and ticks. The ring for an unpublished schedule always stays. The number counts all incorrect clock-ins in this view.",
+        "faults_toggle_hint": "Show or hide the clock-in dots and ticks. The number counts all incorrect clock-ins in this view. If today's schedule is not published yet, its ring always stays visible.",
         "legend_units": "Groups",
         "legend_button": "Legend",
         "legend_title": "Roster legend",

@@ -1118,7 +1118,7 @@
             "missing": "Nicht eingestempelt. Es sind Stunden geplant, aber keine Stempelung gefunden.",
             "deviation": "Außerhalb der Planung gestempelt. Es wurde außerhalb der geplanten Arbeitszeit gestempelt.",
             "unplanned": "Unerwartete Stempelung. Gestempelt ohne Planung oder während einer erfassten Abwesenheit.",
-            "draft": "Dienstplan nicht veröffentlicht. Veröffentlichen Sie den Dienstplan, um geplante und gestempelte Stunden zu vergleichen.",
+            "draft": "Die Planung von heute ist nicht veröffentlicht. Veröffentlichen Sie den Dienstplan, um geplante und gestempelte Stunden zu vergleichen.",
             "ok": "Planung eingehalten. Die Stempelung stimmt mit der geplanten Arbeitszeit überein.",
             "open_hours": "Klicken Sie oben rechts, um die Stunden anzuzeigen.",
             "gap": "Zwischen zwei Arbeitsblöcken weitergearbeitet. Der Mitarbeiter blieb zwischen zwei geplanten Arbeitsblöcken eingestempelt, ohne diese Zeit als Pause zu erfassen."
@@ -1130,7 +1130,7 @@
         "weekends": "Wochenenden",
         "stats_toggle": "Statistiken",
         "faults_toggle": "Fehlermeldungen",
-        "faults_toggle_hint": "Punkte und Häkchen der Stempelungen ein- oder ausblenden. Der Ring für eine nicht veröffentlichte Planung bleibt immer. Die Zahl zählt alle fehlerhaften Stempelungen in dieser Ansicht.",
+        "faults_toggle_hint": "Punkte und Häkchen der Stempelungen ein- oder ausblenden. Die Zahl zählt alle fehlerhaften Stempelungen in dieser Ansicht. Ist die Planung von heute noch nicht veröffentlicht, bleibt ihr Ring immer sichtbar.",
         "legend_units": "Gruppen",
         "legend_button": "Legende",
         "legend_title": "Dienstplan-Legende",

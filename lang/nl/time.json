@@ -1118,7 +1118,7 @@
             "missing": "Niet ingeklokt. Er zijn uren gepland, maar geen klokregistratie gevonden.",
             "deviation": "Buiten de planning geklokt. Er is geklokt buiten de geplande werkuren.",
             "unplanned": "Onverwachte klokregistratie. Er is geklokt zonder planning of tijdens een geregistreerde afwezigheid.",
-            "draft": "Uurrooster niet gepubliceerd. Publiceer het uurrooster om geplande en geklokte uren te vergelijken.",
+            "draft": "Planning van vandaag niet gepubliceerd. Publiceer het uurrooster om geplande en geklokte uren te vergelijken.",
             "ok": "Planning gevolgd. De klokregistratie komt overeen met de geplande werkuren.",
             "open_hours": "Klik rechtsboven om de uren te bekijken.",
             "gap": "Doorgewerkt tussen twee werkblokken. De medewerker bleef ingeklokt in de tijd tussen twee geplande werkblokken, zonder die tijd als pauze te registreren."
@@ -1130,7 +1130,7 @@
         "weekends": "Weekends",
         "stats_toggle": "Statistieken",
         "faults_toggle": "Foutmeldingen",
-        "faults_toggle_hint": "Toon of verberg de bolletjes en vinkjes van het inklokken. De ring voor een niet-gepubliceerde planning blijft altijd. Het getal telt alle foutieve inprikmomenten in deze weergave.",
+        "faults_toggle_hint": "Toon of verberg de bolletjes en vinkjes van het inklokken. Het getal telt alle foutieve inprikmomenten in deze weergave. Is de planning van vandaag nog niet gepubliceerd, dan blijft die ring altijd zichtbaar.",
         "legend_units": "Groepen",
         "legend_button": "Legende",
         "legend_title": "Legende uurrooster",

@@ -1118,7 +1118,7 @@
             "missing": "Non pointé. Des heures sont prévues, mais aucun pointage n'a été trouvé.",
             "deviation": "Pointé hors planning. Le pointage tombe en dehors des heures de travail prévues.",
             "unplanned": "Pointage inattendu. Pointé sans planning ou pendant une absence enregistrée.",
-            "draft": "Planning non publié. Publiez le planning pour comparer les heures prévues et pointées.",
+            "draft": "Le planning d'aujourd'hui n'est pas publié. Publiez le planning pour comparer les heures prévues et pointées.",
             "ok": "Planning respecté. Le pointage correspond aux heures de travail prévues.",
             "open_hours": "Cliquez en haut à droite pour voir les heures.",
             "gap": "Travaillé entre deux blocs de travail. Le collaborateur est resté pointé entre deux blocs de travail prévus, sans enregistrer ce temps comme pause."
@@ -1130,7 +1130,7 @@
         "weekends": "Week-ends",
         "stats_toggle": "Statistiques",
         "faults_toggle": "Anomalies",
-        "faults_toggle_hint": "Afficher ou masquer les points et coches de pointage. L'anneau d'un planning non publié reste toujours. Le nombre compte tous les pointages incorrects de cet affichage.",
+        "faults_toggle_hint": "Afficher ou masquer les points et coches de pointage. Le nombre compte tous les pointages incorrects de cet affichage. Si le planning d'aujourd'hui n'est pas encore publié, son anneau reste toujours visible.",
         "legend_units": "Groupes",
         "legend_button": "Légende",
         "legend_title": "Légende du planning",

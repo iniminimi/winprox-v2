@@ -1118,7 +1118,7 @@
             "missing": "Non timbrato. Ci sono ore pianificate, ma nessuna timbratura trovata.",
             "deviation": "Timbrato fuori pianificazione. La timbratura è fuori dall'orario di lavoro pianificato.",
             "unplanned": "Timbratura inattesa. Timbrato senza pianificazione o durante un'assenza registrata.",
-            "draft": "Turni non pubblicati. Pubblica i turni per confrontare le ore pianificate e timbrate.",
+            "draft": "I turni di oggi non sono pubblicati. Pubblica i turni per confrontare le ore pianificate e timbrate.",
             "ok": "Pianificazione rispettata. La timbratura corrisponde all'orario di lavoro pianificato.",
             "open_hours": "Fai clic in alto a destra per vedere le ore.",
             "gap": "Ha lavorato tra due blocchi di lavoro. Il dipendente è rimasto timbrato tra due blocchi di lavoro pianificati, senza registrare quel tempo come pausa."
@@ -1130,7 +1130,7 @@
         "weekends": "Weekend",
         "stats_toggle": "Statistiche",
         "faults_toggle": "Anomalie",
-        "faults_toggle_hint": "Mostra o nascondi i punti e le spunte delle timbrature. L'anello di una pianificazione non pubblicata resta sempre. Il numero conta tutte le timbrature errate in questa vista.",
+        "faults_toggle_hint": "Mostra o nascondi i punti e le spunte delle timbrature. Il numero conta tutte le timbrature errate in questa vista. Se la pianificazione di oggi non è ancora pubblicata, il suo anello resta sempre visibile.",
         "legend_units": "Gruppi",
         "legend_button": "Legenda",
         "legend_title": "Legenda turni",
