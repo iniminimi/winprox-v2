@@ -21,10 +21,13 @@
         "absence_requests": "Solicitudes"
     },
     "overtime": {
-        "subtitle": "Saldo hasta hoy. El saldo continúa tras el cambio de año. Un punto de control (inicio, pago o corrección) lo fija en una nueva cifra. No es nómina.",
+        "subtitle": "Hoy es el saldo hasta hoy incluido. Total ya descuenta la compensación por venir. El saldo continúa tras el cambio de año. Un punto de control (inicio, pago o corrección) lo fija en una nueva cifra. No es nómina.",
         "empty": "No hay operarios.",
         "worker": "Operario",
+        "today": "Hoy",
+        "today_help": "Saldo hasta hoy incluido, sin la compensación por venir.",
         "total": "Total",
+        "total_help": "Saldo con la compensación después de hoy (planificada o solicitada) ya descontada.",
         "carry": "Inicio",
         "carry_help": "Saldo al comienzo de :year, o el punto de control de este año.",
         "since": "desde :date",

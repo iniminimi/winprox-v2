@@ -185,6 +185,8 @@ class OvertimeIndex extends Component
                 'months' => $months,
                 'carry' => $row['carry'] ?? 0,
                 'total' => $total,
+                // Zonder gegevens is het saldo van vandaag gelijk aan het totaal (0).
+                'today' => $row === null ? $total : $row['today'],
                 'checkpoint' => $row['checkpoint'] ?? null,
                 'with_data' => $row['with_data'] ?? [],
             ];

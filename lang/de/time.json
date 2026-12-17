@@ -21,10 +21,13 @@
         "absence_requests": "Anträge"
     },
     "overtime": {
-        "subtitle": "Saldo bis heute. Das Saldo läuft über den Jahreswechsel weiter. Ein Stichtag (Start, Auszahlung oder Korrektur) setzt es auf einen neuen Wert. Keine Lohnabrechnung.",
+        "subtitle": "Heute ist das Saldo bis einschließlich heute. Summe zieht den noch offenen Ausgleich bereits ab. Das Saldo läuft über den Jahreswechsel weiter. Ein Stichtag (Start, Auszahlung oder Korrektur) setzt es auf einen neuen Wert. Keine Lohnabrechnung.",
         "empty": "Keine Ausführenden.",
         "worker": "Ausführende",
+        "today": "Heute",
+        "today_help": "Saldo bis einschließlich heute, ohne den noch offenen Ausgleich.",
         "total": "Summe",
+        "total_help": "Saldo mit dem Ausgleich nach heute (geplant oder beantragt) bereits abgezogen.",
         "carry": "Anfang",
         "carry_help": "Saldo zu Beginn von :year oder der Stichtag dieses Jahres.",
         "since": "ab :date",

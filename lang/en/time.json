@@ -21,10 +21,13 @@
         "absence_requests": "Requests"
     },
     "overtime": {
-        "subtitle": "Balance up to today. The balance carries over the new year. A checkpoint (start, payout or correction) sets it to a new figure. Not payroll.",
+        "subtitle": "Today is the balance up to and including today. Total already deducts time off in lieu still to come. The balance carries over the new year. A checkpoint (start, payout or correction) sets it to a new figure. Not payroll.",
         "empty": "No workers.",
         "worker": "Worker",
+        "today": "Today",
+        "today_help": "Balance up to and including today, without time off in lieu still to come.",
         "total": "Total",
+        "total_help": "Balance with time off in lieu after today (planned or requested) already deducted.",
         "carry": "Opening",
         "carry_help": "Balance at the start of :year, or this year's checkpoint.",
         "since": "from :date",

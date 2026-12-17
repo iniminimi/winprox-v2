@@ -21,10 +21,13 @@
         "absence_requests": "Aanvragen"
     },
     "overtime": {
-        "subtitle": "Saldo tot vandaag. Het saldo loopt door over de jaarwissel. Een ijkpunt (start, uitbetaling of correctie) zet het op een nieuw getal. Geen loon.",
+        "subtitle": "Vandaag is het saldo tot en met vandaag. Totaal trekt de recup die nog komt al af. Het saldo loopt door over de jaarwissel. Een ijkpunt (start, uitbetaling of correctie) zet het op een nieuw getal. Geen loon.",
         "empty": "Geen uitvoerders.",
         "worker": "Uitvoerder",
+        "today": "Vandaag",
+        "today_help": "Saldo tot en met vandaag, zonder de recup die nog moet komen.",
         "total": "Totaal",
+        "total_help": "Saldo met de recup na vandaag (gepland of aangevraagd) al afgetrokken.",
         "carry": "Begin",
         "carry_help": "Saldo bij de start van :year, of het ijkpunt van dit jaar.",
         "since": "vanaf :date",

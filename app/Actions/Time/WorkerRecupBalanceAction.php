@@ -29,6 +29,10 @@ use InvalidArgumentException;
  * toekomst) geeft het saldo op die dag; WinProx telt vanaf die dag zelf verder. Wat
  * ervoor ligt telt niet. Zonder ijkpunt telt alles. Het saldo loopt door over de
  * jaarwissel. Geen loon.
+ *
+ * `today` = het saldo tot en met vandaag: het totaal zonder de minuten op dagen na
+ * vandaag (de recup die nog moet komen). Ligt het actieve ijkpunt na vandaag, dan
+ * is er nog geen saldo van vandaag (`null`).
  */
 class WorkerRecupBalanceAction
 {
@@ -59,10 +63,11 @@ class WorkerRecupBalanceAction
 
     /**
      * Per uitvoerder: `carry` (saldo bij de start van het peiljaar, of het ijkpunt
-     * als dat in dit jaar valt), `months` (1–12) en `total` = carry + maanden.
+     * als dat in dit jaar valt), `months` (1–12), `total` = carry + maanden, en
+     * `today` = total zonder de dagen na vandaag (null als het ijkpunt na vandaag ligt).
      *
      * @param  list<int>  $workerIds
-     * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint, with_data: array<int, true>}>
+     * @return array<int, array{carry: int, months: array<int, int>, total: int, today: ?int, checkpoint: ?WorkerBalanceCheckpoint, with_data: array<int, true>}>
      */
     public function overview(Tenant $tenant, array $workerIds, ?CarbonImmutable $today = null): array
     {
@@ -166,7 +171,7 @@ class WorkerRecupBalanceAction
     /**
      * @param  list<int>  $workerIds
      * @param  array<int, array<string, array{worked: int, planned: int, recup: int}>>|null  $parts  per dag: gewerkt (+), gepland (−), recup (−)
-     * @return array<int, array{carry: int, months: array<int, int>, total: int, checkpoint: ?WorkerBalanceCheckpoint, with_data: array<int, true>}>
+     * @return array<int, array{carry: int, months: array<int, int>, total: int, today: ?int, checkpoint: ?WorkerBalanceCheckpoint, with_data: array<int, true>}>
      */
     private function compute(Tenant $tenant, array $workerIds, ?CarbonImmutable $today, ?string $checkpointsBefore, ?array &$parts = null): array
     {
@@ -196,7 +201,11 @@ class WorkerRecupBalanceAction
             $carry = $checkpoint?->balance_minutes ?? 0;
             $months = array_fill(1, 12, 0);
             $withData = [];
+            $future = 0;
             foreach ($byDate[$workerId] ?? [] as $date => $minutes) {
+                if ($date > $todayDate) {
+                    $future += $minutes;
+                }
                 if ($date < $yearStart) {
                     $carry += $minutes;
 
@@ -207,10 +216,13 @@ class WorkerRecupBalanceAction
                 // Ook een maand die op 0 uitkomt (gewerkt = gepland) heeft gegevens.
                 $withData[$month] = true;
             }
+            $total = $carry + array_sum($months);
             $result[$workerId] = [
                 'carry' => $carry,
                 'months' => $months,
-                'total' => $carry + array_sum($months),
+                'total' => $total,
+                // Ijkpunt na vandaag: er is nog geen saldo van vandaag.
+                'today' => isset($floors[$workerId]) && $floors[$workerId] > $todayDate ? null : $total - $future,
                 'checkpoint' => $checkpoint,
                 'with_data' => $withData,
             ];

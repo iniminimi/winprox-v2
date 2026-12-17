@@ -21,10 +21,13 @@
         "absence_requests": "Demandes"
     },
     "overtime": {
-        "subtitle": "Solde jusqu'à aujourd'hui. Le solde continue après le changement d'année. Un point de référence (début, paiement ou correction) le fixe à un nouveau chiffre. Pas de paie.",
+        "subtitle": "Aujourd'hui est le solde jusqu'à aujourd'hui inclus. Total déduit déjà la récup encore à venir. Le solde continue après le changement d'année. Un point de référence (début, paiement ou correction) le fixe à un nouveau chiffre. Pas de paie.",
         "empty": "Aucun exécutant.",
         "worker": "Exécutant",
+        "today": "Aujourd'hui",
+        "today_help": "Solde jusqu'à aujourd'hui inclus, sans la récup encore à venir.",
         "total": "Total",
+        "total_help": "Solde avec la récup après aujourd'hui (planifiée ou demandée) déjà déduite.",
         "carry": "Début",
         "carry_help": "Solde au début de :year, ou le point de référence de cette année.",
         "since": "à partir du :date",

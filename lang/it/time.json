@@ -21,10 +21,13 @@
         "absence_requests": "Richieste"
     },
     "overtime": {
-        "subtitle": "Saldo fino a oggi. Il saldo prosegue oltre il cambio d'anno. Un punto di riferimento (inizio, pagamento o correzione) lo porta a un nuovo valore. Non è una busta paga.",
+        "subtitle": "Oggi è il saldo fino a oggi incluso. Totale detrae già il recupero ancora da venire. Il saldo prosegue oltre il cambio d'anno. Un punto di riferimento (inizio, pagamento o correzione) lo porta a un nuovo valore. Non è una busta paga.",
         "empty": "Nessun operatore.",
         "worker": "Operatore",
+        "today": "Oggi",
+        "today_help": "Saldo fino a oggi incluso, senza il recupero ancora da venire.",
         "total": "Totale",
+        "total_help": "Saldo con il recupero dopo oggi (pianificato o richiesto) già detratto.",
         "carry": "Inizio",
         "carry_help": "Saldo all'inizio del :year, o il punto di riferimento di quest'anno.",
         "since": "dal :date",

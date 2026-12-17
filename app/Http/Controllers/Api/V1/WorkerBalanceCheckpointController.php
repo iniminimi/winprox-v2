@@ -34,9 +34,11 @@ class WorkerBalanceCheckpointController extends Controller
     ): JsonResponse {
         $this->authorize('manageBalance', $worker);
         $tenant = Tenant::query()->findOrFail(Tenancy::id());
+        $overview = $balance->overview($tenant, [(int) $worker->id])[(int) $worker->id];
 
         return $this->success([
-            'balance_minutes' => $balance->handle($tenant, $worker),
+            'balance_minutes' => $overview['total'],
+            'balance_today_minutes' => $overview['today'],
             'checkpoints' => $list->handle($tenant, $worker)
                 ->map(fn (WorkerBalanceCheckpoint $checkpoint) => BalanceCheckpointPayload::from($checkpoint))
                 ->values()

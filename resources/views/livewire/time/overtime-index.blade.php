@@ -44,7 +44,8 @@
                 <thead>
                     <tr>
                         <th>{{ __('time.overtime.worker') }}</th>
-                        <th>{{ __('time.overtime.total') }}</th>
+                        <th title="{{ __('time.overtime.today_help') }}">{{ __('time.overtime.today') }}</th>
+                        <th title="{{ __('time.overtime.total_help') }}">{{ __('time.overtime.total') }}</th>
                         <th class="wp-overtime-table__gap" aria-hidden="true"></th>
                         <th title="{{ __('time.overtime.carry_help', ['year' => $year]) }}">{{ __('time.overtime.carry') }}</th>
                         @foreach ($monthLabels as $label)
@@ -56,6 +57,10 @@
                     @foreach ($rows as $row)
                         <tr>
                             <td>{{ $row['name'] }}</td>
+                            <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $row['today'] !== null && $row['today'] < 0])>
+                                {{-- Ijkpunt na vandaag: nog geen saldo van vandaag. --}}
+                                {{ $row['today'] === null ? '—' : \App\Support\Time\WorkDurationFormatter::signed($row['today']) }}
+                            </td>
                             <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $row['total'] < 0])>
                                 {{ \App\Support\Time\WorkDurationFormatter::signed($row['total']) }}
                             </td>
