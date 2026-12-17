@@ -27,6 +27,8 @@ use App\Actions\Sense\ListSenseAttentionAction;
 use App\Actions\Time\CountExpiringAbsencePhotosAction;
 use App\Actions\Time\EnsureDefaultClockPointAction;
 use App\Actions\Time\SendClockPointQrMailAction;
+use App\Actions\Workers\ListLockedWorkersAction;
+use App\Actions\Workers\UnlockWorkerAction;
 use App\Data\Onboarding\ApplyTenantStarterPackData;
 use App\Data\Sense\SenseAttentionBoard;
 use App\Data\Time\SendClockPointQrMailData;
@@ -52,6 +54,7 @@ use App\Support\Translation\LocaleSupport;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -97,6 +100,27 @@ class Dashboard extends Component
         $this->authorize('releasePhoneAny', Worker::class);
         $this->dispatch('open-release-phones');
     }
+
+    /** Tegel met meerdere geblokkeerde uitvoerders: lijst in een venster. */
+    public function openUnlockWorkers(): void
+    {
+        $this->authorize('unlockAny', Worker::class);
+        $this->dispatch('open-unlock-workers');
+    }
+
+    /** Tegel met één geblokkeerde uitvoerder: na één bevestiging klaar. */
+    public function unlockLockedWorker(int $workerId, UnlockWorkerAction $unlock): void
+    {
+        $this->authorize('unlockAny', Worker::class);
+        $worker = Worker::query()->findOrFail($workerId);
+        $this->authorize('unlock', $worker);
+
+        $unlock->handle($worker, (int) Tenancy::id(), (int) auth()->id());
+    }
+
+    /** Na ontgrendelen in het venster: tegel opnieuw tellen. */
+    #[On('workers-unlocked')]
+    public function refreshLockedWorkers(): void {}
 
     /**
      * @param  list<mixed>  $keys
@@ -404,6 +428,7 @@ class Dashboard extends Component
         ListMeasurementArchiveNoticesAction $listMeasurementArchiveNotices,
         ListSenseAttentionAction $listSenseAttention,
         ListSecurityAlertsAction $listSecurityAlerts,
+        ListLockedWorkersAction $listLockedWorkers,
     ) {
         $tenant = $this->resolveTenant();
         if ($tenant !== null) {
@@ -510,6 +535,11 @@ class Dashboard extends Component
             ? $listSenseAttention->handle($tenantId, $user->accessibleLocationIds())
             : new SenseAttentionBoard([], null);
 
+        $canUnlockWorkers = ! $isCheckmate && $user instanceof User && $user->can('unlockAny', Worker::class);
+        $lockedWorkers = $canUnlockWorkers
+            ? $listLockedWorkers->handle($user, $tenantId, 1, 'lockedWorkersPage')
+            : null;
+
         return view('livewire.dashboard', [
             'checkmate' => $checkmateData,
             'checkmateQuickTiles' => $checkmateTiles['quickTiles'],
@@ -555,6 +585,9 @@ class Dashboard extends Component
             'senseReadingsUrl' => $senseBoard->readingsUrl,
             'canAddDevice' => $user instanceof User && $user->can('pairDeviceAny', Location::class),
             'canReleasePhones' => $user instanceof User && $user->can('releasePhoneAny', Worker::class),
+            'canUnlockWorkers' => $canUnlockWorkers,
+            'lockedWorkerCount' => $lockedWorkers?->total() ?? 0,
+            'lockedWorker' => $lockedWorkers?->first(),
         ]);
     }
 

@@ -186,14 +186,14 @@
         }
     },
     "teamleader": {
-        "title": "Libertar o ícone de um colega",
+        "title": "Colega bloqueado",
         "open": "Libertar",
-        "hint": "Só para chefes de equipa: escolha um colega bloqueado e liberte-lhe o ícone depois do bloqueio.",
+        "hint": "Só para chefes de equipa: escolha um colega bloqueado. Desbloquear mantém o ícone, o PIN e o telemóvel. Com um ícone novo, o colega volta a escolher um ícone.",
         "confirm_own_icon": "Confirme primeiro o seu ícone",
         "confirm_own_pin": "Confirme primeiro o PIN",
         "choose_blocked_colleague": "Escolha um colega bloqueado",
         "no_blocked_colleagues": "Não há colegas bloqueados nesta equipa.",
-        "submit": "Libertar o colega",
+        "submit": "Deixar escolher um ícone novo",
         "released_ok": ":name foi libertado e pode voltar a escolher um ícone.",
         "manage_workers_title": "Gerir os trabalhadores",
         "manage_workers_open": "Gerir",
@@ -224,7 +224,8 @@
             "cannot_delete_worker": "Só pode eliminar um trabalhador que acabou de criar.",
             "device_colleague_required": "Escolha um colega.",
             "device_colleague_not_found": "Este colega não tem um dispositivo ligado ou não está na sua equipa.",
-            "photo_not_allowed": "Só pode alterar a fotografia de um trabalhador ativo da sua equipa."
+            "photo_not_allowed": "Só pode alterar a fotografia de um trabalhador ativo da sua equipa.",
+            "pin_colleague_not_found": "Este colega não tem PIN ou não está na sua equipa."
         },
         "device_title": "Permitir um dispositivo novo",
         "device_open": "Libertar o dispositivo",
@@ -239,7 +240,15 @@
         "photo_deleted": "A fotografia de :name foi eliminada.",
         "device_self_hint": "Este dispositivo não está ligado — o telemóvel anterior continua ligado à conta. Confirme outra vez para libertar a ligação.",
         "device_self_submit": "Libertar o telemóvel anterior e iniciar sessão",
-        "device_self_released": "O telemóvel anterior foi libertado; este dispositivo está agora ligado."
+        "device_self_released": "O telemóvel anterior foi libertado; este dispositivo está agora ligado.",
+        "unlock_submit": "Desbloquear",
+        "unlocked_ok": ":name foi desbloqueado e pode voltar a iniciar sessão.",
+        "pin_title": "Libertar o PIN de um colega",
+        "pin_open": "Libertar PIN",
+        "pin_hint": "Um colega esqueceu o PIN? Liberte-o e ele escolhe um PIN novo no próximo início de sessão.",
+        "choose_pin_colleague": "Escolha um colega com PIN",
+        "pin_submit": "Libertar PIN",
+        "pin_released_ok": ":name vai escolher um PIN novo no próximo início de sessão."
     },
     "worker_library": {
         "documents_sub": "Os seus ficheiros",

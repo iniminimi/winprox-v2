@@ -727,12 +727,19 @@
                                 $canClearWorkerDevice = $editingWorker->clock_device_id !== null;
                                 $canClearWorkerPin = $editingWorker->hasClockPin();
                                 $canClearWorkerPasskeys = $editingWorker->passkeyCredentials()->exists();
+                                $canUnlockWorker = $editingWorker->field_icon_locked_at !== null;
                             @endphp
-                            @if ($canResetWorkerIcon || $canClearWorkerDevice || $canClearWorkerPin || $canClearWorkerPasskeys)
+                            @if ($canUnlockWorker || $canResetWorkerIcon || $canClearWorkerDevice || $canClearWorkerPin || $canClearWorkerPasskeys)
                                 <div class="wp-modal-section">
                                     <h3 class="wp-label">{{ __('team.workers.modal.clock_title') }}</h3>
                                     <p class="wp-hint">{{ $requiresWorkerPin ? __('team.workers.modal.clock_hint_pin') : __('team.workers.modal.clock_hint') }}</p>
+                                    @if ($canUnlockWorker)
+                                        <p class="wp-hint">{{ __('team.workers.modal.unlock_hint') }}</p>
+                                    @endif
                                     <div class="wp-cluster wp-cluster--tight">
+                                        @if ($canUnlockWorker)
+                                            <button type="button" class="btn btn--primary btn--sm" wire:click="unlockWorker({{ $editingWorker->id }})" wire:confirm="{{ __('team.workers.modal.confirm_unlock', ['name' => $editingWorker->first_name]) }}">{{ __('team.workers.unlock') }}</button>
+                                        @endif
                                         @if ($canResetWorkerIcon)
                                             <button type="button" class="btn btn--ghost btn--sm" wire:click="resetWorkerIcon({{ $editingWorker->id }})" wire:confirm="{{ __('team.workers.modal.confirm_reset_icon') }}">{{ __('team.workers.reset_icon') }}</button>
                                         @endif

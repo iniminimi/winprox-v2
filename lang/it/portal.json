@@ -186,14 +186,14 @@
         }
     },
     "teamleader": {
-        "title": "Rilascia icona collega",
+        "title": "Collega bloccato",
         "open": "Rilascia",
-        "hint": "Solo capisquadra: scelga un collega bloccato e rilasci la sua icona dopo il blocco.",
+        "hint": "Solo capisquadra: scelga un collega bloccato. Lo sblocco mantiene icona, PIN e telefono. Con una nuova icona, il collega sceglie di nuovo un'icona.",
         "confirm_own_icon": "Confermi prima la Sua icona",
         "confirm_own_pin": "Confermi prima il Suo codice PIN",
         "choose_blocked_colleague": "Scelga un collega bloccato",
         "no_blocked_colleagues": "Non ci sono colleghi bloccati in questo team.",
-        "submit": "Rilascia collega",
+        "submit": "Fai scegliere una nuova icona",
         "released_ok": ":name è stato rilasciato e può scegliere di nuovo un'icona.",
         "manage_workers_title": "Gestisci lavoratori",
         "manage_workers_open": "Gestisci",
@@ -224,7 +224,8 @@
             "cannot_delete_worker": "Può eliminare solo un lavoratore appena creato da lei.",
             "device_colleague_required": "Scegli un collega.",
             "device_colleague_not_found": "Questo collega non ha un dispositivo collegato o non appartiene al tuo team.",
-            "photo_not_allowed": "Puoi modificare la foto solo di un esecutore attivo del tuo team."
+            "photo_not_allowed": "Puoi modificare la foto solo di un esecutore attivo del tuo team.",
+            "pin_colleague_not_found": "Questo collega non ha un PIN o non appartiene al Suo team."
         },
         "device_title": "Consenti un nuovo dispositivo",
         "device_open": "Sblocca dispositivo",
@@ -239,7 +240,15 @@
         "photo_deleted": "Foto rimossa per :name.",
         "device_self_hint": "Questo dispositivo non è collegato: il tuo telefono precedente è ancora associato al tuo account. Conferma di nuovo per liberarlo.",
         "device_self_submit": "Libera il mio telefono precedente e accedi",
-        "device_self_released": "Il tuo telefono precedente è stato liberato; questo dispositivo è ora collegato."
+        "device_self_released": "Il tuo telefono precedente è stato liberato; questo dispositivo è ora collegato.",
+        "unlock_submit": "Sblocca",
+        "unlocked_ok": ":name è sbloccato e può accedere di nuovo.",
+        "pin_title": "Rilascia il PIN di un collega",
+        "pin_open": "Rilascia PIN",
+        "pin_hint": "Un collega ha dimenticato il PIN? Lo rilasci e ne sceglierà uno nuovo al prossimo accesso.",
+        "choose_pin_colleague": "Scelga un collega con PIN",
+        "pin_submit": "Rilascia PIN",
+        "pin_released_ok": ":name sceglierà un nuovo PIN al prossimo accesso."
     },
     "worker_library": {
         "documents_sub": "I tuoi file",

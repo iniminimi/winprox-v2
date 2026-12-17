@@ -174,7 +174,9 @@
             "locations_all_label": "Pointer partout (y compris les nouveaux sites)",
             "locations_all_admin_only": "Seul un administrateur peut modifier ceci.",
             "locations_summary_hidden": "+:count autre(s)",
-            "locations_summary_none": "Aucun site choisi"
+            "locations_summary_none": "Aucun site choisi",
+            "unlock_hint": "Bloqué après des tentatives de connexion erronées. Le déblocage lève uniquement le blocage : le GSM, le code PIN et l'icône restent inchangés.",
+            "confirm_unlock": "Débloquer :name ? Le GSM, le code PIN et l'icône restent inchangés."
         },
         "import_download_sample_csv": "Télécharger un exemple CSV",
         "import_download_sample_xlsx": "Télécharger un exemple XLSX",
@@ -213,7 +215,8 @@
         "default_unit_none": "Sans groupe",
         "default_unit_hint": "Facultatif. Où le voir ? Sur Time → Planning, après un filtre de lieu : les intervenants sont listés sous des groupes (ex. G1). Ces groupes se créent sur une unité (Lieux → modifier l’unité → code planning). Ici vous choisissez le groupe de cette personne. Laissez vide si vous n’avez pas besoin de regroupement. Cela ne planifie pas les services ; la place dans une cellule (D1/G1) se remplit à part.",
         "is_external_hint": "Cochez si cette personne travaille pour une autre société (sous-traitant, intérimaire, …). Vous pouvez alors saisir un nom d’entreprise ; il apparaît comme badge Ext.",
-        "clear_worker_passkeys": "Supprimer la clé d'accès"
+        "clear_worker_passkeys": "Supprimer la clé d'accès",
+        "unlock": "Débloquer"
     },
     "import_history": {
         "title": "Imports récents",

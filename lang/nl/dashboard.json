@@ -309,5 +309,17 @@
         "yes": "Ja",
         "later": "Later",
         "never": "Niet op dit toestel"
+    },
+    "unlock_workers": {
+        "tile_one": ":name ontgrendelen",
+        "tile_many": ":count geblokkeerde accounts ontgrendelen",
+        "meta": "geblokkeerd na foute aanmelding",
+        "title": "Geblokkeerde accounts ontgrendelen",
+        "intro": "Deze uitvoerders zijn geblokkeerd na twee foute aanmeldpogingen. Ontgrendelen heft alleen de blokkade op: gsm, pincode en icoon blijven staan.",
+        "action": "Ontgrendelen",
+        "confirm": ":name ontgrendelen? Gsm, pincode en icoon blijven staan.",
+        "unlocked": ":name is ontgrendeld en kan zich opnieuw aanmelden.",
+        "failed": "Ontgrendelen is niet gelukt.",
+        "empty": "Er is niemand meer geblokkeerd."
     }
 }

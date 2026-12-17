@@ -309,5 +309,17 @@
         "yes": "Yes",
         "later": "Later",
         "never": "Not on this device"
+    },
+    "unlock_workers": {
+        "tile_one": "Unlock :name",
+        "tile_many": "Unlock :count blocked accounts",
+        "meta": "blocked after a wrong sign-in",
+        "title": "Unlock blocked accounts",
+        "intro": "These workers were blocked after two wrong sign-in attempts. Unlocking only lifts the block: phone, PIN and icon stay as they are.",
+        "action": "Unlock",
+        "confirm": "Unlock :name? Phone, PIN and icon stay as they are.",
+        "unlocked": ":name is unlocked and can sign in again.",
+        "failed": "Unlocking failed.",
+        "empty": "Nobody is blocked anymore."
     }
 }

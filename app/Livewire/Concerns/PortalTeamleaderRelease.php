@@ -3,7 +3,9 @@
 namespace App\Livewire\Concerns;
 
 use App\Actions\Portal\TeamleaderReleaseWorkerClockDeviceAction;
+use App\Actions\Portal\TeamleaderReleaseWorkerClockPinAction;
 use App\Actions\Portal\TeamleaderReleaseWorkerIconAction;
+use App\Actions\Portal\TeamleaderUnlockWorkerAction;
 use App\Actions\Time\ConfirmWorkerClockPinAction;
 use App\Http\Requests\Time\WorkerClockPinRequest;
 use App\Models\InternalTeam;
@@ -12,7 +14,9 @@ use App\Support\Portal\WorkerIcon;
 use Illuminate\Validation\Rule;
 
 /**
- * Gedeeld gedrag voor unit-QR en Clock Point: teamleader mag collega-icoon vrijgeven.
+ * Gedeeld gedrag voor unit-QR en Clock Point: teamleader mag een geblokkeerde
+ * collega ontgrendelen of een nieuw icoon laten kiezen, en (Clock Point) een
+ * toestel of pincode van een collega vrijgeven.
  *
  * @phpstan-require-extends \Livewire\Component
  */
@@ -23,6 +27,16 @@ trait PortalTeamleaderRelease
     public ?int $release_worker_id = null;
 
     public string $release_teamleader_icon_slug = '';
+
+    public string $release_teamleader_pin = '';
+
+    public bool $showPinReleasePanel = false;
+
+    public ?int $release_pin_worker_id = null;
+
+    public string $release_pin_teamleader_icon_slug = '';
+
+    public string $release_pin_teamleader_pin = '';
 
     public bool $showDeviceReleasePanel = false;
 
@@ -118,6 +132,121 @@ trait PortalTeamleaderRelease
         $this->resetReleaseForm();
         $this->showReleasePanel = false;
         $this->portalReleaseFlash('portal.teamleader.released_ok', ['name' => $target->displayName()]);
+    }
+
+    /** Ontgrendelen: alleen de blokkade weg, icoon, pincode en gsm blijven staan. */
+    public function unlockColleague(TeamleaderUnlockWorkerAction $unlock): void
+    {
+        $teamleader = $this->portalTeamleaderWorker();
+        $team = $this->portalReleaseTeam();
+
+        if ($teamleader === null || $team === null) {
+            return;
+        }
+
+        $this->validate(
+            ['release_worker_id' => ['required', 'integer']],
+            ['release_worker_id.required' => __('portal.teamleader.errors.colleague_required')],
+        );
+
+        if (! $this->confirmTeamleaderIdentity($teamleader, 'release_teamleader_icon_slug', 'release_teamleader_pin')) {
+            return;
+        }
+
+        $target = Worker::query()
+            ->where('internal_team_id', $team->id)
+            ->whereKey($this->release_worker_id)
+            ->first();
+
+        if ($target === null || $target->field_icon_locked_at === null) {
+            $this->addError('release_worker_id', __('portal.teamleader.errors.colleague_not_found'));
+
+            return;
+        }
+
+        try {
+            $unlock->handle($team, $teamleader, $target);
+        } catch (\InvalidArgumentException) {
+            $this->addError('release_worker_id', __('portal.teamleader.errors.cannot_release'));
+
+            return;
+        }
+
+        $this->resetReleaseForm();
+        $this->showReleasePanel = false;
+        $this->portalReleaseFlash('portal.teamleader.unlocked_ok', ['name' => $target->displayName()]);
+    }
+
+    /** @return \Illuminate\Support\Collection<int, Worker> */
+    public function clockPinReleaseCandidates()
+    {
+        $team = $this->portalReleaseTeam();
+        $teamleader = $this->portalTeamleaderWorker();
+
+        if ($team === null) {
+            return collect();
+        }
+
+        return Worker::query()
+            ->where('internal_team_id', $team->id)
+            ->where('is_active', true)
+            ->whereNotNull('clock_pin_hash')
+            ->where('clock_pin_hash', '!=', '')
+            ->when($teamleader !== null, fn ($query) => $query->where('id', '!=', $teamleader->id))
+            ->orderBy('last_name')
+            ->orderBy('first_name')
+            ->get();
+    }
+
+    public function togglePinReleasePanel(): void
+    {
+        $this->showPinReleasePanel = ! $this->showPinReleasePanel;
+        if (! $this->showPinReleasePanel) {
+            $this->resetPinReleaseForm();
+        }
+    }
+
+    /** Pincode van een collega wissen: die kiest bij de volgende aanmelding een nieuwe. */
+    public function releaseColleagueClockPin(TeamleaderReleaseWorkerClockPinAction $releasePin): void
+    {
+        $teamleader = $this->portalTeamleaderWorker();
+        $team = $this->portalReleaseTeam();
+
+        if ($teamleader === null || $team === null) {
+            return;
+        }
+
+        $this->validate(
+            ['release_pin_worker_id' => ['required', 'integer']],
+            ['release_pin_worker_id.required' => __('portal.teamleader.errors.device_colleague_required')],
+        );
+
+        if (! $this->confirmTeamleaderIdentity($teamleader, 'release_pin_teamleader_icon_slug', 'release_pin_teamleader_pin')) {
+            return;
+        }
+
+        $target = Worker::query()
+            ->where('internal_team_id', $team->id)
+            ->whereKey($this->release_pin_worker_id)
+            ->first();
+
+        if ($target === null || ! $target->hasClockPin()) {
+            $this->addError('release_pin_worker_id', __('portal.teamleader.errors.pin_colleague_not_found'));
+
+            return;
+        }
+
+        try {
+            $releasePin->handle($team, $teamleader, $target);
+        } catch (\InvalidArgumentException) {
+            $this->addError('release_pin_worker_id', __('portal.teamleader.errors.cannot_release'));
+
+            return;
+        }
+
+        $this->resetPinReleaseForm();
+        $this->showPinReleasePanel = false;
+        $this->portalReleaseFlash('portal.teamleader.pin_released_ok', ['name' => $target->displayName()]);
     }
 
     /** @return \Illuminate\Support\Collection<int, Worker> */
@@ -228,7 +357,61 @@ trait PortalTeamleaderRelease
     {
         $this->release_worker_id = null;
         $this->release_teamleader_icon_slug = '';
-        $this->resetErrorBag(['release_teamleader_icon_slug', 'release_worker_id', 'release_identify']);
+        $this->release_teamleader_pin = '';
+        $this->resetErrorBag(['release_teamleader_icon_slug', 'release_teamleader_pin', 'release_worker_id', 'release_identify']);
+    }
+
+    protected function resetPinReleaseForm(): void
+    {
+        $this->release_pin_worker_id = null;
+        $this->release_pin_teamleader_icon_slug = '';
+        $this->release_pin_teamleader_pin = '';
+        $this->resetErrorBag(['release_pin_teamleader_icon_slug', 'release_pin_teamleader_pin', 'release_pin_worker_id']);
+    }
+
+    /**
+     * Teamleader bevestigt zichzelf: met de eigen pincode als de organisatie
+     * pincodes gebruikt, anders met het eigen icoon.
+     */
+    private function confirmTeamleaderIdentity(Worker $teamleader, string $iconField, string $pinField): bool
+    {
+        if ($this->portalReleaseConfirmsWithPin()) {
+            $this->validate([
+                $pinField => WorkerClockPinRequest::verifyRulesFor()['pin_code'],
+            ], [
+                $pinField.'.required' => __('portal.worker.errors.pin_required'),
+                $pinField.'.regex' => __('portal.worker.errors.pin_invalid'),
+            ]);
+
+            $confirmed = app(ConfirmWorkerClockPinAction::class)->handle(
+                $teamleader,
+                (string) $this->{$pinField},
+                (int) $teamleader->tenant_id,
+            );
+            if ($confirmed === null) {
+                $this->{$pinField} = '';
+                $this->addError($pinField, __('portal.worker.errors.pin_wrong'));
+
+                return false;
+            }
+
+            return true;
+        }
+
+        $this->validate([
+            $iconField => ['required', 'string', Rule::in(WorkerIcon::SLUGS)],
+        ], [
+            $iconField.'.required' => __('portal.worker.errors.icon_required'),
+        ]);
+
+        $expected = trim((string) $teamleader->field_icon_slug);
+        if ($expected === '' || $this->{$iconField} !== $expected) {
+            $this->addError($iconField, __('portal.teamleader.errors.icon_wrong'));
+
+            return false;
+        }
+
+        return true;
     }
 
     /** Ingelogde teamleader op dit portaal (unit of team). */

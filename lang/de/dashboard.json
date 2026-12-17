@@ -309,5 +309,17 @@
         "yes": "Ja",
         "later": "Später",
         "never": "Nicht auf diesem Gerät"
+    },
+    "unlock_workers": {
+        "tile_one": ":name entsperren",
+        "tile_many": ":count gesperrte Konten entsperren",
+        "meta": "gesperrt nach falscher Anmeldung",
+        "title": "Gesperrte Konten entsperren",
+        "intro": "Diese Ausführenden wurden nach zwei falschen Anmeldeversuchen gesperrt. Entsperren hebt nur die Sperre auf: Handy, PIN und Symbol bleiben erhalten.",
+        "action": "Entsperren",
+        "confirm": ":name entsperren? Handy, PIN und Symbol bleiben erhalten.",
+        "unlocked": ":name ist entsperrt und kann sich wieder anmelden.",
+        "failed": "Entsperren ist fehlgeschlagen.",
+        "empty": "Niemand ist mehr gesperrt."
     }
 }

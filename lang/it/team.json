@@ -174,7 +174,9 @@
             "locations_all_label": "Timbrare ovunque (anche nelle nuove sedi)",
             "locations_all_admin_only": "Solo un amministratore può modificarlo.",
             "locations_summary_hidden": "+:count altre",
-            "locations_summary_none": "Nessuna sede scelta"
+            "locations_summary_none": "Nessuna sede scelta",
+            "unlock_hint": "Bloccato dopo tentativi di accesso errati. Lo sblocco rimuove solo il blocco: cellulare, PIN e icona restano invariati.",
+            "confirm_unlock": "Sbloccare :name? Cellulare, PIN e icona restano invariati."
         },
         "import_download_sample_csv": "Scarica esempio CSV",
         "import_download_sample_xlsx": "Scarica esempio XLSX",
@@ -213,7 +215,8 @@
         "default_unit_none": "Senza gruppo",
         "default_unit_hint": "Opzionale. Dove lo vedi? In Time → Orario, dopo un filtro sede: gli esecutori compaiono sotto gruppi (es. G1). Quei gruppi si creano su una unit (Sedi → modifica unit → codice turno). Qui scegli il gruppo di questa persona. Lascia vuoto se non serve raggruppare. Non pianifica i turni; il posto in una cella (D1/G1) si compila a parte.",
         "is_external_hint": "Spunta se questa persona lavora per un’altra azienda (subappaltatore, interinale, …). Puoi poi inserire un nome azienda; compare come badge Ext.",
-        "clear_worker_passkeys": "Rimuovi passkey"
+        "clear_worker_passkeys": "Rimuovi passkey",
+        "unlock": "Sblocca"
     },
     "import_history": {
         "title": "Importazioni recenti",

@@ -309,5 +309,17 @@
         "yes": "Sí",
         "later": "Más tarde",
         "never": "No en este dispositivo"
+    },
+    "unlock_workers": {
+        "tile_one": "Desbloquear a :name",
+        "tile_many": "Desbloquear :count cuentas bloqueadas",
+        "meta": "bloqueado tras un inicio de sesión erróneo",
+        "title": "Desbloquear cuentas bloqueadas",
+        "intro": "Estos ejecutores quedaron bloqueados tras dos intentos de inicio de sesión erróneos. Desbloquear solo quita el bloqueo: el móvil, el PIN y el icono se mantienen.",
+        "action": "Desbloquear",
+        "confirm": "¿Desbloquear a :name? El móvil, el PIN y el icono se mantienen.",
+        "unlocked": ":name está desbloqueado y puede volver a iniciar sesión.",
+        "failed": "No se ha podido desbloquear.",
+        "empty": "Ya no hay nadie bloqueado."
     }
 }

@@ -1,4 +1,4 @@
-{{-- Teamleader: collega-icoon vrijgeven (eigen icoon eerst bevestigen). --}}
+{{-- Teamleader: geblokkeerde collega ontgrendelen of nieuw icoon, toestel en pincode vrijgeven (eerst zichzelf bevestigen). --}}
 @php($blockedColleagues = $this->blockedReleaseCandidates())
 
 @if ($blockedColleagues->isNotEmpty() || ($isTeamPortal ?? false) || ($isTimePortal ?? false))
@@ -14,23 +14,32 @@
         <p class="wp-muted">{{ __('portal.teamleader.hint') }}</p>
 
         @if ($showReleasePanel)
-            <form wire:submit="releaseColleagueIcon" class="wp-stack" data-manual-capture="portal-teamleader-release">
-                <div class="wp-field">
-                    <label class="wp-label">{{ __('portal.teamleader.confirm_own_icon') }}</label>
-                    <div class="wp-icon-grid">
-                        @foreach (\App\Support\Portal\WorkerIcon::SLUGS as $slug)
-                            <button type="button"
-                                    wire:key="release-tl-icon-{{ $slug }}"
-                                    wire:click="$set('release_teamleader_icon_slug', '{{ $slug }}')"
-                                    @class(['wp-icon-tile', 'is-selected' => $release_teamleader_icon_slug === $slug])
-                                    title="{{ \App\Support\Portal\WorkerIcon::label($slug) }}"
-                                    aria-label="{{ \App\Support\Portal\WorkerIcon::label($slug) }}">
-                                <x-wp-worker-icon :slug="$slug" />
-                            </button>
-                        @endforeach
+            @php($releaseWithPin = $this->portalReleaseConfirmsWithPin())
+            <form wire:submit="unlockColleague" class="wp-stack" data-manual-capture="portal-teamleader-release">
+                @if ($releaseWithPin)
+                    <div class="wp-field">
+                        <label class="wp-label" for="release_teamleader_pin">{{ __('portal.teamleader.confirm_own_pin') }}</label>
+                        <input id="release_teamleader_pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" class="wp-input" wire:model.live="release_teamleader_pin">
+                        @error('release_teamleader_pin') <p class="wp-error">{{ $message }}</p> @enderror
                     </div>
-                    @error('release_teamleader_icon_slug') <p class="wp-error">{{ $message }}</p> @enderror
-                </div>
+                @else
+                    <div class="wp-field">
+                        <label class="wp-label">{{ __('portal.teamleader.confirm_own_icon') }}</label>
+                        <div class="wp-icon-grid">
+                            @foreach (\App\Support\Portal\WorkerIcon::SLUGS as $slug)
+                                <button type="button"
+                                        wire:key="release-tl-icon-{{ $slug }}"
+                                        wire:click="$set('release_teamleader_icon_slug', '{{ $slug }}')"
+                                        @class(['wp-icon-tile', 'is-selected' => $release_teamleader_icon_slug === $slug])
+                                        title="{{ \App\Support\Portal\WorkerIcon::label($slug) }}"
+                                        aria-label="{{ \App\Support\Portal\WorkerIcon::label($slug) }}">
+                                    <x-wp-worker-icon :slug="$slug" />
+                                </button>
+                            @endforeach
+                        </div>
+                        @error('release_teamleader_icon_slug') <p class="wp-error">{{ $message }}</p> @enderror
+                    </div>
+                @endif
 
                 <div class="wp-field">
                     <label class="wp-label">{{ __('portal.teamleader.choose_blocked_colleague') }}</label>
@@ -55,10 +64,18 @@
                 @error('release_worker_id') <p class="wp-error">{{ $message }}</p> @enderror
 
                 <button type="submit"
-                        class="btn btn--warning btn--block"
-                        @disabled($release_teamleader_icon_slug === '' || $release_worker_id === null)>
-                    {{ __('portal.teamleader.submit') }}
+                        class="btn btn--primary btn--block"
+                        @disabled(($releaseWithPin ? $release_teamleader_pin === '' : $release_teamleader_icon_slug === '') || $release_worker_id === null)>
+                    {{ __('portal.teamleader.unlock_submit') }}
                 </button>
+                @unless ($releaseWithPin)
+                    <button type="button"
+                            class="btn btn--warning btn--block"
+                            wire:click="releaseColleagueIcon"
+                            @disabled($release_teamleader_icon_slug === '' || $release_worker_id === null)>
+                        {{ __('portal.teamleader.submit') }}
+                    </button>
+                @endunless
             </form>
         @endif
     @endif
@@ -123,6 +140,71 @@
                             class="btn btn--warning btn--block"
                             @disabled(($this->portalReleaseConfirmsWithPin() ? $release_device_pin === '' : $release_device_teamleader_icon_slug === '') || $release_device_worker_id === null)>
                         {{ __('portal.teamleader.device_submit') }}
+                    </button>
+                </form>
+            @endif
+        @endif
+
+        @php($pinColleagues = $this->clockPinReleaseCandidates())
+        @if ($pinColleagues->isNotEmpty())
+            @if ($blockedColleagues->isNotEmpty() || $deviceColleagues->isNotEmpty())
+                <div class="wp-divider"></div>
+            @endif
+            <div class="wp-row">
+                <h2 class="wp-section-title">{{ __('portal.teamleader.pin_title') }}</h2>
+                <button type="button" class="btn btn--ghost btn--sm" wire:click="togglePinReleasePanel">
+                    {{ $showPinReleasePanel ? __('common.button.cancel') : __('portal.teamleader.pin_open') }}
+                </button>
+            </div>
+            <p class="wp-muted">{{ __('portal.teamleader.pin_hint') }}</p>
+            @if ($showPinReleasePanel)
+                @php($pinReleaseWithPin = $this->portalReleaseConfirmsWithPin())
+                <form wire:submit="releaseColleagueClockPin" class="wp-stack">
+                    @if ($pinReleaseWithPin)
+                        <div class="wp-field">
+                            <label class="wp-label" for="release_pin_teamleader_pin">{{ __('portal.teamleader.confirm_own_pin') }}</label>
+                            <input id="release_pin_teamleader_pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" class="wp-input" wire:model.live="release_pin_teamleader_pin">
+                            @error('release_pin_teamleader_pin') <p class="wp-error">{{ $message }}</p> @enderror
+                        </div>
+                    @else
+                        <div class="wp-field">
+                            <label class="wp-label">{{ __('portal.teamleader.confirm_own_icon') }}</label>
+                            <div class="wp-icon-grid">
+                                @foreach (\App\Support\Portal\WorkerIcon::SLUGS as $slug)
+                                    <button type="button"
+                                            wire:key="release-pin-tl-icon-{{ $slug }}"
+                                            wire:click="$set('release_pin_teamleader_icon_slug', '{{ $slug }}')"
+                                            @class(['wp-icon-tile', 'is-selected' => $release_pin_teamleader_icon_slug === $slug])
+                                            title="{{ \App\Support\Portal\WorkerIcon::label($slug) }}"
+                                            aria-label="{{ \App\Support\Portal\WorkerIcon::label($slug) }}">
+                                        <x-wp-worker-icon :slug="$slug" />
+                                    </button>
+                                @endforeach
+                            </div>
+                            @error('release_pin_teamleader_icon_slug') <p class="wp-error">{{ $message }}</p> @enderror
+                        </div>
+                    @endif
+                    <div class="wp-field">
+                        <label class="wp-label">{{ __('portal.teamleader.choose_pin_colleague') }}</label>
+                        <div class="wp-list wp-list--entity-rows">
+                            @foreach ($pinColleagues as $colleague)
+                                <button type="button"
+                                        wire:key="release-pin-worker-{{ $colleague->id }}"
+                                        wire:click="$set('release_pin_worker_id', {{ $colleague->id }})"
+                                        @class([
+                                            'wp-release-worker-row',
+                                            'is-selected' => $release_pin_worker_id === $colleague->id,
+                                        ])>
+                                    <span class="wp-release-worker-row__name">{{ $colleague->displayName() }}</span>
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                    @error('release_pin_worker_id') <p class="wp-error">{{ $message }}</p> @enderror
+                    <button type="submit"
+                            class="btn btn--warning btn--block"
+                            @disabled(($pinReleaseWithPin ? $release_pin_teamleader_pin === '' : $release_pin_teamleader_icon_slug === '') || $release_pin_worker_id === null)>
+                        {{ __('portal.teamleader.pin_submit') }}
                     </button>
                 </form>
             @endif

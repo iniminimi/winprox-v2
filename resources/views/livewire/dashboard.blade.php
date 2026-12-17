@@ -712,6 +712,36 @@
                     </div>
                 </a>
             @endforeach
+            @if ($lockedWorkerCount > 0 && $lockedWorker !== null)
+                <button type="button"
+                        class="wp-kpi wp-kpi--locked_workers wp-kpi--alert"
+                        @if ($lockedWorkerCount === 1)
+                            wire:click="unlockLockedWorker({{ $lockedWorker->id }})"
+                            wire:confirm="{{ __('dashboard.unlock_workers.confirm', ['name' => $lockedWorker->displayName()]) }}"
+                        @else
+                            wire:click="openUnlockWorkers"
+                        @endif
+                        draggable="false"
+                        data-wp-unlock-workers-tile
+                        wire:key="unlock-workers-{{ $lockedWorkerCount === 1 ? $lockedWorker->id : 'many' }}">
+                    <div class="wp-kpi-body">
+                        <span class="wp-kpi-icon" aria-hidden="true">
+                            <x-wp-icon name="lock-open" />
+                        </span>
+                        <div class="wp-kpi-main">
+                            <p class="wp-kpi-kicker">
+                                {{ $lockedWorkerCount === 1
+                                    ? __('dashboard.unlock_workers.tile_one', ['name' => $lockedWorker->first_name])
+                                    : __('dashboard.unlock_workers.tile_many', ['count' => $lockedWorkerCount]) }}
+                            </p>
+                            <p class="wp-kpi-stats">
+                                <span class="wp-kpi-value wp-tabular">{{ $lockedWorkerCount }}</span>
+                                <span class="wp-kpi-meta">{{ __('dashboard.unlock_workers.meta') }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </button>
+            @endif
             @foreach (array_slice($senseAttention ?? [], 0, 8) as $line)
                 <a href="{{ $line->url }}"
                    class="wp-kpi wp-kpi--sense wp-kpi--alert"
@@ -815,6 +845,9 @@
                     </div>
                 </x-wp-modal>
             </div>
+        @endif
+        @if ($canUnlockWorkers)
+            <livewire:unlock-workers />
         @endif
         </div>
 

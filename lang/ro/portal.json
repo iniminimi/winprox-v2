@@ -186,14 +186,14 @@
         }
     },
     "teamleader": {
-        "title": "Eliberați pictograma unui coleg",
+        "title": "Coleg blocat",
         "open": "Eliberați",
-        "hint": "Doar pentru șefii de echipă: alegeți un coleg blocat și eliberați-i pictograma după blocare.",
+        "hint": "Doar pentru șefii de echipă: alegeți un coleg blocat. Deblocarea păstrează pictograma, PIN-ul și telefonul. Cu o pictogramă nouă, colegul alege din nou o pictogramă.",
         "confirm_own_icon": "Confirmați mai întâi propria pictogramă",
         "confirm_own_pin": "Confirmați mai întâi PIN-ul",
         "choose_blocked_colleague": "Alegeți un coleg blocat",
         "no_blocked_colleagues": "Nu există colegi blocați în această echipă.",
-        "submit": "Eliberați colegul",
+        "submit": "Lăsați-l să aleagă o pictogramă nouă",
         "released_ok": ":name a fost eliberat și poate alege din nou o pictogramă.",
         "manage_workers_title": "Gestionați lucrătorii",
         "manage_workers_open": "Gestionați",
@@ -224,7 +224,8 @@
             "cannot_delete_worker": "Puteți șterge doar un lucrător pe care tocmai l-ați creat.",
             "device_colleague_required": "Alegeți un coleg.",
             "device_colleague_not_found": "Acest coleg nu are un dispozitiv legat sau nu este în echipa dumneavoastră.",
-            "photo_not_allowed": "Puteți schimba fotografia doar pentru un lucrător activ din propria echipă."
+            "photo_not_allowed": "Puteți schimba fotografia doar pentru un lucrător activ din propria echipă.",
+            "pin_colleague_not_found": "Acest coleg nu are PIN sau nu este în echipa dumneavoastră."
         },
         "device_title": "Permiteți un dispozitiv nou",
         "device_open": "Eliberați dispozitivul",
@@ -239,7 +240,15 @@
         "photo_deleted": "Fotografia lui :name a fost eliminată.",
         "device_self_hint": "Acest dispozitiv nu este legat — telefonul anterior este încă legat de cont. Confirmați din nou pentru a elibera legătura.",
         "device_self_submit": "Eliberați telefonul anterior și autentificați-vă",
-        "device_self_released": "Telefonul anterior a fost eliberat; acest dispozitiv este acum legat."
+        "device_self_released": "Telefonul anterior a fost eliberat; acest dispozitiv este acum legat.",
+        "unlock_submit": "Deblocați",
+        "unlocked_ok": ":name a fost deblocat și se poate autentifica din nou.",
+        "pin_title": "Eliberați PIN-ul unui coleg",
+        "pin_open": "Eliberați PIN-ul",
+        "pin_hint": "Un coleg și-a uitat PIN-ul? Eliberați-l și își va alege un PIN nou la următoarea autentificare.",
+        "choose_pin_colleague": "Alegeți un coleg cu PIN",
+        "pin_submit": "Eliberați PIN-ul",
+        "pin_released_ok": ":name își va alege un PIN nou la următoarea autentificare."
     },
     "worker_library": {
         "documents_sub": "Fișierele dumneavoastră",

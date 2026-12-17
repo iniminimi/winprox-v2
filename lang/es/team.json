@@ -174,7 +174,9 @@
             "locations_all_label": "Fichar en todas partes (también en ubicaciones nuevas)",
             "locations_all_admin_only": "Solo un administrador puede cambiar esto.",
             "locations_summary_hidden": "+:count más",
-            "locations_summary_none": "Aún no se ha elegido ninguna ubicación"
+            "locations_summary_none": "Aún no se ha elegido ninguna ubicación",
+            "unlock_hint": "Bloqueado tras intentos de inicio de sesión erróneos. Desbloquear solo quita el bloqueo: el móvil, el PIN y el icono se mantienen.",
+            "confirm_unlock": "¿Desbloquear a :name? El móvil, el PIN y el icono se mantienen."
         },
         "import_download_sample_csv": "Descargar ejemplo CSV",
         "import_download_sample_xlsx": "Descargar ejemplo XLSX",
@@ -213,7 +215,8 @@
         "default_unit_none": "Sin grupo base",
         "default_unit_hint": "Opcional. ¿Dónde se ve? En Time → Horario, tras filtrar por sede: los operarios aparecen bajo grupos (p. ej. G1). Esos grupos se crean en una unit (Ubicaciones → editar unit → código de cuadrante). Aquí elige el grupo de esta persona. Déjelo vacío si no necesita agrupar. No planifica turnos; el lugar en una celda (D1/G1) se rellena aparte.",
         "is_external_hint": "Marque si esta persona trabaja para otra empresa (subcontratista, temporal, …). Entonces puede indicar un nombre de empresa; aparece como insignia Ext.",
-        "clear_worker_passkeys": "Eliminar clave de acceso"
+        "clear_worker_passkeys": "Eliminar clave de acceso",
+        "unlock": "Desbloquear"
     },
     "import_history": {
         "title": "Importaciones recientes",

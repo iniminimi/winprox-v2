@@ -174,7 +174,9 @@
             "locations_all_label": "Clock in everywhere (including new locations)",
             "locations_all_admin_only": "Only an administrator can change this.",
             "locations_summary_hidden": "+:count other",
-            "locations_summary_none": "No location chosen yet"
+            "locations_summary_none": "No location chosen yet",
+            "unlock_hint": "Blocked after wrong sign-in attempts. Unlocking only lifts the block: phone, PIN and icon stay as they are.",
+            "confirm_unlock": "Unlock :name? Phone, PIN and icon stay as they are."
         },
         "import_download_sample_csv": "Download sample CSV",
         "import_download_sample_xlsx": "Download sample XLSX",
@@ -213,7 +215,8 @@
         "default_unit_none": "No home group",
         "default_unit_hint": "Optional. Where do you see it? On Time → Schedule, after you filter by location: workers are listed under groups (e.g. G1). You create those groups on a unit (Locations → edit unit → roster code). Here you choose which group this person belongs to. Leave empty if you don’t need grouping. This does not plan shifts; the place in a cell (D1/G1) is filled in separately.",
         "is_external_hint": "Tick if this person works for another company (subcontractor, agency staff, …). You can then enter a company name; it shows as an Ext badge.",
-        "clear_worker_passkeys": "Remove passkey"
+        "clear_worker_passkeys": "Remove passkey",
+        "unlock": "Unlock"
     },
     "import_history": {
         "title": "Recent imports",

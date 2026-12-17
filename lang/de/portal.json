@@ -186,14 +186,14 @@
         }
     },
     "teamleader": {
-        "title": "Kollegen-Icon freigeben",
+        "title": "Gesperrter Kollege",
         "open": "Freigeben",
-        "hint": "Nur für Teamleiter: Wählen Sie einen gesperrten Kollegen und geben Sie das Icon frei.",
+        "hint": "Nur für Teamleiter: Wählen Sie einen gesperrten Kollegen. Entsperren behält Icon, PIN und Handy. Mit einem neuen Icon wählt der Kollege erneut ein Icon.",
         "confirm_own_icon": "Bestätigen Sie zuerst Ihr eigenes Icon",
         "confirm_own_pin": "Bestätigen Sie zuerst Ihre PIN",
         "choose_blocked_colleague": "Gesperrten Kollegen wählen",
         "no_blocked_colleagues": "In diesem Team gibt es keine gesperrten Kollegen.",
-        "submit": "Kollege freigeben",
+        "submit": "Neues Icon wählen lassen",
         "released_ok": ":name wurde freigegeben und kann erneut ein Icon wählen.",
         "manage_workers_title": "Mitarbeiter verwalten",
         "manage_workers_open": "Verwalten",
@@ -224,7 +224,8 @@
             "cannot_delete_worker": "Sie können nur einen Mitarbeiter löschen, den Sie gerade selbst angelegt haben.",
             "device_colleague_required": "Wähle einen Kollegen.",
             "device_colleague_not_found": "Dieser Kollege hat kein verknüpftes Gerät oder gehört nicht zu deinem Team.",
-            "photo_not_allowed": "Sie können nur das Foto eines aktiven Ausführenden Ihres eigenen Teams ändern."
+            "photo_not_allowed": "Sie können nur das Foto eines aktiven Ausführenden Ihres eigenen Teams ändern.",
+            "pin_colleague_not_found": "Dieser Kollege hat keine PIN oder gehört nicht zu Ihrem Team."
         },
         "device_title": "Neues Gerät zulassen",
         "device_open": "Gerät freigeben",
@@ -239,7 +240,15 @@
         "photo_deleted": "Foto für :name entfernt.",
         "device_self_hint": "Dieses Gerät ist nicht verknüpft — Ihr vorheriges Telefon ist noch mit Ihrem Konto verbunden. Bestätigen Sie erneut, um die Verknüpfung zu lösen.",
         "device_self_submit": "Mein vorheriges Telefon freigeben und anmelden",
-        "device_self_released": "Ihr vorheriges Telefon wurde freigegeben; dieses Gerät ist jetzt verknüpft."
+        "device_self_released": "Ihr vorheriges Telefon wurde freigegeben; dieses Gerät ist jetzt verknüpft.",
+        "unlock_submit": "Entsperren",
+        "unlocked_ok": ":name ist entsperrt und kann sich wieder anmelden.",
+        "pin_title": "PIN eines Kollegen freigeben",
+        "pin_open": "PIN freigeben",
+        "pin_hint": "Hat ein Kollege seine PIN vergessen? Geben Sie sie frei, dann wählt er bei der nächsten Anmeldung eine neue PIN.",
+        "choose_pin_colleague": "Kollegen mit PIN wählen",
+        "pin_submit": "PIN freigeben",
+        "pin_released_ok": ":name wählt bei der nächsten Anmeldung eine neue PIN."
     },
     "worker_library": {
         "documents_sub": "Ihre Dateien",

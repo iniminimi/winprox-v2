@@ -85,4 +85,21 @@ class WorkerPolicy
             && $this->clearClockPin($user, $worker)
             && $this->clearWorkerPasskeys($user, $worker);
     }
+
+    /** Beginschermtegel "Ontgrendelen": zelfde kring als "GSM vrijgeven". */
+    public function unlockAny(User $user): bool
+    {
+        return $this->releasePhoneAny($user);
+    }
+
+    /**
+     * Alleen de blokkade opheffen: dezelfde rechten als de knoppen in het
+     * uitvoerdersvenster (team bewerken + uitvoerder bewerken).
+     */
+    public function unlock(User $user, Worker $worker): bool
+    {
+        return $worker->team !== null
+            && $user->can('update', $worker->team)
+            && $this->update($user, $worker);
+    }
 }

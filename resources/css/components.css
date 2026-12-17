@@ -1454,13 +1454,15 @@ button.wp-kpi {
 .wp-kpi--pending_absence .wp-kpi-kicker,
 .wp-kpi--iot_alarms .wp-kpi-kicker,
 .wp-kpi--staffing_shortfalls .wp-kpi-kicker,
-.wp-kpi--sense .wp-kpi-kicker {
+.wp-kpi--sense .wp-kpi-kicker,
+.wp-kpi--locked_workers .wp-kpi-kicker {
     color: var(--wp-warning-text);
 }
 
-/* Bezettingstekort en Sense: duidelijke amber rand zodat de tegel opvalt. */
+/* Bezettingstekort, Sense en geblokkeerde uitvoerders: duidelijke amber rand zodat de tegel opvalt. */
 .wp-kpi--staffing_shortfalls.wp-kpi--alert,
-.wp-kpi--sense.wp-kpi--alert {
+.wp-kpi--sense.wp-kpi--alert,
+.wp-kpi--locked_workers.wp-kpi--alert {
     border-color: var(--wp-warning);
     box-shadow: inset 0 0 0 1px var(--wp-warning);
 }

@@ -309,5 +309,17 @@
         "yes": "Sì",
         "later": "Più tardi",
         "never": "Non su questo dispositivo"
+    },
+    "unlock_workers": {
+        "tile_one": "Sblocca :name",
+        "tile_many": "Sblocca :count account bloccati",
+        "meta": "bloccato dopo un accesso errato",
+        "title": "Sblocca gli account bloccati",
+        "intro": "Questi esecutori sono stati bloccati dopo due tentativi di accesso errati. Lo sblocco rimuove solo il blocco: cellulare, PIN e icona restano invariati.",
+        "action": "Sblocca",
+        "confirm": "Sbloccare :name? Cellulare, PIN e icona restano invariati.",
+        "unlocked": ":name è sbloccato e può accedere di nuovo.",
+        "failed": "Sblocco non riuscito.",
+        "empty": "Non c'è più nessuno bloccato."
     }
 }

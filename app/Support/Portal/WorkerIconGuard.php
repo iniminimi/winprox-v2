@@ -36,11 +36,19 @@ final class WorkerIconGuard
 
     public static function isBlocked(InternalTeam $team): bool
     {
+        $worker = WorkerDeviceSession::rememberedWorkerOnTeam($team);
+
         if (session(self::blockedSessionKey((int) $team->id)) === true) {
+            // Bekende uitvoerder die intussen ontgrendeld werd (beheer of
+            // teamleader): de blokkade van dit QR-bezoek vervalt mee.
+            if ($worker !== null && $worker->field_icon_locked_at === null && (int) $worker->field_icon_failed_attempts === 0) {
+                self::clearSessionForTeam((int) $team->id);
+
+                return false;
+            }
+
             return true;
         }
-
-        $worker = WorkerDeviceSession::rememberedWorkerOnTeam($team);
 
         return $worker !== null && $worker->field_icon_locked_at !== null;
     }

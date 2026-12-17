@@ -31,6 +31,7 @@ use App\Actions\Time\EnsureDefaultClockPointAction;
 use App\Actions\Time\SetWorkerLeaveEntitlementAction;
 use App\Actions\Workers\DeleteWorkerImportBatchAction;
 use App\Actions\Workers\ImportWorkersAction;
+use App\Actions\Workers\UnlockWorkerAction;
 use App\Data\Workers\DeleteWorkerImportBatchData;
 use App\Data\Workers\ImportWorkersData;
 use App\Http\Requests\Team\StoreColleagueRequest;
@@ -1648,6 +1649,13 @@ class Team extends Component
         $worker = $this->authorizedWorker($workerId);
         $this->authorize('clearClockPin', $worker);
         $clearPin->handle($worker, (int) Tenancy::id(), (int) auth()->id());
+    }
+
+    public function unlockWorker(int $workerId, UnlockWorkerAction $unlock): void
+    {
+        $worker = $this->authorizedWorker($workerId);
+        $this->authorize('unlock', $worker);
+        $unlock->handle($worker, (int) Tenancy::id(), (int) auth()->id());
     }
 
     public function clearWorkerPasskeys(int $workerId, RevokeWorkerPasskeysAction $revokePasskeys): void

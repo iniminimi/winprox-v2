@@ -186,14 +186,14 @@
         }
     },
     "teamleader": {
-        "title": "Libérer l'icône d'un collègue",
+        "title": "Collègue bloqué",
         "open": "Libérer",
-        "hint": "Réservé aux chefs d'équipe : choisissez un collègue bloqué et libérez son icône.",
+        "hint": "Réservé aux chefs d'équipe : choisissez un collègue bloqué. Le déblocage conserve son icône, son code PIN et son téléphone. Avec une nouvelle icône, le collègue choisit à nouveau une icône.",
         "confirm_own_icon": "Confirmez d'abord votre propre icône",
         "confirm_own_pin": "Confirmez d'abord votre code PIN",
         "choose_blocked_colleague": "Choisissez un collègue bloqué",
         "no_blocked_colleagues": "Il n'y a aucun collègue bloqué dans cette équipe.",
-        "submit": "Libérer le collègue",
+        "submit": "Faire choisir une nouvelle icône",
         "released_ok": ":name a été libéré et peut choisir à nouveau une icône.",
         "manage_workers_title": "Gérer les travailleurs",
         "manage_workers_open": "Gérer",
@@ -224,7 +224,8 @@
             "cannot_delete_worker": "Vous ne pouvez supprimer qu'un travailleur que vous venez de créer.",
             "device_colleague_required": "Choisissez un collègue.",
             "device_colleague_not_found": "Ce collègue n'a pas d'appareil lié ou n'appartient pas à votre équipe.",
-            "photo_not_allowed": "Vous ne pouvez modifier la photo que d’un exécutant actif de votre propre équipe."
+            "photo_not_allowed": "Vous ne pouvez modifier la photo que d’un exécutant actif de votre propre équipe.",
+            "pin_colleague_not_found": "Ce collègue n'a pas de code PIN ou n'appartient pas à votre équipe."
         },
         "device_title": "Autoriser un nouvel appareil",
         "device_open": "Libérer l'appareil",
@@ -239,7 +240,15 @@
         "photo_deleted": "Photo supprimée pour :name.",
         "device_self_hint": "Cet appareil n'est pas lié — votre ancien téléphone est encore associé à votre compte. Confirmez à nouveau pour libérer cette liaison.",
         "device_self_submit": "Libérer mon ancien téléphone et me connecter",
-        "device_self_released": "Votre ancien téléphone a été libéré ; cet appareil est maintenant lié."
+        "device_self_released": "Votre ancien téléphone a été libéré ; cet appareil est maintenant lié.",
+        "unlock_submit": "Débloquer",
+        "unlocked_ok": ":name est débloqué et peut se reconnecter.",
+        "pin_title": "Libérer le code PIN d'un collègue",
+        "pin_open": "Libérer le code PIN",
+        "pin_hint": "Un collègue a oublié son code PIN ? Libérez-le : il en choisira un nouveau à sa prochaine connexion.",
+        "choose_pin_colleague": "Choisissez un collègue avec un code PIN",
+        "pin_submit": "Libérer le code PIN",
+        "pin_released_ok": ":name choisira un nouveau code PIN à sa prochaine connexion."
     },
     "worker_library": {
         "documents_sub": "Vos fichiers",

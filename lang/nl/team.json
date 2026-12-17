@@ -174,7 +174,9 @@
             "locations_all_label": "Overal inklokken (ook nieuwe locaties)",
             "locations_all_admin_only": "Alleen een beheerder kan dit wijzigen.",
             "locations_summary_hidden": "+:count andere",
-            "locations_summary_none": "Nog geen locatie gekozen"
+            "locations_summary_none": "Nog geen locatie gekozen",
+            "unlock_hint": "Geblokkeerd na foute aanmeldpogingen. Ontgrendelen heft alleen de blokkade op: gsm, pincode en icoon blijven staan.",
+            "confirm_unlock": ":name ontgrendelen? Gsm, pincode en icoon blijven staan."
         },
         "import_download_sample_csv": "Download voorbeeld-CSV",
         "import_download_sample_xlsx": "Download voorbeeld-xlsx",
@@ -213,7 +215,8 @@
         "default_unit_none": "Geen thuisgroep",
         "default_unit_hint": "Optioneel. Waar zie je dit? Op Time → Uurrooster, nadat je een locatie filtert: uitvoerders staan dan onder groepen (bijv. G1). Die groepen maak je aan op een unit (Locaties → unit bewerken → roostercode). Hier kies je onder welke groep deze persoon hoort. Laat leeg als je geen groepering nodig hebt. Dit plant geen diensten; de plek in een cel (D1/G1) vul je apart in.",
         "is_external_hint": "Vink aan als deze persoon voor een ander bedrijf werkt (onderaannemer, uitzendkracht, …). Je kunt dan een bedrijfsnaam invullen; die verschijnt als Ext-badge.",
-        "clear_worker_passkeys": "Passkey verwijderen"
+        "clear_worker_passkeys": "Passkey verwijderen",
+        "unlock": "Ontgrendelen"
     },
     "import_history": {
         "title": "Recente imports",

@@ -309,5 +309,17 @@
         "yes": "Oui",
         "later": "Plus tard",
         "never": "Pas sur cet appareil"
+    },
+    "unlock_workers": {
+        "tile_one": "Débloquer :name",
+        "tile_many": "Débloquer :count comptes bloqués",
+        "meta": "bloqué après une connexion erronée",
+        "title": "Débloquer les comptes bloqués",
+        "intro": "Ces exécutants ont été bloqués après deux tentatives de connexion erronées. Le déblocage lève uniquement le blocage : le GSM, le code PIN et l'icône restent inchangés.",
+        "action": "Débloquer",
+        "confirm": "Débloquer :name ? Le GSM, le code PIN et l'icône restent inchangés.",
+        "unlocked": ":name est débloqué et peut se reconnecter.",
+        "failed": "Le déblocage a échoué.",
+        "empty": "Plus personne n'est bloqué."
     }
 }
