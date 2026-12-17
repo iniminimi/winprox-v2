@@ -8,6 +8,7 @@ use App\Actions\PhotoAlbum\BuildUnitAlbumZipAction;
 use App\Actions\PhotoAlbum\DeleteUnitAlbumPhotoAction;
 use App\Actions\PhotoAlbum\DeleteUnitAlbumRecipientAction;
 use App\Actions\PhotoAlbum\LoadUnitPhotoAlbumAction;
+use App\Actions\PhotoAlbum\MarkUnitPhotoAlbumSeenAction;
 use App\Actions\PhotoAlbum\SendUnitAlbumPhotosAction;
 use App\Actions\PhotoAlbum\UpdateUnitAlbumRecipientAction;
 use App\Data\PhotoAlbum\SendUnitAlbumPhotosData;
@@ -51,9 +52,10 @@ class PhotoAlbumIndex extends Component
 
     public ?string $statusMessage = null;
 
-    public function mount(): void
+    public function mount(MarkUnitPhotoAlbumSeenAction $markSeen): void
     {
         $this->authorize('viewAny', UnitAlbumPhoto::class);
+        $markSeen->handle($this->actor(), (int) Tenancy::id());
     }
 
     public function updatedUnitId(): void

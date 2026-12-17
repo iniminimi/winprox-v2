@@ -742,6 +742,26 @@
                     </div>
                 </button>
             @endif
+            @if ($newAlbumPhotoCount > 0)
+                <a href="{{ route('photo-album.index') }}"
+                   class="wp-kpi wp-kpi--new_album_photos"
+                   draggable="false"
+                   data-wp-new-album-photos-tile
+                   wire:key="new-album-photos">
+                    <div class="wp-kpi-body">
+                        <span class="wp-kpi-icon" aria-hidden="true">
+                            <x-wp-icon name="album" />
+                        </span>
+                        <div class="wp-kpi-main">
+                            <p class="wp-kpi-kicker">{{ trans_choice('dashboard.new_album_photos.tile', $newAlbumPhotoCount) }}</p>
+                            <p class="wp-kpi-stats">
+                                <span class="wp-kpi-value wp-tabular">{{ $newAlbumPhotoCount }}</span>
+                                <span class="wp-kpi-meta">{{ __('dashboard.new_album_photos.meta') }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            @endif
             @foreach (array_slice($senseAttention ?? [], 0, 8) as $line)
                 <a href="{{ $line->url }}"
                    class="wp-kpi wp-kpi--sense wp-kpi--alert"

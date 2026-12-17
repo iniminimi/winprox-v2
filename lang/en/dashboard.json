@@ -310,6 +310,10 @@
         "later": "Later",
         "never": "Not on this device"
     },
+    "new_album_photos": {
+        "tile": "New photo in the photo album|New photos in the photo album",
+        "meta": "since your last visit"
+    },
     "unlock_workers": {
         "tile_one": "Unlock :name",
         "tile_many": "Unlock :count blocked accounts",

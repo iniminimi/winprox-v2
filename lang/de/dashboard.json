@@ -310,6 +310,10 @@
         "later": "Später",
         "never": "Nicht auf diesem Gerät"
     },
+    "new_album_photos": {
+        "tile": "Neues Foto im Fotoalbum|Neue Fotos im Fotoalbum",
+        "meta": "seit Ihrem letzten Besuch"
+    },
     "unlock_workers": {
         "tile_one": ":name entsperren",
         "tile_many": ":count gesperrte Konten entsperren",

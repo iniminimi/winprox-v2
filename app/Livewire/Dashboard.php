@@ -27,6 +27,7 @@ use App\Actions\Sense\ListSenseAttentionAction;
 use App\Actions\Time\CountExpiringAbsencePhotosAction;
 use App\Actions\Time\EnsureDefaultClockPointAction;
 use App\Actions\Time\SendClockPointQrMailAction;
+use App\Actions\PhotoAlbum\CountNewUnitAlbumPhotosAction;
 use App\Actions\Workers\ListLockedWorkersAction;
 use App\Actions\Workers\UnlockWorkerAction;
 use App\Data\Onboarding\ApplyTenantStarterPackData;
@@ -41,6 +42,7 @@ use App\Models\ClockPoint;
 use App\Models\Location;
 use App\Models\SensePoint;
 use App\Models\Tenant;
+use App\Models\UnitAlbumPhoto;
 use App\Models\User;
 use App\Models\Worker;
 use App\Support\Checkmate\CheckmateMode;
@@ -429,6 +431,7 @@ class Dashboard extends Component
         ListSenseAttentionAction $listSenseAttention,
         ListSecurityAlertsAction $listSecurityAlerts,
         ListLockedWorkersAction $listLockedWorkers,
+        CountNewUnitAlbumPhotosAction $countNewAlbumPhotos,
     ) {
         $tenant = $this->resolveTenant();
         if ($tenant !== null) {
@@ -540,7 +543,12 @@ class Dashboard extends Component
             ? $listLockedWorkers->handle($user, $tenantId, 1, 'lockedWorkersPage')
             : null;
 
+        $newAlbumPhotoCount = (! $isCheckmate && $user instanceof User && $user->can('viewAny', UnitAlbumPhoto::class))
+            ? $countNewAlbumPhotos->handle($user, $tenantId)
+            : 0;
+
         return view('livewire.dashboard', [
+            'newAlbumPhotoCount' => $newAlbumPhotoCount,
             'checkmate' => $checkmateData,
             'checkmateQuickTiles' => $checkmateTiles['quickTiles'],
             'checkmateKpis' => $checkmateTiles['kpis'],

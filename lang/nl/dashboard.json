@@ -310,6 +310,10 @@
         "later": "Later",
         "never": "Niet op dit toestel"
     },
+    "new_album_photos": {
+        "tile": "Nieuwe foto in het fotoalbum|Nieuwe foto's in het fotoalbum",
+        "meta": "sinds uw laatste bezoek"
+    },
     "unlock_workers": {
         "tile_one": ":name ontgrendelen",
         "tile_many": ":count geblokkeerde accounts ontgrendelen",
