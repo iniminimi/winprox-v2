@@ -56,8 +56,9 @@ it('telt alleen foutieve inprikmomenten, niet ok of concept', function () {
 
     expect($snapshot->attendanceFaultCount())->toBe(4);
 
-    $hidden = $snapshot->withoutAttendanceFaults();
-    expect(array_keys($hidden->attendance))->toBe(['5:2026-09-14', '6:2026-09-14'])
+    $hidden = $snapshot->withoutAttendance();
+    expect($hidden->attendance)->toBe([])
+        ->and($hidden->attendanceFaultCount())->toBe(0)
         ->and($snapshot->attendanceFaultCount())->toBe(4);
 });
 
@@ -105,7 +106,7 @@ it('toont het aantal foutmeldingen en verbergt de bolletjes als de toggle uit st
 
     $component->set('showFaults', false)
         ->assertViewHas('faultCount', 1)
-        ->assertDispatched('roster-week-changed', fn (string $name, array $params) => ! isset($params['payload']['attendance'][$key]));
+        ->assertDispatched('roster-week-changed', fn (string $name, array $params) => ($params['payload']['attendance'] ?? null) === []);
 
     expect(Cookie::queued('roster_faults')?->getValue())->toBe('0');
 });

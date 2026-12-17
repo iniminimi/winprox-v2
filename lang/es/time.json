@@ -1130,7 +1130,7 @@
         "weekends": "Fines de semana",
         "stats_toggle": "Estadísticas",
         "faults_toggle": "Errores",
-        "faults_toggle_hint": "Mostrar u ocultar los puntos de color de los fichajes incorrectos. El número cuenta todos los fichajes incorrectos de esta vista.",
+        "faults_toggle_hint": "Mostrar u ocultar los puntos y marcas de los fichajes. El número cuenta todos los fichajes incorrectos de esta vista.",
         "legend_units": "Grupos",
         "legend_button": "Leyenda",
         "legend_title": "Leyenda del horario",

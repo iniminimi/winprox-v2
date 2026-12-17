@@ -106,7 +106,7 @@ class RosterIndex extends Component
     #[Url(as: 'stats')]
     public bool $showStats = true;
 
-    /** Foutmeldingen: gekleurde bolletjes voor foutieve inprikmomenten tonen. */
+    /** Foutmeldingen: inklokindicatoren (bolletjes en vinkjes) in het rooster tonen. */
     #[Url(as: 'faults')]
     public bool $showFaults = true;
 
@@ -959,7 +959,7 @@ class RosterIndex extends Component
 
     private function gridPayload(RosterWeekSnapshot $snapshot): array
     {
-        $array = ($this->showFaults ? $snapshot : $snapshot->withoutAttendanceFaults())->toArray();
+        $array = ($this->showFaults ? $snapshot : $snapshot->withoutAttendance())->toArray();
         $array['invalid_message'] = __('time.schedule.errors.invalid_cells');
         $array['unsaved_message'] = __('time.schedule.unsaved.save_first');
         $array['name_column'] = __('time.schedule.column_name');

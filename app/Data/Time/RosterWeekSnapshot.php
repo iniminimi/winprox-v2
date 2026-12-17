@@ -65,15 +65,12 @@ final class RosterWeekSnapshot
     }
 
     /**
-     * Zelfde snapshot zonder foutieve inprikmomenten (ok en concept blijven).
+     * Zelfde snapshot zonder inklokindicatoren (fout, ok en concept).
      */
-    public function withoutAttendanceFaults(): self
+    public function withoutAttendance(): self
     {
         $copy = clone $this;
-        $copy->attendance = array_filter(
-            $this->attendance,
-            fn (mixed $entry) => ! self::isAttendanceFault($entry),
-        );
+        $copy->attendance = [];
 
         return $copy;
     }

@@ -1130,7 +1130,7 @@
         "weekends": "Weekend",
         "stats_toggle": "Statistiche",
         "faults_toggle": "Anomalie",
-        "faults_toggle_hint": "Mostra o nascondi i punti colorati delle timbrature errate. Il numero conta tutte le timbrature errate in questa vista.",
+        "faults_toggle_hint": "Mostra o nascondi i punti e le spunte delle timbrature. Il numero conta tutte le timbrature errate in questa vista.",
         "legend_units": "Gruppi",
         "legend_button": "Legenda",
         "legend_title": "Legenda turni",
