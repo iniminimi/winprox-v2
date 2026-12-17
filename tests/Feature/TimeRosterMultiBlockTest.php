@@ -480,10 +480,10 @@ it('markeert één te laat gestart blok als deviation terwijl het andere ok is',
         ->and($entry['status'])->toBe('deviation');
 });
 
-it('toont draft en vergelijkt geen concept-blokken', function () {
+it('toont draft en vergelijkt geen concept-blokken vandaag', function () {
     [$tenant, $admin, $worker] = multiBlockTenant();
     $date = '2026-09-15';
-    $now = Carbon::parse('2026-09-16 08:00:00');
+    $now = Carbon::parse('2026-09-15 12:00:00');
 
     $draft = plannedBlock($tenant, $worker, $date, '07:00', '10:00', PlannedShiftStatus::Draft);
 

@@ -27,8 +27,10 @@ class CompareRosterAttendanceAction
      *   telt hier niet mee: dat beoordeelt de 15-minutenmarge per blok al.
      * - Afwezigheidsblokken (omgezette rijen of verlof) doen niet mee: geen
      *   missing, geen overlap.
-     * - Staat er die dag een rij in concept, dan vergelijken we niets en is de
+     * - Staat er vandaag een rij in concept, dan vergelijken we niets en is de
      *   dag `draft`: een niet-gepubliceerde planning mag geen afwijking tonen.
+     *   Voor een dag vóór vandaag kan Publiceren niets meer (historiekslot):
+     *   die dag vergelijken we met de geplande dienst, concept of niet.
      *
      * @param  Collection<int, PlannedShift>  $shifts
      * @param  list<int>  $workerIds
@@ -74,7 +76,10 @@ class CompareRosterAttendanceAction
                 $key = $workerId.':'.$date;
                 $planned = collect($plannedByKey[$key] ?? []);
 
-                if ($planned->contains(fn (PlannedShift $shift) => ! $shift->status->isPublished())) {
+                // Concept vandaag: nog te publiceren, dus niet vergelijken.
+                // Vóór vandaag kan Publiceren niets meer (RosterHistoryLock):
+                // dan vergelijken we gewoon met de geplande dienst.
+                if ($date >= $today && $planned->contains(fn (PlannedShift $shift) => ! $shift->status->isPublished())) {
                     $result[$key] = [
                         'status' => RosterAttendanceStatus::Draft->value,
                         'blocks' => [],

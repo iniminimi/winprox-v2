@@ -262,10 +262,10 @@ it('toont deviation als een dienst 15 minuten na het einde nog open is', functio
     expect($result[$worker->id.':'.$today]['status'] ?? null)->toBe(RosterAttendanceStatus::Deviation->value);
 });
 
-it('toont draft en vergelijkt niets zolang de dag een shift in concept heeft', function () {
+it('toont draft en vergelijkt niets zolang vandaag een shift in concept heeft', function () {
     [$tenant, $worker] = attendanceTenant();
     $date = '2026-09-15';
-    $now = Carbon::parse('2026-09-16 10:00:00');
+    $now = Carbon::parse('2026-09-15 18:00:00');
     $planned = plannedWork($tenant, $worker, $date);
     $planned->update(['status' => PlannedShiftStatus::Draft]);
 
@@ -345,3 +345,32 @@ it('toont geen gap bij vroeg inklokken en laat uitklokken binnen de marge op Ã©Ã
     expect($entry['gap_minutes'])->toBe(0)
         ->and($entry['status'])->toBe(RosterAttendanceStatus::Ok->value);
 });
+
+it('vergelijkt een voorbije dag in concept gewoon met de planning (geen ring)', function (string $clockIn, string $expected) {
+    [$tenant, $worker] = attendanceTenant();
+    $date = '2026-09-15';
+    $now = Carbon::parse('2026-09-16 10:00:00');
+    $planned = plannedWork($tenant, $worker, $date);
+    $planned->update(['status' => PlannedShiftStatus::Draft]);
+
+    WorkShift::factory()->create([
+        'tenant_id' => $tenant->id,
+        'worker_id' => $worker->id,
+        'internal_team_id' => $worker->internal_team_id,
+        'clock_in_at' => Carbon::parse('2026-09-15 '.$clockIn),
+        'clock_out_at' => Carbon::parse('2026-09-15 17:00:00'),
+    ]);
+
+    $result = app(CompareRosterAttendanceAction::class)->handle(
+        (int) $tenant->id,
+        new Collection([$planned->fresh()]),
+        [(int) $worker->id],
+        [$date],
+        $now,
+    );
+
+    expect($result[$worker->id.':'.$date]['status'] ?? null)->toBe($expected);
+})->with([
+    'stipt' => ['09:00:00', RosterAttendanceStatus::Ok->value],
+    'te laat' => ['10:00:00', RosterAttendanceStatus::Deviation->value],
+]);
