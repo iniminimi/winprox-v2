@@ -51,6 +51,15 @@
             "title": "Adjust balance — :name",
             "help": "This is the balance of the checkpoint on :date (:reason). From that day WinProx keeps counting with the new number. The change goes into the audit log.",
             "amount": "Balance in hours (e.g. 12:30, -3:15 or 7.5)"
+        },
+        "until_today": {
+            "open": "How is this balance made up?",
+            "title": ":name — balance up to and including today",
+            "help": "The opening balance, then each past month of this year and each day of this month: worked (clocked), planned (published roster) and time off in lieu, up to and including today. Time off in lieu after today is shown below for information: it is in Total, not in Today.",
+            "period": "Month or day",
+            "start": "Balance at the start of :year",
+            "future": "Time off in lieu still to come",
+            "total": "= Total"
         }
     },
     "balance": {

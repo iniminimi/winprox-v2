@@ -51,6 +51,15 @@
             "title": "Modifica saldo — :name",
             "help": "È il saldo del punto di riferimento del :date (:reason). Da quel giorno WinProx continua a contare con il nuovo numero. La modifica finisce nel registro di audit.",
             "amount": "Saldo in ore (ad es. 12:30, -3:15 o 7,5)"
+        },
+        "until_today": {
+            "open": "Come si ottiene questo saldo?",
+            "title": ":name — saldo fino a oggi incluso",
+            "help": "Il saldo iniziale, poi ogni mese passato di quest'anno e ogni giorno di questo mese: lavorato (timbrato), pianificato (turni pubblicati) e recupero, fino a oggi incluso. Il recupero dopo oggi è indicato sotto a titolo informativo: è nel Totale, non in Oggi.",
+            "period": "Mese o giorno",
+            "start": "Saldo all'inizio del :year",
+            "future": "Recupero ancora da venire",
+            "total": "= Totale"
         }
     },
     "balance": {

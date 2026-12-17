@@ -51,6 +51,15 @@
             "title": "Ajustar saldo — :name",
             "help": "Es el saldo del punto de control del :date (:reason). Desde ese día WinProx sigue contando con la nueva cifra. El cambio queda en el registro de auditoría.",
             "amount": "Saldo en horas (p. ej. 12:30, -3:15 o 7,5)"
+        },
+        "until_today": {
+            "open": "¿Cómo se obtiene este saldo?",
+            "title": ":name — saldo hasta hoy incluido",
+            "help": "El saldo inicial, luego cada mes pasado de este año y cada día de este mes: trabajado (fichado), planificado (cuadrante publicado) y compensación, hasta hoy incluido. La compensación después de hoy aparece debajo a título informativo: está en Total, no en Hoy.",
+            "period": "Mes o día",
+            "start": "Saldo al comienzo de :year",
+            "future": "Compensación por venir",
+            "total": "= Total"
         }
     },
     "balance": {

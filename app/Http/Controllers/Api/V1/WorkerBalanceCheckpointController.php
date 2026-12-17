@@ -73,6 +73,42 @@ class WorkerBalanceCheckpointController extends Controller
         ]);
     }
 
+    /**
+     * Opbouw van het saldo tot en met vandaag: beginsaldo, voorbije maanden van dit jaar,
+     * de dagen van deze maand tot vandaag, en de recup die nog komt (verschil met het totaal).
+     */
+    public function today(Worker $worker, WorkerRecupBalanceAction $balance): JsonResponse
+    {
+        $this->authorize('viewAny', WorkShift::class);
+        $this->authorize('view', $worker);
+
+        $overview = $balance->untilToday(Tenant::query()->findOrFail(Tenancy::id()), $worker);
+
+        return $this->success([
+            'start_minutes' => $overview['start'],
+            'checkpoint' => $overview['checkpoint'] !== null ? BalanceCheckpointPayload::from($overview['checkpoint']) : null,
+            'months' => array_map(fn (array $line) => [
+                'month' => $line['month'],
+                'worked_minutes' => $line['worked'],
+                'planned_minutes' => $line['planned'],
+                'recup_minutes' => $line['recup'],
+                'net_minutes' => $line['net'],
+                'balance_minutes' => $line['balance'],
+            ], $overview['months']),
+            'days' => array_map(fn (array $line) => [
+                'date' => $line['date'],
+                'worked_minutes' => $line['worked'],
+                'planned_minutes' => $line['planned'],
+                'recup_minutes' => $line['recup'],
+                'net_minutes' => $line['net'],
+                'balance_minutes' => $line['balance'],
+            ], $overview['days']),
+            'today_minutes' => $overview['today'],
+            'future_recup_minutes' => $overview['future'],
+            'total_minutes' => $overview['total'],
+        ]);
+    }
+
     public function store(
         SaveBalanceCheckpointRequest $request,
         Worker $worker,

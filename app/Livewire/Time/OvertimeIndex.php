@@ -47,6 +47,9 @@ class OvertimeIndex extends Component
 
     public ?int $dayMonth = null;
 
+    /** Opbouw van het saldo van Vandaag: uitvoerder van het open venster. */
+    public ?int $todayWorkerId = null;
+
     /** Saldo van het actieve ijkpunt aanpassen (klik op Begin). */
     public ?int $beginWorkerId = null;
 
@@ -83,6 +86,17 @@ class OvertimeIndex extends Component
     {
         $this->dayWorkerId = null;
         $this->dayMonth = null;
+    }
+
+    public function openToday(int $workerId): void
+    {
+        $this->visibleWorker($workerId);
+        $this->todayWorkerId = $workerId;
+    }
+
+    public function closeToday(): void
+    {
+        $this->todayWorkerId = null;
     }
 
     public function openBegin(int $workerId, WorkerRecupBalanceAction $overtime): void
@@ -218,6 +232,19 @@ class OvertimeIndex extends Component
             $dayOverview = $overtime->days($tenant, $dayWorker, $this->dayMonth);
         }
 
+        $todayWorker = null;
+        $todayOverview = null;
+        if ($this->todayWorkerId !== null && $tenant instanceof Tenant) {
+            $todayWorker = $this->visibleWorker($this->todayWorkerId);
+            $todayOverview = $overtime->untilToday($tenant, $todayWorker);
+            // Ijkpunt na vandaag: er is geen saldo van vandaag om uit te leggen.
+            if ($todayOverview['today'] === null) {
+                $this->todayWorkerId = null;
+                $todayWorker = null;
+                $todayOverview = null;
+            }
+        }
+
         $beginRow = $this->beginWorkerId !== null
             ? collect($rows)->firstWhere('id', $this->beginWorkerId)
             : null;
@@ -230,6 +257,8 @@ class OvertimeIndex extends Component
             'descriptionMax' => TextDescriptionLimits::MAX,
             'dayWorker' => $dayWorker,
             'dayOverview' => $dayOverview,
+            'todayWorker' => $todayWorker,
+            'todayOverview' => $todayOverview,
             'dayMonthLabel' => $this->dayMonth !== null
                 ? Carbon::parse(sprintf('%04d-%02d-01', (int) now()->year, $this->dayMonth))
                     ->locale(app()->getLocale())

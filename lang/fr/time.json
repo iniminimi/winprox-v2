@@ -51,6 +51,15 @@
             "title": "Modifier le solde — :name",
             "help": "C’est le solde du point de référence du :date (:reason). À partir de ce jour, WinProx continue avec le nouveau chiffre. La modification figure dans le journal d’audit.",
             "amount": "Solde en heures (p. ex. 12:30, -3:15 ou 7,5)"
+        },
+        "until_today": {
+            "open": "Comment ce solde est-il obtenu ?",
+            "title": ":name — solde jusqu'à aujourd'hui inclus",
+            "help": "Le solde de départ, puis chaque mois passé de cette année et chaque jour de ce mois : travaillé (pointé), planifié (planning publié) et récup, jusqu'à aujourd'hui inclus. La récup après aujourd'hui figure en dessous pour information : elle est dans Total, pas dans Aujourd'hui.",
+            "period": "Mois ou jour",
+            "start": "Solde au début de :year",
+            "future": "Récup encore à venir",
+            "total": "= Total"
         }
     },
     "balance": {

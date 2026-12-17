@@ -138,6 +138,81 @@ class WorkerRecupBalanceAction
     }
 
     /**
+     * Opbouw van het saldo van Vandaag (klik op de kolom Vandaag bij Overuren).
+     * `start` = saldo bij de start van het peiljaar, of het ijkpunt als dat in dit jaar
+     * valt (zie `checkpoint`); daarna één regel per voorbije maand van dit jaar, de dagen
+     * van deze maand tot en met vandaag, en `today` (= de kolom Vandaag). `future` is de
+     * recup na vandaag; `today` + `future` = `total`. Ligt het ijkpunt na vandaag, dan
+     * is `today` null en zijn er geen regels.
+     *
+     * @return array{start: int, checkpoint: ?WorkerBalanceCheckpoint, months: list<array{month: int, worked: int, planned: int, recup: int, net: int, balance: int}>, days: list<array{date: string, worked: int, planned: int, recup: int, net: int, balance: int}>, today: ?int, future: int, total: int}
+     */
+    public function untilToday(Tenant $tenant, Worker $worker, ?CarbonImmutable $today = null): array
+    {
+        if ((int) $worker->tenant_id !== (int) $tenant->id) {
+            throw new InvalidArgumentException('worker_tenant_mismatch');
+        }
+
+        $parts = null;
+        $workerId = (int) $worker->id;
+        $timezone = (string) config('app.timezone');
+        $todayDate = ($today ?? CarbonImmutable::now($timezone))->timezone($timezone)->toDateString();
+        $yearStart = substr($todayDate, 0, 4).'-01-01';
+        $currentMonth = (int) substr($todayDate, 5, 2);
+        $row = $this->compute($tenant, [$workerId], $today, null, $parts)[$workerId];
+
+        $checkpoint = $row['checkpoint'];
+        $result = [
+            'start' => $row['carry'],
+            'checkpoint' => $checkpoint !== null && $checkpoint->effective_date->toDateString() >= $yearStart ? $checkpoint : null,
+            'months' => [],
+            'days' => [],
+            'today' => $row['today'],
+            'future' => $row['today'] === null ? 0 : $row['total'] - $row['today'],
+            'total' => $row['total'],
+        ];
+        if ($row['today'] === null) {
+            return $result;
+        }
+
+        $byDay = array_filter(
+            $parts[$workerId] ?? [],
+            fn (string $date) => $date >= $yearStart && $date <= $todayDate,
+            ARRAY_FILTER_USE_KEY,
+        );
+        ksort($byDay);
+
+        $months = [];
+        $balance = $row['carry'];
+        foreach ($byDay as $date => $day) {
+            $net = $day['worked'] + $day['planned'] + $day['recup'];
+            $balance += $net;
+            $month = (int) substr($date, 5, 2);
+            if ($month === $currentMonth) {
+                $result['days'][] = [
+                    'date' => $date,
+                    'worked' => $day['worked'],
+                    'planned' => $day['planned'],
+                    'recup' => $day['recup'],
+                    'net' => $net,
+                    'balance' => $balance,
+                ];
+
+                continue;
+            }
+            $months[$month] ??= ['month' => $month, 'worked' => 0, 'planned' => 0, 'recup' => 0, 'net' => 0, 'balance' => 0];
+            $months[$month]['worked'] += $day['worked'];
+            $months[$month]['planned'] += $day['planned'];
+            $months[$month]['recup'] += $day['recup'];
+            $months[$month]['net'] += $net;
+            $months[$month]['balance'] = $balance;
+        }
+        $result['months'] = array_values($months);
+
+        return $result;
+    }
+
+    /**
      * Berekend saldo aan het einde van de dag vóór `$date`, met alleen de
      * ijkpunten vóór die dag. Dat onthoudt een nieuw ijkpunt als `calculated_minutes`.
      */

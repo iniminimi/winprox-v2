@@ -58,8 +58,14 @@
                         <tr>
                             <td>{{ $row['name'] }}</td>
                             <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $row['today'] !== null && $row['today'] < 0])>
-                                {{-- Ijkpunt na vandaag: nog geen saldo van vandaag. --}}
-                                {{ $row['today'] === null ? '—' : \App\Support\Time\WorkDurationFormatter::signed($row['today']) }}
+                                @if ($row['today'] === null)
+                                    {{-- Ijkpunt na vandaag: nog geen saldo van vandaag, niets om te openen. --}}
+                                    —
+                                @else
+                                    <button type="button" class="wp-overtime-table__month" wire:click="openToday({{ $row['id'] }})" title="{{ __('time.overtime.until_today.open') }}">
+                                        {{ \App\Support\Time\WorkDurationFormatter::signed($row['today']) }}
+                                    </button>
+                                @endif
                             </td>
                             <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $row['total'] < 0])>
                                 {{ \App\Support\Time\WorkDurationFormatter::signed($row['total']) }}
@@ -139,19 +145,12 @@
                                 </td>
                             </tr>
                             @forelse ($dayOverview['days'] as $day)
-                                <tr wire:key="overtime-day-{{ $day['date'] }}">
-                                    <td>
-                                        {{ \Carbon\Carbon::parse($day['date'])->locale(app()->getLocale())->translatedFormat('D d-m') }}
-                                        @if ($day['future'])
-                                            <span class="wp-overtime-table__since">{{ __('time.overtime.days.future') }}</span>
-                                        @endif
-                                    </td>
-                                    <td>{{ $day['worked'] !== 0 ? \App\Support\Time\WorkDurationFormatter::signed($day['worked']) : '' }}</td>
-                                    <td>{{ $day['planned'] !== 0 ? \App\Support\Time\WorkDurationFormatter::signed($day['planned']) : '' }}</td>
-                                    <td>{{ $day['recup'] !== 0 ? \App\Support\Time\WorkDurationFormatter::signed($day['recup']) : '' }}</td>
-                                    <td @class(['wp-overtime-table__negative' => $day['net'] < 0])>{{ \App\Support\Time\WorkDurationFormatter::signed($day['net']) }}</td>
-                                    <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $day['balance'] < 0])>{{ \App\Support\Time\WorkDurationFormatter::signed($day['balance']) }}</td>
-                                </tr>
+                                @include('partials.wp-overtime-breakdown-row', [
+                                    'key' => 'overtime-day-'.$day['date'],
+                                    'label' => \Carbon\Carbon::parse($day['date'])->locale(app()->getLocale())->translatedFormat('D d-m'),
+                                    'note' => $day['future'] ? __('time.overtime.days.future') : null,
+                                    'line' => $day,
+                                ])
                             @empty
                                 <tr>
                                     <td colspan="6">{{ __('time.overtime.days.empty') }}</td>
@@ -164,6 +163,96 @@
         </x-wp-modal>
     @endif
 
+
+    @if ($todayWorker && $todayOverview)
+        <x-wp-modal closeMethod="closeToday">
+            <div class="wp-card wp-card-pad wp-stack wp-modal-card wp-modal-card--wide">
+                <div class="wp-modal-head">
+                    <h2 class="wp-h2">{{ __('time.overtime.until_today.title', ['name' => $todayWorker->displayName()]) }}</h2>
+                    <x-wp-modal-close wire:click="closeToday" />
+                </div>
+                <p class="wp-muted">{{ __('time.overtime.until_today.help') }}</p>
+
+                <div class="wp-overtime-table-wrap">
+                    <table class="wp-overtime-table">
+                        <thead>
+                            <tr>
+                                <th>{{ __('time.overtime.until_today.period') }}</th>
+                                <th>{{ __('time.overtime.days.worked') }}</th>
+                                <th>{{ __('time.overtime.days.planned') }}</th>
+                                <th>{{ __('time.overtime.days.recup') }}</th>
+                                <th>{{ __('time.overtime.days.net') }}</th>
+                                <th>{{ __('time.overtime.days.balance') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    @if ($todayOverview['checkpoint'])
+                                        {{ __('time.overtime.days.checkpoint', ['date' => $todayOverview['checkpoint']->effective_date->format('d-m'), 'reason' => __('time.balance.reasons.'.$todayOverview['checkpoint']->reason->value)]) }}
+                                    @else
+                                        {{ __('time.overtime.until_today.start', ['year' => $year]) }}
+                                    @endif
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $todayOverview['start'] < 0])>
+                                    {{ \App\Support\Time\WorkDurationFormatter::signed($todayOverview['start']) }}
+                                </td>
+                            </tr>
+                            @foreach ($todayOverview['months'] as $monthLine)
+                                @include('partials.wp-overtime-breakdown-row', [
+                                    'key' => 'overtime-today-month-'.$monthLine['month'],
+                                    'label' => \Carbon\Carbon::parse(sprintf('%04d-%02d-01', $year, $monthLine['month']))->locale(app()->getLocale())->translatedFormat('F'),
+                                    'note' => null,
+                                    'line' => $monthLine,
+                                ])
+                            @endforeach
+                            @foreach ($todayOverview['days'] as $day)
+                                @include('partials.wp-overtime-breakdown-row', [
+                                    'key' => 'overtime-today-day-'.$day['date'],
+                                    'label' => \Carbon\Carbon::parse($day['date'])->locale(app()->getLocale())->translatedFormat('D d-m'),
+                                    'note' => null,
+                                    'line' => $day,
+                                ])
+                            @endforeach
+                            <tr>
+                                <td class="wp-overtime-table__total">{{ __('time.overtime.today') }}</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td @class(['wp-overtime-table__total', 'wp-overtime-table__negative' => $todayOverview['today'] < 0])>
+                                    {{ \App\Support\Time\WorkDurationFormatter::signed($todayOverview['today']) }}
+                                </td>
+                            </tr>
+                            {{-- Ter info: het verschil met de kolom Totaal. --}}
+                            <tr class="wp-muted">
+                                <td>{{ __('time.overtime.until_today.future') }}</td>
+                                <td></td>
+                                <td></td>
+                                <td>{{ $todayOverview['future'] !== 0 ? \App\Support\Time\WorkDurationFormatter::signed($todayOverview['future']) : '' }}</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="wp-muted">
+                                <td>{{ __('time.overtime.until_today.total') }}</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td @class(['wp-overtime-table__negative' => $todayOverview['total'] < 0])>
+                                    {{ \App\Support\Time\WorkDurationFormatter::signed($todayOverview['total']) }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </x-wp-modal>
+    @endif
 
     @if ($beginRow && $beginRow['checkpoint'])
         <x-wp-modal closeMethod="closeBegin">
