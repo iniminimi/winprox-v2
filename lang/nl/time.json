@@ -1130,7 +1130,7 @@
         "weekends": "Weekends",
         "stats_toggle": "Statistieken",
         "faults_toggle": "Foutmeldingen",
-        "faults_toggle_hint": "Toon of verberg de bolletjes en vinkjes van het inklokken. Het getal telt alle foutieve inprikmomenten in deze weergave.",
+        "faults_toggle_hint": "Toon of verberg de bolletjes en vinkjes van het inklokken. De ring voor een niet-gepubliceerde planning blijft altijd. Het getal telt alle foutieve inprikmomenten in deze weergave.",
         "legend_units": "Groepen",
         "legend_button": "Legende",
         "legend_title": "Legende uurrooster",

@@ -1130,7 +1130,7 @@
         "weekends": "Weekends",
         "stats_toggle": "Statistics",
         "faults_toggle": "Errors",
-        "faults_toggle_hint": "Show or hide the clock-in dots and ticks. The number counts all incorrect clock-ins in this view.",
+        "faults_toggle_hint": "Show or hide the clock-in dots and ticks. The ring for an unpublished schedule always stays. The number counts all incorrect clock-ins in this view.",
         "legend_units": "Groups",
         "legend_button": "Legend",
         "legend_title": "Roster legend",

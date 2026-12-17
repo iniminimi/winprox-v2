@@ -57,7 +57,7 @@ it('telt alleen foutieve inprikmomenten, niet ok of concept', function () {
     expect($snapshot->attendanceFaultCount())->toBe(4);
 
     $hidden = $snapshot->withoutAttendance();
-    expect($hidden->attendance)->toBe([])
+    expect(array_keys($hidden->attendance))->toBe(['6:2026-09-14'])
         ->and($hidden->attendanceFaultCount())->toBe(0)
         ->and($snapshot->attendanceFaultCount())->toBe(4);
 });
@@ -106,7 +106,20 @@ it('toont het aantal foutmeldingen en verbergt de bolletjes als de toggle uit st
 
     $component->set('showFaults', false)
         ->assertViewHas('faultCount', 1)
-        ->assertDispatched('roster-week-changed', fn (string $name, array $params) => ($params['payload']['attendance'] ?? null) === []);
+        ->assertDispatched('roster-week-changed', fn (string $name, array $params) => ! isset($params['payload']['attendance'][$key]));
 
     expect(Cookie::queued('roster_faults')?->getValue())->toBe('0');
+});
+
+it('onthoudt Foutmeldingen uit via de cookie, zoals de andere roosterinstellingen', function () {
+    [$admin] = faultsRosterTenant();
+
+    Livewire::actingAs($admin)
+        ->test(RosterIndex::class)
+        ->assertSet('showFaults', true);
+
+    Livewire::withCookies(['roster_faults' => '0'])
+        ->actingAs($admin)
+        ->test(RosterIndex::class)
+        ->assertSet('showFaults', false);
 });

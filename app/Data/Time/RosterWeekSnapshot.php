@@ -65,21 +65,30 @@ final class RosterWeekSnapshot
     }
 
     /**
-     * Zelfde snapshot zonder inklokindicatoren (fout, ok en concept).
+     * Zelfde snapshot zonder inklokindicatoren (fouten en ok). De concept-ring
+     * blijft: die meldt dat de planning nog niet gepubliceerd is.
      */
     public function withoutAttendance(): self
     {
         $copy = clone $this;
-        $copy->attendance = [];
+        $copy->attendance = array_filter(
+            $this->attendance,
+            fn (mixed $entry) => self::attendanceStatus($entry) === RosterAttendanceStatus::Draft,
+        );
 
         return $copy;
     }
 
     private static function isAttendanceFault(mixed $entry): bool
     {
+        return self::attendanceStatus($entry)?->isFault() ?? false;
+    }
+
+    private static function attendanceStatus(mixed $entry): ?RosterAttendanceStatus
+    {
         $status = is_array($entry) ? ($entry['status'] ?? '') : $entry;
 
-        return RosterAttendanceStatus::tryFrom((string) $status)?->isFault() ?? false;
+        return RosterAttendanceStatus::tryFrom((string) $status);
     }
 
     /**
