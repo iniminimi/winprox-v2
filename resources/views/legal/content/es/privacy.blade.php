@@ -169,6 +169,14 @@
     mediante incidencias y tareas). El cliente sigue siendo responsable de las fuentes de sensores y del contenido de los eventos.
 </p>
 
+<p><strong>Mensajes, álbum de fotos y cámara (funciones opcionales)</strong></p>
+<ul>
+    <li>Mensajes: mensajes de texto breves de uno a uno entre operarios y personal de oficina, solo si el cliente activa la función. Solo el remitente y el destinatario los leen; los administradores del cliente y el soporte de WinProx no ven el texto en la plataforma. El registro guarda que hubo un mensaje, sin el texto. Los mensajes no salen de la plataforma por la API ni por webhooks.</li>
+    <li>Álbum de fotos por unidad: fotos que toman de un local los operarios que han fichado, con fecha, hora, operario, unidad y organización en la foto, y las direcciones de correo a las que el cliente envía fotos. El cliente obtiene el consentimiento de las personas que aparecen en la foto.</li>
+    <li>Cámara en la caja del reloj (Trace): fotos cuando alguien entra en el encuadre, solo dentro del horario de pantalla. Sin vídeo, sin imagen en directo y sin reconocimiento facial. Cada foto se cifra en el dispositivo; solo el servidor de WinProx puede abrirla, en el momento en que un usuario autorizado del cliente la consulta. Cada búsqueda y cada foto consultada queda registrada. El cliente es el responsable del tratamiento e informa a los interesados, por ejemplo con un cartel.</li>
+    <li>Inicio de sesión con Windows Hello o Touch ID (clave de acceso) para administradores y empleados, si un administrador lo activa: WinProx solo guarda una clave pública, ningún dato biométrico.</li>
+</ul>
+
 <h2>4. Traducciones con IA</h2>
 <p>La plataforma utiliza traducciones con IA para la visualización multilingüe:</p>
 <ul>
@@ -231,6 +239,9 @@
     <li>eventos IoT, metadatos de pasarela y sensor: duración del contrato + 36 meses (o menos si la incidencia/tarea subyacente se elimina antes al borrar la organización)</li>
     <li>copias de seguridad operativas de infraestructura (hosting/Cloud86): 7 días</li>
     <li>instantánea SQL técnica tras la eliminación completa de la organización (sin archivos multimedia): máximo 30 días, después destrucción</li>
+    <li>mensajes: 90 días, después se borran automáticamente; también de inmediato al eliminar al operario o al empleado.</li>
+    <li>álbum de fotos por unidad: 7 días.</li>
+    <li>fotos de cámara (Trace): 7 días, cifradas y con un máximo por cámara; después se borran automáticamente.</li>
 </ul>
 <p>
     Tras una eliminación completa de la organización (véase más abajo), los datos en vivo del inquilino se eliminan de forma definitiva;

@@ -18,6 +18,7 @@ return [
         'time_schedule',
         'time_archives',
         'time_absence',
+        'direct_messages',
         'ddt_number',
         'unit_checks',
         'unit_measurements',

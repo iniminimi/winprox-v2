@@ -58,6 +58,7 @@
     <li>Abonnement- und Zugriffsmetadaten.</li>
     <li>ESG-/Compliance-Daten (Indikatordefinitionen, Messwerte, Verknüpfungen, Schwellennachverfolgung und optionale Zuordnung zu Ausführenden).</li>
     <li>IoT-Daten (Gateways, Sensormappings, Alarmregeln, Event-Status; kein Zeitreihen-Dump).</li>
+    <li>optionale Funktionen, die der Kunde einschaltet: Nachrichten zwischen Ausführenden und Backoffice (Text, Absender, Empfänger, Zeitpunkt), Fotoalbum-Fotos pro Einheit mit den empfangenden E-Mail-Adressen und verschlüsselte Kamerafotos (Trace).</li>
 </ul>
 
 <h2>5. Pflichten von WinProx</h2>
@@ -126,6 +127,7 @@
     <li>IoT-Events und Gateway-/Sensor-Metadaten: Vertragslaufzeit + 36 Monate (sofern nicht früher durch Tenant-Löschung entfernt).</li>
     <li>betriebliche Infrastruktur-Backups (Hosting/Cloud86): 7 Tage.</li>
     <li>technischer SQL-Snapshot nach vollständiger Organisationslöschung (ohne Medien): max. 30 Tage.</li>
+    <li>Nachrichten: 90 Tage; Fotoalbum pro Einheit: 7 Tage; Kamerafotos (Trace): 7 Tage.</li>
 </ul>
 
 <h2>11. Ende der Vereinbarung</h2>

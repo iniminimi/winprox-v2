@@ -16,7 +16,7 @@
                 },
                 {
                     "label": "Vai subito a un’azione",
-                    "text": "In alto trovate scorciatoie alle azioni più usate. Così non dovete ogni volta cercare nei menu. Un tocco apre la scorciatoia. Tenete premuta la tessera: si solleva e vi segue, e la posate altrove. Quell’ordine resta salvato per voi. Finché non avete spostato le schede, davanti c’è una tessera con una mano. Sparisce dopo la prima volta. Una scheda conserva le scorciatoie che ci trascinate. Toccatela per vederle e trascinatene una sulla schermata iniziale. Vale solo per voi. La scheda con la mano e Che cosa c'è di nuovo non ci entrano. Su Checkmate la stessa scheda sta con i riquadri.<br><br>A seconda dei diritti e dei moduli attivi vedete, tra le altre:<br>• Nuovo compito del giorno via preferiti<br>• Pianifica nuovo compito del giorno<br>• Aggiungi sede<br>• Aggiungi esecutore o Vedi esecutori<br>• Chi lavora dove oggi<br>• Timbratura manuale<br>• Quali compiti oggi<br>• Vedi turni<br><br>Non ogni pulsante è sempre visibile. Dipende dal vostro ruolo e dai moduli attivi, come Time o il calendario."
+                    "text": "In alto trovate scorciatoie alle azioni più usate. Così non dovete ogni volta cercare nei menu. Un tocco apre la scorciatoia. Tenete premuta la tessera: si solleva e vi segue, e la posate altrove. Quell’ordine resta salvato per voi. Finché non avete spostato le schede, davanti c’è una tessera con una mano. Sparisce dopo la prima volta. Una scheda conserva le scorciatoie che ci trascinate. Toccatela per vederle e trascinatene una sulla schermata iniziale. Vale solo per voi. La scheda con la mano e Che cosa c'è di nuovo non ci entrano. Su Checkmate la stessa scheda sta con i riquadri.<br><br>A seconda dei diritti e dei moduli attivi vedete, tra le altre:<br>• Nuovo compito del giorno via preferiti<br>• Pianifica nuovo compito del giorno<br>• Aggiungi sede<br>• Aggiungi esecutore o Vedi esecutori<br>• Chi lavora dove oggi<br>• Timbratura manuale<br>• Quali compiti oggi<br>• Vedi turni<br><br>Non ogni pulsante è sempre visibile. Dipende dal vostro ruolo e dai moduli attivi, come Time o il calendario.<br><br>Con Time vedete anche <strong>Vedi straordinari</strong>, <strong>Correzione straordinari</strong> e <strong>Libera cellulare</strong>. Con Libera cellulare scegliete un operatore e liberate con un clic telefono, PIN e passkey. L’operatore configura tutto di nuovo sul nuovo telefono."
                 },
                 {
                     "label": "Novità",
@@ -24,7 +24,7 @@
                 },
                 {
                     "label": "Panoramica",
-                    "text": "Sotto il titolo Dashboard trovate schede con conteggi e punti di attenzione attuali.<br><br>Esempi:<br>• Segnalazioni aperte.<br>• Compiti aperti.<br>• Chi è presente ora, se Time è attivo.<br><br>Alcune schede compaiono solo quando c’è qualcosa da fare — ad esempio segnalazioni da esaminare, punti di attenzione in Time, un nuovo esecutore da controllare, oppure richieste aperte o allarmi IoT.<br><br>Fate clic su una scheda per andare subito alla schermata corrispondente. Una scheda in questa griglia conserva una scheda che ci trascinate. Le scorciatoie in alto non ci entrano. Toccatela e trascinate la scheda sulla griglia. Un conteggio non entra nella scheda in alto. Vale solo per voi.<br><br>Le richieste aperte di ferie, recupero, malattia o Altro compaiono come scheda separata. Vedete il numero per tipo. Fate clic per andare in Time → Richieste.<br><br>Se ci sono foto di un’assenza più vecchie di 5 mesi, compare una scheda. Saranno cancellate entro un mese. Faccia clic per vederle in Richieste e conservare una copia.<br><br>Un dipendente con sedi scelte vede solo le cifre di quelle sedi. La carenza di personale conta solo le sedi in cui ha un Clock Point. La barra di ricerca in alto trova sedi, unità, esecutori e colleghi di quelle sedi. Anche gli elenchi di segnalazioni e compiti, il calendario e l’esportazione mostrano solo quelle sedi. Un allarme Sense apre le misure di quello schermo, con Allarmi attivo. Senza allarme, una scheda apre le misure, senza quel filtro."
+                    "text": "Sotto il titolo Dashboard trovate schede con conteggi e punti di attenzione attuali.<br><br>Esempi:<br>• Segnalazioni aperte.<br>• Compiti aperti.<br>• Chi è presente ora, se Time è attivo.<br><br>Alcune schede compaiono solo quando c’è qualcosa da fare — ad esempio segnalazioni da esaminare, punti di attenzione in Time, un nuovo esecutore da controllare, oppure richieste aperte o allarmi IoT.<br><br>Fate clic su una scheda per andare subito alla schermata corrispondente. Una scheda in questa griglia conserva una scheda che ci trascinate. Le scorciatoie in alto non ci entrano. Toccatela e trascinate la scheda sulla griglia. Un conteggio non entra nella scheda in alto. Vale solo per voi.<br><br>Le richieste aperte di ferie, recupero, malattia o Altro compaiono come scheda separata. Vedete il numero per tipo. Fate clic per andare in Time → Richieste.<br><br>Se ci sono foto di un’assenza più vecchie di 5 mesi, compare una scheda. Saranno cancellate entro un mese. Faccia clic per vederle in Richieste e conservare una copia.<br><br>Un dipendente con sedi scelte vede solo le cifre di quelle sedi. La carenza di personale conta solo le sedi in cui ha un Clock Point. La barra di ricerca in alto trova sedi, unità, esecutori e colleghi di quelle sedi. Anche gli elenchi di segnalazioni e compiti, il calendario e l’esportazione mostrano solo quelle sedi. Un allarme Sense apre le misure di quello schermo, con Allarmi attivo. Senza allarme, una scheda apre le misure, senza quel filtro.<br><br>Se un operatore è bloccato dopo tentativi di accesso errati, compare una scheda per sbloccarlo. Se ci sono nuove foto nell’album fotografico dalla vostra ultima visita, una scheda ne mostra il numero; un clic apre l’album. Se usate i codici paga, <strong>Codice paga mancante</strong> conta i giorni di assenza senza codice."
                 },
                 {
                     "label": "WinProx sul desktop",
@@ -662,13 +662,13 @@
                     "text": "Apra <strong>Modifica</strong> sull’operatore per gestire le impostazioni di sicurezza."
                 },
                 {
-                    "label": "Reimposta icona",
-                    "text": "Con <strong>Reimposta icona</strong> cancella l’icona, il PIN, un’eventuale passkey e il telefono collegato.<br><br>L’operatore può poi accedere di nuovo. È utile, per esempio, con un telefono smarrito, un blocco o un’icona scelta male.<br><br>Se un PIN è attivo, questo pulsante non è disponibile. L’elenco non mostra nemmeno <strong>Nessuna icona confermata</strong>. Il blocco <strong>Timbratrice</strong> resta nascosto finché non c’è nulla da fare.",
+                    "label": "Sblocca",
+                    "text": "Dopo due tentativi di accesso errati con icona o PIN, un operatore viene bloccato. Con <strong>Sblocca</strong> togliete il blocco e cancellate subito il PIN (se la vostra organizzazione usa il PIN) o l’icona. L’operatore ne sceglie uno nuovo al prossimo accesso. Il telefono collegato resta.<br><br>Lo stesso pulsante aiuta anche senza blocco, per esempio con un PIN dimenticato o un’icona scelta male.<br><br>Nella schermata iniziale compare un riquadro appena qualcuno è bloccato. Con più persone apre un elenco. Un team leader può sbloccare un collega anche dal portale.<br><br>Se nessuno sblocca, l’operatore si libera da solo dopo 5 minuti, con il PIN o l’icona di prima. Quel tempo lo scegliete in Impostazioni → <strong>Marcatura e turni</strong>, anche <strong>Mai</strong>.",
                     "nested": true
                 },
                 {
                     "label": "Altre azioni di sicurezza",
-                    "text": "I pulsanti seguenti compaiono solo quando servono:<br>• <strong>Consenti nuovo dispositivo:</strong> compare se un telefono è collegato.<br>• <strong>Reimposta PIN:</strong> compare se è impostato un PIN.<br>• <strong>Rimuovi passkey:</strong> compare se è impostata una passkey.<br><br>Un team leader può liberare anche l’icona di un collega nel portale.",
+                    "text": "I pulsanti seguenti compaiono solo quando servono:<br>• <strong>Consenti nuovo dispositivo:</strong> compare se un telefono è collegato.<br>• <strong>Reimposta PIN:</strong> compare se l’operatore accede con un’icona e ha un PIN per il display di timbratura.<br>• <strong>Rimuovi passkey:</strong> compare se è impostata una passkey.<br><br>Liberare telefono, PIN e passkey con un clic? Usate il riquadro <strong>Libera cellulare</strong> nella schermata iniziale.",
                     "nested": true
                 },
                 {
@@ -847,7 +847,7 @@
                 },
                 {
                     "label": "Organizzazione e dipendenti",
-                    "text": "Qui trova i dati e il logo della Sua organizzazione. Un amministratore decide qui anche cosa possono fare i dipendenti, come accedono tutti e se WinProx traduce i testi.<br><br>Gli interruttori valgono subito. L’avviso di accesso in una fascia oraria si salva con il pulsante sotto."
+                    "text": "Qui trova i dati e il logo della Sua organizzazione. Un amministratore decide qui anche cosa possono fare i dipendenti, come accedono tutti e se WinProx traduce i testi.<br><br>Gli interruttori valgono subito. L’avviso di accesso in una fascia oraria si salva con il pulsante sotto.<br><br>Due interruttori riguardano le correzioni, entrambi spenti di default:<br>• <strong>I collaboratori possono correggere i turni nel passato</strong>: altrimenti solo un amministratore può correggere un giorno passato nel turno, con un motivo.<br>• <strong>I collaboratori possono correggere le ore timbrate</strong>: altrimenti solo un amministratore modifica gli orari di entrata e uscita e le pause di un turno chiuso. I collaboratori lo fanno solo per gli operatori delle loro sedi. Ogni correzione chiede un motivo e resta nel registro."
                 },
                 {
                     "label": "Dati organizzazione",
@@ -886,7 +886,7 @@
                 {
                     "label": "Marcatura e sicurezza",
                     "nested": true,
-                    "text": "• Timbrare dal back office: amministratori e dipendenti che appartengono a un team di timbratura possono timbrare dalla barra laterale. Accedono con indirizzo e-mail e password.<br>• Consenti lavoratori esterni: può indicare che un esecutore è una persona esterna. Può anche inserire il nome dell’azienda.<br>• Richiedi un PIN a 4 cifre all’accesso Clock Point: gli esecutori devono inserire un PIN personale quando accedono a un Clock Point, invece di scegliere solo l’icona. L’icona resta valida per il codice QR di un’unità.<br>• Accesso con impronta o volto (passkey): gli esecutori possono accedere con la sicurezza del telefono, per esempio impronta o riconoscimento del volto. L’accesso con PIN o icona resta possibile.<br>• Elenco evacuazione su Clock Point: dopo l’accesso gli esecutori possono aprire l’elenco evacuazione. Prima di aprirlo devono confermare che si tratta di una consultazione eccezionale. Ogni consultazione viene registrata."
+                    "text": "• Timbrare dal back office: amministratori e dipendenti che appartengono a un team di timbratura possono timbrare dalla barra laterale. Accedono con indirizzo e-mail e password.<br>• Consenti lavoratori esterni: può indicare che un esecutore è una persona esterna. Può anche inserire il nome dell’azienda.<br>• Richiedi un PIN a 4 cifre all’accesso Clock Point: gli esecutori devono inserire un PIN personale quando accedono a un Clock Point, invece di scegliere solo l’icona. L’icona resta valida per il codice QR di un’unità.<br>• Accesso con impronta o volto (passkey): gli esecutori possono accedere con la sicurezza del telefono, per esempio impronta o riconoscimento del volto. L’accesso con PIN o icona resta possibile.<br>• Elenco evacuazione su Clock Point: dopo l’accesso gli esecutori possono aprire l’elenco evacuazione. Prima di aprirlo devono confermare che si tratta di una consultazione eccezionale. Ogni consultazione viene registrata.<br>• Sblocca automaticamente gli esecutori bloccati dopo: dopo due tentativi errati con icona o PIN un operatore viene bloccato. Trascorso questo tempo (5 minuti di default) può riprovare da solo. Scegliete Mai se è consentito solo lo sblocco manuale. Lo sblocco dalla schermata iniziale o dal team leader è sempre possibile."
                 },
                 {
                     "label": "Lavoro sul posto (GPS)",
@@ -1309,11 +1309,11 @@
             "actions": [
                 {
                     "label": "Quando necessario",
-                    "text": "Se un collega ha scelto l'icona sbagliata troppe volte, è bloccato. Può rilasciare l'icona in modo che possa sceglierne un'altra."
+                    "text": "Un collega è bloccato dopo tentativi errati, o ha dimenticato il PIN o l'icona? Allora lo sblocchi tu. Al prossimo accesso sceglierà un nuovo PIN o una nuova icona."
                 },
                 {
                     "label": "Passi",
-                    "text": "Apri «Rilascia», confermi prima la Sua icona, selezioni il collega bloccato e confermi. Il collega può poi accedere di nuovo."
+                    "text": "Apri «Sblocca un collega», conferma prima la tua icona o il tuo PIN, scegli il collega e tocca «Sblocca»."
                 }
             ]
         },
@@ -1411,7 +1411,7 @@
                 },
                 {
                     "label": "Il mio turno",
-                    "text": "Dopo l’accesso vedi la tessera Il mio turno. Mostra solo i tuoi turni e assenze <strong>pubblicati</strong> del <strong>mese</strong> scelto, in tabella (giorni vuoti saltati). Un badge indica un turno appena pubblicato; aprendolo il badge sparisce. Un triangolo rosso accanto agli orari significa: non timbrato (dall’inizio previsto) o almeno 15 minuti in ritardo."
+                    "text": "Dopo l’accesso vedi la tessera Il mio turno. Mostra solo i tuoi turni e assenze <strong>pubblicati</strong> del <strong>mese</strong> scelto, in tabella (giorni vuoti saltati). Un badge indica un turno appena pubblicato; aprendolo il badge sparisce. Un triangolo rosso accanto agli orari significa: non timbrato (dall’inizio previsto) o almeno 15 minuti in ritardo. Se hai timbrato con il PIN sul display, senza telefono, è indicato su quel giorno."
                 },
                 {
                     "label": "Ferie / Assenza",
@@ -1708,7 +1708,7 @@
                 },
                 {
                     "label": "Tipi",
-                    "text": "Filtra per <strong>Turno lungo</strong> (per team, predefinito &gt;10 ore), <strong>Non uscito</strong> (per team, predefinito &gt;16 ore), <strong>Nessuna pausa</strong> (&gt;6 ore senza pausa Clock Point live), <strong>Salto rapido</strong> (spostamento entro 5 min) o <strong>Elenco evacuazione</strong> (tutte le consultazioni, con data). L’allarme <strong>Nessuna pausa</strong> non guarda il minimo team sul foglio ore."
+                    "text": "Filtra per <strong>Turno lungo</strong> (per team, predefinito &gt;10 ore), <strong>Non uscito</strong> (per team, predefinito &gt;16 ore), <strong>Nessuna pausa</strong> (&gt;6 ore senza pausa Clock Point live), <strong>Salto rapido</strong> (spostamento entro 5 min) o <strong>Elenco evacuazione</strong> (tutte le consultazioni, con data). L’allarme <strong>Nessuna pausa</strong> non guarda il minimo team sul foglio ore. Se usate i codici paga, <strong>Codice mancante</strong> mostra i giorni di assenza senza codice paga. Un clic apre quel giorno nel turno."
                 },
                 {
                     "label": "Azione",
@@ -1741,11 +1741,11 @@
                 },
                 {
                     "label": "Che cosa significano gli stati?",
-                    "text": "Dallo stato vede subito che cosa è successo a un turno.<br><br>• <strong>Aperto</strong>: l’esecutore è ancora timbrato.<br>• <strong>Chiuso</strong>: l’esecutore ha timbrato l’uscita normalmente.<br>• <strong>Chiuso (admin)</strong>: un amministratore ha chiuso il turno.<br>• <strong>Chiuso (automatico)</strong>: WinProx ha chiuso automaticamente un turno dimenticato. Per impostazione predefinita avviene dopo 16 ore. Può impostare questo limite per team.<br>• <strong>Timbrato manualmente</strong>: un amministratore ha timbrato l’esecutore."
+                    "text": "Dallo stato vede subito che cosa è successo a un turno.<br><br>• <strong>Aperto</strong>: l’esecutore è ancora timbrato.<br>• <strong>Chiuso</strong>: l’esecutore ha timbrato l’uscita normalmente.<br>• <strong>Chiuso (admin)</strong>: un amministratore ha chiuso il turno.<br>• <strong>Chiuso (automatico)</strong>: WinProx ha chiuso automaticamente un turno dimenticato. Per impostazione predefinita avviene dopo 16 ore. Può impostare questo limite per team.<br>• <strong>Timbrato manualmente</strong>: un amministratore ha timbrato l’esecutore.<br><br>L’etichetta <strong>PIN sul display</strong> indica che l’operatore ha timbrato senza telefono, con il PIN sul display di timbratura. La vedete anche in Presenze e nella stampa."
                 },
                 {
                     "label": "Correggere un turno timbrato",
-                    "text": "Un esecutore ha dimenticato di timbrare l’uscita, o una registrazione non è corretta? Può modificare un turno chiuso.<br><br>Faccia clic su <strong>Correggi</strong> nel turno.<br><br>Può modificare:<br><br>• L’ora di entrata.<br>• L’ora di uscita.<br>• I minuti di pausa.<br><br>Deve sempre indicare un motivo. WinProx registra chi ha fatto la modifica e perché. Ogni adattamento resta rintracciabile.<br><br>Lascia vuota l’ora di uscita? Il turno si riapre. È utile, per esempio, quando qualcuno ha timbrato l’uscita per errore.<br><br>È possibile solo se l’esecutore non ha già un altro turno aperto.<br><br>Non può correggere direttamente un turno aperto. Lo chiuda prima con <strong>Chiudi turno</strong>.<br><br><strong>Buono a sapersi:</strong> una correzione aggiorna il foglio ore. Non viene inviata una nuova timbratura di entrata o di uscita all’ONSS."
+                    "text": "Un esecutore ha dimenticato di timbrare l’uscita, o una registrazione non è corretta? Può modificare un turno chiuso.<br><br>Faccia clic su <strong>Correggi</strong> nel turno.<br><br>Può modificare:<br><br>• L’ora di entrata.<br>• L’ora di uscita.<br>• I minuti di pausa.<br><br>Deve sempre indicare un motivo. WinProx registra chi ha fatto la modifica e perché. Ogni adattamento resta rintracciabile.<br><br>Lascia vuota l’ora di uscita? Il turno si riapre. È utile, per esempio, quando qualcuno ha timbrato l’uscita per errore.<br><br>È possibile solo se l’esecutore non ha già un altro turno aperto.<br><br>Non può correggere direttamente un turno aperto. Lo chiuda prima con <strong>Chiudi turno</strong>.<br><br><strong>Buono a sapersi:</strong> una correzione aggiorna il foglio ore. Non viene inviata una nuova timbratura di entrata o di uscita all’ONSS.<br><br>Per impostazione predefinita corregge solo un amministratore. In Impostazioni → <strong>Organizzazione e dipendenti</strong> un amministratore può consentirlo anche ai collaboratori, per gli operatori delle loro sedi."
                 },
                 {
                     "label": "Chiudere un turno aperto",
@@ -2329,7 +2329,7 @@
                 },
                 {
                     "label": "Più blocchi di lavoro nello stesso giorno",
-                    "text": "Una cella contiene per impostazione predefinita un solo servizio.<br><br>Qualcuno lavora la mattina e la sera? Inserisca allora i due blocchi separatamente con <strong>Modifica giorno</strong>.<br><br>Attenzione: se scrive direttamente in una cella che ha già più blocchi, sostituisce l’intera giornata con un solo blocco nuovo.<br><br>WinProx chiede prima conferma prima di sostituire i blocchi esistenti.<br><br>In Modifica giorno può anche aggiungere una nota a un blocco.<br><br><strong>I giorni passati sono bloccati.</strong> Vuole comunque modificare qualcosa? Usi <strong>Corregi</strong> e indichi un motivo."
+                    "text": "Una cella contiene per impostazione predefinita un solo servizio.<br><br>Qualcuno lavora la mattina e la sera? Inserisca allora i due blocchi separatamente con <strong>Modifica giorno</strong>.<br><br>Attenzione: se scrive direttamente in una cella che ha già più blocchi, sostituisce l’intera giornata con un solo blocco nuovo.<br><br>WinProx chiede prima conferma prima di sostituire i blocchi esistenti.<br><br>In Modifica giorno può anche aggiungere una nota a un blocco.<br><br><strong>I giorni passati sono bloccati.</strong> Vuole comunque modificare qualcosa? Usi <strong>Corregi</strong> e indichi un motivo.<br><br>Per impostazione predefinita solo un amministratore corregge un giorno passato. In Impostazioni → <strong>Organizzazione e dipendenti</strong> un amministratore può consentirlo anche ai collaboratori."
                 },
                 {
                     "label": "Lavorare con i gruppi",
@@ -2371,6 +2371,10 @@
                     "text": "Un codice di assenza riempie l’intera giornata nella cella. Quel giorno non conta come ore lavorate.<br><br>WinProx distingue quattro tipi:<br>• <strong>Ferie</strong><br>• <strong>Recupero</strong><br>• <strong>Malattia</strong><br>• <strong>Altro</strong>, per esempio un permesso breve o un giorno libero proprio.<br><br>Qualcuno deve assentarsi solo per parte della giornata, per esempio accanto a un blocco di lavoro? Apra <strong>Modifica giorno</strong>. Così può combinare lavoro e assenza nello stesso giorno."
                 },
                 {
+                    "label": "Codice paga di un’assenza",
+                    "text": "Se la vostra organizzazione usa i codici paga (Time → Tipi di turno → <strong>Codici paga</strong>), ogni giorno di assenza riceve un codice. Il codice predefinito del tipo è già compilato. Un altro codice lo scegliete in <strong>Modifica giorno</strong>.<br><br>Se salvate il turno e a un giorno di assenza modificato manca il codice, si apre una finestra. Scegliete un codice per giorno, scegliete <strong>Un codice per tutti</strong> o fate clic su <strong>Compila più tardi</strong>.<br><br>Un giorno senza codice riceve una cella ambra con <strong>Codice mancante</strong>. Accanto a Pubblica, WinProx conta quei giorni. Potete pubblicare lo stesso. Li trovate anche in Time → Allarmi e come riquadro nella schermata iniziale."
+                },
+                {
                     "label": "Richieste degli operatori",
                     "text": "Gli operatori possono richiedere da soli ferie, recupero, malattia o un’assenza del tipo Altro su Clock Point, nella tessera <strong>Ferie / Assenza</strong>.<br><br>Lei tratta queste richieste in <strong>Time → Richieste</strong>.<br><br>Anche una segnalazione di malattia va approvata lì.<br><br>Malattia e Altro non influiscono sul saldo ferie né sul saldo recupero.<br><br>L’operatore può allegare una foto di un giustificativo. Resta 6 mesi con la richiesta. Poi resta un mese in fondo ad Abbonamento.",
                     "nested": true
@@ -2386,6 +2390,10 @@
                 {
                     "label": "Confrontare previsto e timbrato",
                     "text": "In un periodo pubblicato può confrontare i servizi previsti con le ore realmente timbrate. Vale anche per il giorno corrente.<br><br>WinProx controlla se l’operatore ha timbrato vicino all’orario previsto.<br><br>La tolleranza abituale è di 15 minuti:<br>• Fino a 15 minuti in anticipo: corretto.<br>• 15 minuti o più di ritardo: uno scostamento.<br>• Più di 15 minuti in anticipo: uno scostamento.<br><br>Una timbratura corretta è indicata con un segno verde in alto a destra nella cella.<br><br>In caso di scostamento o di timbratura mancante vede un punto.<br><br>Scelga il segno o il punto per aprire le ore timbrate di quell’operatore in quel giorno.<br><br>Una timbratura mancante compare solo dopo la fine del servizio previsto, oppure se si tratta di un giorno precedente.<br><br>Le timbrature originali restano sempre conservate."
+                },
+                {
+                    "label": "Anomalie",
+                    "text": "Accanto a <strong>Stampa</strong> c'è l'interruttore <strong>Anomalie</strong>. Il numero conta le timbrature errate della settimana o del mese visualizzato.<br><br>Se lo spegnete, spariscono i pallini e le spunte delle timbrature. L'anello attorno a un turno di oggi non ancora pubblicato resta sempre. WinProx ricorda la vostra scelta.<br><br>Se la pianificazione di oggi o dei giorni successivi è ancora in bozza, WinProx non la confronta con le timbrature. Vedete un anello e l'etichetta <strong>Non pubblicato</strong>: pubblicate per confrontare. I giorni passati vengono sempre confrontati con le timbrature, anche se la pianificazione era allora ancora in bozza."
                 },
                 {
                     "label": "Stampare il turno",
@@ -2411,7 +2419,7 @@
                 },
                 {
                     "label": "Aggiungere o modificare",
-                    "text": "Fate clic su <strong>Aggiungi</strong> per creare un nuovo tipo o su <strong>Modifica</strong> per adattarne uno esistente.<br><br>Inserite almeno <strong>codice</strong>, <strong>nome</strong> e <strong>categoria</strong>. Poi scegliete un <strong>colore</strong> e salvate.<br><br>Importante: le modifiche a un tipo esistente non si applicano automaticamente ai servizi già presenti nel turno. Cambiate orari, nome o colore? I servizi esistenti restano invariati. Solo i servizi nuovi o reinseriti usano le impostazioni aggiornate.<br><br>Volete adattare anche i servizi esistenti? Modificateli manualmente nel turno.<br><br>Prima di salvare, WinProx chiede una conferma. Un tipo di turno per tutte le sedi vale per tutta l'organizzazione."
+                    "text": "Fate clic su <strong>Aggiungi</strong> per creare un nuovo tipo o su <strong>Modifica</strong> per adattarne uno esistente.<br><br>Inserite almeno <strong>codice</strong>, <strong>nome</strong> e <strong>categoria</strong>. Poi scegliete un <strong>colore</strong> e salvate.<br><br>Il tipo è già nel turno e cambiate gli orari o la pausa? WinProx mostra allora in quanti giorni e per quanti operatori. Spuntate <strong>Adegua anche i turni pianificati</strong> e scegliete il primo giorno in <strong>Dal</strong>. WinProx adegua quei turni in una volta sola.<br>• I giorni passati restano invariati.<br>• Il codice paga e la nota di un turno restano.<br>• I turni adeguati tornano in bozza finché non pubblicate di nuovo la settimana.<br>• Un turno che con i nuovi orari toccherebbe un altro blocco dello stesso operatore viene saltato. Adattatelo con <strong>Modifica giorno</strong>.<br><br>Potete annullare con <strong>Ripristina</strong> nel turno. Senza spunta, i turni pianificati mantengono gli orari attuali.<br><br>Prima di salvare, WinProx chiede una conferma. Un tipo di turno per tutte le sedi vale per tutta l'organizzazione."
                 },
                 {
                     "label": "Per sede",
@@ -2432,6 +2440,10 @@
                 {
                     "label": "Categoria: altro",
                     "text": "Scegliete <strong>Altro</strong> per assenze specifiche della vostra organizzazione, come un permesso breve o un «baaldag».<br><br>Definirete voi codice e nome. Ad esempio:<br>• KV – Permesso breve<br>• BAAL – Baaldag<br><br>Anche queste assenze non hanno ora di inizio o fine e valgono per l’intera giornata.<br><br><strong>Richieste tramite Clock Point</strong><br>Gli esecutori possono richiederle scegliendo il nome desiderato. Per Altro si può inviare solo <strong>un giorno</strong> per richiesta.<br><br>Dopo la vostra approvazione l’assenza compare automaticamente nel turno.<br><br>Le assenze Altro non influenzano il saldo ferie né il recupero."
+                },
+                {
+                    "label": "Codici paga",
+                    "text": "Nella scheda <strong>Codici paga</strong> inserite i codici della vostra amministrazione paghe, ognuno con una descrizione e una categoria (ferie, recupero, malattia o altro). Valgono per tutta l'organizzazione.<br><br>Per un tipo di assenza scegliete un <strong>Codice predefinito</strong> della stessa categoria. Sarà già compilato all'approvazione e nel turno.<br><br>Con <strong>Codice obbligatorio dal</strong> scegliete da quale giorno ogni giorno di assenza richiede un codice. Vuoto significa non obbligatorio.<br><br>Un codice già usato non si può più modificare. Create un nuovo codice e disattivate quello vecchio.<br><br>Un codice paga è un'etichetta per la vostra amministrazione paghe. WinProx non calcola stipendi e gli operatori non vedono i codici."
                 },
                 {
                     "label": "Nel turno",

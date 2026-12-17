@@ -168,6 +168,14 @@
     via meldingen en taken). De klant blijft verantwoordelijk voor de sensorbronnen en de inhoud van events.
 </p>
 
+<p><strong>Berichten, fotoalbum en camera (optionele functies)</strong></p>
+<ul>
+    <li>Berichten: korte tekstberichten van 1 op 1 tussen uitvoerders en backofficemedewerkers, alleen als de klant de functie aanzet. Alleen de afzender en de ontvanger lezen ze; beheerders van de klant en WinProx-support zien de tekst niet in het platform. Het logboek bewaart dat er een bericht was, zonder de tekst. Berichten gaan niet via de API of webhooks naar buiten.</li>
+    <li>Fotoalbum per unit: foto’s die ingeklokte uitvoerders van een lokaal nemen, met datum, tijd, uitvoerder, unit en organisatie in de foto, en de e-mailadressen waarnaar de klant foto’s stuurt. De klant zorgt voor de toestemming van wie op de foto staat.</li>
+    <li>Camera in de klokdoos (Trace): foto’s wanneer iemand in beeld komt, alleen binnen de schermuren. Geen video, geen livebeeld en geen gezichtsherkenning. Elke foto wordt op het toestel versleuteld; alleen de server van WinProx kan ze openen, op het moment dat een gemachtigde gebruiker van de klant ze bekijkt. Elke zoekopdracht en elke bekeken foto wordt gelogd. De klant is verwerkingsverantwoordelijke en informeert de betrokkenen, bijvoorbeeld met een bord.</li>
+    <li>Aanmelden met Windows Hello of Touch ID (passkey) voor beheerders en medewerkers, als een beheerder dat aanzet: WinProx bewaart alleen een publieke sleutel, geen biometrische gegevens.</li>
+</ul>
+
 <h2>4. AI Vertalingen</h2>
 <p>Het platform gebruikt AI-vertalingen voor meertalige weergave:</p>
 <ul>
@@ -232,6 +240,9 @@
     <li>IoT-events, gateway- en sensormetadata: contractperiode + 36 maanden (of korter indien de onderliggende melding/taak eerder wordt verwijderd in het kader van organisatieverwijdering).</li>
     <li>operationele infrastructuurbackups (hosting/Cloud86): 7 dagen.</li>
     <li>technische SQL-snapshot na een volledige organisatieverwijdering (zonder mediabestanden): maximaal 30 dagen, daarna vernietiging.</li>
+    <li>berichten: 90 dagen, daarna automatisch verwijderd; ook meteen bij het verwijderen van de uitvoerder of medewerker.</li>
+    <li>fotoalbum per unit: 7 dagen.</li>
+    <li>camerafoto’s (Trace): 7 dagen, versleuteld en met een maximum per camera; daarna automatisch verwijderd.</li>
 </ul>
 <p>
     Bij een volledige organisatieverwijdering (zie hieronder) worden de live gegevens van de tenant hard verwijderd;

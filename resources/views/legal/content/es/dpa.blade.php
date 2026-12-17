@@ -58,6 +58,7 @@
     <li>metadatos de suscripción y acceso.</li>
     <li>datos ESG/cumplimiento (definiciones de indicadores, valores de medición, vínculos, seguimiento de umbrales y atribución opcional a trabajadores).</li>
     <li>datos IoT (pasarelas, mapeos de sensores, reglas de alarma, estados de eventos; sin volcado de series temporales).</li>
+    <li>funciones opcionales que activa el cliente: mensajes entre operarios y oficina (texto, remitente, destinatario, hora), fotos del álbum por unidad con las direcciones de correo receptoras y fotos de cámara cifradas (Trace).</li>
 </ul>
 
 <h2>5. Obligaciones de WinProx</h2>
@@ -126,6 +127,7 @@
     <li>eventos IoT y metadatos de pasarela/sensor: duración del contrato + 36 meses (salvo eliminación anterior del inquilino).</li>
     <li>copias de seguridad operativas de infraestructura (hosting/Cloud86): 7 días.</li>
     <li>instantánea SQL técnica tras la eliminación completa de la organización (sin multimedia): máx. 30 días.</li>
+    <li>mensajes: 90 días; álbum de fotos por unidad: 7 días; fotos de cámara (Trace): 7 días.</li>
 </ul>
 
 <h2>11. Fin del acuerdo</h2>

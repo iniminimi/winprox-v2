@@ -169,6 +169,14 @@
     über Meldungen und Aufgaben). Der Kunde bleibt verantwortlich für Sensorquellen und Event-Inhalte.
 </p>
 
+<p><strong>Nachrichten, Fotoalbum und Kamera (optionale Funktionen)</strong></p>
+<ul>
+    <li>Nachrichten: kurze Textnachrichten von Person zu Person zwischen Ausführenden und Backoffice-Mitarbeitenden, nur wenn der Kunde die Funktion einschaltet. Nur Absender und Empfänger lesen sie; Administratoren des Kunden und der WinProx-Support sehen den Text in der Plattform nicht. Das Protokoll hält fest, dass eine Nachricht gesendet wurde, ohne den Text. Nachrichten verlassen die Plattform nicht über die API oder Webhooks.</li>
+    <li>Fotoalbum pro Einheit: Fotos, die eingestempelte Ausführende von einem Raum machen, mit Datum, Uhrzeit, ausführender Person, Einheit und Organisation im Foto, sowie die E-Mail-Adressen, an die der Kunde Fotos sendet. Der Kunde holt die Einwilligung der abgebildeten Personen ein.</li>
+    <li>Kamera in der Stempelbox (Trace): Fotos, wenn jemand ins Bild kommt, nur innerhalb der Bildschirmzeiten. Kein Video, kein Livebild und keine Gesichtserkennung. Jedes Foto wird auf dem Gerät verschlüsselt; nur der Server von WinProx kann es öffnen, in dem Moment, in dem ein berechtigter Nutzer des Kunden es ansieht. Jede Suche und jedes angesehene Foto wird protokolliert. Der Kunde ist Verantwortlicher und informiert die betroffenen Personen, zum Beispiel mit einem Schild.</li>
+    <li>Anmelden mit Windows Hello oder Touch ID (Passkey) für Administratoren und Mitarbeitende, wenn ein Administrator es einschaltet: WinProx speichert nur einen öffentlichen Schlüssel, keine biometrischen Daten.</li>
+</ul>
+
 <h2>4. KI-Übersetzungen</h2>
 <p>Die Plattform verwendet KI-Übersetzungen für die mehrsprachige Anzeige:</p>
 <ul>
@@ -232,6 +240,9 @@
     <li>IoT-Events, Gateway- und Sensor-Metadaten: Vertragslaufzeit + 36 Monate (oder kürzer, wenn die zugrunde liegende Meldung/Aufgabe bei Organisationslöschung früher entfernt wird).</li>
     <li>betriebliche Infrastruktur-Backups (Hosting/Cloud86): 7 Tage.</li>
     <li>technischer SQL-Snapshot nach vollständiger Organisationslöschung (ohne Mediendateien): maximal 30 Tage, danach Vernichtung.</li>
+    <li>Nachrichten: 90 Tage, danach automatisch gelöscht; auch sofort beim Löschen der ausführenden Person oder des Mitarbeitenden.</li>
+    <li>Fotoalbum pro Einheit: 7 Tage.</li>
+    <li>Kamerafotos (Trace): 7 Tage, verschlüsselt und mit einem Höchstwert pro Kamera; danach automatisch gelöscht.</li>
 </ul>
 <p>
     Nach einer vollständigen Organisationslöschung (siehe unten) werden die Live-Daten des Tenants endgültig gelöscht;

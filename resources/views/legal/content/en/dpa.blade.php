@@ -58,6 +58,7 @@
     <li>subscription and access metadata.</li>
     <li>ESG/compliance data (indicator definitions, measurement values, links, threshold follow-up and optional attribution to workers).</li>
     <li>IoT data (gateways, sensor mappings, alarm rules, event statuses; no time-series dump).</li>
+    <li>optional features the customer turns on: messages between workers and back office (text, sender, recipient, time), photo album photos per unit with the receiving e-mail addresses, and encrypted camera photos (Trace).</li>
 </ul>
 
 <h2>5. WinProx obligations</h2>
@@ -126,6 +127,7 @@
     <li>IoT events and gateway/sensor metadata: contract period + 36 months (unless earlier tenant deletion).</li>
     <li>operational infrastructure backups (hosting/Cloud86): 7 days.</li>
     <li>technical SQL snapshot after full organisation deletion (without media): max. 30 days.</li>
+    <li>messages: 90 days; photo album per unit: 7 days; camera photos (Trace): 7 days.</li>
 </ul>
 
 <h2>11. End of agreement</h2>

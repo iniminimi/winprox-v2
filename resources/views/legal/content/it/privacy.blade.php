@@ -169,6 +169,14 @@
     tramite segnalazioni e attività). Il cliente resta responsabile delle fonti sensore e del contenuto degli eventi.
 </p>
 
+<p><strong>Messaggi, album fotografico e fotocamera (funzioni facoltative)</strong></p>
+<ul>
+    <li>Messaggi: brevi messaggi di testo uno a uno tra operatori e personale di back office, solo se il cliente attiva la funzione. Li leggono solo mittente e destinatario; gli amministratori del cliente e il supporto WinProx non vedono il testo nella piattaforma. Il registro conserva che c’è stato un messaggio, senza il testo. I messaggi non escono dalla piattaforma tramite API o webhook.</li>
+    <li>Album fotografico per unità: foto che gli operatori timbrati scattano di un locale, con data, ora, operatore, unità e organizzazione nella foto, e gli indirizzi e-mail a cui il cliente invia le foto. Il cliente raccoglie il consenso delle persone ritratte.</li>
+    <li>Fotocamera nella scatola della timbratrice (Trace): foto quando qualcuno entra nell’inquadratura, solo negli orari dello schermo. Nessun video, nessuna immagine dal vivo e nessun riconoscimento facciale. Ogni foto viene cifrata sul dispositivo; solo il server di WinProx può aprirla, nel momento in cui un utente autorizzato del cliente la visualizza. Ogni ricerca e ogni foto visualizzata viene registrata. Il cliente è titolare del trattamento e informa gli interessati, per esempio con un cartello.</li>
+    <li>Accesso con Windows Hello o Touch ID (passkey) per amministratori e collaboratori, se un amministratore lo attiva: WinProx conserva solo una chiave pubblica, nessun dato biometrico.</li>
+</ul>
+
 <h2>4. Traduzioni IA</h2>
 <p>La piattaforma utilizza traduzioni IA per la visualizzazione multilingue:</p>
 <ul>
@@ -231,6 +239,9 @@
     <li>eventi IoT, metadati di gateway e sensore: durata del contratto + 36 mesi (o più breve se la problematica/attività sottostante viene rimossa prima con la cancellazione dell’organizzazione)</li>
     <li>backup operativi di infrastruttura (hosting/Cloud86): 7 giorni</li>
     <li>snapshot SQL tecnico dopo la cancellazione completa dell'organizzazione (senza file media): massimo 30 giorni, poi distruzione</li>
+    <li>messaggi: 90 giorni, poi cancellati automaticamente; anche subito alla cancellazione dell’operatore o del collaboratore.</li>
+    <li>album fotografico per unità: 7 giorni.</li>
+    <li>foto della fotocamera (Trace): 7 giorni, cifrate e con un massimo per fotocamera; poi cancellate automaticamente.</li>
 </ul>
 <p>
     Dopo una cancellazione completa dell'organizzazione (vedi sotto), i dati live del tenant vengono eliminati in modo definitivo;

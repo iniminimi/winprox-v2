@@ -16,7 +16,7 @@
                 },
                 {
                     "label": "Ir rápido a una acción",
-                    "text": "Arriba encuentra accesos directos a acciones habituales. Así no tiene que buscar siempre en los menús. Un toque abre el acceso. Mantenga la tarjeta: se levanta y le sigue, y la deja en otro sitio. Ese orden queda guardado para usted. Mientras no haya movido los cuadros, delante hay una tarjeta con una mano. Desaparece tras la primera vez. Un cuadro guarda los accesos que arrastra ahí. Tóquelo para verlos y arrastre uno de vuelta a la pantalla de inicio. Eso es solo para usted. La tarjeta con la mano y ¿Qué hay de nuevo? no entran. En Checkmate el mismo cuadro está junto a las tarjetas.<br><br>Según sus derechos y los módulos activos, puede ver entre otras:<br>• Nueva tarea del día vía favoritos<br>• Planificar nueva tarea del día<br>• Añadir ubicación<br>• Añadir ejecutor o Ver ejecutores<br>• Quién trabaja dónde hoy<br>• Fichar manualmente<br>• Qué tareas hoy<br>• Ver cuadrante<br><br>No todos los botones están siempre visibles. Depende de su rol y de los módulos activos, como Time o el calendario."
+                    "text": "Arriba encuentra accesos directos a acciones habituales. Así no tiene que buscar siempre en los menús. Un toque abre el acceso. Mantenga la tarjeta: se levanta y le sigue, y la deja en otro sitio. Ese orden queda guardado para usted. Mientras no haya movido los cuadros, delante hay una tarjeta con una mano. Desaparece tras la primera vez. Un cuadro guarda los accesos que arrastra ahí. Tóquelo para verlos y arrastre uno de vuelta a la pantalla de inicio. Eso es solo para usted. La tarjeta con la mano y ¿Qué hay de nuevo? no entran. En Checkmate el mismo cuadro está junto a las tarjetas.<br><br>Según sus derechos y los módulos activos, puede ver entre otras:<br>• Nueva tarea del día vía favoritos<br>• Planificar nueva tarea del día<br>• Añadir ubicación<br>• Añadir ejecutor o Ver ejecutores<br>• Quién trabaja dónde hoy<br>• Fichar manualmente<br>• Qué tareas hoy<br>• Ver cuadrante<br><br>No todos los botones están siempre visibles. Depende de su rol y de los módulos activos, como Time o el calendario.<br><br>Con Time también ve <strong>Ver horas extra</strong>, <strong>Corrección de horas extra</strong> y <strong>Liberar móvil</strong>. Con Liberar móvil elige un operario y libera con un clic el teléfono, el PIN y la clave de acceso. El operario lo configura todo de nuevo en el teléfono nuevo."
                 },
                 {
                     "label": "¿Qué hay de nuevo?",
@@ -24,7 +24,7 @@
                 },
                 {
                     "label": "Resumen",
-                    "text": "Bajo el título Panel encuentra tarjetas con conteos y puntos de atención actuales.<br><br>Ejemplos:<br>• Avisos abiertos.<br>• Tareas abiertas.<br>• Quién está presente ahora, si Time está activo.<br><br>Algunas tarjetas solo aparecen cuando hay algo que hacer — por ejemplo avisos por revisar, puntos de atención en Time, un nuevo ejecutor por comprobar, o solicitudes abiertas o alarmas IoT.<br><br>Pulse una tarjeta para ir directamente a la pantalla correspondiente. Un cuadro en esta cuadrícula guarda una tarjeta que arrastre ahí. Los accesos de arriba no entran. Tóquelo y arrastre la tarjeta de vuelta a la cuadrícula. Un conteo no entra en el cuadro de arriba. Eso es solo para usted.<br><br>Las solicitudes abiertas de vacaciones, compensación, enfermedad u Otro aparecen como tarjeta aparte. Ve el número por tipo. Pulse para ir a Time → Solicitudes.<br><br>Si hay fotos de una ausencia con más de 5 meses, aparece una tarjeta. Se borrarán en un mes. Haga clic para verlas en Solicitudes y guardar una copia.<br><br>Un empleado con sedes elegidas solo ve las cifras de esas sedes. El déficit de personal solo cuenta las sedes donde ella tiene un Clock Point. La barra de búsqueda de arriba encuentra sedes, unidades, ejecutores y compañeros de esas sedes. Las listas de avisos y tareas, el calendario y la exportación también muestran solo esas sedes. Una alarma de Sense abre las mediciones de esa pantalla, con Alarmas activado. Sin alarma, una tarjeta abre las mediciones, sin ese filtro."
+                    "text": "Bajo el título Panel encuentra tarjetas con conteos y puntos de atención actuales.<br><br>Ejemplos:<br>• Avisos abiertos.<br>• Tareas abiertas.<br>• Quién está presente ahora, si Time está activo.<br><br>Algunas tarjetas solo aparecen cuando hay algo que hacer — por ejemplo avisos por revisar, puntos de atención en Time, un nuevo ejecutor por comprobar, o solicitudes abiertas o alarmas IoT.<br><br>Pulse una tarjeta para ir directamente a la pantalla correspondiente. Un cuadro en esta cuadrícula guarda una tarjeta que arrastre ahí. Los accesos de arriba no entran. Tóquelo y arrastre la tarjeta de vuelta a la cuadrícula. Un conteo no entra en el cuadro de arriba. Eso es solo para usted.<br><br>Las solicitudes abiertas de vacaciones, compensación, enfermedad u Otro aparecen como tarjeta aparte. Ve el número por tipo. Pulse para ir a Time → Solicitudes.<br><br>Si hay fotos de una ausencia con más de 5 meses, aparece una tarjeta. Se borrarán en un mes. Haga clic para verlas en Solicitudes y guardar una copia.<br><br>Un empleado con sedes elegidas solo ve las cifras de esas sedes. El déficit de personal solo cuenta las sedes donde ella tiene un Clock Point. La barra de búsqueda de arriba encuentra sedes, unidades, ejecutores y compañeros de esas sedes. Las listas de avisos y tareas, el calendario y la exportación también muestran solo esas sedes. Una alarma de Sense abre las mediciones de esa pantalla, con Alarmas activado. Sin alarma, una tarjeta abre las mediciones, sin ese filtro.<br><br>Si un operario está bloqueado tras intentos erróneos, aparece una tarjeta para desbloquearlo. Si hay fotos nuevas en el álbum de fotos desde su última visita, una tarjeta muestra el número; un clic abre el álbum. Si usa códigos de nómina, <strong>Falta el código de nómina</strong> cuenta los días de ausencia sin código."
                 },
                 {
                     "label": "WinProx en su escritorio",
@@ -662,13 +662,13 @@
                     "text": "Abra <strong>Editar</strong> en el operario para gestionar los ajustes de seguridad."
                 },
                 {
-                    "label": "Restablecer icono",
-                    "text": "Con <strong>Restablecer icono</strong> borra el icono, el PIN, una posible clave de acceso y el teléfono vinculado.<br><br>El operario puede volver a iniciar sesión. Es útil, por ejemplo, si pierde el teléfono, si hay un bloqueo o si eligió un icono incorrecto.<br><br>Si hay un PIN activo, este botón no está disponible. La lista tampoco muestra <strong>Sin icono confirmado</strong>. El bloque <strong>Reloj de fichar</strong> permanece oculto mientras no haya nada que hacer.",
+                    "label": "Desbloquear",
+                    "text": "Tras dos intentos de inicio de sesión erróneos con el icono o el PIN, un operario queda bloqueado. Con <strong>Desbloquear</strong> levanta el bloqueo y borra en el acto el PIN (si su organización usa PIN) o el icono. El operario elige uno nuevo en el siguiente inicio de sesión. El teléfono vinculado se mantiene.<br><br>El mismo botón sirve también sin bloqueo, por ejemplo con un PIN olvidado o un icono mal elegido.<br><br>En la pantalla de inicio aparece una ficha en cuanto alguien está bloqueado. Con varias personas abre una lista. Un jefe de equipo también puede desbloquear a un colega en el portal.<br><br>Si nadie desbloquea, el operario queda libre automáticamente tras 5 minutos, con el PIN o el icono anterior. Ese tiempo lo elige en Configuración → <strong>Fichaje y cuadrante</strong>, también <strong>Nunca</strong>.",
                     "nested": true
                 },
                 {
                     "label": "Otras acciones de seguridad",
-                    "text": "Los siguientes botones solo aparecen cuando corresponden:<br>• <strong>Permitir dispositivo nuevo:</strong> aparece si hay un teléfono vinculado.<br>• <strong>Restablecer PIN:</strong> aparece si hay un PIN configurado.<br>• <strong>Eliminar clave de acceso:</strong> aparece si hay una clave de acceso configurada.<br><br>Un jefe de equipo también puede liberar el icono de un compañero en el portal.",
+                    "text": "Los siguientes botones solo aparecen cuando corresponden:<br>• <strong>Permitir dispositivo nuevo:</strong> aparece si hay un teléfono vinculado.<br>• <strong>Restablecer PIN:</strong> aparece si el operario inicia sesión con un icono y tiene un PIN para la pantalla de fichaje.<br>• <strong>Eliminar clave de acceso:</strong> aparece si hay una clave de acceso configurada.<br><br>¿Liberar teléfono, PIN y clave de acceso con un clic? Use la ficha <strong>Liberar móvil</strong> en la pantalla de inicio.",
                     "nested": true
                 },
                 {
@@ -847,7 +847,7 @@
                 },
                 {
                     "label": "Organización y personal",
-                    "text": "Aquí encuentra los datos y el logotipo de su organización. Un administrador decide aquí también qué puede hacer el personal, cómo accede cada uno y si WinProx traduce los textos.<br><br>Los interruptores se aplican al momento. El aviso de acceso dentro de una franja horaria se guarda con el botón de abajo."
+                    "text": "Aquí encuentra los datos y el logotipo de su organización. Un administrador decide aquí también qué puede hacer el personal, cómo accede cada uno y si WinProx traduce los textos.<br><br>Los interruptores se aplican al momento. El aviso de acceso dentro de una franja horaria se guarda con el botón de abajo.<br><br>Dos interruptores se refieren a correcciones, ambos desactivados por defecto:<br>• <strong>Los empleados pueden corregir el cuadrante en el pasado</strong>: si no, solo un administrador puede corregir un día pasado del cuadrante, con un motivo.<br>• <strong>Los empleados pueden corregir las horas fichadas</strong>: si no, solo un administrador cambia las horas de entrada y salida y las pausas de un turno cerrado. Los empleados solo lo hacen para operarios de sus ubicaciones. Cada corrección pide un motivo y queda en el registro."
                 },
                 {
                     "label": "Datos de la organización",
@@ -886,7 +886,7 @@
                 {
                     "label": "Fichaje y seguridad",
                     "nested": true,
-                    "text": "• Fichar desde el back office: los administradores y empleados que pertenecen a un equipo de fichaje pueden fichar ellos mismos desde la barra lateral. Se identifican con su correo y su contraseña.<br>• Permitir trabajadores externos: puede indicar que un ejecutor es una persona externa. También puede rellenar el nombre de la empresa.<br>• Exigir un PIN de 4 dígitos al identificarse en Clock Point: los ejecutores deben introducir un PIN personal al identificarse en un Clock Point, en lugar de elegir solo su icono. El icono sigue valiendo para el código QR de una unidad.<br>• Inicio de sesión con huella o cara (clave de acceso): los ejecutores pueden identificarse con la seguridad de su móvil, por ejemplo la huella o el reconocimiento facial. Identificarse con PIN o icono sigue siendo posible.<br>• Lista de evacuación en Clock Point: después de identificarse, los ejecutores acceden a la lista de evacuación. Antes de abrirla, deben confirmar que se trata de una consulta excepcional. Cada consulta queda registrada."
+                    "text": "• Fichar desde el back office: los administradores y empleados que pertenecen a un equipo de fichaje pueden fichar ellos mismos desde la barra lateral. Se identifican con su correo y su contraseña.<br>• Permitir trabajadores externos: puede indicar que un ejecutor es una persona externa. También puede rellenar el nombre de la empresa.<br>• Exigir un PIN de 4 dígitos al identificarse en Clock Point: los ejecutores deben introducir un PIN personal al identificarse en un Clock Point, en lugar de elegir solo su icono. El icono sigue valiendo para el código QR de una unidad.<br>• Inicio de sesión con huella o cara (clave de acceso): los ejecutores pueden identificarse con la seguridad de su móvil, por ejemplo la huella o el reconocimiento facial. Identificarse con PIN o icono sigue siendo posible.<br>• Lista de evacuación en Clock Point: después de identificarse, los ejecutores acceden a la lista de evacuación. Antes de abrirla, deben confirmar que se trata de una consulta excepcional. Cada consulta queda registrada.<br>• Liberar automáticamente a los ejecutores bloqueados tras: tras dos intentos erróneos con el icono o el PIN, un operario queda bloqueado. Pasado este tiempo (5 minutos por defecto) puede volver a intentarlo por sí mismo. Elija Nunca si solo se permite desbloquear manualmente. Desbloquear desde la pantalla de inicio o por el jefe de equipo siempre es posible."
                 },
                 {
                     "label": "Trabajo en ubicación (GPS)",
@@ -1309,11 +1309,11 @@
             "actions": [
                 {
                     "label": "Cuándo es necesario",
-                    "text": "Si un colega eligió el icono incorrecto demasiadas veces, queda bloqueado. Puede liberar el icono para que pueda elegir de nuevo."
+                    "text": "¿Un colega está bloqueado tras intentos erróneos, o ha olvidado su PIN o su icono? Entonces lo desbloquea usted. Elegirá un PIN o un icono nuevo en el siguiente inicio de sesión."
                 },
                 {
                     "label": "Pasos",
-                    "text": "Abra «Liberar», confirme primero su propio icono, seleccione al colega bloqueado y confirme. El colega puede entonces iniciar sesión de nuevo."
+                    "text": "Abra «Desbloquear a un colega», confirme primero su propio icono o PIN, elija al colega y toque «Desbloquear»."
                 }
             ]
         },
@@ -1411,7 +1411,7 @@
                 },
                 {
                     "label": "Mi cuadrante",
-                    "text": "Tras identificarte ves la ficha Mi cuadrante. Solo muestra tus turnos y ausencias <strong>publicados</strong> del <strong>mes</strong> elegido, en tabla (días vacíos omitidos). Una insignia significa un cuadrante recién publicado; al abrirlo desaparece. Un triángulo rojo junto a las horas significa: sin fichar (desde el inicio previsto) o al menos 15 minutos tarde."
+                    "text": "Tras identificarte ves la ficha Mi cuadrante. Solo muestra tus turnos y ausencias <strong>publicados</strong> del <strong>mes</strong> elegido, en tabla (días vacíos omitidos). Una insignia significa un cuadrante recién publicado; al abrirlo desaparece. Un triángulo rojo junto a las horas significa: sin fichar (desde el inicio previsto) o al menos 15 minutos tarde. Si fichaste con tu PIN en la pantalla, sin móvil, se indica en ese día."
                 },
                 {
                     "label": "Vacaciones / Ausencia",
@@ -1708,7 +1708,7 @@
                 },
                 {
                     "label": "Tipos",
-                    "text": "Filtre por <strong>Turno largo</strong> (por equipo, por defecto &gt;10 h), <strong>Sin salida</strong> (por equipo, por defecto &gt;16 h), <strong>Sin pausa</strong> (&gt;6 h sin pausa Clock Point en vivo), <strong>Salto rápido</strong> (cambio en menos de 5 min) o <strong>Lista de evacuación</strong> (todas las consultas, con fecha). La alarma <strong>Sin pausa</strong> no mira el mínimo de equipo del parte."
+                    "text": "Filtre por <strong>Turno largo</strong> (por equipo, por defecto &gt;10 h), <strong>Sin salida</strong> (por equipo, por defecto &gt;16 h), <strong>Sin pausa</strong> (&gt;6 h sin pausa Clock Point en vivo), <strong>Salto rápido</strong> (cambio en menos de 5 min) o <strong>Lista de evacuación</strong> (todas las consultas, con fecha). La alarma <strong>Sin pausa</strong> no mira el mínimo de equipo del parte. Si usa códigos de nómina, <strong>Falta el código</strong> muestra los días de ausencia sin código de nómina. Un clic abre ese día en el cuadrante."
                 },
                 {
                     "label": "Acción",
@@ -1741,11 +1741,11 @@
                 },
                 {
                     "label": "¿Qué significan los estados?",
-                    "text": "En el estado ve enseguida qué ha pasado con un turno.<br><br>• <strong>Abierto</strong>: el ejecutor sigue fichado.<br>• <strong>Cerrado</strong>: el ejecutor ha fichado la salida con normalidad.<br>• <strong>Cerrado (admin)</strong>: un administrador ha cerrado el turno.<br>• <strong>Cerrado (automático)</strong>: WinProx ha cerrado automáticamente un turno olvidado. De forma predeterminada ocurre a las 16 horas. Puede fijar este límite por equipo.<br>• <strong>Fichado manualmente</strong>: un administrador ha fichado al ejecutor."
+                    "text": "En el estado ve enseguida qué ha pasado con un turno.<br><br>• <strong>Abierto</strong>: el ejecutor sigue fichado.<br>• <strong>Cerrado</strong>: el ejecutor ha fichado la salida con normalidad.<br>• <strong>Cerrado (admin)</strong>: un administrador ha cerrado el turno.<br>• <strong>Cerrado (automático)</strong>: WinProx ha cerrado automáticamente un turno olvidado. De forma predeterminada ocurre a las 16 horas. Puede fijar este límite por equipo.<br>• <strong>Fichado manualmente</strong>: un administrador ha fichado al ejecutor.<br><br>La etiqueta <strong>PIN en pantalla</strong> significa que el operario fichó sin móvil, con el PIN en la pantalla de fichaje. También la ve en Presencia y en la impresión."
                 },
                 {
                     "label": "Corregir un turno fichado",
-                    "text": "¿Un ejecutor ha olvidado fichar la salida, o un registro no es correcto? Puede ajustar un turno cerrado.<br><br>Haga clic en <strong>Corregir</strong> en el turno.<br><br>Puede cambiar:<br><br>• La hora de entrada.<br>• La hora de salida.<br>• Los minutos de pausa.<br><br>Siempre debe indicar un motivo. WinProx guarda quién hizo el cambio y por qué. Así cada ajuste se puede seguir.<br><br>¿Deja vacía la hora de salida? El turno se vuelve a abrir. Es útil, por ejemplo, cuando alguien ha fichado la salida por error.<br><br>Solo es posible si el ejecutor no tiene ya otro turno abierto.<br><br>No puede corregir directamente un turno abierto. Ciérrelo primero con <strong>Cerrar turno</strong>.<br><br><strong>Conviene saberlo:</strong> una corrección adapta la hoja de horas. No se envía un nuevo fichaje de entrada o de salida a la ONSS."
+                    "text": "¿Un ejecutor ha olvidado fichar la salida, o un registro no es correcto? Puede ajustar un turno cerrado.<br><br>Haga clic en <strong>Corregir</strong> en el turno.<br><br>Puede cambiar:<br><br>• La hora de entrada.<br>• La hora de salida.<br>• Los minutos de pausa.<br><br>Siempre debe indicar un motivo. WinProx guarda quién hizo el cambio y por qué. Así cada ajuste se puede seguir.<br><br>¿Deja vacía la hora de salida? El turno se vuelve a abrir. Es útil, por ejemplo, cuando alguien ha fichado la salida por error.<br><br>Solo es posible si el ejecutor no tiene ya otro turno abierto.<br><br>No puede corregir directamente un turno abierto. Ciérrelo primero con <strong>Cerrar turno</strong>.<br><br><strong>Conviene saberlo:</strong> una corrección adapta la hoja de horas. No se envía un nuevo fichaje de entrada o de salida a la ONSS.<br><br>Por defecto solo corrige un administrador. En Configuración → <strong>Organización y personal</strong> un administrador puede permitirlo también a los empleados, para operarios de sus ubicaciones."
                 },
                 {
                     "label": "Cerrar un turno abierto",
@@ -2329,7 +2329,7 @@
                 },
                 {
                     "label": "Varios bloques de trabajo en un día",
-                    "text": "Una celda contiene de forma predeterminada un turno.<br><br>¿Alguien trabaja por la mañana y por la noche? Introduzca entonces ambos bloques por separado con <strong>Editar día</strong>.<br><br>Atención: si escribe directamente en una celda que ya tiene varios bloques, sustituye el día entero por un bloque nuevo.<br><br>WinProx pide confirmación antes de sustituir los bloques existentes.<br><br>En Editar día también puede añadir una nota a un bloque.<br><br><strong>Los días pasados están bloqueados.</strong> ¿Quiere cambiar algo igualmente? Use <strong>Corregir</strong> e indique un motivo."
+                    "text": "Una celda contiene de forma predeterminada un turno.<br><br>¿Alguien trabaja por la mañana y por la noche? Introduzca entonces ambos bloques por separado con <strong>Editar día</strong>.<br><br>Atención: si escribe directamente en una celda que ya tiene varios bloques, sustituye el día entero por un bloque nuevo.<br><br>WinProx pide confirmación antes de sustituir los bloques existentes.<br><br>En Editar día también puede añadir una nota a un bloque.<br><br><strong>Los días pasados están bloqueados.</strong> ¿Quiere cambiar algo igualmente? Use <strong>Corregir</strong> e indique un motivo.<br><br>Por defecto solo un administrador corrige un día pasado. En Configuración → <strong>Organización y personal</strong> un administrador puede permitirlo también a los empleados."
                 },
                 {
                     "label": "Trabajar con grupos",
@@ -2371,6 +2371,10 @@
                     "text": "Un código de ausencia llena el día entero en la celda. Ese día no cuenta como horas trabajadas.<br><br>WinProx distingue cuatro tipos:<br>• <strong>Vacaciones</strong><br>• <strong>Descanso compensatorio</strong><br>• <strong>Baja</strong><br>• <strong>Otro</strong>, por ejemplo un permiso breve o un día libre propio.<br><br>¿Alguien solo debe ausentarse parte del día, por ejemplo junto a un bloque de trabajo? Abra <strong>Editar día</strong>. Así puede combinar trabajo y ausencia el mismo día."
                 },
                 {
+                    "label": "Código de nómina de una ausencia",
+                    "text": "Si su organización usa códigos de nómina (Time → Tipos de turno → <strong>Códigos de nómina</strong>), cada día de ausencia recibe un código. El código predeterminado del tipo ya aparece rellenado. Otro código lo elige en <strong>Editar día</strong>.<br><br>Si guarda el cuadrante y a un día de ausencia modificado le falta el código, se abre una ventana. Elija un código por día, elija <strong>Un código para todos</strong> o pulse <strong>Completar más tarde</strong>.<br><br>Un día sin código recibe una celda ámbar con <strong>Falta el código</strong>. Junto a Publicar, WinProx cuenta esos días. Puede publicar igualmente. También los encuentra en Time → Alarmas y como ficha en la pantalla de inicio."
+                },
+                {
                     "label": "Solicitudes de los operarios",
                     "text": "Los operarios pueden solicitar ellos mismos vacaciones, descanso compensatorio, baja o una ausencia del tipo Otro en Clock Point, en la ficha <strong>Vacaciones / Ausencia</strong>.<br><br>Usted trata esas solicitudes en <strong>Time → Solicitudes</strong>.<br><br>También una baja por enfermedad debe aprobarla allí.<br><br>Baja y Otro no influyen en el saldo de vacaciones ni en el de descanso compensatorio.<br><br>El operario puede adjuntar una foto de un justificante. Permanece 6 meses con la solicitud. Después queda un mes al final de Suscripción.",
                     "nested": true
@@ -2386,6 +2390,10 @@
                 {
                     "label": "Comparar lo planificado y lo fichado",
                     "text": "En un periodo publicado puede comparar los turnos previstos con las horas realmente fichadas. También para el día de hoy.<br><br>WinProx comprueba si el operario fichó cerca de la hora prevista.<br><br>La tolerancia habitual es de 15 minutos:<br>• Hasta 15 minutos antes: correcto.<br>• 15 minutos o más de retraso: una desviación.<br>• Más de 15 minutos antes: una desviación.<br><br>Un fichaje correcto se marca con una marca verde arriba a la derecha de la celda.<br><br>Si hay una desviación o falta el fichaje, ve un punto.<br><br>Pulse la marca o el punto para abrir las horas fichadas de ese operario ese día.<br><br>Un fichaje que falta solo se muestra cuando el turno previsto ha terminado, o si se trata de un día anterior.<br><br>Los fichajes originales se conservan siempre."
+                },
+                {
+                    "label": "Errores",
+                    "text": "Junto a <strong>Imprimir</strong> está el interruptor <strong>Errores</strong>. El número cuenta los fichajes incorrectos de la semana o el mes que ve en pantalla.<br><br>Si lo desactiva, desaparecen los puntos y las marcas de fichaje. El anillo alrededor de un turno de hoy aún no publicado se mantiene siempre. WinProx recuerda su elección.<br><br>Si la planificación de hoy o de días posteriores sigue en borrador, WinProx no la compara con los fichajes. Verá un anillo y la etiqueta <strong>No publicado</strong>: publique para comparar. Los días pasados siempre se comparan con los fichajes, aunque la planificación estuviera entonces en borrador."
                 },
                 {
                     "label": "Imprimir el horario",
@@ -2411,7 +2419,7 @@
                 },
                 {
                     "label": "Añadir o editar",
-                    "text": "Pulse <strong>Añadir</strong> para crear un tipo nuevo o <strong>Editar</strong> para ajustar uno existente.<br><br>Indique al menos el <strong>código</strong>, el <strong>nombre</strong> y el <strong>tipo</strong>. Elija después un <strong>color</strong> y guarde.<br><br>Importante: los cambios en un tipo existente no se aplican automáticamente a los servicios que ya están en el cuadrante. ¿Cambia las horas, el nombre o el color? Los servicios existentes no cambian. Solo los servicios nuevos o vueltos a introducir usan los ajustes actualizados.<br><br>¿Quiere ajustar también servicios existentes? Hágalo manualmente en el cuadrante.<br><br>Antes de guardar, WinProx pide una confirmación. Un tipo de turno para todas las ubicaciones se aplica a toda la organización."
+                    "text": "Pulse <strong>Añadir</strong> para crear un tipo nuevo o <strong>Editar</strong> para ajustar uno existente.<br><br>Indique al menos el <strong>código</strong>, el <strong>nombre</strong> y el <strong>tipo</strong>. Elija después un <strong>color</strong> y guarde.<br><br>¿El tipo ya está en el cuadrante y cambia las horas o la pausa? WinProx muestra entonces en cuántos días y para cuántos operarios. Marque <strong>Ajustar también los turnos planificados</strong> y elija el primer día en <strong>Desde</strong>. WinProx ajusta esos turnos de una vez.<br>• Los días pasados no cambian.<br>• El código de nómina y la nota de un turno se mantienen.<br>• Los turnos ajustados pasan a borrador hasta que vuelva a publicar la semana.<br>• Un turno que con las nuevas horas tocaría otro bloque del mismo operario se omite. Ajústelo con <strong>Editar día</strong>.<br><br>Puede deshacerlo con <strong>Restaurar</strong> en el cuadrante. Si deja la casilla sin marcar, los turnos planificados conservan sus horas actuales.<br><br>Antes de guardar, WinProx pide una confirmación. Un tipo de turno para todas las ubicaciones se aplica a toda la organización."
                 },
                 {
                     "label": "Por ubicación",
@@ -2432,6 +2440,10 @@
                 {
                     "label": "Tipo: otro",
                     "text": "Elija <strong>Otro</strong> para ausencias específicas de su organización, como un permiso corto o un «baaldag».<br><br>Usted define el código y el nombre. Por ejemplo:<br>• KV – Permiso corto<br>• BAAL – Baaldag<br><br>Estas ausencias tampoco tienen hora de inicio o fin y se aplican a todo el día.<br><br><strong>Solicitudes en Clock Point</strong><br>Los ejecutores pueden solicitarlas eligiendo el nombre deseado. En Otro solo se puede enviar <strong>un día</strong> por solicitud.<br><br>Tras su aprobación, la ausencia aparece automáticamente en el cuadrante.<br><br>Las ausencias Otro no afectan al saldo de vacaciones ni al compensatorio."
+                },
+                {
+                    "label": "Códigos de nómina",
+                    "text": "En la pestaña <strong>Códigos de nómina</strong> introduce los códigos de su gestión de nóminas, cada uno con una descripción y un tipo (vacaciones, recuperación, enfermedad u otro). Valen para toda la organización.<br><br>En un tipo de ausencia elige un <strong>Código predeterminado</strong> del mismo tipo. Así ya aparece rellenado al aprobar y en el cuadrante.<br><br>Con <strong>Código obligatorio desde</strong> elige a partir de qué día cada día de ausencia necesita un código. Vacío significa no obligatorio.<br><br>Un código ya utilizado no se puede cambiar. Cree un código nuevo y desactive el antiguo.<br><br>Un código de nómina es una etiqueta para su gestión de nóminas. WinProx no calcula salarios y los operarios no ven los códigos."
                 },
                 {
                     "label": "En el cuadrante",

@@ -168,6 +168,14 @@
     via issues and tasks). The customer remains responsible for sensor sources and event content.
 </p>
 
+<p><strong>Messages, photo album and camera (optional features)</strong></p>
+<ul>
+    <li>Messages: short one-to-one text messages between workers and back-office staff, only if the customer turns the feature on. Only the sender and the recipient read them; the customer’s administrators and WinProx support do not see the text in the platform. The log keeps that a message was sent, without the text. Messages do not leave the platform via the API or webhooks.</li>
+    <li>Photo album per unit: photos that clocked-in workers take of a room, with date, time, worker, unit and organisation in the photo, and the e-mail addresses the customer sends photos to. The customer obtains the consent of the people in the photo.</li>
+    <li>Camera in the clock box (Trace): photos when someone comes into view, only within the screen hours. No video, no live view and no facial recognition. Each photo is encrypted on the device; only the WinProx server can open it, at the moment an authorised user of the customer views it. Every search and every viewed photo is logged. The customer is the controller and informs the people concerned, for example with a sign.</li>
+    <li>Signing in with Windows Hello or Touch ID (passkey) for administrators and employees, if an administrator turns it on: WinProx stores only a public key, no biometric data.</li>
+</ul>
+
 <h2>4. AI Translations</h2>
 <p>The platform uses AI translations for multilingual display:</p>
 <ul>
@@ -231,6 +239,9 @@
     <li>IoT events, gateway and sensor metadata: contract period + 36 months (or shorter if the underlying issue/task is removed earlier upon organisation deletion)</li>
     <li>operational infrastructure backups (hosting/Cloud86): 7 days</li>
     <li>technical SQL snapshot after a full organisation deletion (without media files): maximum 30 days, then destruction</li>
+    <li>messages: 90 days, then deleted automatically; also immediately when the worker or employee is deleted.</li>
+    <li>photo album per unit: 7 days.</li>
+    <li>camera photos (Trace): 7 days, encrypted and with a maximum per camera; then deleted automatically.</li>
 </ul>
 <p>
     After a full organisation deletion (see below), the tenant’s live data is hard-deleted;

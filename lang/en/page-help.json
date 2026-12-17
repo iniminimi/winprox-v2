@@ -16,7 +16,7 @@
                 },
                 {
                     "label": "Quick actions",
-                    "text": "At the top you find shortcuts to common actions, so you do not have to dig through the menus every time. A tap opens the shortcut. Hold the tile: it lifts and follows you, and you set it somewhere else. That order stays saved for you. Until you have moved the cards, a tile with a hand sits at the front. It disappears after the first time. A card holds shortcuts you dragged there. Tap it to see them, and drag one back onto the home screen. That is only for you. The hand card and What's new do not go in. On Checkmate the same card sits with the tiles.<br><br>Depending on your rights and active modules you may see, among others:<br>• New day task via favourites<br>• Plan a new day task<br>• Add location<br>• Add worker or View workers<br>• Who works where today<br>• Manual clock-in<br>• Which tasks today<br>• View roster<br><br>Not every button is always visible. That depends on your role and on active modules, such as Time or the calendar."
+                    "text": "At the top you find shortcuts to common actions, so you do not have to dig through the menus every time. A tap opens the shortcut. Hold the tile: it lifts and follows you, and you set it somewhere else. That order stays saved for you. Until you have moved the cards, a tile with a hand sits at the front. It disappears after the first time. A card holds shortcuts you dragged there. Tap it to see them, and drag one back onto the home screen. That is only for you. The hand card and What's new do not go in. On Checkmate the same card sits with the tiles.<br><br>Depending on your rights and active modules you may see, among others:<br>• New day task via favourites<br>• Plan a new day task<br>• Add location<br>• Add worker or View workers<br>• Who works where today<br>• Manual clock-in<br>• Which tasks today<br>• View roster<br><br>Not every button is always visible. That depends on your role and on active modules, such as Time or the calendar.<br><br>With Time you also see <strong>View overtime</strong>, <strong>Overtime correction</strong> and <strong>Release phone</strong>. With Release phone you choose a worker and release the phone, the PIN and the passkey in one click. The worker sets everything up again on the new phone."
                 },
                 {
                     "label": "What’s new?",
@@ -24,7 +24,7 @@
                 },
                 {
                     "label": "Overview",
-                    "text": "Under the Dashboard title you find cards with current counts and attention points.<br><br>Examples are:<br>• Open reports.<br>• Open tasks.<br>• Who is present now, if Time is active.<br><br>Some cards appear only when there is something to do — for example reports to review, attention points in Time, a new worker to check, or open requests or IoT alarms.<br><br>Click a card to go straight to the matching screen. A card in this grid keeps a count you drag onto it. The shortcuts above do not go in there. Tap it and drag the card back onto the grid. A count does not go into the card at the top. That is only for you.<br><br>Open leave, time-off-in-lieu, sick or Other requests appear as a separate card. You see the count per type. Click it to go to Time → Requests.<br><br>If photos with an absence are older than 5 months, a card appears. They will be deleted within a month. Click it to view them under Requests and keep your own copy.<br><br>A staff member with selected locations only sees the figures for those locations. The staffing shortfall only counts locations where she has a Clock Point. The search bar at the top finds locations, units, workers and colleagues from those locations. The lists of reports and tasks, the calendar and the export also show only those locations. A Sense alarm opens the readings for that screen, with Alarms on. Without an alarm, one card opens the readings without that filter."
+                    "text": "Under the Dashboard title you find cards with current counts and attention points.<br><br>Examples are:<br>• Open reports.<br>• Open tasks.<br>• Who is present now, if Time is active.<br><br>Some cards appear only when there is something to do — for example reports to review, attention points in Time, a new worker to check, or open requests or IoT alarms.<br><br>Click a card to go straight to the matching screen. A card in this grid keeps a count you drag onto it. The shortcuts above do not go in there. Tap it and drag the card back onto the grid. A count does not go into the card at the top. That is only for you.<br><br>Open leave, time-off-in-lieu, sick or Other requests appear as a separate card. You see the count per type. Click it to go to Time → Requests.<br><br>If photos with an absence are older than 5 months, a card appears. They will be deleted within a month. Click it to view them under Requests and keep your own copy.<br><br>A staff member with selected locations only sees the figures for those locations. The staffing shortfall only counts locations where she has a Clock Point. The search bar at the top finds locations, units, workers and colleagues from those locations. The lists of reports and tasks, the calendar and the export also show only those locations. A Sense alarm opens the readings for that screen, with Alarms on. Without an alarm, one card opens the readings without that filter.<br><br>If a worker is blocked after wrong sign-in attempts, a card appears to unlock them. If there are new photos in the photo album since your last visit, a card shows the number; a click opens the photo album. If you use payroll codes, <strong>Payroll code missing</strong> counts the absence days without a code."
                 },
                 {
                     "label": "WinProx on your desktop",
@@ -662,13 +662,13 @@
                     "text": "Open <strong>Edit</strong> for the worker to manage the security settings."
                 },
                 {
-                    "label": "Reset icon",
-                    "text": "With <strong>Reset icon</strong> you clear the icon, the PIN, any passkey and the linked phone.<br><br>The worker can then sign in again. This is useful, for example, with a lost phone, a lockout or a wrongly chosen icon.<br><br>If a PIN is active, this button is not available. The list then also does not show <strong>No icon confirmed</strong>. The <strong>Time clock</strong> block stays hidden until there is something to do.",
+                    "label": "Unlock",
+                    "text": "After two wrong sign-in attempts with icon or PIN a worker is blocked. With <strong>Unlock</strong> you lift the block and at once clear the PIN (if your organisation uses a PIN) or the icon. The worker chooses a new one at the next sign-in. The linked phone stays.<br><br>The same button also helps without a block, for example with a forgotten PIN or a wrongly chosen icon.<br><br>A tile appears on the home screen as soon as someone is blocked. With several people it opens a list. A team leader can also unlock a colleague in the portal.<br><br>If nobody unlocks, the worker is released automatically after 5 minutes, with the old PIN or icon. You choose that time under Settings → <strong>Punch clock & roster</strong>, including <strong>Never</strong>.",
                     "nested": true
                 },
                 {
                     "label": "Other security actions",
-                    "text": "The following buttons appear only when they apply:<br>• <strong>Allow new device:</strong> appears when a phone is linked.<br>• <strong>Reset PIN:</strong> appears when a PIN is set.<br>• <strong>Remove passkey:</strong> appears when a passkey is set.<br><br>A team leader can also release a teammate’s icon in the portal.",
+                    "text": "The following buttons appear only when they apply:<br>• <strong>Allow new device:</strong> appears when a phone is linked.<br>• <strong>Reset PIN:</strong> appears when the worker signs in with an icon and has a PIN for the clock display.<br>• <strong>Remove passkey:</strong> appears when a passkey is set.<br><br>Release phone, PIN and passkey in one click? Use the <strong>Release phone</strong> tile on the home screen.",
                     "nested": true
                 },
                 {
@@ -847,7 +847,7 @@
                 },
                 {
                     "label": "Organisation & staff",
-                    "text": "Here you find the details and logo of your organisation. An administrator also decides here what staff may do, how everyone signs in and whether WinProx translates texts.<br><br>The switches apply immediately. Save the sign-in alert within a time window with the button below it."
+                    "text": "Here you find the details and logo of your organisation. An administrator also decides here what staff may do, how everyone signs in and whether WinProx translates texts.<br><br>The switches apply immediately. Save the sign-in alert within a time window with the button below it.<br><br>Two switches concern corrections, both off by default:<br>• <strong>Employees may correct the roster in the past</strong>: otherwise only an administrator can correct a past day on the roster, with a reason.<br>• <strong>Employees may correct clocked hours</strong>: otherwise only an administrator changes the clock-in and clock-out times and breaks of a closed shift. Employees only do so for workers of their locations. Every correction asks for a reason and stays in the log."
                 },
                 {
                     "label": "Organisation details",
@@ -886,7 +886,7 @@
                 {
                     "label": "Clocking in and security",
                     "nested": true,
-                    "text": "• Clock in from back office: administrators and employees who belong to a punch clock team can clock themselves in from the sidebar. They sign in with their email address and password.<br>• Allow external workers: you can mark a worker as an external person. You can also enter the company name.<br>• Require a 4-digit PIN when signing in at Clock Point: workers must enter a personal PIN when signing in at a Clock Point, instead of only choosing their icon. The icon still applies to the QR code of a unit.<br>• Sign in with fingerprint or face (passkey): workers can sign in with the security of their phone, for example a fingerprint or face recognition. Signing in with a PIN or icon remains possible.<br>• Evacuation list on Clock Point: after signing in, workers can open the evacuation list. Before they open it, they must confirm that the view is exceptional. Each view is recorded."
+                    "text": "• Clock in from back office: administrators and employees who belong to a punch clock team can clock themselves in from the sidebar. They sign in with their email address and password.<br>• Allow external workers: you can mark a worker as an external person. You can also enter the company name.<br>• Require a 4-digit PIN when signing in at Clock Point: workers must enter a personal PIN when signing in at a Clock Point, instead of only choosing their icon. The icon still applies to the QR code of a unit.<br>• Sign in with fingerprint or face (passkey): workers can sign in with the security of their phone, for example a fingerprint or face recognition. Signing in with a PIN or icon remains possible.<br>• Evacuation list on Clock Point: after signing in, workers can open the evacuation list. Before they open it, they must confirm that the view is exceptional. Each view is recorded.<br>• Automatically release blocked workers after: after two wrong sign-in attempts with icon or PIN a worker is blocked. After this time (5 minutes by default) they can try again on their own. Choose Never if only manual unlocking is allowed. Unlocking via the home screen or the team leader is always possible."
                 },
                 {
                     "label": "Working on location (GPS)",
@@ -1309,11 +1309,11 @@
             "actions": [
                 {
                     "label": "When needed",
-                    "text": "If a colleague picked the wrong icon too often, they are blocked. You can release the icon so they can choose again."
+                    "text": "Is a colleague blocked after wrong sign-in attempts, or did they forget their PIN or icon? Then you unlock them. They choose a new PIN or a new icon at the next sign-in."
                 },
                 {
                     "label": "Steps",
-                    "text": "Open «Release», confirm your own icon first, select the blocked colleague and confirm. The colleague can then sign in again."
+                    "text": "Open «Unlock a colleague», first confirm your own icon or PIN, choose the colleague and tap «Unlock»."
                 }
             ]
         },
@@ -1411,7 +1411,7 @@
                 },
                 {
                     "label": "My hours",
-                    "text": "After sign-in you see the My hours tile. It lists your days for the selected month, merged: first clock-in, last clock-out, time worked and break. Browse previous/next month. Break shows “none” when there is no break. The team minimum only applies on shifts of at least 4 hours. A red triangle shows the reason: clocked in more than 15 minutes early, clocked in at least 15 minutes late, or clocked out at least 15 minutes late versus the published roster."
+                    "text": "After sign-in you see the My hours tile. It lists your days for the selected month, merged: first clock-in, last clock-out, time worked and break. Browse previous/next month. Break shows “none” when there is no break. The team minimum only applies on shifts of at least 4 hours. A red triangle shows the reason: clocked in more than 15 minutes early, clocked in at least 15 minutes late, or clocked out at least 15 minutes late versus the published roster. If you clocked with your PIN on the clock display, without a phone, that day shows it."
                 },
                 {
                     "label": "My roster",
@@ -1708,7 +1708,7 @@
                 },
                 {
                     "label": "Types",
-                    "text": "Filter by <strong>Long shift</strong> (per team, default &gt;10 hours), <strong>Not clocked out</strong> (per team, default &gt;16 hours), <strong>No break</strong> (&gt;6 hours without a live Clock Point break), <strong>Quick hop</strong> (move within 5 min) or <strong>Evacuation list</strong> (all views, with date). The <strong>No break</strong> alarm does not look at the team minimum on the timesheet."
+                    "text": "Filter by <strong>Long shift</strong> (per team, default &gt;10 hours), <strong>Not clocked out</strong> (per team, default &gt;16 hours), <strong>No break</strong> (&gt;6 hours without a live Clock Point break), <strong>Quick hop</strong> (move within 5 min) or <strong>Evacuation list</strong> (all views, with date). The <strong>No break</strong> alarm does not look at the team minimum on the timesheet. If you use payroll codes, <strong>Code missing</strong> shows the absence days without a payroll code. A click opens that day on the roster."
                 },
                 {
                     "label": "Action",
@@ -1741,11 +1741,11 @@
                 },
                 {
                     "label": "What do the statuses mean?",
-                    "text": "The status shows straight away what happened to a shift.<br><br>• <strong>Open</strong>: the worker is still clocked in.<br>• <strong>Closed</strong>: the worker clocked out normally.<br>• <strong>Closed (admin)</strong>: an administrator closed the shift.<br>• <strong>Closed (automatic)</strong>: WinProx closed a forgotten shift automatically. By default that happens after 16 hours. You can set this limit per team.<br>• <strong>Clocked in manually</strong>: an administrator clocked the worker in."
+                    "text": "The status shows straight away what happened to a shift.<br><br>• <strong>Open</strong>: the worker is still clocked in.<br>• <strong>Closed</strong>: the worker clocked out normally.<br>• <strong>Closed (admin)</strong>: an administrator closed the shift.<br>• <strong>Closed (automatic)</strong>: WinProx closed a forgotten shift automatically. By default that happens after 16 hours. You can set this limit per team.<br>• <strong>Clocked in manually</strong>: an administrator clocked the worker in.<br><br>The <strong>Display PIN</strong> label means the worker clocked in or out without a phone, with the PIN on the clock display. You also see it under Presence and on the printout."
                 },
                 {
                     "label": "Correcting a clocked shift",
-                    "text": "Did a worker forget to clock out, or is a registration wrong? Then you can adjust a closed shift.<br><br>Click <strong>Correct</strong> on the shift.<br><br>You can change:<br><br>• The clock-in time.<br>• The clock-out time.<br>• The break minutes.<br><br>You must always enter a reason. WinProx keeps who made the change and why. Every adjustment stays traceable.<br><br>If you leave the clock-out time empty, the shift opens again. That is useful, for example, when someone clocked out by mistake.<br><br>This only works if the worker does not already have another open shift.<br><br>You cannot correct an open shift directly. Close it first with <strong>Close shift</strong>.<br><br><strong>Good to know:</strong> a correction updates the timesheet. No new clock-in or clock-out is sent to the NSSO."
+                    "text": "Did a worker forget to clock out, or is a registration wrong? Then you can adjust a closed shift.<br><br>Click <strong>Correct</strong> on the shift.<br><br>You can change:<br><br>• The clock-in time.<br>• The clock-out time.<br>• The break minutes.<br><br>You must always enter a reason. WinProx keeps who made the change and why. Every adjustment stays traceable.<br><br>If you leave the clock-out time empty, the shift opens again. That is useful, for example, when someone clocked out by mistake.<br><br>This only works if the worker does not already have another open shift.<br><br>You cannot correct an open shift directly. Close it first with <strong>Close shift</strong>.<br><br><strong>Good to know:</strong> a correction updates the timesheet. No new clock-in or clock-out is sent to the NSSO.<br><br>By default only an administrator corrects. Under Settings → <strong>Organisation & staff</strong> an administrator can allow employees to do so too, for workers of their locations."
                 },
                 {
                     "label": "Closing an open shift",
@@ -2329,7 +2329,7 @@
                 },
                 {
                     "label": "Several work blocks on one day",
-                    "text": "One cell holds one shift by default.<br><br>Does someone work in the morning and in the evening? Then you enter both work blocks separately via <strong>Edit day</strong>.<br><br>Please note: if you type directly in a cell that already has several work blocks, you replace the whole day with one new block.<br><br>WinProx asks for confirmation before the existing blocks are replaced.<br><br>Via Edit day you can also add a note to a work block.<br><br><strong>Days in the past are locked.</strong> Do you still want to change one? Use <strong>Correct</strong> and give a reason."
+                    "text": "One cell holds one shift by default.<br><br>Does someone work in the morning and in the evening? Then you enter both work blocks separately via <strong>Edit day</strong>.<br><br>Please note: if you type directly in a cell that already has several work blocks, you replace the whole day with one new block.<br><br>WinProx asks for confirmation before the existing blocks are replaced.<br><br>Via Edit day you can also add a note to a work block.<br><br><strong>Days in the past are locked.</strong> Do you still want to change one? Use <strong>Correct</strong> and give a reason.<br><br>By default only an administrator corrects a day in the past. Under Settings → <strong>Organisation & staff</strong> an administrator can allow employees to do so too."
                 },
                 {
                     "label": "Working with groups",
@@ -2371,6 +2371,10 @@
                     "text": "An absence code fills the whole day in the roster cell. That day does not count as hours worked.<br><br>WinProx distinguishes four kinds of absence:<br>• <strong>Leave</strong><br>• <strong>Time off in lieu</strong><br>• <strong>Sick</strong><br>• <strong>Other</strong>, for example short leave or a day off of your own.<br><br>Does someone need to be absent for only part of the day, for example next to a planned work block? Open <strong>Edit day</strong>. You can then combine work and absence on the same day."
                 },
                 {
+                    "label": "Payroll code for an absence",
+                    "text": "If your organisation uses payroll codes (Time → Shift types → <strong>Payroll codes</strong>), every absence day gets a code. The default code of the shift type is filled in already. You choose another code in <strong>Edit day</strong>.<br><br>If you save the roster and a changed absence day has no code, a window opens. Choose a code per day, choose <strong>One code for all</strong> or click <strong>Fill in later</strong>.<br><br>A day without a code gets an amber cell with <strong>Code missing</strong>. Next to Publish WinProx counts those days. You can still publish. You also find them under Time → Alarms and as a tile on the home screen."
+                },
+                {
                     "label": "Requests from workers",
                     "text": "Workers can request leave, time off in lieu, sick leave or an Other absence themselves on Clock Point, on the <strong>Leave / Absence</strong> tile.<br><br>You handle these requests under <strong>Time → Requests</strong>.<br><br>A sick report must be approved there as well.<br><br>Sick and Other do not affect the leave balance or the time-off-in-lieu balance.<br><br>The worker can add a photo of a note. It stays with the request for 6 months. After that it stays for one month at the bottom of Subscription.",
                     "nested": true
@@ -2386,6 +2390,10 @@
                 {
                     "label": "Compare planned and clocked",
                     "text": "For a published period you can compare the planned shifts with the hours actually clocked. That includes the current day.<br><br>WinProx checks whether the worker clocked in close to the planned time.<br><br>The standard tolerance is 15 minutes:<br>• Up to 15 minutes early: correct.<br>• 15 minutes or more late: a deviation.<br>• More than 15 minutes early: a deviation.<br><br>A correct clock-in is shown with a green tick at the top right of the roster cell.<br><br>For a deviation or a missing clock-in you see a dot.<br><br>Click the tick or the dot to open the clocked hours of that worker on that day.<br><br>A missing punch is shown only after the planned shift has ended, or when it is a previous day.<br><br>The original clock records are always kept."
+                },
+                {
+                    "label": "Errors",
+                    "text": "Next to <strong>Print</strong> is the <strong>Errors</strong> switch. The number counts the incorrect clock-in moments in the week or month on your screen.<br><br>Turn the switch off and the dots and ticks for clocking disappear. The ring around a shift of today that is not yet published always stays. WinProx remembers your choice.<br><br>If the planning for today or later is still a draft, WinProx does not compare it with the clocking. You see a ring and the <strong>Not published</strong> pill: publish to compare. Past days are always compared with the clocking, even if the planning was still a draft then."
                 },
                 {
                     "label": "Print the roster",
@@ -2411,7 +2419,7 @@
                 },
                 {
                     "label": "Add or edit",
-                    "text": "Click <strong>Add</strong> to create a new shift type or <strong>Edit</strong> to change an existing one.<br><br>Enter at least the <strong>code</strong>, <strong>name</strong> and <strong>kind</strong>. Then choose a <strong>colour</strong> and save.<br><br>Important: changes to an existing shift type are not applied automatically to duties already on the roster. If you change the hours, name or colour, existing duties stay as they are. Only new or re-entered duties use the updated settings.<br><br>Want to change existing duties too? Edit them manually on the roster.<br><br>Before saving, WinProx asks for confirmation. A shift type for all locations applies to the whole organisation."
+                    "text": "Click <strong>Add</strong> to create a new shift type or <strong>Edit</strong> to change an existing one.<br><br>Enter at least the <strong>code</strong>, <strong>name</strong> and <strong>kind</strong>. Then choose a <strong>colour</strong> and save.<br><br>Is the shift type already on the roster and do you change the hours or the break? WinProx then shows on how many days and for how many workers. Tick <strong>Also update the planned shifts</strong> and choose the first day under <strong>From</strong>. WinProx then updates those shifts in one go.<br>• Days in the past stay unchanged.<br>• The payroll code and the note of a shift are kept.<br>• Updated shifts become drafts until you publish the week again.<br>• A shift that would touch another block of the same worker with the new hours is skipped. Change it via <strong>Edit day</strong>.<br><br>You can undo this with <strong>Restore</strong> on the roster. Leave the box unticked and the planned shifts keep their current hours.<br><br>Before saving, WinProx asks for confirmation. A shift type for all locations applies to the whole organisation."
                 },
                 {
                     "label": "Per location",
@@ -2432,6 +2440,10 @@
                 {
                     "label": "Kind: other",
                     "text": "Choose <strong>Other</strong> for absences that are specific to your organisation, such as short leave or a “baaldag”.<br><br>You set the code and name yourself. For example:<br>• KV – Short leave<br>• BAAL – Baaldag<br><br>These absences also have no start or end time and apply to the full day.<br><br><strong>Requests via Clock Point</strong><br>Workers can request these absences by choosing the desired name. For Other, only <strong>one day</strong> can be submitted per request.<br><br>After your approval the absence appears automatically on the roster.<br><br>Other absences do not affect the leave balance or TOIL."
+                },
+                {
+                    "label": "Payroll codes",
+                    "text": "On the <strong>Payroll codes</strong> tab you enter the codes of your payroll administration, each with a description and a kind (leave, recup, sick or other). They apply to the whole organisation.<br><br>For an absence shift type you choose a <strong>Default code</strong> of the same kind. It is then filled in already when approving and on the roster.<br><br>With <strong>Code required from</strong> you choose from which day every absence day needs a code. Empty means not required.<br><br>A code that has been used can no longer be changed. Create a new code and set the old one inactive.<br><br>A payroll code is a label for your payroll administration. WinProx does not calculate pay, and workers do not see the codes."
                 },
                 {
                     "label": "On the roster",

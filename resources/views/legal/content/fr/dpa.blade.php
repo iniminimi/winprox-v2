@@ -58,6 +58,7 @@
     <li>métadonnées d’abonnement et d’accès.</li>
     <li>données ESG/conformité (définitions d’indicateurs, valeurs de mesure, liens, suivi des seuils et attribution optionnelle aux exécutants).</li>
     <li>données IoT (gateways, associations de capteurs, règles d’alarme, statuts d’événements ; pas de dump de séries temporelles).</li>
+    <li>fonctions optionnelles activées par le client : messages entre exécutants et back-office (texte, expéditeur, destinataire, heure), photos de l’album par unité avec les adresses e-mail destinataires, et photos de caméra chiffrées (Trace).</li>
 </ul>
 
 <h2>5. Obligations de WinProx</h2>
@@ -126,6 +127,7 @@
     <li>événements IoT et métadonnées gateway/capteur : durée du contrat + 36 mois (sauf suppression antérieure du tenant).</li>
     <li>sauvegardes opérationnelles d’infrastructure (hébergement/Cloud86) : 7 jours.</li>
     <li>instantané SQL technique après suppression complète de l’organisation (sans médias) : max. 30 jours.</li>
+    <li>messages : 90 jours ; album photo par unité : 7 jours ; photos de caméra (Trace) : 7 jours.</li>
 </ul>
 
 <h2>11. Fin de l’accord</h2>

@@ -107,9 +107,13 @@ fouttype per uur (met het aantal herhalingen) en 10 per uur in totaal. Zie
   - **Uurrooster bekijken** → Time → Planning (alleen met Time-module; rooster-icoon, geen kalender)
   - **Overuren bekijken** → Time → Overuren (wie uren mag bekijken, uurrooster aan; niet op Checkmate)
   - **Overurencorrectie** → Time → Overuren met de popup Overurencorrectie open (`?correction=1`; admin of medewerker, uurrooster aan; niet op Checkmate)
+  - **GSM vrijgeven** → popup (`ReleasePhones`): zoek een uitvoerder die je mag beheren en geef in één klik gsm, pincode en passkey vrij
   - Volle titel/omschrijving op intent-tegels (geen ellipsis-afkorting); uitleg klein, titel normaal
   - Volgorde per gebruiker: een tik opent de tegel. Vasthouden tilt hem los (schaduw) en hij volgt de aanwijzer; een leeg vak toont waar hij neerkomt. Die volgorde blijft bewaard. Een nieuwe tegel komt achteraan tot u hem verplaatst. Zolang er nog niet verschoven is, staat vooraan een tijdelijke tegel met een handje in het icoonkader. Die tegel pulseert zacht, legt het uit en verdwijnt na de eerste keer. **Wat is er nieuw?** blijft de eerste tegel en schuift niet mee. Een vast kader **Weggezette kaders** blijft in het raster, ook leeg, altijd rechts in de laatste rij. Een snelkoppeling erop loslaten zet die weg voor die persoon. Een tik toont ze; vasthouden en loslaten op het raster zet er een terug. Het kader zelf, de hint en **Wat is er nieuw?** gaan er niet in.
 - Tegels volgen rechten/werkmenu; icoontinten via bestaande KPI-tokens.
+- **Ontgrendelen** (KPI-kaart, alleen als er iemand geblokkeerd is): één naam → ontgrendelen met bevestiging; meerdere → lijst (`UnlockWorkers`). Zie Personen → Teams (Ontgrendelen).
+- **Nieuwe foto's in het fotoalbum** (KPI-kaart): aantal albumfoto's sinds het laatste bezoek van deze gebruiker aan het fotoalbum; klik opent het fotoalbum.
+- **Looncode ontbreekt** (KPI-kaart): afwezigheidsdagen zonder looncode → Time → Alarmen, type Code ontbreekt.
 - **Wat is er nieuw?**: eerste tegel zolang de nieuwste gepubliceerde nota hooguit een week oud is
   en deze gebruiker Hulp → Nieuw nog niet opende. Een klik opent die pagina en haalt de tegel weg.
   Een nieuwere nota toont de tegel opnieuw, opnieuw voor een week.
@@ -1487,6 +1491,12 @@ uitvoerdersmodal; de feestdagafspraken staan centraal op **Time → Feestdagen**
   (status ok) toont daar een groen vinkje; afwijking, ontbrekend, ongepland en gap
   blijven een bolletje. Geen extra query: de vergelijking zat al in de roosterdata.
   Geen locatievergelijking.
+  **Concept:** een draft-blok van vandaag of later wordt niet vergeleken (status `draft`): ring
+  rond de cel + pil **Niet gepubliceerd** (pulse), legende "publiceer om te vergelijken".
+  Voorbije dagen worden altijd vergeleken, ook als de planning toen nog concept was.
+  **Schakelaar Foutmeldingen** naast Afdrukken (`RosterWeekSnapshot`): teller = foutieve
+  inprikmomenten in de zichtbare periode; uit verbergt bolletjes én vinkjes, de concept-ring
+  blijft. Keuze per gebruiker onthouden.
 - **Print:** knop naast de titel opent een **nieuw venster** (zoals briefing); A4 **liggend**,
   zichtbare periode/filters. Achternaam langer dan **15 tekens** wordt afgekort met een punt,
   zodat de naam op één regel blijft.

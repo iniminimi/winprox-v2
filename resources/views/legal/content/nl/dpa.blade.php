@@ -58,6 +58,7 @@
     <li>abonnements- en toegangsmetadata.</li>
     <li>ESG-/compliance-gegevens (indicatordefinities, meetwaarden, koppelingen, drempelopvolging en optionele toeschrijving aan uitvoerders).</li>
     <li>IoT-gegevens (gateways, sensorkoppelingen, alarmregels, eventstatussen; geen timeseries-dump).</li>
+    <li>optionele functies die de klant aanzet: berichten tussen uitvoerders en backoffice (tekst, afzender, ontvanger, tijdstip), fotoalbumfoto’s per unit met de ontvangende e-mailadressen, en versleutelde camerafoto’s (Trace).</li>
 </ul>
 
 <h2>5. Verplichtingen van WinProx</h2>
@@ -126,6 +127,7 @@
     <li>IoT-events en gateway-/sensormetadata: contractperiode + 36 maanden (behoudens eerdere tenant-verwijdering).</li>
     <li>operationele infrastructuurbackups (hosting/Cloud86): 7 dagen.</li>
     <li>technische SQL-snapshot na volledige organisatieverwijdering (zonder media): max. 30 dagen.</li>
+    <li>berichten: 90 dagen; fotoalbum per unit: 7 dagen; camerafoto’s (Trace): 7 dagen.</li>
 </ul>
 
 <h2>11. Einde overeenkomst</h2>

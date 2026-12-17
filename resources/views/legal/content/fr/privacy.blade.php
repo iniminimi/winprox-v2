@@ -168,6 +168,14 @@
     via signalements et tâches). Le client reste responsable des sources capteurs et du contenu des événements.
 </p>
 
+<p><strong>Messages, album photo et caméra (fonctions optionnelles)</strong></p>
+<ul>
+    <li>Messages : courts messages texte en tête-à-tête entre exécutants et personnel du back-office, uniquement si le client active la fonction. Seuls l’expéditeur et le destinataire les lisent ; les administrateurs du client et le support WinProx ne voient pas le texte dans la plateforme. Le journal conserve qu’un message a été envoyé, sans le texte. Les messages ne sortent pas de la plateforme via l’API ou les webhooks.</li>
+    <li>Album photo par unité : photos prises d’un local par des exécutants pointés, avec date, heure, exécutant, unité et organisation dans la photo, et les adresses e-mail auxquelles le client envoie des photos. Le client recueille le consentement des personnes photographiées.</li>
+    <li>Caméra dans le boîtier de pointage (Trace) : photos lorsqu’une personne entre dans le champ, uniquement pendant les heures d’écran. Pas de vidéo, pas d’image en direct et pas de reconnaissance faciale. Chaque photo est chiffrée sur l’appareil ; seul le serveur de WinProx peut l’ouvrir, au moment où un utilisateur autorisé du client la consulte. Chaque recherche et chaque photo consultée est journalisée. Le client est responsable du traitement et informe les personnes concernées, par exemple par un panneau.</li>
+    <li>Connexion avec Windows Hello ou Touch ID (clé d’accès) pour les administrateurs et collaborateurs, si un administrateur l’active : WinProx ne conserve qu’une clé publique, aucune donnée biométrique.</li>
+</ul>
+
 <h2>4. Traductions IA</h2>
 <p>La plateforme utilise des traductions IA pour l’affichage multilingue :</p>
 <ul>
@@ -230,6 +238,9 @@
     <li>événements IoT, métadonnées de gateway et de capteur : durée du contrat + 36 mois (ou plus court si le signalement/la tâche sous-jacent est supprimé plus tôt lors d’une suppression d’organisation).</li>
     <li>sauvegardes opérationnelles d’infrastructure (hébergement/Cloud86) : 7 jours.</li>
     <li>instantané SQL technique après suppression complète de l’organisation (sans fichiers médias) : maximum 30 jours, puis destruction.</li>
+    <li>messages : 90 jours, puis suppression automatique ; aussi immédiatement lors de la suppression de l’exécutant ou du collaborateur.</li>
+    <li>album photo par unité : 7 jours.</li>
+    <li>photos de caméra (Trace) : 7 jours, chiffrées et avec un maximum par caméra ; puis suppression automatique.</li>
 </ul>
 <p>
     Après une suppression complète de l’organisation (voir ci-dessous), les données actives du tenant sont définitivement effacées ;
