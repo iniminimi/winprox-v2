@@ -1,5 +1,5 @@
 {{-- Berichten: één gesprek (gsm-portaal en beheer).
-     Parameters: $conversation, $actor, $sendMethod, $model, $pollMethod. --}}
+     Parameters: $conversation, $actor, $sendMethod, $model, $pollMethod, optioneel $backMethod. --}}
 {{-- Zoals een chat-app: bij openen staat het laatste bericht in beeld, net boven het
      invoerveld. Bij een nieuw bericht (poll of verzenden) opnieuw; een poll zonder nieuw
      bericht laat de scrollpositie met rust. De wire:key per partner zorgt dat Livewire dit
@@ -49,4 +49,8 @@
     @else
         <p class="wp-muted">{{ __('portal.messages.read_only') }}</p>
     @endif
+    @isset($backMethod)
+        {{-- Gsm-portaal: ook onderaan terug, want het gesprek opent bij het laatste bericht. --}}
+        <x-wp-portal-back wire:click="{{ $backMethod }}" />
+    @endisset
 </div>
