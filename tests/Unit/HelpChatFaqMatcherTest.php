@@ -291,7 +291,9 @@ it('beantwoordt weggezette kaders vanuit pagina-hulp', function (): void {
 
     expect($answer)->toContain('Snel naar een actie')
         ->and($answer)->toContain('handje')
-        ->and($answer)->toContain('Overzicht')
+        // Het eigenlijke antwoord: een kader bewaart een snelkoppeling en geeft ze terug.
+        ->and($answer)->toContain('Een kader waar u een snelkoppeling heen sleept, bewaart die')
+        ->and($answer)->toContain('sleep het kader terug')
         ->and($answer)->not->toBe(__('faq.items.dashboard_cards.summary'));
 });
 

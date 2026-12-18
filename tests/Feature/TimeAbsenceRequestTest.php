@@ -43,41 +43,6 @@ afterEach(function () {
     Tenancy::forget();
 });
 
-function absenceTenant(): array
-{
-    Carbon::setTestNow(Carbon::parse('2026-09-22 10:00:00'));
-
-    $tenant = Tenant::factory()->create(['has_time_module' => true]);
-    Tenancy::actAs($tenant->id);
-    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
-    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
-    $clockPoint = ClockPoint::factory()->create([
-        'tenant_id' => $tenant->id,
-        'name' => 'Poort Noord',
-        'qr_token' => 'absence-clock-'.$tenant->id,
-    ]);
-    $worker = Worker::factory()->create([
-        'tenant_id' => $tenant->id,
-        'internal_team_id' => $team->id,
-        'first_name' => 'Jan',
-        'last_name' => 'Janssen',
-        'field_icon_slug' => 'heart',
-        'is_active' => true,
-    ]);
-    $leaveType = ShiftType::factory()->create([
-        'tenant_id' => $tenant->id,
-        'code' => 'VL',
-        'label' => 'Verlof',
-        'kind' => ShiftTypeKind::Leave,
-        'start_time' => null,
-        'end_time' => null,
-        'break_minutes' => 0,
-        'is_active' => true,
-    ]);
-
-    return [$tenant, $admin, $clockPoint, $worker, $leaveType];
-}
-
 function signInAbsenceWorker(ClockPoint $clockPoint): mixed
 {
     return Livewire::test(TimePortal::class, ['token' => $clockPoint->qr_token])

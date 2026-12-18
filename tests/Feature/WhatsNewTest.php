@@ -23,9 +23,17 @@ it('toont de versiegeschiedenis nieuwste dag eerst en haalt de kaart weg', funct
     seedTenantPastOnboarding($tenant);
     app()->setLocale('nl');
 
-    $latest = app(ListPublishedReleaseNotesAction::class)->latest();
+    $notes = app(ListPublishedReleaseNotesAction::class);
+    $latest = $notes->latest();
     expect($latest)->not->toBeNull();
     Carbon::setTestNow($latest->date->copy()->addDays(2));
+
+    // Uit de gepubliceerde nota's zelf, zodat de test niet bij elke publicatie veroudert:
+    // een punt van de nieuwste dag staat op de pagina, een punt van buiten de week niet.
+    $shown = collect($latest->sections)->flatten()->first();
+    $older = collect($notes->handle())
+        ->first(fn ($note) => ! $notes->isInLastWeek($note->date, now()));
+    $hidden = $older !== null ? collect($older->sections)->flatten()->first() : null;
 
     $this->actingAs($user)
         ->get(route('dashboard'))
@@ -33,13 +41,15 @@ it('toont de versiegeschiedenis nieuwste dag eerst en haalt de kaart weg', funct
         ->assertSee(__('whats_new.card_title'), false)
         ->assertSee(__('common.nav.whats_new'), false);
 
-    Livewire::actingAs($user)
+    $page = Livewire::actingAs($user)
         ->test(WhatsNew::class)
         ->assertSee(__('whats_new.title'), false)
         ->assertSee('video/assistant_new.mp4', false)
-        ->assertSee('Op de computer kun je elk venster verslepen aan zijn titelbalk', false)
-        ->assertDontSee('Op het uurrooster staat het roostericoon bij de titel.', false)
-        ->assertDontSee('Je kunt het beheer op de computer als eigen venster zetten', false);
+        ->assertSee($shown);
+
+    if ($hidden !== null) {
+        $page->assertDontSee($hidden);
+    }
 
     $user->refresh();
     expect($user->whats_new_dismissed_on?->toDateString())->toBe($latest->date->toDateString());

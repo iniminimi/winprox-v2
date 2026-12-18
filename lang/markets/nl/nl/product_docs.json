@@ -13,8 +13,8 @@
       "time_clock": {
         "items": {
           "0": "Medewerkers klokken in en uit met de QR-code van Clock Point. Op een vaste prikklok scant u bij elke prik de code op de sticker of op het klokscherm. Het icoon op het startscherm en de aanmeldlink klokken op zichzelf niet in.",
-          "7": "De uren geeft u door aan uw salarisadministratie. WinProx berekent geen loon.",
-          "8": "Per team stelt u in na hoeveel uren het alarm Lange shift verschijnt (standaard 10) en na hoeveel uren een open dienst automatisch wordt gesloten (standaard 16, max. 24). Dat zijn kalenderuren sinds inklok."
+          "9": "De uren geeft u door aan uw salarisadministratie. WinProx berekent geen loon.",
+          "10": "Per team stelt u in na hoeveel uren het alarm Lange shift verschijnt (standaard 10) en na hoeveel uren een open dienst automatisch wordt gesloten (standaard 16, max. 24). Dat zijn kalenderuren sinds inklok."
         }
       },
       "measurements": {

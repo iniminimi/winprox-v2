@@ -50,51 +50,6 @@ use Livewire\Livewire;
 
 afterEach(fn () => Tenancy::forget());
 
-function scheduleTenant(): array
-{
-    $tenant = Tenant::factory()->create(['has_time_module' => true]);
-    Tenancy::actAs($tenant->id);
-    $admin = User::factory()->create([
-        'tenant_id' => $tenant->id,
-        'role' => User::ROLE_ADMIN,
-    ]);
-    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
-    // Vaste, unieke naam: een willekeurige naam (O'Brien, "Hand") maakt
-    // assertSee/assertDontSee onbetrouwbaar.
-    $worker = Worker::factory()->create([
-        'tenant_id' => $tenant->id,
-        'internal_team_id' => $team->id,
-        'is_active' => true,
-        'first_name' => 'Roosje',
-        'last_name' => 'Zwartwerkpunt',
-    ]);
-
-    return [$tenant, $admin, $team, $worker];
-}
-
-function scheduleWeekStart(): string
-{
-    return Carbon::parse('2026-09-14')->startOfWeek(Carbon::MONDAY)->toDateString();
-}
-
-function scheduleCells(array $workers, string $weekStart, array $values = []): array
-{
-    $monday = Carbon::parse($weekStart)->startOfWeek(Carbon::MONDAY);
-    $cells = [];
-    foreach ($workers as $worker) {
-        for ($i = 0; $i < 7; $i++) {
-            $date = $monday->copy()->addDays($i)->toDateString();
-            $cells[] = [
-                'worker_id' => $worker->id,
-                'date' => $date,
-                'raw' => $values[$worker->id.':'.$date] ?? '',
-            ];
-        }
-    }
-
-    return $cells;
-}
-
 function scheduleWeekdayCells(array $workers, string $weekStart, array $values = []): array
 {
     return array_values(array_filter(

@@ -185,6 +185,89 @@ function screenTextWithoutHelp(string $html): string
     return (string) $dom->textContent;
 }
 
+/* Uit TimeScheduleTest.php (ook gebruikt in TimeGlideWindowTest en TimeGlidePlannedMinutesTest). */
+function scheduleTenant(): array
+{
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->create([
+        'tenant_id' => $tenant->id,
+        'role' => User::ROLE_ADMIN,
+    ]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    // Vaste, unieke naam: een willekeurige naam (O'Brien, "Hand") maakt
+    // assertSee/assertDontSee onbetrouwbaar.
+    $worker = Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $team->id,
+        'is_active' => true,
+        'first_name' => 'Roosje',
+        'last_name' => 'Zwartwerkpunt',
+    ]);
+
+    return [$tenant, $admin, $team, $worker];
+}
+
+/* Uit TimeAbsenceRequestTest.php (ook gebruikt in TimeGlidePlannedMinutesTest). */
+function absenceTenant(): array
+{
+    \Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2026-09-22 10:00:00'));
+
+    $tenant = Tenant::factory()->create(['has_time_module' => true]);
+    Tenancy::actAs($tenant->id);
+    $admin = User::factory()->admin()->create(['tenant_id' => $tenant->id]);
+    $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
+    $clockPoint = ClockPoint::factory()->create([
+        'tenant_id' => $tenant->id,
+        'name' => 'Poort Noord',
+        'qr_token' => 'absence-clock-'.$tenant->id,
+    ]);
+    $worker = Worker::factory()->create([
+        'tenant_id' => $tenant->id,
+        'internal_team_id' => $team->id,
+        'first_name' => 'Jan',
+        'last_name' => 'Janssen',
+        'field_icon_slug' => 'heart',
+        'is_active' => true,
+    ]);
+    $leaveType = \App\Models\ShiftType::factory()->create([
+        'tenant_id' => $tenant->id,
+        'code' => 'VL',
+        'label' => 'Verlof',
+        'kind' => \App\Enums\ShiftTypeKind::Leave,
+        'start_time' => null,
+        'end_time' => null,
+        'break_minutes' => 0,
+        'is_active' => true,
+    ]);
+
+    return [$tenant, $admin, $clockPoint, $worker, $leaveType];
+}
+
+/* Uit TimeScheduleTest.php (ook gebruikt in TimeGlideWindowTest). */
+function scheduleWeekStart(): string
+{
+    return \Carbon\Carbon::parse('2026-09-14')->startOfWeek(\Carbon\Carbon::MONDAY)->toDateString();
+}
+
+function scheduleCells(array $workers, string $weekStart, array $values = []): array
+{
+    $monday = \Carbon\Carbon::parse($weekStart)->startOfWeek(\Carbon\Carbon::MONDAY);
+    $cells = [];
+    foreach ($workers as $worker) {
+        for ($i = 0; $i < 7; $i++) {
+            $date = $monday->copy()->addDays($i)->toDateString();
+            $cells[] = [
+                'worker_id' => $worker->id,
+                'date' => $date,
+                'raw' => $values[$worker->id.':'.$date] ?? '',
+            ];
+        }
+    }
+
+    return $cells;
+}
+
 /* Uit TeamHubTest.php (ook gebruikt in andere testbestanden). */
 /**
  * @return array{0: Tenant, 1: User}
