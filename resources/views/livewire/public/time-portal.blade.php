@@ -1,4 +1,10 @@
 <div class="wp-stack" @if ($canAct ?? false) wire:poll.visible.30s @endif>
+    @if ($canonicalPortalUrl ?? null)
+        {{-- Scherm-QR verloopt na ~1 min: herladen of terugkeren opent de vaste link (geen nieuwe scan). --}}
+        @push('head')
+            <script>history.replaceState(history.state, '', @js($canonicalPortalUrl));</script>
+        @endpush
+    @endif
     @if ($offerHomescreenShortcut ?? false)
         @push('head')
             <link rel="manifest" href="{{ $homescreenManifestUrl }}">

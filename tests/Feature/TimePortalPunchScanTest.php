@@ -521,3 +521,52 @@ it('laat checkmate inklokken zonder scan', function () {
 
     expect(WorkShift::query()->where('worker_id', $worker->id)->open()->exists())->toBeTrue();
 });
+
+it('vervangt het adres van een scherm-QR door de vaste link, zodat herladen geen verlopen QR opent', function () {
+    [, $clockPoint] = punchScanTenant();
+    $clockPoint->forceFill([
+        'qr_token' => str_repeat('h', 40),
+        'display_id' => str_repeat('b', 24),
+        'display_secret' => 'canonical-display-secret',
+    ])->save();
+    $clockPoint->refresh();
+    $phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+    $home = route('public.time-portal.cp', $clockPoint->qr_token);
+
+    $displayToken = ClockDisplayQr::tokenFor($clockPoint, ClockDisplayQr::currentWindow());
+    $this->withHeader('User-Agent', $phone)
+        ->get(route('public.time-portal', $displayToken))
+        ->assertOk()
+        ->assertSee('history.replaceState(history.state, \'\', '.\Illuminate\Support\Js::from($home).')', false);
+
+    // De vaste sticker zelf en de aanmeldlink hoeven niets te vervangen.
+    $this->withHeader('User-Agent', $phone)
+        ->get(route('public.time-portal', $clockPoint->qr_token))
+        ->assertOk()
+        ->assertDontSee('history.replaceState', false);
+    $this->withHeader('User-Agent', $phone)
+        ->get($home)
+        ->assertOk()
+        ->assertDontSee('history.replaceState', false);
+});
+
+it('logt dezelfde verlopen scherm-QR binnen een minuut maar één keer', function () {
+    [, $clockPoint] = punchScanTenant();
+    $clockPoint->forceFill([
+        'qr_token' => str_repeat('h', 40),
+        'display_id' => str_repeat('c', 24),
+        'display_secret' => 'expired-display-secret',
+    ])->save();
+    $clockPoint->refresh();
+    $phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+    $expired = ClockDisplayQr::tokenFor($clockPoint, ClockDisplayQr::currentWindow() - 100);
+    $count = fn () => \App\Models\AuditLog::query()->withoutGlobalScopes()->where('action', 'clock_point.qr_blocked')->count();
+
+    $this->withHeader('User-Agent', $phone)->get(route('public.time-portal', $expired))->assertNotFound();
+    $this->withHeader('User-Agent', $phone)->get(route('public.time-portal', $expired))->assertNotFound();
+    expect($count())->toBe(1);
+
+    $this->travel(2)->minutes();
+    $this->withHeader('User-Agent', $phone)->get(route('public.time-portal', $expired))->assertNotFound();
+    expect($count())->toBe(2);
+});

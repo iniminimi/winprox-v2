@@ -6,6 +6,7 @@ use App\Models\ClockPoint;
 use App\Models\ClockPointQrToken;
 use App\Support\Audit\AuditRecorder;
 use App\Support\Portal\WorkerDeviceSession;
+use Illuminate\Support\Facades\Cache;
 
 class LogBlockedClockPointQrAttemptAction
 {
@@ -13,6 +14,11 @@ class LogBlockedClockPointQrAttemptAction
 
     public function handle(ClockPoint $clockPoint, string $token, ?ClockPointQrToken $historyToken = null): void
     {
+        // Dezelfde verlopen QR binnen een minuut (dubbele aanvraag, snel herladen) één keer loggen.
+        if (! Cache::add('clock_point_qr_blocked:'.$clockPoint->id.':'.hash('sha256', $token), true, 60)) {
+            return;
+        }
+
         $deviceWorker = WorkerDeviceSession::workerFromDeviceCookie();
 
         $this->audit->record(

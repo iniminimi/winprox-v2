@@ -133,6 +133,14 @@ final class DescribeTenantAuditLog
             }
         }
 
+        // Een gescande QR komt altijd van een gsm, nooit van het systeem.
+        if ($log->action === 'clock_point.qr_blocked') {
+            $workerKey = $this->workerKeyFor($log);
+            $name = $workerKey !== null ? ($subjects[$workerKey] ?? null) : null;
+
+            return is_string($name) && $name !== '' ? $name : __('audit.actor_unknown_phone');
+        }
+
         return __('audit.actor_system');
     }
 
@@ -218,9 +226,18 @@ final class DescribeTenantAuditLog
 
         $parts = [];
 
+        if ($log->action === 'clock_point.qr_blocked') {
+            $parts[] = ($payload['history_token_id'] ?? null) !== null
+                ? __('audit.details.qr_blocked_sticker')
+                : __('audit.details.qr_blocked_display');
+        }
+
+        // Een nummer alleen als de naam nog niet in de zin staat (een toestel toont de uitvoerder).
         if ($subjectKey !== null) {
             [$class, $id] = explode(':', $subjectKey);
-            $parts[] = Str::ucfirst($this->typeLabel($class)).' #'.$id;
+            if (! isset($subjects[$subjectKey]) || $class === WorkerDevice::class) {
+                $parts[] = Str::ucfirst($this->typeLabel($class)).' #'.$id;
+            }
         }
 
         foreach (['reason', 'description', 'name', 'target_name', 'email'] as $field) {

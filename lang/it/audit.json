@@ -12,7 +12,7 @@
         "category.deleted": "Categoria eliminata",
         "category.updated": "Categoria aggiornata",
         "category_teams_synced": "Team collegati alla categoria",
-        "clock_point.qr_blocked": "QR Clock Point bloccato",
+        "clock_point.qr_blocked": "Codice QR scaduto scansionato",
         "clock_point.qr_renewed": "QR Clock Point rinnovato",
         "clock_point.updated": "Clock Point aggiornato",
         "contact.email_unsubscribe_purged_bogus": "Disiscrizioni non valide eliminate",
@@ -399,7 +399,9 @@
         "week_copy": "Dalla settimana del :from alla settimana del :to",
         "shifts": "{1} :count turno|[0,*] :count turni",
         "workers": "{1} :count esecutore|[0,*] :count esecutori",
-        "photo_taken": "foto del :when"
+        "photo_taken": "foto del :when",
+        "qr_blocked_display": "Il QR dello schermo era scaduto (vecchia foto, screenshot o pagina ricaricata) — rifiutato",
+        "qr_blocked_sticker": "Vecchio adesivo di prima del rinnovo del QR — rifiutato"
     },
     "sentences": {
         "work_shift_force_closed": ":actor ha chiuso forzatamente il turno di :subject",
@@ -429,7 +431,7 @@
         "worker_passkey_registered": ":subject ha attivato l'accesso biometrico",
         "worker_passkeys_revoked": ":actor ha revocato l'accesso biometrico di :subject",
         "worker_icon_reset": ":actor ha impostato una nuova icona di accesso per :subject",
-        "clock_point_qr_blocked": ":actor ha bloccato il codice QR di :subject",
+        "clock_point_qr_blocked": ":actor ha scansionato un codice QR scaduto di :subject",
         "customer_created": ":actor ha aggiunto il cliente :subject",
         "customer_updated": ":actor ha modificato il cliente :subject",
         "customer_deleted": ":actor ha eliminato il cliente :subject",
@@ -460,5 +462,6 @@
         "camera_photo_viewed": ":actor ha visto una foto della fotocamera",
         "camera_photos_searched": ":actor ha cercato foto della fotocamera"
     },
-    "subject_ref": ":type #:id"
+    "subject_ref": ":type #:id",
+    "actor_unknown_phone": "Un telefono sconosciuto"
 }

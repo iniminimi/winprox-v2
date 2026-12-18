@@ -12,7 +12,7 @@
         "category.deleted": "Category deleted",
         "category.updated": "Category updated",
         "category_teams_synced": "Category teams synced",
-        "clock_point.qr_blocked": "Clock Point QR blocked",
+        "clock_point.qr_blocked": "Expired QR code scanned",
         "clock_point.qr_renewed": "Clock Point QR renewed",
         "clock_point.updated": "Clock Point updated",
         "contact.email_unsubscribe_purged_bogus": "Bogus unsubscribes purged",
@@ -399,7 +399,9 @@
         "week_copy": "From week of :from to week of :to",
         "shifts": "{1} :count shift|[0,*] :count shifts",
         "workers": "{1} :count worker|[0,*] :count workers",
-        "photo_taken": "photo from :when"
+        "photo_taken": "photo from :when",
+        "qr_blocked_display": "Clock screen QR had expired (old photo, screenshot or reloaded page) — refused",
+        "qr_blocked_sticker": "Old sticker from before a QR renewal — refused"
     },
     "sentences": {
         "work_shift_force_closed": ":actor force-closed the shift of :subject",
@@ -429,7 +431,7 @@
         "worker_passkey_registered": ":subject enabled biometric sign-in",
         "worker_passkeys_revoked": ":actor revoked the biometric sign-in of :subject",
         "worker_icon_reset": ":actor set a new sign-in icon for :subject",
-        "clock_point_qr_blocked": ":actor blocked the QR code of :subject",
+        "clock_point_qr_blocked": ":actor scanned an expired QR code of :subject",
         "customer_created": ":actor added customer :subject",
         "customer_updated": ":actor updated customer :subject",
         "customer_deleted": ":actor deleted customer :subject",
@@ -460,5 +462,6 @@
         "camera_photo_viewed": ":actor viewed a camera photo",
         "camera_photos_searched": ":actor searched camera photos"
     },
-    "subject_ref": ":type #:id"
+    "subject_ref": ":type #:id",
+    "actor_unknown_phone": "An unknown phone"
 }

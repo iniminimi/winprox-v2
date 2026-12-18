@@ -12,7 +12,7 @@
         "category.deleted": "Categoría eliminada",
         "category.updated": "Categoría actualizada",
         "category_teams_synced": "Equipos vinculados a la categoría",
-        "clock_point.qr_blocked": "QR de Clock Point bloqueado",
+        "clock_point.qr_blocked": "Código QR caducado escaneado",
         "clock_point.qr_renewed": "QR de Clock Point renovado",
         "clock_point.updated": "Clock Point actualizado",
         "contact.email_unsubscribe_purged_bogus": "Bajas inválidas purgadas",
@@ -399,7 +399,9 @@
         "week_copy": "De la semana del :from a la semana del :to",
         "shifts": "{1} :count turno|[0,*] :count turnos",
         "workers": "{1} :count ejecutor|[0,*] :count ejecutores",
-        "photo_taken": "foto del :when"
+        "photo_taken": "foto del :when",
+        "qr_blocked_display": "El QR de la pantalla de fichaje había caducado (foto antigua, captura o página recargada) — rechazado",
+        "qr_blocked_sticker": "Pegatina antigua de antes de renovar el QR — rechazado"
     },
     "sentences": {
         "work_shift_force_closed": ":actor cerró forzosamente el turno de :subject",
@@ -429,7 +431,7 @@
         "worker_passkey_registered": ":subject activó el inicio de sesión biométrico",
         "worker_passkeys_revoked": ":actor revocó el inicio de sesión biométrico de :subject",
         "worker_icon_reset": ":actor estableció un nuevo icono de inicio para :subject",
-        "clock_point_qr_blocked": ":actor bloqueó el código QR de :subject",
+        "clock_point_qr_blocked": ":actor escaneó un código QR caducado de :subject",
         "customer_created": ":actor añadió al cliente :subject",
         "customer_updated": ":actor modificó al cliente :subject",
         "customer_deleted": ":actor eliminó al cliente :subject",
@@ -460,5 +462,6 @@
         "camera_photo_viewed": ":actor vio una foto de cámara",
         "camera_photos_searched": ":actor buscó fotos de cámara"
     },
-    "subject_ref": ":type #:id"
+    "subject_ref": ":type #:id",
+    "actor_unknown_phone": "Un móvil desconocido"
 }

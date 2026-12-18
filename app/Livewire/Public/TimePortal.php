@@ -323,6 +323,12 @@ class TimePortal extends Component
     /** @var list<array{id: int, name: string}> */
     public array $customerNameMatches = [];
 
+    /**
+     * Vaste portaallink die het adres van een roterende scherm-QR in de browser
+     * vervangt: herladen of terugkeren opent dan niet de verlopen QR.
+     */
+    protected ?string $canonicalPortalUrl = null;
+
     public function mount(string $token): void
     {
         $resolution = app(ResolveClockPointPortalTokenAction::class)->handle($token);
@@ -391,6 +397,14 @@ class TimePortal extends Component
 
         if ($this->inactiveReasonKey === null && $this->entryGrantsPunchScan()) {
             ClockPointScanGrant::grant($this->clockPointId);
+        }
+
+        $homeToken = (string) $clockPoint->qr_token;
+        if ($resolution->status === ClockPointPortalTokenResolution::STATUS_CURRENT
+            && request()->routeIs('public.time-portal')
+            && $homeToken !== ''
+            && $homeToken !== $token) {
+            $this->canonicalPortalUrl = route('public.time-portal.cp', ['token' => $homeToken]);
         }
     }
 
@@ -2709,6 +2723,7 @@ class TimePortal extends Component
                 ? route('public.time-portal.tenant.manifest', $this->tenantId)
                 : null,
             'isTimePortal' => true,
+            'canonicalPortalUrl' => $this->canonicalPortalUrl,
             'isTeamPortal' => false,
             ...($canAct ? $this->portalMessagesView() : ['messagesAvailable' => false, 'messagesUnreadCount' => 0]),
         ]);

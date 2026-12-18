@@ -12,7 +12,7 @@
         "category.deleted": "Kategorie gelöscht",
         "category.updated": "Kategorie aktualisiert",
         "category_teams_synced": "Teams mit Kategorie synchronisiert",
-        "clock_point.qr_blocked": "Clock-Point-QR blockiert",
+        "clock_point.qr_blocked": "Abgelaufener QR-Code gescannt",
         "clock_point.qr_renewed": "Clock-Point-QR erneuert",
         "clock_point.updated": "Clock Point aktualisiert",
         "contact.email_unsubscribe_purged_bogus": "Ungültige Abmeldungen bereinigt",
@@ -399,7 +399,9 @@
         "week_copy": "Von der Woche vom :from zur Woche vom :to",
         "shifts": "{1} :count Schicht|[0,*] :count Schichten",
         "workers": "{1} :count ausführende Person|[0,*] :count ausführende Personen",
-        "photo_taken": "Foto vom :when"
+        "photo_taken": "Foto vom :when",
+        "qr_blocked_display": "QR des Uhrbildschirms war abgelaufen (altes Foto, Screenshot oder neu geladene Seite) — abgelehnt",
+        "qr_blocked_sticker": "Alter Aufkleber von vor einer QR-Erneuerung — abgelehnt"
     },
     "sentences": {
         "work_shift_force_closed": ":actor hat den Dienst von :subject zwangsgeschlossen",
@@ -429,7 +431,7 @@
         "worker_passkey_registered": ":subject hat die biometrische Anmeldung aktiviert",
         "worker_passkeys_revoked": ":actor hat die biometrische Anmeldung von :subject widerrufen",
         "worker_icon_reset": ":actor hat ein neues Anmeldesymbol für :subject festgelegt",
-        "clock_point_qr_blocked": ":actor hat den QR-Code von :subject gesperrt",
+        "clock_point_qr_blocked": ":actor hat einen abgelaufenen QR-Code von :subject gescannt",
         "customer_created": ":actor hat Kunde :subject hinzugefügt",
         "customer_updated": ":actor hat Kunde :subject geändert",
         "customer_deleted": ":actor hat Kunde :subject gelöscht",
@@ -460,5 +462,6 @@
         "camera_photo_viewed": ":actor hat ein Kamerafoto angesehen",
         "camera_photos_searched": ":actor hat Kamerafotos gesucht"
     },
-    "subject_ref": ":type #:id"
+    "subject_ref": ":type #:id",
+    "actor_unknown_phone": "Ein unbekanntes Handy"
 }

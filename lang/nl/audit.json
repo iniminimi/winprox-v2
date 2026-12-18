@@ -12,7 +12,7 @@
         "category.deleted": "Categorie verwijderd",
         "category.updated": "Categorie bijgewerkt",
         "category_teams_synced": "Teams gekoppeld aan categorie",
-        "clock_point.qr_blocked": "Clock Point QR geblokkeerd",
+        "clock_point.qr_blocked": "Verlopen QR-code gescand",
         "clock_point.qr_renewed": "Clock Point QR vernieuwd",
         "clock_point.updated": "Clock Point bijgewerkt",
         "contact.email_unsubscribe_purged_bogus": "Ongeldige uitschrijvingen opgeschoond",
@@ -399,7 +399,9 @@
         "week_copy": "Van week van :from naar week van :to",
         "shifts": "{1} :count dienst|[0,*] :count diensten",
         "workers": "{1} :count uitvoerder|[0,*] :count uitvoerders",
-        "photo_taken": "foto van :when"
+        "photo_taken": "foto van :when",
+        "qr_blocked_display": "Klokscherm-QR was verlopen (oude foto, screenshot of herladen pagina) — geweigerd",
+        "qr_blocked_sticker": "Oude sticker van vóór een QR-vernieuwing — geweigerd"
     },
     "sentences": {
         "work_shift_force_closed": ":actor sloot de dienst van :subject geforceerd af",
@@ -429,7 +431,7 @@
         "worker_passkey_registered": ":subject schakelde aanmelden met biometrie in",
         "worker_passkeys_revoked": ":actor trok de biometrische aanmelding van :subject in",
         "worker_icon_reset": ":actor stelde een nieuw aanmeldpictogram in voor :subject",
-        "clock_point_qr_blocked": ":actor blokkeerde de QR-code van :subject",
+        "clock_point_qr_blocked": ":actor scande een verlopen QR-code van :subject",
         "customer_created": ":actor voegde klant :subject toe",
         "customer_updated": ":actor wijzigde klant :subject",
         "customer_deleted": ":actor verwijderde klant :subject",
@@ -460,5 +462,6 @@
         "camera_photo_viewed": ":actor bekeek een camerafoto",
         "camera_photos_searched": ":actor zocht camerafoto's op"
     },
-    "subject_ref": ":type #:id"
+    "subject_ref": ":type #:id",
+    "actor_unknown_phone": "Een onbekende gsm"
 }

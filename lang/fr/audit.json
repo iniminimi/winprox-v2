@@ -12,7 +12,7 @@
         "category.deleted": "Catégorie supprimée",
         "category.updated": "Catégorie mise à jour",
         "category_teams_synced": "Équipes liées à la catégorie",
-        "clock_point.qr_blocked": "QR Clock Point bloqué",
+        "clock_point.qr_blocked": "QR code expiré scanné",
         "clock_point.qr_renewed": "QR Clock Point renouvelé",
         "clock_point.updated": "Clock Point mis à jour",
         "contact.email_unsubscribe_purged_bogus": "Désabonnements invalides purgés",
@@ -399,7 +399,9 @@
         "week_copy": "De la semaine du :from à la semaine du :to",
         "shifts": "{1} :count service|[0,*] :count services",
         "workers": "{1} :count exécutant|[0,*] :count exécutants",
-        "photo_taken": "photo du :when"
+        "photo_taken": "photo du :when",
+        "qr_blocked_display": "Le QR de l'écran de pointage avait expiré (ancienne photo, capture ou page rechargée) — refusé",
+        "qr_blocked_sticker": "Ancien autocollant d'avant un renouvellement du QR — refusé"
     },
     "sentences": {
         "work_shift_force_closed": ":actor a clôturé de force le service de :subject",
@@ -429,7 +431,7 @@
         "worker_passkey_registered": ":subject a activé la connexion biométrique",
         "worker_passkeys_revoked": ":actor a révoqué la connexion biométrique de :subject",
         "worker_icon_reset": ":actor a défini une nouvelle icône de connexion pour :subject",
-        "clock_point_qr_blocked": ":actor a bloqué le code QR de :subject",
+        "clock_point_qr_blocked": ":actor a scanné un QR code expiré de :subject",
         "customer_created": ":actor a ajouté le client :subject",
         "customer_updated": ":actor a modifié le client :subject",
         "customer_deleted": ":actor a supprimé le client :subject",
@@ -460,5 +462,6 @@
         "camera_photo_viewed": ":actor a consulté une photo de caméra",
         "camera_photos_searched": ":actor a recherché des photos de caméra"
     },
-    "subject_ref": ":type #:id"
+    "subject_ref": ":type #:id",
+    "actor_unknown_phone": "Un téléphone inconnu"
 }

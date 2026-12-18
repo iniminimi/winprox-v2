@@ -278,3 +278,30 @@ it('toont een bekeken camerafoto met de plek en het tijdstip, zonder itemnummer'
         ->assertDontSee('Item #', false)
         ->assertDontSee('Camerafoto #', false);
 });
+
+it('toont een verlopen QR-scan met de gsm en de reden, zonder systeem of los nummer', function () {
+    [$tenant, $admin] = readableAuditAdmin();
+    $point = \App\Models\ClockPoint::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Prikklok Groep 5']);
+    $worker = Worker::factory()->create(['tenant_id' => $tenant->id, 'first_name' => 'Tania', 'last_name' => 'Antheunis']);
+    $row = fn (?int $workerId, ?int $historyId) => AuditLog::create([
+        'user_id' => null,
+        'tenant_id' => $tenant->id,
+        'action' => 'clock_point.qr_blocked',
+        'model_type' => \App\Models\ClockPoint::class,
+        'model_id' => $point->id,
+        'payload' => ['clock_point_id' => $point->id, 'qr_token' => 'x', 'history_token_id' => $historyId, 'worker_id' => $workerId],
+        'created_at' => now(),
+    ]);
+    $row($worker->id, null);
+    $row(null, 5);
+
+    $this->actingAs($admin)
+        ->get(route('activity.index'))
+        ->assertOk()
+        ->assertSee('Tania Antheunis scande een verlopen QR-code van', false)
+        ->assertSee('Een onbekende gsm scande een verlopen QR-code van', false)
+        ->assertSee(__('audit.details.qr_blocked_display'), false)
+        ->assertSee(__('audit.details.qr_blocked_sticker'), false)
+        ->assertDontSee('Clock Point #', false)
+        ->assertDontSee(__('audit.actor_system'), false);
+});
