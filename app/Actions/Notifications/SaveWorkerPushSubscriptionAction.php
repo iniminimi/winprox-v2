@@ -59,8 +59,9 @@ class SaveWorkerPushSubscriptionAction
                 ])->save();
             });
 
-        // Het portaal meldt het abonnement bij elk bezoek opnieuw; alleen een nieuw endpoint is het loggen waard.
-        $endpointChanged = $device->push_endpoint_hash !== $hash;
+        // Alleen loggen als dit toestel voor het eerst (of na verval) pushmeldingen krijgt;
+        // een vernieuwd endpoint van dezelfde gsm is geen gebeurtenis voor het activiteitenlog.
+        $firstSubscription = $device->push_endpoint_hash === null;
 
         $device->forceFill([
             'push_endpoint' => $endpoint,
@@ -70,7 +71,7 @@ class SaveWorkerPushSubscriptionAction
             'push_locale' => $locale,
         ])->save();
 
-        if (! $endpointChanged) {
+        if (! $firstSubscription) {
             return true;
         }
 

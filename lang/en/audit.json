@@ -386,7 +386,9 @@
         "category": "category",
         "webhook_endpoint": "webhook",
         "default": "item",
-        "worker_device": "device"
+        "worker_device": "device",
+        "camera": "camera",
+        "camera_photo": "camera photo"
     },
     "subject_missing": "Deleted :type (#:id)",
     "subject_missing_plain": "deleted worker",
@@ -396,7 +398,8 @@
         "week": "Week of :date",
         "week_copy": "From week of :from to week of :to",
         "shifts": "{1} :count shift|[0,*] :count shifts",
-        "workers": "{1} :count worker|[0,*] :count workers"
+        "workers": "{1} :count worker|[0,*] :count workers",
+        "photo_taken": "photo from :when"
     },
     "sentences": {
         "work_shift_force_closed": ":actor force-closed the shift of :subject",
@@ -453,7 +456,9 @@
         "worker_push_expired": "Push notifications for :subject expired (phone no longer reachable)",
         "time_schedule_saved": ":actor saved the roster",
         "time_schedule_published": ":actor published the roster",
-        "time_schedule_copied": ":actor copied the roster to another week"
+        "time_schedule_copied": ":actor copied the roster to another week",
+        "camera_photo_viewed": ":actor viewed a camera photo",
+        "camera_photos_searched": ":actor searched camera photos"
     },
     "subject_ref": ":type #:id"
 }

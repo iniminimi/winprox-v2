@@ -155,7 +155,21 @@ function stillCurrent(attempt) {
     return attempt === subscribeAttempt && !readDeclined();
 }
 
+async function endpointHash(endpoint) {
+    if (!window.crypto?.subtle || typeof TextEncoder === 'undefined') {
+        return '';
+    }
+    const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint));
+
+    return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 async function storeSubscription(root, subscription) {
+    // Heeft de server dit abonnement al voor dit toestel, dan niets opnieuw versturen.
+    const hash = await endpointHash(subscription.endpoint);
+    if (hash !== '' && hash === (root.dataset.endpointHash || '')) {
+        return;
+    }
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
     const response = await fetch(root.dataset.url, {
         method: 'POST',
@@ -175,6 +189,9 @@ async function storeSubscription(root, subscription) {
     });
     if (!response.ok) {
         throw new Error('push');
+    }
+    if (hash !== '') {
+        root.dataset.endpointHash = hash;
     }
 }
 

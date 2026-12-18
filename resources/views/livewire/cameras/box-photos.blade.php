@@ -45,7 +45,7 @@
                             @foreach ($dayPhotos as $photo)
                                 <x-wp-tooltip class="wp-tooltip--block" :text="($photo->takenAt() ?? $photo->created_at)?->timezone(config('app.timezone'))->format('d/m/Y H:i:s')">
                                     <button type="button" class="wp-photo-thumb" wire:click="openPhoto({{ $photo->id }})" wire:key="box-photo-{{ $photo->id }}">
-                                        <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy" class="wp-camera-box-thumb">
+                                        <img src="{{ route('cameras.photos.thumb', $photo) }}" alt="" loading="lazy" class="wp-camera-box-thumb">
                                     </button>
                                 </x-wp-tooltip>
                             @endforeach

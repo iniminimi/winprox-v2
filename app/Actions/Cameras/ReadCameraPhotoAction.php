@@ -12,7 +12,8 @@ use InvalidArgumentException;
 
 /**
  * Een camerafoto bekijken. Een versleutelde foto wordt alleen in het geheugen
- * geopend, nooit leesbaar op schijf gezet. Elke bekeken foto komt in de audit.
+ * geopend, nooit leesbaar op schijf gezet. Een groot geopende foto komt in de
+ * audit; een tegel in de galerij niet (de opzoeking zelf staat al in de audit).
  */
 final class ReadCameraPhotoAction
 {
@@ -21,7 +22,7 @@ final class ReadCameraPhotoAction
         private LoadCameraPhotoKeyAction $loadKey,
     ) {}
 
-    public function handle(CameraPhoto $photo, int $tenantId, ?int $actorUserId): string
+    public function handle(CameraPhoto $photo, int $tenantId, ?int $actorUserId, bool $recordView = true): string
     {
         $disk = Storage::disk(CameraPhoto::DISK);
         if ((int) $photo->tenant_id !== $tenantId || ! $disk->exists((string) $photo->path)) {
@@ -32,6 +33,10 @@ final class ReadCameraPhotoAction
         if ($photo->encrypted) {
             $bytes = CameraPhotoCipher::open($bytes, $this->loadKey->handle()['private'])
                 ?? throw new InvalidArgumentException('photo_unreadable');
+        }
+
+        if (! $recordView) {
+            return $bytes;
         }
 
         $this->audit->record(

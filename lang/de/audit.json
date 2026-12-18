@@ -386,7 +386,9 @@
         "category": "Kategorie",
         "webhook_endpoint": "Webhook",
         "default": "Eintrag",
-        "worker_device": "Gerät"
+        "worker_device": "Gerät",
+        "camera": "Kamera",
+        "camera_photo": "Kamerafoto"
     },
     "subject_missing": "Gelöschte:r :type (#:id)",
     "subject_missing_plain": "gelöschter Ausführer",
@@ -396,7 +398,8 @@
         "week": "Woche vom :date",
         "week_copy": "Von der Woche vom :from zur Woche vom :to",
         "shifts": "{1} :count Schicht|[0,*] :count Schichten",
-        "workers": "{1} :count ausführende Person|[0,*] :count ausführende Personen"
+        "workers": "{1} :count ausführende Person|[0,*] :count ausführende Personen",
+        "photo_taken": "Foto vom :when"
     },
     "sentences": {
         "work_shift_force_closed": ":actor hat den Dienst von :subject zwangsgeschlossen",
@@ -453,7 +456,9 @@
         "worker_push_expired": "Push-Benachrichtigungen von :subject sind abgelaufen (Smartphone nicht mehr erreichbar)",
         "time_schedule_saved": ":actor hat den Dienstplan gespeichert",
         "time_schedule_published": ":actor hat den Dienstplan veröffentlicht",
-        "time_schedule_copied": ":actor hat den Dienstplan in eine andere Woche kopiert"
+        "time_schedule_copied": ":actor hat den Dienstplan in eine andere Woche kopiert",
+        "camera_photo_viewed": ":actor hat ein Kamerafoto angesehen",
+        "camera_photos_searched": ":actor hat Kamerafotos gesucht"
     },
     "subject_ref": ":type #:id"
 }

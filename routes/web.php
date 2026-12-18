@@ -582,6 +582,7 @@ Route::middleware(['auth', 'backoffice.desktop'])->group(function () {
             Route::get('/units/{unit}/screen/readings/print', SenseReadingPrintController::class)->name('screens.sense.print');
             Route::get('/units/{unit}/camera', CameraShow::class)->name('cameras.show');
             Route::get('/cameras/photos/{photo}', CameraPhotoFileController::class)->name('cameras.photos.show');
+            Route::get('/cameras/photos/{photo}/thumb', [CameraPhotoFileController::class, 'thumb'])->name('cameras.photos.thumb');
         Route::get('/units/{unit}/qr', UnitQrController::class)->name('units.qr');
         Route::get('/units/{unit}/qr-pack', UnitQrPackDownloadController::class)->name('units.qr-pack');
         Route::get('/briefing/print', BriefingPrintController::class)->name('briefing.print');

@@ -386,7 +386,9 @@
         "category": "categoria",
         "webhook_endpoint": "webhook",
         "default": "elemento",
-        "worker_device": "dispositivo"
+        "worker_device": "dispositivo",
+        "camera": "fotocamera",
+        "camera_photo": "foto della fotocamera"
     },
     "subject_missing": ":type eliminato/a (#:id)",
     "subject_missing_plain": "esecutore eliminato",
@@ -396,7 +398,8 @@
         "week": "Settimana del :date",
         "week_copy": "Dalla settimana del :from alla settimana del :to",
         "shifts": "{1} :count turno|[0,*] :count turni",
-        "workers": "{1} :count esecutore|[0,*] :count esecutori"
+        "workers": "{1} :count esecutore|[0,*] :count esecutori",
+        "photo_taken": "foto del :when"
     },
     "sentences": {
         "work_shift_force_closed": ":actor ha chiuso forzatamente il turno di :subject",
@@ -453,7 +456,9 @@
         "worker_push_expired": "Le notifiche push di :subject sono scadute (smartphone non raggiungibile)",
         "time_schedule_saved": ":actor ha salvato i turni",
         "time_schedule_published": ":actor ha pubblicato i turni",
-        "time_schedule_copied": ":actor ha copiato i turni in un'altra settimana"
+        "time_schedule_copied": ":actor ha copiato i turni in un'altra settimana",
+        "camera_photo_viewed": ":actor ha visto una foto della fotocamera",
+        "camera_photos_searched": ":actor ha cercato foto della fotocamera"
     },
     "subject_ref": ":type #:id"
 }

@@ -386,7 +386,9 @@
         "category": "catégorie",
         "webhook_endpoint": "webhook",
         "default": "élément",
-        "worker_device": "appareil"
+        "worker_device": "appareil",
+        "camera": "caméra",
+        "camera_photo": "photo de caméra"
     },
     "subject_missing": ":type supprimé(e) (#:id)",
     "subject_missing_plain": "exécutant supprimé",
@@ -396,7 +398,8 @@
         "week": "Semaine du :date",
         "week_copy": "De la semaine du :from à la semaine du :to",
         "shifts": "{1} :count service|[0,*] :count services",
-        "workers": "{1} :count exécutant|[0,*] :count exécutants"
+        "workers": "{1} :count exécutant|[0,*] :count exécutants",
+        "photo_taken": "photo du :when"
     },
     "sentences": {
         "work_shift_force_closed": ":actor a clôturé de force le service de :subject",
@@ -453,7 +456,9 @@
         "worker_push_expired": "Les notifications push de :subject ont expiré (smartphone injoignable)",
         "time_schedule_saved": ":actor a enregistré l'horaire",
         "time_schedule_published": ":actor a publié l'horaire",
-        "time_schedule_copied": ":actor a copié l'horaire vers une autre semaine"
+        "time_schedule_copied": ":actor a copié l'horaire vers une autre semaine",
+        "camera_photo_viewed": ":actor a consulté une photo de caméra",
+        "camera_photos_searched": ":actor a recherché des photos de caméra"
     },
     "subject_ref": ":type #:id"
 }

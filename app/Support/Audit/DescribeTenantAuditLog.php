@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Support\Audit;
 
 use App\Models\AuditLog;
+use App\Models\Camera;
+use App\Models\CameraPhoto;
 use App\Models\ClockPoint;
 use App\Models\Customer;
 use App\Models\InternalTeam;
@@ -40,6 +42,7 @@ final class DescribeTenantAuditLog
         'unit_id' => Unit::class,
         'clock_point_id' => ClockPoint::class,
         'internal_team_id' => InternalTeam::class,
+        'camera_id' => Camera::class,
         'user_id' => User::class,
         'tenant_id' => Tenant::class,
     ];
@@ -208,6 +211,11 @@ final class DescribeTenantAuditLog
             return $this->scheduleContext($log->action, $payload, $subjects);
         }
 
+        // Camerafoto's: de plek (en het tijdstip van de foto), nooit een kaal itemnummer.
+        if (in_array($log->action, ['camera.photo_viewed', 'camera.photos_searched'], true)) {
+            return $subjects[(string) $subjectKey] ?? $this->cameraPlace($payload, $subjects);
+        }
+
         $parts = [];
 
         if ($subjectKey !== null) {
@@ -308,6 +316,10 @@ final class DescribeTenantAuditLog
         return match ($class) {
             Worker::class => Worker::query()->whereIn('id', $ids)->get()
                 ->mapWithKeys(fn (Worker $m) => [$class.':'.$m->id => $m->displayName()])->all(),
+            Camera::class => Camera::query()->with(['clockPoint', 'unit'])->whereIn('id', $ids)->get()
+                ->mapWithKeys(fn (Camera $m) => [$class.':'.$m->id => $this->cameraLabel($m)])->all(),
+            CameraPhoto::class => CameraPhoto::query()->with(['camera.clockPoint', 'camera.unit'])->whereIn('id', $ids)->get()
+                ->mapWithKeys(fn (CameraPhoto $m) => [$class.':'.$m->id => $this->cameraPhotoLabel($m)])->all(),
             WorkerDevice::class => WorkerDevice::query()->with('worker')->whereIn('id', $ids)->get()
                 ->filter(fn (WorkerDevice $m) => $m->worker !== null)
                 ->mapWithKeys(fn (WorkerDevice $m) => [$class.':'.$m->id => $m->worker->displayName()])->all(),
@@ -341,9 +353,40 @@ final class DescribeTenantAuditLog
     private function isResolvable(string $class): bool
     {
         return in_array($class, [
-            Worker::class, WorkerDevice::class, WorkShift::class, PlannedShift::class, Customer::class,
+            Worker::class, WorkerDevice::class, Camera::class, CameraPhoto::class, WorkShift::class, PlannedShift::class, Customer::class,
             Location::class, Unit::class, InternalTeam::class, ClockPoint::class, User::class, Tenant::class,
         ], true);
+    }
+
+    private function cameraLabel(Camera $camera): string
+    {
+        $place = $camera->clockPoint?->name ?: $camera->unit?->localizedName();
+
+        return is_string($place) && $place !== '' ? $place : __('audit.subjects.camera');
+    }
+
+    private function cameraPhotoLabel(CameraPhoto $photo): string
+    {
+        $parts = [$photo->camera !== null ? $this->cameraLabel($photo->camera) : __('audit.subjects.camera')];
+        $taken = $photo->takenAt() ?? $photo->created_at;
+        if ($taken !== null) {
+            $parts[] = __('audit.details.photo_taken', [
+                'when' => $taken->copy()->timezone(config('app.timezone'))->locale(app()->getLocale())->isoFormat('ddd D MMM · HH:mm'),
+            ]);
+        }
+
+        return implode(' · ', $parts);
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     * @param  array<string, string>  $subjects
+     */
+    private function cameraPlace(array $payload, array $subjects): ?string
+    {
+        $id = $payload['camera_id'] ?? null;
+
+        return is_numeric($id) ? ($subjects[Camera::class.':'.(int) $id] ?? null) : null;
     }
 
     private function typeLabel(string $class): string

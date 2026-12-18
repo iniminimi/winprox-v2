@@ -97,9 +97,14 @@ it('bewaart de foto\'s van de camera in de doos versleuteld en laat alleen een b
     expect($this->actingAs($admin)->get(route('cameras.photos.show', $photo))->getContent())->toBe($jpeg);
     expect(AuditLog::query()->where('action', 'camera.photo_viewed')->count())->toBe(2);
 
+    // Een tegel in de galerij geeft dezelfde foto, maar geen auditregel per tegel.
+    expect($this->actingAs($admin)->get(route('cameras.photos.thumb', $photo))->assertOk()->getContent())->toBe($jpeg);
+    expect(AuditLog::query()->where('action', 'camera.photo_viewed')->count())->toBe(2);
+
     // Een medewerker ziet ze niet.
     $employee = User::factory()->create(['tenant_id' => $point->tenant_id, 'role' => User::ROLE_EMPLOYEE]);
     $this->actingAs($employee)->get(route('cameras.photos.show', $photo))->assertForbidden();
+    $this->actingAs($employee)->get(route('cameras.photos.thumb', $photo))->assertForbidden();
 
     // De beheerder zoekt ze op; dat komt in de audit.
     Tenancy::actAs($point->tenant_id);

@@ -187,6 +187,16 @@ it('geeft bij Opnieuw controleren altijd zichtbare feedback', function () {
         ->toContain('subscribeError || readDeclined()');
 });
 
+it('stuurt een push-abonnement dat de server al heeft niet opnieuw door', function () {
+    $script = file_get_contents(resource_path('js/portal-push.js'));
+    $view = file_get_contents(resource_path('views/livewire/public/time-portal.blade.php'));
+
+    expect($script)
+        ->toContain('async function endpointHash(endpoint)')
+        ->toContain("hash === (root.dataset.endpointHash || '')")
+        ->and($view)->toContain('data-endpoint-hash="{{ $pushEndpointHash');
+});
+
 it('vertaalt de nieuwe meldingshulp in elke portaaltaal', function (string $locale) {
     foreach (['blocked_android', 'blocked_android_chrome', 'blocked_still', 'subscribe_failed'] as $key) {
         $value = __('time.portal.push.'.$key, [], $locale);

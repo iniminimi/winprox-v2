@@ -166,7 +166,7 @@ it('noemt een onbekend type nooit verwijderd en toont altijd wie het deed', func
         ->assertDontSee('Verwijderde', false);
 });
 
-it('logt een herhaald push-abonnement met hetzelfde endpoint niet opnieuw', function () {
+it('logt pushmeldingen alleen als het toestel ze voor het eerst krijgt', function () {
     $tenant = Tenant::factory()->create(['has_time_module' => true]);
     Tenancy::actAs($tenant->id);
     $team = InternalTeam::factory()->create(['tenant_id' => $tenant->id]);
@@ -181,7 +181,47 @@ it('logt een herhaald push-abonnement met hetzelfde endpoint niet opnieuw', func
     $save('https://push.example.test/a');
     $save('https://push.example.test/b');
 
+    expect(AuditLog::query()->where('action', 'worker.push_subscribed')->count())->toBe(1)
+        ->and($device->fresh()->push_endpoint)->toBe('https://push.example.test/b');
+
+    // Na verval (endpoint gewist) is opnieuw aanzetten wel een gebeurtenis.
+    $device->fresh()->forceFill(['push_endpoint' => null, 'push_endpoint_hash' => null])->save();
+    $save('https://push.example.test/c');
+
     expect(AuditLog::query()->where('action', 'worker.push_subscribed')->count())->toBe(2);
+});
+
+it('laat per toestel alleen de oudste push-aanmelding in het log staan', function () {
+    [$tenant, $admin] = readableAuditAdmin();
+    $row = fn (int $deviceId, string $at) => AuditLog::create([
+        'user_id' => null,
+        'tenant_id' => $tenant->id,
+        'action' => 'worker.push_subscribed',
+        'model_type' => WorkerDevice::class,
+        'model_id' => $deviceId,
+        'payload' => ['worker_id' => 1, 'device_id' => $deviceId],
+        'created_at' => $at,
+    ]);
+    $first16 = $row(16, '2026-12-18 09:00:00');
+    $row(16, '2026-12-18 10:00:00');
+    $row(16, '2026-12-18 11:14:00');
+    $first38 = $row(38, '2026-12-18 11:53:00');
+    $row(38, '2026-12-18 11:54:00');
+    $other = AuditLog::create([
+        'user_id' => $admin->id,
+        'tenant_id' => $tenant->id,
+        'action' => 'worker.updated',
+        'model_type' => Worker::class,
+        'model_id' => 16,
+        'payload' => [],
+        'created_at' => '2026-12-18 11:00:00',
+    ]);
+
+    (require database_path('migrations/2026_12_18_140000_prune_repeated_push_subscribed_audit_logs.php'))->up();
+
+    expect(AuditLog::query()->where('action', 'worker.push_subscribed')->pluck('id')->sort()->values()->all())
+        ->toBe([$first16->id, $first38->id])
+        ->and(AuditLog::query()->whereKey($other->id)->exists())->toBeTrue();
 });
 
 it('ruimt alleen exacte dubbele auditregels op en laat er één staan', function () {
@@ -202,4 +242,39 @@ it('ruimt alleen exacte dubbele auditregels op en laat er één staan', function
 
     expect(AuditLog::query()->where('action', 'time.schedule.saved')->count())->toBe(3)
         ->and(AuditLog::query()->whereKey($first->id)->exists())->toBeTrue();
+});
+
+it('toont een bekeken camerafoto met de plek en het tijdstip, zonder itemnummer', function () {
+    [$tenant, $admin] = readableAuditAdmin();
+    $point = \App\Models\ClockPoint::factory()->create(['tenant_id' => $tenant->id, 'name' => 'Poort Zuid']);
+    $camera = \App\Models\Camera::query()->create(['tenant_id' => $tenant->id, 'clock_point_id' => $point->id]);
+    $photo = \App\Models\CameraPhoto::query()->create([
+        'tenant_id' => $tenant->id,
+        'camera_id' => $camera->id,
+        'path' => 'camera/x.wpx',
+        'mime' => 'image/jpeg',
+        'encrypted' => true,
+        'name' => strtoupper(dechex(\Carbon\Carbon::parse('2026-12-17 19:29:00', 'UTC')->getTimestamp())).'.WPX',
+        'bytes' => 10,
+    ]);
+
+    foreach ([$photo->id, 999999] as $id) {
+        AuditLog::create([
+            'user_id' => $admin->id,
+            'tenant_id' => $tenant->id,
+            'action' => 'camera.photo_viewed',
+            'model_type' => \App\Models\CameraPhoto::class,
+            'model_id' => $id,
+            'payload' => ['camera_id' => $camera->id],
+            'created_at' => now(),
+        ]);
+    }
+
+    $this->actingAs($admin)
+        ->get(route('activity.index'))
+        ->assertOk()
+        ->assertSee('Jan Peeters bekeek een camerafoto', false)
+        ->assertSee('Poort Zuid · foto van do. 17 dec. · 20:29', false)
+        ->assertDontSee('Item #', false)
+        ->assertDontSee('Camerafoto #', false);
 });

@@ -66,6 +66,7 @@
                         class="wp-stack wp-portal-push-card__actions"
                         data-wp-push
                         data-public-key="{{ $pushPublicKey }}"
+                        data-endpoint-hash="{{ $pushEndpointHash ?? '' }}"
                         data-url="{{ route('public.time-portal.push-subscription', absolute: false) }}"
                         data-locale="{{ str_replace('_', '-', app()->getLocale()) }}"
                     >

@@ -2699,6 +2699,10 @@ class TimePortal extends Component
             'showClockPointName' => ! TimePortalData::isGenericClockPointName($this->clockPointName),
             'offerHomescreenShortcut' => $homescreenPoint !== null,
             'pushPublicKey' => ($canAct && $verifiedWorker !== null) ? (string) config('push.public_key') : '',
+            // Het portaal stuurt het abonnement alleen door als dit toestel het nog niet heeft.
+            'pushEndpointHash' => ($canAct && $verifiedWorker !== null)
+                ? (string) ($this->deviceForWorker($verifiedWorker)?->push_endpoint_hash ?? '')
+                : '',
             // Canoniek tenant-manifest: identiek op elk Clock Point, zodat
             // elke installatie dezelfde app is — ook op oudere Android.
             'homescreenManifestUrl' => $homescreenPoint !== null

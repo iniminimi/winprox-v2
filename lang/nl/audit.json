@@ -386,7 +386,9 @@
         "category": "categorie",
         "webhook_endpoint": "webhook",
         "default": "item",
-        "worker_device": "toestel"
+        "worker_device": "toestel",
+        "camera": "camera",
+        "camera_photo": "camerafoto"
     },
     "subject_missing": "Verwijderde :type (#:id)",
     "subject_missing_plain": "verwijderde uitvoerder",
@@ -396,7 +398,8 @@
         "week": "Week van :date",
         "week_copy": "Van week van :from naar week van :to",
         "shifts": "{1} :count dienst|[0,*] :count diensten",
-        "workers": "{1} :count uitvoerder|[0,*] :count uitvoerders"
+        "workers": "{1} :count uitvoerder|[0,*] :count uitvoerders",
+        "photo_taken": "foto van :when"
     },
     "sentences": {
         "work_shift_force_closed": ":actor sloot de dienst van :subject geforceerd af",
@@ -453,7 +456,9 @@
         "worker_push_expired": "Pushmeldingen van :subject vervielen (gsm niet meer bereikbaar)",
         "time_schedule_saved": ":actor sloeg het uurrooster op",
         "time_schedule_published": ":actor publiceerde het uurrooster",
-        "time_schedule_copied": ":actor kopieerde het uurrooster naar een andere week"
+        "time_schedule_copied": ":actor kopieerde het uurrooster naar een andere week",
+        "camera_photo_viewed": ":actor bekeek een camerafoto",
+        "camera_photos_searched": ":actor zocht camerafoto's op"
     },
     "subject_ref": ":type #:id"
 }

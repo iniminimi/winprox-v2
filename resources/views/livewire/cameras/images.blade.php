@@ -25,7 +25,7 @@
                 <div class="wp-photo-grid wp-photo-grid--gallery">
                     @foreach ($photos as $photo)
                         <button type="button" class="wp-photo-thumb" wire:click="openPhoto({{ $photo->id }})" wire:key="camera-image-{{ $photo->id }}">
-                            <img src="{{ route('cameras.photos.show', $photo) }}" alt="" loading="lazy">
+                            <img src="{{ route('cameras.photos.thumb', $photo) }}" alt="" loading="lazy">
                         </button>
                     @endforeach
                 </div>
