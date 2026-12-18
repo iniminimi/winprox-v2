@@ -30,6 +30,7 @@ class ApplyAbsenceDaysToRosterAction
      *     unit_name: ?string,
      *     location_id: ?int,
      *     break_minutes: int,
+     *     day_portion?: ?float,
      *     glide_in_start?: ?string,
      *     glide_in_end?: ?string,
      *     glide_break_start?: ?string,
@@ -58,13 +59,20 @@ class ApplyAbsenceDaysToRosterAction
         $from = CarbonImmutable::parse($request->date_from->toDateString())->startOfDay();
         $to = CarbonImmutable::parse($request->date_to->toDateString())->startOfDay();
 
-        return DB::transaction(function () use ($tenant, $request, $shiftType, $kind, $from, $to) {
-            $existing = PlannedShift::query()
-                ->with('shiftType')
+        $halfDay = self::isHalfDay($request);
+
+        return DB::transaction(function () use ($tenant, $request, $shiftType, $kind, $from, $to, $halfDay) {
+            // Halve dag: de werkdienst blijft staan (hij telt dan voor de helft);
+            // alleen andere afwezigheden van die dag maken plaats voor het verlof.
+            $scope = fn () => PlannedShift::query()
                 ->where('tenant_id', $tenant->id)
                 ->where('worker_id', $request->worker_id)
                 ->whereDate('work_date', '>=', $from->toDateString())
                 ->whereDate('work_date', '<=', $to->toDateString())
+                ->when($halfDay, fn ($query) => $query->where('kind', '!=', ShiftTypeKind::Work));
+
+            $existing = $scope()
+                ->with('shiftType')
                 ->orderBy('work_date')
                 ->orderBy('id')
                 ->get();
@@ -86,18 +94,14 @@ class ApplyAbsenceDaysToRosterAction
                     'unit_name' => $shift->unit_name,
                     'location_id' => $shift->location_id !== null ? (int) $shift->location_id : null,
                     'break_minutes' => (int) $shift->break_minutes,
+                    'day_portion' => PlannedShift::isHalfPortion($shift->day_portion) ? 0.5 : null,
                     ...$shift->glideAttributes(),
                     'description' => $shift->description,
                     'status' => $shift->status->value,
                 ];
             }
 
-            PlannedShift::query()
-                ->where('tenant_id', $tenant->id)
-                ->where('worker_id', $request->worker_id)
-                ->whereDate('work_date', '>=', $from->toDateString())
-                ->whereDate('work_date', '<=', $to->toDateString())
-                ->delete();
+            $scope()->delete();
 
             for ($day = $from; $day->lte($to); $day = $day->addDay()) {
                 PlannedShift::query()->create([
@@ -113,7 +117,7 @@ class ApplyAbsenceDaysToRosterAction
                     'location_id' => null,
                     'start_time' => null,
                     'end_time' => null,
-                    'day_portion' => $this->isHalfDay($request) ? 0.5 : null,
+                    'day_portion' => $halfDay ? 0.5 : null,
                     'break_minutes' => 0,
                     'status' => PlannedShiftStatus::Published,
                 ]);
@@ -123,10 +127,10 @@ class ApplyAbsenceDaysToRosterAction
         });
     }
 
-    private function isHalfDay(AbsenceRequest $request): bool
+    public static function isHalfDay(AbsenceRequest $request): bool
     {
-        return $request->day_portion !== null
-            && (int) round(((float) $request->day_portion) * 2) === 1
+        return $request->kind === ShiftTypeKind::Leave
+            && PlannedShift::isHalfPortion($request->day_portion)
             && $request->date_from->toDateString() === $request->date_to->toDateString();
     }
 }

@@ -21,12 +21,18 @@ class RestoreAbsenceDaysToRosterAction
         $to = $request->date_to->toDateString();
         $snapshot = is_array($request->replaced_shifts) ? $request->replaced_shifts : [];
 
-        DB::transaction(function () use ($tenant, $request, $from, $to, $snapshot): void {
+        // Halve dag: de werkdienst bleef bij goedkeuring staan, dus alleen de
+        // afwezigheden van die dag gaan weg. Een oudere momentopname met de
+        // werkdienst erin (goedgekeurd vóór deze regel) komt gewoon terug.
+        $halfDay = ApplyAbsenceDaysToRosterAction::isHalfDay($request);
+
+        DB::transaction(function () use ($tenant, $request, $from, $to, $snapshot, $halfDay): void {
             PlannedShift::query()
                 ->where('tenant_id', $tenant->id)
                 ->where('worker_id', $request->worker_id)
                 ->whereDate('work_date', '>=', $from)
                 ->whereDate('work_date', '<=', $to)
+                ->when($halfDay, fn ($query) => $query->where('kind', '!=', ShiftTypeKind::Work))
                 ->delete();
 
             foreach ($snapshot as $row) {
@@ -52,6 +58,7 @@ class RestoreAbsenceDaysToRosterAction
                     'start_time' => $row['start'] ?? null,
                     'end_time' => $row['end'] ?? null,
                     'break_minutes' => (int) ($row['break_minutes'] ?? 0),
+                    'day_portion' => PlannedShift::isHalfPortion($row['day_portion'] ?? null) ? 0.5 : null,
                     // Oudere snapshots hebben geen glijvelden: dan een vaste dienst.
                     ...array_map(
                         fn ($value) => $value === '' ? null : $value,

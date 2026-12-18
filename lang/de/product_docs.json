@@ -153,7 +153,7 @@
                     "Eine Ablehnung braucht einen Grund. Nach der Entscheidung ist sichtbar, wer genehmigt oder abgelehnt hat.",
                     "Ein offener oder genehmigter Antrag kann zurückgezogen werden, solange die Abwesenheit noch nicht begonnen hat.",
                     "Bei Genehmigung bleiben die bestehenden Schichten zuerst stehen. Danach ersetzt WinProx sie im Dienstplan durch die Abwesenheit.",
-                    "Auf Clock Point sieht die Person den Resturlaub dieses Jahres vom Anspruch, und des nächsten Jahres wenn dort ein Anspruch steht. Die Überstunden sind die gearbeitete Zeit bis heute minus veröffentlichter Dienstplan, minus Ausgleich der schon im Plan steht oder als Antrag offen ist. Das ist keine Lohnberechnung.",
+                    "Auf Clock Point sieht die Person den Resturlaub dieses Jahres vom Anspruch, und des nächsten Jahres wenn dort ein Anspruch steht. Die Überstunden sind die gearbeitete Zeit bis heute minus veröffentlichter Dienstplan, minus Ausgleich der schon im Plan steht oder als Antrag offen ist. Das ist keine Lohnberechnung. An einem Tag mit einem halben Urlaubstag zählt die Hälfte der geplanten Arbeit.",
                     "Lohncodes: Jede Organisation legt unter Time → Schichttypen → Lohncodes eigene Codes pro Art an (Urlaub, Zeitausgleich, krank, andere), mit einem Standardcode pro Schichttyp. Ab einem gewählten Datum braucht jeder Abwesenheitstag einen Code. Sie wählen den Code beim Genehmigen, im Tageseditor und nach dem Speichern des Dienstplans; Alarme, ein Zähler neben Veröffentlichen und eine Kachel auf der Startseite zeigen Tage ohne Code. WinProx berechnet keinen Lohn; Ausführende sehen keine Codes."
                 ]
             },

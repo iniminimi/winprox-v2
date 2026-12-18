@@ -146,7 +146,9 @@ class CollectAbsenceClockInAttentionAction
             return false;
         }
         if ($planned->start_time === null && $planned->end_time === null) {
-            return true;
+            // Halve dag verlof: de andere helft wordt gewerkt, dus inklokken
+            // op die dag is geen prik tijdens verlof.
+            return ! $planned->isHalfDayLeave();
         }
         if ($planned->start_time === null || $planned->end_time === null) {
             return false;

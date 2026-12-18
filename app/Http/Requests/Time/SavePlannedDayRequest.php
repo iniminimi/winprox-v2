@@ -34,6 +34,7 @@ class SavePlannedDayRequest extends FormRequest
             'blocks.*.unit_id' => ['sometimes', 'nullable', 'integer'],
             'blocks.*.description' => ['sometimes', 'nullable', 'string', 'max:'.TextDescriptionLimits::MAX],
             'blocks.*.payroll_code_id' => ['sometimes', 'nullable', 'integer', 'min:1'],
+            'blocks.*.half_day' => ['sometimes', 'nullable', 'boolean'],
         ];
     }
 }

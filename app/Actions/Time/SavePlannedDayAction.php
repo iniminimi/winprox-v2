@@ -166,6 +166,9 @@ class SavePlannedDayAction
                         'glide_out_end' => $block['glide_out_end'],
                         'planned_minutes' => $block['planned_minutes'],
                     ]);
+                    if (array_key_exists('day_portion', $block)) {
+                        $row->day_portion = $block['day_portion'];
+                    }
                     if (array_key_exists('payroll_code_id', $block)) {
                         $row->payroll_code_id = $block['payroll_code_id'];
                     } elseif ($row->isDirty('shift_type_id')) {
@@ -202,6 +205,7 @@ class SavePlannedDayAction
                     'start_time' => $block['start_time'],
                     'end_time' => $block['end_time'],
                     'break_minutes' => $block['break_minutes'],
+                    'day_portion' => $block['day_portion'] ?? null,
                     'description' => $block['description'],
                     'status' => $status,
                     'glide_in_start' => $block['glide_in_start'],

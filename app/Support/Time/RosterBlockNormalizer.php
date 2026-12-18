@@ -19,13 +19,13 @@ use Illuminate\Support\Collection;
 final class RosterBlockNormalizer
 {
     /**
-     * @param  array{id?: int|null, shift_type_id?: int|null, start_time?: ?string, end_time?: ?string, break_minutes?: int|null, unit_id?: int|null, description?: ?string}  $block
+     * @param  array{id?: int|null, shift_type_id?: int|null, start_time?: ?string, end_time?: ?string, break_minutes?: int|null, unit_id?: int|null, description?: ?string, half_day?: bool|null}  $block
      * @param  Collection<int, ShiftType>  $types
      * @param  Collection<int, Unit>  $units
      * @param  list<int>|null  $locationPriority  locaties van de uitvoerder (ShiftTypeLocations::priorityFor); null = niet controleren
      * @param  Collection<int, PayrollCode>|null  $payrollCodes  alle looncodes van de tenant op id; null = looncodes niet behandelen
      * @param  list<int>  $keepPayrollCodeIds  inactieve codes die al op deze dag stonden en mogen blijven
-     * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string, glide_in_start: ?string, glide_in_end: ?string, glide_break_start: ?string, glide_break_end: ?string, glide_out_start: ?string, glide_out_end: ?string, planned_minutes: ?int}
+     * @return array{shift_type_id: ?int, kind: string, unit_id: ?int, unit_code: ?string, unit_name: ?string, location_id: ?int, start_time: ?string, end_time: ?string, break_minutes: int, description: ?string, glide_in_start: ?string, glide_in_end: ?string, glide_break_start: ?string, glide_break_end: ?string, glide_out_start: ?string, glide_out_end: ?string, planned_minutes: ?int, day_portion?: ?float}
      */
     public static function normalize(
         array $block,
@@ -141,6 +141,14 @@ final class RosterBlockNormalizer
             }
             $resolved['default_payroll_code_id'] = isset($type) && $type instanceof ShiftType
                 ? self::defaultPayrollCodeId($type, $payrollCodes)
+                : null;
+        }
+
+        // Halve dag kan alleen bij verlof. Zonder sleutel blijft de bestaande
+        // waarde van het blok staan (bv. een save die het vinkje niet kent).
+        if (array_key_exists('half_day', $block)) {
+            $resolved['day_portion'] = $resolved['kind'] === ShiftTypeKind::Leave->value && (bool) $block['half_day']
+                ? 0.5
                 : null;
         }
 

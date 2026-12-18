@@ -316,6 +316,11 @@
                 ->pluck('id')
                 ->map(fn ($id) => (int) $id)
                 ->all();
+            $leaveTypeIds = collect($dayEditorContext['types'] ?? [])
+                ->filter(fn (array $type) => ($type['kind'] ?? 'work') === 'leave')
+                ->pluck('id')
+                ->map(fn ($id) => (int) $id)
+                ->all();
             $dayEditorDateLabel = \Carbon\Carbon::parse($dayEditorContext['date'] ?? now())
                 ->locale(app()->getLocale())
                 ->translatedFormat('l d/m/Y');
@@ -377,6 +382,16 @@
                                     'required' => $dayEditorContext['payroll_codes_required'] ?? false,
                                     'disabled' => $dayEditorLocked,
                                 ])
+                                @if (in_array((int) ($block['shift_type_id'] ?? 0), $leaveTypeIds, true))
+                                    <label class="wp-check">
+                                        <input
+                                            type="checkbox"
+                                            wire:model="dayEditorBlocks.{{ $i }}.half_day"
+                                            @disabled($dayEditorLocked)
+                                        >
+                                        <span>{{ __('time.leave_balance.half_day') }}</span>
+                                    </label>
+                                @endif
                             @else
                                 <input
                                     type="text"

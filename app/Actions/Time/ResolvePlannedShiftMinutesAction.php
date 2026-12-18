@@ -19,6 +19,9 @@ use Carbon\CarbonInterface;
  *   patroon en zonder contract: null. Een getimede afwezigheid op dezelfde dag
  *   (bv. twee uur recup) gaat eraf, minimum 0, zodat de dag niet dubbel telt.
  * - Afwezigheid zonder uren (hele dag) of onvolledige uren: null.
+ * - Halve dag verlof (verlofblok met day_portion 0,5) op dezelfde dag: elk
+ *   werkblok van die dag telt voor de helft, ook een glijdienst. Zo geeft een
+ *   gewerkte voormiddag en een halve dag verlof een dagsaldo van 0.
  */
 class ResolvePlannedShiftMinutesAction
 {
@@ -30,6 +33,7 @@ class ResolvePlannedShiftMinutesAction
         'start_time',
         'end_time',
         'break_minutes',
+        'day_portion',
         ...ShiftType::GLIDE_FIELDS,
         'planned_minutes',
     ];
@@ -48,6 +52,13 @@ class ResolvePlannedShiftMinutesAction
         $glide = [];
         $timedAbsence = [];
         $needsNorm = [];
+        $halfDay = [];
+
+        foreach ($shifts as $shift) {
+            if ($shift->isHalfDayLeave()) {
+                $halfDay[(int) $shift->worker_id][self::date($shift->work_date)] = true;
+            }
+        }
 
         foreach ($shifts as $key => $shift) {
             if ($shift->hasGlide()) {
@@ -61,7 +72,9 @@ class ResolvePlannedShiftMinutesAction
             }
 
             $value = self::spanMinutes($shift->start_time, $shift->end_time, (int) $shift->break_minutes);
-            $minutes[$key] = $value;
+            $minutes[$key] = $value !== null && $shift->kind->isWork() && isset($halfDay[(int) $shift->worker_id][self::date($shift->work_date)])
+                ? self::half($value)
+                : $value;
             if ($value !== null && $shift->kind->isAbsence()) {
                 $date = self::date($shift->work_date);
                 $timedAbsence[(int) $shift->worker_id][$date] = ($timedAbsence[(int) $shift->worker_id][$date] ?? 0) + $value;
@@ -87,6 +100,10 @@ class ResolvePlannedShiftMinutesAction
                     continue;
                 }
                 $base = $this->dayMinutes->handle($pattern, $contract, $date);
+            }
+
+            if (isset($halfDay[$workerId][$date])) {
+                $base = self::half($base);
             }
 
             $minutes[$key] = max(0, $base - ($timedAbsence[$workerId][$date] ?? 0));
@@ -141,6 +158,11 @@ class ResolvePlannedShiftMinutesAction
         }
 
         return $span - $breakMinutes;
+    }
+
+    private static function half(int $minutes): int
+    {
+        return intdiv($minutes, 2);
     }
 
     private static function date(mixed $workDate): string

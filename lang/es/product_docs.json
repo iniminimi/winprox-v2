@@ -153,7 +153,7 @@
                     "Un rechazo pide un motivo. Tras la decisión se ve quién aprobó o rechazó.",
                     "Una solicitud abierta o aprobada se puede retirar mientras la ausencia no haya empezado.",
                     "Al aprobar, los turnos existentes se quedan primero. Después WinProx los sustituye en el cuadrante por la ausencia.",
-                    "En Clock Point la persona ve el permiso restante de este año sobre el derecho, y del año siguiente si hay un derecho. Las horas extra son el tiempo trabajado hasta hoy menos el cuadrante publicado, menos la compensación ya en el cuadrante o en una solicitud abierta. No es un cálculo de nómina.",
+                    "En Clock Point la persona ve el permiso restante de este año sobre el derecho, y del año siguiente si hay un derecho. Las horas extra son el tiempo trabajado hasta hoy menos el cuadrante publicado, menos la compensación ya en el cuadrante o en una solicitud abierta. No es un cálculo de nómina. En un día con media jornada de vacaciones cuenta la mitad del trabajo planificado.",
                     "Códigos de nómina: cada organización crea sus propios códigos por tipo (vacaciones, recuperación, enfermedad, otros) en Time → Tipos de turno → Códigos de nómina, con un código predeterminado por tipo de turno. A partir de una fecha elegida, cada día de ausencia necesita un código. Usted elige el código al aprobar, en el editor del día y después de guardar el cuadrante; Alarmas, un contador junto a Publicar y un mosaico de inicio muestran los días sin código. WinProx no calcula nóminas; los trabajadores no ven los códigos."
                 ]
             },

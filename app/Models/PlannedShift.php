@@ -92,6 +92,20 @@ class PlannedShift extends Model
         return $this->belongsTo(Location::class);
     }
 
+    /**
+     * Halve dag verlof: een verlofblok met day_portion 0,5. De werkdienst van
+     * die dag blijft staan en telt voor de helft (ResolvePlannedShiftMinutesAction).
+     */
+    public function isHalfDayLeave(): bool
+    {
+        return $this->kind === ShiftTypeKind::Leave && self::isHalfPortion($this->day_portion);
+    }
+
+    public static function isHalfPortion(mixed $portion): bool
+    {
+        return $portion !== null && $portion !== '' && (int) round(((float) $portion) * 2) === 1;
+    }
+
     public function isReplacementPool(): bool
     {
         return $this->shiftType !== null

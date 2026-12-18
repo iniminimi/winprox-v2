@@ -153,7 +153,7 @@
                     "A refusal needs a reason. After the decision you can see who approved or refused.",
                     "An open or approved request can be withdrawn as long as the absence has not started.",
                     "On approval, the existing shifts stay at first. WinProx then replaces them in the roster with the absence.",
-                    "On Clock Point the person sees leave left this year of the entitlement, and next year when an entitlement is set. Overtime is time worked up to today minus the published roster, minus time off already on the roster or in an open request. This is not a pay calculation.",
+                    "On Clock Point the person sees leave left this year of the entitlement, and next year when an entitlement is set. Overtime is time worked up to today minus the published roster, minus time off already on the roster or in an open request. This is not a pay calculation. On a day with a half day of leave, half of the planned work counts.",
                     "Payroll codes: each organisation creates its own codes per kind (leave, time off in lieu, sick, other) in Time → Shift types → Payroll codes, with a default code per shift type. From a chosen date every absence day needs a code. You choose the code when approving, in the day editor and after saving the roster; Alarms, a counter next to Publish and a home tile show days without a code. WinProx does not calculate pay; workers do not see codes."
                 ]
             },

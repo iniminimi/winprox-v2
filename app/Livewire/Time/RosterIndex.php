@@ -341,6 +341,7 @@ class RosterIndex extends Component
             'unit_id' => $block['unit_id'],
             'description' => $block['description'] ?? '',
             'payroll_code_id' => $block['payroll_code_id'] ?? null,
+            'half_day' => (bool) ($block['half_day'] ?? false),
         ], $this->dayEditorContext['blocks']);
         $this->dayEditorLocked = RosterHistoryLock::isLockedDate(
             Carbon::parse($date)->toDateString(),
@@ -439,6 +440,7 @@ class RosterIndex extends Component
             'unit_id' => null,
             'description' => '',
             'payroll_code_id' => null,
+            'half_day' => false,
         ];
     }
 
@@ -458,6 +460,7 @@ class RosterIndex extends Component
             'unit_id' => $block['unit_id'] !== null && $block['unit_id'] !== '' ? (int) $block['unit_id'] : null,
             'description' => $block['description'] ?? null,
             'payroll_code_id' => $this->blockPayrollCodeId($block),
+            'half_day' => (bool) ($block['half_day'] ?? false),
         ], $this->dayEditorBlocks);
 
         try {

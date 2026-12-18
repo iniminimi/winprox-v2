@@ -56,7 +56,13 @@ class ResolveWorkerPortalRosterAlertsAction
             ->whereDate('work_date', '<=', $to->toDateString())
             ->orderBy('start_time')
             ->orderBy('id')
-            ->get()
+            ->get();
+        // Halve dag verlof: geen te vroeg/te laat; afwezig alleen na de dag.
+        $halfDayDates = $planned
+            ->filter(fn (PlannedShift $shift) => $shift->isHalfDayLeave())
+            ->mapWithKeys(fn (PlannedShift $shift) => [$shift->work_date->toDateString() => true])
+            ->all();
+        $planned = $planned
             ->filter(fn (PlannedShift $shift) => $shift->kind->isWork())
             ->groupBy(fn (PlannedShift $shift) => $shift->work_date->toDateString());
 
@@ -104,6 +110,14 @@ class ResolveWorkerPortalRosterAlertsAction
                 // Doorlopende open dienst van een eerdere dag: geen Absent/Early/Late
                 // t.o.v. het plan van vandaag — de uitvoerder is al aanwezig.
                 $dayAlerts = $this->alertsForDay($dayPlan, $dayPlans, $dayPunches, $date, $now, $tolerance);
+                if (isset($halfDayDates[$date])) {
+                    $dayAlerts = array_values(array_filter(
+                        $dayAlerts,
+                        fn (PortalRosterClockAlert $alert) => $alert === PortalRosterClockAlert::Absent
+                            && $dayPunches->isEmpty()
+                            && $date < $now->toDateString(),
+                    ));
+                }
             }
 
             $absenceKind = $absenceByDate[$date] ?? null;

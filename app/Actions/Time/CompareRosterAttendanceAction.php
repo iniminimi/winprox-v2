@@ -27,6 +27,8 @@ class CompareRosterAttendanceAction
      *   telt hier niet mee: dat beoordeelt de 15-minutenmarge per blok al.
      * - Afwezigheidsblokken (omgezette rijen of verlof) doen niet mee: geen
      *   missing, geen overlap.
+     * - Halve dag verlof op die dag: een werkblok met een kloksessie is ok
+     *   (geen te vroeg/te laat); alleen een open sessie na het einde niet.
      * - Staat er vandaag een rij in concept, dan vergelijken we niets en is de
      *   dag `draft`: een niet-gepubliceerde planning mag geen afwijking tonen.
      *   Voor een dag vóór vandaag kan Publiceren niets meer (historiekslot):
@@ -121,6 +123,7 @@ class CompareRosterAttendanceAction
             ->sortBy(fn (PlannedShift $shift) => ShiftType::timeToMinutes((string) $shift->start_time))
             ->values();
         $hasAbsence = $dayShifts->contains(fn (PlannedShift $shift) => $shift->kind->isAbsence());
+        $halfDayLeave = $dayShifts->contains(fn (PlannedShift $shift) => $shift->isHalfDayLeave());
 
         $sessions = $dayPunches
             ->map(fn (WorkShift $punch) => $this->sessionInterval($punch))
@@ -143,7 +146,7 @@ class CompareRosterAttendanceAction
 
         $blocks = [];
         foreach ($workBlocks as $block) {
-            $blocks[(int) $block->id] = $this->blockStatus($block, $sessions, $dayPunches, $blockWindows, $date, $now, $tolerance);
+            $blocks[(int) $block->id] = $this->blockStatus($block, $sessions, $dayPunches, $blockWindows, $date, $now, $tolerance, $halfDayLeave);
         }
 
         $unplanned = 0;
@@ -187,6 +190,7 @@ class CompareRosterAttendanceAction
         string $date,
         Carbon $now,
         int $tolerance,
+        bool $halfDayLeave = false,
     ): string {
         if ($block->start_time === null || $block->end_time === null) {
             return RosterAttendanceStatus::Deviation->value;
@@ -209,6 +213,14 @@ class CompareRosterAttendanceAction
         $firstIn = $covering->min(fn (array $session) => $session[0]);
         $hasOpen = $covering->contains(fn (array $session) => $session[2]);
         $lastOut = $covering->max(fn (array $session) => $session[1]);
+
+        // Halve dag verlof: maar een deel van de dienst wordt gewerkt. Geen
+        // te vroeg of te laat; alleen een vergeten uitklok blijft een afwijking.
+        if ($halfDayLeave) {
+            return $hasOpen && $this->plannedClockOutWindowPassed($block, $date, $now, $tolerance)
+                ? RosterAttendanceStatus::Deviation->value
+                : RosterAttendanceStatus::Ok->value;
+        }
 
         // Een sessie die al liep toen het blok begon en ook een ander blok
         // raakt (brug vanuit een vroeger blok) voldoet aan de start.

@@ -63,6 +63,7 @@ class LoadRosterDayEditorAction
                 'unit_id' => $shift->unit_id !== null ? (int) $shift->unit_id : null,
                 'description' => $shift->description,
                 'payroll_code_id' => $shift->payroll_code_id !== null ? (int) $shift->payroll_code_id : null,
+                'half_day' => $shift->isHalfDayLeave(),
                 'display' => $shift->displayValue(),
             ])
             ->values()

@@ -289,6 +289,7 @@ class RestoreRosterPointAction
             'start_time' => $row['start_time'] ?? null,
             'end_time' => $row['end_time'] ?? null,
             'break_minutes' => (int) ($row['break_minutes'] ?? 0),
+            'day_portion' => PlannedShift::isHalfPortion($row['day_portion'] ?? null) ? 0.5 : null,
             'glide_in_start' => $row['glide_in_start'] ?? null,
             'glide_in_end' => $row['glide_in_end'] ?? null,
             'glide_break_start' => $row['glide_break_start'] ?? null,

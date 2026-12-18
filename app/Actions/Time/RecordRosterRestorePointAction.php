@@ -147,6 +147,7 @@ class RecordRosterRestorePointAction
             'start_time' => $this->time($shift->start_time),
             'end_time' => $this->time($shift->end_time),
             'break_minutes' => (int) $shift->break_minutes,
+            'day_portion' => PlannedShift::isHalfPortion($shift->day_portion) ? 0.5 : null,
             'glide_in_start' => $this->time($shift->glide_in_start),
             'glide_in_end' => $this->time($shift->glide_in_end),
             'glide_break_start' => $this->time($shift->glide_break_start),
