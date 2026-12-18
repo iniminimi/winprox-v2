@@ -1845,7 +1845,7 @@
             "actions": [
                 {
                     "label": "Qu'est-ce que cet écran ?",
-                    "text": "Un écran TFT physique sur ce Clock Point qui affiche un nouveau QR environ toutes les 30 secondes. Les exécutants le scannent avec leur téléphone et arrivent sur le même portail d'enregistrement que l'autocollant — une photo de l'écran n'est valable que brièvement."
+                    "text": "Un écran TFT physique sur ce Clock Point qui affiche un nouveau QR environ toutes les 10 minutes. Les exécutants le scannent avec leur téléphone et arrivent sur le même portail d'enregistrement que l'autocollant — une photo de l'écran n'est valable que brièvement."
                 },
                 {
                     "label": "Connexion par code PIN",

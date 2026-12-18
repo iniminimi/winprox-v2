@@ -29,15 +29,21 @@ final class ClockDisplayQr
 
     public const LEGACY_TOKEN_LENGTH = self::DISPLAY_ID_LENGTH + self::LEGACY_DYN_LENGTH;
 
+    /**
+     * Venster van vóór 18 dec 2026. Een scherm dat net herstart, toont dat nog
+     * tot zijn eerste ping (≤ 1 min) het ingestelde venster binnenhaalt.
+     */
+    public const PREVIOUS_WINDOW_SECONDS = 30;
+
     public static function windowSeconds(): int
     {
-        return (int) config('time.display_window_seconds', 30);
+        return max(1, (int) config('time.display_window_seconds', 600));
     }
 
-    /** Aantal vensters voor/na die nog geldig zijn (klokdrift-tolerantie). */
-    public static function toleranceWindows(): int
+    /** Speling rond een venster: klokdrift of een scan net na de wissel. */
+    public static function graceSeconds(): int
     {
-        return (int) config('time.display_window_tolerance', 1);
+        return max(0, (int) config('time.display_window_grace_seconds', 60));
     }
 
     /** Volledige portal-token voor venster $window (zoals het scherm hem toont). */
@@ -61,9 +67,10 @@ final class ClockDisplayQr
     }
 
     /**
-     * Is {display_id}{dyn} een geldige token voor dit punt? Probeer het huidige
-     * venster ± tolerance met constante-tijd-vergelijking. Zowel de huidige
-     * 16-hex dyn als de legacy 40-hex variant (oude firmware) worden aanvaard.
+     * Is {display_id}{dyn} een geldige token voor dit punt? Geldig zijn de
+     * vensters die nu lopen, of minder dan de speling geleden/later. Constante-
+     * tijd-vergelijking. Zowel de huidige 16-hex dyn als de legacy 40-hex
+     * variant (oude firmware) worden aanvaard.
      */
     public static function matches(ClockPoint $clockPoint, string $dyn, ?int $unixTs = null): bool
     {
@@ -73,18 +80,19 @@ final class ClockDisplayQr
             return false;
         }
 
-        $window = self::currentWindow($unixTs);
-        $tolerance = self::toleranceWindows();
-        $secret = $clockPoint->display_secret;
+        $now = $unixTs ?? time();
+        $grace = self::graceSeconds();
+        $secret = (string) $clockPoint->display_secret;
+        $sizes = array_unique([self::windowSeconds(), self::PREVIOUS_WINDOW_SECONDS]);
 
-        for ($offset = -$tolerance; $offset <= $tolerance; $offset++) {
-            $expected = substr(
-                hash_hmac('sha256', 'wpx:'.($window + $offset), $secret),
-                0,
-                $len
-            );
-            if (hash_equals($expected, $dyn)) {
-                return true;
+        foreach ($sizes as $size) {
+            $first = intdiv(max(0, $now - $grace), $size);
+            $last = intdiv($now + $grace, $size);
+            for ($window = $first; $window <= $last; $window++) {
+                $expected = substr(hash_hmac('sha256', 'wpx:'.$window, $secret), 0, $len);
+                if (hash_equals($expected, $dyn)) {
+                    return true;
+                }
             }
         }
 

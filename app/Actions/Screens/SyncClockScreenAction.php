@@ -7,7 +7,7 @@ namespace App\Actions\Screens;
 use App\Enums\ScreenRole;
 use App\Models\ClockPoint;
 use App\Models\Screen;
-use App\Support\Screens\ScreenQr;
+use App\Support\Time\ClockDisplayQr;
 
 class SyncClockScreenAction
 {
@@ -43,7 +43,7 @@ class SyncClockScreenAction
         $screen->update([
             'display_id' => $point->display_id ?? $screen->display_id,
             'display_secret' => $point->display_secret,
-            'qr_window_seconds' => ScreenQr::WINDOW_CLOCK,
+            'qr_window_seconds' => ClockDisplayQr::windowSeconds(),
             'display_on_from' => $point->display_on_from,
             'display_on_until' => $point->display_on_until,
             'display_sound_enabled' => (bool) ($point->display_sound_enabled ?? true),

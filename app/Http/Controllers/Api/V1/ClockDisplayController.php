@@ -39,6 +39,7 @@ use App\Models\Screen;
 use App\Models\ScreenClaim;
 use App\Models\SensePoint;
 use App\Support\Screens\ScreenQr;
+use App\Support\Time\ClockDisplayQr;
 use App\Support\Sense\SenseScreenWords;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -612,15 +613,14 @@ class ClockDisplayController extends Controller
         ];
     }
 
+    /**
+     * Eén bron voor scherm én server: het scherm rekent met dit venster, de
+     * server valideert met hetzelfde. Een opgeslagen waarde op de schermrij
+     * (vroeger 30) telt niet, anders lopen scherm en server uiteen.
+     */
     private function rotationSeconds(?ClockPoint $clockPoint): int
     {
-        if ($clockPoint === null) {
-            return (int) config('time.display_window_seconds', 30);
-        }
-
-        $window = Screen::query()->where('clock_point_id', $clockPoint->id)->value('qr_window_seconds');
-
-        return $window !== null ? (int) $window : (int) config('time.display_window_seconds', 30);
+        return ClockDisplayQr::windowSeconds();
     }
 
     /**

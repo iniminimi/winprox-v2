@@ -1841,7 +1841,7 @@
             "actions": [
                 {
                     "label": "¿Qué es esta pantalla?",
-                    "text": "Una pantalla TFT física en este punto de fichaje que muestra un QR nuevo cada ±30 segundos. Los operarios la escanean con el móvil y llegan al mismo portal de registro que la pegatina — una foto de la pantalla solo es válida brevemente."
+                    "text": "Una pantalla TFT física en este punto de fichaje que muestra un QR nuevo cada 10 minutos. Los operarios la escanean con el móvil y llegan al mismo portal de registro que la pegatina — una foto de la pantalla solo es válida brevemente."
                 },
                 {
                     "label": "Fichar con PIN",

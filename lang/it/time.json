@@ -418,7 +418,7 @@
         },
         "title": "Impostazioni dello schermo — :name",
         "nav_label": "Navigazione schermi",
-        "subtitle": "Orari, suono, salvaschermo e il QR di questo punto. Il QR cambia ogni 30 secondi.",
+        "subtitle": "Orari, suono, salvaschermo e il QR di questo punto. Il QR cambia ogni 10 minuti.",
         "back": "Torna ai Clock Points",
         "confirmed": "Schermo collegato.",
         "denied": "Richiesta di collegamento rifiutata.",

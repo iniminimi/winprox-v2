@@ -1549,15 +1549,20 @@ geen export (volgt later), geen personeelsnummer.
 
 ### 5g.7 Klokschermen (TFT met roterende QR)
 
-Fysiek scherm (ESP32-4848S040, 4" 480×480) aan een Clock Point dat zelf elke ~30 s een
-**nieuwe QR** toont. De werknemer fotografeert/scant het scherm en landt op hetzelfde
-`/time/{token}`-portaal als de sticker — geen aparte flow. Een foto van het scherm is
-binnen ~30–90 s dood.
+Fysiek scherm (ESP32-4848S040, 4" 480×480) aan een Clock Point dat zelf om de 10 minuten een
+**nieuwe QR** toont (`time.display_window_seconds`, env `TIME_DISPLAY_WINDOW_SECONDS`, standaard
+600; sinds 18 dec 2026, voordien 30 s). Het scherm krijgt het venster bij elke ping
+(`rotation_seconds`, elke minuut) — geen firmware-update nodig. De werknemer scant het scherm en
+landt op hetzelfde `/time/{token}`-portaal als de sticker; daarna vervangt het portaal het adres
+door de vaste `/cp/{qr_token}`-link, zodat herladen geen verlopen QR opent. Een foto van het
+scherm werkt hoogstens het venster plus 1 minuut speling.
 
 - **Token:** `{display_id:24}{dyn:16}` = 40 tekens (legacy firmware: `{dyn:40}` = 64).
   `display_id` is de stabiele publieke sleutel; `dyn` = eerste 16 hex van
   `HMAC-SHA256(display_secret, "wpx:<unix-venster>")`. Resolver accepteert
-  het huidige venster ±2 en beide dyn-lengtes; falende dyn → `blocked` + audit
+  elk venster dat nu loopt of minder dan de speling
+  (`TIME_DISPLAY_WINDOW_GRACE_SECONDS`, standaard 60 s) geleden/later valt, ook in het oude
+  30-secondenritme (een net herstart scherm tot zijn eerste ping), en beide dyn-lengtes; falende dyn → `blocked` + audit
   `clock_point.qr_blocked` (zelfde log als verlopen sticker-tokens). Geen DB-rij per rotatie.
   Clock Points toont daarvan alleen een vorige sticker-QR waarvan de grace voorbij is:
   één zin met clock point, aantal en laatste moment (7 dagen). Verlopen schermcodes

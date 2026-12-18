@@ -1841,7 +1841,7 @@
             "actions": [
                 {
                     "label": "Cos’è questo schermo?",
-                    "text": "Uno schermo TFT fisico su questo punto di timbratura che mostra un nuovo QR circa ogni 30 secondi. Gli esecutori lo scansionano con il telefono e arrivano sullo stesso portale di registrazione dell’adesivo — una foto dello schermo è valida solo per poco."
+                    "text": "Uno schermo TFT fisico su questo punto di timbratura che mostra un nuovo QR circa ogni 10 minuti. Gli esecutori lo scansionano con il telefono e arrivano sullo stesso portale di registrazione dell’adesivo — una foto dello schermo è valida solo per poco."
                 },
                 {
                     "label": "Accesso con PIN",

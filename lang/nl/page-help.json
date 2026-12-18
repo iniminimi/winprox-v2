@@ -1841,7 +1841,7 @@
             "actions": [
                 {
                     "label": "Wat is dit scherm?",
-                    "text": "Een fysiek TFT-scherm aan dit clock point dat om de ±30 seconden een nieuwe QR toont. Uitvoerders scannen het scherm met hun gsm en landen op hetzelfde aanmeldportaal als bij de sticker — een foto van het scherm is maar kort geldig."
+                    "text": "Een fysiek TFT-scherm aan dit clock point dat om de 10 minuten een nieuwe QR toont. Uitvoerders scannen het scherm met hun gsm en landen op hetzelfde aanmeldportaal als bij de sticker — een foto van het scherm is maar kort geldig."
                 },
                 {
                     "label": "Aanmelden met pincode",

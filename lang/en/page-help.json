@@ -1841,7 +1841,7 @@
             "actions": [
                 {
                     "label": "What is this display?",
-                    "text": "A physical TFT screen on this clock point that shows a new QR about every 30 seconds. Workers scan the screen with their phone and land on the same sign-in portal as the sticker — a photo of the screen is only valid briefly."
+                    "text": "A physical TFT screen on this clock point that shows a new QR about every 10 minutes. Workers scan the screen with their phone and land on the same sign-in portal as the sticker — a photo of the screen is only valid briefly."
                 },
                 {
                     "label": "Sign in with a PIN",

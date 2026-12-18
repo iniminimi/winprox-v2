@@ -307,12 +307,9 @@ it('lost een dynamische display-token op binnen het venster en blokkeert een ver
         hash_hmac('sha256', 'wpx:'.$window, $point->display_secret), 0, 40);
     expect($resolver->handle($legacy)->status)->toBe(ClockPointPortalTokenResolution::STATUS_CURRENT);
 
-    // ±2 vensters binnen tolerantie (korte klokdrift).
-    $prev = $point->display_id.ClockDisplayQr::dynFor($point->display_secret, $window - 2);
-    expect($resolver->handle($prev)->status)->toBe(ClockPointPortalTokenResolution::STATUS_CURRENT);
-
-    // Buiten tolerantie (stale foto van het scherm) → blocked, niet notFound.
-    $stale = $point->display_id.ClockDisplayQr::dynFor($point->display_secret, $window - 5);
+    // Speling rond een venster: zie ClockDisplayQrWindowTest.
+    // Twee vensters terug (≥ 20 min, oude foto van het scherm) → blocked, niet notFound.
+    $stale = $point->display_id.ClockDisplayQr::dynFor($point->display_secret, $window - 2);
     $resolution = $resolver->handle($stale);
     expect($resolution->status)->toBe(ClockPointPortalTokenResolution::STATUS_BLOCKED)
         ->and($resolution->clockPoint->id)->toBe($point->id);
@@ -380,7 +377,7 @@ it('behandelt de claim- en status-endpoints end-to-end', function () {
     ])->assertOk()->assertJsonPath('state', 'active')->json();
 
     expect($ping['server_time'])->not->toBeNull()
-        ->and($ping['rotation_seconds'])->toBe(30);
+        ->and($ping['rotation_seconds'])->toBe(600);
 
     $point->refresh();
     expect($point->display_last_seen_at)->not->toBeNull();

@@ -45,12 +45,15 @@ return [
 
     // Klokschermen (ESP32-TFT met roterende QR).
 
-    /** Lengte van één QR-venster in seconden (scherm roteert hiermee mee). */
-    'display_window_seconds' => (int) env('TIME_DISPLAY_WINDOW_SECONDS', 30),
+    /**
+     * Lengte van één QR-venster in seconden. Het klokscherm krijgt dit bij elke
+     * ping (rotation_seconds) en wisselt dan mee: geen firmware-update nodig.
+     * Een foto van de QR werkt hoogstens dit venster plus de speling lang.
+     */
+    'display_window_seconds' => (int) env('TIME_DISPLAY_WINDOW_SECONDS', 600),
 
-    /** Hoeveel vensters voor/na de server ook nog accepteert (klokdrift). */
-    // ±2 (±60s bij 30s-rotatie): korte NTP-/sync-drift mag een verse scherm-QR niet kelderen.
-    'display_window_tolerance' => (int) env('TIME_DISPLAY_WINDOW_TOLERANCE', 2),
+    /** Speling in seconden rond een venster (klokdrift, scan net na een wissel). */
+    'display_window_grace_seconds' => (int) env('TIME_DISPLAY_WINDOW_GRACE_SECONDS', 60),
 
     /** Geldigheid van een pairing-code (XXXX-XXXX) in minuten. */
     'display_pairing_ttl_minutes' => (int) env('TIME_DISPLAY_PAIRING_TTL_MINUTES', 10),

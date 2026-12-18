@@ -1841,7 +1841,7 @@
             "actions": [
                 {
                     "label": "Was ist dieses Display?",
-                    "text": "Ein physisches TFT-Display an diesem Stempelpunkt, das etwa alle 30 Sekunden einen neuen QR-Code zeigt. Mitarbeitende scannen das Display mit dem Handy und landen auf demselben Anmeldeportal wie beim Aufkleber — ein Foto des Displays ist nur kurz gültig."
+                    "text": "Ein physisches TFT-Display an diesem Stempelpunkt, das etwa alle 10 Minuten einen neuen QR-Code zeigt. Mitarbeitende scannen das Display mit dem Handy und landen auf demselben Anmeldeportal wie beim Aufkleber — ein Foto des Displays ist nur kurz gültig."
                 },
                 {
                     "label": "Anmeldung per PIN",

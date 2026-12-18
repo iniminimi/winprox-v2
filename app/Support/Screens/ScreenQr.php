@@ -5,21 +5,21 @@ declare(strict_types=1);
 namespace App\Support\Screens;
 
 use App\Models\Screen;
+use App\Support\Time\ClockDisplayQr;
 
 /**
- * Dynamische QR op een scherm. Een Clock Point wisselt elke 30 seconden.
- * Een scherm dat alleen aan een lokaal hangt, wisselt elk uur.
+ * Dynamische QR op een scherm. Een Clock Point wisselt volgens
+ * time.display_window_seconds (standaard 10 minuten). Een scherm dat alleen
+ * aan een lokaal hangt, wisselt elk uur.
  */
 final class ScreenQr
 {
-    public const WINDOW_CLOCK = 30;
-
     public const WINDOW_UNIT = 3600;
 
     public static function windowSeconds(Screen $screen): int
     {
         if ($screen->clock_point_id !== null) {
-            return self::WINDOW_CLOCK;
+            return ClockDisplayQr::windowSeconds();
         }
 
         $stored = (int) ($screen->qr_window_seconds ?? 0);
