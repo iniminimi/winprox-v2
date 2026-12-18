@@ -2231,8 +2231,8 @@ Perplexity-User expliciet toe.
 **IndexNow** (Bing e.a.): key-bestand in site-root +
 `php artisan marketing:indexnow-submit` na deploy/content-wijziging (`config/indexnow.php`).
 App/QR-portals blijven cookie/`?lang=` (geen SEO-prefix).
-**Marktdomeinen:** `winprox.be` (nl + fr) en later `winprox.nl` (nl) naast `winprox.app`.
-Standaard uit (`MARKETING_BE_LIVE` / `MARKETING_NL_LIVE` in `config/marketing.php`).
+**Marktdomeinen:** `winprox.be` (nl + fr) en `winprox.nl` (nl) naast `winprox.app`; beide staan online sinds 18 december 2026.
+Live per markt via `MARKETING_BE_LIVE` / `MARKETING_NL_LIVE` (server-`.env`, `config/marketing.php`; standaard uit, zodat een deploy vóór DNS niets openzet).
 Uit: apex én www 302 naar `.app`, geen hreflang. Aan: marketing, juridisch en fiches
 blijven op het domein; hreflang `nl-BE` / `fr-BE`; app-paden 302 naar `.app`.
 `MARKETING_*_PERMANENT=true` maakt die redirects en `www` → apex 301.
