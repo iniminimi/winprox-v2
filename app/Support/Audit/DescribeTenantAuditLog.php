@@ -14,7 +14,9 @@ use App\Models\Tenant;
 use App\Models\Unit;
 use App\Models\User;
 use App\Models\Worker;
+use App\Models\WorkerDevice;
 use App\Models\WorkShift;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -43,6 +45,32 @@ final class DescribeTenantAuditLog
     ];
 
     /**
+     * Acties die een uitvoerder zelf doet (zonder gebruiker): de uitvoerder is
+     * dan de actor, niet "Automatisch (systeem)".
+     *
+     * @var list<string>
+     */
+    private const WORKER_SELF_ACTIONS = [
+        'worker.push_subscribed',
+        'worker.passkey_registered',
+        'worker.clock_display_pin_set',
+        'worker.clock_reminders_updated',
+        'worker.clock_device_bound',
+        'unit_album.photo_uploaded',
+    ];
+
+    /**
+     * Roosteracties met een week/aantal-payload (week_start, worker_ids, count).
+     *
+     * @var list<string>
+     */
+    private const SCHEDULE_ACTIONS = [
+        'time.schedule.saved',
+        'time.schedule.published',
+        'time.schedule.copied',
+    ];
+
+    /**
      * @param  iterable<int, AuditLog>  $logs
      * @return Collection<int, array{title: string, meta: string, context: string|null, action: string}>
      */
@@ -63,22 +91,74 @@ final class DescribeTenantAuditLog
     private function describe(AuditLog $log, array $subjects): array
     {
         $subjectKey = $this->subjectKeyFor($log);
-        $subject = $subjectKey !== null ? ($subjects[$subjectKey] ?? null) : null;
+        $subject = $this->subjectLabel($log, $subjectKey, $subjects);
+        $actor = $this->actorFor($log, $subjects);
+        $title = $this->sentenceFor($log, $actor, $subject);
+        $when = $log->created_at?->timezone(config('app.timezone'))->locale(app()->getLocale())->isoFormat('ddd D MMM · HH:mm') ?? '';
 
-        if ($subject === null && $subjectKey !== null) {
-            $subject = $this->missingSubjectLabel($log, $subjectKey);
-        }
-
-        $actor = $log->user?->name
-            ?? $log->user?->email
-            ?? __('audit.actor_system');
+        // Elke regel toont wie het deed: staat de actor niet in de zin, dan vooraan in de meta.
+        $meta = str_contains($title, $actor) ? $when : $actor.' · '.$when;
 
         return [
-            'title' => $this->sentenceFor($log, $actor, $subject),
-            'meta' => $log->created_at?->timezone(config('app.timezone'))->locale(app()->getLocale())->isoFormat('ddd D MMM · HH:mm') ?? '',
+            'title' => $title,
+            'meta' => $meta,
             'context' => $this->contextFor($log, $subjectKey, $subjects),
             'action' => $log->action,
         ];
+    }
+
+    /**
+     * Gebruiker, anders de uitvoerder die het zelf deed, anders "Automatisch (systeem)".
+     *
+     * @param  array<string, string>  $subjects
+     */
+    private function actorFor(AuditLog $log, array $subjects): string
+    {
+        $user = $log->user?->name ?? $log->user?->email;
+        if (is_string($user) && $user !== '') {
+            return $user;
+        }
+
+        if (in_array($log->action, self::WORKER_SELF_ACTIONS, true)) {
+            $workerKey = $this->workerKeyFor($log);
+            $name = $workerKey !== null ? ($subjects[$workerKey] ?? null) : null;
+            if ($name === null && $log->model_type === WorkerDevice::class) {
+                $name = $subjects[$log->model_type.':'.(int) $log->model_id] ?? null;
+            }
+            if (is_string($name) && $name !== '') {
+                return $name;
+            }
+        }
+
+        return __('audit.actor_system');
+    }
+
+    /**
+     * Onderwerp: het model, anders de uitvoerder/locatie/… uit de payload.
+     * "Verwijderde …" alleen als het type gekend is en het record echt weg is.
+     *
+     * @param  array<string, string>  $subjects
+     */
+    private function subjectLabel(AuditLog $log, ?string $subjectKey, array $subjects): ?string
+    {
+        if ($subjectKey === null) {
+            return null;
+        }
+
+        if (isset($subjects[$subjectKey])) {
+            return $subjects[$subjectKey];
+        }
+
+        $payloadKey = $this->payloadSubjectKeyFor($log);
+        if ($payloadKey !== null && isset($subjects[$payloadKey])) {
+            return $subjects[$payloadKey];
+        }
+
+        [$class, $id] = explode(':', $subjectKey);
+
+        return $this->isResolvable($class)
+            ? __('audit.subject_missing', ['type' => $this->typeLabel($class), 'id' => $id])
+            : __('audit.subject_ref', ['type' => $this->typeLabel($class), 'id' => $id]);
     }
 
     /**
@@ -101,7 +181,7 @@ final class DescribeTenantAuditLog
                 return strtr($template, [
                     ':actor' => $actor,
                     ':subject' => $subject ?? __('audit.subjects.default'),
-                    ':count' => (string) ($payload['target_count'] ?? ''),
+                    ':count' => (string) ($payload['target_count'] ?? $payload['count'] ?? ''),
                 ]);
             }
         }
@@ -123,16 +203,16 @@ final class DescribeTenantAuditLog
     private function contextFor(AuditLog $log, ?string $subjectKey, array $subjects): ?string
     {
         $payload = is_array($log->payload) ? $log->payload : [];
+
+        if (in_array($log->action, self::SCHEDULE_ACTIONS, true)) {
+            return $this->scheduleContext($log->action, $payload, $subjects);
+        }
+
         $parts = [];
 
         if ($subjectKey !== null) {
             [$class, $id] = explode(':', $subjectKey);
-            $typeKey = 'audit.subjects.'.Str::snake(class_basename($class));
-
-            /** @var mixed $typeLabel */
-            $typeLabel = __($typeKey);
-            $type = is_string($typeLabel) && $typeLabel !== $typeKey ? $typeLabel : __('audit.subjects.default');
-            $parts[] = Str::ucfirst($type).' #'.$id;
+            $parts[] = Str::ucfirst($this->typeLabel($class)).' #'.$id;
         }
 
         foreach (['reason', 'description', 'name', 'target_name', 'email'] as $field) {
@@ -163,6 +243,14 @@ final class DescribeTenantAuditLog
             return $log->model_type.':'.(int) $log->model_id;
         }
 
+        return $this->payloadSubjectKeyFor($log);
+    }
+
+    /**
+     * Eerste onderwerp-id in de payload (worker_id, location_id, …).
+     */
+    private function payloadSubjectKeyFor(AuditLog $log): ?string
+    {
         $payload = is_array($log->payload) ? $log->payload : [];
         foreach (self::PAYLOAD_SUBJECT_KEYS as $field => $class) {
             $id = $payload[$field] ?? null;
@@ -182,10 +270,23 @@ final class DescribeTenantAuditLog
     {
         $wanted = [];
         foreach ($logs as $log) {
-            $key = $this->subjectKeyFor($log);
-            if ($key !== null) {
+            $keys = [
+                $this->subjectKeyFor($log),
+                $this->payloadSubjectKeyFor($log),
+                $this->workerKeyFor($log),
+            ];
+
+            // Rooster met één uitvoerder: naam tonen in de context.
+            $workerIds = is_array($log->payload) ? ($log->payload['worker_ids'] ?? null) : null;
+            if (in_array($log->action, self::SCHEDULE_ACTIONS, true) && is_array($workerIds) && count($workerIds) === 1) {
+                $keys[] = Worker::class.':'.(int) reset($workerIds);
+            }
+
+            foreach (array_filter($keys) as $key) {
                 [$class, $id] = explode(':', $key);
-                $wanted[$class][(int) $id] = true;
+                if ((int) $id > 0) {
+                    $wanted[$class][(int) $id] = true;
+                }
             }
         }
 
@@ -207,6 +308,9 @@ final class DescribeTenantAuditLog
         return match ($class) {
             Worker::class => Worker::query()->whereIn('id', $ids)->get()
                 ->mapWithKeys(fn (Worker $m) => [$class.':'.$m->id => $m->displayName()])->all(),
+            WorkerDevice::class => WorkerDevice::query()->with('worker')->whereIn('id', $ids)->get()
+                ->filter(fn (WorkerDevice $m) => $m->worker !== null)
+                ->mapWithKeys(fn (WorkerDevice $m) => [$class.':'.$m->id => $m->worker->displayName()])->all(),
             WorkShift::class => WorkShift::query()->with('worker')->whereIn('id', $ids)->get()
                 ->mapWithKeys(fn (WorkShift $m) => [$class.':'.$m->id => $m->worker?->displayName()
                     ?? __('audit.subject_missing_plain')])->all(),
@@ -231,15 +335,101 @@ final class DescribeTenantAuditLog
         };
     }
 
-    private function missingSubjectLabel(AuditLog $log, string $subjectKey): string
+    /**
+     * Types die resolveModelLabels kent: alleen daar betekent "niet gevonden" echt verwijderd.
+     */
+    private function isResolvable(string $class): bool
     {
-        [$class, $id] = explode(':', $subjectKey);
+        return in_array($class, [
+            Worker::class, WorkerDevice::class, WorkShift::class, PlannedShift::class, Customer::class,
+            Location::class, Unit::class, InternalTeam::class, ClockPoint::class, User::class, Tenant::class,
+        ], true);
+    }
+
+    private function typeLabel(string $class): string
+    {
         $typeKey = 'audit.subjects.'.Str::snake(class_basename($class));
 
         /** @var mixed $label */
         $label = __($typeKey);
-        $type = is_string($label) && $label !== $typeKey ? $label : __('audit.subjects.default');
 
-        return __('audit.subject_missing', ['type' => $type, 'id' => $id]);
+        return is_string($label) && $label !== $typeKey ? $label : __('audit.subjects.default');
+    }
+
+    /**
+     * Uitvoerder uit de payload (worker_id) of het model zelf.
+     */
+    private function workerKeyFor(AuditLog $log): ?string
+    {
+        if ($log->model_type === Worker::class && (int) $log->model_id > 0) {
+            return Worker::class.':'.(int) $log->model_id;
+        }
+
+        $payload = is_array($log->payload) ? $log->payload : [];
+        $id = $payload['worker_id'] ?? null;
+
+        return is_numeric($id) && (int) $id > 0 ? Worker::class.':'.(int) $id : null;
+    }
+
+    /**
+     * "Week van 14 dec. · 12 diensten · 3 uitvoerders", of bij één uitvoerder op
+     * één dag: "Jan Peeters · ma. 14 dec.".
+     *
+     * @param  array<string, mixed>  $payload
+     * @param  array<string, string>  $subjects
+     */
+    private function scheduleContext(string $action, array $payload, array $subjects): ?string
+    {
+        $workerIds = array_values(array_filter(
+            is_array($payload['worker_ids'] ?? null) ? $payload['worker_ids'] : [],
+            fn ($id) => is_numeric($id) && (int) $id > 0,
+        ));
+        $dates = is_array($payload['dates'] ?? null) ? array_values($payload['dates']) : [];
+        $count = is_numeric($payload['count'] ?? null) ? (int) $payload['count'] : null;
+        $singleWorker = count($workerIds) === 1
+            ? ($subjects[Worker::class.':'.(int) $workerIds[0]] ?? null)
+            : null;
+
+        $parts = [];
+
+        if ($action === 'time.schedule.copied') {
+            $from = $this->dateLabel($payload['source_week_start'] ?? null, 'D MMM');
+            $to = $this->dateLabel($payload['target_week_start'] ?? null, 'D MMM');
+            if ($from !== null && $to !== null) {
+                $parts[] = __('audit.details.week_copy', ['from' => $from, 'to' => $to]);
+            }
+        } elseif (count($dates) === 1 && ($day = $this->dateLabel($dates[0], 'ddd D MMM')) !== null) {
+            if ($singleWorker !== null) {
+                return $singleWorker.' · '.$day;
+            }
+            $parts[] = $day;
+        } elseif (($week = $this->dateLabel($payload['week_start'] ?? null, 'D MMM')) !== null) {
+            $parts[] = __('audit.details.week', ['date' => $week]);
+        }
+
+        if ($count !== null) {
+            $parts[] = trans_choice('audit.details.shifts', $count, ['count' => $count]);
+        }
+
+        if ($singleWorker !== null) {
+            $parts[] = $singleWorker;
+        } elseif ($workerIds !== []) {
+            $parts[] = trans_choice('audit.details.workers', count($workerIds), ['count' => count($workerIds)]);
+        }
+
+        return $parts === [] ? null : implode(' · ', $parts);
+    }
+
+    private function dateLabel(mixed $value, string $format): ?string
+    {
+        if (! is_string($value) || preg_match('/^\d{4}-\d{2}-\d{2}/', $value) !== 1) {
+            return null;
+        }
+
+        try {
+            return CarbonImmutable::parse(substr($value, 0, 10))->locale(app()->getLocale())->isoFormat($format);
+        } catch (\Throwable) {
+            return null;
+        }
     }
 }

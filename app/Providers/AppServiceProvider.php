@@ -6,10 +6,16 @@ use App\Actions\Ota\CreateFirmwareUploadKeyAction;
 use App\Contracts\TranslationSyncRemoteClient;
 use App\Contracts\WebhookEvent;
 use App\Contracts\WebPushClient;
+use App\Events\Issues\IssueCreated;
+use App\Events\Time\SchedulePublished;
+use App\Events\Time\ScheduleSaved;
 use App\Listeners\AppendEmailUnsubscribeFooterToMessage;
 use App\Listeners\BlockUnsubscribedEmailRecipients;
 use App\Listeners\DispatchWebhooksForDomainEvent;
+use App\Listeners\NotifySubscribedUsersOfNewQrIssue;
+use App\Listeners\PrerenderTeamRosterSheetPdfs;
 use App\Listeners\RecordAuditLogForDomainEvent;
+use App\Listeners\RecordBackofficeLogin;
 use App\Models\ContactMessage;
 use App\Models\Tenant;
 use App\Models\User;
@@ -21,6 +27,7 @@ use App\Services\Translation\TranslationProviderInterface;
 use App\Support\JsonTranslationLoader;
 use App\Support\Push\MinishlinkWebPushClient;
 use App\Support\Translation\TranslationSyncRemoteGateway;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
@@ -73,6 +80,10 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen(WebhookEvent::class, DispatchWebhooksForDomainEvent::class);
         Event::listen(WebhookEvent::class, RecordAuditLogForDomainEvent::class);
+        Event::listen(IssueCreated::class, NotifySubscribedUsersOfNewQrIssue::class);
+        Event::listen(SchedulePublished::class, PrerenderTeamRosterSheetPdfs::class);
+        Event::listen(ScheduleSaved::class, PrerenderTeamRosterSheetPdfs::class);
+        Event::listen(Login::class, RecordBackofficeLogin::class);
 
         Event::listen(MessageSending::class, BlockUnsubscribedEmailRecipients::class);
         Event::listen(MessageSending::class, AppendEmailUnsubscribeFooterToMessage::class);

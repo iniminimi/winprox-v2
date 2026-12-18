@@ -32,6 +32,17 @@ class ListTenantAuditLogsAction
         'time.visit.ended',         // werkbezoek-hartslag
         'worker.clock_display_punched', // elke schermprik
         'clock_point.display_secret_rotated', // routine-rotatie
+        'camera.ticket_issued',     // technisch ticket dat het scherm voor zijn camera vraagt
+    ];
+
+    /**
+     * Prefixen zonder auditwaarde voor de beheerder: field_sync.* is het technische
+     * ontvangstbewijs van een offline actie, die zelf al een eigen regel heeft.
+     *
+     * @var list<string>
+     */
+    public const HIDDEN_PREFIXES = [
+        'field_sync.',
     ];
 
     /**
@@ -100,6 +111,11 @@ class ListTenantAuditLogsAction
             ->with(['user'])
             ->where('tenant_id', $tenantId)
             ->whereNotIn('action', array_merge(ListPlatformAuditLogsAction::HIDDEN_ACTIONS, self::HIDDEN_ACTIONS))
+            ->where(function ($q): void {
+                foreach (self::HIDDEN_PREFIXES as $prefix) {
+                    $q->where('action', 'not like', $prefix.'%');
+                }
+            })
             // time.shift.ended alleen tonen als het een automatische (systeem-)
             // afsluiting betreft; gewone uitkloks en geforceerde afsluitingen
             // hebben hun eigen leesbaardere registraties.

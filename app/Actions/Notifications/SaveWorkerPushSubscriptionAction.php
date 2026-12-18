@@ -59,6 +59,9 @@ class SaveWorkerPushSubscriptionAction
                 ])->save();
             });
 
+        // Het portaal meldt het abonnement bij elk bezoek opnieuw; alleen een nieuw endpoint is het loggen waard.
+        $endpointChanged = $device->push_endpoint_hash !== $hash;
+
         $device->forceFill([
             'push_endpoint' => $endpoint,
             'push_endpoint_hash' => $hash,
@@ -66,6 +69,10 @@ class SaveWorkerPushSubscriptionAction
             'push_auth_token' => $authToken,
             'push_locale' => $locale,
         ])->save();
+
+        if (! $endpointChanged) {
+            return true;
+        }
 
         $this->audit->record(
             userId: null,

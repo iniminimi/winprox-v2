@@ -146,4 +146,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
             return response()->json($payload, $status);
         });
-    })->create();
+    })
+    // Listeners staan expliciet in AppServiceProvider::boot. Automatische discovery uit,
+    // anders liep elke listener twee keer (dubbele auditlog-regels en webhooks).
+    ->withEvents(discover: false)
+    ->create();
