@@ -16,6 +16,7 @@ use App\Actions\Time\LoadRosterDayEditorAction;
 use App\Actions\Time\PublishWeekAction;
 use App\Actions\Time\ReplacePlannedShiftAction;
 use App\Actions\Time\ResolveRosterPeriodAction;
+use App\Actions\Time\ResolveRosterScopeAction;
 use App\Actions\Time\RestoreRosterPointAction;
 use App\Actions\Time\SavePlannedDayAction;
 use App\Actions\Time\SavePlannedShiftsAction;
@@ -260,6 +261,7 @@ class RosterIndex extends Component
         $this->normalizeView();
         $this->restoreRememberedView();
         $this->restoreRememberedScope();
+        $this->dropUnavailableScope();
         $this->restoreRememberedStats();
         $this->restoreRememberedFaults();
 
@@ -865,6 +867,7 @@ class RosterIndex extends Component
     public function updatedTeamFilter(mixed $value): void
     {
         $this->teamFilter = $value === '' || $value === null ? null : (int) $value;
+        $this->dropUnavailableScope();
         $this->rememberScope();
         $this->refreshGrid();
     }
@@ -872,6 +875,7 @@ class RosterIndex extends Component
     public function updatedLocationFilter(mixed $value): void
     {
         $this->locationFilter = $value === '' || $value === null ? null : (int) $value;
+        $this->dropUnavailableScope();
         $this->rememberScope();
         $this->syncGroupFiltersFromLocation();
         $this->refreshGrid();
@@ -1902,6 +1906,21 @@ class RosterIndex extends Component
         }
 
         return implode(', ', array_slice($formatted, 0, 5)).' …';
+    }
+
+    /**
+     * Een team of locatie die de keuzelijst niet (meer) toont, valt weg. Anders
+     * staat er "Alle teams" terwijl het rooster stil op een oud team filtert
+     * en leeg blijft tot je herlaadt.
+     */
+    private function dropUnavailableScope(): void
+    {
+        [$this->teamFilter, $this->locationFilter] = app(ResolveRosterScopeAction::class)->handle(
+            (int) Tenancy::id(),
+            $this->teamFilter,
+            $this->locationFilter,
+            auth()->user()?->accessibleLocationIds(),
+        );
     }
 
     private function rememberScope(): void

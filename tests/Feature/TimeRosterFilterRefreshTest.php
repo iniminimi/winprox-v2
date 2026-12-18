@@ -66,3 +66,34 @@ it('stuurt de maandgrid mee bij Week/Maand en de maandnavigatie', function () {
         ->assertDispatched('roster-week-changed', fn (string $name, array $params) => ($params['payload']['period'] ?? null) === 'month'
             && ($params['payload']['dates'][0] ?? null) === now()->addMonthNoOverflow()->startOfMonth()->toDateString());
 });
+
+it('laat een team of locatie vallen die de keuzelijst niet toont', function () {
+    [$tenant, $admin, $team] = filterRefreshTenant();
+    $location = Location::factory()->create(['tenant_id' => $tenant->id]);
+    $inactiveTeam = InternalTeam::factory()->create(['tenant_id' => $tenant->id, 'is_active' => false]);
+    $otherTenant = Tenant::factory()->create(['has_time_module' => true]);
+    $foreignLocation = Location::factory()->create(['tenant_id' => $otherTenant->id]);
+    Tenancy::actAs($tenant->id);
+
+    Livewire::withQueryParams(['team' => $inactiveTeam->id, 'location' => $foreignLocation->id])
+        ->actingAs($admin)
+        ->test(RosterIndex::class)
+        ->assertSet('teamFilter', null)
+        ->assertSet('locationFilter', null)
+        ->assertSee(__('time.schedule.pick_filter'), false);
+
+    // Een oud team mag na het kiezen van een locatie niet stil blijven filteren.
+    Livewire::withQueryParams(['team' => $inactiveTeam->id])
+        ->actingAs($admin)
+        ->test(RosterIndex::class)
+        ->set('teamFilter', $inactiveTeam->id)
+        ->assertSet('teamFilter', null)
+        ->set('locationFilter', $location->id)
+        ->assertSet('locationFilter', $location->id)
+        ->assertSet('teamFilter', null);
+
+    Livewire::actingAs($admin)
+        ->test(RosterIndex::class)
+        ->set('teamFilter', $team->id)
+        ->assertSet('teamFilter', $team->id);
+});
