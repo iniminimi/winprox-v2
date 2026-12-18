@@ -206,39 +206,29 @@
                 </label>
                 @if ($typeGlide)
                 <p class="wp-hint">{{ __('time.schedule.types.glide_hint') }}</p>
-                <div class="wp-field" data-wp-type-planned-hours>
-                    <label class="wp-label" for="type-planned-hours">{{ __('time.schedule.types.planned_hours') }}</label>
-                    <input id="type-planned-hours" class="wp-input wp-input--time" wire:model.blur="typePlannedHours" placeholder="7:36" required>
-                    <p class="wp-hint">{{ __('time.schedule.types.planned_hours_hint') }}</p>
-                    @error('typePlannedHours') <p class="wp-error">{{ $message }}</p> @enderror
-                </div>
-                <div class="wp-half-hour-range">
-                    <div class="wp-field">
-                        <label class="wp-label" for="type-glide-in-start">{{ __('time.schedule.types.glide_in') }}</label>
-                        <input id="type-glide-in-start" class="wp-input wp-input--time" wire:model.blur="typeGlideInStart" placeholder="07:30">
+                <div class="wp-glide-rows" data-wp-type-glide-rows>
+                    <div class="wp-glide-row" data-wp-type-planned-hours>
+                        <label class="wp-label wp-glide-row__label" for="type-planned-hours">{{ __('time.schedule.types.planned_hours') }}</label>
+                        <input id="type-planned-hours" class="wp-input wp-input--time" wire:model.blur="typePlannedHours" placeholder="7:36" required aria-describedby="type-planned-hours-hint">
+                        <p id="type-planned-hours-hint" class="wp-hint wp-glide-row__hint">{{ __('time.schedule.types.planned_hours_hint') }}</p>
                     </div>
-                    <div class="wp-field">
-                        <label class="wp-label" for="type-glide-in-end">{{ __('time.schedule.types.glide_until') }}</label>
+                    @error('typePlannedHours') <p class="wp-error">{{ $message }}</p> @enderror
+                    <div class="wp-glide-row">
+                        <label class="wp-label wp-glide-row__label" for="type-glide-in-start">{{ __('time.schedule.types.glide_in') }}</label>
+                        <input id="type-glide-in-start" class="wp-input wp-input--time" wire:model.blur="typeGlideInStart" placeholder="07:30">
+                        <label class="wp-glide-row__sep" for="type-glide-in-end">{{ __('time.schedule.types.glide_until') }}</label>
                         <input id="type-glide-in-end" class="wp-input wp-input--time" wire:model="typeGlideInEnd" placeholder="09:00">
                     </div>
-                </div>
-                <div class="wp-half-hour-range">
-                    <div class="wp-field">
-                        <label class="wp-label" for="type-glide-break-start">{{ __('time.schedule.types.glide_break') }}</label>
+                    <div class="wp-glide-row">
+                        <label class="wp-label wp-glide-row__label" for="type-glide-break-start">{{ __('time.schedule.types.glide_break') }}</label>
                         <input id="type-glide-break-start" class="wp-input wp-input--time" wire:model="typeGlideBreakStart" placeholder="11:30">
-                    </div>
-                    <div class="wp-field">
-                        <label class="wp-label" for="type-glide-break-end">{{ __('time.schedule.types.glide_until') }}</label>
+                        <label class="wp-glide-row__sep" for="type-glide-break-end">{{ __('time.schedule.types.glide_until') }}</label>
                         <input id="type-glide-break-end" class="wp-input wp-input--time" wire:model="typeGlideBreakEnd" placeholder="14:00">
                     </div>
-                </div>
-                <div class="wp-half-hour-range">
-                    <div class="wp-field">
-                        <label class="wp-label" for="type-glide-out-start">{{ __('time.schedule.types.glide_out') }}</label>
+                    <div class="wp-glide-row">
+                        <label class="wp-label wp-glide-row__label" for="type-glide-out-start">{{ __('time.schedule.types.glide_out') }}</label>
                         <input id="type-glide-out-start" class="wp-input wp-input--time" wire:model="typeGlideOutStart" placeholder="16:00">
-                    </div>
-                    <div class="wp-field">
-                        <label class="wp-label" for="type-glide-out-end">{{ __('time.schedule.types.glide_until') }}</label>
+                        <label class="wp-glide-row__sep" for="type-glide-out-end">{{ __('time.schedule.types.glide_until') }}</label>
                         <input id="type-glide-out-end" class="wp-input wp-input--time" wire:model.blur="typeGlideOutEnd" placeholder="18:00">
                     </div>
                 </div>
