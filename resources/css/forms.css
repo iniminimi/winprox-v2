@@ -295,6 +295,32 @@
     color: var(--wp-danger-text);
 }
 
+/* Veld met een foutmelding (aria-invalid): rode rand, ook bij focus. */
+.wp-input[aria-invalid="true"],
+.wp-select[aria-invalid="true"],
+.wp-textarea[aria-invalid="true"] {
+    border-color: var(--wp-danger);
+}
+
+.wp-input[aria-invalid="true"]:focus,
+.wp-select[aria-invalid="true"]:focus,
+.wp-textarea[aria-invalid="true"]:focus {
+    border-color: var(--wp-danger);
+    box-shadow: 0 0 0 3px var(--wp-danger-soft);
+}
+
+/* In een glijdende-urenregel staat de melding onder het eerste uurvak. */
+.wp-glide-rows > .wp-error {
+    margin-top: -0.25rem;
+    padding-left: calc(10rem + 0.625rem);
+}
+
+@media (max-width: 30rem) {
+    .wp-glide-rows > .wp-error {
+        padding-left: 0;
+    }
+}
+
 .wp-char-counter {
     margin-top: 0.25rem;
     font-size: 0.75rem;

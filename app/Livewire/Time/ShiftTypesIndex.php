@@ -40,6 +40,21 @@ class ShiftTypesIndex extends Component
     use AuthorizesRequests;
     use ProvidesTimeNavAlarmCount;
 
+    /** Uur zoals het uurrooster het leest: 7:30, 07:30 of 0730 (00:00 t/m 23:59). */
+    private const TIME_PATTERN = '/^\s*([01]?\d|2[0-3]):?[0-5]\d\s*$/';
+
+    /** Tijdvelden van het formulier; elk toont zijn eigen foutmelding. */
+    private const TIME_FIELDS = [
+        'typeStart',
+        'typeEnd',
+        'typeGlideInStart',
+        'typeGlideInEnd',
+        'typeGlideBreakStart',
+        'typeGlideBreakEnd',
+        'typeGlideOutStart',
+        'typeGlideOutEnd',
+    ];
+
     public bool $showModal = false;
 
     public bool $showOrgConfirm = false;
@@ -511,22 +526,27 @@ class ShiftTypesIndex extends Component
             'typeColor' => $rules['color'],
         ];
         if ($this->typeKind === ShiftTypeKind::Work->value) {
-            $fieldRules['typeStart'] = $rules['start_time'];
-            $fieldRules['typeEnd'] = $rules['end_time'];
+            $fieldRules['typeStart'] = [...$rules['start_time'], 'regex:'.self::TIME_PATTERN];
+            $fieldRules['typeEnd'] = [...$rules['end_time'], 'regex:'.self::TIME_PATTERN];
             $fieldRules['typeBreak'] = $rules['break_minutes'];
             if ($this->typeGlide) {
                 $fieldRules['typePlannedHours'] = SaveShiftTypeRequest::plannedHoursRules();
-                $fieldRules['typeGlideInStart'] = $rules['glide_in_start'];
-                $fieldRules['typeGlideInEnd'] = $rules['glide_in_end'];
-                $fieldRules['typeGlideBreakStart'] = $rules['glide_break_start'];
-                $fieldRules['typeGlideBreakEnd'] = $rules['glide_break_end'];
-                $fieldRules['typeGlideOutStart'] = $rules['glide_out_start'];
-                $fieldRules['typeGlideOutEnd'] = $rules['glide_out_end'];
+                $fieldRules['typeGlideInStart'] = [...$rules['glide_in_start'], 'regex:'.self::TIME_PATTERN];
+                $fieldRules['typeGlideInEnd'] = [...$rules['glide_in_end'], 'regex:'.self::TIME_PATTERN];
+                $fieldRules['typeGlideBreakStart'] = [...$rules['glide_break_start'], 'regex:'.self::TIME_PATTERN];
+                $fieldRules['typeGlideBreakEnd'] = [...$rules['glide_break_end'], 'regex:'.self::TIME_PATTERN];
+                $fieldRules['typeGlideOutStart'] = [...$rules['glide_out_start'], 'regex:'.self::TIME_PATTERN];
+                $fieldRules['typeGlideOutEnd'] = [...$rules['glide_out_end'], 'regex:'.self::TIME_PATTERN];
             }
         }
 
         try {
-            return $this->validate($fieldRules, [], [
+            $timeMessages = [];
+            foreach (self::TIME_FIELDS as $field) {
+                $timeMessages[$field.'.regex'] = __('time.schedule.errors.invalid_time');
+            }
+
+            return $this->validate($fieldRules, $timeMessages, [
                 'typeCode' => __('time.schedule.types.code'),
                 'typeLabel' => __('time.schedule.types.label'),
                 'typeKind' => __('time.schedule.types.kind'),
@@ -714,6 +734,52 @@ class ShiftTypesIndex extends Component
             ->all();
     }
 
+    /**
+     * Veld van een ongeldige of omgekeerde tijd: eerst een vak dat geen uu:mm
+     * is, anders het eindvak van het eerste venster dat niet na de start eindigt.
+     */
+    private function timeErrorField(): string
+    {
+        $pairs = [['typeStart', 'typeEnd']];
+        if ($this->typeGlide) {
+            $pairs[] = ['typeGlideInStart', 'typeGlideInEnd'];
+            $pairs[] = ['typeGlideBreakStart', 'typeGlideBreakEnd'];
+            $pairs[] = ['typeGlideOutStart', 'typeGlideOutEnd'];
+        }
+        foreach ($pairs as [$from, $until]) {
+            foreach ([$from, $until] as $field) {
+                if (preg_match(self::TIME_PATTERN, (string) $this->{$field}) !== 1) {
+                    return $field;
+                }
+            }
+        }
+        foreach ($pairs as [$from, $until]) {
+            if (ShiftType::timeToMinutes($this->clockTime((string) $this->{$until})) <= ShiftType::timeToMinutes($this->clockTime((string) $this->{$from}))) {
+                return $until;
+            }
+        }
+
+        return 'typeStart';
+    }
+
+    private function clockTime(string $value): string
+    {
+        $digits = str_replace(':', '', trim($value));
+
+        return substr($digits, 0, -2).':'.substr($digits, -2);
+    }
+
+    private function firstEmptyGlideField(): string
+    {
+        foreach (self::TIME_FIELDS as $field) {
+            if (str_starts_with($field, 'typeGlide') && trim((string) $this->{$field}) === '') {
+                return $field;
+            }
+        }
+
+        return 'typeGlideInStart';
+    }
+
     private function addTypeError(RosterValidationException|InvalidArgumentException $e): void
     {
         $key = $e->getMessage();
@@ -726,6 +792,13 @@ class ShiftTypesIndex extends Component
             'time.schedule.errors.glide_break_short' => 'typeBreak',
             'time.schedule.errors.glide_planned_required',
             'time.schedule.errors.glide_planned_too_long' => 'typePlannedHours',
+            'time.schedule.errors.invalid_time',
+            'time.schedule.errors.night_not_allowed' => $this->timeErrorField(),
+            'time.schedule.errors.glide_incomplete' => $this->firstEmptyGlideField(),
+            'time.schedule.errors.glide_in_before_out' => 'typeGlideInEnd',
+            'time.schedule.errors.glide_break_between' => ShiftType::timeToMinutes($this->clockTime((string) $this->typeGlideBreakStart)) < ShiftType::timeToMinutes($this->clockTime((string) $this->typeGlideInEnd))
+                ? 'typeGlideBreakStart'
+                : 'typeGlideBreakEnd',
             default => str_starts_with($key, 'time.schedule.errors.glide_') ? 'typeGlideInStart' : 'typeCode',
         };
         $message = match ($key) {

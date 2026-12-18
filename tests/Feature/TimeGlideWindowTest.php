@@ -325,3 +325,55 @@ it('zet start en einde op het begin en het einde van de glijuren', function () {
         ->assertSet('typeEnd', '15:00')
         ->assertSet('typeGlideInStart', '');
 });
+
+it('zet een ongeldige tijd bij het eigen veld, niet bovenaan bij de code', function (string $field, string $value) {
+    [, $admin] = scheduleTenant();
+
+    Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openCreate')
+        ->set('typeGlide', str_starts_with($field, 'typeGlide'))
+        ->set('typeCode', 'G')
+        ->set('typeLabel', 'Glijdag')
+        ->set('typePlannedHours', '8:00')
+        ->set($field, $value)
+        ->call('save')
+        ->assertHasErrors([$field => 'regex'])
+        ->assertHasNoErrors(['typeCode'])
+        ->assertSee('aria-invalid="true"', false)
+        ->assertSee(__('time.schedule.errors.invalid_time'))
+        ->assertDontSee('wp-flash wp-flash--warning', false);
+})->with([
+    'start' => ['typeStart', '25:00'],
+    'einde' => ['typeEnd', 'abc'],
+    'inklokken van' => ['typeGlideInStart', '7:3'],
+    'inklokken tot' => ['typeGlideInEnd', '9h'],
+    'pauze van' => ['typeGlideBreakStart', '11:75'],
+    'pauze tot' => ['typeGlideBreakEnd', 'x'],
+    'uitklokken van' => ['typeGlideOutStart', '16-00'],
+    'uitklokken tot' => ['typeGlideOutEnd', '24:00'],
+]);
+
+it('zet een omgekeerd of onvolledig glijvenster bij het betrokken veld', function (array $values, string $field) {
+    [, $admin] = scheduleTenant();
+
+    $test = Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openCreate')
+        ->set('typeGlide', true)
+        ->set('typeCode', 'G')
+        ->set('typeLabel', 'Glijdag')
+        ->set('typePlannedHours', '8:00');
+    foreach ($values as $key => $value) {
+        $test->set($key, $value);
+    }
+
+    $test->call('save')
+        ->assertHasErrors([$field])
+        ->assertHasNoErrors(['typeCode'])
+        ->assertDontSee('wp-flash wp-flash--warning', false);
+})->with([
+    'pauze omgekeerd' => [['typeGlideBreakStart' => '14:00', 'typeGlideBreakEnd' => '11:30'], 'typeGlideBreakEnd'],
+    'pauze leeg' => [['typeGlideBreakEnd' => ''], 'typeGlideBreakEnd'],
+    'pauze buiten de vensters' => [['typeGlideBreakStart' => '08:30'], 'typeGlideBreakStart'],
+]);
