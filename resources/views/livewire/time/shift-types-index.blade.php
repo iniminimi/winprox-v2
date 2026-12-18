@@ -142,7 +142,7 @@
                 @if ($typeKind === \App\Enums\ShiftTypeKind::Work->value)
                 @if ($showLocations)
                 <div class="wp-field">
-                    <span class="wp-label">{{ __('time.schedule.types.locations') }}</span>
+                    <span class="wp-label" id="type-locations-label">{{ __('time.schedule.types.locations') }}</span>
                     @if ($canChooseAllLocations)
                         <label class="wp-check">
                             <input type="checkbox" wire:model.live="typeAllLocations">
@@ -150,12 +150,13 @@
                         </label>
                     @endif
                     @if (! $typeAllLocations)
-                        @foreach ($locations as $location)
-                            <label class="wp-check" wire:key="type-location-{{ $location->id }}">
-                                <input type="checkbox" value="{{ $location->id }}" wire:model="typeLocationIds">
-                                {{ $location->name }}
-                            </label>
-                        @endforeach
+                        <x-wp-check-grid
+                            :options="$locations->pluck('name', 'id')"
+                            model="typeLocationIds"
+                            key-prefix="type-location"
+                            role="group"
+                            aria-labelledby="type-locations-label"
+                        />
                     @elseif (! $canChooseAllLocations)
                         <p class="wp-hint">{{ __('time.schedule.types.all_locations') }}</p>
                     @endif

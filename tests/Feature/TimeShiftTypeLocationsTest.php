@@ -272,6 +272,26 @@ it('bewaart locaties vanuit het scherm Shifttypes', function () {
     expect($type->all_locations)->toBeFalse()->and($type->locationIds())->toBe([$brugge->id]);
 });
 
+it('toont de locaties compact in twee kolommen, met scroll bij een lange lijst', function () {
+    [$tenant, $admin] = locTypesTenant();
+
+    Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openCreate')
+        ->assertSet('typeAllLocations', false)
+        ->assertSeeHtml('wp-form-grid-2 wp-check-grid')
+        ->assertSeeHtml('aria-labelledby="type-locations-label"')
+        ->assertSeeHtml('wire:model="typeLocationIds"')
+        ->assertDontSeeHtml('wp-check-grid--scroll');
+
+    Location::factory()->count(7)->create(['tenant_id' => $tenant->id]);
+
+    Livewire::actingAs($admin)
+        ->test(ShiftTypesIndex::class)
+        ->call('openCreate')
+        ->assertSeeHtml('wp-check-grid--scroll');
+});
+
 it('geeft locaties door via de API', function () {
     [$tenant, $admin, $gent, $brugge] = locTypesTenant();
     $token = $admin->createToken('test', ['time:read', 'time:write'])->plainTextToken;
