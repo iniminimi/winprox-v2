@@ -490,20 +490,19 @@
 
                             @if ($unitAllowUnitMeasurements)
                                 <div class="wp-field">
-                                    <span class="wp-label">{{ __('locations.units.fields.measure_fields') }}</span>
-                                    <div class="wp-stack-tight">
-                                        @forelse ($availableMeasureFields as $measureField)
-                                            <label class="wp-check" wire:key="measure-field-opt-{{ $measureField->id }}">
-                                                <input type="checkbox" value="{{ $measureField->id }}" wire:model="unitMeasureFieldIds">
-                                                <span>
-                                                    {{ $measureField->name }}
-                                                    <span class="wp-muted wp-text-sm">({{ __('unit_measurements.types.'.$measureField->type->value) }})</span>
-                                                </span>
-                                            </label>
-                                        @empty
-                                            <p class="wp-muted wp-text-sm">{{ __('unit_measurements.fields.empty') }}</p>
-                                        @endforelse
-                                    </div>
+                                    <span class="wp-label" id="unit-measure-fields-label">{{ __('locations.units.fields.measure_fields') }}</span>
+                                    @if ($availableMeasureFields->isNotEmpty())
+                                        <x-wp-check-grid
+                                            :options="$availableMeasureFields->mapWithKeys(fn ($measureField) => [$measureField->id => $measureField->name])"
+                                            :hints="$availableMeasureFields->mapWithKeys(fn ($measureField) => [$measureField->id => __('unit_measurements.types.'.$measureField->type->value)])"
+                                            model="unitMeasureFieldIds"
+                                            key-prefix="measure-field-opt"
+                                            role="group"
+                                            aria-labelledby="unit-measure-fields-label"
+                                        />
+                                    @else
+                                        <p class="wp-muted wp-text-sm">{{ __('unit_measurements.fields.empty') }}</p>
+                                    @endif
                                     @error('unitMeasureFieldIds') <span class="wp-error">{{ $message }}</span> @enderror
                                     @error('unitMeasureFieldIds.*') <span class="wp-error">{{ $message }}</span> @enderror
                                 </div>
@@ -862,20 +861,19 @@
 
                             @if ($bulkAllowUnitMeasurements)
                                 <div class="wp-field">
-                                    <span class="wp-label">{{ __('locations.units.fields.measure_fields') }}</span>
-                                    <div class="wp-stack-tight">
-                                        @forelse ($availableMeasureFields as $measureField)
-                                            <label class="wp-check" wire:key="bulk-measure-field-opt-{{ $measureField->id }}">
-                                                <input type="checkbox" value="{{ $measureField->id }}" wire:model="bulkMeasureFieldIds">
-                                                <span>
-                                                    {{ $measureField->name }}
-                                                    <span class="wp-muted wp-text-sm">({{ __('unit_measurements.types.'.$measureField->type->value) }})</span>
-                                                </span>
-                                            </label>
-                                        @empty
-                                            <p class="wp-muted wp-text-sm">{{ __('unit_measurements.fields.empty') }}</p>
-                                        @endforelse
-                                    </div>
+                                    <span class="wp-label" id="bulk-measure-fields-label">{{ __('locations.units.fields.measure_fields') }}</span>
+                                    @if ($availableMeasureFields->isNotEmpty())
+                                        <x-wp-check-grid
+                                            :options="$availableMeasureFields->mapWithKeys(fn ($measureField) => [$measureField->id => $measureField->name])"
+                                            :hints="$availableMeasureFields->mapWithKeys(fn ($measureField) => [$measureField->id => __('unit_measurements.types.'.$measureField->type->value)])"
+                                            model="bulkMeasureFieldIds"
+                                            key-prefix="bulk-measure-field-opt"
+                                            role="group"
+                                            aria-labelledby="bulk-measure-fields-label"
+                                        />
+                                    @else
+                                        <p class="wp-muted wp-text-sm">{{ __('unit_measurements.fields.empty') }}</p>
+                                    @endif
                                     @error('bulkMeasureFieldIds') <span class="wp-error">{{ $message }}</span> @enderror
                                     @error('bulkMeasureFieldIds.*') <span class="wp-error">{{ $message }}</span> @enderror
                                 </div>

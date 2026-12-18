@@ -322,7 +322,7 @@
                     </div>
                     @if ($colleagueRole === \App\Models\User::ROLE_EMPLOYEE)
                         <div class="wp-field">
-                            <h3 class="wp-label">{{ __('team.colleagues.modal.locations_title') }}</h3>
+                            <h3 class="wp-label" id="colleague-locations-label">{{ __('team.colleagues.modal.locations_title') }}</h3>
                             <p class="wp-hint">{{ __('team.colleagues.modal.locations_hint') }}</p>
                             <label class="wp-check">
                                 <input type="checkbox" wire:model.live="colleagueAllLocations">
@@ -330,14 +330,13 @@
                             </label>
                             @unless ($colleagueAllLocations)
                             @if ($allLocations->isNotEmpty())
-                                <div class="wp-form-grid-2">
-                                    @foreach ($allLocations as $location)
-                                        <label class="wp-check">
-                                            <input type="checkbox" wire:model="colleagueLocationIds" value="{{ $location->id }}">
-                                            <span>{{ $location->name ?: $location->address }}</span>
-                                        </label>
-                                    @endforeach
-                                </div>
+                                <x-wp-check-grid
+                                    :options="$allLocations->mapWithKeys(fn ($location) => [$location->id => $location->name ?: $location->address])"
+                                    model="colleagueLocationIds"
+                                    key-prefix="colleague-location"
+                                    role="group"
+                                    aria-labelledby="colleague-locations-label"
+                                />
                             @else
                                 <p class="wp-muted">{{ __('team.colleagues.modal.locations_empty') }}</p>
                             @endif
@@ -616,14 +615,14 @@
                                         @endcan
                                         @unless ($workerClocksAllLocations)
                                             <p class="wp-hint">{{ __('team.workers.modal.locations_hint') }}</p>
-                                            <div class="wp-form-grid-2 wp-worker-locations-list">
-                                                @foreach ($allLocations as $location)
-                                                    <label class="wp-check">
-                                                        <input type="checkbox" wire:model.live="selectedWorkerLocationIds" value="{{ $location->id }}">
-                                                        <span>{{ $location->name ?: $location->address }}</span>
-                                                    </label>
-                                                @endforeach
-                                            </div>
+                                            <x-wp-check-grid
+                                                :options="$allLocations->mapWithKeys(fn ($location) => [$location->id => $location->name ?: $location->address])"
+                                                model="selectedWorkerLocationIds"
+                                                live
+                                                key-prefix="worker-location"
+                                                role="group"
+                                                :aria-label="__('team.workers.modal.locations_title')"
+                                            />
                                         @endunless
                                         @error('selectedWorkerLocationIds') <p class="wp-error">{{ $message }}</p> @enderror
                                     @else
@@ -984,7 +983,7 @@
 
                     @unless ($isCheckmate ?? false)
                         <div class="wp-field">
-                            <h3 class="wp-label">{{ __('team.teams.modal.categories_title') }}</h3>
+                            <h3 class="wp-label" id="team-categories-label">{{ __('team.teams.modal.categories_title') }}</h3>
                             <p class="wp-hint">{{ __('team.teams.modal.categories_subtitle') }}</p>
                             @unless ($canSyncTeamCategories)
                                 <p class="wp-hint">{{ __('team.teams.modal.categories_admin_only') }}</p>
@@ -992,17 +991,15 @@
                         </div>
 
                         @if ($categories->isNotEmpty())
-                            <div class="wp-form-grid-2">
-                                @foreach ($categories as $category)
-                                    <label class="wp-check">
-                                        <input type="checkbox"
-                                               wire:model.live="selectedCategoryIds"
-                                               value="{{ $category->id }}"
-                                               @disabled(! $canSyncTeamCategories)>
-                                        <span>{{ $category->localizedName() }}</span>
-                                    </label>
-                                @endforeach
-                            </div>
+                            <x-wp-check-grid
+                                :options="$categories->mapWithKeys(fn ($category) => [$category->id => $category->localizedName()])"
+                                model="selectedCategoryIds"
+                                live
+                                :disabled="! $canSyncTeamCategories"
+                                key-prefix="team-category"
+                                role="group"
+                                aria-labelledby="team-categories-label"
+                            />
                         @else
                             <p class="wp-muted">{{ __('team.teams.modal.categories_empty') }}</p>
                         @endif

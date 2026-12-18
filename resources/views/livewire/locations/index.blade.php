@@ -461,26 +461,21 @@
                 </div>
 
                 <div class="wp-field">
-                    <h3 class="wp-label">{{ __('locations.categories.fields.teams') }}</h3>
+                    <h3 class="wp-label" id="category-teams-label">{{ __('locations.categories.fields.teams') }}</h3>
                     <p class="wp-hint">{{ __('locations.categories.teams_subtitle') }}</p>
                 </div>
 
                 @if ($teams->isNotEmpty())
-                    <div class="wp-form-grid-2">
-                        @foreach ($teams as $team)
-                            @php
-                                $isTeamSelected = in_array($team->id, $selectedCategoryTeamIds, true);
-                            @endphp
-                            <label class="wp-check">
-                                <input type="checkbox"
-                                       wire:model.live="selectedCategoryTeamIds"
-                                       value="{{ $team->id }}"
-                                       @disabled(! $canMutateOpenedCategory)
-                                       @if ($isTeamSelected) checked @endif>
-                                <span>{{ $team->localizedName() }}</span>
-                            </label>
-                        @endforeach
-                    </div>
+                    <x-wp-check-grid
+                        :options="$teams->mapWithKeys(fn ($team) => [$team->id => $team->localizedName()])"
+                        model="selectedCategoryTeamIds"
+                        live
+                        :disabled="! $canMutateOpenedCategory"
+                        :selected="$selectedCategoryTeamIds"
+                        key-prefix="category-team"
+                        role="group"
+                        aria-labelledby="category-teams-label"
+                    />
                 @else
                     <p class="wp-muted">{{ __('locations.categories.teams_empty') }}</p>
                 @endif
