@@ -1521,6 +1521,11 @@ html.wp-backoffice-pwa-installed .wp-backoffice-install {
     grid-template-columns: 1fr;
 }
 
+/* Kaders van Mijn overzicht: ook op de gsm twee naast elkaar. */
+.wp-portal .wp-tiles--stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .wp-portal .wp-card {
     background-color: color-mix(in srgb, var(--wp-surface) 85%, transparent);
 }

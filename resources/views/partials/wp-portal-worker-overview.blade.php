@@ -9,7 +9,7 @@
     $future = $overview->overtime['future'];
     $remaining = $overview->leave->remainingHalves();
 @endphp
-<div class="wp-tiles" data-portal-overview>
+<div class="wp-tiles wp-tiles--stats" data-portal-overview>
     <button type="button" class="wp-tile wp-tile--stat wp-tile--info" wire:click="openHoursBreakdown" @disabled($today === null)>
         <span class="wp-cluster">
             <x-wp-icon name="clock" class="wp-tile-icon" />
