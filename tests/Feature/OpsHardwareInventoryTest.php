@@ -250,7 +250,7 @@ it('laat via OPS gsm wachtwoord zetten, toestel zoeken en help beantwoorden', fu
         ->assertHasNoErrors();
 
     expect(Hash::check('nieuw-wachtwoord-123', $colleague->fresh()->password))->toBeTrue()
-        ->and(HelpChatUnansweredQuestion::query()->whereKey($question->id)->exists())->toBeFalse()
+        ->and(HelpChatUnansweredQuestion::query()->whereKey($question->id)->value('answer'))->toBe('Via Platform of OPS kun je een nieuw wachtwoord zetten.')
         ->and(HelpChatKnowledgeBaseEntry::query()->where('match_key', 'like', '%wachtwoord%')->exists())->toBeTrue();
 });
 

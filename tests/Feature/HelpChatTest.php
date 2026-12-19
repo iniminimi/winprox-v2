@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Livewire\Components\HelpChat;
+use App\Livewire\Platform\Help;
 use App\Mail\HelpChatEscalationToHelpdeskMail;
 use App\Models\ClockPoint;
 use App\Models\HelpChatUnansweredQuestion;
@@ -162,4 +163,38 @@ it('vertaalt de assistent in elke portaaltaal', function (): void {
             expect(Lang::has('help.'.$key, $locale, false))->toBeTrue("help.{$key} ontbreekt in {$locale}");
         }
     }
+});
+
+it('toont het antwoord van de helpdesk alleen aan de vraagsteller', function (): void {
+    $asker = User::factory()->admin()->create();
+    $colleague = User::factory()->admin()->create(['tenant_id' => $asker->tenant_id]);
+    $superuser = User::factory()->create(['is_superuser' => true]);
+    $row = HelpChatUnansweredQuestion::create([
+        'tenant_id' => $asker->tenant_id,
+        'user_id' => $asker->id,
+        'locale' => 'nl',
+        'question' => 'Hoe werkt de verhuismodus?',
+    ]);
+
+    Livewire::actingAs($asker)->test(HelpChat::class)->assertDontSee(__('help.helpdesk_answer'));
+
+    Livewire::actingAs($superuser)->test(Help::class)
+        ->call('openAnswerQuestion', $row->id)
+        ->set('kbAnswer', 'Die staat onder Instellingen.')
+        ->call('saveKb')
+        ->assertHasNoErrors()
+        ->assertViewHas('unanswered', fn ($rows): bool => $rows->isEmpty());
+
+    Livewire::actingAs($colleague)->test(HelpChat::class)->assertDontSee('Die staat onder Instellingen.');
+
+    Livewire::actingAs($asker)->test(HelpChat::class)
+        ->assertSee('Hoe werkt de verhuismodus?')
+        ->assertSee('Die staat onder Instellingen.')
+        ->assertViewHas('hasUnseenAnswer', true)
+        ->dispatch('wp-help-opened')
+        ->assertViewHas('hasUnseenAnswer', false)
+        ->assertSee('Die staat onder Instellingen.');
+
+    $this->travel(31)->days();
+    Livewire::actingAs($asker)->test(HelpChat::class)->assertDontSee('Die staat onder Instellingen.');
 });

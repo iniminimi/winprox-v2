@@ -11,6 +11,8 @@
     "send": "Enviar",
     "escalate": "Reenviar al servicio de ayuda",
     "escalated": "Su pregunta se ha reenviado al servicio de ayuda.",
+    "escalated_followup": "Hemos enviado tu pregunta al servicio de asistencia. La respuesta aparecerá aquí, en el asistente.",
+    "helpdesk_answer": "Respuesta del servicio de asistencia",
     "empty_message": "Escriba una pregunta para empezar.",
     "no_match": "No he encontrado una respuesta coincidente. Puede reenviar esta pregunta al servicio de ayuda.",
     "rate_limited": "Espere un momento — inténtelo de nuevo en un minuto.",

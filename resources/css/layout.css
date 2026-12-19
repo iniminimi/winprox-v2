@@ -911,6 +911,7 @@ html.wp-backoffice-pwa-installed .wp-backoffice-install {
 }
 
 .wp-help-button {
+    position: relative;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
@@ -929,6 +930,17 @@ html.wp-backoffice-pwa-installed .wp-backoffice-install {
         0 0 0 1px rgb(255 255 255 / 0.95) inset,
         0 0 0 2px rgb(6 95 70 / 0.12);
     transition: transform var(--wp-transition), box-shadow var(--wp-transition), background-color var(--wp-transition);
+}
+
+.wp-help-button-dot {
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--wp-surface);
+    border-radius: 999px;
+    background-color: var(--wp-accent);
 }
 
 .wp-help-button:hover {

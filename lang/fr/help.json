@@ -11,6 +11,8 @@
     "send": "Envoyer",
     "escalate": "Transférer au support",
     "escalated": "Votre question a été transférée au support.",
+    "escalated_followup": "Votre question a été transmise au helpdesk. La réponse apparaîtra ici, dans l’assistant.",
+    "helpdesk_answer": "Réponse du helpdesk",
     "empty_message": "Saisissez une question pour commencer.",
     "no_match": "Aucune réponse trouvée. Vous pouvez transférer cette question au support.",
     "rate_limited": "Patientez — réessayez dans une minute.",

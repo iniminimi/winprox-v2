@@ -3,6 +3,8 @@
 namespace App\Livewire\Components;
 
 use App\Actions\HelpChat\EscalateHelpChatAnswerAction;
+use App\Actions\HelpChat\ListHelpChatAnswersAction;
+use App\Actions\HelpChat\MarkHelpChatAnswersSeenAction;
 use App\Actions\HelpChat\ProcessHelpChatMessageAction;
 use App\Models\ClockPoint;
 use App\Models\Tenant;
@@ -74,6 +76,16 @@ class HelpChat extends Component
             'close_fab' => __('help.close_fab'),
             'welcome' => __('help.welcome'),
         ];
+    }
+
+    /** Venster geopend: de antwoorden van de helpdesk zijn gezien. */
+    #[On('wp-help-opened')]
+    public function markAnswersSeen(MarkHelpChatAnswersSeenAction $markSeen): void
+    {
+        $user = $this->portal ? null : auth()->user();
+        if ($user !== null) {
+            $markSeen->handle($user);
+        }
     }
 
     public function send(ProcessHelpChatMessageAction $process): void
@@ -153,7 +165,7 @@ class HelpChat extends Component
 
         array_unshift(
             $this->messages,
-            $this->makeMessage('assistant', __('help.escalated')),
+            $this->makeMessage('assistant', __($this->portal ? 'help.escalated' : 'help.escalated_followup')),
         );
     }
 
@@ -173,7 +185,13 @@ class HelpChat extends Component
 
     public function render()
     {
-        return view('livewire.components.help-chat');
+        $user = $this->portal ? null : auth()->user();
+        $answers = $user !== null ? app(ListHelpChatAnswersAction::class)->handle($user) : collect();
+
+        return view('livewire.components.help-chat', [
+            'answers' => $answers,
+            'hasUnseenAnswer' => $answers->contains(fn ($row): bool => $row->answer_seen_at === null),
+        ]);
     }
 
     private function portalClockPoint(): ?ClockPoint

@@ -11,6 +11,8 @@
     "send": "Send",
     "escalate": "Forward to helpdesk",
     "escalated": "Your question was forwarded to the helpdesk.",
+    "escalated_followup": "We have forwarded your question to the helpdesk. The answer will appear here in the assistant.",
+    "helpdesk_answer": "Answer from the helpdesk",
     "empty_message": "Type a question to get started.",
     "no_match": "I could not find a matching answer. You can forward this question to the helpdesk.",
     "rate_limited": "Please wait — try again in a minute.",

@@ -11,6 +11,8 @@
     "send": "Invia",
     "escalate": "Inoltra all'helpdesk",
     "escalated": "La Sua domanda è stata inoltrata all'helpdesk.",
+    "escalated_followup": "Abbiamo inoltrato la tua domanda all’helpdesk. La risposta apparirà qui, nell’assistente.",
+    "helpdesk_answer": "Risposta dell’helpdesk",
     "empty_message": "Digiti una domanda per iniziare.",
     "no_match": "Non ho trovato una risposta corrispondente. Può inoltrare questa domanda all'helpdesk.",
     "rate_limited": "Attenda — riprovi tra un minuto.",

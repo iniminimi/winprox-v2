@@ -1,8 +1,17 @@
-<div class="wp-help-chat">
+<div class="wp-help-chat" x-init="helpUnseen = @js($hasUnseenAnswer)">
     <div class="wp-help-chat-messages" role="log" aria-live="polite">
         @foreach ($messages as $message)
             <div class="wp-help-chat-bubble wp-help-chat-bubble--{{ $message['role'] }}" wire:key="msg-{{ $message['id'] }}">
                 <p>{!! nl2br(e($message['content'])) !!}</p>
+            </div>
+        @endforeach
+        @foreach ($answers as $answer)
+            <div class="wp-help-chat-bubble wp-help-chat-bubble--user" wire:key="answer-q-{{ $answer->id }}">
+                <p>{!! nl2br(e($answer->question)) !!}</p>
+            </div>
+            <div class="wp-help-chat-bubble wp-help-chat-bubble--assistant" wire:key="answer-a-{{ $answer->id }}">
+                <p class="wp-muted wp-text-sm">{{ __('help.helpdesk_answer') }} · {{ $answer->answered_at->format('d-m-Y') }}</p>
+                <p>{!! nl2br(e($answer->answer)) !!}</p>
             </div>
         @endforeach
     </div>

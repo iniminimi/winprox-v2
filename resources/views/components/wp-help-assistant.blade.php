@@ -4,6 +4,7 @@
     class="wp-help"
     x-data="{
         help: false,
+        helpUnseen: false,
         helpFabShowQuestion: false,
         labels: @js(\App\Livewire\Components\HelpChat::labels()),
         helpVideoUrl: @js(asset('video/assistant_small.mp4')),
@@ -54,6 +55,10 @@
             }
             await this.preloadHelpVideo();
             this.help = true;
+            if (this.helpUnseen) {
+                this.helpUnseen = false;
+                this.$dispatch('wp-help-opened');
+            }
             this.restartHelpVideo();
         },
     }"
@@ -134,6 +139,9 @@
                 ></video>
             </template>
         </span>
+        @unless ($portal)
+            <span class="wp-help-button-dot" x-show="helpUnseen && !help" x-cloak title="{{ __('help.helpdesk_answer') }}"></span>
+        @endunless
         <x-wp-icon name="x-mark" class="wp-icon wp-help-button-icon" x-show="help" x-cloak />
     </button>
 </div>

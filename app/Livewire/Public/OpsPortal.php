@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Livewire\Public;
 
+use App\Actions\HelpChat\AnswerHelpChatQuestionAction;
 use App\Actions\HelpChat\DismissHelpChatUnansweredQuestionAction;
 use App\Actions\HelpChat\SaveHelpChatKbEntryAction;
 use App\Actions\Ops\AuthenticateOpsSuperuserAction;
@@ -301,7 +302,7 @@ class OpsPortal extends Component
             return;
         }
 
-        $question = HelpChatUnansweredQuestion::query()->findOrFail($id);
+        $question = HelpChatUnansweredQuestion::query()->open()->findOrFail($id);
         $this->authorize('delete', $question);
         $this->authorize('create', HelpChatKnowledgeBaseEntry::class);
 
@@ -330,7 +331,7 @@ class OpsPortal extends Component
 
     public function saveAnswer(
         SaveHelpChatKbEntryAction $save,
-        DismissHelpChatUnansweredQuestionAction $dismiss,
+        AnswerHelpChatQuestionAction $answer,
     ): void {
         if ($this->requireAuthedSuperuser() === null) {
             return;
@@ -341,7 +342,7 @@ class OpsPortal extends Component
             return;
         }
 
-        $question = HelpChatUnansweredQuestion::query()->findOrFail($this->answeringQuestionId);
+        $question = HelpChatUnansweredQuestion::query()->open()->findOrFail($this->answeringQuestionId);
         $this->authorize('delete', $question);
 
         $validated = $this->validate([
@@ -377,7 +378,7 @@ class OpsPortal extends Component
             return;
         }
 
-        $dismiss->handle($this->answeringQuestionId);
+        $answer->handle($this->answeringQuestionId, $validated['kbAnswer'], auth()->id());
         $this->closeAnswerQuestion();
         $this->flashMessage = __('ops.flash.help_answered');
         $this->flashType = 'success';
@@ -389,7 +390,7 @@ class OpsPortal extends Component
             return;
         }
 
-        $question = HelpChatUnansweredQuestion::query()->findOrFail($id);
+        $question = HelpChatUnansweredQuestion::query()->open()->findOrFail($id);
         $this->authorize('delete', $question);
         $dismiss->handle($id);
 
@@ -413,7 +414,7 @@ class OpsPortal extends Component
         $unansweredCount = 0;
 
         if ($authed) {
-            $unansweredCount = HelpChatUnansweredQuestion::query()->count();
+            $unansweredCount = HelpChatUnansweredQuestion::query()->open()->count();
 
             if ($this->screen === 'users') {
                 $term = trim($this->userSearch);
@@ -444,7 +445,7 @@ class OpsPortal extends Component
             }
 
             if ($this->screen === 'help') {
-                $unanswered = HelpChatUnansweredQuestion::query()
+                $unanswered = HelpChatUnansweredQuestion::query()->open()
                     ->with(['tenant', 'user'])
                     ->latest('id')
                     ->limit(50)

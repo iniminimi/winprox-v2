@@ -11,6 +11,8 @@
     "send": "Versturen",
     "escalate": "Doorsturen naar helpdesk",
     "escalated": "We hebben je vraag doorgestuurd naar de helpdesk.",
+    "escalated_followup": "We hebben je vraag doorgestuurd naar de helpdesk. Het antwoord verschijnt hier in de assistent.",
+    "helpdesk_answer": "Antwoord van de helpdesk",
     "empty_message": "Typ een vraag om te beginnen.",
     "no_match": "Ik heb geen passend antwoord gevonden. U kunt deze vraag doorsturen naar de helpdesk.",
     "rate_limited": "Even rustig — probeer het over een minuut opnieuw.",

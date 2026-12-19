@@ -99,7 +99,7 @@ it('superuser kan doorgestuurde vraag beantwoorden via knop', function () {
         ->call('saveKb')
         ->assertHasNoErrors();
 
-    expect(HelpChatUnansweredQuestion::query()->find($row->id))->toBeNull();
+    expect(HelpChatUnansweredQuestion::query()->find($row->id)->answer)->toBe('Ga naar Taken en klik Download rapport.');
     expect(HelpChatKnowledgeBaseEntry::query()->where('answer', 'Ga naar Taken en klik Download rapport.')->exists())->toBeTrue();
 });
 

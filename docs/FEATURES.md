@@ -2161,6 +2161,9 @@ battery-PNG-widget als losse kaart (de vijf PNG's zitten in de compacte capsule)
   **Geen automatische helpdesk-mail** — na elk antwoord knop **Doorsturen naar helpdesk**
   (`EscalateHelpChatAnswerAction`: mail + opslaan in `help_chat_unanswered_questions` voor
   superuser-overzicht), ook wanneer de assistent wél een antwoord gaf.
+  Beantwoordt de superuser de vraag (Platform → Help of Ops), dan ziet de vraagsteller het
+  antwoord 30 dagen in de assistent, met een stip op de knop tot het venster geopend is.
+  Een portaalvraag heeft geen account en krijgt geen antwoord in de assistent.
 - Rate-limit (bv. 30/min). Gekoppeld aan de FAQ (§dashboard-assistent = dezelfde feature).
 - Op het **Clock Point-portaal** staat dezelfde knop. Antwoorden komen uit dezelfde hulp.
   Na elk antwoord kan de vraag worden doorgestuurd naar de helpdesk. Er is geen

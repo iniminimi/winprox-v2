@@ -36,7 +36,7 @@ class Dashboard extends Component
                 'users' => User::query()->where('is_superuser', false)->count(),
                 'issues' => Issue::withoutGlobalScope('tenant')->count(),
                 'tasks' => Task::withoutGlobalScope('tenant')->count(),
-                'help' => HelpChatUnansweredQuestion::query()->count(),
+                'help' => HelpChatUnansweredQuestion::query()->open()->count(),
             ],
             'welcomeVisitStats' => $summarizeWelcomeVisits->handle(),
             'recentTenants' => Tenant::query()->latest()->take(5)->get(),

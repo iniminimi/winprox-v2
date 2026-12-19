@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Platform;
 
+use App\Actions\HelpChat\AnswerHelpChatQuestionAction;
 use App\Actions\HelpChat\DeleteHelpChatKbEntryAction;
 use App\Actions\HelpChat\DismissHelpChatUnansweredQuestionAction;
 use App\Actions\HelpChat\EnsureHelpChatKbEntryTranslationSlotsAction;
@@ -61,7 +62,7 @@ class Help extends Component
 
     public function openAnswerQuestion(int $id): void
     {
-        $question = HelpChatUnansweredQuestion::query()->findOrFail($id);
+        $question = HelpChatUnansweredQuestion::query()->open()->findOrFail($id);
         $this->authorize('delete', $question);
         $this->authorize('create', HelpChatKnowledgeBaseEntry::class);
 
@@ -147,7 +148,11 @@ class Help extends Component
         }
 
         if ($this->answeringQuestionId !== null) {
-            app(DismissHelpChatUnansweredQuestionAction::class)->handle($this->answeringQuestionId);
+            app(AnswerHelpChatQuestionAction::class)->handle(
+                $this->answeringQuestionId,
+                $validated['kbAnswer'],
+                auth()->id(),
+            );
         }
 
         $this->closeKbModal();
@@ -163,7 +168,7 @@ class Help extends Component
 
     public function dismissUnanswered(int $id, DismissHelpChatUnansweredQuestionAction $dismiss): void
     {
-        $question = HelpChatUnansweredQuestion::query()->findOrFail($id);
+        $question = HelpChatUnansweredQuestion::query()->open()->findOrFail($id);
         $this->authorize('delete', $question);
 
         $dismiss->handle($id);
@@ -237,7 +242,7 @@ class Help extends Component
     public function render()
     {
         return view('livewire.platform.help', [
-            'unanswered' => HelpChatUnansweredQuestion::query()
+            'unanswered' => HelpChatUnansweredQuestion::query()->open()
                 ->with(['tenant', 'user'])
                 ->latest('id')
                 ->limit(100)
