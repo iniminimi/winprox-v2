@@ -98,7 +98,8 @@
     kann ein angemeldeter Ausführender am Clock-Point-Portal nach
     Bestätigung einsehen, wer aktuell eingestempelt ist; jede Einsicht wird protokolliert
     (Vorname, Name, Datum und Uhrzeit der einsehenden Person).
-    Nach der Anmeldung kann der Ausführende Meine Stunden öffnen: nur die eigenen Schichten des gewählten Monats.
+    Nach der Anmeldung kann der Ausführende Meine Übersicht (ohne Dienstplan: Meine Stunden) öffnen: nur die eigenen Schichten pro Monat und, mit Dienstplan,
+    den eigenen Stand von Überstunden, Urlaub, Ausgleich, Krankheit und anderen Abwesenheiten. Kollegen sehen das nicht.
     Nach Veröffentlichung des Dienstplans zeigt Mein Dienstplan nur die eigenen veröffentlichten Schichten und
     Abwesenheiten (Urlaub, Ausgleich, Krank) des Monats. Diese Codes erfasst der Kunde;
     WinProx speichert sie als Auftragsverarbeiter.

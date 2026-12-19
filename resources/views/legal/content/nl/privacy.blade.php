@@ -98,7 +98,8 @@
     kan een aangemelde uitvoerder op het Clock Point-portaal na
     bevestiging de lijst van wie nu is ingeklokt raadplegen; elke raadpleging wordt gelogd
     (voornaam, naam, datum en uur van de raadpleger).
-    Na aanmelden kan de uitvoerder Mijn uren openen: alleen de eigen diensten van de gekozen maand.
+    Na aanmelden kan de uitvoerder Mijn overzicht (zonder uurrooster: Mijn uren) openen: alleen de eigen diensten per maand en, met uurrooster,
+    de eigen stand van overuren, verlof, recup, ziekte en andere afwezigheden. Collega’s zien dit niet.
     Na publiceren van het uurrooster ziet de uitvoerder Mijn rooster: alleen de eigen gepubliceerde
     diensten en afwezigheden (verlof, recup, ziek) van de maand. Die codes voert de klant in;
     WinProx bewaart ze als verwerker.

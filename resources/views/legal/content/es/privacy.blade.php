@@ -98,7 +98,8 @@
     un trabajador identificado en el portal Clock Point puede,
     tras confirmación, consultar quién está fichado; cada consulta se registra
     (nombre, apellidos, fecha y hora de quien consulta).
-    Tras identificarse, el ejecutor puede abrir Mis horas: solo sus propios turnos del mes elegido.
+    Tras identificarse, el ejecutor puede abrir Mi resumen (sin cuadrante: Mis horas): solo sus propios turnos por mes y, con cuadrante,
+    su propia situación de horas extra, vacaciones, compensación, bajas y otras ausencias. Los compañeros no la ven.
     Tras publicar el cuadrante, Mi cuadrante muestra solo sus turnos y ausencias publicados
     (permiso, compensación, baja) del mes. Esos códigos los introduce el cliente;
     WinProx los guarda como encargado.

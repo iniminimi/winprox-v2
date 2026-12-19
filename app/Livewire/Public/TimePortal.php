@@ -46,6 +46,7 @@ use App\Actions\Time\StartWorkBreakAction;
 use App\Actions\Time\StartWorkVisitAction;
 use App\Actions\Time\SuggestNearbyClockUnitsAction;
 use App\Actions\Time\TransferOpenWorkShiftToClockPointAction;
+use App\Actions\Time\ShowWorkerOverviewAction;
 use App\Actions\Time\WorkerLeaveBalanceAction;
 use App\Actions\Time\WorkerRecupBalanceAction;
 use App\Actions\Units\RecordUnitCheckAndApplyTasksAction;
@@ -227,6 +228,10 @@ class TimePortal extends Component
 
     #[Locked]
     public bool $hoursListOpen = false;
+
+    /** Opbouw van het urensaldo, binnen Mijn overzicht. */
+    #[Locked]
+    public bool $hoursBreakdownOpen = false;
 
     #[Locked]
     public bool $scheduleListOpen = false;
@@ -628,7 +633,7 @@ class TimePortal extends Component
     private function forgetPortalSignInState(): void
     {
         $this->taskBaselineSyncedThisVisit = false;
-        $this->reset(['first_name', 'last_name', 'sign_in_icon_slug', 'selected_icon_slug', 'showRegisterForm', 'pin_code', 'pin_code_confirm', 'ownDeviceReleaseOffered', 'rosterAckOpen', 'rosterListOpen', 'hoursListOpen', 'hoursMonth', 'rosterAcknowledged', 'scheduleListOpen', 'scheduleMonth', 'scheduleChangedDates', 'schedulePublishedFrom', 'teamScheduleOpen', 'teamScheduleWeek', 'teamPdfLocationId', 'absenceListOpen', 'absenceKind', 'absenceShiftTypeId', 'absenceDateFrom', 'absenceDateTo', 'absenceHalfDay', 'absenceDescription', 'completingTaskId', 'checkingUnitId', 'skipRoundTaskId', 'flashMessage', 'flashMessageKey', 'flashMessageReplace', 'homescreenHelpOpen', 'teamleaderOpen', 'teamDocumentsOpen', 'teamAnnouncementsOpen', 'openScreen', 'messagesOpen', 'messagesWith', 'messagesContactsOpen', 'messageDescription']);
+        $this->reset(['first_name', 'last_name', 'sign_in_icon_slug', 'selected_icon_slug', 'showRegisterForm', 'pin_code', 'pin_code_confirm', 'ownDeviceReleaseOffered', 'rosterAckOpen', 'rosterListOpen', 'hoursListOpen', 'hoursBreakdownOpen', 'hoursMonth', 'rosterAcknowledged', 'scheduleListOpen', 'scheduleMonth', 'scheduleChangedDates', 'schedulePublishedFrom', 'teamScheduleOpen', 'teamScheduleWeek', 'teamPdfLocationId', 'absenceListOpen', 'absenceKind', 'absenceShiftTypeId', 'absenceDateFrom', 'absenceDateTo', 'absenceHalfDay', 'absenceDescription', 'completingTaskId', 'checkingUnitId', 'skipRoundTaskId', 'flashMessage', 'flashMessageKey', 'flashMessageReplace', 'homescreenHelpOpen', 'teamleaderOpen', 'teamDocumentsOpen', 'teamAnnouncementsOpen', 'openScreen', 'messagesOpen', 'messagesWith', 'messagesContactsOpen', 'messageDescription']);
         $this->resetErrorBag(['identify', 'sign_in_icon_slug', 'selected_icon_slug', 'pin_code', 'pin_code_confirm', 'rosterAcknowledged']);
     }
 
@@ -679,12 +684,26 @@ class TimePortal extends Component
         $this->teamleaderOpen = false;
         $this->closeWorkerLibrary();
         $this->hoursMonth = now()->format('Y-m');
+        $this->hoursBreakdownOpen = false;
         $this->hoursListOpen = true;
     }
 
     public function closeHours(): void
     {
         $this->hoursListOpen = false;
+        $this->hoursBreakdownOpen = false;
+    }
+
+    public function openHoursBreakdown(): void
+    {
+        if ($this->hoursListOpen) {
+            $this->hoursBreakdownOpen = true;
+        }
+    }
+
+    public function closeHoursBreakdown(): void
+    {
+        $this->hoursBreakdownOpen = false;
     }
 
     public function openAlbum(): void
@@ -2465,12 +2484,21 @@ class TimePortal extends Component
         $hours = null;
         $hoursMonthLabel = '';
         $hoursIsCurrentMonth = true;
+        // Zonder uurrooster is er geen urensaldo: dan blijft het Mijn uren (ook op Checkmate).
+        $overviewEnabled = $timeRosterEnabled && ! $checkmateMode;
+        $overview = null;
         if ($canAct && $this->hoursListOpen && $verifiedWorker !== null && $hasTimeModule) {
             $from = $this->hoursMonthStart() ?? now()->startOfMonth();
             $this->hoursMonth = $from->format('Y-m');
             $hours = $listHours->handle($verifiedWorker, $this->tenantId, $from, $from->copy()->endOfMonth());
             $hoursMonthLabel = $from->copy()->locale($this->locale)->translatedFormat('F Y');
             $hoursIsCurrentMonth = $from->isSameMonth(now());
+            if ($overviewEnabled && $portalTenant !== null) {
+                $overview = app(ShowWorkerOverviewAction::class)->handle($portalTenant, $verifiedWorker);
+            }
+        }
+        if ($overview === null || $overview->overtime['today'] === null) {
+            $this->hoursBreakdownOpen = false;
         }
 
         $schedule = null;
@@ -2683,6 +2711,8 @@ class TimePortal extends Component
             'manageWorkersMessage' => $this->manageWorkersMessage,
             'roster' => $roster,
             'hours' => $hours,
+            'overview' => $overview,
+            'overviewEnabled' => $overviewEnabled,
             'hoursMonthLabel' => $hoursMonthLabel,
             'hoursIsCurrentMonth' => $hoursIsCurrentMonth,
             'schedule' => $schedule,

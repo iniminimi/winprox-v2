@@ -913,7 +913,15 @@ productsector op `Tenant`.
   locatie en optioneel bij een unit (het lokaal waar de klok hangt). Een prik bewaart
   `clock_in_clock_point_id` / `clock_out_clock_point_id`. Het lokaal later wijzigen
   herschrijft die prik niet.
-- **Mijn uren** op het Clock Point-portaal (na aanmelden, tegel). Toont **alleen de eigen**
+- **Mijn overzicht** op het Clock Point-portaal (beslist 19 dec 2026; `ShowWorkerOverviewAction`): met
+  uurrooster en niet op Checkmate heet de tegel zo en staan boven de geklokte uren kaders, alleen van de
+  uitvoerder zelf en alleen lezen. **Mijn uren** = kolom Vandaag bij Overuren; **Mijn recup** = kolom
+  Totaal (overuren en recup zijn één pot), met de nog te komen recup erbij; **Mijn verlof** = resterend
+  dit jaar (tik opent Verlof / Afwezigheid, zonder recht "Nog niet ingesteld"); **Mijn ziekte** en een
+  kader per ander afwezigheidstype (alleen als er dagen zijn) = gepubliceerde roosterdagen van dit
+  kalenderjaar, hele dag 1, halve dag of blok met uren 0,5, hoogstens 1 per datum, ook weekenddagen.
+  Een tik op Mijn uren of Mijn recup toont de opbouw (`WorkerRecupBalanceAction::untilToday`) als lijst.
+- **Mijn uren** (tegel zonder uurrooster en op Checkmate; anders het onderste deel van Mijn overzicht). Toont **alleen de eigen**
   dagen van de gekozen maand (eerste inklok, laatste uitklok, pauze, gewerkte tijd;
   meerdere prikken per dag samengevoegd). Vorige/volgende maand; geen correctie,
   geen export, geen uren van collega's. Geen extra QR.
@@ -2380,7 +2388,7 @@ Campagnes hebben een **verplichte landing**; `{{promo_url}}` bouwt die URL met `
   van die uitvoerder tot beheer of teamleader vrijgeeft. Op elk Clock Point-portaal
   staat het startscherm-icoon (Android: één tik; iPhone: Deel). Dat opent de aanmeldlink,
   niet de sticker. (Vervangt de oude team-QR `/team/{token}`.)
-  Met Time: tegel **Mijn uren** (eigen diensten van de gekozen maand) en optioneel tegel
+  Met Time: tegel **Mijn overzicht** (kaders + eigen diensten; zonder uurrooster **Mijn uren**) en optioneel tegel
   **Evacuatielijst** (brandicoon) na aanmelden — alleen als Instellingen → Prikklok-beveiliging
   dat aanzet (**standaard aan**); checkbox dat de raadpleging
   uitzonderlijk is en wordt gelogd; daarna de lijst van ingeklokten (per locatie,

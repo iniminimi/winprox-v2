@@ -98,7 +98,8 @@
     un exécutant identifié sur le portail Clock Point peut, après
     confirmation, consulter qui est pointé ; chaque consultation est enregistrée
     (prénom, nom, date et heure de la personne qui consulte).
-    Après connexion, l’exécutant peut ouvrir Mes heures : uniquement ses propres services du mois choisi.
+    Après connexion, l’exécutant peut ouvrir Mon aperçu (sans planning : Mes heures) : uniquement ses propres services par mois et, avec planning,
+    sa propre situation : heures supplémentaires, congé, récup, maladie et autres absences. Les collègues ne la voient pas.
     Après publication du planning, Mon planning n’affiche que ses services et absences publiés
     (congé, récup, maladie) du mois. Ces codes sont saisis par le client ; WinProx les conserve comme sous-traitant.
     Le client peut fixer une pause minimale non payée par équipe sur la feuille d’heures. S’il n’y a pas (assez)

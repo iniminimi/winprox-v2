@@ -51,12 +51,12 @@ function signInHoursWorker(ClockPoint $clockPoint): mixed
         ->call('signInWithIcon');
 }
 
-it('toont de tegel Mijn uren na aanmelden op Clock Point', function () {
+it('toont de tegel Mijn overzicht na aanmelden op Clock Point', function () {
     [, , $clockPoint] = hoursPortalTenant();
 
     signInHoursWorker($clockPoint)
-        ->assertSee(__('time.portal.hours.tile'), false)
-        ->assertSee(__('time.portal.hours.tile_sub'), false)
+        ->assertSee(__('time.portal.overview.title'), false)
+        ->assertSee(__('time.portal.overview.tile_sub'), false)
         ->assertSet('hoursListOpen', false);
 });
 

@@ -47,7 +47,7 @@
         "meta_title": "Time tracking via Clock Point QR | WinProx",
         "social": {
             "og_title": "Time tracking via Clock Point QR | WinProx",
-            "og_description": "Clock in/out and breaks via Clock Point QR, presence, timesheets, My hours and a per-team minimum break — tied to facility workflows."
+            "og_description": "Clock in/out and breaks via Clock Point QR, presence, timesheets, My overview and a per-team minimum break — tied to facility workflows."
         },
         "eyebrow": "Time",
         "logo_alt": "WinProx Time — punch clock, time tracking and roster",
@@ -86,7 +86,7 @@
                 "One phone per worker, optional PIN and GPS",
                 "Optional evacuation list on Clock Point (Settings, on by default)",
                 "Alarm when hopping Clock Points within 5 min",
-                "My hours on Clock Point (own shifts only)",
+                "My overview on Clock Point (own shifts only)",
                 "Per-team minimum break on the timesheet (no extra CIAO event)",
                 "Request leave or TOIL on Clock Point; staff decide under Time → Requests",
                 "Roster: codes or free times, several blocks per day, week or month",
@@ -163,7 +163,7 @@
                 "Location QR and sticker sheets (e.g. Avery)",
                 "Dynamic QR that can be assigned to a unit later",
                 "Moderation: blur until approval on public pages",
-                "Clock Point: My hours tile (own shifts only)"
+                "Clock Point: My overview tile (own shifts only)"
             ]
         },
         "audience": {

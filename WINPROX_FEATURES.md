@@ -23,7 +23,8 @@ het product doet; voor scherm-voor-scherm bouwspecificatie en backlog, zie **`do
 ## Product (hard)
 
 - **Eén Facility-app:** melding → taken → afhandeling. Geen hospitality, contractors, owners, demo-sector.
-- **Time (optioneel):** prikklok via Clock Point; **Mijn uren** (alleen eigen diensten) en
+- **Time (optioneel):** prikklok via Clock Point; **Mijn overzicht** (eigen stand van uren, verlof,
+  recup en ziekte plus eigen diensten; zonder uurrooster en op Checkmate **Mijn uren**) en
   optionele **minimumpauze per team** op de urenstaat (geen extra CIAO-event). **Uurrooster**
   (week/maand): geplande diensten en afwezigheden (verlof/recup/ziek); publiceren toont
   **Mijn rooster** op Clock Point; beheer ziet gepland vs geklokt. Geplande

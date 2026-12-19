@@ -179,7 +179,7 @@ it('laadt paginahulp voor Time-schermen', function (): void {
         ->and($presenceLabels)->toContain('Manueel inklokken')
         ->and($shiftLabels)->toContain('Manueel inklokken')
         ->and($shiftLabels)->toContain('Minimumpauze')
-        ->and($portalLabels)->toContain('Mijn uren')
+        ->and($portalLabels)->toContain('Mijn overzicht')
         ->and($portalLabels)->toContain('Waar moet ik vandaag naartoe')
         ->and($portalLabels)->toContain('Verlof / Afwezigheid')
         ->and(PageHelp::for('time.absence_requests'))->not->toBeNull()

@@ -98,7 +98,8 @@
     (Settings, on by default), a signed-in worker on the Clock Point portal can,
     after confirmation, consult who is currently clocked in; each consultation is logged
     (first name, last name, date and time of the person who viewed it).
-    After sign-in a worker can open My hours: only their own shifts for the selected month.
+    After sign-in a worker can open My overview (without a roster: My hours): only their own shifts by month and, with a roster,
+    their own balances of overtime, leave, time off in lieu, sickness and other absences. Colleagues do not see this.
     After the roster is published, My roster shows only that worker’s published shifts and absences
     (leave, time off in lieu, sick) for the month. Those codes are entered by the customer;
     WinProx stores them as processor.

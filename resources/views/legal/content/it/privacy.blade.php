@@ -98,7 +98,8 @@
     un esecutore autenticato sul portale Clock Point può,
     dopo conferma, consultare chi è timbrato; ogni consultazione è registrata
     (nome, cognome, data e ora di chi consulta).
-    Dopo l’accesso l’esecutore può aprire Le mie ore: solo i propri turni del mese scelto.
+    Dopo l’accesso l’esecutore può aprire Il mio riepilogo (senza turni pianificati: Le mie ore): solo i propri turni per mese e, con i turni,
+    la propria situazione di straordinari, ferie, recupero, malattia e altre assenze. I colleghi non la vedono.
     Dopo la pubblicazione del turno, Il mio turno mostra solo i propri servizi e assenze pubblicati
     (ferie, recupero, malattia) del mese. Quei codici li inserisce il cliente;
     WinProx li conserva come responsabile del trattamento.

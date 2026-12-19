@@ -363,11 +363,25 @@
 
         @if ($canAct)
             <div class="wp-stack" data-manual-capture="portal-team-signed-in">
-                @if ($hoursListOpen && $hours !== null)
-                    <x-wp-portal-back wire:click="closeHours" />
-                    <x-wp-page-head-title variant="portal" icon="time" :title="__('time.portal.hours.title')">
-                        <p class="wp-muted">{{ __('time.portal.hours.subtitle') }}</p>
+                @if ($hoursListOpen && $hoursBreakdownOpen && $overview !== null)
+                    <x-wp-portal-back wire:click="closeHoursBreakdown" />
+                    <x-wp-page-head-title variant="portal" icon="time" :title="__('time.portal.overview.breakdown_title')">
+                        <p class="wp-muted">{{ __('time.portal.overview.breakdown_subtitle') }}</p>
                     </x-wp-page-head-title>
+                    @include('partials.wp-portal-hours-breakdown', ['overview' => $overview])
+                @elseif ($hoursListOpen && $hours !== null)
+                    <x-wp-portal-back wire:click="closeHours" />
+                    @if ($overview !== null)
+                        <x-wp-page-head-title variant="portal" icon="time" :title="__('time.portal.overview.title')">
+                            <p class="wp-muted">{{ __('time.portal.overview.subtitle') }}</p>
+                        </x-wp-page-head-title>
+                        @include('partials.wp-portal-worker-overview', ['overview' => $overview])
+                        <h2 class="wp-section-title">{{ __('time.portal.overview.clocked_title') }}</h2>
+                    @else
+                        <x-wp-page-head-title variant="portal" icon="time" :title="__('time.portal.hours.title')">
+                            <p class="wp-muted">{{ __('time.portal.hours.subtitle') }}</p>
+                        </x-wp-page-head-title>
+                    @endif
                     @include('partials.wp-portal-worker-hours', [
                         'hours' => $hours,
                         'hoursMonthLabel' => $hoursMonthLabel,
@@ -1140,9 +1154,9 @@
                             <button type="button" class="wp-tile" wire:click="openHours" data-manual-capture-trigger="portal-open-hours">
                                 <span class="wp-cluster">
                                     <x-wp-icon name="clock" class="wp-tile-icon" />
-                                    <span class="wp-tile-title">{{ __('time.portal.hours.tile') }}</span>
+                                    <span class="wp-tile-title">{{ ($overviewEnabled ?? false) ? __('time.portal.overview.title') : __('time.portal.hours.tile') }}</span>
                                 </span>
-                                <span class="wp-tile-sub">{{ __('time.portal.hours.tile_sub') }}</span>
+                                <span class="wp-tile-sub">{{ ($overviewEnabled ?? false) ? __('time.portal.overview.tile_sub') : __('time.portal.hours.tile_sub') }}</span>
                             </button>
                             @if ($checkmateMode ?? false)
                                 <button type="button" class="wp-tile" wire:click="openCustomerForm">

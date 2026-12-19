@@ -47,7 +47,7 @@
         "meta_title": "Rilevazione presenze via Clock Point QR | WinProx",
         "social": {
             "og_title": "Rilevazione presenze via Clock Point QR | WinProx",
-            "og_description": "Timbratura ingresso/uscita e pause via QR Clock Point, presenza, foglio ore, Le mie ore e pausa minima per team — collegati ai flussi facility."
+            "og_description": "Timbratura ingresso/uscita e pause via QR Clock Point, presenza, foglio ore, Il mio riepilogo e pausa minima per team — collegati ai flussi facility."
         },
         "eyebrow": "Time",
         "logo_alt": "WinProx Time — timbratrice, rilevazione orari e turno",
@@ -86,7 +86,7 @@
                 "Un telefono per esecutore, PIN e GPS opzionali",
                 "Elenco evacuazione opzionale su Clock Point (Impostazioni, attivo per impostazione predefinita)",
                 "Allarme se si salta tra Clock Point entro 5 min",
-                "Le mie ore su Clock Point (solo i propri turni)",
+                "Il mio riepilogo su Clock Point (solo i propri turni)",
                 "Pausa minima per team sul foglio ore (nessun evento CIAO extra)",
                 "Chiedere ferie o recupero sul Clock Point; la gestione decide in Time → Richieste",
                 "Turni: codici o orari liberi, più blocchi al giorno, settimana o mese",
@@ -163,7 +163,7 @@
                 "QR sede e fogli adesivi (es. Avery)",
                 "QR dinamico assegnabile a un'unità in seguito",
                 "Moderazione: sfocatura fino all'approvazione sulle pagine pubbliche",
-                "Clock Point: riquadro Le mie ore (solo i propri turni)"
+                "Clock Point: riquadro Il mio riepilogo (solo i propri turni)"
             ]
         },
         "audience": {
